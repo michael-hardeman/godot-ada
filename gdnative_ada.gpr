@@ -29,7 +29,8 @@ library project GDNative_Ada is
                              "GDNative.Input",
                              "GDNative.Input_Map");
 
-  Switch_Compiler := ("-gnat2020"); -- Use Gnat2012 ada syntax rules
+  Switch_Compiler := ("-gnat2020", -- Use Gnat2012 ada syntax rules 
+                      "-fPIC"); -- Not sure, gnat told me to use it
 
   case DEBUG is
     when "No" =>
