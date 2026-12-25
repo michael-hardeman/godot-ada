@@ -1,8 +1,0 @@
-[gd_resource type="GDNativeLibrary" format=2]
-
-[resource]
-symbol_prefix = "action_rpg_"
-entry/Windows.64 = "res://lib/libaction_rpg.dll"
-entry/X11.64 = "res://lib/libaction_rpg.so"
-dependency/Windows.64 = [  ]
-dependency/X11.64 = [  ]

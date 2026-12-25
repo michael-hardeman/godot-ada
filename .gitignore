@@ -1,2 +1,4 @@
-C
 *.sublime*
+obj/
+lib/
+alire/
