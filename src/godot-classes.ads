@@ -158,8 +158,7 @@ package Godot.Classes is
    end Property;
 
    --  The property Property_Name, read by Get, shown read-only in the inspector, as @export does in GDScript; Hint
-   --  and
-   --  Hint_String refine how the editor edits it (PROPERTY_HINT_RANGE with "0,100,1").
+   --  and Hint_String refine how the editor edits it (PROPERTY_HINT_RANGE with "0,100,1").
    generic
       type Value (<>) is private;
       with function Get (Self : Extended) return Value;

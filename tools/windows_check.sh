@@ -52,6 +52,8 @@ run() {
     mkdir -p "$target/lib" "$target/.godot"
     cp "$build/$project/lib/lib$name.dll" "$target/lib/"
     echo "res://$name.gdextension" > "$target/.godot/extension_list.cfg"
+    # Import the assets first, as the Makefile does: models need it.
+    (cd "$target" && timeout "$timeout" wine "$godot" --headless --import --path "Z:$target" > import.log 2>&1) || true
     status=0
     (cd "$target" && timeout "$timeout" wine "$godot" --headless --path "Z:$target" "$@" > run.log 2>&1) || status=$?
     if tr -d "\r" < "$target/run.log" | grep -qx "$marker" && [ $status -eq 0 ]; then  # Windows ends lines with CR LF
@@ -64,7 +66,7 @@ run() {
 }
 
 run tests/smoke smoke "SMOKE PASS"
-for example in falling_sand swarm_defense delve colony; do
+for example in falling_sand swarm_defense delve colony switchback; do
     run "examples/$example" "$example" "EXAMPLE PASS" -- --selftest
 done
 echo "WINDOWS PASS"

@@ -15,7 +15,7 @@ GODOT_TIMEOUT ?= 600
 GPRBUILD ?= gprbuild -j0
 LSAN ?= $(shell gcc -print-file-name=liblsan.so)
 
-EXAMPLES = falling_sand swarm_defense delve colony
+EXAMPLES = falling_sand swarm_defense delve colony switchback
 
 .PHONY: test generate update generator-test build smoke scaffold reload leaks windows fetch examples $(EXAMPLES)
 
@@ -61,6 +61,8 @@ examples: $(EXAMPLES)
 $(EXAMPLES): build
 	$(GPRBUILD) -P examples/$@/$@.gpr
 	mkdir -p examples/$@/.godot && echo "res://$@.gdextension" > examples/$@/.godot/extension_list.cfg
+	@# Import the assets first (models need it; it is quick when nothing changed).
+	cd examples/$@ && timeout $(GODOT_TIMEOUT) $(GODOT_BINARY) --headless --import --path . > import.log 2>&1
 	cd examples/$@ && timeout $(GODOT_TIMEOUT) $(GODOT_BINARY) --headless --path . -- --selftest > selftest.log 2>&1; status=$$?; \
 		cat selftest.log; grep -q "^EXAMPLE PASS$$" selftest.log && [ $$status -eq 0 ]
 	@# The editor reads every property of a new object, before Ready; none may raise.

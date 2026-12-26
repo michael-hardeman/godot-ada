@@ -1,0 +1,6 @@
+obj/
+lib/
+.godot/
+selftest.log
+editor.log
+import.log

@@ -59,16 +59,19 @@ files already name the DLL. Other platforms are untested; `design.md` (3.5) list
 `examples/minimal` is the smallest extension. `tests/smoke` shows an Ada class (`AdaMover`) used as a scene root, and
 an Ada class with methods, properties and a signal (`AdaScripted`) extended and driven by a GDScript (`scripted.gd`).
 
-Four example games, each an Ada class doing the heavy work behind a GDScript UI (run with `godot --path examples/<name>`):
+Five example games, each an Ada class doing the heavy work behind a GDScript UI (run with `godot --path examples/<name>`):
 
 - `examples/falling_sand`: a 640×360 cellular world (sand, water, oil, wood, wall, fire, smoke).
 - `examples/swarm_defense`: hold the beacon against waves of up to 4000 flocking drones. 
 - `examples/delve`: a classic nethack-like rougelike dungeon crawler.
 - `examples/colony`: a colony builder.
+- `examples/switchback`: a 3D arcade racer: three laps of a hilly loop against five CPU drivers, crests that throw
+  the cars into the air, handbrake drifts, checkpoint gates that top up the clock, and a dirt shortcut with a jump.
+  The terrain, roads, car physics and drivers are Ada; a whole race of six cars costs about 0.02 ms a frame.
 
 ## Performance: Ada against the same code in GDScript
 
-Each example has a GDScript copy of its Ada simulation (`reference.gd`), with the same rules and the same random
+Falling sand and swarm defense each have a GDScript copy of their Ada simulation (`reference.gd`), with the same rules and the same random
 numbers, checked against the Ada by the self-tests. `--benchmark` times both:
 
 ```sh
@@ -111,5 +114,6 @@ What these numbers are and are not:
 
 ## License
 
-The code is MIT (`LICENSE`). The art, font and sounds in `examples/*/assets` are not: they are from Kenney's
-[Space Shooter Remastered](https://kenney.nl/assets/space-shooter-remastered) pack, CC0 (public domain).
+The code is MIT (`LICENSE`). The art, font, sounds and models in `examples/*/assets` are not: they are from Kenney's
+packs ([Space Shooter Remastered](https://kenney.nl/assets/space-shooter-remastered), the Car Kit, the Road Block
+Kit and the City Kits), CC0 (public domain), each listed in its example's `assets/CREDITS.md`.
