@@ -28,4 +28,21 @@ func _ready() -> void:
 	pinged.emit(3)
 	check(got == [3], "an Ada class's signal reaches a GDScript lambda")
 
+	check(greet("Ada") == "Hello Ada!", "a default argument value: %s" % greet("Ada"))
+	check(greet("Ada", "?") == "Hello Ada?", "a default argument given")
+	check(typed.greet("Ada") == "Hello Ada!", "a typed call leaving out a default")
+	check(AdaScripted.make_name() == "n7" and AdaScripted.make_name(3) == "n3", "a static method, with a default")
+
+	check(health == 10, "a typed property's initial value")
+	health = 25
+	check(health == 25 and typed.get_health() == 25, "a typed property set from GDScript")
+	check(scale(2.0, 3.5) == 7.0 and typed.scale(2, 4) == 8.0, "a typed method of two arguments")
+	bump()
+	typed.bump()
+	check(bumps() == 2, "typed methods of no arguments")
+	remember("dog")
+	check(recall("a ") == "a dog" and typed.recall("") == "dog", "typed String and GString arguments and results")
+	forget("dog", 1)
+	check(recall("") == "", "a typed procedure of two arguments")
+
 	script_done()

@@ -81,6 +81,7 @@ package body Godot.Registry is
          Runs_In_Editor => Runs_In_Editor,
          Virtuals       => null,
          Notify         => null,
+         Methods        => null,
          Registered     => False,
          Next           => null);
    end New_Class;
@@ -324,17 +325,20 @@ package body Godot.Registry is
 
    type Kind_List is array (Positive range <>) of Variant_Type;
 
-   --  What Godot holds as the userdata of a method. Never freed: Godot may call a method until the class is
-   --  unregistered, as the library shuts down.
-   type Method_Entry (Count : Natural) is record
-      Name    : Text;
-      Binding : Binding_Access;
-      Kinds   : Kind_List (1 .. Count);
-      Returns : Boolean;
-      Result  : Variant_Type;
+   type Pointer_List is array (Positive range <>) of aliased Thin.GDExtensionVariantPtr;
+
+   --  What Godot holds as the userdata of a method, until Unregister_All frees it with its class.
+   type Method_Entry (Count, Optional : Natural) is record
+      Name     : Text;
+      Binding  : Binding_Access;
+      Kinds    : Kind_List (1 .. Count);
+      Returns  : Boolean;
+      Result   : Variant_Type;
+      Static   : Boolean;
+      Defaults : Variant_Array (1 .. Optional);  --  Of the last Optional arguments.
+      Pointers : Pointer_List (1 .. Optional);   --  To Defaults, for Godot.
+      Next     : Method_Access;                  --  The class's other methods.
    end record;
-   type Method_Access is access Method_Entry;
-   pragma No_Strict_Aliasing (Method_Access);
 
    function To_Method is new Ada.Unchecked_Conversion (System.Address, Method_Access);
 
@@ -367,6 +371,10 @@ package body Godot.Registry is
       end;
    end Coerce;
 
+   --  The Ada object a method runs on: none for a static method.
+   function Object_Of (Method : Method_Access; Instance : Thin.GDExtensionClassInstancePtr) return System.Address is
+     (if Method.Static then System.Null_Address else To_Header (Instance).Instance);
+
    procedure Check_Result (Method : Method_Access; Value : in out Variant) is
    begin
       if not Coerce (Value, Method.Result) then
@@ -395,10 +403,12 @@ package body Godot.Registry is
       Method : constant Method_Access := To_Method (Data);
    begin
       Error.all := (Thin.GDEXTENSION_CALL_OK, 0, 0);
-      if Natural (Count) /= Method.Count then
+      if Natural (Count) < Method.Count - Method.Optional then
          Error.all :=
-           ((if Natural (Count) < Method.Count then Thin.GDEXTENSION_CALL_ERROR_TOO_FEW_ARGUMENTS
-             else Thin.GDEXTENSION_CALL_ERROR_TOO_MANY_ARGUMENTS), 0, Interfaces.Integer_32 (Method.Count));
+           (Thin.GDEXTENSION_CALL_ERROR_TOO_FEW_ARGUMENTS, 0, Interfaces.Integer_32 (Method.Count - Method.Optional));
+         return;
+      elsif Natural (Count) > Method.Count then
+         Error.all := (Thin.GDEXTENSION_CALL_ERROR_TOO_MANY_ARGUMENTS, 0, Interfaces.Integer_32 (Method.Count));
          return;
       end if;
       declare
@@ -406,7 +416,9 @@ package body Godot.Registry is
          Value  : Variant;
       begin
          for Index in Values'Range loop
-            Values (Index) := Variant_At (Argument (Arguments.all'Address, Index));
+            Values (Index) :=
+              (if Index <= Natural (Count) then Variant_At (Argument (Arguments.all'Address, Index))
+               else Method.Defaults (Index - (Method.Count - Method.Optional)));
             if not Coerce (Values (Index), Method.Kinds (Index)) then
                Error.all :=
                  (Thin.GDEXTENSION_CALL_ERROR_INVALID_ARGUMENT, Interfaces.Integer_32 (Index - 1),
@@ -414,7 +426,7 @@ package body Godot.Registry is
                return;
             end if;
          end loop;
-         Method.Binding.Invoke (To_Header (Instance).Instance, Values, Value);
+         Method.Binding.Invoke (Object_Of (Method, Instance), Values, Value);
          if Method.Returns then
             Check_Result (Method, Value);
             Store (System.Address (Result), Value);
@@ -454,7 +466,7 @@ package body Godot.Registry is
            (Conversions (Method.Kinds (Index)), Thin_Type (Method.Kinds (Index)),
             Argument (Arguments.all'Address, Index), Values (Index).Value.Native'Address);
       end loop;
-      Method.Binding.Invoke (To_Header (Instance).Instance, Values, Value);
+      Method.Binding.Invoke (Object_Of (Method, Instance), Values, Value);
       if Method.Returns then
          Check_Result (Method, Value);
          declare
@@ -509,17 +521,24 @@ package body Godot.Registry is
       Binding   : not null Binding_Access;
       Arguments : Signals.Argument_List;
       Returns   : Boolean;
-      Result    : Variant_Type)
+      Result    : Variant_Type;
+      Defaults  : Variant_Array := NO_VARIANTS;
+      Static    : Boolean := False)
    is
       Checked     : constant Class_Access := Registered (Class, "add method " & Name);
       Count       : constant Natural := Arguments'Length;
       Method      : constant Method_Access :=
-        new Method_Entry'(Count   => Count,
-                          Name    => new Standard.String'(Checked.Name.all & "." & Name),
-                          Binding => Binding,
-                          Kinds   => [for Index in 1 .. Count => Arguments (Arguments'First + Index - 1).Kind],
-                          Returns => Returns,
-                          Result  => Result);
+        new Method_Entry'(Count    => Count,
+                          Optional => Defaults'Length,
+                          Name     => new Standard.String'(Checked.Name.all & "." & Name),
+                          Binding  => Binding,
+                          Kinds    => [for Index in 1 .. Count => Arguments (Arguments'First + Index - 1).Kind],
+                          Returns  => Returns,
+                          Result   => Result,
+                          Static   => Static,
+                          Defaults => Defaults,
+                          Pointers => [others => Thin.GDExtensionVariantPtr (System.Null_Address)],
+                          Next     => Checked.Methods);
       --  A Variant argument or result has no ptrcall form here (Godot passes a Variant's payload, not the Variant),
       --  so such a method is declared vararg, which Godot always calls with Variants.
       Any_Variant : constant Boolean :=
@@ -534,6 +553,12 @@ package body Godot.Registry is
           [others => Thin.GDEXTENSION_METHOD_ARGUMENT_METADATA_NONE];
       Return_Info : aliased Thin.GDExtensionPropertyInfo := Property_Info (Empty, Result, No_Class, No_Hint);
    begin
+      if Defaults'Length > Count then
+         raise Program_Error with "add method " & Name & ": more defaults than arguments";
+      end if;
+      for Index in Method.Defaults'Range loop
+         Method.Pointers (Index) := Thin.GDExtensionVariantPtr (Method.Defaults (Index).Value.Native'Address);
+      end loop;
       for Index in 1 .. Count loop
          Infos (Index) := Property_Info
            (Arguments (Arguments'First + Index - 1).Name, Method.Kinds (Index), No_Class, No_Hint);
@@ -545,21 +570,76 @@ package body Godot.Registry is
             call_func              => Call_Method'Access,
             ptrcall_func           => (if Any_Variant then null else Call_Method_Pointers'Access),
             method_flags           => Interfaces.Unsigned_32
-              (Thin.GDEXTENSION_METHOD_FLAG_NORMAL + (if Any_Variant then Thin.GDEXTENSION_METHOD_FLAG_VARARG else 0)),
+              (Thin.GDEXTENSION_METHOD_FLAG_NORMAL + (if Any_Variant then Thin.GDEXTENSION_METHOD_FLAG_VARARG else 0)
+               + (if Static then Thin.GDEXTENSION_METHOD_FLAG_STATIC else 0)),
             has_return_value       => (if Returns then 1 else 0),
             return_value_info      => Return_Info'Unchecked_Access,
             return_value_metadata  => Thin.GDEXTENSION_METHOD_ARGUMENT_METADATA_NONE,
             argument_count         => Interfaces.Unsigned_32 (Count),
             arguments_info         => (if Count = 0 then null else Infos (1)'Unchecked_Access),
             arguments_metadata     => (if Count = 0 then null else Metadata (1)'Unchecked_Access),
-            default_argument_count => 0,
-            default_arguments      => null);
+            default_argument_count => Interfaces.Unsigned_32 (Defaults'Length),
+            default_arguments      => (if Defaults'Length = 0 then null else Method.Pointers (1)'Access));
       begin
          Thin.classdb_register_extension_class_method
            (Runtime.Library, Thin.GDExtensionConstStringNamePtr (Class_Name.Value.Native'Address),
             Information'Access);
       end;
+      Checked.Methods := Method;
    end Add_Method;
+
+   type Static_Procedure is new Method_Binding with record
+      Call : Callables.Procedure_Access;
+   end record;
+
+   overriding procedure Invoke
+     (Self : Static_Procedure; Instance : System.Address; Arguments : Variant_Array; Result : in out Variant);
+
+   overriding procedure Invoke
+     (Self : Static_Procedure; Instance : System.Address; Arguments : Variant_Array; Result : in out Variant)
+   is
+      pragma Unreferenced (Instance, Result);
+   begin
+      Self.Call (Arguments);
+   end Invoke;
+
+   type Static_Function is new Method_Binding with record
+      Call : Callables.Function_Access;
+   end record;
+
+   overriding procedure Invoke
+     (Self : Static_Function; Instance : System.Address; Arguments : Variant_Array; Result : in out Variant);
+
+   overriding procedure Invoke
+     (Self : Static_Function; Instance : System.Address; Arguments : Variant_Array; Result : in out Variant)
+   is
+      pragma Unreferenced (Instance);
+   begin
+      Self.Call (Arguments, Result);
+   end Invoke;
+
+   procedure Add_Static_Method
+     (Class     : Class_Access;
+      Name      : Standard.String;
+      Call      : not null Callables.Procedure_Access;
+      Arguments : Signals.Argument_List;
+      Defaults  : Variant_Array) is
+   begin
+      Add_Method
+        (Class, Name, new Static_Procedure'(Call => Call), Arguments, False, TYPE_NIL, Defaults, Static => True);
+   end Add_Static_Method;
+
+   procedure Add_Static_Method
+     (Class     : Class_Access;
+      Name      : Standard.String;
+      Call      : not null Callables.Function_Access;
+      Arguments : Signals.Argument_List;
+      Result    : Variant_Type;
+      Defaults  : Variant_Array) is
+   begin
+      Add_Method
+        (Class, Name, new Static_Function'(Call => Call), Arguments, True, Result, Defaults, Static => True);
+   end Add_Static_Method;
 
    procedure Add_Property
      (Class       : Class_Access;
@@ -589,16 +669,61 @@ package body Godot.Registry is
          Thin.GDExtensionConstStringNamePtr (Getter_Name.Value.Native'Address));
    end Add_Property;
 
+   type Text_Access is access all Standard.String;
+   function To_Text_Access is new Ada.Unchecked_Conversion (Text, Text_Access);
+   procedure Free is new Ada.Unchecked_Deallocation (Standard.String, Text_Access);
+   procedure Free is new Ada.Unchecked_Deallocation (Method_Binding'Class, Binding_Access);
+   procedure Free is new Ada.Unchecked_Deallocation (Method_Entry, Method_Access);
+   procedure Free is new Ada.Unchecked_Deallocation (Virtual_Entry, Virtual_Access);
+   procedure Free is new Ada.Unchecked_Deallocation (Class_Info, Class_Access);
+
+   procedure Free (Item : Text) is
+      Pointer : Text_Access := To_Text_Access (Item);
+   begin
+      Free (Pointer);
+   end Free;
+
+   --  Everything Class owns, and Class itself: Godot no longer calls it once it is unregistered.
+   procedure Free_Class (Class : in out Class_Access) is
+      Method  : Method_Access := Class.Methods;
+      Virtual : Virtual_Access := Class.Virtuals;
+   begin
+      while Method /= null loop
+         declare
+            Next : constant Method_Access := Method.Next;
+         begin
+            Free (Method.Name);
+            Free (Method.Binding);
+            Free (Method);
+            Method := Next;
+         end;
+      end loop;
+      while Virtual /= null loop
+         declare
+            Next : constant Virtual_Access := Virtual.Next;
+         begin
+            Free (Virtual.Name);
+            Free (Virtual);
+            Virtual := Next;
+         end;
+      end loop;
+      Free (Class.Name);
+      Free (Class.Parent);
+      Free (Class);
+   end Free_Class;
+
    procedure Unregister_All is
       Class_Name : aliased Interfaces.Unsigned_64 := 0;
+      Done       : Class_Access;
    begin
       while Classes /= null loop
          Runtime.New_String_Name (Class_Name'Address, Classes.Name.all);
          Thin.classdb_unregister_extension_class
            (Runtime.Library, Thin.GDExtensionConstStringNamePtr (Class_Name'Address));
          Runtime.Free_String_Name (Class_Name'Address);
-         Classes.Registered := False;
+         Done := Classes;
          Classes := Classes.Next;
+         Free_Class (Done);
       end loop;
    end Unregister_All;
 

@@ -2,3 +2,4 @@ obj/
 lib/
 .godot/
 smoke.log
+leaks.log

@@ -1,7 +1,6 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
-with Godot.Callables;
 with Godot.Runtime;
 with Godot.Virtuals;
 with Interfaces;
@@ -300,22 +299,44 @@ package body Godot.PhysicsMaterial is
       procedure Add_Method
         (Method_Name : Standard.String;
          Call        : not null Method;
-         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Defaults    : Godot.Variant_Array := Godot.NO_VARIANTS) is
       begin
          Registry.Add_Method
            (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
-            Result => Godot.TYPE_NIL);
+            Result => Godot.TYPE_NIL, Defaults => Defaults);
       end Add_Method;
 
       procedure Add_Method
         (Method_Name : Standard.String;
          Call        : not null Function_Method;
          Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
-         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL;
+         Defaults    : Godot.Variant_Array := Godot.NO_VARIANTS) is
       begin
          Registry.Add_Method
-           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True,
+            Result => Result, Defaults => Defaults);
       end Add_Method;
+
+      procedure Add_Static_Method
+        (Method_Name : Standard.String;
+         Call        : not null Godot.Callables.Procedure_Access;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Defaults    : Godot.Variant_Array := Godot.NO_VARIANTS) is
+      begin
+         Registry.Add_Static_Method (Class, Method_Name, Call, Arguments, Defaults);
+      end Add_Static_Method;
+
+      procedure Add_Static_Method
+        (Method_Name : Standard.String;
+         Call        : not null Godot.Callables.Function_Access;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL;
+         Defaults    : Godot.Variant_Array := Godot.NO_VARIANTS) is
+      begin
+         Registry.Add_Static_Method (Class, Method_Name, Call, Arguments, Result, Defaults);
+      end Add_Static_Method;
 
       procedure Add_Property
         (Property    : Standard.String;
@@ -346,6 +367,121 @@ package body Godot.PhysicsMaterial is
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
+
+      package body Typed_Property is
+
+         function Get_Thunk (Self : Extended) return Godot.Variant is (To_Variant (Get (Self)));
+
+         procedure Set_Thunk (Self : in out Extended; Item : Godot.Variant) is
+         begin
+            Set (Self, From_Variant (Item));
+         end Set_Thunk;
+
+         procedure Add
+           (Property    : Standard.String;
+            Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+            Hint_String : Standard.String := "";
+            Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+         begin
+            Add_Property
+              (Property, Kind, Get_Thunk'Unrestricted_Access, Set_Thunk'Unrestricted_Access, Hint, Hint_String,
+               Usage);
+         end Add;
+
+      end Typed_Property;
+
+      package body Function_0 is
+
+         procedure Thunk
+           (Self : in out Extended; Arguments : Godot.Variant_Array; Value : in out Godot.Variant) is
+            pragma Unreferenced (Arguments);
+         begin
+            Value := To_Variant (Call (Self));
+         end Thunk;
+
+         procedure Add (Method_Name : Standard.String) is
+         begin
+            Add_Method (Method_Name, Thunk'Unrestricted_Access, Godot.Signals.NO_ARGUMENTS, Result => Result_Kind);
+         end Add;
+
+      end Function_0;
+
+      package body Function_1 is
+
+         procedure Thunk
+           (Self : in out Extended; Arguments : Godot.Variant_Array; Value : in out Godot.Variant) is
+         begin
+            Value := To_Variant (Call (Self, From_Variant (Arguments (Arguments'First + 0))));
+         end Thunk;
+
+         procedure Add (Method_Name : Standard.String; Name_1 : Standard.String := "arg_1") is
+         begin
+            Add_Method (Method_Name, Thunk'Unrestricted_Access, [(+Name_1, Kind_1)], Result => Result_Kind);
+         end Add;
+
+      end Function_1;
+
+      package body Function_2 is
+
+         procedure Thunk
+           (Self : in out Extended; Arguments : Godot.Variant_Array; Value : in out Godot.Variant) is
+         begin
+            Value := To_Variant (Call (Self, From_Variant (Arguments (Arguments'First + 0)),
+              From_Variant (Arguments (Arguments'First + 1))));
+         end Thunk;
+
+         procedure Add (Method_Name : Standard.String; Name_1 : Standard.String := "arg_1"; Name_2 : Standard.String :=
+           "arg_2") is
+         begin
+            Add_Method (Method_Name, Thunk'Unrestricted_Access, [(+Name_1, Kind_1), (+Name_2, Kind_2)],
+              Result => Result_Kind);
+         end Add;
+
+      end Function_2;
+
+      package body Procedure_0 is
+
+         procedure Thunk (Self : in out Extended; Arguments : Godot.Variant_Array) is
+            pragma Unreferenced (Arguments);
+         begin
+            Call (Self);
+         end Thunk;
+
+         procedure Add (Method_Name : Standard.String) is
+         begin
+            Add_Method (Method_Name, Thunk'Unrestricted_Access, Godot.Signals.NO_ARGUMENTS);
+         end Add;
+
+      end Procedure_0;
+
+      package body Procedure_1 is
+
+         procedure Thunk (Self : in out Extended; Arguments : Godot.Variant_Array) is
+         begin
+            Call (Self, From_Variant (Arguments (Arguments'First + 0)));
+         end Thunk;
+
+         procedure Add (Method_Name : Standard.String; Name_1 : Standard.String := "arg_1") is
+         begin
+            Add_Method (Method_Name, Thunk'Unrestricted_Access, [(+Name_1, Kind_1)]);
+         end Add;
+
+      end Procedure_1;
+
+      package body Procedure_2 is
+
+         procedure Thunk (Self : in out Extended; Arguments : Godot.Variant_Array) is
+         begin
+            Call (Self, From_Variant (Arguments (Arguments'First + 0)), From_Variant (Arguments (Arguments'First + 1)));
+         end Thunk;
+
+         procedure Add (Method_Name : Standard.String; Name_1 : Standard.String := "arg_1"; Name_2 : Standard.String :=
+           "arg_2") is
+         begin
+            Add_Method (Method_Name, Thunk'Unrestricted_Access, [(+Name_1, Kind_1), (+Name_2, Kind_2)]);
+         end Add;
+
+      end Procedure_2;
 
    end Extension;
 

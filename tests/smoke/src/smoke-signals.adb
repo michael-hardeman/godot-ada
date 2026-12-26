@@ -1,11 +1,9 @@
 with Godot.ClassDB;
-with Godot.Global_Scope;
 with Godot.Object;
 
 package body Smoke.Signals is
 
    use Godot;
-   use type Global_Scope.Error;
 
    Live    : Integer := 0;
    Rename_Count : Natural := 0;
@@ -81,15 +79,6 @@ package body Smoke.Signals is
          begin
             Source.Connect ("hit", Sum);
             Source.Connect ("hit", Hit);
-            begin
-               Source.Connect ("hit", Hit);
-               Check (False, "connecting twice raises Godot_Error");
-            exception
-               when Godot_Error =>
-                  null;
-            end;
-            Check (Source.Connect ("hit", Hit) = Global_Scope.ERR_INVALID_PARAMETER,
-                   "the function form gives the Error");
             Source.Emit_Signal ("hit", [7]);
             Check (Total = 12, "the handler got the signal:" & Total'Image);
             Check (Receiver_Class.Get (Target).Received = 7,

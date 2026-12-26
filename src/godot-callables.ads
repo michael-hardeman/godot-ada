@@ -26,4 +26,7 @@ package Godot.Callables is
    --  A Callable running a library-level procedure.
    function To_Callable (Call : not null Procedure_Access) return Callable;
 
+   --  A library-level procedure giving a value: it sets Result. Static methods of extension classes take one.
+   type Function_Access is access procedure (Arguments : Variant_Array; Result : in out Variant);
+
 end Godot.Callables;

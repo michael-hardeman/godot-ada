@@ -1,14 +1,16 @@
 # make test                      generator tests, library build, engine smoke test
 # make generate                  regenerate src/generated from api/$(GODOT)
 # make update GODOT=4.9-stable   fetch a new release's API, regenerate, test
+# make leaks                     smoke test under LeakSanitizer: fails on any leak, Ada's or the engine's
 #
 # GODOT_BINARY is the engine that runs the smoke test; it must be the release in GODOT or newer.
 
 GODOT ?= 4.8-stable
 GODOT_BINARY ?= godot
 GPRBUILD ?= gprbuild -j0
+LSAN ?= $(shell gcc -print-file-name=liblsan.so)
 
-.PHONY: test generate update generator-test build smoke fetch
+.PHONY: test generate update generator-test build smoke leaks fetch
 
 test: generator-test build smoke
 
@@ -34,3 +36,18 @@ smoke: build
 	mkdir -p tests/smoke/.godot && echo "res://smoke.gdextension" > tests/smoke/.godot/extension_list.cfg
 	cd tests/smoke && $(GODOT_BINARY) --headless --path . > smoke.log 2>&1; status=$$?; cat smoke.log; \
 		grep -q "^SMOKE PASS$$" smoke.log && [ $$status -eq 0 ]
+
+# The library is preloaded too, so it stays mapped after Godot unloads it and the report can name its frames.
+# gprbuild does not relink for a changed scenario: remove the library first, and again for the normal build after.
+leaks: build
+	rm -f tests/smoke/lib/libsmoke.so*
+	$(GPRBUILD) -P tests/smoke/smoke.gpr -XSMOKE_LEAK_CHECK=yes
+	mkdir -p tests/smoke/.godot && echo "res://smoke.gdextension" > tests/smoke/.godot/extension_list.cfg
+	cd tests/smoke && LD_PRELOAD="$(LSAN):$$PWD/lib/libsmoke.so" \
+		LSAN_OPTIONS=fast_unwind_on_malloc=0:malloc_context_size=16 \
+		$(GODOT_BINARY) --headless --path . > leaks.log 2>&1; status=$$?; \
+		grep -E "^SMOKE|SUMMARY: LeakSanitizer" leaks.log; \
+		grep -q "^SMOKE PASS$$" leaks.log && [ $$status -eq 0 ] && ! grep -q "leak of" leaks.log \
+		|| { echo "LEAKS: see tests/smoke/leaks.log"; rm -f lib/libsmoke.so*; exit 1; }
+	rm -f tests/smoke/lib/libsmoke.so*
+	$(GPRBUILD) -P tests/smoke/smoke.gpr

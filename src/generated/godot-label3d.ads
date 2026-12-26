@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.GeometryInstance3D;
 with Godot.Global_Scope;
 with Godot.Signals;
@@ -255,11 +256,13 @@ package Godot.Label3D is
       --  Add Call as the method Method_Name of the class, for GDScript, Object.Call, signals connected in the
       --  editor and AnimationPlayer method tracks. Arguments name and type its arguments (TYPE_NIL: any
       --  Variant); Godot refuses a call with another number of arguments, or with one it cannot convert to
-      --  the declared type. Call after Register.
+      --  the declared type. Defaults are the values of the last Defaults'Length arguments when a call leaves
+      --  them out, as in GDScript's func jump (height := 2.0). Call after Register.
       procedure Add_Method
         (Method_Name : Standard.String;
          Call        : not null Method;
-         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS);
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Defaults    : Godot.Variant_Array := Godot.NO_VARIANTS);
 
       type Function_Method is access procedure
         (Self : in out Extended; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
@@ -269,7 +272,22 @@ package Godot.Label3D is
         (Method_Name : Standard.String;
          Call        : not null Function_Method;
          Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
-         Result      : Godot.Variant_Type := Godot.TYPE_NIL);
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL;
+         Defaults    : Godot.Variant_Array := Godot.NO_VARIANTS);
+
+      --  Static methods, as static func in GDScript: called on the class (AdaPlayer.make ()), with no object.
+      procedure Add_Static_Method
+        (Method_Name : Standard.String;
+         Call        : not null Godot.Callables.Procedure_Access;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Defaults    : Godot.Variant_Array := Godot.NO_VARIANTS);
+
+      procedure Add_Static_Method
+        (Method_Name : Standard.String;
+         Call        : not null Godot.Callables.Function_Access;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL;
+         Defaults    : Godot.Variant_Array := Godot.NO_VARIANTS);
 
       type Getter is access function (Self : Extended) return Godot.Variant;
       type Setter is access procedure (Self : in out Extended; Value : Godot.Variant);
@@ -291,6 +309,101 @@ package Godot.Label3D is
       --  engine object: use it only while a wrapper such as Item keeps that alive, and not once another
       --  thread may have freed the object.
       function Get (Item : Godot.Wrapper'Class) return access Extended;
+
+      --  Typed forms of Add_Property and Add_Method, for Ada values instead of Variants. A Value, Argument_N
+      --  or Result_Type needs To_Variant and From_Variant, which default to the ones visible where you
+      --  instantiate (Godot has them for Boolean, Long_Long_Integer, Long_Float, String, Wrapper'Class and
+      --  the built-ins); Kind, Kind_N and Result_Kind are their Variant_Type. Instantiate at library level:
+      --
+      --     function Speed (Self : Player) return Long_Float is (Self.Speed);
+      --     procedure Set_Speed (Self : in out Player; Value : Long_Float);
+      --     package Speed_Property is new Player_Class.Typed_Property
+      --       (Long_Float, TYPE_FLOAT, Speed, Set_Speed);
+      --     function Jump (Self : in out Player; Height : Long_Float) return Boolean;
+      --     package Jump_Method is new Player_Class.Function_1
+      --       (Long_Float, TYPE_FLOAT, Boolean, TYPE_BOOL, Jump);
+      --     ...  after Register: Speed_Property.Add ("speed"); Jump_Method.Add ("jump", "height");
+      --
+      --  More arguments, defaults and static methods take the Variant forms.
+      generic
+         type Value (<>) is private;
+         Kind : Godot.Variant_Type;
+         with function Get (Self : Extended) return Value;
+         with procedure Set (Self : in out Extended; Item : Value);
+         with function To_Variant (Item : Value) return Godot.Variant is <>;
+         with function From_Variant (Item : Godot.Variant) return Value is <>;
+      package Typed_Property is
+         procedure Add
+           (Property    : Standard.String;
+            Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+            Hint_String : Standard.String := "";
+            Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT);
+      end Typed_Property;
+
+      generic
+         type Result_Type (<>) is private;
+         Result_Kind : Godot.Variant_Type;
+         with function Call (Self : in out Extended) return Result_Type;
+         with function To_Variant (Item : Result_Type) return Godot.Variant is <>;
+      package Function_0 is
+         procedure Add (Method_Name : Standard.String);
+      end Function_0;
+
+      generic
+         type Argument_1 (<>) is private;
+         Kind_1 : Godot.Variant_Type;
+         type Result_Type (<>) is private;
+         Result_Kind : Godot.Variant_Type;
+         with function Call (Self : in out Extended; Item_1 : Argument_1) return Result_Type;
+         with function From_Variant (Item : Godot.Variant) return Argument_1 is <>;
+         with function To_Variant (Item : Result_Type) return Godot.Variant is <>;
+      package Function_1 is
+         procedure Add (Method_Name : Standard.String; Name_1 : Standard.String := "arg_1");
+      end Function_1;
+
+      generic
+         type Argument_1 (<>) is private;
+         Kind_1 : Godot.Variant_Type;
+         type Argument_2 (<>) is private;
+         Kind_2 : Godot.Variant_Type;
+         type Result_Type (<>) is private;
+         Result_Kind : Godot.Variant_Type;
+         with function Call (Self : in out Extended; Item_1 : Argument_1; Item_2 : Argument_2) return Result_Type;
+         with function From_Variant (Item : Godot.Variant) return Argument_1 is <>;
+         with function From_Variant (Item : Godot.Variant) return Argument_2 is <>;
+         with function To_Variant (Item : Result_Type) return Godot.Variant is <>;
+      package Function_2 is
+         procedure Add (Method_Name : Standard.String; Name_1 : Standard.String := "arg_1"; Name_2 : Standard.String :=
+           "arg_2");
+      end Function_2;
+
+      generic
+         with procedure Call (Self : in out Extended);
+      package Procedure_0 is
+         procedure Add (Method_Name : Standard.String);
+      end Procedure_0;
+
+      generic
+         type Argument_1 (<>) is private;
+         Kind_1 : Godot.Variant_Type;
+         with procedure Call (Self : in out Extended; Item_1 : Argument_1);
+         with function From_Variant (Item : Godot.Variant) return Argument_1 is <>;
+      package Procedure_1 is
+         procedure Add (Method_Name : Standard.String; Name_1 : Standard.String := "arg_1");
+      end Procedure_1;
+
+      generic
+         type Argument_1 (<>) is private;
+         Kind_1 : Godot.Variant_Type;
+         type Argument_2 (<>) is private;
+         Kind_2 : Godot.Variant_Type;
+         with procedure Call (Self : in out Extended; Item_1 : Argument_1; Item_2 : Argument_2);
+         with function From_Variant (Item : Godot.Variant) return Argument_1 is <>;
+         with function From_Variant (Item : Godot.Variant) return Argument_2 is <>;
+      package Procedure_2 is
+         procedure Add (Method_Name : Standard.String; Name_1 : Standard.String := "arg_1"; Name_2 : Standard.String :=
+           "arg_2");
+      end Procedure_2;
 
    end Extension;
 

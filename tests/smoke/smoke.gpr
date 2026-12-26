@@ -10,6 +10,15 @@ library project Smoke is
    for Library_Standalone use "encapsulated";
    for Create_Missing_Dirs use "True";
 
+   --  make leaks: link LeakSanitizer into the library itself. Godot opens extensions with RTLD_DEEPBIND, so a
+   --  preloaded liblsan alone never sees the library's allocations.
+   type Yes_No is ("yes", "no");
+   Leak_Check : Yes_No := external ("SMOKE_LEAK_CHECK", "no");
+   case Leak_Check is
+      when "yes" => for Leading_Library_Options use ("-llsan");
+      when "no"  => null;
+   end case;
+
    package Compiler is
       for Default_Switches ("Ada") use ("-gnat2022", "-gnatwa", "-gnatwe", "-gnatyM120", "-gnata", "-g");
    end Compiler;

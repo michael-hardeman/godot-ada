@@ -3,6 +3,7 @@
 --  Not for users.
 with Interfaces;
 with System;
+with Godot.Callables;
 with Godot.Signals;
 
 private package Godot.Registry is
@@ -54,13 +55,33 @@ private package Godot.Registry is
    --  value of type Result. A TYPE_NIL argument or result is any Variant. A call with the wrong number of arguments
    --  is refused; an argument of another type is converted to the declared one if Godot can, else the call is
    --  refused; a result of another type is converted the same way.
+   --  Defaults are the values of the last Defaults'Length arguments when a call leaves them out. A Static method
+   --  runs with Instance null.
    procedure Add_Method
      (Class     : Class_Access;
       Name      : Standard.String;
       Binding   : not null Binding_Access;
       Arguments : Signals.Argument_List;
       Returns   : Boolean;
-      Result    : Variant_Type);
+      Result    : Variant_Type;
+      Defaults  : Variant_Array := NO_VARIANTS;
+      Static    : Boolean := False);
+
+   --  Static methods: library-level procedures, called with no object.
+   procedure Add_Static_Method
+     (Class     : Class_Access;
+      Name      : Standard.String;
+      Call      : not null Callables.Procedure_Access;
+      Arguments : Signals.Argument_List;
+      Defaults  : Variant_Array);
+
+   procedure Add_Static_Method
+     (Class     : Class_Access;
+      Name      : Standard.String;
+      Call      : not null Callables.Function_Access;
+      Arguments : Signals.Argument_List;
+      Result    : Variant_Type;
+      Defaults  : Variant_Array);
 
    --  Register the property Name of Class: Getter and Setter name methods of the class; Setter may be empty.
    procedure Add_Property
@@ -95,6 +116,10 @@ private
       Next  : Virtual_Access;
    end record;
 
+   type Method_Entry;  --  Completed in the body.
+   type Method_Access is access Method_Entry;
+   pragma No_Strict_Aliasing (Method_Access);
+
    type Class_Info is limited record
       Name           : Text;
       Parent         : Text;
@@ -103,6 +128,7 @@ private
       Runs_In_Editor : Boolean;
       Virtuals       : Virtual_Access;
       Notify         : Notify_Procedure;
+      Methods        : Method_Access;  --  Freed when the class is unregistered.
       Registered     : Boolean := False;
       Next           : Class_Access;
    end record;

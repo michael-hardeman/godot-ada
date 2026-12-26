@@ -1497,6 +1497,8 @@ package body Godot is
       end return;
    end To_PackedVector4Array;
 
+   function From_Variant (Item : Variant) return Standard.String is (To_String (To_GString (Item)));
+
    GString_Constructor_2 : Runtime.Constructor_Cache;
 
    function To_GString (From : Godot.StringName) return Godot.GString is

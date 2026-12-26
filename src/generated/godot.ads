@@ -23,6 +23,9 @@ package Godot is
    --  A default-initialized wrapper refers to no object. Pass one where Godot accepts null.
    function Is_Null (Item : Wrapper'Class) return Boolean;
 
+   --  The engine object, for calls through Godot.Thin. Item keeps it alive while you use it.
+   function Handle (Item : Wrapper'Class) return System.Address;
+
    --  The engine refused or could not do what was asked; the message says what.
    Godot_Error : exception;
 
@@ -522,6 +525,47 @@ package Godot is
    function To_PackedColorArray (Item : Variant) return PackedColorArray;
    function To_Variant (Item : PackedVector4Array) return Variant;
    function To_PackedVector4Array (Item : Variant) return PackedVector4Array;
+
+   --  The To_ conversions above under one name, for generics: X : Vector2 := From_Variant (V).
+   function From_Variant (Item : Variant) return GString renames To_GString;
+   function From_Variant (Item : Variant) return Vector2 renames To_Vector2;
+   function From_Variant (Item : Variant) return Vector2i renames To_Vector2i;
+   function From_Variant (Item : Variant) return Rect2 renames To_Rect2;
+   function From_Variant (Item : Variant) return Rect2i renames To_Rect2i;
+   function From_Variant (Item : Variant) return Vector3 renames To_Vector3;
+   function From_Variant (Item : Variant) return Vector3i renames To_Vector3i;
+   function From_Variant (Item : Variant) return Transform2D renames To_Transform2D;
+   function From_Variant (Item : Variant) return Vector4 renames To_Vector4;
+   function From_Variant (Item : Variant) return Vector4i renames To_Vector4i;
+   function From_Variant (Item : Variant) return Plane renames To_Plane;
+   function From_Variant (Item : Variant) return Quaternion renames To_Quaternion;
+   function From_Variant (Item : Variant) return AABB renames To_AABB;
+   function From_Variant (Item : Variant) return Basis renames To_Basis;
+   function From_Variant (Item : Variant) return Transform3D renames To_Transform3D;
+   function From_Variant (Item : Variant) return Projection renames To_Projection;
+   function From_Variant (Item : Variant) return Color renames To_Color;
+   function From_Variant (Item : Variant) return StringName renames To_StringName;
+   function From_Variant (Item : Variant) return NodePath renames To_NodePath;
+   function From_Variant (Item : Variant) return RID renames To_RID;
+   function From_Variant (Item : Variant) return Callable renames To_Callable;
+   function From_Variant (Item : Variant) return Signal renames To_Signal;
+   function From_Variant (Item : Variant) return Dictionary renames To_Dictionary;
+   function From_Variant (Item : Variant) return GArray renames To_GArray;
+   function From_Variant (Item : Variant) return PackedByteArray renames To_PackedByteArray;
+   function From_Variant (Item : Variant) return PackedInt32Array renames To_PackedInt32Array;
+   function From_Variant (Item : Variant) return PackedInt64Array renames To_PackedInt64Array;
+   function From_Variant (Item : Variant) return PackedFloat32Array renames To_PackedFloat32Array;
+   function From_Variant (Item : Variant) return PackedFloat64Array renames To_PackedFloat64Array;
+   function From_Variant (Item : Variant) return PackedStringArray renames To_PackedStringArray;
+   function From_Variant (Item : Variant) return PackedVector2Array renames To_PackedVector2Array;
+   function From_Variant (Item : Variant) return PackedVector3Array renames To_PackedVector3Array;
+   function From_Variant (Item : Variant) return PackedColorArray renames To_PackedColorArray;
+   function From_Variant (Item : Variant) return PackedVector4Array renames To_PackedVector4Array;
+   function From_Variant (Item : Variant) return Boolean renames To_Boolean;
+   function From_Variant (Item : Variant) return Long_Long_Integer renames To_Integer;
+   function From_Variant (Item : Variant) return Long_Float renames To_Float;
+   function From_Variant (Item : Variant) return Wrapper'Class renames To_Object;
+   function From_Variant (Item : Variant) return Standard.String;
 
    VECTOR2_ZERO : constant Vector2 := Godot.Vector2'(0.0, 0.0);
    VECTOR2_ONE : constant Vector2 := Godot.Vector2'(1.0, 1.0);

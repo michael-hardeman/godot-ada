@@ -6,6 +6,7 @@ with Godot.Object;
 with Godot.RefCounted;
 with Godot.Engine;
 with Godot.ItemList;
+with Godot.JSON;
 with Godot.PhysicsRayQueryParameters2D;
 with Smoke.Mover;
 with Smoke.Results;
@@ -105,6 +106,24 @@ package body Smoke is
    end Defaults;
 
    --  A GArray passed where Godot declares Array[RID]; the getter gives back an Array typed by the engine.
+   --  The two forms of a method returning Error. JSON.Parse reports through its result only, so the run prints no
+   --  engine error.
+   procedure Errors is
+      use type Global_Scope.Error;
+      Parser : constant JSON.JSON'Class := JSON.Create;
+   begin
+      Check (Parser.Parse ("{") = Global_Scope.ERR_PARSE_ERROR, "the function form gives the Error");
+      begin
+         Parser.Parse ("{");
+         Check (False, "the procedure form raises Godot_Error");
+      exception
+         when Godot_Error =>
+            null;
+      end;
+      Parser.Parse ("{""a"": 1}");
+      Check (To_Integer (Get (Dictionary'(To_Dictionary (Parser.Get_Data)), "a")) = 1, "the procedure form on success");
+   end Errors;
+
    procedure Typed_Arrays is
       Query : constant PhysicsRayQueryParameters2D.PhysicsRayQueryParameters2D'Class :=
         PhysicsRayQueryParameters2D.Create;
@@ -138,6 +157,7 @@ package body Smoke is
          Variants;
          Objects;
          Typed_Arrays;
+         Errors;
          Results.Run;
          Signals.Run;
       exception

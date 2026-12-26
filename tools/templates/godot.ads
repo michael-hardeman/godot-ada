@@ -20,6 +20,9 @@ package Godot is
    --  A default-initialized wrapper refers to no object. Pass one where Godot accepts null.
    function Is_Null (Item : Wrapper'Class) return Boolean;
 
+   --  The engine object, for calls through Godot.Thin. Item keeps it alive while you use it.
+   function Handle (Item : Wrapper'Class) return System.Address;
+
    --  The engine refused or could not do what was asked; the message says what.
    Godot_Error : exception;
 
