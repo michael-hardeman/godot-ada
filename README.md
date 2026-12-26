@@ -13,6 +13,7 @@ make test                      # generator tests, library build, engine smoke te
 make examples                  # just the example games: build, then a headless self-test each
 make update GODOT=4.9-stable   # fetch a new release's API, regenerate, test
 make scaffold                  # make a project with tools/new_project.py, build it, run its check
+make reload                    # rebuild and hot-reload a scaffolded project three times in a headless editor
 make leaks                     # the smoke test under LeakSanitizer; fails on any leak
 ```
 
@@ -33,6 +34,13 @@ package Describe_Method is new Mover_Class.Function_0 (String, Describe, "descri
 package Turned is new Mover_Class.Signal_1 (Long_Long_Integer, "turned", "laps");
 ...  Turned.Emit (Self, Self.Laps);
 ```
+
+Hot reload: with the editor open, edit the Ada, run `gprbuild`, and switch back to the editor; it reloads the library
+and existing objects run the new code. It only works in the editor (not in a running game) and needs
+`reloadable = true` in the `.gdextension`, which new projects and the examples have. Godot keeps an object's
+registered properties and engine state (position and the like) across a reload. Other record fields and package-level
+variables go back to their defaults, so make anything that must survive a `Property`. Stop any Ada tasks in
+`Deinitialize`: the old library is unloaded under them.
 
 `examples/minimal` is the smallest extension. `tests/smoke` shows an Ada class (`AdaMover`) used as a scene root, and
 an Ada class with methods, properties and a signal (`AdaScripted`) extended and driven by a GDScript (`scripted.gd`).

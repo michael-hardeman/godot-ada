@@ -49,6 +49,7 @@ end {gpr};
         f"{name}.gdextension": f'''[configuration]
 entry_symbol = "godot_ada_init"
 compatibility_minimum = "{godot}"
+reloadable = true
 
 [libraries]
 linux.debug.x86_64 = "res://lib/lib{name}.so"

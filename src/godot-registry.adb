@@ -156,6 +156,32 @@ package body Godot.Registry is
          return Thin.GDExtensionObjectPtr (System.Null_Address);
    end Create_Instance;
 
+   --  After a hot reload: a new Ada instance for an engine object that outlived the old library. Godot restores
+   --  its properties afterwards; other fields of the Ada object start from their defaults.
+   function Recreate_Instance (Class_Data : System.Address; Object : Thin.GDExtensionObjectPtr)
+     return Thin.GDExtensionClassInstancePtr
+     with Convention => C;
+
+   function Recreate_Instance (Class_Data : System.Address; Object : Thin.GDExtensionObjectPtr)
+     return Thin.GDExtensionClassInstancePtr
+   is
+      Class      : constant Class_Access := To_Class (Class_Data);
+      Class_Name : aliased Interfaces.Unsigned_64 := 0;
+      Header     : constant Header_Access :=
+        new Instance_Header'(Class, Class.Create (System.Address (Object)), System.Address (Object));
+   begin
+      Instances.Include (Header);
+      Runtime.New_String_Name (Class_Name'Address, Class.Name.all);
+      Thin.object_set_instance
+        (Object, Thin.GDExtensionConstStringNamePtr (Class_Name'Address), To_Instance (Header));
+      Runtime.Free_String_Name (Class_Name'Address);
+      return To_Instance (Header);
+   exception
+      when Error : others =>
+         Runtime.Report (Error);
+         return Thin.GDExtensionClassInstancePtr (System.Null_Address);
+   end Recreate_Instance;
+
    procedure Free_Instance (Class_Data : System.Address; Instance : Thin.GDExtensionClassInstancePtr)
      with Convention => C;
 
@@ -265,7 +291,7 @@ package body Godot.Registry is
          unreference_func            => null,
          create_instance_func        => Create_Instance'Access,
          free_instance_func          => Free_Instance'Access,
-         recreate_instance_func      => null,
+         recreate_instance_func      => Recreate_Instance'Access,
          get_virtual_func            => null,
          get_virtual_call_data_func  => Get_Virtual_Call_Data'Access,
          call_virtual_with_data_func => Call_Virtual_With_Data'Access,

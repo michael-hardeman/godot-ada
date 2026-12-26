@@ -16,9 +16,9 @@ LSAN ?= $(shell gcc -print-file-name=liblsan.so)
 
 EXAMPLES = falling_sand swarm_defense delve colony
 
-.PHONY: test generate update generator-test build smoke scaffold leaks fetch examples $(EXAMPLES)
+.PHONY: test generate update generator-test build smoke scaffold reload leaks fetch examples $(EXAMPLES)
 
-test: generator-test build smoke scaffold examples
+test: generator-test build smoke scaffold reload examples
 
 generate:
 	python3 tools/generate.py api/$(GODOT)
@@ -61,6 +61,21 @@ $(EXAMPLES): build
 
 # The library is preloaded too, so it stays mapped after Godot unloads it and the report can name its frames.
 # gprbuild does not relink for a changed scenario: remove the library first, and again for the normal build after.
+# Hot reload, in a headless editor: scaffold a project, make its class run in the editor, then let
+# tests/reload's editor plugin rebuild and reload the library three times.
+reload: build
+	dir=$$(mktemp -d)/reload_check && python3 tools/new_project.py $$dir > /dev/null \
+		&& cp -r tests/reload/addons tests/reload/rebuild.sh $$dir \
+		&& sed -i 's/Extension (Mover, "\([A-Za-z]*\)",/Extension\n     (Mover, "\1", Runs_In_Editor => True,/' \
+			$$dir/src/reload_check-mover.ads \
+		&& grep -q "Runs_In_Editor => True" $$dir/src/reload_check-mover.ads \
+		&& printf '\n[editor_plugins]\n\nenabled=PackedStringArray("res://addons/reload_check/plugin.cfg")\n' \
+			>> $$dir/project.godot \
+		&& $(GPRBUILD) -q -P $$dir/reload_check.gpr \
+		&& cd $$dir && timeout $(GODOT_TIMEOUT) $(GODOT_BINARY) --headless --editor --path . > reload.log 2>&1; \
+		status=$$?; grep -v "^\[" $$dir/reload.log; \
+		grep -q "^RELOAD PASS$$" $$dir/reload.log && [ $$status -eq 0 ] && rm -rf $$(dirname $$dir)
+
 leaks: build
 	rm -f tests/smoke/lib/libsmoke.so*
 	$(GPRBUILD) -P tests/smoke/smoke.gpr -XSMOKE_LEAK_CHECK=yes

@@ -201,12 +201,12 @@ Done, and checked in the engine (Godot 4.8):
 5. Vararg built-in methods (`Call`, `Call_Deferred`, `Bind`, `Rpc`, `Emit`), every Godot default value (see Layer 2), typed containers.
 6. Four example games, `examples/falling_sand`, `examples/swarm_defense`, `examples/delve` (a roguelike) and `examples/colony` (a colony builder), with headless self-tests in `make test`.
 7. `tools/new_project.py` makes a new project (library project, `.gdextension`, an Ada class using the typed generics, a scene, `extension_list.cfg`); `make scaffold` builds one and runs its check. Every Godot run in the `Makefile` has a timeout, since a script that cannot load its class waits forever.
+8. Hot reload in the editor: `Godot.Registry` gives Godot a `recreate_instance_func`, which makes a fresh Ada object for each engine object that outlived the old library; Godot then restores its properties (other Ada fields start from their defaults). New projects and the examples set `reloadable = true`. `make reload` scaffolds a project whose class runs in the editor, and an editor plugin (`tests/reload`) rebuilds and reloads it three times, checking that a live instance runs the new code and keeps its property. Without the callback Godot refuses the reload, and the test fails.
 4. `tools/fetch_api.sh` (checked against the official 4.8 release and its SHA512 sum), `Makefile`, `tools/test_gen.py`, smoke test.
 
 Next:
 
 - Doc comments from `--dump-extension-api-with-docs`.
-- Hot reload (`reloadable = true`): every rebuild needs an editor restart.
 - CI: `make test` and `git diff --exit-code src/generated`.
 
 Threads: Godot calls the extension from worker threads (process thread groups, threaded loading, WorkerThreadPool). The two maps the bindings fill at run time (engine class to Ada factory, engine object to Ada instance) are protected objects, and the lazily filled caches have atomic fields. The GNAT tasking runtime is linked, so each Godot thread gets its own secondary stack and exception state the first time it enters Ada (GNAT registers it as a foreign thread and keeps that record until exit; Godot's thread pool is small and fixed). The smoke test runs 32 Ada nodes in sub-thread groups that create objects of 40 engine classes and an Ada class each frame; without either lock it fails every run. What stays with the user (documented in `Godot.Extension` and the generated `Extension` generics): protecting their own data shared between threads; registering classes and signals in `Initialize`, on the main thread; using the Ada object from `Extension.Get` only while a wrapper keeps its engine object alive and no other thread may free it; reusing their own threads rather than starting many that call Ada, since each keeps a GNAT record.
@@ -235,4 +235,4 @@ Still open:
 - **Minimum Godot version**: I recommend 4.8, the current release, to start; lower it later with `--minimum`. For example, `classdb_register_extension_class6` only exists since 4.7, so supporting 4.4 means layer 3 must also fall back to `…class4`.
 - **Precision**: default to `float_64` (single precision, 64-bit OS). Support `double_*` only on request, since it needs a separate build of Godot.
 - **Platforms**: Linux first. Windows needs the entry symbol exported from the DLL (GNAT usually handles this) and a `windows.*` line in `.gdextension`.
-- **Hot reload** (`reloadable = true`): skip it for now. It needs instance state recreation callbacks.
+- **Hot reload** (`reloadable = true`): done, editor only; see status item 8.
