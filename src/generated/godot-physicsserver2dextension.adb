@@ -5,9 +5,6 @@ with Godot.PhysicsDirectBodyState2D;
 with Godot.PhysicsDirectSpaceState2D;
 with Godot.Runtime;
 with Godot.Virtuals;
-with Ada.Unchecked_Deallocation;
-with System.Address_To_Access_Conversions;
-with Godot.Registry;
 with Godot.Virtuals.PhysicsServer2DExtension;
 
 package body Godot.PhysicsServer2DExtension is
@@ -60,67 +57,6 @@ package body Godot.PhysicsServer2DExtension is
    end Body_Test_Motion_Is_Excluding_Object;
 
    package body Extension is
-
-      package Conversions is new System.Address_To_Access_Conversions (Extended);
-      procedure Deallocate is new Ada.Unchecked_Deallocation (Extended, Conversions.Object_Pointer);
-
-      Class : Registry.Class_Access;
-
-      --  The typed generics' registrations, run by Register; or at once, for one instantiated after it.
-      type Registration is access procedure;
-      type Queued;
-      type Queued_Access is access Queued;
-      type Queued is record
-         Run  : Registration;
-         Next : Queued_Access;
-      end record;
-      First_Queued, Last_Queued : Queued_Access;
-
-      procedure Enqueue (Run : Registration) is
-         Item : constant Queued_Access := new Queued'(Run => Run, Next => null);
-      begin
-         if Last_Queued = null then
-            First_Queued := Item;
-         else
-            Last_Queued.Next := Item;
-         end if;
-         Last_Queued := Item;
-         if Registry."/=" (Class, null) then
-            Run.all;
-         end if;
-      end Enqueue;
-
-      procedure Run_Queued is
-         Item : Queued_Access := First_Queued;
-      begin
-         while Item /= null loop
-            Item.Run.all;
-            Item := Item.Next;
-         end loop;
-      end Run_Queued;
-
-      function New_Instance (Object : System.Address) return System.Address is
-         Instance : constant Conversions.Object_Pointer := new Extended;
-      begin
-         Godot.Wrapper (Instance.all).Handle := Object;
-         return Conversions.To_Address (Instance);
-      end New_Instance;
-
-      pragma Warnings (Off, "*is not modified, could be declared constant");
-      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
-      pragma Warnings (On, "*is not modified, could be declared constant");
-
-      procedure Notify (Instance : System.Address; What : Integer) is
-      begin
-         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
-      end Notify;
-
-      procedure Free_Instance (Instance : System.Address) is
-         Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
-      begin
-         Godot.Wrapper (Pointer.all).Handle := System.Null_Address;
-         Deallocate (Pointer);
-      end Free_Instance;
 
       pragma Warnings (Off, "*is not modified, could be declared constant");
       World_Boundary_Shape_Create_Callback :
@@ -1268,1019 +1204,450 @@ package body Godot.PhysicsServer2DExtension is
 
       procedure Register is
       begin
-         Class := Registry.New_Class (Name, "PhysicsServer2DExtension", New_Instance'Unrestricted_Access,
-           Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         Shared.Start_Class;
          if World_Boundary_Shape_Create /= null then
-            Registry.Add_Virtual (Class, "_world_boundary_shape_create",
-              World_Boundary_Shape_Create_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_world_boundary_shape_create", World_Boundary_Shape_Create_Thunk'Unrestricted_Access);
          end if;
          if Separation_Ray_Shape_Create /= null then
-            Registry.Add_Virtual (Class, "_separation_ray_shape_create",
-              Separation_Ray_Shape_Create_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_separation_ray_shape_create", Separation_Ray_Shape_Create_Thunk'Unrestricted_Access);
          end if;
          if Segment_Shape_Create /= null then
-            Registry.Add_Virtual (Class, "_segment_shape_create", Segment_Shape_Create_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_segment_shape_create", Segment_Shape_Create_Thunk'Unrestricted_Access);
          end if;
          if Circle_Shape_Create /= null then
-            Registry.Add_Virtual (Class, "_circle_shape_create", Circle_Shape_Create_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_circle_shape_create", Circle_Shape_Create_Thunk'Unrestricted_Access);
          end if;
          if Rectangle_Shape_Create /= null then
-            Registry.Add_Virtual (Class, "_rectangle_shape_create", Rectangle_Shape_Create_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_rectangle_shape_create", Rectangle_Shape_Create_Thunk'Unrestricted_Access);
          end if;
          if Capsule_Shape_Create /= null then
-            Registry.Add_Virtual (Class, "_capsule_shape_create", Capsule_Shape_Create_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_capsule_shape_create", Capsule_Shape_Create_Thunk'Unrestricted_Access);
          end if;
          if Convex_Polygon_Shape_Create /= null then
-            Registry.Add_Virtual (Class, "_convex_polygon_shape_create",
-              Convex_Polygon_Shape_Create_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_convex_polygon_shape_create", Convex_Polygon_Shape_Create_Thunk'Unrestricted_Access);
          end if;
          if Concave_Polygon_Shape_Create /= null then
-            Registry.Add_Virtual (Class, "_concave_polygon_shape_create",
+            Shared.Add_Virtual ("_concave_polygon_shape_create",
               Concave_Polygon_Shape_Create_Thunk'Unrestricted_Access);
          end if;
          if Shape_Set_Data /= null then
-            Registry.Add_Virtual (Class, "_shape_set_data", Shape_Set_Data_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shape_set_data", Shape_Set_Data_Thunk'Unrestricted_Access);
          end if;
          if Shape_Set_Custom_Solver_Bias /= null then
-            Registry.Add_Virtual (Class, "_shape_set_custom_solver_bias",
+            Shared.Add_Virtual ("_shape_set_custom_solver_bias",
               Shape_Set_Custom_Solver_Bias_Thunk'Unrestricted_Access);
          end if;
          if Shape_Get_Type /= null then
-            Registry.Add_Virtual (Class, "_shape_get_type", Shape_Get_Type_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shape_get_type", Shape_Get_Type_Thunk'Unrestricted_Access);
          end if;
          if Shape_Get_Data /= null then
-            Registry.Add_Virtual (Class, "_shape_get_data", Shape_Get_Data_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shape_get_data", Shape_Get_Data_Thunk'Unrestricted_Access);
          end if;
          if Shape_Get_Custom_Solver_Bias /= null then
-            Registry.Add_Virtual (Class, "_shape_get_custom_solver_bias",
+            Shared.Add_Virtual ("_shape_get_custom_solver_bias",
               Shape_Get_Custom_Solver_Bias_Thunk'Unrestricted_Access);
          end if;
          if Shape_Collide /= null then
-            Registry.Add_Virtual (Class, "_shape_collide", Shape_Collide_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shape_collide", Shape_Collide_Thunk'Unrestricted_Access);
          end if;
          if Space_Create /= null then
-            Registry.Add_Virtual (Class, "_space_create", Space_Create_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_space_create", Space_Create_Thunk'Unrestricted_Access);
          end if;
          if Space_Set_Active /= null then
-            Registry.Add_Virtual (Class, "_space_set_active", Space_Set_Active_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_space_set_active", Space_Set_Active_Thunk'Unrestricted_Access);
          end if;
          if Space_Is_Active /= null then
-            Registry.Add_Virtual (Class, "_space_is_active", Space_Is_Active_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_space_is_active", Space_Is_Active_Thunk'Unrestricted_Access);
          end if;
          if Space_Set_Param /= null then
-            Registry.Add_Virtual (Class, "_space_set_param", Space_Set_Param_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_space_set_param", Space_Set_Param_Thunk'Unrestricted_Access);
          end if;
          if Space_Get_Param /= null then
-            Registry.Add_Virtual (Class, "_space_get_param", Space_Get_Param_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_space_get_param", Space_Get_Param_Thunk'Unrestricted_Access);
          end if;
          if Space_Get_Direct_State /= null then
-            Registry.Add_Virtual (Class, "_space_get_direct_state", Space_Get_Direct_State_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_space_get_direct_state", Space_Get_Direct_State_Thunk'Unrestricted_Access);
          end if;
          if Space_Set_Debug_Contacts /= null then
-            Registry.Add_Virtual (Class, "_space_set_debug_contacts",
-              Space_Set_Debug_Contacts_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_space_set_debug_contacts", Space_Set_Debug_Contacts_Thunk'Unrestricted_Access);
          end if;
          if Space_Get_Contacts /= null then
-            Registry.Add_Virtual (Class, "_space_get_contacts", Space_Get_Contacts_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_space_get_contacts", Space_Get_Contacts_Thunk'Unrestricted_Access);
          end if;
          if Space_Get_Contact_Count /= null then
-            Registry.Add_Virtual (Class, "_space_get_contact_count", Space_Get_Contact_Count_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_space_get_contact_count", Space_Get_Contact_Count_Thunk'Unrestricted_Access);
          end if;
          if Area_Create /= null then
-            Registry.Add_Virtual (Class, "_area_create", Area_Create_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_area_create", Area_Create_Thunk'Unrestricted_Access);
          end if;
          if Area_Set_Space /= null then
-            Registry.Add_Virtual (Class, "_area_set_space", Area_Set_Space_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_area_set_space", Area_Set_Space_Thunk'Unrestricted_Access);
          end if;
          if Area_Get_Space /= null then
-            Registry.Add_Virtual (Class, "_area_get_space", Area_Get_Space_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_area_get_space", Area_Get_Space_Thunk'Unrestricted_Access);
          end if;
          if Area_Add_Shape /= null then
-            Registry.Add_Virtual (Class, "_area_add_shape", Area_Add_Shape_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_area_add_shape", Area_Add_Shape_Thunk'Unrestricted_Access);
          end if;
          if Area_Set_Shape /= null then
-            Registry.Add_Virtual (Class, "_area_set_shape", Area_Set_Shape_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_area_set_shape", Area_Set_Shape_Thunk'Unrestricted_Access);
          end if;
          if Area_Set_Shape_Transform /= null then
-            Registry.Add_Virtual (Class, "_area_set_shape_transform",
-              Area_Set_Shape_Transform_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_area_set_shape_transform", Area_Set_Shape_Transform_Thunk'Unrestricted_Access);
          end if;
          if Area_Set_Shape_Disabled /= null then
-            Registry.Add_Virtual (Class, "_area_set_shape_disabled", Area_Set_Shape_Disabled_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_area_set_shape_disabled", Area_Set_Shape_Disabled_Thunk'Unrestricted_Access);
          end if;
          if Area_Get_Shape_Count /= null then
-            Registry.Add_Virtual (Class, "_area_get_shape_count", Area_Get_Shape_Count_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_area_get_shape_count", Area_Get_Shape_Count_Thunk'Unrestricted_Access);
          end if;
          if Area_Get_Shape /= null then
-            Registry.Add_Virtual (Class, "_area_get_shape", Area_Get_Shape_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_area_get_shape", Area_Get_Shape_Thunk'Unrestricted_Access);
          end if;
          if Area_Get_Shape_Transform /= null then
-            Registry.Add_Virtual (Class, "_area_get_shape_transform",
-              Area_Get_Shape_Transform_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_area_get_shape_transform", Area_Get_Shape_Transform_Thunk'Unrestricted_Access);
          end if;
          if Area_Remove_Shape /= null then
-            Registry.Add_Virtual (Class, "_area_remove_shape", Area_Remove_Shape_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_area_remove_shape", Area_Remove_Shape_Thunk'Unrestricted_Access);
          end if;
          if Area_Clear_Shapes /= null then
-            Registry.Add_Virtual (Class, "_area_clear_shapes", Area_Clear_Shapes_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_area_clear_shapes", Area_Clear_Shapes_Thunk'Unrestricted_Access);
          end if;
          if Area_Attach_Object_Instance_Id /= null then
-            Registry.Add_Virtual (Class, "_area_attach_object_instance_id",
+            Shared.Add_Virtual ("_area_attach_object_instance_id",
               Area_Attach_Object_Instance_Id_Thunk'Unrestricted_Access);
          end if;
          if Area_Get_Object_Instance_Id /= null then
-            Registry.Add_Virtual (Class, "_area_get_object_instance_id",
-              Area_Get_Object_Instance_Id_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_area_get_object_instance_id", Area_Get_Object_Instance_Id_Thunk'Unrestricted_Access);
          end if;
          if Area_Attach_Canvas_Instance_Id /= null then
-            Registry.Add_Virtual (Class, "_area_attach_canvas_instance_id",
+            Shared.Add_Virtual ("_area_attach_canvas_instance_id",
               Area_Attach_Canvas_Instance_Id_Thunk'Unrestricted_Access);
          end if;
          if Area_Get_Canvas_Instance_Id /= null then
-            Registry.Add_Virtual (Class, "_area_get_canvas_instance_id",
-              Area_Get_Canvas_Instance_Id_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_area_get_canvas_instance_id", Area_Get_Canvas_Instance_Id_Thunk'Unrestricted_Access);
          end if;
          if Area_Set_Param /= null then
-            Registry.Add_Virtual (Class, "_area_set_param", Area_Set_Param_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_area_set_param", Area_Set_Param_Thunk'Unrestricted_Access);
          end if;
          if Area_Set_Transform /= null then
-            Registry.Add_Virtual (Class, "_area_set_transform", Area_Set_Transform_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_area_set_transform", Area_Set_Transform_Thunk'Unrestricted_Access);
          end if;
          if Area_Get_Param /= null then
-            Registry.Add_Virtual (Class, "_area_get_param", Area_Get_Param_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_area_get_param", Area_Get_Param_Thunk'Unrestricted_Access);
          end if;
          if Area_Get_Transform /= null then
-            Registry.Add_Virtual (Class, "_area_get_transform", Area_Get_Transform_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_area_get_transform", Area_Get_Transform_Thunk'Unrestricted_Access);
          end if;
          if Area_Set_Collision_Layer /= null then
-            Registry.Add_Virtual (Class, "_area_set_collision_layer",
-              Area_Set_Collision_Layer_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_area_set_collision_layer", Area_Set_Collision_Layer_Thunk'Unrestricted_Access);
          end if;
          if Area_Get_Collision_Layer /= null then
-            Registry.Add_Virtual (Class, "_area_get_collision_layer",
-              Area_Get_Collision_Layer_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_area_get_collision_layer", Area_Get_Collision_Layer_Thunk'Unrestricted_Access);
          end if;
          if Area_Set_Collision_Mask /= null then
-            Registry.Add_Virtual (Class, "_area_set_collision_mask", Area_Set_Collision_Mask_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_area_set_collision_mask", Area_Set_Collision_Mask_Thunk'Unrestricted_Access);
          end if;
          if Area_Get_Collision_Mask /= null then
-            Registry.Add_Virtual (Class, "_area_get_collision_mask", Area_Get_Collision_Mask_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_area_get_collision_mask", Area_Get_Collision_Mask_Thunk'Unrestricted_Access);
          end if;
          if Area_Set_Monitorable /= null then
-            Registry.Add_Virtual (Class, "_area_set_monitorable", Area_Set_Monitorable_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_area_set_monitorable", Area_Set_Monitorable_Thunk'Unrestricted_Access);
          end if;
          if Area_Set_Pickable /= null then
-            Registry.Add_Virtual (Class, "_area_set_pickable", Area_Set_Pickable_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_area_set_pickable", Area_Set_Pickable_Thunk'Unrestricted_Access);
          end if;
          if Area_Set_Monitor_Callback /= null then
-            Registry.Add_Virtual (Class, "_area_set_monitor_callback",
-              Area_Set_Monitor_Callback_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_area_set_monitor_callback", Area_Set_Monitor_Callback_Thunk'Unrestricted_Access);
          end if;
          if Area_Set_Area_Monitor_Callback /= null then
-            Registry.Add_Virtual (Class, "_area_set_area_monitor_callback",
+            Shared.Add_Virtual ("_area_set_area_monitor_callback",
               Area_Set_Area_Monitor_Callback_Thunk'Unrestricted_Access);
          end if;
          if Body_Create /= null then
-            Registry.Add_Virtual (Class, "_body_create", Body_Create_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_create", Body_Create_Thunk'Unrestricted_Access);
          end if;
          if Body_Set_Space /= null then
-            Registry.Add_Virtual (Class, "_body_set_space", Body_Set_Space_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_set_space", Body_Set_Space_Thunk'Unrestricted_Access);
          end if;
          if Body_Get_Space /= null then
-            Registry.Add_Virtual (Class, "_body_get_space", Body_Get_Space_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_get_space", Body_Get_Space_Thunk'Unrestricted_Access);
          end if;
          if Body_Set_Mode /= null then
-            Registry.Add_Virtual (Class, "_body_set_mode", Body_Set_Mode_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_set_mode", Body_Set_Mode_Thunk'Unrestricted_Access);
          end if;
          if Body_Get_Mode /= null then
-            Registry.Add_Virtual (Class, "_body_get_mode", Body_Get_Mode_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_get_mode", Body_Get_Mode_Thunk'Unrestricted_Access);
          end if;
          if Body_Add_Shape /= null then
-            Registry.Add_Virtual (Class, "_body_add_shape", Body_Add_Shape_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_add_shape", Body_Add_Shape_Thunk'Unrestricted_Access);
          end if;
          if Body_Set_Shape /= null then
-            Registry.Add_Virtual (Class, "_body_set_shape", Body_Set_Shape_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_set_shape", Body_Set_Shape_Thunk'Unrestricted_Access);
          end if;
          if Body_Set_Shape_Transform /= null then
-            Registry.Add_Virtual (Class, "_body_set_shape_transform",
-              Body_Set_Shape_Transform_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_set_shape_transform", Body_Set_Shape_Transform_Thunk'Unrestricted_Access);
          end if;
          if Body_Get_Shape_Count /= null then
-            Registry.Add_Virtual (Class, "_body_get_shape_count", Body_Get_Shape_Count_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_get_shape_count", Body_Get_Shape_Count_Thunk'Unrestricted_Access);
          end if;
          if Body_Get_Shape /= null then
-            Registry.Add_Virtual (Class, "_body_get_shape", Body_Get_Shape_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_get_shape", Body_Get_Shape_Thunk'Unrestricted_Access);
          end if;
          if Body_Get_Shape_Transform /= null then
-            Registry.Add_Virtual (Class, "_body_get_shape_transform",
-              Body_Get_Shape_Transform_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_get_shape_transform", Body_Get_Shape_Transform_Thunk'Unrestricted_Access);
          end if;
          if Body_Set_Shape_Disabled /= null then
-            Registry.Add_Virtual (Class, "_body_set_shape_disabled", Body_Set_Shape_Disabled_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_set_shape_disabled", Body_Set_Shape_Disabled_Thunk'Unrestricted_Access);
          end if;
          if Body_Set_Shape_As_One_Way_Collision /= null then
-            Registry.Add_Virtual (Class, "_body_set_shape_as_one_way_collision",
+            Shared.Add_Virtual ("_body_set_shape_as_one_way_collision",
               Body_Set_Shape_As_One_Way_Collision_Thunk'Unrestricted_Access);
          end if;
          if Body_Remove_Shape /= null then
-            Registry.Add_Virtual (Class, "_body_remove_shape", Body_Remove_Shape_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_remove_shape", Body_Remove_Shape_Thunk'Unrestricted_Access);
          end if;
          if Body_Clear_Shapes /= null then
-            Registry.Add_Virtual (Class, "_body_clear_shapes", Body_Clear_Shapes_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_clear_shapes", Body_Clear_Shapes_Thunk'Unrestricted_Access);
          end if;
          if Body_Attach_Object_Instance_Id /= null then
-            Registry.Add_Virtual (Class, "_body_attach_object_instance_id",
+            Shared.Add_Virtual ("_body_attach_object_instance_id",
               Body_Attach_Object_Instance_Id_Thunk'Unrestricted_Access);
          end if;
          if Body_Get_Object_Instance_Id /= null then
-            Registry.Add_Virtual (Class, "_body_get_object_instance_id",
-              Body_Get_Object_Instance_Id_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_get_object_instance_id", Body_Get_Object_Instance_Id_Thunk'Unrestricted_Access);
          end if;
          if Body_Attach_Canvas_Instance_Id /= null then
-            Registry.Add_Virtual (Class, "_body_attach_canvas_instance_id",
+            Shared.Add_Virtual ("_body_attach_canvas_instance_id",
               Body_Attach_Canvas_Instance_Id_Thunk'Unrestricted_Access);
          end if;
          if Body_Get_Canvas_Instance_Id /= null then
-            Registry.Add_Virtual (Class, "_body_get_canvas_instance_id",
-              Body_Get_Canvas_Instance_Id_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_get_canvas_instance_id", Body_Get_Canvas_Instance_Id_Thunk'Unrestricted_Access);
          end if;
          if Body_Set_Continuous_Collision_Detection_Mode /= null then
-            Registry.Add_Virtual (Class, "_body_set_continuous_collision_detection_mode",
+            Shared.Add_Virtual ("_body_set_continuous_collision_detection_mode",
               Body_Set_Continuous_Collision_Detection_Mode_Thunk'Unrestricted_Access);
          end if;
          if Body_Get_Continuous_Collision_Detection_Mode /= null then
-            Registry.Add_Virtual (Class, "_body_get_continuous_collision_detection_mode",
+            Shared.Add_Virtual ("_body_get_continuous_collision_detection_mode",
               Body_Get_Continuous_Collision_Detection_Mode_Thunk'Unrestricted_Access);
          end if;
          if Body_Set_Collision_Layer /= null then
-            Registry.Add_Virtual (Class, "_body_set_collision_layer",
-              Body_Set_Collision_Layer_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_set_collision_layer", Body_Set_Collision_Layer_Thunk'Unrestricted_Access);
          end if;
          if Body_Get_Collision_Layer /= null then
-            Registry.Add_Virtual (Class, "_body_get_collision_layer",
-              Body_Get_Collision_Layer_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_get_collision_layer", Body_Get_Collision_Layer_Thunk'Unrestricted_Access);
          end if;
          if Body_Set_Collision_Mask /= null then
-            Registry.Add_Virtual (Class, "_body_set_collision_mask", Body_Set_Collision_Mask_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_set_collision_mask", Body_Set_Collision_Mask_Thunk'Unrestricted_Access);
          end if;
          if Body_Get_Collision_Mask /= null then
-            Registry.Add_Virtual (Class, "_body_get_collision_mask", Body_Get_Collision_Mask_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_get_collision_mask", Body_Get_Collision_Mask_Thunk'Unrestricted_Access);
          end if;
          if Body_Set_Collision_Priority /= null then
-            Registry.Add_Virtual (Class, "_body_set_collision_priority",
-              Body_Set_Collision_Priority_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_set_collision_priority", Body_Set_Collision_Priority_Thunk'Unrestricted_Access);
          end if;
          if Body_Get_Collision_Priority /= null then
-            Registry.Add_Virtual (Class, "_body_get_collision_priority",
-              Body_Get_Collision_Priority_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_get_collision_priority", Body_Get_Collision_Priority_Thunk'Unrestricted_Access);
          end if;
          if Body_Set_Param /= null then
-            Registry.Add_Virtual (Class, "_body_set_param", Body_Set_Param_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_set_param", Body_Set_Param_Thunk'Unrestricted_Access);
          end if;
          if Body_Get_Param /= null then
-            Registry.Add_Virtual (Class, "_body_get_param", Body_Get_Param_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_get_param", Body_Get_Param_Thunk'Unrestricted_Access);
          end if;
          if Body_Reset_Mass_Properties /= null then
-            Registry.Add_Virtual (Class, "_body_reset_mass_properties",
-              Body_Reset_Mass_Properties_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_reset_mass_properties", Body_Reset_Mass_Properties_Thunk'Unrestricted_Access);
          end if;
          if Body_Set_State /= null then
-            Registry.Add_Virtual (Class, "_body_set_state", Body_Set_State_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_set_state", Body_Set_State_Thunk'Unrestricted_Access);
          end if;
          if Body_Get_State /= null then
-            Registry.Add_Virtual (Class, "_body_get_state", Body_Get_State_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_get_state", Body_Get_State_Thunk'Unrestricted_Access);
          end if;
          if Body_Apply_Central_Impulse /= null then
-            Registry.Add_Virtual (Class, "_body_apply_central_impulse",
-              Body_Apply_Central_Impulse_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_apply_central_impulse", Body_Apply_Central_Impulse_Thunk'Unrestricted_Access);
          end if;
          if Body_Apply_Torque_Impulse /= null then
-            Registry.Add_Virtual (Class, "_body_apply_torque_impulse",
-              Body_Apply_Torque_Impulse_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_apply_torque_impulse", Body_Apply_Torque_Impulse_Thunk'Unrestricted_Access);
          end if;
          if Body_Apply_Impulse /= null then
-            Registry.Add_Virtual (Class, "_body_apply_impulse", Body_Apply_Impulse_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_apply_impulse", Body_Apply_Impulse_Thunk'Unrestricted_Access);
          end if;
          if Body_Apply_Central_Force /= null then
-            Registry.Add_Virtual (Class, "_body_apply_central_force",
-              Body_Apply_Central_Force_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_apply_central_force", Body_Apply_Central_Force_Thunk'Unrestricted_Access);
          end if;
          if Body_Apply_Force /= null then
-            Registry.Add_Virtual (Class, "_body_apply_force", Body_Apply_Force_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_apply_force", Body_Apply_Force_Thunk'Unrestricted_Access);
          end if;
          if Body_Apply_Torque /= null then
-            Registry.Add_Virtual (Class, "_body_apply_torque", Body_Apply_Torque_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_apply_torque", Body_Apply_Torque_Thunk'Unrestricted_Access);
          end if;
          if Body_Add_Constant_Central_Force /= null then
-            Registry.Add_Virtual (Class, "_body_add_constant_central_force",
+            Shared.Add_Virtual ("_body_add_constant_central_force",
               Body_Add_Constant_Central_Force_Thunk'Unrestricted_Access);
          end if;
          if Body_Add_Constant_Force /= null then
-            Registry.Add_Virtual (Class, "_body_add_constant_force", Body_Add_Constant_Force_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_add_constant_force", Body_Add_Constant_Force_Thunk'Unrestricted_Access);
          end if;
          if Body_Add_Constant_Torque /= null then
-            Registry.Add_Virtual (Class, "_body_add_constant_torque",
-              Body_Add_Constant_Torque_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_add_constant_torque", Body_Add_Constant_Torque_Thunk'Unrestricted_Access);
          end if;
          if Body_Set_Constant_Force /= null then
-            Registry.Add_Virtual (Class, "_body_set_constant_force", Body_Set_Constant_Force_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_set_constant_force", Body_Set_Constant_Force_Thunk'Unrestricted_Access);
          end if;
          if Body_Get_Constant_Force /= null then
-            Registry.Add_Virtual (Class, "_body_get_constant_force", Body_Get_Constant_Force_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_get_constant_force", Body_Get_Constant_Force_Thunk'Unrestricted_Access);
          end if;
          if Body_Set_Constant_Torque /= null then
-            Registry.Add_Virtual (Class, "_body_set_constant_torque",
-              Body_Set_Constant_Torque_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_set_constant_torque", Body_Set_Constant_Torque_Thunk'Unrestricted_Access);
          end if;
          if Body_Get_Constant_Torque /= null then
-            Registry.Add_Virtual (Class, "_body_get_constant_torque",
-              Body_Get_Constant_Torque_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_get_constant_torque", Body_Get_Constant_Torque_Thunk'Unrestricted_Access);
          end if;
          if Body_Set_Axis_Velocity /= null then
-            Registry.Add_Virtual (Class, "_body_set_axis_velocity", Body_Set_Axis_Velocity_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_set_axis_velocity", Body_Set_Axis_Velocity_Thunk'Unrestricted_Access);
          end if;
          if Body_Add_Collision_Exception /= null then
-            Registry.Add_Virtual (Class, "_body_add_collision_exception",
+            Shared.Add_Virtual ("_body_add_collision_exception",
               Body_Add_Collision_Exception_Thunk'Unrestricted_Access);
          end if;
          if Body_Remove_Collision_Exception /= null then
-            Registry.Add_Virtual (Class, "_body_remove_collision_exception",
+            Shared.Add_Virtual ("_body_remove_collision_exception",
               Body_Remove_Collision_Exception_Thunk'Unrestricted_Access);
          end if;
          if Body_Get_Collision_Exceptions /= null then
-            Registry.Add_Virtual (Class, "_body_get_collision_exceptions",
+            Shared.Add_Virtual ("_body_get_collision_exceptions",
               Body_Get_Collision_Exceptions_Thunk'Unrestricted_Access);
          end if;
          if Body_Set_Max_Contacts_Reported /= null then
-            Registry.Add_Virtual (Class, "_body_set_max_contacts_reported",
+            Shared.Add_Virtual ("_body_set_max_contacts_reported",
               Body_Set_Max_Contacts_Reported_Thunk'Unrestricted_Access);
          end if;
          if Body_Get_Max_Contacts_Reported /= null then
-            Registry.Add_Virtual (Class, "_body_get_max_contacts_reported",
+            Shared.Add_Virtual ("_body_get_max_contacts_reported",
               Body_Get_Max_Contacts_Reported_Thunk'Unrestricted_Access);
          end if;
          if Body_Set_Contacts_Reported_Depth_Threshold /= null then
-            Registry.Add_Virtual (Class, "_body_set_contacts_reported_depth_threshold",
+            Shared.Add_Virtual ("_body_set_contacts_reported_depth_threshold",
               Body_Set_Contacts_Reported_Depth_Threshold_Thunk'Unrestricted_Access);
          end if;
          if Body_Get_Contacts_Reported_Depth_Threshold /= null then
-            Registry.Add_Virtual (Class, "_body_get_contacts_reported_depth_threshold",
+            Shared.Add_Virtual ("_body_get_contacts_reported_depth_threshold",
               Body_Get_Contacts_Reported_Depth_Threshold_Thunk'Unrestricted_Access);
          end if;
          if Body_Set_Omit_Force_Integration /= null then
-            Registry.Add_Virtual (Class, "_body_set_omit_force_integration",
+            Shared.Add_Virtual ("_body_set_omit_force_integration",
               Body_Set_Omit_Force_Integration_Thunk'Unrestricted_Access);
          end if;
          if Body_Is_Omitting_Force_Integration /= null then
-            Registry.Add_Virtual (Class, "_body_is_omitting_force_integration",
+            Shared.Add_Virtual ("_body_is_omitting_force_integration",
               Body_Is_Omitting_Force_Integration_Thunk'Unrestricted_Access);
          end if;
          if Body_Set_State_Sync_Callback /= null then
-            Registry.Add_Virtual (Class, "_body_set_state_sync_callback",
+            Shared.Add_Virtual ("_body_set_state_sync_callback",
               Body_Set_State_Sync_Callback_Thunk'Unrestricted_Access);
          end if;
          if Body_Set_Force_Integration_Callback /= null then
-            Registry.Add_Virtual (Class, "_body_set_force_integration_callback",
+            Shared.Add_Virtual ("_body_set_force_integration_callback",
               Body_Set_Force_Integration_Callback_Thunk'Unrestricted_Access);
          end if;
          if Body_Collide_Shape /= null then
-            Registry.Add_Virtual (Class, "_body_collide_shape", Body_Collide_Shape_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_collide_shape", Body_Collide_Shape_Thunk'Unrestricted_Access);
          end if;
          if Body_Set_Pickable /= null then
-            Registry.Add_Virtual (Class, "_body_set_pickable", Body_Set_Pickable_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_set_pickable", Body_Set_Pickable_Thunk'Unrestricted_Access);
          end if;
          if Body_Get_Direct_State /= null then
-            Registry.Add_Virtual (Class, "_body_get_direct_state", Body_Get_Direct_State_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_get_direct_state", Body_Get_Direct_State_Thunk'Unrestricted_Access);
          end if;
          if Body_Test_Motion /= null then
-            Registry.Add_Virtual (Class, "_body_test_motion", Body_Test_Motion_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_body_test_motion", Body_Test_Motion_Thunk'Unrestricted_Access);
          end if;
          if Joint_Create /= null then
-            Registry.Add_Virtual (Class, "_joint_create", Joint_Create_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_joint_create", Joint_Create_Thunk'Unrestricted_Access);
          end if;
          if Joint_Clear /= null then
-            Registry.Add_Virtual (Class, "_joint_clear", Joint_Clear_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_joint_clear", Joint_Clear_Thunk'Unrestricted_Access);
          end if;
          if Joint_Set_Param /= null then
-            Registry.Add_Virtual (Class, "_joint_set_param", Joint_Set_Param_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_joint_set_param", Joint_Set_Param_Thunk'Unrestricted_Access);
          end if;
          if Joint_Get_Param /= null then
-            Registry.Add_Virtual (Class, "_joint_get_param", Joint_Get_Param_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_joint_get_param", Joint_Get_Param_Thunk'Unrestricted_Access);
          end if;
          if Joint_Disable_Collisions_Between_Bodies /= null then
-            Registry.Add_Virtual (Class, "_joint_disable_collisions_between_bodies",
+            Shared.Add_Virtual ("_joint_disable_collisions_between_bodies",
               Joint_Disable_Collisions_Between_Bodies_Thunk'Unrestricted_Access);
          end if;
          if Joint_Is_Disabled_Collisions_Between_Bodies /= null then
-            Registry.Add_Virtual (Class, "_joint_is_disabled_collisions_between_bodies",
+            Shared.Add_Virtual ("_joint_is_disabled_collisions_between_bodies",
               Joint_Is_Disabled_Collisions_Between_Bodies_Thunk'Unrestricted_Access);
          end if;
          if Joint_Make_Pin /= null then
-            Registry.Add_Virtual (Class, "_joint_make_pin", Joint_Make_Pin_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_joint_make_pin", Joint_Make_Pin_Thunk'Unrestricted_Access);
          end if;
          if Joint_Make_Groove /= null then
-            Registry.Add_Virtual (Class, "_joint_make_groove", Joint_Make_Groove_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_joint_make_groove", Joint_Make_Groove_Thunk'Unrestricted_Access);
          end if;
          if Joint_Make_Damped_Spring /= null then
-            Registry.Add_Virtual (Class, "_joint_make_damped_spring",
-              Joint_Make_Damped_Spring_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_joint_make_damped_spring", Joint_Make_Damped_Spring_Thunk'Unrestricted_Access);
          end if;
          if Pin_Joint_Set_Flag /= null then
-            Registry.Add_Virtual (Class, "_pin_joint_set_flag", Pin_Joint_Set_Flag_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_pin_joint_set_flag", Pin_Joint_Set_Flag_Thunk'Unrestricted_Access);
          end if;
          if Pin_Joint_Get_Flag /= null then
-            Registry.Add_Virtual (Class, "_pin_joint_get_flag", Pin_Joint_Get_Flag_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_pin_joint_get_flag", Pin_Joint_Get_Flag_Thunk'Unrestricted_Access);
          end if;
          if Pin_Joint_Set_Param /= null then
-            Registry.Add_Virtual (Class, "_pin_joint_set_param", Pin_Joint_Set_Param_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_pin_joint_set_param", Pin_Joint_Set_Param_Thunk'Unrestricted_Access);
          end if;
          if Pin_Joint_Get_Param /= null then
-            Registry.Add_Virtual (Class, "_pin_joint_get_param", Pin_Joint_Get_Param_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_pin_joint_get_param", Pin_Joint_Get_Param_Thunk'Unrestricted_Access);
          end if;
          if Damped_Spring_Joint_Set_Param /= null then
-            Registry.Add_Virtual (Class, "_damped_spring_joint_set_param",
+            Shared.Add_Virtual ("_damped_spring_joint_set_param",
               Damped_Spring_Joint_Set_Param_Thunk'Unrestricted_Access);
          end if;
          if Damped_Spring_Joint_Get_Param /= null then
-            Registry.Add_Virtual (Class, "_damped_spring_joint_get_param",
+            Shared.Add_Virtual ("_damped_spring_joint_get_param",
               Damped_Spring_Joint_Get_Param_Thunk'Unrestricted_Access);
          end if;
          if Joint_Get_Type /= null then
-            Registry.Add_Virtual (Class, "_joint_get_type", Joint_Get_Type_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_joint_get_type", Joint_Get_Type_Thunk'Unrestricted_Access);
          end if;
          if Free_Rid /= null then
-            Registry.Add_Virtual (Class, "_free_rid", Free_Rid_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_free_rid", Free_Rid_Thunk'Unrestricted_Access);
          end if;
          if Set_Active /= null then
-            Registry.Add_Virtual (Class, "_set_active", Set_Active_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_set_active", Set_Active_Thunk'Unrestricted_Access);
          end if;
          if Init /= null then
-            Registry.Add_Virtual (Class, "_init", Init_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_init", Init_Thunk'Unrestricted_Access);
          end if;
          if Step /= null then
-            Registry.Add_Virtual (Class, "_step", Step_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_step", Step_Thunk'Unrestricted_Access);
          end if;
          if Sync /= null then
-            Registry.Add_Virtual (Class, "_sync", Sync_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_sync", Sync_Thunk'Unrestricted_Access);
          end if;
          if Flush_Queries /= null then
-            Registry.Add_Virtual (Class, "_flush_queries", Flush_Queries_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_flush_queries", Flush_Queries_Thunk'Unrestricted_Access);
          end if;
          if End_Sync /= null then
-            Registry.Add_Virtual (Class, "_end_sync", End_Sync_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_end_sync", End_Sync_Thunk'Unrestricted_Access);
          end if;
          if Finish /= null then
-            Registry.Add_Virtual (Class, "_finish", Finish_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_finish", Finish_Thunk'Unrestricted_Access);
          end if;
          if Is_Flushing_Queries /= null then
-            Registry.Add_Virtual (Class, "_is_flushing_queries", Is_Flushing_Queries_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_is_flushing_queries", Is_Flushing_Queries_Thunk'Unrestricted_Access);
          end if;
          if Get_Process_Info /= null then
-            Registry.Add_Virtual (Class, "_get_process_info", Get_Process_Info_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_get_process_info", Get_Process_Info_Thunk'Unrestricted_Access);
          end if;
-         if Notification /= null then
-            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
-         end if;
-         Registry.Register (Class);
-         Run_Queued;
+         Shared.Finish_Class;
       end Register;
-
-      procedure Add_Signal
-        (Signal    : Standard.String;
-         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
-      begin
-         Registry.Add_Signal (Class, Signal, Arguments);
-      end Add_Signal;
-
-      type Method_Handler is new Godot.Callables.Handler with record
-         Object : System.Address;
-         Run    : Method;
-      end record;
-
-      overriding procedure Call
-        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
-
-      overriding procedure Call
-        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
-      is
-         pragma Unreferenced (Result);
-         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
-      begin
-         if System."=" (Instance, System.Null_Address) then
-            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
-         end if;
-         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
-      end Call;
-
-      type Procedure_Binding is new Registry.Method_Binding with record
-         Call : Method;
-      end record;
-
-      overriding procedure Invoke
-        (Self      : Procedure_Binding;
-         Instance  : System.Address;
-         Arguments : Godot.Variant_Array;
-         Result    : in out Godot.Variant);
-
-      overriding procedure Invoke
-        (Self      : Procedure_Binding;
-         Instance  : System.Address;
-         Arguments : Godot.Variant_Array;
-         Result    : in out Godot.Variant)
-      is
-         pragma Unreferenced (Result);
-      begin
-         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
-      end Invoke;
-
-      type Function_Binding is new Registry.Method_Binding with record
-         Call : Function_Method;
-      end record;
-
-      overriding procedure Invoke
-        (Self      : Function_Binding;
-         Instance  : System.Address;
-         Arguments : Godot.Variant_Array;
-         Result    : in out Godot.Variant);
-
-      overriding procedure Invoke
-        (Self      : Function_Binding;
-         Instance  : System.Address;
-         Arguments : Godot.Variant_Array;
-         Result    : in out Godot.Variant) is
-      begin
-         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
-      end Invoke;
-
-      type Getter_Binding is new Registry.Method_Binding with record
-         Get : Getter;
-      end record;
-
-      overriding procedure Invoke
-        (Self      : Getter_Binding;
-         Instance  : System.Address;
-         Arguments : Godot.Variant_Array;
-         Result    : in out Godot.Variant);
-
-      overriding procedure Invoke
-        (Self      : Getter_Binding;
-         Instance  : System.Address;
-         Arguments : Godot.Variant_Array;
-         Result    : in out Godot.Variant)
-      is
-         pragma Unreferenced (Arguments);
-      begin
-         Result := Self.Get (Conversions.To_Pointer (Instance).all);
-      end Invoke;
-
-      type Setter_Binding is new Registry.Method_Binding with record
-         Set : Setter;
-      end record;
-
-      overriding procedure Invoke
-        (Self      : Setter_Binding;
-         Instance  : System.Address;
-         Arguments : Godot.Variant_Array;
-         Result    : in out Godot.Variant);
-
-      overriding procedure Invoke
-        (Self      : Setter_Binding;
-         Instance  : System.Address;
-         Arguments : Godot.Variant_Array;
-         Result    : in out Godot.Variant)
-      is
-         pragma Unreferenced (Result);
-      begin
-         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
-      end Invoke;
-
-      procedure Add_Method
-        (Method_Name : Standard.String;
-         Call        : not null Method;
-         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
-         Defaults    : Godot.Variant_Array := Godot.NO_VARIANTS) is
-      begin
-         Registry.Add_Method
-           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
-            Result => Godot.TYPE_NIL, Defaults => Defaults);
-      end Add_Method;
-
-      procedure Add_Method
-        (Method_Name : Standard.String;
-         Call        : not null Function_Method;
-         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
-         Result      : Godot.Variant_Type := Godot.TYPE_NIL;
-         Defaults    : Godot.Variant_Array := Godot.NO_VARIANTS) is
-      begin
-         Registry.Add_Method
-           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True,
-            Result => Result, Defaults => Defaults);
-      end Add_Method;
-
-      procedure Add_Static_Method
-        (Method_Name : Standard.String;
-         Call        : not null Godot.Callables.Procedure_Access;
-         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
-         Defaults    : Godot.Variant_Array := Godot.NO_VARIANTS) is
-      begin
-         Registry.Add_Static_Method (Class, Method_Name, Call, Arguments, Defaults);
-      end Add_Static_Method;
-
-      procedure Add_Static_Method
-        (Method_Name : Standard.String;
-         Call        : not null Godot.Callables.Function_Access;
-         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
-         Result      : Godot.Variant_Type := Godot.TYPE_NIL;
-         Defaults    : Godot.Variant_Array := Godot.NO_VARIANTS) is
-      begin
-         Registry.Add_Static_Method (Class, Method_Name, Call, Arguments, Result, Defaults);
-      end Add_Static_Method;
-
-      procedure Add_Property
-        (Property    : Standard.String;
-         Kind        : Godot.Variant_Type;
-         Get         : not null Getter;
-         Set         : Setter := null;
-         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
-         Hint_String : Standard.String := "";
-         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
-      begin
-         Registry.Add_Method
-           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
-            Returns => True, Result => Kind);
-         if Set /= null then
-            Registry.Add_Method
-              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
-               Returns => False, Result => Godot.TYPE_NIL);
-         end if;
-         Registry.Add_Property
-           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
-            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
-            "get_" & Property);
-      end Add_Property;
-
-      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
-        (Godot.Callables.To_Callable
-           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
-
-      function Get (Item : Godot.Wrapper'Class) return access Extended is
-        (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
-
-      package body Property is
-
-         type Pointer_1 is access all Value;
-
-         function Get_Thunk (Self : Extended) return Godot.Variant is (To_Variant (Get (Self)));
-
-         procedure Set_Thunk (Self : in out Extended; Item : Godot.Variant) is
-         begin
-            Set (Self, From_Variant (Item));
-         end Set_Thunk;
-
-         procedure Add_To_Class is
-         begin
-            Add_Property
-              (Property_Name, Kind_Of (Pointer_1'(null)), Get_Thunk'Unrestricted_Access,
-               Set_Thunk'Unrestricted_Access, Hint, Hint_String, Usage);
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Property;
-
-      package body Read_Only_Property is
-
-         type Pointer_1 is access all Value;
-
-         function Get_Thunk (Self : Extended) return Godot.Variant is (To_Variant (Get (Self)));
-
-         procedure Add_To_Class is
-         begin
-            Add_Property
-              (Property_Name, Kind_Of (Pointer_1'(null)), Get_Thunk'Unrestricted_Access,
-               null, Hint, Hint_String, Usage);
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Read_Only_Property;
-
-      package body Function_0 is
-
-         type Pointer_0 is access all Result_Type;
-
-         procedure Thunk
-           (Self : in out Extended; Arguments : Godot.Variant_Array; Value : in out Godot.Variant) is
-            pragma Unreferenced (Arguments);
-         begin
-            Value := To_Variant (Result_Type'(Call (Self)));
-         end Thunk;
-
-         procedure Add_To_Class is
-         begin
-            Add_Method (Method_Name, Thunk'Unrestricted_Access, Godot.Signals.NO_ARGUMENTS,
-              Result => Kind_Of (Pointer_0'(null)));
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Function_0;
-
-      package body Function_1 is
-
-         type Pointer_1 is access all Argument_1;
-         type Pointer_0 is access all Result_Type;
-
-         procedure Thunk
-           (Self : in out Extended; Arguments : Godot.Variant_Array; Value : in out Godot.Variant) is
-         begin
-            Value := To_Variant (Result_Type'(Call (Self, From_Variant (Arguments (Arguments'First + 0)))));
-         end Thunk;
-
-         procedure Add_To_Class is
-         begin
-            Add_Method (Method_Name, Thunk'Unrestricted_Access, [(+Name_1, Kind_Of (Pointer_1'(null)))],
-              Result => Kind_Of (Pointer_0'(null)));
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Function_1;
-
-      package body Function_2 is
-
-         type Pointer_1 is access all Argument_1;
-         type Pointer_2 is access all Argument_2;
-         type Pointer_0 is access all Result_Type;
-
-         procedure Thunk
-           (Self : in out Extended; Arguments : Godot.Variant_Array; Value : in out Godot.Variant) is
-         begin
-            Value := To_Variant (Result_Type'(Call (Self, From_Variant (Arguments (Arguments'First + 0)),
-              From_Variant (Arguments (Arguments'First + 1)))));
-         end Thunk;
-
-         procedure Add_To_Class is
-         begin
-            Add_Method (Method_Name, Thunk'Unrestricted_Access, [(+Name_1, Kind_Of (Pointer_1'(null))), (+Name_2,
-              Kind_Of (Pointer_2'(null)))], Result => Kind_Of (Pointer_0'(null)));
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Function_2;
-
-      package body Function_3 is
-
-         type Pointer_1 is access all Argument_1;
-         type Pointer_2 is access all Argument_2;
-         type Pointer_3 is access all Argument_3;
-         type Pointer_0 is access all Result_Type;
-
-         procedure Thunk
-           (Self : in out Extended; Arguments : Godot.Variant_Array; Value : in out Godot.Variant) is
-         begin
-            Value := To_Variant (Result_Type'(Call (Self, From_Variant (Arguments (Arguments'First + 0)),
-              From_Variant (Arguments (Arguments'First + 1)), From_Variant (Arguments (Arguments'First + 2)))));
-         end Thunk;
-
-         procedure Add_To_Class is
-         begin
-            Add_Method (Method_Name, Thunk'Unrestricted_Access, [(+Name_1, Kind_Of (Pointer_1'(null))), (+Name_2,
-              Kind_Of (Pointer_2'(null))), (+Name_3, Kind_Of (Pointer_3'(null)))],
-              Result => Kind_Of (Pointer_0'(null)));
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Function_3;
-
-      package body Function_4 is
-
-         type Pointer_1 is access all Argument_1;
-         type Pointer_2 is access all Argument_2;
-         type Pointer_3 is access all Argument_3;
-         type Pointer_4 is access all Argument_4;
-         type Pointer_0 is access all Result_Type;
-
-         procedure Thunk
-           (Self : in out Extended; Arguments : Godot.Variant_Array; Value : in out Godot.Variant) is
-         begin
-            Value := To_Variant (Result_Type'(Call (Self, From_Variant (Arguments (Arguments'First + 0)),
-              From_Variant (Arguments (Arguments'First + 1)), From_Variant (Arguments (Arguments'First + 2)),
-              From_Variant (Arguments (Arguments'First + 3)))));
-         end Thunk;
-
-         procedure Add_To_Class is
-         begin
-            Add_Method (Method_Name, Thunk'Unrestricted_Access, [(+Name_1, Kind_Of (Pointer_1'(null))), (+Name_2,
-              Kind_Of (Pointer_2'(null))), (+Name_3, Kind_Of (Pointer_3'(null))), (+Name_4,
-              Kind_Of (Pointer_4'(null)))], Result => Kind_Of (Pointer_0'(null)));
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Function_4;
-
-      package body Procedure_0 is
-
-         procedure Thunk (Self : in out Extended; Arguments : Godot.Variant_Array) is
-            pragma Unreferenced (Arguments);
-         begin
-            Call (Self);
-         end Thunk;
-
-         procedure Add_To_Class is
-         begin
-            Add_Method (Method_Name, Thunk'Unrestricted_Access, Godot.Signals.NO_ARGUMENTS);
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Procedure_0;
-
-      package body Procedure_1 is
-
-         type Pointer_1 is access all Argument_1;
-
-         procedure Thunk (Self : in out Extended; Arguments : Godot.Variant_Array) is
-         begin
-            Call (Self, From_Variant (Arguments (Arguments'First + 0)));
-         end Thunk;
-
-         procedure Add_To_Class is
-         begin
-            Add_Method (Method_Name, Thunk'Unrestricted_Access, [(+Name_1, Kind_Of (Pointer_1'(null)))]);
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Procedure_1;
-
-      package body Procedure_2 is
-
-         type Pointer_1 is access all Argument_1;
-         type Pointer_2 is access all Argument_2;
-
-         procedure Thunk (Self : in out Extended; Arguments : Godot.Variant_Array) is
-         begin
-            Call (Self, From_Variant (Arguments (Arguments'First + 0)), From_Variant (Arguments (Arguments'First + 1)));
-         end Thunk;
-
-         procedure Add_To_Class is
-         begin
-            Add_Method (Method_Name, Thunk'Unrestricted_Access, [(+Name_1, Kind_Of (Pointer_1'(null))), (+Name_2,
-              Kind_Of (Pointer_2'(null)))]);
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Procedure_2;
-
-      package body Procedure_3 is
-
-         type Pointer_1 is access all Argument_1;
-         type Pointer_2 is access all Argument_2;
-         type Pointer_3 is access all Argument_3;
-
-         procedure Thunk (Self : in out Extended; Arguments : Godot.Variant_Array) is
-         begin
-            Call (Self, From_Variant (Arguments (Arguments'First + 0)), From_Variant (Arguments (Arguments'First + 1)),
-              From_Variant (Arguments (Arguments'First + 2)));
-         end Thunk;
-
-         procedure Add_To_Class is
-         begin
-            Add_Method (Method_Name, Thunk'Unrestricted_Access, [(+Name_1, Kind_Of (Pointer_1'(null))), (+Name_2,
-              Kind_Of (Pointer_2'(null))), (+Name_3, Kind_Of (Pointer_3'(null)))]);
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Procedure_3;
-
-      package body Procedure_4 is
-
-         type Pointer_1 is access all Argument_1;
-         type Pointer_2 is access all Argument_2;
-         type Pointer_3 is access all Argument_3;
-         type Pointer_4 is access all Argument_4;
-
-         procedure Thunk (Self : in out Extended; Arguments : Godot.Variant_Array) is
-         begin
-            Call (Self, From_Variant (Arguments (Arguments'First + 0)), From_Variant (Arguments (Arguments'First + 1)),
-              From_Variant (Arguments (Arguments'First + 2)), From_Variant (Arguments (Arguments'First + 3)));
-         end Thunk;
-
-         procedure Add_To_Class is
-         begin
-            Add_Method (Method_Name, Thunk'Unrestricted_Access, [(+Name_1, Kind_Of (Pointer_1'(null))), (+Name_2,
-              Kind_Of (Pointer_2'(null))), (+Name_3, Kind_Of (Pointer_3'(null))), (+Name_4,
-              Kind_Of (Pointer_4'(null)))]);
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Procedure_4;
-
-      package body Signal_0 is
-
-         procedure Emit (Self : Extended) is
-         begin
-            Self.Emit_Signal (Godot.StringName'(Godot."+" (Signal_Name)));
-         end Emit;
-
-         procedure Add_To_Class is
-         begin
-            Add_Signal (Signal_Name, Godot.Signals.NO_ARGUMENTS);
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Signal_0;
-
-      package body Signal_1 is
-
-         type Pointer_1 is access all Argument_1;
-
-         procedure Emit (Self : Extended; Item_1 : Argument_1) is
-         begin
-            Self.Emit_Signal (Godot.StringName'(Godot."+" (Signal_Name)), [To_Variant (Item_1)]);
-         end Emit;
-
-         procedure Add_To_Class is
-         begin
-            Add_Signal (Signal_Name, [(+Name_1, Kind_Of (Pointer_1'(null)))]);
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Signal_1;
-
-      package body Signal_2 is
-
-         type Pointer_1 is access all Argument_1;
-         type Pointer_2 is access all Argument_2;
-
-         procedure Emit (Self : Extended; Item_1 : Argument_1; Item_2 : Argument_2) is
-         begin
-            Self.Emit_Signal (Godot.StringName'(Godot."+" (Signal_Name)), [To_Variant (Item_1), To_Variant (Item_2)]);
-         end Emit;
-
-         procedure Add_To_Class is
-         begin
-            Add_Signal (Signal_Name, [(+Name_1, Kind_Of (Pointer_1'(null))), (+Name_2, Kind_Of (Pointer_2'(null)))]);
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Signal_2;
-
-      package body Signal_3 is
-
-         type Pointer_1 is access all Argument_1;
-         type Pointer_2 is access all Argument_2;
-         type Pointer_3 is access all Argument_3;
-
-         procedure Emit (Self : Extended; Item_1 : Argument_1; Item_2 : Argument_2; Item_3 : Argument_3) is
-         begin
-            Self.Emit_Signal (Godot.StringName'(Godot."+" (Signal_Name)), [To_Variant (Item_1), To_Variant (Item_2),
-              To_Variant (Item_3)]);
-         end Emit;
-
-         procedure Add_To_Class is
-         begin
-            Add_Signal (Signal_Name, [(+Name_1, Kind_Of (Pointer_1'(null))), (+Name_2, Kind_Of (Pointer_2'(null))),
-              (+Name_3, Kind_Of (Pointer_3'(null)))]);
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Signal_3;
-
-      package body Signal_4 is
-
-         type Pointer_1 is access all Argument_1;
-         type Pointer_2 is access all Argument_2;
-         type Pointer_3 is access all Argument_3;
-         type Pointer_4 is access all Argument_4;
-
-         procedure Emit
-           (Self : Extended; Item_1 : Argument_1; Item_2 : Argument_2; Item_3 : Argument_3; Item_4 : Argument_4) is
-         begin
-            Self.Emit_Signal (Godot.StringName'(Godot."+" (Signal_Name)), [To_Variant (Item_1), To_Variant (Item_2),
-              To_Variant (Item_3), To_Variant (Item_4)]);
-         end Emit;
-
-         procedure Add_To_Class is
-         begin
-            Add_Signal (Signal_Name, [(+Name_1, Kind_Of (Pointer_1'(null))), (+Name_2, Kind_Of (Pointer_2'(null))),
-              (+Name_3, Kind_Of (Pointer_3'(null))), (+Name_4, Kind_Of (Pointer_4'(null)))]);
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Signal_4;
 
    end Extension;
 

@@ -4,9 +4,6 @@
 with Godot.Image;
 with Godot.Runtime;
 with Godot.Virtuals;
-with Ada.Unchecked_Deallocation;
-with System.Address_To_Access_Conversions;
-with Godot.Registry;
 with Godot.Virtuals.TextServerExtension;
 
 package body Godot.TextServerAdvanced is
@@ -30,67 +27,6 @@ package body Godot.TextServerAdvanced is
    end Create;
 
    package body Extension is
-
-      package Conversions is new System.Address_To_Access_Conversions (Extended);
-      procedure Deallocate is new Ada.Unchecked_Deallocation (Extended, Conversions.Object_Pointer);
-
-      Class : Registry.Class_Access;
-
-      --  The typed generics' registrations, run by Register; or at once, for one instantiated after it.
-      type Registration is access procedure;
-      type Queued;
-      type Queued_Access is access Queued;
-      type Queued is record
-         Run  : Registration;
-         Next : Queued_Access;
-      end record;
-      First_Queued, Last_Queued : Queued_Access;
-
-      procedure Enqueue (Run : Registration) is
-         Item : constant Queued_Access := new Queued'(Run => Run, Next => null);
-      begin
-         if Last_Queued = null then
-            First_Queued := Item;
-         else
-            Last_Queued.Next := Item;
-         end if;
-         Last_Queued := Item;
-         if Registry."/=" (Class, null) then
-            Run.all;
-         end if;
-      end Enqueue;
-
-      procedure Run_Queued is
-         Item : Queued_Access := First_Queued;
-      begin
-         while Item /= null loop
-            Item.Run.all;
-            Item := Item.Next;
-         end loop;
-      end Run_Queued;
-
-      function New_Instance (Object : System.Address) return System.Address is
-         Instance : constant Conversions.Object_Pointer := new Extended;
-      begin
-         Godot.Wrapper (Instance.all).Handle := Object;
-         return Conversions.To_Address (Instance);
-      end New_Instance;
-
-      pragma Warnings (Off, "*is not modified, could be declared constant");
-      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
-      pragma Warnings (On, "*is not modified, could be declared constant");
-
-      procedure Notify (Instance : System.Address; What : Integer) is
-      begin
-         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
-      end Notify;
-
-      procedure Free_Instance (Instance : System.Address) is
-         Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
-      begin
-         Godot.Wrapper (Pointer.all).Handle := System.Null_Address;
-         Deallocate (Pointer);
-      end Free_Instance;
 
       pragma Warnings (Off, "*is not modified, could be declared constant");
       Has_Feature_Callback :
@@ -2263,1419 +2199,832 @@ package body Godot.TextServerAdvanced is
 
       procedure Register is
       begin
-         Class := Registry.New_Class (Name, "TextServerAdvanced", New_Instance'Unrestricted_Access,
-           Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         Shared.Start_Class;
          if Has_Feature /= null then
-            Registry.Add_Virtual (Class, "_has_feature", Has_Feature_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_has_feature", Has_Feature_Thunk'Unrestricted_Access);
          end if;
          if Get_Name /= null then
-            Registry.Add_Virtual (Class, "_get_name", Get_Name_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_get_name", Get_Name_Thunk'Unrestricted_Access);
          end if;
          if Get_Short_Name /= null then
-            Registry.Add_Virtual (Class, "_get_short_name", Get_Short_Name_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_get_short_name", Get_Short_Name_Thunk'Unrestricted_Access);
          end if;
          if Get_Features /= null then
-            Registry.Add_Virtual (Class, "_get_features", Get_Features_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_get_features", Get_Features_Thunk'Unrestricted_Access);
          end if;
          if Free_Rid /= null then
-            Registry.Add_Virtual (Class, "_free_rid", Free_Rid_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_free_rid", Free_Rid_Thunk'Unrestricted_Access);
          end if;
          if Has /= null then
-            Registry.Add_Virtual (Class, "_has", Has_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_has", Has_Thunk'Unrestricted_Access);
          end if;
          if Load_Support_Data /= null then
-            Registry.Add_Virtual (Class, "_load_support_data", Load_Support_Data_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_load_support_data", Load_Support_Data_Thunk'Unrestricted_Access);
          end if;
          if Get_Support_Data_Filename /= null then
-            Registry.Add_Virtual (Class, "_get_support_data_filename",
-              Get_Support_Data_Filename_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_get_support_data_filename", Get_Support_Data_Filename_Thunk'Unrestricted_Access);
          end if;
          if Get_Support_Data_Info /= null then
-            Registry.Add_Virtual (Class, "_get_support_data_info", Get_Support_Data_Info_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_get_support_data_info", Get_Support_Data_Info_Thunk'Unrestricted_Access);
          end if;
          if Save_Support_Data /= null then
-            Registry.Add_Virtual (Class, "_save_support_data", Save_Support_Data_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_save_support_data", Save_Support_Data_Thunk'Unrestricted_Access);
          end if;
          if Get_Support_Data /= null then
-            Registry.Add_Virtual (Class, "_get_support_data", Get_Support_Data_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_get_support_data", Get_Support_Data_Thunk'Unrestricted_Access);
          end if;
          if Is_Locale_Using_Support_Data /= null then
-            Registry.Add_Virtual (Class, "_is_locale_using_support_data",
+            Shared.Add_Virtual ("_is_locale_using_support_data",
               Is_Locale_Using_Support_Data_Thunk'Unrestricted_Access);
          end if;
          if Is_Locale_Right_To_Left /= null then
-            Registry.Add_Virtual (Class, "_is_locale_right_to_left", Is_Locale_Right_To_Left_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_is_locale_right_to_left", Is_Locale_Right_To_Left_Thunk'Unrestricted_Access);
          end if;
          if Name_To_Tag /= null then
-            Registry.Add_Virtual (Class, "_name_to_tag", Name_To_Tag_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_name_to_tag", Name_To_Tag_Thunk'Unrestricted_Access);
          end if;
          if Tag_To_Name /= null then
-            Registry.Add_Virtual (Class, "_tag_to_name", Tag_To_Name_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_tag_to_name", Tag_To_Name_Thunk'Unrestricted_Access);
          end if;
          if Create_Font /= null then
-            Registry.Add_Virtual (Class, "_create_font", Create_Font_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_create_font", Create_Font_Thunk'Unrestricted_Access);
          end if;
          if Create_Font_Linked_Variation /= null then
-            Registry.Add_Virtual (Class, "_create_font_linked_variation",
+            Shared.Add_Virtual ("_create_font_linked_variation",
               Create_Font_Linked_Variation_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Data /= null then
-            Registry.Add_Virtual (Class, "_font_set_data", Font_Set_Data_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_data", Font_Set_Data_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Data_Ptr /= null then
-            Registry.Add_Virtual (Class, "_font_set_data_ptr", Font_Set_Data_Ptr_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_data_ptr", Font_Set_Data_Ptr_Thunk'Unrestricted_Access);
          end if;
          if Font_Validate /= null then
-            Registry.Add_Virtual (Class, "_font_validate", Font_Validate_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_validate", Font_Validate_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Face_Index /= null then
-            Registry.Add_Virtual (Class, "_font_set_face_index", Font_Set_Face_Index_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_face_index", Font_Set_Face_Index_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Face_Index /= null then
-            Registry.Add_Virtual (Class, "_font_get_face_index", Font_Get_Face_Index_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_face_index", Font_Get_Face_Index_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Face_Count /= null then
-            Registry.Add_Virtual (Class, "_font_get_face_count", Font_Get_Face_Count_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_face_count", Font_Get_Face_Count_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Style /= null then
-            Registry.Add_Virtual (Class, "_font_set_style", Font_Set_Style_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_style", Font_Set_Style_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Style /= null then
-            Registry.Add_Virtual (Class, "_font_get_style", Font_Get_Style_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_style", Font_Get_Style_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Name /= null then
-            Registry.Add_Virtual (Class, "_font_set_name", Font_Set_Name_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_name", Font_Set_Name_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Name /= null then
-            Registry.Add_Virtual (Class, "_font_get_name", Font_Get_Name_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_name", Font_Get_Name_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Ot_Name_Strings /= null then
-            Registry.Add_Virtual (Class, "_font_get_ot_name_strings",
-              Font_Get_Ot_Name_Strings_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_ot_name_strings", Font_Get_Ot_Name_Strings_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Style_Name /= null then
-            Registry.Add_Virtual (Class, "_font_set_style_name", Font_Set_Style_Name_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_style_name", Font_Set_Style_Name_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Style_Name /= null then
-            Registry.Add_Virtual (Class, "_font_get_style_name", Font_Get_Style_Name_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_style_name", Font_Get_Style_Name_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Weight /= null then
-            Registry.Add_Virtual (Class, "_font_set_weight", Font_Set_Weight_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_weight", Font_Set_Weight_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Weight /= null then
-            Registry.Add_Virtual (Class, "_font_get_weight", Font_Get_Weight_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_weight", Font_Get_Weight_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Stretch /= null then
-            Registry.Add_Virtual (Class, "_font_set_stretch", Font_Set_Stretch_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_stretch", Font_Set_Stretch_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Stretch /= null then
-            Registry.Add_Virtual (Class, "_font_get_stretch", Font_Get_Stretch_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_stretch", Font_Get_Stretch_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Antialiasing /= null then
-            Registry.Add_Virtual (Class, "_font_set_antialiasing", Font_Set_Antialiasing_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_antialiasing", Font_Set_Antialiasing_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Antialiasing /= null then
-            Registry.Add_Virtual (Class, "_font_get_antialiasing", Font_Get_Antialiasing_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_antialiasing", Font_Get_Antialiasing_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Disable_Embedded_Bitmaps /= null then
-            Registry.Add_Virtual (Class, "_font_set_disable_embedded_bitmaps",
+            Shared.Add_Virtual ("_font_set_disable_embedded_bitmaps",
               Font_Set_Disable_Embedded_Bitmaps_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Disable_Embedded_Bitmaps /= null then
-            Registry.Add_Virtual (Class, "_font_get_disable_embedded_bitmaps",
+            Shared.Add_Virtual ("_font_get_disable_embedded_bitmaps",
               Font_Get_Disable_Embedded_Bitmaps_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Generate_Mipmaps /= null then
-            Registry.Add_Virtual (Class, "_font_set_generate_mipmaps",
-              Font_Set_Generate_Mipmaps_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_generate_mipmaps", Font_Set_Generate_Mipmaps_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Generate_Mipmaps /= null then
-            Registry.Add_Virtual (Class, "_font_get_generate_mipmaps",
-              Font_Get_Generate_Mipmaps_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_generate_mipmaps", Font_Get_Generate_Mipmaps_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Multichannel_Signed_Distance_Field /= null then
-            Registry.Add_Virtual (Class, "_font_set_multichannel_signed_distance_field",
+            Shared.Add_Virtual ("_font_set_multichannel_signed_distance_field",
               Font_Set_Multichannel_Signed_Distance_Field_Thunk'Unrestricted_Access);
          end if;
          if Font_Is_Multichannel_Signed_Distance_Field /= null then
-            Registry.Add_Virtual (Class, "_font_is_multichannel_signed_distance_field",
+            Shared.Add_Virtual ("_font_is_multichannel_signed_distance_field",
               Font_Is_Multichannel_Signed_Distance_Field_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Msdf_Pixel_Range /= null then
-            Registry.Add_Virtual (Class, "_font_set_msdf_pixel_range",
-              Font_Set_Msdf_Pixel_Range_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_msdf_pixel_range", Font_Set_Msdf_Pixel_Range_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Msdf_Pixel_Range /= null then
-            Registry.Add_Virtual (Class, "_font_get_msdf_pixel_range",
-              Font_Get_Msdf_Pixel_Range_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_msdf_pixel_range", Font_Get_Msdf_Pixel_Range_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Msdf_Size /= null then
-            Registry.Add_Virtual (Class, "_font_set_msdf_size", Font_Set_Msdf_Size_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_msdf_size", Font_Set_Msdf_Size_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Msdf_Size /= null then
-            Registry.Add_Virtual (Class, "_font_get_msdf_size", Font_Get_Msdf_Size_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_msdf_size", Font_Get_Msdf_Size_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Fixed_Size /= null then
-            Registry.Add_Virtual (Class, "_font_set_fixed_size", Font_Set_Fixed_Size_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_fixed_size", Font_Set_Fixed_Size_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Fixed_Size /= null then
-            Registry.Add_Virtual (Class, "_font_get_fixed_size", Font_Get_Fixed_Size_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_fixed_size", Font_Get_Fixed_Size_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Fixed_Size_Scale_Mode /= null then
-            Registry.Add_Virtual (Class, "_font_set_fixed_size_scale_mode",
+            Shared.Add_Virtual ("_font_set_fixed_size_scale_mode",
               Font_Set_Fixed_Size_Scale_Mode_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Fixed_Size_Scale_Mode /= null then
-            Registry.Add_Virtual (Class, "_font_get_fixed_size_scale_mode",
+            Shared.Add_Virtual ("_font_get_fixed_size_scale_mode",
               Font_Get_Fixed_Size_Scale_Mode_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Allow_System_Fallback /= null then
-            Registry.Add_Virtual (Class, "_font_set_allow_system_fallback",
+            Shared.Add_Virtual ("_font_set_allow_system_fallback",
               Font_Set_Allow_System_Fallback_Thunk'Unrestricted_Access);
          end if;
          if Font_Is_Allow_System_Fallback /= null then
-            Registry.Add_Virtual (Class, "_font_is_allow_system_fallback",
+            Shared.Add_Virtual ("_font_is_allow_system_fallback",
               Font_Is_Allow_System_Fallback_Thunk'Unrestricted_Access);
          end if;
          if Font_Clear_System_Fallback_Cache /= null then
-            Registry.Add_Virtual (Class, "_font_clear_system_fallback_cache",
+            Shared.Add_Virtual ("_font_clear_system_fallback_cache",
               Font_Clear_System_Fallback_Cache_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Force_Autohinter /= null then
-            Registry.Add_Virtual (Class, "_font_set_force_autohinter",
-              Font_Set_Force_Autohinter_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_force_autohinter", Font_Set_Force_Autohinter_Thunk'Unrestricted_Access);
          end if;
          if Font_Is_Force_Autohinter /= null then
-            Registry.Add_Virtual (Class, "_font_is_force_autohinter",
-              Font_Is_Force_Autohinter_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_is_force_autohinter", Font_Is_Force_Autohinter_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Modulate_Color_Glyphs /= null then
-            Registry.Add_Virtual (Class, "_font_set_modulate_color_glyphs",
+            Shared.Add_Virtual ("_font_set_modulate_color_glyphs",
               Font_Set_Modulate_Color_Glyphs_Thunk'Unrestricted_Access);
          end if;
          if Font_Is_Modulate_Color_Glyphs /= null then
-            Registry.Add_Virtual (Class, "_font_is_modulate_color_glyphs",
+            Shared.Add_Virtual ("_font_is_modulate_color_glyphs",
               Font_Is_Modulate_Color_Glyphs_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Palette_Count /= null then
-            Registry.Add_Virtual (Class, "_font_get_palette_count", Font_Get_Palette_Count_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_palette_count", Font_Get_Palette_Count_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Palette_Name /= null then
-            Registry.Add_Virtual (Class, "_font_get_palette_name", Font_Get_Palette_Name_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_palette_name", Font_Get_Palette_Name_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Palette_Colors /= null then
-            Registry.Add_Virtual (Class, "_font_get_palette_colors", Font_Get_Palette_Colors_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_palette_colors", Font_Get_Palette_Colors_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Palette_Custom_Colors /= null then
-            Registry.Add_Virtual (Class, "_font_set_palette_custom_colors",
+            Shared.Add_Virtual ("_font_set_palette_custom_colors",
               Font_Set_Palette_Custom_Colors_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Palette_Custom_Colors /= null then
-            Registry.Add_Virtual (Class, "_font_get_palette_custom_colors",
+            Shared.Add_Virtual ("_font_get_palette_custom_colors",
               Font_Get_Palette_Custom_Colors_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Used_Palette /= null then
-            Registry.Add_Virtual (Class, "_font_get_used_palette", Font_Get_Used_Palette_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_used_palette", Font_Get_Used_Palette_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Used_Palette /= null then
-            Registry.Add_Virtual (Class, "_font_set_used_palette", Font_Set_Used_Palette_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_used_palette", Font_Set_Used_Palette_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Hinting /= null then
-            Registry.Add_Virtual (Class, "_font_set_hinting", Font_Set_Hinting_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_hinting", Font_Set_Hinting_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Hinting /= null then
-            Registry.Add_Virtual (Class, "_font_get_hinting", Font_Get_Hinting_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_hinting", Font_Get_Hinting_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Subpixel_Positioning /= null then
-            Registry.Add_Virtual (Class, "_font_set_subpixel_positioning",
+            Shared.Add_Virtual ("_font_set_subpixel_positioning",
               Font_Set_Subpixel_Positioning_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Subpixel_Positioning /= null then
-            Registry.Add_Virtual (Class, "_font_get_subpixel_positioning",
+            Shared.Add_Virtual ("_font_get_subpixel_positioning",
               Font_Get_Subpixel_Positioning_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Keep_Rounding_Remainders /= null then
-            Registry.Add_Virtual (Class, "_font_set_keep_rounding_remainders",
+            Shared.Add_Virtual ("_font_set_keep_rounding_remainders",
               Font_Set_Keep_Rounding_Remainders_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Keep_Rounding_Remainders /= null then
-            Registry.Add_Virtual (Class, "_font_get_keep_rounding_remainders",
+            Shared.Add_Virtual ("_font_get_keep_rounding_remainders",
               Font_Get_Keep_Rounding_Remainders_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Embolden /= null then
-            Registry.Add_Virtual (Class, "_font_set_embolden", Font_Set_Embolden_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_embolden", Font_Set_Embolden_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Embolden /= null then
-            Registry.Add_Virtual (Class, "_font_get_embolden", Font_Get_Embolden_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_embolden", Font_Get_Embolden_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Spacing /= null then
-            Registry.Add_Virtual (Class, "_font_set_spacing", Font_Set_Spacing_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_spacing", Font_Set_Spacing_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Spacing /= null then
-            Registry.Add_Virtual (Class, "_font_get_spacing", Font_Get_Spacing_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_spacing", Font_Get_Spacing_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Baseline_Offset /= null then
-            Registry.Add_Virtual (Class, "_font_set_baseline_offset",
-              Font_Set_Baseline_Offset_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_baseline_offset", Font_Set_Baseline_Offset_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Baseline_Offset /= null then
-            Registry.Add_Virtual (Class, "_font_get_baseline_offset",
-              Font_Get_Baseline_Offset_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_baseline_offset", Font_Get_Baseline_Offset_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Transform /= null then
-            Registry.Add_Virtual (Class, "_font_set_transform", Font_Set_Transform_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_transform", Font_Set_Transform_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Transform /= null then
-            Registry.Add_Virtual (Class, "_font_get_transform", Font_Get_Transform_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_transform", Font_Get_Transform_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Variation_Coordinates /= null then
-            Registry.Add_Virtual (Class, "_font_set_variation_coordinates",
+            Shared.Add_Virtual ("_font_set_variation_coordinates",
               Font_Set_Variation_Coordinates_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Variation_Coordinates /= null then
-            Registry.Add_Virtual (Class, "_font_get_variation_coordinates",
+            Shared.Add_Virtual ("_font_get_variation_coordinates",
               Font_Get_Variation_Coordinates_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Oversampling /= null then
-            Registry.Add_Virtual (Class, "_font_set_oversampling", Font_Set_Oversampling_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_oversampling", Font_Set_Oversampling_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Oversampling /= null then
-            Registry.Add_Virtual (Class, "_font_get_oversampling", Font_Get_Oversampling_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_oversampling", Font_Get_Oversampling_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Size_Cache_List /= null then
-            Registry.Add_Virtual (Class, "_font_get_size_cache_list",
-              Font_Get_Size_Cache_List_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_size_cache_list", Font_Get_Size_Cache_List_Thunk'Unrestricted_Access);
          end if;
          if Font_Clear_Size_Cache /= null then
-            Registry.Add_Virtual (Class, "_font_clear_size_cache", Font_Clear_Size_Cache_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_clear_size_cache", Font_Clear_Size_Cache_Thunk'Unrestricted_Access);
          end if;
          if Font_Remove_Size_Cache /= null then
-            Registry.Add_Virtual (Class, "_font_remove_size_cache", Font_Remove_Size_Cache_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_remove_size_cache", Font_Remove_Size_Cache_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Size_Cache_Info /= null then
-            Registry.Add_Virtual (Class, "_font_get_size_cache_info",
-              Font_Get_Size_Cache_Info_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_size_cache_info", Font_Get_Size_Cache_Info_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Ascent /= null then
-            Registry.Add_Virtual (Class, "_font_set_ascent", Font_Set_Ascent_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_ascent", Font_Set_Ascent_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Ascent /= null then
-            Registry.Add_Virtual (Class, "_font_get_ascent", Font_Get_Ascent_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_ascent", Font_Get_Ascent_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Descent /= null then
-            Registry.Add_Virtual (Class, "_font_set_descent", Font_Set_Descent_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_descent", Font_Set_Descent_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Descent /= null then
-            Registry.Add_Virtual (Class, "_font_get_descent", Font_Get_Descent_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_descent", Font_Get_Descent_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Underline_Position /= null then
-            Registry.Add_Virtual (Class, "_font_set_underline_position",
-              Font_Set_Underline_Position_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_underline_position", Font_Set_Underline_Position_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Underline_Position /= null then
-            Registry.Add_Virtual (Class, "_font_get_underline_position",
-              Font_Get_Underline_Position_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_underline_position", Font_Get_Underline_Position_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Underline_Thickness /= null then
-            Registry.Add_Virtual (Class, "_font_set_underline_thickness",
+            Shared.Add_Virtual ("_font_set_underline_thickness",
               Font_Set_Underline_Thickness_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Underline_Thickness /= null then
-            Registry.Add_Virtual (Class, "_font_get_underline_thickness",
+            Shared.Add_Virtual ("_font_get_underline_thickness",
               Font_Get_Underline_Thickness_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Scale /= null then
-            Registry.Add_Virtual (Class, "_font_set_scale", Font_Set_Scale_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_scale", Font_Set_Scale_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Scale /= null then
-            Registry.Add_Virtual (Class, "_font_get_scale", Font_Get_Scale_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_scale", Font_Get_Scale_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Texture_Count /= null then
-            Registry.Add_Virtual (Class, "_font_get_texture_count", Font_Get_Texture_Count_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_texture_count", Font_Get_Texture_Count_Thunk'Unrestricted_Access);
          end if;
          if Font_Clear_Textures /= null then
-            Registry.Add_Virtual (Class, "_font_clear_textures", Font_Clear_Textures_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_clear_textures", Font_Clear_Textures_Thunk'Unrestricted_Access);
          end if;
          if Font_Remove_Texture /= null then
-            Registry.Add_Virtual (Class, "_font_remove_texture", Font_Remove_Texture_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_remove_texture", Font_Remove_Texture_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Texture_Image /= null then
-            Registry.Add_Virtual (Class, "_font_set_texture_image", Font_Set_Texture_Image_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_texture_image", Font_Set_Texture_Image_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Texture_Image /= null then
-            Registry.Add_Virtual (Class, "_font_get_texture_image", Font_Get_Texture_Image_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_texture_image", Font_Get_Texture_Image_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Texture_Offsets /= null then
-            Registry.Add_Virtual (Class, "_font_set_texture_offsets",
-              Font_Set_Texture_Offsets_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_texture_offsets", Font_Set_Texture_Offsets_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Texture_Offsets /= null then
-            Registry.Add_Virtual (Class, "_font_get_texture_offsets",
-              Font_Get_Texture_Offsets_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_texture_offsets", Font_Get_Texture_Offsets_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Glyph_List /= null then
-            Registry.Add_Virtual (Class, "_font_get_glyph_list", Font_Get_Glyph_List_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_glyph_list", Font_Get_Glyph_List_Thunk'Unrestricted_Access);
          end if;
          if Font_Clear_Glyphs /= null then
-            Registry.Add_Virtual (Class, "_font_clear_glyphs", Font_Clear_Glyphs_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_clear_glyphs", Font_Clear_Glyphs_Thunk'Unrestricted_Access);
          end if;
          if Font_Remove_Glyph /= null then
-            Registry.Add_Virtual (Class, "_font_remove_glyph", Font_Remove_Glyph_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_remove_glyph", Font_Remove_Glyph_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Glyph_Advance /= null then
-            Registry.Add_Virtual (Class, "_font_get_glyph_advance", Font_Get_Glyph_Advance_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_glyph_advance", Font_Get_Glyph_Advance_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Glyph_Advance /= null then
-            Registry.Add_Virtual (Class, "_font_set_glyph_advance", Font_Set_Glyph_Advance_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_glyph_advance", Font_Set_Glyph_Advance_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Glyph_Offset /= null then
-            Registry.Add_Virtual (Class, "_font_get_glyph_offset", Font_Get_Glyph_Offset_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_glyph_offset", Font_Get_Glyph_Offset_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Glyph_Offset /= null then
-            Registry.Add_Virtual (Class, "_font_set_glyph_offset", Font_Set_Glyph_Offset_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_glyph_offset", Font_Set_Glyph_Offset_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Glyph_Size /= null then
-            Registry.Add_Virtual (Class, "_font_get_glyph_size", Font_Get_Glyph_Size_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_glyph_size", Font_Get_Glyph_Size_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Glyph_Size /= null then
-            Registry.Add_Virtual (Class, "_font_set_glyph_size", Font_Set_Glyph_Size_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_glyph_size", Font_Set_Glyph_Size_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Glyph_Uv_Rect /= null then
-            Registry.Add_Virtual (Class, "_font_get_glyph_uv_rect", Font_Get_Glyph_Uv_Rect_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_glyph_uv_rect", Font_Get_Glyph_Uv_Rect_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Glyph_Uv_Rect /= null then
-            Registry.Add_Virtual (Class, "_font_set_glyph_uv_rect", Font_Set_Glyph_Uv_Rect_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_glyph_uv_rect", Font_Set_Glyph_Uv_Rect_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Glyph_Texture_Idx /= null then
-            Registry.Add_Virtual (Class, "_font_get_glyph_texture_idx",
-              Font_Get_Glyph_Texture_Idx_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_glyph_texture_idx", Font_Get_Glyph_Texture_Idx_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Glyph_Texture_Idx /= null then
-            Registry.Add_Virtual (Class, "_font_set_glyph_texture_idx",
-              Font_Set_Glyph_Texture_Idx_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_glyph_texture_idx", Font_Set_Glyph_Texture_Idx_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Glyph_Texture_Rid /= null then
-            Registry.Add_Virtual (Class, "_font_get_glyph_texture_rid",
-              Font_Get_Glyph_Texture_Rid_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_glyph_texture_rid", Font_Get_Glyph_Texture_Rid_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Glyph_Texture_Size /= null then
-            Registry.Add_Virtual (Class, "_font_get_glyph_texture_size",
-              Font_Get_Glyph_Texture_Size_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_glyph_texture_size", Font_Get_Glyph_Texture_Size_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Glyph_Contours /= null then
-            Registry.Add_Virtual (Class, "_font_get_glyph_contours", Font_Get_Glyph_Contours_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_glyph_contours", Font_Get_Glyph_Contours_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Kerning_List /= null then
-            Registry.Add_Virtual (Class, "_font_get_kerning_list", Font_Get_Kerning_List_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_kerning_list", Font_Get_Kerning_List_Thunk'Unrestricted_Access);
          end if;
          if Font_Clear_Kerning_Map /= null then
-            Registry.Add_Virtual (Class, "_font_clear_kerning_map", Font_Clear_Kerning_Map_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_clear_kerning_map", Font_Clear_Kerning_Map_Thunk'Unrestricted_Access);
          end if;
          if Font_Remove_Kerning /= null then
-            Registry.Add_Virtual (Class, "_font_remove_kerning", Font_Remove_Kerning_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_remove_kerning", Font_Remove_Kerning_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Kerning /= null then
-            Registry.Add_Virtual (Class, "_font_set_kerning", Font_Set_Kerning_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_set_kerning", Font_Set_Kerning_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Kerning /= null then
-            Registry.Add_Virtual (Class, "_font_get_kerning", Font_Get_Kerning_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_kerning", Font_Get_Kerning_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Glyph_Index /= null then
-            Registry.Add_Virtual (Class, "_font_get_glyph_index", Font_Get_Glyph_Index_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_glyph_index", Font_Get_Glyph_Index_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Char_From_Glyph_Index /= null then
-            Registry.Add_Virtual (Class, "_font_get_char_from_glyph_index",
+            Shared.Add_Virtual ("_font_get_char_from_glyph_index",
               Font_Get_Char_From_Glyph_Index_Thunk'Unrestricted_Access);
          end if;
          if Font_Has_Char /= null then
-            Registry.Add_Virtual (Class, "_font_has_char", Font_Has_Char_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_has_char", Font_Has_Char_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Supported_Chars /= null then
-            Registry.Add_Virtual (Class, "_font_get_supported_chars",
-              Font_Get_Supported_Chars_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_supported_chars", Font_Get_Supported_Chars_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Supported_Glyphs /= null then
-            Registry.Add_Virtual (Class, "_font_get_supported_glyphs",
-              Font_Get_Supported_Glyphs_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_get_supported_glyphs", Font_Get_Supported_Glyphs_Thunk'Unrestricted_Access);
          end if;
          if Font_Render_Range /= null then
-            Registry.Add_Virtual (Class, "_font_render_range", Font_Render_Range_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_render_range", Font_Render_Range_Thunk'Unrestricted_Access);
          end if;
          if Font_Render_Glyph /= null then
-            Registry.Add_Virtual (Class, "_font_render_glyph", Font_Render_Glyph_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_render_glyph", Font_Render_Glyph_Thunk'Unrestricted_Access);
          end if;
          if Font_Draw_Glyph /= null then
-            Registry.Add_Virtual (Class, "_font_draw_glyph", Font_Draw_Glyph_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_draw_glyph", Font_Draw_Glyph_Thunk'Unrestricted_Access);
          end if;
          if Font_Draw_Glyph_Outline /= null then
-            Registry.Add_Virtual (Class, "_font_draw_glyph_outline", Font_Draw_Glyph_Outline_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_draw_glyph_outline", Font_Draw_Glyph_Outline_Thunk'Unrestricted_Access);
          end if;
          if Font_Is_Language_Supported /= null then
-            Registry.Add_Virtual (Class, "_font_is_language_supported",
-              Font_Is_Language_Supported_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_is_language_supported", Font_Is_Language_Supported_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Language_Support_Override /= null then
-            Registry.Add_Virtual (Class, "_font_set_language_support_override",
+            Shared.Add_Virtual ("_font_set_language_support_override",
               Font_Set_Language_Support_Override_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Language_Support_Override /= null then
-            Registry.Add_Virtual (Class, "_font_get_language_support_override",
+            Shared.Add_Virtual ("_font_get_language_support_override",
               Font_Get_Language_Support_Override_Thunk'Unrestricted_Access);
          end if;
          if Font_Remove_Language_Support_Override /= null then
-            Registry.Add_Virtual (Class, "_font_remove_language_support_override",
+            Shared.Add_Virtual ("_font_remove_language_support_override",
               Font_Remove_Language_Support_Override_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Language_Support_Overrides /= null then
-            Registry.Add_Virtual (Class, "_font_get_language_support_overrides",
+            Shared.Add_Virtual ("_font_get_language_support_overrides",
               Font_Get_Language_Support_Overrides_Thunk'Unrestricted_Access);
          end if;
          if Font_Is_Script_Supported /= null then
-            Registry.Add_Virtual (Class, "_font_is_script_supported",
-              Font_Is_Script_Supported_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_is_script_supported", Font_Is_Script_Supported_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Script_Support_Override /= null then
-            Registry.Add_Virtual (Class, "_font_set_script_support_override",
+            Shared.Add_Virtual ("_font_set_script_support_override",
               Font_Set_Script_Support_Override_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Script_Support_Override /= null then
-            Registry.Add_Virtual (Class, "_font_get_script_support_override",
+            Shared.Add_Virtual ("_font_get_script_support_override",
               Font_Get_Script_Support_Override_Thunk'Unrestricted_Access);
          end if;
          if Font_Remove_Script_Support_Override /= null then
-            Registry.Add_Virtual (Class, "_font_remove_script_support_override",
+            Shared.Add_Virtual ("_font_remove_script_support_override",
               Font_Remove_Script_Support_Override_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Script_Support_Overrides /= null then
-            Registry.Add_Virtual (Class, "_font_get_script_support_overrides",
+            Shared.Add_Virtual ("_font_get_script_support_overrides",
               Font_Get_Script_Support_Overrides_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Opentype_Feature_Overrides /= null then
-            Registry.Add_Virtual (Class, "_font_set_opentype_feature_overrides",
+            Shared.Add_Virtual ("_font_set_opentype_feature_overrides",
               Font_Set_Opentype_Feature_Overrides_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Opentype_Feature_Overrides /= null then
-            Registry.Add_Virtual (Class, "_font_get_opentype_feature_overrides",
+            Shared.Add_Virtual ("_font_get_opentype_feature_overrides",
               Font_Get_Opentype_Feature_Overrides_Thunk'Unrestricted_Access);
          end if;
          if Font_Supported_Feature_List /= null then
-            Registry.Add_Virtual (Class, "_font_supported_feature_list",
-              Font_Supported_Feature_List_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_font_supported_feature_list", Font_Supported_Feature_List_Thunk'Unrestricted_Access);
          end if;
          if Font_Supported_Variation_List /= null then
-            Registry.Add_Virtual (Class, "_font_supported_variation_list",
+            Shared.Add_Virtual ("_font_supported_variation_list",
               Font_Supported_Variation_List_Thunk'Unrestricted_Access);
          end if;
          if Font_Get_Global_Oversampling /= null then
-            Registry.Add_Virtual (Class, "_font_get_global_oversampling",
+            Shared.Add_Virtual ("_font_get_global_oversampling",
               Font_Get_Global_Oversampling_Thunk'Unrestricted_Access);
          end if;
          if Font_Set_Global_Oversampling /= null then
-            Registry.Add_Virtual (Class, "_font_set_global_oversampling",
+            Shared.Add_Virtual ("_font_set_global_oversampling",
               Font_Set_Global_Oversampling_Thunk'Unrestricted_Access);
          end if;
          if Reference_Oversampling_Level /= null then
-            Registry.Add_Virtual (Class, "_reference_oversampling_level",
+            Shared.Add_Virtual ("_reference_oversampling_level",
               Reference_Oversampling_Level_Thunk'Unrestricted_Access);
          end if;
          if Unreference_Oversampling_Level /= null then
-            Registry.Add_Virtual (Class, "_unreference_oversampling_level",
+            Shared.Add_Virtual ("_unreference_oversampling_level",
               Unreference_Oversampling_Level_Thunk'Unrestricted_Access);
          end if;
          if Get_Hex_Code_Box_Size /= null then
-            Registry.Add_Virtual (Class, "_get_hex_code_box_size", Get_Hex_Code_Box_Size_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_get_hex_code_box_size", Get_Hex_Code_Box_Size_Thunk'Unrestricted_Access);
          end if;
          if Draw_Hex_Code_Box /= null then
-            Registry.Add_Virtual (Class, "_draw_hex_code_box", Draw_Hex_Code_Box_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_draw_hex_code_box", Draw_Hex_Code_Box_Thunk'Unrestricted_Access);
          end if;
          if Create_Shaped_Text /= null then
-            Registry.Add_Virtual (Class, "_create_shaped_text", Create_Shaped_Text_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_create_shaped_text", Create_Shaped_Text_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Clear /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_clear", Shaped_Text_Clear_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_clear", Shaped_Text_Clear_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Duplicate /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_duplicate", Shaped_Text_Duplicate_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_duplicate", Shaped_Text_Duplicate_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Set_Direction /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_set_direction",
-              Shaped_Text_Set_Direction_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_set_direction", Shaped_Text_Set_Direction_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Direction /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_direction",
-              Shaped_Text_Get_Direction_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_get_direction", Shaped_Text_Get_Direction_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Inferred_Direction /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_inferred_direction",
+            Shared.Add_Virtual ("_shaped_text_get_inferred_direction",
               Shaped_Text_Get_Inferred_Direction_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Set_Bidi_Override /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_set_bidi_override",
+            Shared.Add_Virtual ("_shaped_text_set_bidi_override",
               Shaped_Text_Set_Bidi_Override_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Set_Custom_Punctuation /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_set_custom_punctuation",
+            Shared.Add_Virtual ("_shaped_text_set_custom_punctuation",
               Shaped_Text_Set_Custom_Punctuation_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Custom_Punctuation /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_custom_punctuation",
+            Shared.Add_Virtual ("_shaped_text_get_custom_punctuation",
               Shaped_Text_Get_Custom_Punctuation_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Set_Custom_Ellipsis /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_set_custom_ellipsis",
+            Shared.Add_Virtual ("_shaped_text_set_custom_ellipsis",
               Shaped_Text_Set_Custom_Ellipsis_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Custom_Ellipsis /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_custom_ellipsis",
+            Shared.Add_Virtual ("_shaped_text_get_custom_ellipsis",
               Shaped_Text_Get_Custom_Ellipsis_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Set_Orientation /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_set_orientation",
-              Shaped_Text_Set_Orientation_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_set_orientation", Shaped_Text_Set_Orientation_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Orientation /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_orientation",
-              Shaped_Text_Get_Orientation_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_get_orientation", Shaped_Text_Get_Orientation_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Set_Preserve_Invalid /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_set_preserve_invalid",
+            Shared.Add_Virtual ("_shaped_text_set_preserve_invalid",
               Shaped_Text_Set_Preserve_Invalid_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Preserve_Invalid /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_preserve_invalid",
+            Shared.Add_Virtual ("_shaped_text_get_preserve_invalid",
               Shaped_Text_Get_Preserve_Invalid_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Set_Preserve_Control /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_set_preserve_control",
+            Shared.Add_Virtual ("_shaped_text_set_preserve_control",
               Shaped_Text_Set_Preserve_Control_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Preserve_Control /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_preserve_control",
+            Shared.Add_Virtual ("_shaped_text_get_preserve_control",
               Shaped_Text_Get_Preserve_Control_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Set_Spacing /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_set_spacing", Shaped_Text_Set_Spacing_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_set_spacing", Shaped_Text_Set_Spacing_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Spacing /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_spacing", Shaped_Text_Get_Spacing_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_get_spacing", Shaped_Text_Get_Spacing_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Add_String /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_add_string", Shaped_Text_Add_String_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_add_string", Shaped_Text_Add_String_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Add_Object /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_add_object", Shaped_Text_Add_Object_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_add_object", Shaped_Text_Add_Object_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Resize_Object /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_resize_object",
-              Shaped_Text_Resize_Object_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_resize_object", Shaped_Text_Resize_Object_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Has_Object /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_has_object", Shaped_Text_Has_Object_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_has_object", Shaped_Text_Has_Object_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Get_Text /= null then
-            Registry.Add_Virtual (Class, "_shaped_get_text", Shaped_Get_Text_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_get_text", Shaped_Get_Text_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Get_Span_Count /= null then
-            Registry.Add_Virtual (Class, "_shaped_get_span_count", Shaped_Get_Span_Count_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_get_span_count", Shaped_Get_Span_Count_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Get_Span_Meta /= null then
-            Registry.Add_Virtual (Class, "_shaped_get_span_meta", Shaped_Get_Span_Meta_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_get_span_meta", Shaped_Get_Span_Meta_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Get_Span_Embedded_Object /= null then
-            Registry.Add_Virtual (Class, "_shaped_get_span_embedded_object",
+            Shared.Add_Virtual ("_shaped_get_span_embedded_object",
               Shaped_Get_Span_Embedded_Object_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Get_Span_Text /= null then
-            Registry.Add_Virtual (Class, "_shaped_get_span_text", Shaped_Get_Span_Text_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_get_span_text", Shaped_Get_Span_Text_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Get_Span_Object /= null then
-            Registry.Add_Virtual (Class, "_shaped_get_span_object", Shaped_Get_Span_Object_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_get_span_object", Shaped_Get_Span_Object_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Set_Span_Update_Font /= null then
-            Registry.Add_Virtual (Class, "_shaped_set_span_update_font",
-              Shaped_Set_Span_Update_Font_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_set_span_update_font", Shaped_Set_Span_Update_Font_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Get_Run_Count /= null then
-            Registry.Add_Virtual (Class, "_shaped_get_run_count", Shaped_Get_Run_Count_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_get_run_count", Shaped_Get_Run_Count_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Get_Run_Text /= null then
-            Registry.Add_Virtual (Class, "_shaped_get_run_text", Shaped_Get_Run_Text_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_get_run_text", Shaped_Get_Run_Text_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Get_Run_Range /= null then
-            Registry.Add_Virtual (Class, "_shaped_get_run_range", Shaped_Get_Run_Range_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_get_run_range", Shaped_Get_Run_Range_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Get_Run_Glyph_Range /= null then
-            Registry.Add_Virtual (Class, "_shaped_get_run_glyph_range",
-              Shaped_Get_Run_Glyph_Range_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_get_run_glyph_range", Shaped_Get_Run_Glyph_Range_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Get_Run_Font_Rid /= null then
-            Registry.Add_Virtual (Class, "_shaped_get_run_font_rid", Shaped_Get_Run_Font_Rid_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_get_run_font_rid", Shaped_Get_Run_Font_Rid_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Get_Run_Font_Size /= null then
-            Registry.Add_Virtual (Class, "_shaped_get_run_font_size",
-              Shaped_Get_Run_Font_Size_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_get_run_font_size", Shaped_Get_Run_Font_Size_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Get_Run_Language /= null then
-            Registry.Add_Virtual (Class, "_shaped_get_run_language", Shaped_Get_Run_Language_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_get_run_language", Shaped_Get_Run_Language_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Get_Run_Direction /= null then
-            Registry.Add_Virtual (Class, "_shaped_get_run_direction",
-              Shaped_Get_Run_Direction_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_get_run_direction", Shaped_Get_Run_Direction_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Get_Run_Object /= null then
-            Registry.Add_Virtual (Class, "_shaped_get_run_object", Shaped_Get_Run_Object_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_get_run_object", Shaped_Get_Run_Object_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Substr /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_substr", Shaped_Text_Substr_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_substr", Shaped_Text_Substr_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Parent /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_parent", Shaped_Text_Get_Parent_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_get_parent", Shaped_Text_Get_Parent_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Fit_To_Width /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_fit_to_width",
-              Shaped_Text_Fit_To_Width_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_fit_to_width", Shaped_Text_Fit_To_Width_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Tab_Align /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_tab_align", Shaped_Text_Tab_Align_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_tab_align", Shaped_Text_Tab_Align_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Shape /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_shape", Shaped_Text_Shape_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_shape", Shaped_Text_Shape_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Update_Breaks /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_update_breaks",
-              Shaped_Text_Update_Breaks_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_update_breaks", Shaped_Text_Update_Breaks_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Update_Justification_Ops /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_update_justification_ops",
+            Shared.Add_Virtual ("_shaped_text_update_justification_ops",
               Shaped_Text_Update_Justification_Ops_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Is_Ready /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_is_ready", Shaped_Text_Is_Ready_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_is_ready", Shaped_Text_Is_Ready_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Glyphs /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_glyphs", Shaped_Text_Get_Glyphs_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_get_glyphs", Shaped_Text_Get_Glyphs_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Sort_Logical /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_sort_logical",
-              Shaped_Text_Sort_Logical_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_sort_logical", Shaped_Text_Sort_Logical_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Glyph_Count /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_glyph_count",
-              Shaped_Text_Get_Glyph_Count_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_get_glyph_count", Shaped_Text_Get_Glyph_Count_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Range /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_range", Shaped_Text_Get_Range_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_get_range", Shaped_Text_Get_Range_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Line_Breaks_Adv /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_line_breaks_adv",
+            Shared.Add_Virtual ("_shaped_text_get_line_breaks_adv",
               Shaped_Text_Get_Line_Breaks_Adv_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Line_Breaks /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_line_breaks",
-              Shaped_Text_Get_Line_Breaks_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_get_line_breaks", Shaped_Text_Get_Line_Breaks_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Word_Breaks /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_word_breaks",
-              Shaped_Text_Get_Word_Breaks_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_get_word_breaks", Shaped_Text_Get_Word_Breaks_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Trim_Pos /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_trim_pos",
-              Shaped_Text_Get_Trim_Pos_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_get_trim_pos", Shaped_Text_Get_Trim_Pos_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Ellipsis_Pos /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_ellipsis_pos",
+            Shared.Add_Virtual ("_shaped_text_get_ellipsis_pos",
               Shaped_Text_Get_Ellipsis_Pos_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Ellipsis_Glyph_Count /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_ellipsis_glyph_count",
+            Shared.Add_Virtual ("_shaped_text_get_ellipsis_glyph_count",
               Shaped_Text_Get_Ellipsis_Glyph_Count_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Ellipsis_Glyphs /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_ellipsis_glyphs",
+            Shared.Add_Virtual ("_shaped_text_get_ellipsis_glyphs",
               Shaped_Text_Get_Ellipsis_Glyphs_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Overrun_Trim_To_Width /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_overrun_trim_to_width",
+            Shared.Add_Virtual ("_shaped_text_overrun_trim_to_width",
               Shaped_Text_Overrun_Trim_To_Width_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Objects /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_objects", Shaped_Text_Get_Objects_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_get_objects", Shaped_Text_Get_Objects_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Object_Rect /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_object_rect",
-              Shaped_Text_Get_Object_Rect_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_get_object_rect", Shaped_Text_Get_Object_Rect_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Object_Range /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_object_range",
+            Shared.Add_Virtual ("_shaped_text_get_object_range",
               Shaped_Text_Get_Object_Range_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Object_Glyph /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_object_glyph",
+            Shared.Add_Virtual ("_shaped_text_get_object_glyph",
               Shaped_Text_Get_Object_Glyph_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Size /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_size", Shaped_Text_Get_Size_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_get_size", Shaped_Text_Get_Size_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Ascent /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_ascent", Shaped_Text_Get_Ascent_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_get_ascent", Shaped_Text_Get_Ascent_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Descent /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_descent", Shaped_Text_Get_Descent_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_get_descent", Shaped_Text_Get_Descent_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Width /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_width", Shaped_Text_Get_Width_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_get_width", Shaped_Text_Get_Width_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Underline_Position /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_underline_position",
+            Shared.Add_Virtual ("_shaped_text_get_underline_position",
               Shaped_Text_Get_Underline_Position_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Underline_Thickness /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_underline_thickness",
+            Shared.Add_Virtual ("_shaped_text_get_underline_thickness",
               Shaped_Text_Get_Underline_Thickness_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Dominant_Direction_In_Range /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_dominant_direction_in_range",
+            Shared.Add_Virtual ("_shaped_text_get_dominant_direction_in_range",
               Shaped_Text_Get_Dominant_Direction_In_Range_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Carets /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_carets", Shaped_Text_Get_Carets_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_get_carets", Shaped_Text_Get_Carets_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Selection /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_selection",
-              Shaped_Text_Get_Selection_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_get_selection", Shaped_Text_Get_Selection_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Hit_Test_Grapheme /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_hit_test_grapheme",
+            Shared.Add_Virtual ("_shaped_text_hit_test_grapheme",
               Shaped_Text_Hit_Test_Grapheme_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Hit_Test_Position /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_hit_test_position",
+            Shared.Add_Virtual ("_shaped_text_hit_test_position",
               Shaped_Text_Hit_Test_Position_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Draw /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_draw", Shaped_Text_Draw_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_draw", Shaped_Text_Draw_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Draw_Outline /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_draw_outline",
-              Shaped_Text_Draw_Outline_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_shaped_text_draw_outline", Shaped_Text_Draw_Outline_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Grapheme_Bounds /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_grapheme_bounds",
+            Shared.Add_Virtual ("_shaped_text_get_grapheme_bounds",
               Shaped_Text_Get_Grapheme_Bounds_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Next_Grapheme_Pos /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_next_grapheme_pos",
+            Shared.Add_Virtual ("_shaped_text_next_grapheme_pos",
               Shaped_Text_Next_Grapheme_Pos_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Prev_Grapheme_Pos /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_prev_grapheme_pos",
+            Shared.Add_Virtual ("_shaped_text_prev_grapheme_pos",
               Shaped_Text_Prev_Grapheme_Pos_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Get_Character_Breaks /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_get_character_breaks",
+            Shared.Add_Virtual ("_shaped_text_get_character_breaks",
               Shaped_Text_Get_Character_Breaks_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Next_Character_Pos /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_next_character_pos",
+            Shared.Add_Virtual ("_shaped_text_next_character_pos",
               Shaped_Text_Next_Character_Pos_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Prev_Character_Pos /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_prev_character_pos",
+            Shared.Add_Virtual ("_shaped_text_prev_character_pos",
               Shaped_Text_Prev_Character_Pos_Thunk'Unrestricted_Access);
          end if;
          if Shaped_Text_Closest_Character_Pos /= null then
-            Registry.Add_Virtual (Class, "_shaped_text_closest_character_pos",
+            Shared.Add_Virtual ("_shaped_text_closest_character_pos",
               Shaped_Text_Closest_Character_Pos_Thunk'Unrestricted_Access);
          end if;
          if Format_Number /= null then
-            Registry.Add_Virtual (Class, "_format_number", Format_Number_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_format_number", Format_Number_Thunk'Unrestricted_Access);
          end if;
          if Parse_Number /= null then
-            Registry.Add_Virtual (Class, "_parse_number", Parse_Number_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_parse_number", Parse_Number_Thunk'Unrestricted_Access);
          end if;
          if Percent_Sign /= null then
-            Registry.Add_Virtual (Class, "_percent_sign", Percent_Sign_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_percent_sign", Percent_Sign_Thunk'Unrestricted_Access);
          end if;
          if Strip_Diacritics /= null then
-            Registry.Add_Virtual (Class, "_strip_diacritics", Strip_Diacritics_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_strip_diacritics", Strip_Diacritics_Thunk'Unrestricted_Access);
          end if;
          if Is_Valid_Identifier /= null then
-            Registry.Add_Virtual (Class, "_is_valid_identifier", Is_Valid_Identifier_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_is_valid_identifier", Is_Valid_Identifier_Thunk'Unrestricted_Access);
          end if;
          if Is_Valid_Letter /= null then
-            Registry.Add_Virtual (Class, "_is_valid_letter", Is_Valid_Letter_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_is_valid_letter", Is_Valid_Letter_Thunk'Unrestricted_Access);
          end if;
          if String_Get_Word_Breaks /= null then
-            Registry.Add_Virtual (Class, "_string_get_word_breaks", String_Get_Word_Breaks_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_string_get_word_breaks", String_Get_Word_Breaks_Thunk'Unrestricted_Access);
          end if;
          if String_Get_Character_Breaks /= null then
-            Registry.Add_Virtual (Class, "_string_get_character_breaks",
-              String_Get_Character_Breaks_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_string_get_character_breaks", String_Get_Character_Breaks_Thunk'Unrestricted_Access);
          end if;
          if Is_Confusable /= null then
-            Registry.Add_Virtual (Class, "_is_confusable", Is_Confusable_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_is_confusable", Is_Confusable_Thunk'Unrestricted_Access);
          end if;
          if Spoof_Check /= null then
-            Registry.Add_Virtual (Class, "_spoof_check", Spoof_Check_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_spoof_check", Spoof_Check_Thunk'Unrestricted_Access);
          end if;
          if String_To_Upper /= null then
-            Registry.Add_Virtual (Class, "_string_to_upper", String_To_Upper_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_string_to_upper", String_To_Upper_Thunk'Unrestricted_Access);
          end if;
          if String_To_Lower /= null then
-            Registry.Add_Virtual (Class, "_string_to_lower", String_To_Lower_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_string_to_lower", String_To_Lower_Thunk'Unrestricted_Access);
          end if;
          if String_To_Title /= null then
-            Registry.Add_Virtual (Class, "_string_to_title", String_To_Title_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_string_to_title", String_To_Title_Thunk'Unrestricted_Access);
          end if;
          if Parse_Structured_Text /= null then
-            Registry.Add_Virtual (Class, "_parse_structured_text", Parse_Structured_Text_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_parse_structured_text", Parse_Structured_Text_Thunk'Unrestricted_Access);
          end if;
          if Cleanup /= null then
-            Registry.Add_Virtual (Class, "_cleanup", Cleanup_Thunk'Unrestricted_Access);
+            Shared.Add_Virtual ("_cleanup", Cleanup_Thunk'Unrestricted_Access);
          end if;
-         if Notification /= null then
-            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
-         end if;
-         Registry.Register (Class);
-         Run_Queued;
+         Shared.Finish_Class;
       end Register;
-
-      procedure Add_Signal
-        (Signal    : Standard.String;
-         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
-      begin
-         Registry.Add_Signal (Class, Signal, Arguments);
-      end Add_Signal;
-
-      type Method_Handler is new Godot.Callables.Handler with record
-         Object : System.Address;
-         Run    : Method;
-      end record;
-
-      overriding procedure Call
-        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
-
-      overriding procedure Call
-        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
-      is
-         pragma Unreferenced (Result);
-         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
-      begin
-         if System."=" (Instance, System.Null_Address) then
-            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
-         end if;
-         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
-      end Call;
-
-      type Procedure_Binding is new Registry.Method_Binding with record
-         Call : Method;
-      end record;
-
-      overriding procedure Invoke
-        (Self      : Procedure_Binding;
-         Instance  : System.Address;
-         Arguments : Godot.Variant_Array;
-         Result    : in out Godot.Variant);
-
-      overriding procedure Invoke
-        (Self      : Procedure_Binding;
-         Instance  : System.Address;
-         Arguments : Godot.Variant_Array;
-         Result    : in out Godot.Variant)
-      is
-         pragma Unreferenced (Result);
-      begin
-         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
-      end Invoke;
-
-      type Function_Binding is new Registry.Method_Binding with record
-         Call : Function_Method;
-      end record;
-
-      overriding procedure Invoke
-        (Self      : Function_Binding;
-         Instance  : System.Address;
-         Arguments : Godot.Variant_Array;
-         Result    : in out Godot.Variant);
-
-      overriding procedure Invoke
-        (Self      : Function_Binding;
-         Instance  : System.Address;
-         Arguments : Godot.Variant_Array;
-         Result    : in out Godot.Variant) is
-      begin
-         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
-      end Invoke;
-
-      type Getter_Binding is new Registry.Method_Binding with record
-         Get : Getter;
-      end record;
-
-      overriding procedure Invoke
-        (Self      : Getter_Binding;
-         Instance  : System.Address;
-         Arguments : Godot.Variant_Array;
-         Result    : in out Godot.Variant);
-
-      overriding procedure Invoke
-        (Self      : Getter_Binding;
-         Instance  : System.Address;
-         Arguments : Godot.Variant_Array;
-         Result    : in out Godot.Variant)
-      is
-         pragma Unreferenced (Arguments);
-      begin
-         Result := Self.Get (Conversions.To_Pointer (Instance).all);
-      end Invoke;
-
-      type Setter_Binding is new Registry.Method_Binding with record
-         Set : Setter;
-      end record;
-
-      overriding procedure Invoke
-        (Self      : Setter_Binding;
-         Instance  : System.Address;
-         Arguments : Godot.Variant_Array;
-         Result    : in out Godot.Variant);
-
-      overriding procedure Invoke
-        (Self      : Setter_Binding;
-         Instance  : System.Address;
-         Arguments : Godot.Variant_Array;
-         Result    : in out Godot.Variant)
-      is
-         pragma Unreferenced (Result);
-      begin
-         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
-      end Invoke;
-
-      procedure Add_Method
-        (Method_Name : Standard.String;
-         Call        : not null Method;
-         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
-         Defaults    : Godot.Variant_Array := Godot.NO_VARIANTS) is
-      begin
-         Registry.Add_Method
-           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
-            Result => Godot.TYPE_NIL, Defaults => Defaults);
-      end Add_Method;
-
-      procedure Add_Method
-        (Method_Name : Standard.String;
-         Call        : not null Function_Method;
-         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
-         Result      : Godot.Variant_Type := Godot.TYPE_NIL;
-         Defaults    : Godot.Variant_Array := Godot.NO_VARIANTS) is
-      begin
-         Registry.Add_Method
-           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True,
-            Result => Result, Defaults => Defaults);
-      end Add_Method;
-
-      procedure Add_Static_Method
-        (Method_Name : Standard.String;
-         Call        : not null Godot.Callables.Procedure_Access;
-         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
-         Defaults    : Godot.Variant_Array := Godot.NO_VARIANTS) is
-      begin
-         Registry.Add_Static_Method (Class, Method_Name, Call, Arguments, Defaults);
-      end Add_Static_Method;
-
-      procedure Add_Static_Method
-        (Method_Name : Standard.String;
-         Call        : not null Godot.Callables.Function_Access;
-         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
-         Result      : Godot.Variant_Type := Godot.TYPE_NIL;
-         Defaults    : Godot.Variant_Array := Godot.NO_VARIANTS) is
-      begin
-         Registry.Add_Static_Method (Class, Method_Name, Call, Arguments, Result, Defaults);
-      end Add_Static_Method;
-
-      procedure Add_Property
-        (Property    : Standard.String;
-         Kind        : Godot.Variant_Type;
-         Get         : not null Getter;
-         Set         : Setter := null;
-         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
-         Hint_String : Standard.String := "";
-         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
-      begin
-         Registry.Add_Method
-           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
-            Returns => True, Result => Kind);
-         if Set /= null then
-            Registry.Add_Method
-              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
-               Returns => False, Result => Godot.TYPE_NIL);
-         end if;
-         Registry.Add_Property
-           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
-            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
-            "get_" & Property);
-      end Add_Property;
-
-      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
-        (Godot.Callables.To_Callable
-           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
-
-      function Get (Item : Godot.Wrapper'Class) return access Extended is
-        (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
-
-      package body Property is
-
-         type Pointer_1 is access all Value;
-
-         function Get_Thunk (Self : Extended) return Godot.Variant is (To_Variant (Get (Self)));
-
-         procedure Set_Thunk (Self : in out Extended; Item : Godot.Variant) is
-         begin
-            Set (Self, From_Variant (Item));
-         end Set_Thunk;
-
-         procedure Add_To_Class is
-         begin
-            Add_Property
-              (Property_Name, Kind_Of (Pointer_1'(null)), Get_Thunk'Unrestricted_Access,
-               Set_Thunk'Unrestricted_Access, Hint, Hint_String, Usage);
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Property;
-
-      package body Read_Only_Property is
-
-         type Pointer_1 is access all Value;
-
-         function Get_Thunk (Self : Extended) return Godot.Variant is (To_Variant (Get (Self)));
-
-         procedure Add_To_Class is
-         begin
-            Add_Property
-              (Property_Name, Kind_Of (Pointer_1'(null)), Get_Thunk'Unrestricted_Access,
-               null, Hint, Hint_String, Usage);
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Read_Only_Property;
-
-      package body Function_0 is
-
-         type Pointer_0 is access all Result_Type;
-
-         procedure Thunk
-           (Self : in out Extended; Arguments : Godot.Variant_Array; Value : in out Godot.Variant) is
-            pragma Unreferenced (Arguments);
-         begin
-            Value := To_Variant (Result_Type'(Call (Self)));
-         end Thunk;
-
-         procedure Add_To_Class is
-         begin
-            Add_Method (Method_Name, Thunk'Unrestricted_Access, Godot.Signals.NO_ARGUMENTS,
-              Result => Kind_Of (Pointer_0'(null)));
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Function_0;
-
-      package body Function_1 is
-
-         type Pointer_1 is access all Argument_1;
-         type Pointer_0 is access all Result_Type;
-
-         procedure Thunk
-           (Self : in out Extended; Arguments : Godot.Variant_Array; Value : in out Godot.Variant) is
-         begin
-            Value := To_Variant (Result_Type'(Call (Self, From_Variant (Arguments (Arguments'First + 0)))));
-         end Thunk;
-
-         procedure Add_To_Class is
-         begin
-            Add_Method (Method_Name, Thunk'Unrestricted_Access, [(+Name_1, Kind_Of (Pointer_1'(null)))],
-              Result => Kind_Of (Pointer_0'(null)));
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Function_1;
-
-      package body Function_2 is
-
-         type Pointer_1 is access all Argument_1;
-         type Pointer_2 is access all Argument_2;
-         type Pointer_0 is access all Result_Type;
-
-         procedure Thunk
-           (Self : in out Extended; Arguments : Godot.Variant_Array; Value : in out Godot.Variant) is
-         begin
-            Value := To_Variant (Result_Type'(Call (Self, From_Variant (Arguments (Arguments'First + 0)),
-              From_Variant (Arguments (Arguments'First + 1)))));
-         end Thunk;
-
-         procedure Add_To_Class is
-         begin
-            Add_Method (Method_Name, Thunk'Unrestricted_Access, [(+Name_1, Kind_Of (Pointer_1'(null))), (+Name_2,
-              Kind_Of (Pointer_2'(null)))], Result => Kind_Of (Pointer_0'(null)));
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Function_2;
-
-      package body Function_3 is
-
-         type Pointer_1 is access all Argument_1;
-         type Pointer_2 is access all Argument_2;
-         type Pointer_3 is access all Argument_3;
-         type Pointer_0 is access all Result_Type;
-
-         procedure Thunk
-           (Self : in out Extended; Arguments : Godot.Variant_Array; Value : in out Godot.Variant) is
-         begin
-            Value := To_Variant (Result_Type'(Call (Self, From_Variant (Arguments (Arguments'First + 0)),
-              From_Variant (Arguments (Arguments'First + 1)), From_Variant (Arguments (Arguments'First + 2)))));
-         end Thunk;
-
-         procedure Add_To_Class is
-         begin
-            Add_Method (Method_Name, Thunk'Unrestricted_Access, [(+Name_1, Kind_Of (Pointer_1'(null))), (+Name_2,
-              Kind_Of (Pointer_2'(null))), (+Name_3, Kind_Of (Pointer_3'(null)))],
-              Result => Kind_Of (Pointer_0'(null)));
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Function_3;
-
-      package body Function_4 is
-
-         type Pointer_1 is access all Argument_1;
-         type Pointer_2 is access all Argument_2;
-         type Pointer_3 is access all Argument_3;
-         type Pointer_4 is access all Argument_4;
-         type Pointer_0 is access all Result_Type;
-
-         procedure Thunk
-           (Self : in out Extended; Arguments : Godot.Variant_Array; Value : in out Godot.Variant) is
-         begin
-            Value := To_Variant (Result_Type'(Call (Self, From_Variant (Arguments (Arguments'First + 0)),
-              From_Variant (Arguments (Arguments'First + 1)), From_Variant (Arguments (Arguments'First + 2)),
-              From_Variant (Arguments (Arguments'First + 3)))));
-         end Thunk;
-
-         procedure Add_To_Class is
-         begin
-            Add_Method (Method_Name, Thunk'Unrestricted_Access, [(+Name_1, Kind_Of (Pointer_1'(null))), (+Name_2,
-              Kind_Of (Pointer_2'(null))), (+Name_3, Kind_Of (Pointer_3'(null))), (+Name_4,
-              Kind_Of (Pointer_4'(null)))], Result => Kind_Of (Pointer_0'(null)));
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Function_4;
-
-      package body Procedure_0 is
-
-         procedure Thunk (Self : in out Extended; Arguments : Godot.Variant_Array) is
-            pragma Unreferenced (Arguments);
-         begin
-            Call (Self);
-         end Thunk;
-
-         procedure Add_To_Class is
-         begin
-            Add_Method (Method_Name, Thunk'Unrestricted_Access, Godot.Signals.NO_ARGUMENTS);
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Procedure_0;
-
-      package body Procedure_1 is
-
-         type Pointer_1 is access all Argument_1;
-
-         procedure Thunk (Self : in out Extended; Arguments : Godot.Variant_Array) is
-         begin
-            Call (Self, From_Variant (Arguments (Arguments'First + 0)));
-         end Thunk;
-
-         procedure Add_To_Class is
-         begin
-            Add_Method (Method_Name, Thunk'Unrestricted_Access, [(+Name_1, Kind_Of (Pointer_1'(null)))]);
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Procedure_1;
-
-      package body Procedure_2 is
-
-         type Pointer_1 is access all Argument_1;
-         type Pointer_2 is access all Argument_2;
-
-         procedure Thunk (Self : in out Extended; Arguments : Godot.Variant_Array) is
-         begin
-            Call (Self, From_Variant (Arguments (Arguments'First + 0)), From_Variant (Arguments (Arguments'First + 1)));
-         end Thunk;
-
-         procedure Add_To_Class is
-         begin
-            Add_Method (Method_Name, Thunk'Unrestricted_Access, [(+Name_1, Kind_Of (Pointer_1'(null))), (+Name_2,
-              Kind_Of (Pointer_2'(null)))]);
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Procedure_2;
-
-      package body Procedure_3 is
-
-         type Pointer_1 is access all Argument_1;
-         type Pointer_2 is access all Argument_2;
-         type Pointer_3 is access all Argument_3;
-
-         procedure Thunk (Self : in out Extended; Arguments : Godot.Variant_Array) is
-         begin
-            Call (Self, From_Variant (Arguments (Arguments'First + 0)), From_Variant (Arguments (Arguments'First + 1)),
-              From_Variant (Arguments (Arguments'First + 2)));
-         end Thunk;
-
-         procedure Add_To_Class is
-         begin
-            Add_Method (Method_Name, Thunk'Unrestricted_Access, [(+Name_1, Kind_Of (Pointer_1'(null))), (+Name_2,
-              Kind_Of (Pointer_2'(null))), (+Name_3, Kind_Of (Pointer_3'(null)))]);
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Procedure_3;
-
-      package body Procedure_4 is
-
-         type Pointer_1 is access all Argument_1;
-         type Pointer_2 is access all Argument_2;
-         type Pointer_3 is access all Argument_3;
-         type Pointer_4 is access all Argument_4;
-
-         procedure Thunk (Self : in out Extended; Arguments : Godot.Variant_Array) is
-         begin
-            Call (Self, From_Variant (Arguments (Arguments'First + 0)), From_Variant (Arguments (Arguments'First + 1)),
-              From_Variant (Arguments (Arguments'First + 2)), From_Variant (Arguments (Arguments'First + 3)));
-         end Thunk;
-
-         procedure Add_To_Class is
-         begin
-            Add_Method (Method_Name, Thunk'Unrestricted_Access, [(+Name_1, Kind_Of (Pointer_1'(null))), (+Name_2,
-              Kind_Of (Pointer_2'(null))), (+Name_3, Kind_Of (Pointer_3'(null))), (+Name_4,
-              Kind_Of (Pointer_4'(null)))]);
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Procedure_4;
-
-      package body Signal_0 is
-
-         procedure Emit (Self : Extended) is
-         begin
-            Self.Emit_Signal (Godot.StringName'(Godot."+" (Signal_Name)));
-         end Emit;
-
-         procedure Add_To_Class is
-         begin
-            Add_Signal (Signal_Name, Godot.Signals.NO_ARGUMENTS);
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Signal_0;
-
-      package body Signal_1 is
-
-         type Pointer_1 is access all Argument_1;
-
-         procedure Emit (Self : Extended; Item_1 : Argument_1) is
-         begin
-            Self.Emit_Signal (Godot.StringName'(Godot."+" (Signal_Name)), [To_Variant (Item_1)]);
-         end Emit;
-
-         procedure Add_To_Class is
-         begin
-            Add_Signal (Signal_Name, [(+Name_1, Kind_Of (Pointer_1'(null)))]);
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Signal_1;
-
-      package body Signal_2 is
-
-         type Pointer_1 is access all Argument_1;
-         type Pointer_2 is access all Argument_2;
-
-         procedure Emit (Self : Extended; Item_1 : Argument_1; Item_2 : Argument_2) is
-         begin
-            Self.Emit_Signal (Godot.StringName'(Godot."+" (Signal_Name)), [To_Variant (Item_1), To_Variant (Item_2)]);
-         end Emit;
-
-         procedure Add_To_Class is
-         begin
-            Add_Signal (Signal_Name, [(+Name_1, Kind_Of (Pointer_1'(null))), (+Name_2, Kind_Of (Pointer_2'(null)))]);
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Signal_2;
-
-      package body Signal_3 is
-
-         type Pointer_1 is access all Argument_1;
-         type Pointer_2 is access all Argument_2;
-         type Pointer_3 is access all Argument_3;
-
-         procedure Emit (Self : Extended; Item_1 : Argument_1; Item_2 : Argument_2; Item_3 : Argument_3) is
-         begin
-            Self.Emit_Signal (Godot.StringName'(Godot."+" (Signal_Name)), [To_Variant (Item_1), To_Variant (Item_2),
-              To_Variant (Item_3)]);
-         end Emit;
-
-         procedure Add_To_Class is
-         begin
-            Add_Signal (Signal_Name, [(+Name_1, Kind_Of (Pointer_1'(null))), (+Name_2, Kind_Of (Pointer_2'(null))),
-              (+Name_3, Kind_Of (Pointer_3'(null)))]);
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Signal_3;
-
-      package body Signal_4 is
-
-         type Pointer_1 is access all Argument_1;
-         type Pointer_2 is access all Argument_2;
-         type Pointer_3 is access all Argument_3;
-         type Pointer_4 is access all Argument_4;
-
-         procedure Emit
-           (Self : Extended; Item_1 : Argument_1; Item_2 : Argument_2; Item_3 : Argument_3; Item_4 : Argument_4) is
-         begin
-            Self.Emit_Signal (Godot.StringName'(Godot."+" (Signal_Name)), [To_Variant (Item_1), To_Variant (Item_2),
-              To_Variant (Item_3), To_Variant (Item_4)]);
-         end Emit;
-
-         procedure Add_To_Class is
-         begin
-            Add_Signal (Signal_Name, [(+Name_1, Kind_Of (Pointer_1'(null))), (+Name_2, Kind_Of (Pointer_2'(null))),
-              (+Name_3, Kind_Of (Pointer_3'(null))), (+Name_4, Kind_Of (Pointer_4'(null)))]);
-         end Add_To_Class;
-
-      begin
-         Enqueue (Add_To_Class'Unrestricted_Access);
-      end Signal_4;
 
    end Extension;
 

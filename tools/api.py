@@ -315,209 +315,7 @@ class Fixed(Ty):
         return self.value
 
 
-MAX_TYPED_ARGUMENTS = 4
-
-
-def typed_generics():
-    """Spec and body lines of the typed generics of every Extension: methods, properties and signals in Ada types.
-
-    Each instance names what it adds and queues itself; Register adds them all to the class, in elaboration order."""
-    spec = [
-        "      --  Typed methods, properties and signals: Ada values instead of Variants, named once, where you",
-        "      --  instantiate. Instantiate at library level, before Register runs (as the package elaborates):",
-        "      --  Register adds every one to the class, in the order they were instantiated. Nothing else need name",
-        "      --  the instance: with Unreferenced says so, and keeps GNAT from warning that it is not referenced.",
-        "      --",
-        "      --     function Jump (Self : in out Player; Height : Long_Float) return Boolean;",
-        "      --     package Jump_Method is new Player_Class.Function_1",
-        "      --       (Long_Float, Boolean, Jump, \"jump\", \"height\") with Unreferenced;",
-        "      --     function Speed (Self : Player) return Long_Float is (Self.Speed);",
-        "      --     procedure Set_Speed (Self : in out Player; Value : Long_Float);",
-        "      --     package Speed_Property is new Player_Class.Property",
-        "      --       (Long_Float, Speed, Set_Speed, \"speed\") with Unreferenced;",
-        "      --     package Landed is new Player_Class.Signal_1 (Long_Float, \"landed\", \"speed\");",
-        "      --     ...  Landed.Emit (Self, 3.5);",
-        "      --",
-        "      --  Each Ada type needs From_Variant, To_Variant and Kind_Of (its Variant_Type), which default to the ones",
-        "      --  visible where you instantiate: Godot has them for Boolean, Long_Long_Integer, Long_Float, String,",
-        "      --  Variant (any value) and every built-in; instantiate Godot.Object_Values for an engine class.",
-        f"      --  More than {MAX_TYPED_ARGUMENTS} arguments, defaults and static methods take Add_Method and its kin.",
-    ]
-    queue = [
-        "      --  The typed generics' registrations, run by Register; or at once, for one instantiated after it.",
-        "      type Registration is access procedure;",
-        "      type Queued;",
-        "      type Queued_Access is access Queued;",
-        "      type Queued is record",
-        "         Run  : Registration;",
-        "         Next : Queued_Access;",
-        "      end record;",
-        "      First_Queued, Last_Queued : Queued_Access;",
-        "",
-        "      procedure Enqueue (Run : Registration) is",
-        "         Item : constant Queued_Access := new Queued'(Run => Run, Next => null);",
-        "      begin",
-        "         if Last_Queued = null then",
-        "            First_Queued := Item;",
-        "         else",
-        "            Last_Queued.Next := Item;",
-        "         end if;",
-        "         Last_Queued := Item;",
-        "         if Registry.\"/=\" (Class, null) then",
-        "            Run.all;",
-        "         end if;",
-        "      end Enqueue;",
-        "",
-        "      procedure Run_Queued is",
-        "         Item : Queued_Access := First_Queued;",
-        "      begin",
-        "         while Item /= null loop",
-        "            Item.Run.all;",
-        "            Item := Item.Next;",
-        "         end loop;",
-        "      end Run_Queued;",
-        "",
-    ]
-    body = []
-
-    def kind_formal(ty):
-        return f"         with function Kind_Of (Item : access {ty}) return Godot.Variant_Type is <>;"
-
-    def pointer(ty, index):
-        return f"         type Pointer_{index} is access all {ty};"
-
-    def kind(index):
-        return f"Kind_Of (Pointer_{index}'(null))"
-
-    # Properties.
-    property_formals = [
-        "         Property_Name : Standard.String;",
-        "         Hint          : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;",
-        "         Hint_String   : Standard.String := \"\";",
-    ]
-    for unit, settable in (("Property", True), ("Read_Only_Property", False)):
-        usage = "Godot.Global_Scope.PROPERTY_USAGE_DEFAULT" if settable else \
-            "Godot.Global_Scope.\"or\" (Godot.Global_Scope.PROPERTY_USAGE_EDITOR, " \
-            "Godot.Global_Scope.PROPERTY_USAGE_READ_ONLY)"
-        spec += ["",
-                 "      --  The property Property_Name, read by Get" + (" and written by Set" if settable else
-                                                                         ", shown read-only in the inspector")
-                 + ", as @export does in GDScript; Hint and",
-                 "      --  Hint_String refine how the editor edits it (PROPERTY_HINT_RANGE with \"0,100,1\").",
-                 "      generic",
-                 "         type Value (<>) is private;",
-                 "         with function Get (Self : Extended) return Value;"]
-        if settable:
-            spec.append("         with procedure Set (Self : in out Extended; Item : Value);")
-        spec += property_formals + [
-            f"         Usage         : Godot.Global_Scope.PropertyUsageFlags := {usage};",
-            "         with function To_Variant (Item : Value) return Godot.Variant is <>;"]
-        if settable:
-            spec.append("         with function From_Variant (Item : Godot.Variant) return Value is <>;")
-        spec += [kind_formal("Value"), f"      package {unit} is", "      private", "         procedure Add_To_Class;",
-                 f"      end {unit};"]
-        body += [f"      package body {unit} is", "",
-                 pointer("Value", 1), "",
-                 "         function Get_Thunk (Self : Extended) return Godot.Variant is (To_Variant (Get (Self)));", ""]
-        if settable:
-            body += ["         procedure Set_Thunk (Self : in out Extended; Item : Godot.Variant) is",
-                     "         begin",
-                     "            Set (Self, From_Variant (Item));",
-                     "         end Set_Thunk;", ""]
-        body += ["         procedure Add_To_Class is",
-                 "         begin",
-                 "            Add_Property",
-                 f"              (Property_Name, {kind(1)}, Get_Thunk'Unrestricted_Access,",
-                 f"               {'Set_Thunk' + chr(39) + 'Unrestricted_Access' if settable else 'null'}, Hint, "
-                 "Hint_String, Usage);",
-                 "         end Add_To_Class;", "",
-                 "      begin",
-                 "         Enqueue (Add_To_Class'Unrestricted_Access);",
-                 f"      end {unit};", ""]
-
-    # Methods.
-    for returns in (True, False):
-        for count in range(MAX_TYPED_ARGUMENTS + 1):
-            unit = f"{'Function' if returns else 'Procedure'}_{count}"
-            formals = [f"         type Argument_{i} (<>) is private;" for i in range(1, count + 1)]
-            if returns:
-                formals.append("         type Result_Type (<>) is private;")
-            items = "".join(f"; Item_{i} : Argument_{i}" for i in range(1, count + 1))
-            formals.append(f"         with {'function' if returns else 'procedure'} Call (Self : in out Extended{items})"
-                           + (" return Result_Type;" if returns else ";"))
-            formals.append("         Method_Name : Standard.String;")
-            formals += [f"         Name_{i} : Standard.String := \"arg_{i}\";" for i in range(1, count + 1)]
-            for i in range(1, count + 1):
-                formals += [f"         with function From_Variant (Item : Godot.Variant) return Argument_{i} is <>;",
-                            kind_formal(f"Argument_{i}")]
-            if returns:
-                formals += ["         with function To_Variant (Item : Result_Type) return Godot.Variant is <>;",
-                            kind_formal("Result_Type")]
-            spec += ["", "      generic"] + formals + [f"      package {unit} is", "      private",
-                                                       "         procedure Add_To_Class;", f"      end {unit};"]
-            values = ", ".join(f"From_Variant (Arguments (Arguments'First + {i - 1}))" for i in range(1, count + 1))
-            call = f"Call (Self{', ' + values if values else ''})"
-            arguments = "[" + ", ".join(f"(+Name_{i}, {kind(i)})" for i in range(1, count + 1)) + "]" \
-                if count else "Godot.Signals.NO_ARGUMENTS"
-            body += [f"      package body {unit} is", ""]
-            body += [pointer(f"Argument_{i}", i) for i in range(1, count + 1)]
-            if returns:
-                body += [pointer("Result_Type", 0)]
-            if count or returns:
-                body.append("")
-            if returns:
-                body += ["         procedure Thunk",
-                         "           (Self : in out Extended; Arguments : Godot.Variant_Array; Value : in out Godot.Variant) is"]
-                if count == 0:
-                    body += ["            pragma Unreferenced (Arguments);"]
-                body += ["         begin", f"            Value := To_Variant (Result_Type'({call}));", "         end Thunk;"]
-            else:
-                body += ["         procedure Thunk (Self : in out Extended; Arguments : Godot.Variant_Array) is"]
-                if count == 0:
-                    body += ["            pragma Unreferenced (Arguments);"]
-                body += ["         begin", f"            {call};", "         end Thunk;"]
-            body += ["", "         procedure Add_To_Class is", "         begin",
-                     f"            Add_Method (Method_Name, Thunk'Unrestricted_Access, {arguments}"
-                     + (f", Result => {kind(0)}" if returns else "") + ");",
-                     "         end Add_To_Class;", "",
-                     "      begin",
-                     "         Enqueue (Add_To_Class'Unrestricted_Access);",
-                     f"      end {unit};", ""]
-
-    # Signals.
-    for count in range(MAX_TYPED_ARGUMENTS + 1):
-        unit = f"Signal_{count}"
-        formals = [f"         type Argument_{i} (<>) is private;" for i in range(1, count + 1)]
-        formals.append("         Signal_Name : Standard.String;")
-        formals += [f"         Name_{i} : Standard.String := \"arg_{i}\";" for i in range(1, count + 1)]
-        for i in range(1, count + 1):
-            formals += [f"         with function To_Variant (Item : Argument_{i}) return Godot.Variant is <>;",
-                        kind_formal(f"Argument_{i}")]
-        items = "".join(f"; Item_{i} : Argument_{i}" for i in range(1, count + 1))
-        if count == 0:
-            spec += ["", "      --  A signal of the class, as the signal keyword in GDScript. Emit raises Godot_Error if "
-                     "Godot", "      --  refuses it (connecting and emitting is Godot.Object's Connect and so on)."]
-        spec += ["", "      generic"] + formals + [f"      package {unit} is",
-                                                   f"         procedure Emit (Self : Extended{items});",
-                                                   "      private", "         procedure Add_To_Class;", f"      end {unit};"]
-        values = ", ".join(f"To_Variant (Item_{i})" for i in range(1, count + 1))
-        arguments = "[" + ", ".join(f"(+Name_{i}, {kind(i)})" for i in range(1, count + 1)) + "]" \
-            if count else "Godot.Signals.NO_ARGUMENTS"
-        body += [f"      package body {unit} is", ""]
-        body += [pointer(f"Argument_{i}", i) for i in range(1, count + 1)]
-        if count:
-            body.append("")
-        body += [f"         procedure Emit (Self : Extended{items}) is", "         begin",
-                 f"            Self.Emit_Signal (Godot.StringName'(Godot.\"+\" (Signal_Name))"
-                 f"{', [' + values + ']' if count else ''});",
-                 "         end Emit;", "",
-                 "         procedure Add_To_Class is", "         begin",
-                 f"            Add_Signal (Signal_Name, {arguments});",
-                 "         end Add_To_Class;", "",
-                 "      begin",
-                 "         Enqueue (Add_To_Class'Unrestricted_Access);",
-                 f"      end {unit};", ""]
-    return spec, queue, body
+MAX_TYPED_ARGUMENTS = 4  # Godot.Classes has Function_0 .. Function_4 and the like
 
 
 def typed_container(godot):
@@ -1874,6 +1672,8 @@ class Generator:
         body_text = "\n".join(body)
         withs = (set(re.findall(r"\b(Godot\.\w+)\.", body_text)) | {"Godot.Runtime"}) - {package}
         spec_lines = header("extension_api.json")
+        if "Godot.Classes (" in spec_text:
+            spec_withs.add("Godot.Classes")
         spec_lines += [f"with {p};" for p in sorted(spec_withs)]
         spec_lines += [f"with {unit};" for unit in ("Interfaces", "System") if re.search(rf"(?<![\w.]){unit}\.", spec_text)]
         spec_lines += [f"limited with {p};" for p in sorted(limited)]
@@ -1885,11 +1685,7 @@ class Generator:
         body_lines += [f"with {p};" for p in sorted(withs - spec_withs)]
         body_lines += [f"with {unit};" for unit in ("Interfaces", "System")
                        if not re.search(rf"(?<![\w.]){unit}\.", spec_text)]
-        body_lines += [
-            "with Ada.Unchecked_Deallocation;",
-            "with System.Address_To_Access_Conversions;",
-            "with Godot.Registry;",
-        ] + [f"with {unit};" for unit in sorted(set(re.findall(r"\bGodot\.Virtuals\.\w+", "\n".join(body))))] + [
+        body_lines += [f"with {unit};" for unit in sorted(set(re.findall(r"\bGodot\.Virtuals\.\w+", "\n".join(body))))] + [
             "",
             f"package body {package} is",
             "",
@@ -2077,8 +1873,7 @@ class Generator:
         virtuals = self.virtuals_of(godot)
         reserved = {"extended", "name", "runs_in_editor", "notification", "register", "get", "add_signal", "method",
                     "to_callable", "add_method", "function_method", "getter", "setter", "add_property",
-                    "add_static_method", "property", "read_only_property", "registration", "queued",
-                    "queued_access", "first_queued", "last_queued", "enqueue", "run_queued", "add_to_class"}
+                    "add_static_method", "property", "read_only_property", "shared"}
         reserved |= {f"{kind}_{n}" for kind in ("function", "procedure", "signal")
                      for n in range(MAX_TYPED_ARGUMENTS + 1)}
         formals = []
@@ -2105,65 +1900,39 @@ class Generator:
             spec.append(f"      {formal} :")
             spec += self.access_profile(parameters, result_ty, 8)
             spec[-1] += " := null;"
-        spec += [
-            "   package Extension is",
-            "",
-            "      procedure Register;",
-            "",
-            "      --  Add a signal to the class, as the signal keyword in GDScript. Call after Register.",
+        shared_profiles = [
+            "      --  Methods, properties and signals: see Godot.Classes, which documents them.",
             "      procedure Add_Signal",
             "        (Signal    : Standard.String;",
-            "         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS);",
-            "",
-            "      type Method is access procedure (Self : in out Extended; Arguments : Godot.Variant_Array);",
-            "",
-            "      --  A Callable running Call on Self, for Connect and anything else taking a Callable. It is tied to",
-            "      --  Self: when Self's engine object is freed, Godot disconnects it from every signal.",
-            "      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable;",
-            "",
-            "      --  Add Call as the method Method_Name of the class, for GDScript, Object.Call, signals connected in the",
-            "      --  editor and AnimationPlayer method tracks. Arguments name and type its arguments (TYPE_NIL: any",
-            "      --  Variant); Godot refuses a call with another number of arguments, or with one it cannot convert to",
-            "      --  the declared type. Defaults are the values of the last Defaults'Length arguments when a call leaves",
-            "      --  them out, as in GDScript's func jump (height := 2.0). Call after Register.",
+            "         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) renames Shared.Add_Signal;",
+            "      subtype Method is Shared.Method;",
+            "      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable",
+            "        renames Shared.To_Callable;",
             "      procedure Add_Method",
             "        (Method_Name : Standard.String;",
             "         Call        : not null Method;",
             "         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;",
-            "         Defaults    : Godot.Variant_Array := Godot.NO_VARIANTS);",
-            "",
-            "      type Function_Method is access procedure",
-            "        (Self : in out Extended; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);",
-            "",
-            "      --  The same for a method giving a value of type Result (TYPE_NIL: any Variant), which Call sets.",
+            "         Defaults    : Godot.Variant_Array := Godot.NO_VARIANTS) renames Shared.Add_Method;",
+            "      subtype Function_Method is Shared.Function_Method;",
             "      procedure Add_Method",
             "        (Method_Name : Standard.String;",
             "         Call        : not null Function_Method;",
             "         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;",
             "         Result      : Godot.Variant_Type := Godot.TYPE_NIL;",
-            "         Defaults    : Godot.Variant_Array := Godot.NO_VARIANTS);",
-            "",
-            "      --  Static methods, as static func in GDScript: called on the class (AdaPlayer.make ()), with no object.",
+            "         Defaults    : Godot.Variant_Array := Godot.NO_VARIANTS) renames Shared.Add_Method;",
             "      procedure Add_Static_Method",
             "        (Method_Name : Standard.String;",
             "         Call        : not null Godot.Callables.Procedure_Access;",
             "         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;",
-            "         Defaults    : Godot.Variant_Array := Godot.NO_VARIANTS);",
-            "",
+            "         Defaults    : Godot.Variant_Array := Godot.NO_VARIANTS) renames Shared.Add_Static_Method;",
             "      procedure Add_Static_Method",
             "        (Method_Name : Standard.String;",
             "         Call        : not null Godot.Callables.Function_Access;",
             "         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;",
             "         Result      : Godot.Variant_Type := Godot.TYPE_NIL;",
-            "         Defaults    : Godot.Variant_Array := Godot.NO_VARIANTS);",
-            "",
-            "      type Getter is access function (Self : Extended) return Godot.Variant;",
-            "      type Setter is access procedure (Self : in out Extended; Value : Godot.Variant);",
-            "",
-            "      --  Add the property Property of type Kind, read by Get and written by Set (null: read-only), as",
-            "      --  @export does in GDScript. It is registered with the methods get_<Property> and set_<Property>. The",
-            "      --  inspector shows it and scenes save it, as Usage says; Hint and Hint_String refine how the editor",
-            "      --  edits it (PROPERTY_HINT_RANGE with \"0,100,1\" for @export_range (0, 100, 1)). Call after Register.",
+            "         Defaults    : Godot.Variant_Array := Godot.NO_VARIANTS) renames Shared.Add_Static_Method;",
+            "      subtype Getter is Shared.Getter;",
+            "      subtype Setter is Shared.Setter;",
             "      procedure Add_Property",
             "        (Property    : Standard.String;",
             "         Kind        : Godot.Variant_Type;",
@@ -2171,48 +1940,29 @@ class Generator:
             "         Set         : Setter := null;",
             "         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;",
             "         Hint_String : Standard.String := \"\";",
-            "         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT);",
+            "         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT)",
+            "        renames Shared.Add_Property;",
+            "      function Get (Item : Godot.Wrapper'Class) return access Extended renames Shared.Get;",
+        ]
+        shared_profiles += [f"      generic package {unit} renames Shared.{unit};" for unit in
+                            ["Property", "Read_Only_Property"]
+                            + [f"{kind}_{n}" for kind in ("Function", "Procedure", "Signal")
+                               for n in range(MAX_TYPED_ARGUMENTS + 1)]]
+        spec += [
+            "   package Extension is",
             "",
-            "      --  The Ada object of Item, or null if Item is not an instance of this class. It lives as long as the",
-            "      --  engine object: use it only while a wrapper such as Item keeps that alive, and not once another",
-            "      --  thread may have freed the object.",
-            "      function Get (Item : Godot.Wrapper'Class) return access Extended;",
+            f"      package Shared is new Godot.Classes (Extended, Name, \"{godot}\", Runs_In_Editor, Notification);",
+            "",
+            "      --  Make the class known to Godot, with the overrides given and every method, property and signal",
+            "      --  instantiated so far.",
+            "      procedure Register;",
+            "",
+        ] + shared_profiles + [
             "",
             "   end Extension;",
             "",
         ]
-        body = [
-            "   package body Extension is",
-            "",
-            "      package Conversions is new System.Address_To_Access_Conversions (Extended);",
-            "      procedure Deallocate is new Ada.Unchecked_Deallocation (Extended, Conversions.Object_Pointer);",
-            "",
-            "      Class : Registry.Class_Access;",
-            "",
-            "      function New_Instance (Object : System.Address) return System.Address is",
-            "         Instance : constant Conversions.Object_Pointer := new Extended;",
-            "      begin",
-            "         Godot.Wrapper (Instance.all).Handle := Object;",
-            "         return Conversions.To_Address (Instance);",
-            "      end New_Instance;",
-            "",
-            "      pragma Warnings (Off, \"*is not modified, could be declared constant\");",
-            "      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;",
-            "      pragma Warnings (On, \"*is not modified, could be declared constant\");",
-            "",
-            "      procedure Notify (Instance : System.Address; What : Integer) is",
-            "      begin",
-            "         Notification_Callback (Conversions.To_Pointer (Instance).all, What);",
-            "      end Notify;",
-            "",
-            "      procedure Free_Instance (Instance : System.Address) is",
-            "         Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);",
-            "      begin",
-            "         Godot.Wrapper (Pointer.all).Handle := System.Null_Address;",
-            "         Deallocate (Pointer);",
-            "      end Free_Instance;",
-            "",
-        ]
+        body = ["   package body Extension is", ""]
         #  Variables, not the formals: GNAT warns about the call in a thunk instantiated with a static null.
         if formals:
             body.append('      pragma Warnings (Off, "*is not modified, could be declared constant");')
@@ -2226,216 +1976,12 @@ class Generator:
                      f"          (Extended, {formal}_Callback);"]
         if formals:
             body.append('      pragma Warnings (On, "*is not modified, could be declared constant");')
-        body += [
-            "",
-            "      procedure Register is",
-            "      begin",
-            f"         Class := Registry.New_Class (Name, \"{godot}\", New_Instance'Unrestricted_Access, "
-            "Free_Instance'Unrestricted_Access, Runs_In_Editor);",
-        ]
+        body += ["", "      procedure Register is", "      begin", "         Shared.Start_Class;"]
         for formal, owner, method in formals:
             body += [f"         if {formal} /= null then",
-                     f"            Registry.Add_Virtual (Class, \"{method['name']}\", {formal}_Thunk'Unrestricted_Access);",
+                     f"            Shared.Add_Virtual (\"{method['name']}\", {formal}_Thunk'Unrestricted_Access);",
                      "         end if;"]
-        body += [
-            "         if Notification /= null then",
-            "            Registry.Set_Notification (Class, Notify'Unrestricted_Access);",
-            "         end if;",
-            "         Registry.Register (Class);",
-            "         Run_Queued;",
-            "      end Register;",
-            "",
-            "      procedure Add_Signal",
-            "        (Signal    : Standard.String;",
-            "         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is",
-            "      begin",
-            "         Registry.Add_Signal (Class, Signal, Arguments);",
-            "      end Add_Signal;",
-            "",
-            "      type Method_Handler is new Godot.Callables.Handler with record",
-            "         Object : System.Address;",
-            "         Run    : Method;",
-            "      end record;",
-            "",
-            "      overriding procedure Call",
-            "        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);",
-            "",
-            "      overriding procedure Call",
-            "        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)",
-            "      is",
-            "         pragma Unreferenced (Result);",
-            "         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);",
-            "      begin",
-            "         if System.\"=\" (Instance, System.Null_Address) then",
-            "            raise Godot.Godot_Error with Name & \": the object of this Callable is gone\";",
-            "         end if;",
-            "         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);",
-            "      end Call;",
-            "",
-            "      type Procedure_Binding is new Registry.Method_Binding with record",
-            "         Call : Method;",
-            "      end record;",
-            "",
-            "      overriding procedure Invoke",
-            "        (Self      : Procedure_Binding;",
-            "         Instance  : System.Address;",
-            "         Arguments : Godot.Variant_Array;",
-            "         Result    : in out Godot.Variant);",
-            "",
-            "      overriding procedure Invoke",
-            "        (Self      : Procedure_Binding;",
-            "         Instance  : System.Address;",
-            "         Arguments : Godot.Variant_Array;",
-            "         Result    : in out Godot.Variant)",
-            "      is",
-            "         pragma Unreferenced (Result);",
-            "      begin",
-            "         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);",
-            "      end Invoke;",
-            "",
-            "      type Function_Binding is new Registry.Method_Binding with record",
-            "         Call : Function_Method;",
-            "      end record;",
-            "",
-            "      overriding procedure Invoke",
-            "        (Self      : Function_Binding;",
-            "         Instance  : System.Address;",
-            "         Arguments : Godot.Variant_Array;",
-            "         Result    : in out Godot.Variant);",
-            "",
-            "      overriding procedure Invoke",
-            "        (Self      : Function_Binding;",
-            "         Instance  : System.Address;",
-            "         Arguments : Godot.Variant_Array;",
-            "         Result    : in out Godot.Variant) is",
-            "      begin",
-            "         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);",
-            "      end Invoke;",
-            "",
-            "      type Getter_Binding is new Registry.Method_Binding with record",
-            "         Get : Getter;",
-            "      end record;",
-            "",
-            "      overriding procedure Invoke",
-            "        (Self      : Getter_Binding;",
-            "         Instance  : System.Address;",
-            "         Arguments : Godot.Variant_Array;",
-            "         Result    : in out Godot.Variant);",
-            "",
-            "      overriding procedure Invoke",
-            "        (Self      : Getter_Binding;",
-            "         Instance  : System.Address;",
-            "         Arguments : Godot.Variant_Array;",
-            "         Result    : in out Godot.Variant)",
-            "      is",
-            "         pragma Unreferenced (Arguments);",
-            "      begin",
-            "         Result := Self.Get (Conversions.To_Pointer (Instance).all);",
-            "      end Invoke;",
-            "",
-            "      type Setter_Binding is new Registry.Method_Binding with record",
-            "         Set : Setter;",
-            "      end record;",
-            "",
-            "      overriding procedure Invoke",
-            "        (Self      : Setter_Binding;",
-            "         Instance  : System.Address;",
-            "         Arguments : Godot.Variant_Array;",
-            "         Result    : in out Godot.Variant);",
-            "",
-            "      overriding procedure Invoke",
-            "        (Self      : Setter_Binding;",
-            "         Instance  : System.Address;",
-            "         Arguments : Godot.Variant_Array;",
-            "         Result    : in out Godot.Variant)",
-            "      is",
-            "         pragma Unreferenced (Result);",
-            "      begin",
-            "         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));",
-            "      end Invoke;",
-            "",
-            "      procedure Add_Method",
-            "        (Method_Name : Standard.String;",
-            "         Call        : not null Method;",
-            "         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;",
-            "         Defaults    : Godot.Variant_Array := Godot.NO_VARIANTS) is",
-            "      begin",
-            "         Registry.Add_Method",
-            "           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,",
-            "            Result => Godot.TYPE_NIL, Defaults => Defaults);",
-            "      end Add_Method;",
-            "",
-            "      procedure Add_Method",
-            "        (Method_Name : Standard.String;",
-            "         Call        : not null Function_Method;",
-            "         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;",
-            "         Result      : Godot.Variant_Type := Godot.TYPE_NIL;",
-            "         Defaults    : Godot.Variant_Array := Godot.NO_VARIANTS) is",
-            "      begin",
-            "         Registry.Add_Method",
-            "           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True,",
-            "            Result => Result, Defaults => Defaults);",
-            "      end Add_Method;",
-            "",
-            "      procedure Add_Static_Method",
-            "        (Method_Name : Standard.String;",
-            "         Call        : not null Godot.Callables.Procedure_Access;",
-            "         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;",
-            "         Defaults    : Godot.Variant_Array := Godot.NO_VARIANTS) is",
-            "      begin",
-            "         Registry.Add_Static_Method (Class, Method_Name, Call, Arguments, Defaults);",
-            "      end Add_Static_Method;",
-            "",
-            "      procedure Add_Static_Method",
-            "        (Method_Name : Standard.String;",
-            "         Call        : not null Godot.Callables.Function_Access;",
-            "         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;",
-            "         Result      : Godot.Variant_Type := Godot.TYPE_NIL;",
-            "         Defaults    : Godot.Variant_Array := Godot.NO_VARIANTS) is",
-            "      begin",
-            "         Registry.Add_Static_Method (Class, Method_Name, Call, Arguments, Result, Defaults);",
-            "      end Add_Static_Method;",
-            "",
-            "      procedure Add_Property",
-            "        (Property    : Standard.String;",
-            "         Kind        : Godot.Variant_Type;",
-            "         Get         : not null Getter;",
-            "         Set         : Setter := null;",
-            "         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;",
-            "         Hint_String : Standard.String := \"\";",
-            "         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is",
-            "      begin",
-            "         Registry.Add_Method",
-            "           (Class, \"get_\" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,",
-            "            Returns => True, Result => Kind);",
-            "         if Set /= null then",
-            "            Registry.Add_Method",
-            "              (Class, \"set_\" & Property, new Setter_Binding'(Set => Set), [(\"value\", Kind)],",
-            "               Returns => False, Result => Godot.TYPE_NIL);",
-            "         end if;",
-            "         Registry.Add_Property",
-            "           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),",
-            "            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then \"\" else \"set_\" & Property),",
-            "            \"get_\" & Property);",
-            "      end Add_Property;",
-            "",
-            "      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is",
-            "        (Godot.Callables.To_Callable",
-            "           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));",
-            "",
-            "      function Get (Item : Godot.Wrapper'Class) return access Extended is",
-            "        (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));",
-            "",
-            "   end Extension;",
-            "",
-        ]
-        typed_spec, typed_queue, typed_body = typed_generics()
-        after_class = body.index("      Class : Registry.Class_Access;") + 2
-        body[after_class:after_class] = typed_queue
-        end = spec.index("   end Extension;")
-        spec[end:end] = typed_spec
-        end = len(body) - 1 - body[::-1].index("   end Extension;")
-        body[end:end] = typed_body
+        body += ["         Shared.Finish_Class;", "      end Register;", "", "   end Extension;", ""]
         return spec, body
 
     def engine_hashes(self):

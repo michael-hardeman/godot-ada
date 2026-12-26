@@ -100,7 +100,7 @@ Method hashes are what make this survive updates: an extension generated against
 ### 3.3 Layer 3: hand-written
 
 - `Godot.Extension`: the generic `Library (Initialize, Deinitialize, Minimum_Level)`. The user instantiates it in their library's interface unit, which exports `godot_ada_init` (a gprbuild encapsulated library exports only its interface units). It loads `Thin`, reports missing interface functions, dispatches the level callbacks, and turns any Ada exception into an engine error.
-- `Godot.Registry` (private) and the generated `Godot.<Class>.Extension` generic make an Ada type a Godot class:
+- `Godot.Registry` (private), `Godot.Classes` and the generated `Godot.<Class>.Extension` generic make an Ada type a Godot class. `Godot.Classes` is the part that does not depend on the engine class: making and freeing instances, notifications, methods, properties, signals, the typed generics. Each class's `Extension` holds only its own virtual-method formals and their thunks, instantiates `Godot.Classes` as `Shared` and renames what it offers, so users write `Mover_Class.Function_1` either way. (Until the move, every extendable class carried its own copy: 76% of the generated lines. Moving it cut `src/generated` from 1.64M to 645k lines; build time did not change, since GNAT compiles a generic's body only where it is instantiated.)
 
   ```ada
   type Mover is new Godot.Node2D.Node2D with record ... end record;
