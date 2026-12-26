@@ -12,7 +12,26 @@ Needs GNAT with gprbuild, Python 3 and Godot 4.8 on the `PATH`.
 make test                      # generator tests, library build, engine smoke test, example self-tests
 make examples                  # just the example games: build, then a headless self-test each
 make update GODOT=4.9-stable   # fetch a new release's API, regenerate, test
+make scaffold                  # make a project with tools/new_project.py, build it, run its check
 make leaks                     # the smoke test under LeakSanitizer; fails on any leak
+```
+
+## Start a project
+
+```sh
+tools/new_project.py ../my_game      # an Ada class, a scene using it, and the files Godot needs
+cd ../my_game && gprbuild && godot --path .
+```
+
+The class it writes shows the typed API: each method, property and signal is one instantiation that names it and
+registers itself.
+
+```ada
+function Describe (Self : in out Mover) return String is ("at" & Self.Get_Position.X'Image);
+package Describe_Method is new Mover_Class.Function_0 (String, Describe, "describe") with Unreferenced;
+
+package Turned is new Mover_Class.Signal_1 (Long_Long_Integer, "turned", "laps");
+...  Turned.Emit (Self, Self.Laps);
 ```
 
 `examples/minimal` is the smallest extension. `tests/smoke` shows an Ada class (`AdaMover`) used as a scene root, and

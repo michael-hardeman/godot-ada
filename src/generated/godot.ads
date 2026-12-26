@@ -181,6 +181,9 @@ package Godot is
 
    type PackedVector4Array is private;
 
+   --  Any Godot value. Literals convert to it directly: Result := "done"; Arguments => [1, 2.5, "x"].
+   --  To_Variant ("x") is ambiguous, since GString, StringName, NodePath and Variant all take string
+   --  literals: write the literal alone, or To_Variant (String'("x")).
    type Variant is private
      with Integer_Literal => Variant_Integer_Literal,
           Real_Literal    => Variant_Real_Literal,
@@ -580,6 +583,55 @@ package Godot is
    function From_Variant (Item : Variant) return Long_Float renames To_Float;
    function From_Variant (Item : Variant) return Wrapper'Class renames To_Object;
    function From_Variant (Item : Variant) return Standard.String;
+
+   --  A Variant as itself, so the typed generics take Variant for a value of any type.
+   function From_Variant (Item : Variant) return Variant is (Item);
+   function To_Variant (Item : Variant) return Variant is (Item);
+
+   --  The Variant_Type of each type above, for generics: Kind_Of (Pointer'(null)), where Pointer is an
+   --  access type to it. The typed generics of an Extension default theirs to these.
+   pragma Warnings (Off, "formal parameter ""Item"" is not referenced");
+   function Kind_Of (Item : access GString) return Variant_Type is (TYPE_STRING);
+   function Kind_Of (Item : access Vector2) return Variant_Type is (TYPE_VECTOR2);
+   function Kind_Of (Item : access Vector2i) return Variant_Type is (TYPE_VECTOR2I);
+   function Kind_Of (Item : access Rect2) return Variant_Type is (TYPE_RECT2);
+   function Kind_Of (Item : access Rect2i) return Variant_Type is (TYPE_RECT2I);
+   function Kind_Of (Item : access Vector3) return Variant_Type is (TYPE_VECTOR3);
+   function Kind_Of (Item : access Vector3i) return Variant_Type is (TYPE_VECTOR3I);
+   function Kind_Of (Item : access Transform2D) return Variant_Type is (TYPE_TRANSFORM2D);
+   function Kind_Of (Item : access Vector4) return Variant_Type is (TYPE_VECTOR4);
+   function Kind_Of (Item : access Vector4i) return Variant_Type is (TYPE_VECTOR4I);
+   function Kind_Of (Item : access Plane) return Variant_Type is (TYPE_PLANE);
+   function Kind_Of (Item : access Quaternion) return Variant_Type is (TYPE_QUATERNION);
+   function Kind_Of (Item : access AABB) return Variant_Type is (TYPE_AABB);
+   function Kind_Of (Item : access Basis) return Variant_Type is (TYPE_BASIS);
+   function Kind_Of (Item : access Transform3D) return Variant_Type is (TYPE_TRANSFORM3D);
+   function Kind_Of (Item : access Projection) return Variant_Type is (TYPE_PROJECTION);
+   function Kind_Of (Item : access Color) return Variant_Type is (TYPE_COLOR);
+   function Kind_Of (Item : access StringName) return Variant_Type is (TYPE_STRING_NAME);
+   function Kind_Of (Item : access NodePath) return Variant_Type is (TYPE_NODE_PATH);
+   function Kind_Of (Item : access RID) return Variant_Type is (TYPE_RID);
+   function Kind_Of (Item : access Callable) return Variant_Type is (TYPE_CALLABLE);
+   function Kind_Of (Item : access Signal) return Variant_Type is (TYPE_SIGNAL);
+   function Kind_Of (Item : access Dictionary) return Variant_Type is (TYPE_DICTIONARY);
+   function Kind_Of (Item : access GArray) return Variant_Type is (TYPE_ARRAY);
+   function Kind_Of (Item : access PackedByteArray) return Variant_Type is (TYPE_PACKED_BYTE_ARRAY);
+   function Kind_Of (Item : access PackedInt32Array) return Variant_Type is (TYPE_PACKED_INT32_ARRAY);
+   function Kind_Of (Item : access PackedInt64Array) return Variant_Type is (TYPE_PACKED_INT64_ARRAY);
+   function Kind_Of (Item : access PackedFloat32Array) return Variant_Type is (TYPE_PACKED_FLOAT32_ARRAY);
+   function Kind_Of (Item : access PackedFloat64Array) return Variant_Type is (TYPE_PACKED_FLOAT64_ARRAY);
+   function Kind_Of (Item : access PackedStringArray) return Variant_Type is (TYPE_PACKED_STRING_ARRAY);
+   function Kind_Of (Item : access PackedVector2Array) return Variant_Type is (TYPE_PACKED_VECTOR2_ARRAY);
+   function Kind_Of (Item : access PackedVector3Array) return Variant_Type is (TYPE_PACKED_VECTOR3_ARRAY);
+   function Kind_Of (Item : access PackedColorArray) return Variant_Type is (TYPE_PACKED_COLOR_ARRAY);
+   function Kind_Of (Item : access PackedVector4Array) return Variant_Type is (TYPE_PACKED_VECTOR4_ARRAY);
+   function Kind_Of (Item : access Boolean) return Variant_Type is (TYPE_BOOL);
+   function Kind_Of (Item : access Long_Long_Integer) return Variant_Type is (TYPE_INT);
+   function Kind_Of (Item : access Long_Float) return Variant_Type is (TYPE_FLOAT);
+   function Kind_Of (Item : access Standard.String) return Variant_Type is (TYPE_STRING);
+   function Kind_Of (Item : access Wrapper'Class) return Variant_Type is (TYPE_OBJECT);
+   function Kind_Of (Item : access Variant) return Variant_Type is (TYPE_NIL);
+   pragma Warnings (On, "formal parameter ""Item"" is not referenced");
 
    VECTOR2_ZERO : constant Vector2 := Godot.Vector2'(0.0, 0.0);
    VECTOR2_ONE : constant Vector2 := Godot.Vector2'(1.0, 1.0);
@@ -3314,7 +3366,13 @@ package Godot is
 
    function Push_Back (Self : in out Godot.PackedByteArray; Value : Long_Long_Integer) return Boolean;
 
+   --  Push_Back, raising Godot_Error if it fails.
+   procedure Push_Back (Self : in out Godot.PackedByteArray; Value : Long_Long_Integer);
+
    function Append (Self : in out Godot.PackedByteArray; Value : Long_Long_Integer) return Boolean;
+
+   --  Append, raising Godot_Error if it fails.
+   procedure Append (Self : in out Godot.PackedByteArray; Value : Long_Long_Integer);
 
    procedure Append_Array (Self : in out Godot.PackedByteArray; Array_Value : Godot.PackedByteArray);
 
@@ -3328,6 +3386,9 @@ package Godot is
    procedure Fill (Self : in out Godot.PackedByteArray; Value : Long_Long_Integer);
 
    function Resize (Self : in out Godot.PackedByteArray; New_Size : Long_Long_Integer) return Long_Long_Integer;
+
+   --  Resize, raising Godot_Error if it fails.
+   procedure Resize (Self : in out Godot.PackedByteArray; New_Size : Long_Long_Integer);
 
    procedure Clear (Self : in out Godot.PackedByteArray);
 
@@ -3545,7 +3606,13 @@ package Godot is
 
    function Push_Back (Self : in out Godot.PackedInt32Array; Value : Long_Long_Integer) return Boolean;
 
+   --  Push_Back, raising Godot_Error if it fails.
+   procedure Push_Back (Self : in out Godot.PackedInt32Array; Value : Long_Long_Integer);
+
    function Append (Self : in out Godot.PackedInt32Array; Value : Long_Long_Integer) return Boolean;
+
+   --  Append, raising Godot_Error if it fails.
+   procedure Append (Self : in out Godot.PackedInt32Array; Value : Long_Long_Integer);
 
    procedure Append_Array (Self : in out Godot.PackedInt32Array; Array_Value : Godot.PackedInt32Array);
 
@@ -3559,6 +3626,9 @@ package Godot is
    procedure Fill (Self : in out Godot.PackedInt32Array; Value : Long_Long_Integer);
 
    function Resize (Self : in out Godot.PackedInt32Array; New_Size : Long_Long_Integer) return Long_Long_Integer;
+
+   --  Resize, raising Godot_Error if it fails.
+   procedure Resize (Self : in out Godot.PackedInt32Array; New_Size : Long_Long_Integer);
 
    procedure Clear (Self : in out Godot.PackedInt32Array);
 
@@ -3619,7 +3689,13 @@ package Godot is
 
    function Push_Back (Self : in out Godot.PackedInt64Array; Value : Long_Long_Integer) return Boolean;
 
+   --  Push_Back, raising Godot_Error if it fails.
+   procedure Push_Back (Self : in out Godot.PackedInt64Array; Value : Long_Long_Integer);
+
    function Append (Self : in out Godot.PackedInt64Array; Value : Long_Long_Integer) return Boolean;
+
+   --  Append, raising Godot_Error if it fails.
+   procedure Append (Self : in out Godot.PackedInt64Array; Value : Long_Long_Integer);
 
    procedure Append_Array (Self : in out Godot.PackedInt64Array; Array_Value : Godot.PackedInt64Array);
 
@@ -3633,6 +3709,9 @@ package Godot is
    procedure Fill (Self : in out Godot.PackedInt64Array; Value : Long_Long_Integer);
 
    function Resize (Self : in out Godot.PackedInt64Array; New_Size : Long_Long_Integer) return Long_Long_Integer;
+
+   --  Resize, raising Godot_Error if it fails.
+   procedure Resize (Self : in out Godot.PackedInt64Array; New_Size : Long_Long_Integer);
 
    procedure Clear (Self : in out Godot.PackedInt64Array);
 
@@ -3693,7 +3772,13 @@ package Godot is
 
    function Push_Back (Self : in out Godot.PackedFloat32Array; Value : Long_Float) return Boolean;
 
+   --  Push_Back, raising Godot_Error if it fails.
+   procedure Push_Back (Self : in out Godot.PackedFloat32Array; Value : Long_Float);
+
    function Append (Self : in out Godot.PackedFloat32Array; Value : Long_Float) return Boolean;
+
+   --  Append, raising Godot_Error if it fails.
+   procedure Append (Self : in out Godot.PackedFloat32Array; Value : Long_Float);
 
    procedure Append_Array (Self : in out Godot.PackedFloat32Array; Array_Value : Godot.PackedFloat32Array);
 
@@ -3707,6 +3792,9 @@ package Godot is
    procedure Fill (Self : in out Godot.PackedFloat32Array; Value : Long_Float);
 
    function Resize (Self : in out Godot.PackedFloat32Array; New_Size : Long_Long_Integer) return Long_Long_Integer;
+
+   --  Resize, raising Godot_Error if it fails.
+   procedure Resize (Self : in out Godot.PackedFloat32Array; New_Size : Long_Long_Integer);
 
    procedure Clear (Self : in out Godot.PackedFloat32Array);
 
@@ -3767,7 +3855,13 @@ package Godot is
 
    function Push_Back (Self : in out Godot.PackedFloat64Array; Value : Long_Float) return Boolean;
 
+   --  Push_Back, raising Godot_Error if it fails.
+   procedure Push_Back (Self : in out Godot.PackedFloat64Array; Value : Long_Float);
+
    function Append (Self : in out Godot.PackedFloat64Array; Value : Long_Float) return Boolean;
+
+   --  Append, raising Godot_Error if it fails.
+   procedure Append (Self : in out Godot.PackedFloat64Array; Value : Long_Float);
 
    procedure Append_Array (Self : in out Godot.PackedFloat64Array; Array_Value : Godot.PackedFloat64Array);
 
@@ -3781,6 +3875,9 @@ package Godot is
    procedure Fill (Self : in out Godot.PackedFloat64Array; Value : Long_Float);
 
    function Resize (Self : in out Godot.PackedFloat64Array; New_Size : Long_Long_Integer) return Long_Long_Integer;
+
+   --  Resize, raising Godot_Error if it fails.
+   procedure Resize (Self : in out Godot.PackedFloat64Array; New_Size : Long_Long_Integer);
 
    procedure Clear (Self : in out Godot.PackedFloat64Array);
 
@@ -3841,7 +3938,13 @@ package Godot is
 
    function Push_Back (Self : in out Godot.PackedStringArray; Value : Godot.GString) return Boolean;
 
+   --  Push_Back, raising Godot_Error if it fails.
+   procedure Push_Back (Self : in out Godot.PackedStringArray; Value : Godot.GString);
+
    function Append (Self : in out Godot.PackedStringArray; Value : Godot.GString) return Boolean;
+
+   --  Append, raising Godot_Error if it fails.
+   procedure Append (Self : in out Godot.PackedStringArray; Value : Godot.GString);
 
    procedure Append_Array (Self : in out Godot.PackedStringArray; Array_Value : Godot.PackedStringArray);
 
@@ -3855,6 +3958,9 @@ package Godot is
    procedure Fill (Self : in out Godot.PackedStringArray; Value : Godot.GString);
 
    function Resize (Self : in out Godot.PackedStringArray; New_Size : Long_Long_Integer) return Long_Long_Integer;
+
+   --  Resize, raising Godot_Error if it fails.
+   procedure Resize (Self : in out Godot.PackedStringArray; New_Size : Long_Long_Integer);
 
    procedure Clear (Self : in out Godot.PackedStringArray);
 
@@ -3915,7 +4021,13 @@ package Godot is
 
    function Push_Back (Self : in out Godot.PackedVector2Array; Value : Godot.Vector2) return Boolean;
 
+   --  Push_Back, raising Godot_Error if it fails.
+   procedure Push_Back (Self : in out Godot.PackedVector2Array; Value : Godot.Vector2);
+
    function Append (Self : in out Godot.PackedVector2Array; Value : Godot.Vector2) return Boolean;
+
+   --  Append, raising Godot_Error if it fails.
+   procedure Append (Self : in out Godot.PackedVector2Array; Value : Godot.Vector2);
 
    procedure Append_Array (Self : in out Godot.PackedVector2Array; Array_Value : Godot.PackedVector2Array);
 
@@ -3929,6 +4041,9 @@ package Godot is
    procedure Fill (Self : in out Godot.PackedVector2Array; Value : Godot.Vector2);
 
    function Resize (Self : in out Godot.PackedVector2Array; New_Size : Long_Long_Integer) return Long_Long_Integer;
+
+   --  Resize, raising Godot_Error if it fails.
+   procedure Resize (Self : in out Godot.PackedVector2Array; New_Size : Long_Long_Integer);
 
    procedure Clear (Self : in out Godot.PackedVector2Array);
 
@@ -3991,7 +4106,13 @@ package Godot is
 
    function Push_Back (Self : in out Godot.PackedVector3Array; Value : Godot.Vector3) return Boolean;
 
+   --  Push_Back, raising Godot_Error if it fails.
+   procedure Push_Back (Self : in out Godot.PackedVector3Array; Value : Godot.Vector3);
+
    function Append (Self : in out Godot.PackedVector3Array; Value : Godot.Vector3) return Boolean;
+
+   --  Append, raising Godot_Error if it fails.
+   procedure Append (Self : in out Godot.PackedVector3Array; Value : Godot.Vector3);
 
    procedure Append_Array (Self : in out Godot.PackedVector3Array; Array_Value : Godot.PackedVector3Array);
 
@@ -4005,6 +4126,9 @@ package Godot is
    procedure Fill (Self : in out Godot.PackedVector3Array; Value : Godot.Vector3);
 
    function Resize (Self : in out Godot.PackedVector3Array; New_Size : Long_Long_Integer) return Long_Long_Integer;
+
+   --  Resize, raising Godot_Error if it fails.
+   procedure Resize (Self : in out Godot.PackedVector3Array; New_Size : Long_Long_Integer);
 
    procedure Clear (Self : in out Godot.PackedVector3Array);
 
@@ -4067,7 +4191,13 @@ package Godot is
 
    function Push_Back (Self : in out Godot.PackedColorArray; Value : Godot.Color) return Boolean;
 
+   --  Push_Back, raising Godot_Error if it fails.
+   procedure Push_Back (Self : in out Godot.PackedColorArray; Value : Godot.Color);
+
    function Append (Self : in out Godot.PackedColorArray; Value : Godot.Color) return Boolean;
+
+   --  Append, raising Godot_Error if it fails.
+   procedure Append (Self : in out Godot.PackedColorArray; Value : Godot.Color);
 
    procedure Append_Array (Self : in out Godot.PackedColorArray; Array_Value : Godot.PackedColorArray);
 
@@ -4081,6 +4211,9 @@ package Godot is
    procedure Fill (Self : in out Godot.PackedColorArray; Value : Godot.Color);
 
    function Resize (Self : in out Godot.PackedColorArray; New_Size : Long_Long_Integer) return Long_Long_Integer;
+
+   --  Resize, raising Godot_Error if it fails.
+   procedure Resize (Self : in out Godot.PackedColorArray; New_Size : Long_Long_Integer);
 
    procedure Clear (Self : in out Godot.PackedColorArray);
 
@@ -4141,7 +4274,13 @@ package Godot is
 
    function Push_Back (Self : in out Godot.PackedVector4Array; Value : Godot.Vector4) return Boolean;
 
+   --  Push_Back, raising Godot_Error if it fails.
+   procedure Push_Back (Self : in out Godot.PackedVector4Array; Value : Godot.Vector4);
+
    function Append (Self : in out Godot.PackedVector4Array; Value : Godot.Vector4) return Boolean;
+
+   --  Append, raising Godot_Error if it fails.
+   procedure Append (Self : in out Godot.PackedVector4Array; Value : Godot.Vector4);
 
    procedure Append_Array (Self : in out Godot.PackedVector4Array; Array_Value : Godot.PackedVector4Array);
 
@@ -4155,6 +4294,9 @@ package Godot is
    procedure Fill (Self : in out Godot.PackedVector4Array; Value : Godot.Vector4);
 
    function Resize (Self : in out Godot.PackedVector4Array; New_Size : Long_Long_Integer) return Long_Long_Integer;
+
+   --  Resize, raising Godot_Error if it fails.
+   procedure Resize (Self : in out Godot.PackedVector4Array; New_Size : Long_Long_Integer);
 
    procedure Clear (Self : in out Godot.PackedVector4Array);
 

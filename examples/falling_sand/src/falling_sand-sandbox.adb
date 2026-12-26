@@ -62,24 +62,29 @@ package body Falling_Sand.Sandbox is
       end if;
    end Notification;
 
-   function Kind (Item : Variant) return Material is
-     (Material'Val
-        (Long_Long_Integer'Max (0, Long_Long_Integer'Min (Material'Pos (Material'Last), To_Integer (Item)))));
+   function Kind (Item : Long_Long_Integer) return Material is
+     (Material'Val (Long_Long_Integer'Max (0, Long_Long_Integer'Min (Material'Pos (Material'Last), Item))));
 
    --  reset (width: int, height: int, seed: int)
-   procedure Reset_Method (Self : in out Sandbox; Arguments : Variant_Array) is
+   procedure Reset_Method (Self : in out Sandbox; Width, Height, Seed : Long_Long_Integer) is
    begin
-      Reset (Self, Positive (To_Integer (Arguments (1))), Positive (To_Integer (Arguments (2))),
-             Interfaces.Unsigned_32 (To_Integer (Arguments (3))));
+      Reset (Self, Positive (Width), Positive (Height), Interfaces.Unsigned_32 (Seed));
       Draw_World (Self);
    end Reset_Method;
 
+   package Reset_Binding is new Sandbox_Class.Procedure_3
+     (Long_Long_Integer, Long_Long_Integer, Long_Long_Integer, Reset_Method, "reset", "width", "height", "seed")
+     with Unreferenced;
+
    --  paint (x: int, y: int, radius: int, material: int)
-   procedure Paint_Method (Self : in out Sandbox; Arguments : Variant_Array) is
+   procedure Paint_Method (Self : in out Sandbox; X, Y, Radius, Which : Long_Long_Integer) is
    begin
-      Paint (Self.World.all, Integer (To_Integer (Arguments (1))), Integer (To_Integer (Arguments (2))),
-             Integer (To_Integer (Arguments (3))), Kind (Arguments (4)));
+      Paint (Self.World.all, Integer (X), Integer (Y), Integer (Radius), Kind (Which));
    end Paint_Method;
+
+   package Paint_Binding is new Sandbox_Class.Procedure_4
+     (Long_Long_Integer, Long_Long_Integer, Long_Long_Integer, Long_Long_Integer, Paint_Method,
+      "paint", "x", "y", "radius", "material") with Unreferenced;
 
    --  step_world (): one step, for the self-test.
    procedure Step_World (Self : in out Sandbox) is
@@ -87,22 +92,20 @@ package body Falling_Sand.Sandbox is
       Step (Self.World.all);
    end Step_World;
 
-   package Step_Method is new Sandbox_Class.Procedure_0 (Step_World);
+   package Step_Method is new Sandbox_Class.Procedure_0 (Step_World, "step_world") with Unreferenced;
 
    --  count (material: int) -> int
    function Count_Of (Self : in out Sandbox; Kind : Long_Long_Integer) return Long_Long_Integer is
      (Long_Long_Integer (Count (Self.World.all, Material'Val (Kind))));
 
    package Count_Method is new Sandbox_Class.Function_1
-     (Long_Long_Integer, TYPE_INT, Long_Long_Integer, TYPE_INT, Count_Of);
+     (Long_Long_Integer, Long_Long_Integer, Count_Of, "count", "material") with Unreferenced;
 
    --  get_cells () -> PackedByteArray and get_lives () -> PackedByteArray: the state reference.gd is compared with.
    function Bytes (Values : Byte_Array) return PackedByteArray is
       Result : PackedByteArray;
    begin
-      if Resize (Result, Values'Length) /= 0 then
-         raise Godot_Error with "cannot allocate the bytes";
-      end if;
+      Resize (Result, Values'Length);
       declare
          View : Byte_Array (Values'Range) with Import, Address => Data (Result);
       begin
@@ -119,8 +122,8 @@ package body Falling_Sand.Sandbox is
 
    function Lives (Self : in out Sandbox) return PackedByteArray is (Bytes (Self.World.Life));
 
-   package Cells_Method is new Sandbox_Class.Function_0 (PackedByteArray, TYPE_PACKED_BYTE_ARRAY, Cells);
-   package Lives_Method is new Sandbox_Class.Function_0 (PackedByteArray, TYPE_PACKED_BYTE_ARRAY, Lives);
+   package Cells_Method is new Sandbox_Class.Function_0 (PackedByteArray, Cells, "get_cells") with Unreferenced;
+   package Lives_Method is new Sandbox_Class.Function_0 (PackedByteArray, Lives, "get_lives") with Unreferenced;
 
    function Paused (Self : Sandbox) return Boolean is (Self.Paused);
 
@@ -129,7 +132,7 @@ package body Falling_Sand.Sandbox is
       Self.Paused := Value;
    end Set_Paused;
 
-   package Paused_Property is new Sandbox_Class.Typed_Property (Boolean, TYPE_BOOL, Paused, Set_Paused);
+   package Paused_Property is new Sandbox_Class.Property (Boolean, Paused, Set_Paused, "paused") with Unreferenced;
 
    function Steps_Per_Tick (Self : Sandbox) return Long_Long_Integer is (Self.Steps_Per_Tick);
 
@@ -138,30 +141,24 @@ package body Falling_Sand.Sandbox is
       Self.Steps_Per_Tick := Long_Long_Integer'Max (1, Long_Long_Integer'Min (8, Value));
    end Set_Steps_Per_Tick;
 
-   package Steps_Property is new Sandbox_Class.Typed_Property
-     (Long_Long_Integer, TYPE_INT, Steps_Per_Tick, Set_Steps_Per_Tick);
+   package Steps_Property is new Sandbox_Class.Property
+     (Long_Long_Integer, Steps_Per_Tick, Set_Steps_Per_Tick, "steps_per_tick", Global_Scope.PROPERTY_HINT_RANGE,
+      "1,8,1") with Unreferenced;
 
-   function Step_Usec (Self : Sandbox) return Variant is (To_Variant (Self.Step_Usec));
-   function World_Width (Self : Sandbox) return Variant is (To_Variant (Long_Long_Integer (Self.World.Width)));
-   function World_Height (Self : Sandbox) return Variant is (To_Variant (Long_Long_Integer (Self.World.Height)));
+   function Step_Usec (Self : Sandbox) return Long_Long_Integer is (Self.Step_Usec);
+   function World_Width (Self : Sandbox) return Long_Long_Integer is (Long_Long_Integer (Self.World.Width));
+   function World_Height (Self : Sandbox) return Long_Long_Integer is (Long_Long_Integer (Self.World.Height));
+
+   package Usec_Property is new Sandbox_Class.Read_Only_Property (Long_Long_Integer, Step_Usec, "step_usec")
+     with Unreferenced;
+   package Width_Property is new Sandbox_Class.Read_Only_Property (Long_Long_Integer, World_Width, "world_width")
+     with Unreferenced;
+   package Height_Property is new Sandbox_Class.Read_Only_Property (Long_Long_Integer, World_Height, "world_height")
+     with Unreferenced;
 
    procedure Register is
    begin
       Sandbox_Class.Register;
-      Sandbox_Class.Add_Method
-        ("reset", Reset_Method'Access, [("width", TYPE_INT), ("height", TYPE_INT), ("seed", TYPE_INT)]);
-      Sandbox_Class.Add_Method
-        ("paint", Paint_Method'Access,
-         [("x", TYPE_INT), ("y", TYPE_INT), ("radius", TYPE_INT), ("material", TYPE_INT)]);
-      Step_Method.Add ("step_world");
-      Count_Method.Add ("count", "material");
-      Cells_Method.Add ("get_cells");
-      Lives_Method.Add ("get_lives");
-      Paused_Property.Add ("paused");
-      Steps_Property.Add ("steps_per_tick", Global_Scope.PROPERTY_HINT_RANGE, "1,8,1");
-      Sandbox_Class.Add_Property ("step_usec", TYPE_INT, Step_Usec'Access);
-      Sandbox_Class.Add_Property ("world_width", TYPE_INT, World_Width'Access);
-      Sandbox_Class.Add_Property ("world_height", TYPE_INT, World_Height'Access);
    end Register;
 
 end Falling_Sand.Sandbox;

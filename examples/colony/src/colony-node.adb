@@ -2,6 +2,7 @@ with Ada.Real_Time;
 with Interfaces;
 with Godot.Global_Scope;
 with Godot.Object;
+with Godot.Object_Values;
 with Colony_Economy; use Colony_Economy;
 
 package body Colony.Node is
@@ -11,6 +12,8 @@ package body Colony.Node is
    use Ada.Strings.Unbounded;
 
    TILE : constant Float := 16.0;  --  pixels per cell
+
+   type Coins_Array is array (Positive range <>) of Coins;
 
    GOOD_COLORS : constant array (Good) of Color :=
      [Log => (0.55, 0.35, 0.17, 1.0), Ore => (0.45, 0.45, 0.52, 1.0), Plank => (0.93, 0.76, 0.45, 1.0),
@@ -53,6 +56,8 @@ package body Colony.Node is
       end loop;
    end Sync_Tiles;
 
+   package Tools_Sold is new Colony_Class.Signal_1 (Long_Long_Integer, "tools_sold", "count");
+
    procedure Report (Self : in out Colony_Node) is
       Tools : constant Natural := Sold (Self.World.all) (Tool);
    begin
@@ -60,7 +65,7 @@ package body Colony.Node is
       Self.Queue_Redraw;
       if Tools /= Self.Tools_Sold then
          Self.Tools_Sold := Tools;
-         Self.Emit_Signal ("tools_sold", [To_Variant (Long_Long_Integer (Tools))]);
+         Tools_Sold.Emit (Self, Long_Long_Integer (Tools));
       end if;
    end Report;
 
@@ -143,11 +148,14 @@ package body Colony.Node is
    -- Methods --
    -------------
 
-   --  attach (ground: TileMapLayer, buildings: TileMapLayer)
-   procedure Attach (Self : in out Colony_Node; Arguments : Variant_Array) is
+   package Layers is new Godot.Object_Values (TileMapLayer.TileMapLayer);
+   use Layers;
+
+   --  attach (ground: TileMapLayer, buildings: TileMapLayer): the layers to draw the colony on.
+   procedure Attach (Self : in out Colony_Node; Ground, Buildings : TileMapLayer.TileMapLayer) is
    begin
-      Self.Ground := TileMapLayer.TileMapLayer (To_Object (Arguments (1)));
-      Self.Buildings := TileMapLayer.TileMapLayer (To_Object (Arguments (2)));
+      Self.Ground := Ground;
+      Self.Buildings := Buildings;
       Self.Ground.Clear;
       Self.Buildings.Clear;
       for Y in 0 .. HEIGHT - 1 loop
@@ -162,8 +170,12 @@ package body Colony.Node is
       end;
    end Attach;
 
-   procedure New_Colony_Method (Self : in out Colony_Node; Seed : Long_Long_Integer) renames New_Colony;
-   package New_Colony_Binding is new Colony_Class.Procedure_1 (Long_Long_Integer, TYPE_INT, New_Colony_Method);
+   package Attach_Method is new Colony_Class.Procedure_2
+     (TileMapLayer.TileMapLayer, TileMapLayer.TileMapLayer, Attach, "attach", "ground", "buildings")
+     with Unreferenced;
+
+   package New_Colony_Method is new Colony_Class.Procedure_1 (Long_Long_Integer, New_Colony, "new_colony", "seed")
+     with Unreferenced;
 
    function Kind_Named (Name : String; Kind : out Structure) return Boolean is
    begin
@@ -175,66 +187,72 @@ package body Colony.Node is
    end Kind_Named;
 
    --  build (kind: String, cell: Vector2i, facing: int) -> String: "" if built, or why not.
-   procedure Build_Method (Self : in out Colony_Node; Arguments : Variant_Array; Result : in out Variant) is
-      Kind_Name : constant String := To_String (To_GString (Arguments (1)));
-      Cell      : constant Vector2i := To_Vector2i (Arguments (2));
-      Facing    : constant Long_Long_Integer := To_Integer (Arguments (3));
-      Kind      : Structure;
+   function Build_Here (Self : in out Colony_Node; Kind_Name : String; Cell : Vector2i; Facing : Long_Long_Integer)
+     return String
+   is
+      Kind : Structure;
    begin
       if not Kind_Named (Kind_Name, Kind) then
-         Result := To_Variant (String'("unknown building"));
-         return;
+         return "unknown building";
       end if;
-      Result := To_Variant
-        (String'(case Build (Self.World.all, Kind, (Cell.X, Cell.Y), Direction'Val (Facing mod 4)) is
+      return Result : constant String :=
+        (case Build (Self.World.all, Kind, (Cell.X, Cell.Y), Direction'Val (Facing mod 4)) is
             when Built         => "",
             when No_Money      => "not enough money",
             when Occupied      => "something is already there",
             when Out_Of_Bounds => "off the map",
             when Wrong_Ground  => (if Kind = Mine then "mines go on ore" else "needs open ground"),
-            when No_Access     => "nowhere to walk to it from"));
-      Report (Self);
-   end Build_Method;
+            when No_Access     => "nowhere to walk to it from")
+      do
+         Report (Self);
+      end return;
+   end Build_Here;
+
+   package Build_Method is new Colony_Class.Function_3
+     (String, Vector2i, Long_Long_Integer, String, Build_Here, "build", "kind", "cell", "facing") with Unreferenced;
 
    --  demolish (cell: Vector2i) -> bool
-   function Demolish_Method (Self : in out Colony_Node; Cell : Vector2i) return Boolean is
+   function Demolish_Here (Self : in out Colony_Node; Cell : Vector2i) return Boolean is
       Done : constant Boolean := Demolish (Self.World.all, (Cell.X, Cell.Y));
    begin
       Report (Self);
       return Done;
-   end Demolish_Method;
-   package Demolish_Binding is new Colony_Class.Function_1
-     (Vector2i, TYPE_VECTOR2I, Boolean, TYPE_BOOL, Demolish_Method);
+   end Demolish_Here;
+
+   package Demolish_Method is new Colony_Class.Function_1 (Vector2i, Boolean, Demolish_Here, "demolish", "cell")
+     with Unreferenced;
 
    --  describe (cell: Vector2i) -> String
-   function Describe_Method (Self : in out Colony_Node; Cell : Vector2i) return GString is
-     (if In_Map ((Cell.X, Cell.Y)) then +Describe (Self.World.all, (Cell.X, Cell.Y)) else +"");
-   package Describe_Binding is new Colony_Class.Function_1
-     (Vector2i, TYPE_VECTOR2I, GString, TYPE_STRING, Describe_Method);
+   function Describe_Cell (Self : in out Colony_Node; Cell : Vector2i) return String is
+     (if In_Map ((Cell.X, Cell.Y)) then Describe (Self.World.all, (Cell.X, Cell.Y)) else "");
+
+   package Describe_Method is new Colony_Class.Function_1 (Vector2i, String, Describe_Cell, "describe", "cell")
+     with Unreferenced;
 
    --  cost (kind: String) -> String, such as "60.00"
-   function Cost_Method (Self : in out Colony_Node; Kind_Name : GString) return GString is
+   function Cost_Of (Self : in out Colony_Node; Kind_Name : String) return String is
       pragma Unreferenced (Self);
       Kind : Structure;
    begin
-      return (if Kind_Named (To_String (Kind_Name), Kind) then +Money_Image (COSTS (Kind)) else +"");
-   end Cost_Method;
-   package Cost_Binding is new Colony_Class.Function_1 (GString, TYPE_STRING, GString, TYPE_STRING, Cost_Method);
+      return (if Kind_Named (Kind_Name, Kind) then Money_Image (COSTS (Kind)) else "");
+   end Cost_Of;
+
+   package Cost_Method is new Colony_Class.Function_1 (String, String, Cost_Of, "cost", "kind") with Unreferenced;
 
    --  step_ticks (count: int): run the colony by hand, for the self-test, faster than real time.
    procedure Step_Ticks (Self : in out Colony_Node; Count : Long_Long_Integer) is
    begin
       Run (Self, Natural (Long_Long_Integer'Max (0, Long_Long_Integer'Min (1_000_000, Count))));
    end Step_Ticks;
-   package Step_Binding is new Colony_Class.Procedure_1 (Long_Long_Integer, TYPE_INT, Step_Ticks);
+
+   package Step_Method is new Colony_Class.Procedure_1 (Long_Long_Integer, Step_Ticks, "step_ticks", "count")
+     with Unreferenced;
 
    function To_Packed (C : Counts) return PackedInt64Array is
       Result : PackedInt64Array;
    begin
       for N of C loop
-         if Append (Result, Long_Long_Integer (N)) then
-            raise Godot_Error with "cannot grow an array";
-         end if;
+         Append (Result, Long_Long_Integer (N));
       end loop;
       return Result;
    end To_Packed;
@@ -243,65 +261,79 @@ package body Colony.Node is
 
    --  goods (which: String) -> PackedInt64Array, one count per good (log, ore, plank, iron, tool): "produced",
    --  "consumed", "sold", "lost" or "in_world".
-   function Goods (Self : in out Colony_Node; Which : GString) return PackedInt64Array is
-      Name : constant String := To_String (Which);
-   begin
-      return To_Packed (if Name = "produced" then Produced (Self.World.all)
-                        elsif Name = "consumed" then Consumed (Self.World.all)
-                        elsif Name = "sold" then Sold (Self.World.all)
-                        elsif Name = "lost" then Lost (Self.World.all)
-                        else In_World (Self.World.all));
-   end Goods;
-   package Goods_Binding is new Colony_Class.Function_1
-     (GString, TYPE_STRING, PackedInt64Array, TYPE_PACKED_INT64_ARRAY, Goods);
+   function Goods (Self : in out Colony_Node; Which : String) return PackedInt64Array is
+     (To_Packed (if Which = "produced" then Produced (Self.World.all)
+                 elsif Which = "consumed" then Consumed (Self.World.all)
+                 elsif Which = "sold" then Sold (Self.World.all)
+                 elsif Which = "lost" then Lost (Self.World.all)
+                 else In_World (Self.World.all)));
+
+   package Goods_Method is new Colony_Class.Function_1 (String, PackedInt64Array, Goods, "goods", "which")
+     with Unreferenced;
 
    --  ledger () -> PackedInt64Array of cents: spent, income, wages, refunds.
-   function Ledger_Method (Self : in out Colony_Node) return PackedInt64Array is
-      type Entries is array (1 .. 4) of Coins;
+   function Ledger_Of (Self : in out Colony_Node) return PackedInt64Array is
       Books  : constant Ledger := Accounts (Self.World.all);
       Result : PackedInt64Array;
    begin
-      for C of Entries'[Books.Spent, Books.Income, Books.Wages, Books.Refunds] loop
-         if Append (Result, Cents (C)) then
-            raise Godot_Error with "cannot grow an array";
-         end if;
+      for C of Coins_Array'[Books.Spent, Books.Income, Books.Wages, Books.Refunds] loop
+         Append (Result, Cents (C));
       end loop;
       return Result;
-   end Ledger_Method;
-   package Ledger_Binding is new Colony_Class.Function_0 (PackedInt64Array, TYPE_PACKED_INT64_ARRAY, Ledger_Method);
+   end Ledger_Of;
+
+   package Ledger_Method is new Colony_Class.Function_0 (PackedInt64Array, Ledger_Of, "ledger") with Unreferenced;
 
    --  prices () -> PackedStringArray, the market's price for each good.
-   function Prices_Method (Self : in out Colony_Node) return PackedStringArray is
+   function Prices_Of (Self : in out Colony_Node) return PackedStringArray is
       Result : PackedStringArray;
    begin
       for P of Prices (Self.World.all) loop
-         if Append (Result, +Money_Image (P)) then
-            raise Godot_Error with "cannot grow an array";
-         end if;
+         Append (Result, +Money_Image (P));
       end loop;
       return Result;
-   end Prices_Method;
-   package Prices_Binding is new Colony_Class.Function_0 (PackedStringArray, TYPE_PACKED_STRING_ARRAY, Prices_Method);
+   end Prices_Of;
+
+   package Prices_Method is new Colony_Class.Function_0 (PackedStringArray, Prices_Of, "prices") with Unreferenced;
 
    ----------------
    -- Properties --
    ----------------
 
-   function Money_Of (Self : Colony_Node) return Variant is (To_Variant (Money_Image (Money (Self.World.all))));
-   function Money_Cents_Of (Self : Colony_Node) return Variant is (To_Variant (Cents (Money (Self.World.all))));
-   function Tick_Of (Self : Colony_Node) return Variant is (To_Variant (Long_Long_Integer (Tick (Self.World.all))));
-   function Workers_Of (Self : Colony_Node) return Variant is
-     (To_Variant (Long_Long_Integer (Worker_Count (Self.World.all))));
-   function Belt_Of (Self : Colony_Node) return Variant is
-     (To_Variant (Long_Long_Integer (Belt_Deliveries (Self.World.all))));
-   function Usec_Of (Self : Colony_Node) return Variant is (To_Variant (Self.Step_Usec));
-   function Error_Of (Self : Colony_Node) return Variant is (To_Variant (To_String (Self.Last_Error)));
-   function Map_Size_Of (Self : Colony_Node) return Variant is
+   function Money_Of (Self : Colony_Node) return String is (Money_Image (Money (Self.World.all)));
+   function Money_Cents_Of (Self : Colony_Node) return Long_Long_Integer is (Cents (Money (Self.World.all)));
+   function Tick_Of (Self : Colony_Node) return Long_Long_Integer is (Long_Long_Integer (Tick (Self.World.all)));
+   function Workers_Of (Self : Colony_Node) return Long_Long_Integer is
+     (Long_Long_Integer (Worker_Count (Self.World.all)));
+   function Belt_Of (Self : Colony_Node) return Long_Long_Integer is
+     (Long_Long_Integer (Belt_Deliveries (Self.World.all)));
+   function Usec_Of (Self : Colony_Node) return Long_Long_Integer is (Self.Step_Usec);
+   function Error_Of (Self : Colony_Node) return String is (To_String (Self.Last_Error));
+
+   package Money_Property is new Colony_Class.Read_Only_Property (String, Money_Of, "money") with Unreferenced;
+   package Money_Cents_Property is new Colony_Class.Read_Only_Property
+     (Long_Long_Integer, Money_Cents_Of, "money_cents") with Unreferenced;
+   package Tick_Property is new Colony_Class.Read_Only_Property (Long_Long_Integer, Tick_Of, "tick")
+     with Unreferenced;
+   package Workers_Property is new Colony_Class.Read_Only_Property (Long_Long_Integer, Workers_Of, "workers")
+     with Unreferenced;
+   package Belt_Property is new Colony_Class.Read_Only_Property (Long_Long_Integer, Belt_Of, "belt_deliveries")
+     with Unreferenced;
+   package Usec_Property is new Colony_Class.Read_Only_Property (Long_Long_Integer, Usec_Of, "step_usec")
+     with Unreferenced;
+   package Error_Property is new Colony_Class.Read_Only_Property (String, Error_Of, "last_error") with Unreferenced;
+
+   --  map_size: the colony's size in cells.
+   function Map_Size_Of (Self : Colony_Node) return Vector2i is
       pragma Unreferenced (Self);
    begin
-      return To_Variant (Vector2i'(WIDTH, HEIGHT));
+      return (WIDTH, HEIGHT);
    end Map_Size_Of;
 
+   package Map_Size_Property is new Colony_Class.Read_Only_Property (Vector2i, Map_Size_Of, "map_size")
+     with Unreferenced;
+
+   --  speed: ticks per physics frame, 0 (paused) to 16.
    function Speed_Of (Self : Colony_Node) return Long_Long_Integer is (Long_Long_Integer (Self.Speed));
 
    procedure Set_Speed (Self : in out Colony_Node; Value : Long_Long_Integer) is
@@ -309,14 +341,15 @@ package body Colony.Node is
       Self.Speed := Natural (Long_Long_Integer'Max (0, Long_Long_Integer'Min (16, Value)));
    end Set_Speed;
 
-   package Speed_Property is new Colony_Class.Typed_Property (Long_Long_Integer, TYPE_INT, Speed_Of, Set_Speed);
+   package Speed_Property is new Colony_Class.Property
+     (Long_Long_Integer, Speed_Of, Set_Speed, "speed", Global_Scope.PROPERTY_HINT_RANGE, "0,16,1") with Unreferenced;
 
    --  state: the whole colony as text. Setting it loads a colony; text that is not a sound save leaves the colony as
    --  it was, and says why in last_error.
-   function State_Of (Self : Colony_Node) return GString is (+Save (Self.World.all));
+   function State_Of (Self : Colony_Node) return String is (Save (Self.World.all));
 
-   procedure Set_State (Self : in out Colony_Node; Value : GString) is
-      Loaded : constant World_Access := Load (To_String (Value), Self.Last_Error);
+   procedure Set_State (Self : in out Colony_Node; Value : String) is
+      Loaded : constant World_Access := Load (Value, Self.Last_Error);
    begin
       if Loaded = null then
          Global_Scope.Push_Error ("AdaColony: cannot load the colony: " & To_String (Self.Last_Error));
@@ -328,34 +361,12 @@ package body Colony.Node is
       Report (Self);
    end Set_State;
 
-   package State_Property is new Colony_Class.Typed_Property (GString, TYPE_STRING, State_Of, Set_State);
+   package State_Property is new Colony_Class.Property
+     (String, State_Of, Set_State, "state", Usage => Global_Scope.PROPERTY_USAGE_NONE) with Unreferenced;
 
    procedure Register is
    begin
       Colony_Class.Register;
-      Colony_Class.Add_Signal ("tools_sold", [("count", TYPE_INT)]);
-      Colony_Class.Add_Method ("attach", Attach'Access, [("ground", TYPE_OBJECT), ("buildings", TYPE_OBJECT)]);
-      New_Colony_Binding.Add ("new_colony", "seed");
-      Colony_Class.Add_Method
-        ("build", Build_Method'Access, [("kind", TYPE_STRING), ("cell", TYPE_VECTOR2I), ("facing", TYPE_INT)],
-         Result => TYPE_STRING);
-      Demolish_Binding.Add ("demolish", "cell");
-      Describe_Binding.Add ("describe", "cell");
-      Cost_Binding.Add ("cost", "kind");
-      Step_Binding.Add ("step_ticks", "count");
-      Goods_Binding.Add ("goods", "which");
-      Ledger_Binding.Add ("ledger");
-      Prices_Binding.Add ("prices");
-      Speed_Property.Add ("speed", Global_Scope.PROPERTY_HINT_RANGE, "0,16,1");
-      State_Property.Add ("state", Usage => Global_Scope.PROPERTY_USAGE_NONE);
-      Colony_Class.Add_Property ("money", TYPE_STRING, Money_Of'Access);
-      Colony_Class.Add_Property ("money_cents", TYPE_INT, Money_Cents_Of'Access);
-      Colony_Class.Add_Property ("tick", TYPE_INT, Tick_Of'Access);
-      Colony_Class.Add_Property ("workers", TYPE_INT, Workers_Of'Access);
-      Colony_Class.Add_Property ("belt_deliveries", TYPE_INT, Belt_Of'Access);
-      Colony_Class.Add_Property ("step_usec", TYPE_INT, Usec_Of'Access);
-      Colony_Class.Add_Property ("last_error", TYPE_STRING, Error_Of'Access);
-      Colony_Class.Add_Property ("map_size", TYPE_VECTOR2I, Map_Size_Of'Access);
    end Register;
 
 end Colony.Node;

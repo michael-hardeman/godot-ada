@@ -45,4 +45,28 @@ func _ready() -> void:
 	forget("dog", 1)
 	check(recall("") == "", "a typed procedure of two arguments")
 
+	check(place(3, 4, "at") == "at 3 4", "a typed method of three arguments: %s" % place(3, 4, "at"))
+	var saved_speed := speed
+	store_sum(1.0, 2.0, 3.0, 4.5)
+	check(speed == 10.5, "a typed procedure of four arguments")
+	speed = saved_speed
+	check(name_of(self) == name and typed.name_of(self) == name, "a typed engine-object argument")
+
+	var bumped_with: Array[int] = []
+	bumped.connect(func(count: int) -> void: bumped_with.append(count))
+	bump()
+	check(bumped_with == [3], "a typed signal emitted from Ada: %s" % [bumped_with])
+	check(bump_count == 3, "a typed read-only property")
+	for property in get_property_list():
+		if property["name"] == "bump_count":
+			check(property["usage"] & PROPERTY_USAGE_READ_ONLY != 0, "a read-only property is read-only in the editor")
+			check(property["type"] == TYPE_INT, "a typed property's Variant type is inferred")
+	var arguments: Array = []
+	for method in get_method_list():
+		if method["name"] == "place":
+			for argument in method["args"]:
+				arguments.append([argument["name"], argument["type"]])
+	check(arguments == [["x", TYPE_INT], ["y", TYPE_INT], ["label", TYPE_STRING]],
+			"typed arguments' names and types: %s" % [arguments])
+
 	script_done()

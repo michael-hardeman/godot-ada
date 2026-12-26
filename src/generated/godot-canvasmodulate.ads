@@ -149,101 +149,326 @@ package Godot.CanvasModulate is
       --  thread may have freed the object.
       function Get (Item : Godot.Wrapper'Class) return access Extended;
 
-      --  Typed forms of Add_Property and Add_Method, for Ada values instead of Variants. A Value, Argument_N
-      --  or Result_Type needs To_Variant and From_Variant, which default to the ones visible where you
-      --  instantiate (Godot has them for Boolean, Long_Long_Integer, Long_Float, String, Wrapper'Class and
-      --  the built-ins); Kind, Kind_N and Result_Kind are their Variant_Type. Instantiate at library level:
+      --  Typed methods, properties and signals: Ada values instead of Variants, named once, where you
+      --  instantiate. Instantiate at library level, before Register runs (as the package elaborates):
+      --  Register adds every one to the class, in the order they were instantiated. Nothing else need name
+      --  the instance: with Unreferenced says so, and keeps GNAT from warning that it is not referenced.
       --
-      --     function Speed (Self : Player) return Long_Float is (Self.Speed);
-      --     procedure Set_Speed (Self : in out Player; Value : Long_Float);
-      --     package Speed_Property is new Player_Class.Typed_Property
-      --       (Long_Float, TYPE_FLOAT, Speed, Set_Speed);
       --     function Jump (Self : in out Player; Height : Long_Float) return Boolean;
       --     package Jump_Method is new Player_Class.Function_1
-      --       (Long_Float, TYPE_FLOAT, Boolean, TYPE_BOOL, Jump);
-      --     ...  after Register: Speed_Property.Add ("speed"); Jump_Method.Add ("jump", "height");
+      --       (Long_Float, Boolean, Jump, "jump", "height") with Unreferenced;
+      --     function Speed (Self : Player) return Long_Float is (Self.Speed);
+      --     procedure Set_Speed (Self : in out Player; Value : Long_Float);
+      --     package Speed_Property is new Player_Class.Property
+      --       (Long_Float, Speed, Set_Speed, "speed") with Unreferenced;
+      --     package Landed is new Player_Class.Signal_1 (Long_Float, "landed", "speed");
+      --     ...  Landed.Emit (Self, 3.5);
       --
-      --  More arguments, defaults and static methods take the Variant forms.
+      --  Each Ada type needs From_Variant, To_Variant and Kind_Of (its Variant_Type), which default to the ones
+      --  visible where you instantiate: Godot has them for Boolean, Long_Long_Integer, Long_Float, String,
+      --  Variant (any value) and every built-in; instantiate Godot.Object_Values for an engine class.
+      --  More than 4 arguments, defaults and static methods take Add_Method and its kin.
+
+      --  The property Property_Name, read by Get and written by Set, as @export does in GDScript; Hint and
+      --  Hint_String refine how the editor edits it (PROPERTY_HINT_RANGE with "0,100,1").
       generic
          type Value (<>) is private;
-         Kind : Godot.Variant_Type;
          with function Get (Self : Extended) return Value;
          with procedure Set (Self : in out Extended; Item : Value);
+         Property_Name : Standard.String;
+         Hint          : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String   : Standard.String := "";
+         Usage         : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT;
          with function To_Variant (Item : Value) return Godot.Variant is <>;
          with function From_Variant (Item : Godot.Variant) return Value is <>;
-      package Typed_Property is
-         procedure Add
-           (Property    : Standard.String;
-            Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
-            Hint_String : Standard.String := "";
-            Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT);
-      end Typed_Property;
+         with function Kind_Of (Item : access Value) return Godot.Variant_Type is <>;
+      package Property is
+      private
+         procedure Add_To_Class;
+      end Property;
+
+      --  The property Property_Name, read by Get, shown read-only in the inspector, as @export does in GDScript; Hint
+      --  and
+      --  Hint_String refine how the editor edits it (PROPERTY_HINT_RANGE with "0,100,1").
+      generic
+         type Value (<>) is private;
+         with function Get (Self : Extended) return Value;
+         Property_Name : Standard.String;
+         Hint          : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String   : Standard.String := "";
+         Usage         : Godot.Global_Scope.PropertyUsageFlags :=
+           Godot.Global_Scope."or" (Godot.Global_Scope.PROPERTY_USAGE_EDITOR,
+           Godot.Global_Scope.PROPERTY_USAGE_READ_ONLY);
+         with function To_Variant (Item : Value) return Godot.Variant is <>;
+         with function Kind_Of (Item : access Value) return Godot.Variant_Type is <>;
+      package Read_Only_Property is
+      private
+         procedure Add_To_Class;
+      end Read_Only_Property;
 
       generic
          type Result_Type (<>) is private;
-         Result_Kind : Godot.Variant_Type;
          with function Call (Self : in out Extended) return Result_Type;
+         Method_Name : Standard.String;
          with function To_Variant (Item : Result_Type) return Godot.Variant is <>;
+         with function Kind_Of (Item : access Result_Type) return Godot.Variant_Type is <>;
       package Function_0 is
-         procedure Add (Method_Name : Standard.String);
+      private
+         procedure Add_To_Class;
       end Function_0;
 
       generic
          type Argument_1 (<>) is private;
-         Kind_1 : Godot.Variant_Type;
          type Result_Type (<>) is private;
-         Result_Kind : Godot.Variant_Type;
          with function Call (Self : in out Extended; Item_1 : Argument_1) return Result_Type;
+         Method_Name : Standard.String;
+         Name_1 : Standard.String := "arg_1";
          with function From_Variant (Item : Godot.Variant) return Argument_1 is <>;
+         with function Kind_Of (Item : access Argument_1) return Godot.Variant_Type is <>;
          with function To_Variant (Item : Result_Type) return Godot.Variant is <>;
+         with function Kind_Of (Item : access Result_Type) return Godot.Variant_Type is <>;
       package Function_1 is
-         procedure Add (Method_Name : Standard.String; Name_1 : Standard.String := "arg_1");
+      private
+         procedure Add_To_Class;
       end Function_1;
 
       generic
          type Argument_1 (<>) is private;
-         Kind_1 : Godot.Variant_Type;
          type Argument_2 (<>) is private;
-         Kind_2 : Godot.Variant_Type;
          type Result_Type (<>) is private;
-         Result_Kind : Godot.Variant_Type;
          with function Call (Self : in out Extended; Item_1 : Argument_1; Item_2 : Argument_2) return Result_Type;
+         Method_Name : Standard.String;
+         Name_1 : Standard.String := "arg_1";
+         Name_2 : Standard.String := "arg_2";
          with function From_Variant (Item : Godot.Variant) return Argument_1 is <>;
+         with function Kind_Of (Item : access Argument_1) return Godot.Variant_Type is <>;
          with function From_Variant (Item : Godot.Variant) return Argument_2 is <>;
+         with function Kind_Of (Item : access Argument_2) return Godot.Variant_Type is <>;
          with function To_Variant (Item : Result_Type) return Godot.Variant is <>;
+         with function Kind_Of (Item : access Result_Type) return Godot.Variant_Type is <>;
       package Function_2 is
-         procedure Add (Method_Name : Standard.String; Name_1 : Standard.String := "arg_1"; Name_2 : Standard.String :=
-           "arg_2");
+      private
+         procedure Add_To_Class;
       end Function_2;
 
       generic
+         type Argument_1 (<>) is private;
+         type Argument_2 (<>) is private;
+         type Argument_3 (<>) is private;
+         type Result_Type (<>) is private;
+         with function Call
+           (Self : in out Extended; Item_1 : Argument_1; Item_2 : Argument_2; Item_3 : Argument_3) return Result_Type;
+         Method_Name : Standard.String;
+         Name_1 : Standard.String := "arg_1";
+         Name_2 : Standard.String := "arg_2";
+         Name_3 : Standard.String := "arg_3";
+         with function From_Variant (Item : Godot.Variant) return Argument_1 is <>;
+         with function Kind_Of (Item : access Argument_1) return Godot.Variant_Type is <>;
+         with function From_Variant (Item : Godot.Variant) return Argument_2 is <>;
+         with function Kind_Of (Item : access Argument_2) return Godot.Variant_Type is <>;
+         with function From_Variant (Item : Godot.Variant) return Argument_3 is <>;
+         with function Kind_Of (Item : access Argument_3) return Godot.Variant_Type is <>;
+         with function To_Variant (Item : Result_Type) return Godot.Variant is <>;
+         with function Kind_Of (Item : access Result_Type) return Godot.Variant_Type is <>;
+      package Function_3 is
+      private
+         procedure Add_To_Class;
+      end Function_3;
+
+      generic
+         type Argument_1 (<>) is private;
+         type Argument_2 (<>) is private;
+         type Argument_3 (<>) is private;
+         type Argument_4 (<>) is private;
+         type Result_Type (<>) is private;
+         with function Call
+           (Self :
+             in out Extended; Item_1 :
+             Argument_1; Item_2 : Argument_2; Item_3 : Argument_3; Item_4 : Argument_4) return Result_Type;
+         Method_Name : Standard.String;
+         Name_1 : Standard.String := "arg_1";
+         Name_2 : Standard.String := "arg_2";
+         Name_3 : Standard.String := "arg_3";
+         Name_4 : Standard.String := "arg_4";
+         with function From_Variant (Item : Godot.Variant) return Argument_1 is <>;
+         with function Kind_Of (Item : access Argument_1) return Godot.Variant_Type is <>;
+         with function From_Variant (Item : Godot.Variant) return Argument_2 is <>;
+         with function Kind_Of (Item : access Argument_2) return Godot.Variant_Type is <>;
+         with function From_Variant (Item : Godot.Variant) return Argument_3 is <>;
+         with function Kind_Of (Item : access Argument_3) return Godot.Variant_Type is <>;
+         with function From_Variant (Item : Godot.Variant) return Argument_4 is <>;
+         with function Kind_Of (Item : access Argument_4) return Godot.Variant_Type is <>;
+         with function To_Variant (Item : Result_Type) return Godot.Variant is <>;
+         with function Kind_Of (Item : access Result_Type) return Godot.Variant_Type is <>;
+      package Function_4 is
+      private
+         procedure Add_To_Class;
+      end Function_4;
+
+      generic
          with procedure Call (Self : in out Extended);
+         Method_Name : Standard.String;
       package Procedure_0 is
-         procedure Add (Method_Name : Standard.String);
+      private
+         procedure Add_To_Class;
       end Procedure_0;
 
       generic
          type Argument_1 (<>) is private;
-         Kind_1 : Godot.Variant_Type;
          with procedure Call (Self : in out Extended; Item_1 : Argument_1);
+         Method_Name : Standard.String;
+         Name_1 : Standard.String := "arg_1";
          with function From_Variant (Item : Godot.Variant) return Argument_1 is <>;
+         with function Kind_Of (Item : access Argument_1) return Godot.Variant_Type is <>;
       package Procedure_1 is
-         procedure Add (Method_Name : Standard.String; Name_1 : Standard.String := "arg_1");
+      private
+         procedure Add_To_Class;
       end Procedure_1;
 
       generic
          type Argument_1 (<>) is private;
-         Kind_1 : Godot.Variant_Type;
          type Argument_2 (<>) is private;
-         Kind_2 : Godot.Variant_Type;
          with procedure Call (Self : in out Extended; Item_1 : Argument_1; Item_2 : Argument_2);
+         Method_Name : Standard.String;
+         Name_1 : Standard.String := "arg_1";
+         Name_2 : Standard.String := "arg_2";
          with function From_Variant (Item : Godot.Variant) return Argument_1 is <>;
+         with function Kind_Of (Item : access Argument_1) return Godot.Variant_Type is <>;
          with function From_Variant (Item : Godot.Variant) return Argument_2 is <>;
+         with function Kind_Of (Item : access Argument_2) return Godot.Variant_Type is <>;
       package Procedure_2 is
-         procedure Add (Method_Name : Standard.String; Name_1 : Standard.String := "arg_1"; Name_2 : Standard.String :=
-           "arg_2");
+      private
+         procedure Add_To_Class;
       end Procedure_2;
 
+      generic
+         type Argument_1 (<>) is private;
+         type Argument_2 (<>) is private;
+         type Argument_3 (<>) is private;
+         with procedure Call (Self : in out Extended; Item_1 : Argument_1; Item_2 : Argument_2; Item_3 : Argument_3);
+         Method_Name : Standard.String;
+         Name_1 : Standard.String := "arg_1";
+         Name_2 : Standard.String := "arg_2";
+         Name_3 : Standard.String := "arg_3";
+         with function From_Variant (Item : Godot.Variant) return Argument_1 is <>;
+         with function Kind_Of (Item : access Argument_1) return Godot.Variant_Type is <>;
+         with function From_Variant (Item : Godot.Variant) return Argument_2 is <>;
+         with function Kind_Of (Item : access Argument_2) return Godot.Variant_Type is <>;
+         with function From_Variant (Item : Godot.Variant) return Argument_3 is <>;
+         with function Kind_Of (Item : access Argument_3) return Godot.Variant_Type is <>;
+      package Procedure_3 is
+      private
+         procedure Add_To_Class;
+      end Procedure_3;
+
+      generic
+         type Argument_1 (<>) is private;
+         type Argument_2 (<>) is private;
+         type Argument_3 (<>) is private;
+         type Argument_4 (<>) is private;
+         with procedure Call
+           (Self : in out Extended; Item_1 : Argument_1; Item_2 : Argument_2; Item_3 : Argument_3; Item_4 : Argument_4);
+         Method_Name : Standard.String;
+         Name_1 : Standard.String := "arg_1";
+         Name_2 : Standard.String := "arg_2";
+         Name_3 : Standard.String := "arg_3";
+         Name_4 : Standard.String := "arg_4";
+         with function From_Variant (Item : Godot.Variant) return Argument_1 is <>;
+         with function Kind_Of (Item : access Argument_1) return Godot.Variant_Type is <>;
+         with function From_Variant (Item : Godot.Variant) return Argument_2 is <>;
+         with function Kind_Of (Item : access Argument_2) return Godot.Variant_Type is <>;
+         with function From_Variant (Item : Godot.Variant) return Argument_3 is <>;
+         with function Kind_Of (Item : access Argument_3) return Godot.Variant_Type is <>;
+         with function From_Variant (Item : Godot.Variant) return Argument_4 is <>;
+         with function Kind_Of (Item : access Argument_4) return Godot.Variant_Type is <>;
+      package Procedure_4 is
+      private
+         procedure Add_To_Class;
+      end Procedure_4;
+
+      --  A signal of the class, as the signal keyword in GDScript. Emit raises Godot_Error if Godot
+      --  refuses it (connecting and emitting is Godot.Object's Connect and so on).
+
+      generic
+         Signal_Name : Standard.String;
+      package Signal_0 is
+         procedure Emit (Self : Extended);
+      private
+         procedure Add_To_Class;
+      end Signal_0;
+
+      generic
+         type Argument_1 (<>) is private;
+         Signal_Name : Standard.String;
+         Name_1 : Standard.String := "arg_1";
+         with function To_Variant (Item : Argument_1) return Godot.Variant is <>;
+         with function Kind_Of (Item : access Argument_1) return Godot.Variant_Type is <>;
+      package Signal_1 is
+         procedure Emit (Self : Extended; Item_1 : Argument_1);
+      private
+         procedure Add_To_Class;
+      end Signal_1;
+
+      generic
+         type Argument_1 (<>) is private;
+         type Argument_2 (<>) is private;
+         Signal_Name : Standard.String;
+         Name_1 : Standard.String := "arg_1";
+         Name_2 : Standard.String := "arg_2";
+         with function To_Variant (Item : Argument_1) return Godot.Variant is <>;
+         with function Kind_Of (Item : access Argument_1) return Godot.Variant_Type is <>;
+         with function To_Variant (Item : Argument_2) return Godot.Variant is <>;
+         with function Kind_Of (Item : access Argument_2) return Godot.Variant_Type is <>;
+      package Signal_2 is
+         procedure Emit (Self : Extended; Item_1 : Argument_1; Item_2 : Argument_2);
+      private
+         procedure Add_To_Class;
+      end Signal_2;
+
+      generic
+         type Argument_1 (<>) is private;
+         type Argument_2 (<>) is private;
+         type Argument_3 (<>) is private;
+         Signal_Name : Standard.String;
+         Name_1 : Standard.String := "arg_1";
+         Name_2 : Standard.String := "arg_2";
+         Name_3 : Standard.String := "arg_3";
+         with function To_Variant (Item : Argument_1) return Godot.Variant is <>;
+         with function Kind_Of (Item : access Argument_1) return Godot.Variant_Type is <>;
+         with function To_Variant (Item : Argument_2) return Godot.Variant is <>;
+         with function Kind_Of (Item : access Argument_2) return Godot.Variant_Type is <>;
+         with function To_Variant (Item : Argument_3) return Godot.Variant is <>;
+         with function Kind_Of (Item : access Argument_3) return Godot.Variant_Type is <>;
+      package Signal_3 is
+         procedure Emit (Self : Extended; Item_1 : Argument_1; Item_2 : Argument_2; Item_3 : Argument_3);
+      private
+         procedure Add_To_Class;
+      end Signal_3;
+
+      generic
+         type Argument_1 (<>) is private;
+         type Argument_2 (<>) is private;
+         type Argument_3 (<>) is private;
+         type Argument_4 (<>) is private;
+         Signal_Name : Standard.String;
+         Name_1 : Standard.String := "arg_1";
+         Name_2 : Standard.String := "arg_2";
+         Name_3 : Standard.String := "arg_3";
+         Name_4 : Standard.String := "arg_4";
+         with function To_Variant (Item : Argument_1) return Godot.Variant is <>;
+         with function Kind_Of (Item : access Argument_1) return Godot.Variant_Type is <>;
+         with function To_Variant (Item : Argument_2) return Godot.Variant is <>;
+         with function Kind_Of (Item : access Argument_2) return Godot.Variant_Type is <>;
+         with function To_Variant (Item : Argument_3) return Godot.Variant is <>;
+         with function Kind_Of (Item : access Argument_3) return Godot.Variant_Type is <>;
+         with function To_Variant (Item : Argument_4) return Godot.Variant is <>;
+         with function Kind_Of (Item : access Argument_4) return Godot.Variant_Type is <>;
+      package Signal_4 is
+         procedure Emit
+           (Self : Extended; Item_1 : Argument_1; Item_2 : Argument_2; Item_3 : Argument_3; Item_4 : Argument_4);
+      private
+         procedure Add_To_Class;
+      end Signal_4;
    end Extension;
 
 private

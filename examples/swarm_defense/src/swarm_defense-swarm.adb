@@ -1,6 +1,7 @@
 with Ada.Real_Time;
 with Interfaces;
 with Godot.Object;
+with Godot.Object_Values;
 
 package body Swarm_Defense.Swarm is
 
@@ -42,6 +43,9 @@ package body Swarm_Defense.Swarm is
       Self.Bullet_Mesh.Set_Visible_Instance_Count (Bullets (Self.Game.all));
    end Draw_Game;
 
+   package Wave_Started_Signal is new Swarm_Class.Signal_1 (Long_Long_Integer, "wave_started", "wave");
+   package Game_Over_Signal is new Swarm_Class.Signal_1 (Long_Long_Integer, "game_over", "score");
+
    --  One step of Dt seconds: simulate, draw, and tell GDScript what happened.
    procedure Advance (Self : in out Swarm; Dt : Long_Float) is
       use Ada.Real_Time;
@@ -51,10 +55,10 @@ package body Swarm_Defense.Swarm is
       Self.Step_Usec := Long_Long_Integer (To_Duration (Clock - Start) * 1_000_000);
       Draw_Game (Self);
       if Wave_Started (Self.Game.all) then
-         Self.Emit_Signal ("wave_started", [To_Variant (Long_Long_Integer (Wave (Self.Game.all)))]);
+         Wave_Started_Signal.Emit (Self, Long_Long_Integer (Wave (Self.Game.all)));
       end if;
       if Ended (Self.Game.all) then
-         Self.Emit_Signal ("game_over", [To_Variant (Long_Long_Integer (Score (Self.Game.all)))]);
+         Game_Over_Signal.Emit (Self, Long_Long_Integer (Score (Self.Game.all)));
       end if;
    end Advance;
 
@@ -77,19 +81,23 @@ package body Swarm_Defense.Swarm is
       Mesh.Set_Transform_Format (MultiMesh.TRANSFORM_2D);
       Mesh.Set_Instance_Count (Count);
       Mesh.Set_Visible_Instance_Count (0);
-      if Resize (Buffer, Long_Long_Integer (Count * 8)) /= 0 then
-         raise Godot_Error with "cannot allocate a MultiMesh buffer";
-      end if;
+      Resize (Buffer, Long_Long_Integer (Count * 8));
    end Prepare;
 
+   package Meshes is new Godot.Object_Values (MultiMesh.MultiMesh);
+   use Meshes;
+
    --  attach (drones: MultiMesh, bullets: MultiMesh)
-   procedure Attach (Self : in out Swarm; Arguments : Variant_Array) is
+   procedure Attach (Self : in out Swarm; Drones, Bullets : MultiMesh.MultiMesh) is
    begin
-      Self.Drone_Mesh := MultiMesh.MultiMesh (To_Object (Arguments (1)));
-      Self.Bullet_Mesh := MultiMesh.MultiMesh (To_Object (Arguments (2)));
+      Self.Drone_Mesh := Drones;
+      Self.Bullet_Mesh := Bullets;
       Prepare (Self.Drone_Mesh, Self.Drone_Buffer, MAX_DRONES);
       Prepare (Self.Bullet_Mesh, Self.Bullet_Buffer, MAX_BULLETS);
    end Attach;
+
+   package Attach_Binding is new Swarm_Class.Procedure_2
+     (MultiMesh.MultiMesh, MultiMesh.MultiMesh, Attach, "attach", "drones", "bullets") with Unreferenced;
 
    --  restart (seed: int)
    procedure Restart_Method (Self : in out Swarm; Seed : Long_Long_Integer) is
@@ -98,10 +106,11 @@ package body Swarm_Defense.Swarm is
       Draw_Game (Self);
    end Restart_Method;
 
-   package Restart_Binding is new Swarm_Class.Procedure_1 (Long_Long_Integer, TYPE_INT, Restart_Method);
+   package Restart_Binding is new Swarm_Class.Procedure_1 (Long_Long_Integer, Restart_Method, "restart", "seed")
+     with Unreferenced;
 
    --  step_game (dt: float): one step by hand, for the self-test, which runs the game faster than real time.
-   package Step_Binding is new Swarm_Class.Procedure_1 (Long_Float, TYPE_FLOAT, Advance);
+   package Step_Binding is new Swarm_Class.Procedure_1 (Long_Float, Advance, "step_game", "dt") with Unreferenced;
 
    --  fire (origin: Vector2, direction: Vector2)
    procedure Fire_Method (Self : in out Swarm; Origin, Direction : Vector2) is
@@ -109,13 +118,15 @@ package body Swarm_Defense.Swarm is
       Fire (Self.Game.all, To_Point (Origin), To_Point (Direction));
    end Fire_Method;
 
-   package Fire_Binding is new Swarm_Class.Procedure_2 (Vector2, TYPE_VECTOR2, Vector2, TYPE_VECTOR2, Fire_Method);
+   package Fire_Binding is new Swarm_Class.Procedure_2
+     (Vector2, Vector2, Fire_Method, "fire", "origin", "direction") with Unreferenced;
 
    --  nearest_drone (from: Vector2) -> Vector2
    function Nearest (Self : in out Swarm; From : Vector2) return Vector2 is
      (To_Vector2 (Nearest_Drone (Self.Game.all, To_Point (From))));
 
-   package Nearest_Binding is new Swarm_Class.Function_1 (Vector2, TYPE_VECTOR2, Vector2, TYPE_VECTOR2, Nearest);
+   package Nearest_Binding is new Swarm_Class.Function_1 (Vector2, Vector2, Nearest, "nearest_drone", "from")
+     with Unreferenced;
 
    --  spawn_now (count: int)
    procedure Spawn_Now_Method (Self : in out Swarm; Count : Long_Long_Integer) is
@@ -123,16 +134,15 @@ package body Swarm_Defense.Swarm is
       Spawn_Now (Self.Game.all, Natural (Long_Long_Integer'Max (0, Long_Long_Integer'Min (MAX_DRONES, Count))));
    end Spawn_Now_Method;
 
-   package Spawn_Now_Binding is new Swarm_Class.Procedure_1 (Long_Long_Integer, TYPE_INT, Spawn_Now_Method);
+   package Spawn_Now_Binding is new Swarm_Class.Procedure_1 (Long_Long_Integer, Spawn_Now_Method, "spawn_now", "count")
+     with Unreferenced;
 
    --  get_drone_positions () -> PackedVector2Array
    function Positions (Self : in out Swarm) return PackedVector2Array is
       Result : PackedVector2Array;
    begin
       if Drones (Self.Game.all) > 0 then
-         if Resize (Result, Long_Long_Integer (Drones (Self.Game.all))) /= 0 then
-            raise Godot_Error with "cannot allocate the positions";
-         end if;
+         Resize (Result, Long_Long_Integer (Drones (Self.Game.all)));
          declare
             View : Point_Array (1 .. Drones (Self.Game.all)) with Import, Address => Data (Result);
          begin
@@ -142,7 +152,8 @@ package body Swarm_Defense.Swarm is
       return Result;
    end Positions;
 
-   package Positions_Binding is new Swarm_Class.Function_0 (PackedVector2Array, TYPE_PACKED_VECTOR2_ARRAY, Positions);
+   package Positions_Binding is new Swarm_Class.Function_0 (PackedVector2Array, Positions, "get_drone_positions")
+     with Unreferenced;
 
    function Player_Position (Self : Swarm) return Vector2 is (To_Vector2 (Player (Self.Game.all)));
 
@@ -151,39 +162,36 @@ package body Swarm_Defense.Swarm is
       Set_Player (Self.Game.all, To_Point (Value));
    end Set_Player_Position;
 
-   package Player_Property is new Swarm_Class.Typed_Property
-     (Vector2, TYPE_VECTOR2, Player_Position, Set_Player_Position);
+   package Player_Property is new Swarm_Class.Property
+     (Vector2, Player_Position, Set_Player_Position, "player_position") with Unreferenced;
 
-   function Count (Value : Natural) return Variant is (To_Variant (Long_Long_Integer (Value)));
+   function Count (Value : Natural) return Long_Long_Integer is (Long_Long_Integer (Value));
 
-   function Score_Of (Self : Swarm) return Variant is (Count (Score (Self.Game.all)));
-   function Wave_Of (Self : Swarm) return Variant is (Count (Wave (Self.Game.all)));
-   function Health_Of (Self : Swarm) return Variant is (Count (Beacon_Health (Self.Game.all)));
-   function Drones_Of (Self : Swarm) return Variant is (Count (Drones (Self.Game.all)));
-   function Bullets_Of (Self : Swarm) return Variant is (Count (Bullets (Self.Game.all)));
-   function Over_Of (Self : Swarm) return Variant is (To_Variant (Over (Self.Game.all)));
-   function Step_Usec_Of (Self : Swarm) return Variant is (To_Variant (Self.Step_Usec));
+   function Score_Of (Self : Swarm) return Long_Long_Integer is (Count (Score (Self.Game.all)));
+   function Wave_Of (Self : Swarm) return Long_Long_Integer is (Count (Wave (Self.Game.all)));
+   function Health_Of (Self : Swarm) return Long_Long_Integer is (Count (Beacon_Health (Self.Game.all)));
+   function Drones_Of (Self : Swarm) return Long_Long_Integer is (Count (Drones (Self.Game.all)));
+   function Bullets_Of (Self : Swarm) return Long_Long_Integer is (Count (Bullets (Self.Game.all)));
+   function Over_Of (Self : Swarm) return Boolean is (Over (Self.Game.all));
+   function Step_Usec_Of (Self : Swarm) return Long_Long_Integer is (Self.Step_Usec);
+
+   package Score_Property is new Swarm_Class.Read_Only_Property (Long_Long_Integer, Score_Of, "score")
+     with Unreferenced;
+   package Wave_Property is new Swarm_Class.Read_Only_Property (Long_Long_Integer, Wave_Of, "wave")
+     with Unreferenced;
+   package Health_Property is new Swarm_Class.Read_Only_Property (Long_Long_Integer, Health_Of, "beacon_health")
+     with Unreferenced;
+   package Drones_Property is new Swarm_Class.Read_Only_Property (Long_Long_Integer, Drones_Of, "drones")
+     with Unreferenced;
+   package Bullets_Property is new Swarm_Class.Read_Only_Property (Long_Long_Integer, Bullets_Of, "bullets")
+     with Unreferenced;
+   package Over_Property is new Swarm_Class.Read_Only_Property (Boolean, Over_Of, "over") with Unreferenced;
+   package Usec_Property is new Swarm_Class.Read_Only_Property (Long_Long_Integer, Step_Usec_Of, "step_usec")
+     with Unreferenced;
 
    procedure Register is
    begin
       Swarm_Class.Register;
-      Swarm_Class.Add_Signal ("wave_started", [("wave", TYPE_INT)]);
-      Swarm_Class.Add_Signal ("game_over", [("score", TYPE_INT)]);
-      Swarm_Class.Add_Method ("attach", Attach'Access, [("drones", TYPE_OBJECT), ("bullets", TYPE_OBJECT)]);
-      Restart_Binding.Add ("restart", "seed");
-      Step_Binding.Add ("step_game", "dt");
-      Fire_Binding.Add ("fire", "origin", "direction");
-      Nearest_Binding.Add ("nearest_drone", "from");
-      Spawn_Now_Binding.Add ("spawn_now", "count");
-      Positions_Binding.Add ("get_drone_positions");
-      Player_Property.Add ("player_position");
-      Swarm_Class.Add_Property ("score", TYPE_INT, Score_Of'Access);
-      Swarm_Class.Add_Property ("wave", TYPE_INT, Wave_Of'Access);
-      Swarm_Class.Add_Property ("beacon_health", TYPE_INT, Health_Of'Access);
-      Swarm_Class.Add_Property ("drones", TYPE_INT, Drones_Of'Access);
-      Swarm_Class.Add_Property ("bullets", TYPE_INT, Bullets_Of'Access);
-      Swarm_Class.Add_Property ("over", TYPE_BOOL, Over_Of'Access);
-      Swarm_Class.Add_Property ("step_usec", TYPE_INT, Step_Usec_Of'Access);
    end Register;
 
 end Swarm_Defense.Swarm;

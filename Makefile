@@ -2,20 +2,23 @@
 # make generate                  regenerate src/generated from api/$(GODOT)
 # make update GODOT=4.9-stable   fetch a new release's API, regenerate, test
 # make examples                  build the example games and run their headless self-tests
+# make scaffold                  make a project with tools/new_project.py, build it and run its check
 # make leaks                     smoke test under LeakSanitizer: fails on any leak, Ada's or the engine's
 #
 # GODOT_BINARY is the engine that runs the smoke test; it must be the release in GODOT or newer.
 
 GODOT ?= 4.8-stable
 GODOT_BINARY ?= godot
+# A run that has not finished in this many seconds has hung (a script that cannot load its class waits forever).
+GODOT_TIMEOUT ?= 600
 GPRBUILD ?= gprbuild -j0
 LSAN ?= $(shell gcc -print-file-name=liblsan.so)
 
 EXAMPLES = falling_sand swarm_defense delve colony
 
-.PHONY: test generate update generator-test build smoke leaks fetch examples $(EXAMPLES)
+.PHONY: test generate update generator-test build smoke scaffold leaks fetch examples $(EXAMPLES)
 
-test: generator-test build smoke examples
+test: generator-test build smoke scaffold examples
 
 generate:
 	python3 tools/generate.py api/$(GODOT)
@@ -37,8 +40,15 @@ build:
 smoke: build
 	$(GPRBUILD) -P tests/smoke/smoke.gpr
 	mkdir -p tests/smoke/.godot && echo "res://smoke.gdextension" > tests/smoke/.godot/extension_list.cfg
-	cd tests/smoke && $(GODOT_BINARY) --headless --path . > smoke.log 2>&1; status=$$?; cat smoke.log; \
+	cd tests/smoke && timeout $(GODOT_TIMEOUT) $(GODOT_BINARY) --headless --path . > smoke.log 2>&1; status=$$?; cat smoke.log; \
 		grep -q "^SMOKE PASS$$" smoke.log && [ $$status -eq 0 ]
+
+# A new project from tools/new_project.py, in a scratch directory: it must build and pass its own check.
+scaffold: build
+	dir=$$(mktemp -d)/scaffold_check && python3 tools/new_project.py $$dir > /dev/null \
+		&& $(GPRBUILD) -q -P $$dir/scaffold_check.gpr \
+		&& cd $$dir && timeout $(GODOT_TIMEOUT) $(GODOT_BINARY) --headless --path . -- --check > check.log 2>&1; status=$$?; \
+		cat $$dir/check.log; grep -q "^CHECK PASS$$" $$dir/check.log && [ $$status -eq 0 ] && rm -rf $$(dirname $$dir)
 
 examples: $(EXAMPLES)
 
@@ -46,7 +56,7 @@ examples: $(EXAMPLES)
 $(EXAMPLES): build
 	$(GPRBUILD) -P examples/$@/$@.gpr
 	mkdir -p examples/$@/.godot && echo "res://$@.gdextension" > examples/$@/.godot/extension_list.cfg
-	cd examples/$@ && $(GODOT_BINARY) --headless --path . -- --selftest > selftest.log 2>&1; status=$$?; \
+	cd examples/$@ && timeout $(GODOT_TIMEOUT) $(GODOT_BINARY) --headless --path . -- --selftest > selftest.log 2>&1; status=$$?; \
 		cat selftest.log; grep -q "^EXAMPLE PASS$$" selftest.log && [ $$status -eq 0 ]
 
 # The library is preloaded too, so it stays mapped after Godot unloads it and the report can name its frames.

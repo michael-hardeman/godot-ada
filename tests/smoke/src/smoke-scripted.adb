@@ -1,6 +1,7 @@
 with Interfaces.C.Strings;
 with System;
 with Godot.Global_Scope;
+with Godot.Object_Values;
 with Godot.Thin;
 with Godot.RefCounted;
 
@@ -22,12 +23,6 @@ package body Smoke.Scripted is
       Result := To_Variant (To_Integer (Arguments (1)) + To_Integer (Arguments (2)));
    end Add;
 
-   --  echo (value: Variant) -> Variant
-   procedure Echo (Self : in out Scripted; Arguments : Variant_Array; Result : in out Variant) is
-      pragma Unreferenced (Self);
-   begin
-      Result := Arguments (1);
-   end Echo;
 
    --  make_counter () -> Object: a new RefCounted, whose only reference goes to the caller.
    procedure Make_Counter (Self : in out Scripted; Arguments : Variant_Array; Result : in out Variant) is
@@ -71,7 +66,8 @@ package body Smoke.Scripted is
       Self.Health := Value;
    end Set_Health;
 
-   package Health_Property is new Scripted_Class.Typed_Property (Long_Long_Integer, TYPE_INT, Health, Set_Health);
+   package Health_Property is new Scripted_Class.Property (Long_Long_Integer, Health, Set_Health, "health")
+     with Unreferenced;
 
    function Scale (Self : in out Scripted; Left, Right : Long_Float) return Long_Float is
       pragma Unreferenced (Self);
@@ -79,30 +75,39 @@ package body Smoke.Scripted is
       return Left * Right;
    end Scale;
 
-   package Scale_Method is new Scripted_Class.Function_2 (Long_Float, TYPE_FLOAT, Long_Float, TYPE_FLOAT, Long_Float,
-                                                         TYPE_FLOAT, Scale);
+   package Scale_Method is new Scripted_Class.Function_2
+     (Long_Float, Long_Float, Long_Float, Scale, "scale", "left", "right") with Unreferenced;
+
+   package Bumped is new Scripted_Class.Signal_1 (Long_Long_Integer, "bumped", "count");
 
    procedure Bump (Self : in out Scripted) is
    begin
       Self.Bumps := Self.Bumps + 1;
+      Bumped.Emit (Self, Long_Long_Integer (Self.Bumps));
    end Bump;
 
-   package Bump_Method is new Scripted_Class.Procedure_0 (Bump);
+   package Bump_Method is new Scripted_Class.Procedure_0 (Bump, "bump") with Unreferenced;
 
    function Bumps (Self : in out Scripted) return Long_Long_Integer is (Long_Long_Integer (Self.Bumps));
 
-   package Bumps_Method is new Scripted_Class.Function_0 (Long_Long_Integer, TYPE_INT, Bumps);
+   package Bumps_Method is new Scripted_Class.Function_0 (Long_Long_Integer, Bumps, "bumps") with Unreferenced;
+
+   function Bump_Count (Self : Scripted) return Long_Long_Integer is (Long_Long_Integer (Self.Bumps));
+
+   package Bump_Count_Property is new Scripted_Class.Read_Only_Property (Long_Long_Integer, Bump_Count, "bump_count")
+     with Unreferenced;
 
    procedure Remember (Self : in out Scripted; Text : GString) is
    begin
       Self.Memory := Text;
    end Remember;
 
-   package Remember_Method is new Scripted_Class.Procedure_1 (GString, TYPE_STRING, Remember);
+   package Remember_Method is new Scripted_Class.Procedure_1 (GString, Remember, "remember", "text") with Unreferenced;
 
    function Recall (Self : in out Scripted; Prefix : String) return String is (Prefix & To_String (Self.Memory));
 
-   package Recall_Method is new Scripted_Class.Function_1 (String, TYPE_STRING, String, TYPE_STRING, Recall);
+   package Recall_Method is new Scripted_Class.Function_1 (String, String, Recall, "recall", "prefix")
+     with Unreferenced;
 
    procedure Forget (Self : in out Scripted; Text : GString; Times : Long_Long_Integer) is
    begin
@@ -111,7 +116,45 @@ package body Smoke.Scripted is
       end if;
    end Forget;
 
-   package Forget_Method is new Scripted_Class.Procedure_2 (GString, TYPE_STRING, Long_Long_Integer, TYPE_INT, Forget);
+   package Forget_Method is new Scripted_Class.Procedure_2
+     (GString, Long_Long_Integer, Forget, "forget", "text", "times") with Unreferenced;
+
+   function Echo (Self : in out Scripted; Value : Variant) return Variant is
+      pragma Unreferenced (Self);
+   begin
+      return Value;
+   end Echo;
+
+   package Echo_Method is new Scripted_Class.Function_1 (Variant, Variant, Echo, "echo", "value") with Unreferenced;
+
+   function Place (Self : in out Scripted; X, Y : Long_Long_Integer; Label : String) return String is
+      pragma Unreferenced (Self);
+   begin
+      return Label & X'Image & Y'Image;
+   end Place;
+
+   package Place_Method is new Scripted_Class.Function_3
+     (Long_Long_Integer, Long_Long_Integer, String, String, Place, "place", "x", "y", "label") with Unreferenced;
+
+   procedure Store_Sum (Self : in out Scripted; A, B, C, D : Long_Float) is
+   begin
+      Self.Speed := A + B + C + D;
+   end Store_Sum;
+
+   package Store_Sum_Method is new Scripted_Class.Procedure_4
+     (Long_Float, Long_Float, Long_Float, Long_Float, Store_Sum, "store_sum", "a", "b", "c", "d") with Unreferenced;
+
+   package Nodes is new Godot.Object_Values (Node.Node);
+   use Nodes;
+
+   function Name_Of (Self : in out Scripted; Item : Node.Node) return String is
+      pragma Unreferenced (Self);
+   begin
+      return To_String (Item.Get_Name);
+   end Name_Of;
+
+   package Name_Of_Method is new Scripted_Class.Function_1 (Node.Node, String, Name_Of, "name_of", "node")
+     with Unreferenced;
 
    --  Call AdaScripted.make_counter through a bare ptrcall, as C++ and godot-cpp callers do: the result slot is an
    --  Object pointer, and the caller then owns one reference (an engine Ref<T> takes it over). The hash is the one
@@ -182,10 +225,10 @@ package body Smoke.Scripted is
    procedure Script_Done (Self : in out Scripted; Arguments : Variant_Array) is
       pragma Unreferenced (Arguments);
 
-      function Refused (Arguments : Variant_Array) return Boolean is
+      function Refused (Arguments : Variant_Array; Method : String := "add") return Boolean is
          Unused : Variant;
       begin
-         Unused := Self.Call ("add", Arguments);
+         Unused := Self.Call (+Method, Arguments);
          return False;
       exception
          when Godot_Error =>
@@ -197,6 +240,16 @@ package body Smoke.Scripted is
       Check (Refused (["one", 2]), "an argument Godot cannot convert is refused");
       Check (To_Integer (Self.Call ("add", [2.0, 3])) = 5, "a float argument is converted to the declared int");
       Check (To_Float (Self.Get ("speed")) = Self.Speed, "Object.Get reads the property through the getter");
+      --  The Ada method raises, which Godot reports; the call gives nil.
+      Check (Get_Type (Self.Call ("name_of", [To_Variant (RefCounted.Create)])) = TYPE_NIL,
+             "an object argument of the wrong class is refused");
+      declare
+         Numbers : PackedInt64Array;
+      begin
+         Append (Numbers, 5);
+         Push_Back (Numbers, 6);
+         Check (Size (Numbers) = 2, "the procedure forms of a packed array's append and push_back");
+      end;
       Raw_Pointer_Call (Self);
       Done := True;
    end Script_Done;
@@ -206,7 +259,6 @@ package body Smoke.Scripted is
       Scripted_Class.Register;
       Scripted_Class.Add_Method ("check", Script_Check'Access, [("ok", TYPE_BOOL), ("what", TYPE_STRING)]);
       Scripted_Class.Add_Method ("add", Add'Access, [("a", TYPE_INT), ("b", TYPE_INT)], Result => TYPE_INT);
-      Scripted_Class.Add_Method ("echo", Echo'Access, [("value", TYPE_NIL)], Result => TYPE_NIL);
       Scripted_Class.Add_Method ("make_counter", Make_Counter'Access, Result => TYPE_OBJECT);
       Scripted_Class.Add_Method ("script_done", Script_Done'Access);
       Scripted_Class.Add_Property
@@ -217,13 +269,6 @@ package body Smoke.Scripted is
         ("greet", Greet'Access, [("name", TYPE_STRING), ("punctuation", TYPE_STRING)], Result => TYPE_STRING,
          Defaults => ["!"]);
       Scripted_Class.Add_Static_Method ("make_name", Make_Name'Access, [("n", TYPE_INT)], TYPE_STRING, Defaults => [7]);
-      Health_Property.Add ("health");
-      Scale_Method.Add ("scale", "left", "right");
-      Bump_Method.Add ("bump");
-      Bumps_Method.Add ("bumps");
-      Remember_Method.Add ("remember", "text");
-      Recall_Method.Add ("recall", "prefix");
-      Forget_Method.Add ("forget", "text", "times");
    end Register;
 
 end Smoke.Scripted;

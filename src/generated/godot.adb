@@ -12638,6 +12638,14 @@ package body Godot is
       return Result /= 0;
    end Push_Back;
 
+   procedure Push_Back (Self : in out Godot.PackedByteArray; Value : Long_Long_Integer) is
+      Failed : constant Boolean := Push_Back (Self => Self, Value => Value);
+   begin
+      if Failed then
+         raise Godot_Error with "PackedByteArray.push_back: cannot allocate the array";
+      end if;
+   end Push_Back;
+
    PackedByteArray_Append_Method : Runtime.Builtin_Method_Cache;
 
    function Append (Self : in out Godot.PackedByteArray; Value : Long_Long_Integer) return Boolean is
@@ -12647,6 +12655,14 @@ package body Godot is
       Runtime.Call_Builtin (PackedByteArray_Append_Method, Thin.GDEXTENSION_VARIANT_TYPE_PACKED_BYTE_ARRAY, "append",
          694024632, Self.Value.Native'Address, [Value_Argument'Address], Result'Address);
       return Result /= 0;
+   end Append;
+
+   procedure Append (Self : in out Godot.PackedByteArray; Value : Long_Long_Integer) is
+      Failed : constant Boolean := Append (Self => Self, Value => Value);
+   begin
+      if Failed then
+         raise Godot_Error with "PackedByteArray.append: cannot allocate the array";
+      end if;
    end Append;
 
    PackedByteArray_Append_Array_Method : Runtime.Builtin_Method_Cache;
@@ -12699,6 +12715,14 @@ package body Godot is
       Runtime.Call_Builtin (PackedByteArray_Resize_Method, Thin.GDEXTENSION_VARIANT_TYPE_PACKED_BYTE_ARRAY, "resize",
          848867239, Self.Value.Native'Address, [New_Size_Argument'Address], Result'Address);
       return Long_Long_Integer (Result);
+   end Resize;
+
+   procedure Resize (Self : in out Godot.PackedByteArray; New_Size : Long_Long_Integer) is
+      Failed : constant Long_Long_Integer := Resize (Self => Self, New_Size => New_Size);
+   begin
+      if Failed /= 0 then
+         raise Godot_Error with "PackedByteArray.resize: cannot allocate the array";
+      end if;
    end Resize;
 
    PackedByteArray_Clear_Method : Runtime.Builtin_Method_Cache;
@@ -13504,6 +13528,14 @@ package body Godot is
       return Result /= 0;
    end Push_Back;
 
+   procedure Push_Back (Self : in out Godot.PackedInt32Array; Value : Long_Long_Integer) is
+      Failed : constant Boolean := Push_Back (Self => Self, Value => Value);
+   begin
+      if Failed then
+         raise Godot_Error with "PackedInt32Array.push_back: cannot allocate the array";
+      end if;
+   end Push_Back;
+
    PackedInt32Array_Append_Method : Runtime.Builtin_Method_Cache;
 
    function Append (Self : in out Godot.PackedInt32Array; Value : Long_Long_Integer) return Boolean is
@@ -13513,6 +13545,14 @@ package body Godot is
       Runtime.Call_Builtin (PackedInt32Array_Append_Method, Thin.GDEXTENSION_VARIANT_TYPE_PACKED_INT32_ARRAY,
          "append", 694024632, Self.Value.Native'Address, [Value_Argument'Address], Result'Address);
       return Result /= 0;
+   end Append;
+
+   procedure Append (Self : in out Godot.PackedInt32Array; Value : Long_Long_Integer) is
+      Failed : constant Boolean := Append (Self => Self, Value => Value);
+   begin
+      if Failed then
+         raise Godot_Error with "PackedInt32Array.append: cannot allocate the array";
+      end if;
    end Append;
 
    PackedInt32Array_Append_Array_Method : Runtime.Builtin_Method_Cache;
@@ -13567,6 +13607,14 @@ package body Godot is
       Runtime.Call_Builtin (PackedInt32Array_Resize_Method, Thin.GDEXTENSION_VARIANT_TYPE_PACKED_INT32_ARRAY,
          "resize", 848867239, Self.Value.Native'Address, [New_Size_Argument'Address], Result'Address);
       return Long_Long_Integer (Result);
+   end Resize;
+
+   procedure Resize (Self : in out Godot.PackedInt32Array; New_Size : Long_Long_Integer) is
+      Failed : constant Long_Long_Integer := Resize (Self => Self, New_Size => New_Size);
+   begin
+      if Failed /= 0 then
+         raise Godot_Error with "PackedInt32Array.resize: cannot allocate the array";
+      end if;
    end Resize;
 
    PackedInt32Array_Clear_Method : Runtime.Builtin_Method_Cache;
@@ -13796,6 +13844,14 @@ package body Godot is
       return Result /= 0;
    end Push_Back;
 
+   procedure Push_Back (Self : in out Godot.PackedInt64Array; Value : Long_Long_Integer) is
+      Failed : constant Boolean := Push_Back (Self => Self, Value => Value);
+   begin
+      if Failed then
+         raise Godot_Error with "PackedInt64Array.push_back: cannot allocate the array";
+      end if;
+   end Push_Back;
+
    PackedInt64Array_Append_Method : Runtime.Builtin_Method_Cache;
 
    function Append (Self : in out Godot.PackedInt64Array; Value : Long_Long_Integer) return Boolean is
@@ -13805,6 +13861,14 @@ package body Godot is
       Runtime.Call_Builtin (PackedInt64Array_Append_Method, Thin.GDEXTENSION_VARIANT_TYPE_PACKED_INT64_ARRAY,
          "append", 694024632, Self.Value.Native'Address, [Value_Argument'Address], Result'Address);
       return Result /= 0;
+   end Append;
+
+   procedure Append (Self : in out Godot.PackedInt64Array; Value : Long_Long_Integer) is
+      Failed : constant Boolean := Append (Self => Self, Value => Value);
+   begin
+      if Failed then
+         raise Godot_Error with "PackedInt64Array.append: cannot allocate the array";
+      end if;
    end Append;
 
    PackedInt64Array_Append_Array_Method : Runtime.Builtin_Method_Cache;
@@ -13859,6 +13923,14 @@ package body Godot is
       Runtime.Call_Builtin (PackedInt64Array_Resize_Method, Thin.GDEXTENSION_VARIANT_TYPE_PACKED_INT64_ARRAY,
          "resize", 848867239, Self.Value.Native'Address, [New_Size_Argument'Address], Result'Address);
       return Long_Long_Integer (Result);
+   end Resize;
+
+   procedure Resize (Self : in out Godot.PackedInt64Array; New_Size : Long_Long_Integer) is
+      Failed : constant Long_Long_Integer := Resize (Self => Self, New_Size => New_Size);
+   begin
+      if Failed /= 0 then
+         raise Godot_Error with "PackedInt64Array.resize: cannot allocate the array";
+      end if;
    end Resize;
 
    PackedInt64Array_Clear_Method : Runtime.Builtin_Method_Cache;
@@ -14088,6 +14160,14 @@ package body Godot is
       return Result /= 0;
    end Push_Back;
 
+   procedure Push_Back (Self : in out Godot.PackedFloat32Array; Value : Long_Float) is
+      Failed : constant Boolean := Push_Back (Self => Self, Value => Value);
+   begin
+      if Failed then
+         raise Godot_Error with "PackedFloat32Array.push_back: cannot allocate the array";
+      end if;
+   end Push_Back;
+
    PackedFloat32Array_Append_Method : Runtime.Builtin_Method_Cache;
 
    function Append (Self : in out Godot.PackedFloat32Array; Value : Long_Float) return Boolean is
@@ -14097,6 +14177,14 @@ package body Godot is
       Runtime.Call_Builtin (PackedFloat32Array_Append_Method, Thin.GDEXTENSION_VARIANT_TYPE_PACKED_FLOAT32_ARRAY,
          "append", 4094791666, Self.Value.Native'Address, [Value_Argument'Address], Result'Address);
       return Result /= 0;
+   end Append;
+
+   procedure Append (Self : in out Godot.PackedFloat32Array; Value : Long_Float) is
+      Failed : constant Boolean := Append (Self => Self, Value => Value);
+   begin
+      if Failed then
+         raise Godot_Error with "PackedFloat32Array.append: cannot allocate the array";
+      end if;
    end Append;
 
    PackedFloat32Array_Append_Array_Method : Runtime.Builtin_Method_Cache;
@@ -14151,6 +14239,14 @@ package body Godot is
       Runtime.Call_Builtin (PackedFloat32Array_Resize_Method, Thin.GDEXTENSION_VARIANT_TYPE_PACKED_FLOAT32_ARRAY,
          "resize", 848867239, Self.Value.Native'Address, [New_Size_Argument'Address], Result'Address);
       return Long_Long_Integer (Result);
+   end Resize;
+
+   procedure Resize (Self : in out Godot.PackedFloat32Array; New_Size : Long_Long_Integer) is
+      Failed : constant Long_Long_Integer := Resize (Self => Self, New_Size => New_Size);
+   begin
+      if Failed /= 0 then
+         raise Godot_Error with "PackedFloat32Array.resize: cannot allocate the array";
+      end if;
    end Resize;
 
    PackedFloat32Array_Clear_Method : Runtime.Builtin_Method_Cache;
@@ -14384,6 +14480,14 @@ package body Godot is
       return Result /= 0;
    end Push_Back;
 
+   procedure Push_Back (Self : in out Godot.PackedFloat64Array; Value : Long_Float) is
+      Failed : constant Boolean := Push_Back (Self => Self, Value => Value);
+   begin
+      if Failed then
+         raise Godot_Error with "PackedFloat64Array.push_back: cannot allocate the array";
+      end if;
+   end Push_Back;
+
    PackedFloat64Array_Append_Method : Runtime.Builtin_Method_Cache;
 
    function Append (Self : in out Godot.PackedFloat64Array; Value : Long_Float) return Boolean is
@@ -14393,6 +14497,14 @@ package body Godot is
       Runtime.Call_Builtin (PackedFloat64Array_Append_Method, Thin.GDEXTENSION_VARIANT_TYPE_PACKED_FLOAT64_ARRAY,
          "append", 4094791666, Self.Value.Native'Address, [Value_Argument'Address], Result'Address);
       return Result /= 0;
+   end Append;
+
+   procedure Append (Self : in out Godot.PackedFloat64Array; Value : Long_Float) is
+      Failed : constant Boolean := Append (Self => Self, Value => Value);
+   begin
+      if Failed then
+         raise Godot_Error with "PackedFloat64Array.append: cannot allocate the array";
+      end if;
    end Append;
 
    PackedFloat64Array_Append_Array_Method : Runtime.Builtin_Method_Cache;
@@ -14447,6 +14559,14 @@ package body Godot is
       Runtime.Call_Builtin (PackedFloat64Array_Resize_Method, Thin.GDEXTENSION_VARIANT_TYPE_PACKED_FLOAT64_ARRAY,
          "resize", 848867239, Self.Value.Native'Address, [New_Size_Argument'Address], Result'Address);
       return Long_Long_Integer (Result);
+   end Resize;
+
+   procedure Resize (Self : in out Godot.PackedFloat64Array; New_Size : Long_Long_Integer) is
+      Failed : constant Long_Long_Integer := Resize (Self => Self, New_Size => New_Size);
+   begin
+      if Failed /= 0 then
+         raise Godot_Error with "PackedFloat64Array.resize: cannot allocate the array";
+      end if;
    end Resize;
 
    PackedFloat64Array_Clear_Method : Runtime.Builtin_Method_Cache;
@@ -14679,6 +14799,14 @@ package body Godot is
       return Result /= 0;
    end Push_Back;
 
+   procedure Push_Back (Self : in out Godot.PackedStringArray; Value : Godot.GString) is
+      Failed : constant Boolean := Push_Back (Self => Self, Value => Value);
+   begin
+      if Failed then
+         raise Godot_Error with "PackedStringArray.push_back: cannot allocate the array";
+      end if;
+   end Push_Back;
+
    PackedStringArray_Append_Method : Runtime.Builtin_Method_Cache;
 
    function Append (Self : in out Godot.PackedStringArray; Value : Godot.GString) return Boolean is
@@ -14687,6 +14815,14 @@ package body Godot is
       Runtime.Call_Builtin (PackedStringArray_Append_Method, Thin.GDEXTENSION_VARIANT_TYPE_PACKED_STRING_ARRAY,
          "append", 816187996, Self.Value.Native'Address, [Value.Value.Native'Address], Result'Address);
       return Result /= 0;
+   end Append;
+
+   procedure Append (Self : in out Godot.PackedStringArray; Value : Godot.GString) is
+      Failed : constant Boolean := Append (Self => Self, Value => Value);
+   begin
+      if Failed then
+         raise Godot_Error with "PackedStringArray.append: cannot allocate the array";
+      end if;
    end Append;
 
    PackedStringArray_Append_Array_Method : Runtime.Builtin_Method_Cache;
@@ -14739,6 +14875,14 @@ package body Godot is
       Runtime.Call_Builtin (PackedStringArray_Resize_Method, Thin.GDEXTENSION_VARIANT_TYPE_PACKED_STRING_ARRAY,
          "resize", 848867239, Self.Value.Native'Address, [New_Size_Argument'Address], Result'Address);
       return Long_Long_Integer (Result);
+   end Resize;
+
+   procedure Resize (Self : in out Godot.PackedStringArray; New_Size : Long_Long_Integer) is
+      Failed : constant Long_Long_Integer := Resize (Self => Self, New_Size => New_Size);
+   begin
+      if Failed /= 0 then
+         raise Godot_Error with "PackedStringArray.resize: cannot allocate the array";
+      end if;
    end Resize;
 
    PackedStringArray_Clear_Method : Runtime.Builtin_Method_Cache;
@@ -14963,6 +15107,14 @@ package body Godot is
       return Result /= 0;
    end Push_Back;
 
+   procedure Push_Back (Self : in out Godot.PackedVector2Array; Value : Godot.Vector2) is
+      Failed : constant Boolean := Push_Back (Self => Self, Value => Value);
+   begin
+      if Failed then
+         raise Godot_Error with "PackedVector2Array.push_back: cannot allocate the array";
+      end if;
+   end Push_Back;
+
    PackedVector2Array_Append_Method : Runtime.Builtin_Method_Cache;
 
    function Append (Self : in out Godot.PackedVector2Array; Value : Godot.Vector2) return Boolean is
@@ -14972,6 +15124,14 @@ package body Godot is
       Runtime.Call_Builtin (PackedVector2Array_Append_Method, Thin.GDEXTENSION_VARIANT_TYPE_PACKED_VECTOR2_ARRAY,
          "append", 4188891560, Self.Value.Native'Address, [Value_Argument'Address], Result'Address);
       return Result /= 0;
+   end Append;
+
+   procedure Append (Self : in out Godot.PackedVector2Array; Value : Godot.Vector2) is
+      Failed : constant Boolean := Append (Self => Self, Value => Value);
+   begin
+      if Failed then
+         raise Godot_Error with "PackedVector2Array.append: cannot allocate the array";
+      end if;
    end Append;
 
    PackedVector2Array_Append_Array_Method : Runtime.Builtin_Method_Cache;
@@ -15026,6 +15186,14 @@ package body Godot is
       Runtime.Call_Builtin (PackedVector2Array_Resize_Method, Thin.GDEXTENSION_VARIANT_TYPE_PACKED_VECTOR2_ARRAY,
          "resize", 848867239, Self.Value.Native'Address, [New_Size_Argument'Address], Result'Address);
       return Long_Long_Integer (Result);
+   end Resize;
+
+   procedure Resize (Self : in out Godot.PackedVector2Array; New_Size : Long_Long_Integer) is
+      Failed : constant Long_Long_Integer := Resize (Self => Self, New_Size => New_Size);
+   begin
+      if Failed /= 0 then
+         raise Godot_Error with "PackedVector2Array.resize: cannot allocate the array";
+      end if;
    end Resize;
 
    PackedVector2Array_Clear_Method : Runtime.Builtin_Method_Cache;
@@ -15271,6 +15439,14 @@ package body Godot is
       return Result /= 0;
    end Push_Back;
 
+   procedure Push_Back (Self : in out Godot.PackedVector3Array; Value : Godot.Vector3) is
+      Failed : constant Boolean := Push_Back (Self => Self, Value => Value);
+   begin
+      if Failed then
+         raise Godot_Error with "PackedVector3Array.push_back: cannot allocate the array";
+      end if;
+   end Push_Back;
+
    PackedVector3Array_Append_Method : Runtime.Builtin_Method_Cache;
 
    function Append (Self : in out Godot.PackedVector3Array; Value : Godot.Vector3) return Boolean is
@@ -15280,6 +15456,14 @@ package body Godot is
       Runtime.Call_Builtin (PackedVector3Array_Append_Method, Thin.GDEXTENSION_VARIANT_TYPE_PACKED_VECTOR3_ARRAY,
          "append", 3295363524, Self.Value.Native'Address, [Value_Argument'Address], Result'Address);
       return Result /= 0;
+   end Append;
+
+   procedure Append (Self : in out Godot.PackedVector3Array; Value : Godot.Vector3) is
+      Failed : constant Boolean := Append (Self => Self, Value => Value);
+   begin
+      if Failed then
+         raise Godot_Error with "PackedVector3Array.append: cannot allocate the array";
+      end if;
    end Append;
 
    PackedVector3Array_Append_Array_Method : Runtime.Builtin_Method_Cache;
@@ -15334,6 +15518,14 @@ package body Godot is
       Runtime.Call_Builtin (PackedVector3Array_Resize_Method, Thin.GDEXTENSION_VARIANT_TYPE_PACKED_VECTOR3_ARRAY,
          "resize", 848867239, Self.Value.Native'Address, [New_Size_Argument'Address], Result'Address);
       return Long_Long_Integer (Result);
+   end Resize;
+
+   procedure Resize (Self : in out Godot.PackedVector3Array; New_Size : Long_Long_Integer) is
+      Failed : constant Long_Long_Integer := Resize (Self => Self, New_Size => New_Size);
+   begin
+      if Failed /= 0 then
+         raise Godot_Error with "PackedVector3Array.resize: cannot allocate the array";
+      end if;
    end Resize;
 
    PackedVector3Array_Clear_Method : Runtime.Builtin_Method_Cache;
@@ -15579,6 +15771,14 @@ package body Godot is
       return Result /= 0;
    end Push_Back;
 
+   procedure Push_Back (Self : in out Godot.PackedColorArray; Value : Godot.Color) is
+      Failed : constant Boolean := Push_Back (Self => Self, Value => Value);
+   begin
+      if Failed then
+         raise Godot_Error with "PackedColorArray.push_back: cannot allocate the array";
+      end if;
+   end Push_Back;
+
    PackedColorArray_Append_Method : Runtime.Builtin_Method_Cache;
 
    function Append (Self : in out Godot.PackedColorArray; Value : Godot.Color) return Boolean is
@@ -15588,6 +15788,14 @@ package body Godot is
       Runtime.Call_Builtin (PackedColorArray_Append_Method, Thin.GDEXTENSION_VARIANT_TYPE_PACKED_COLOR_ARRAY,
          "append", 1007858200, Self.Value.Native'Address, [Value_Argument'Address], Result'Address);
       return Result /= 0;
+   end Append;
+
+   procedure Append (Self : in out Godot.PackedColorArray; Value : Godot.Color) is
+      Failed : constant Boolean := Append (Self => Self, Value => Value);
+   begin
+      if Failed then
+         raise Godot_Error with "PackedColorArray.append: cannot allocate the array";
+      end if;
    end Append;
 
    PackedColorArray_Append_Array_Method : Runtime.Builtin_Method_Cache;
@@ -15641,6 +15849,14 @@ package body Godot is
       Runtime.Call_Builtin (PackedColorArray_Resize_Method, Thin.GDEXTENSION_VARIANT_TYPE_PACKED_COLOR_ARRAY,
          "resize", 848867239, Self.Value.Native'Address, [New_Size_Argument'Address], Result'Address);
       return Long_Long_Integer (Result);
+   end Resize;
+
+   procedure Resize (Self : in out Godot.PackedColorArray; New_Size : Long_Long_Integer) is
+      Failed : constant Long_Long_Integer := Resize (Self => Self, New_Size => New_Size);
+   begin
+      if Failed /= 0 then
+         raise Godot_Error with "PackedColorArray.resize: cannot allocate the array";
+      end if;
    end Resize;
 
    PackedColorArray_Clear_Method : Runtime.Builtin_Method_Cache;
@@ -15870,6 +16086,14 @@ package body Godot is
       return Result /= 0;
    end Push_Back;
 
+   procedure Push_Back (Self : in out Godot.PackedVector4Array; Value : Godot.Vector4) is
+      Failed : constant Boolean := Push_Back (Self => Self, Value => Value);
+   begin
+      if Failed then
+         raise Godot_Error with "PackedVector4Array.push_back: cannot allocate the array";
+      end if;
+   end Push_Back;
+
    PackedVector4Array_Append_Method : Runtime.Builtin_Method_Cache;
 
    function Append (Self : in out Godot.PackedVector4Array; Value : Godot.Vector4) return Boolean is
@@ -15879,6 +16103,14 @@ package body Godot is
       Runtime.Call_Builtin (PackedVector4Array_Append_Method, Thin.GDEXTENSION_VARIANT_TYPE_PACKED_VECTOR4_ARRAY,
          "append", 3289167688, Self.Value.Native'Address, [Value_Argument'Address], Result'Address);
       return Result /= 0;
+   end Append;
+
+   procedure Append (Self : in out Godot.PackedVector4Array; Value : Godot.Vector4) is
+      Failed : constant Boolean := Append (Self => Self, Value => Value);
+   begin
+      if Failed then
+         raise Godot_Error with "PackedVector4Array.append: cannot allocate the array";
+      end if;
    end Append;
 
    PackedVector4Array_Append_Array_Method : Runtime.Builtin_Method_Cache;
@@ -15933,6 +16165,14 @@ package body Godot is
       Runtime.Call_Builtin (PackedVector4Array_Resize_Method, Thin.GDEXTENSION_VARIANT_TYPE_PACKED_VECTOR4_ARRAY,
          "resize", 848867239, Self.Value.Native'Address, [New_Size_Argument'Address], Result'Address);
       return Long_Long_Integer (Result);
+   end Resize;
+
+   procedure Resize (Self : in out Godot.PackedVector4Array; New_Size : Long_Long_Integer) is
+      Failed : constant Long_Long_Integer := Resize (Self => Self, New_Size => New_Size);
+   begin
+      if Failed /= 0 then
+         raise Godot_Error with "PackedVector4Array.resize: cannot allocate the array";
+      end if;
    end Resize;
 
    PackedVector4Array_Clear_Method : Runtime.Builtin_Method_Cache;

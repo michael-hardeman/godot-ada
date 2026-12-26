@@ -188,14 +188,18 @@ package body Delve.Screen is
    -- Acting --
    ------------
 
+   package Changed_Signal is new Screen_Class.Signal_0 ("changed");
+   package Game_Over_Signal is new Screen_Class.Signal_1 (Boolean, "game_over", "won");
+   package Need_Target_Signal is new Screen_Class.Signal_1 (Long_Long_Integer, "need_target", "index");
+
    procedure Report (Self : in out Screen) is
    begin
       Self.Queue_Redraw;
-      Self.Emit_Signal ("changed");
+      Changed_Signal.Emit (Self);
       if Over (Self.Game.all) and then not Self.Reported then
          Self.Reported := True;
          Self.Auto := Off;
-         Self.Emit_Signal ("game_over", [To_Variant (Self.Game.Won)]);
+         Game_Over_Signal.Emit (Self, Self.Game.Won);
       end if;
    end Report;
 
@@ -219,7 +223,7 @@ package body Delve.Screen is
          when Need_Target =>
             Log (G, TEXT_COLOR, "You " & (if Class (What.Item.all) = Potion then "drink" else "read") & " the "
                  & Item_Name (G, What.Item.all) & ". Choose an item.");
-            Self.Emit_Signal ("need_target", [Int (G.Player.Pack.Find_Index (What.Item) - 1)]);
+            Need_Target_Signal.Emit (Self, Long_Long_Integer (G.Player.Pack.Find_Index (What.Item) - 1));
          when Blocked =>
             if R.Tile = Deep_Water then
                Log (G, ERROR_COLOR, "You would drown in the deep water.");
@@ -356,7 +360,8 @@ package body Delve.Screen is
    end Item_Action;
 
    procedure New_Game_Method (Self : in out Screen; Seed : Long_Long_Integer) renames New_Game;
-   package New_Game_Binding is new Screen_Class.Procedure_1 (Long_Long_Integer, TYPE_INT, New_Game_Method);
+   package New_Game_Binding is new Screen_Class.Procedure_1
+     (Long_Long_Integer, New_Game_Method, "new_game", "seed") with Unreferenced;
 
    --  move (dx: int, dy: int): a step, or an attack on whoever is there.
    procedure Move_Method (Self : in out Screen; DX, DY : Long_Long_Integer) is
@@ -366,56 +371,59 @@ package body Delve.Screen is
                          Integer (Long_Long_Integer'Max (-1, Long_Long_Integer'Min (1, DY))))));
    end Move_Method;
    package Move_Binding is new Screen_Class.Procedure_2
-     (Long_Long_Integer, TYPE_INT, Long_Long_Integer, TYPE_INT, Move_Method);
+     (Long_Long_Integer, Long_Long_Integer, Move_Method, "move", "dx", "dy") with Unreferenced;
 
    procedure Rest (Self : in out Screen) is
    begin
       Act (Self, (Kind => Wait));
    end Rest;
-   package Rest_Binding is new Screen_Class.Procedure_0 (Rest);
+   package Rest_Binding is new Screen_Class.Procedure_0 (Rest, "rest") with Unreferenced;
 
    procedure Pick_Up_Method (Self : in out Screen) is
    begin
       Act (Self, (Kind => Pick_Up));
    end Pick_Up_Method;
-   package Pick_Up_Binding is new Screen_Class.Procedure_0 (Pick_Up_Method);
+   package Pick_Up_Binding is new Screen_Class.Procedure_0 (Pick_Up_Method, "pick_up") with Unreferenced;
 
    procedure Explore_Method (Self : in out Screen) is
    begin
       Start_Auto (Self, Exploring);
    end Explore_Method;
-   package Explore_Binding is new Screen_Class.Procedure_0 (Explore_Method);
+   package Explore_Binding is new Screen_Class.Procedure_0 (Explore_Method, "explore") with Unreferenced;
 
    procedure Stairs_Method (Self : in out Screen) is
    begin
       Start_Auto (Self, To_Stairs);
    end Stairs_Method;
-   package Stairs_Binding is new Screen_Class.Procedure_0 (Stairs_Method);
+   package Stairs_Binding is new Screen_Class.Procedure_0 (Stairs_Method, "travel_to_stairs") with Unreferenced;
 
    --  stop (): a key press interrupts exploring or travelling.
    procedure Stop (Self : in out Screen) is
    begin
       Self.Auto := Off;
    end Stop;
-   package Stop_Binding is new Screen_Class.Procedure_0 (Stop);
+   package Stop_Binding is new Screen_Class.Procedure_0 (Stop, "stop") with Unreferenced;
 
    procedure Equip_Method (Self : in out Screen; Index : Long_Long_Integer) is
    begin
       Item_Action (Self, Equip, Index);
    end Equip_Method;
-   package Equip_Binding is new Screen_Class.Procedure_1 (Long_Long_Integer, TYPE_INT, Equip_Method);
+   package Equip_Binding is new Screen_Class.Procedure_1
+     (Long_Long_Integer, Equip_Method, "equip", "index") with Unreferenced;
 
    procedure Drop_Method (Self : in out Screen; Index : Long_Long_Integer) is
    begin
       Item_Action (Self, Drop, Index);
    end Drop_Method;
-   package Drop_Binding is new Screen_Class.Procedure_1 (Long_Long_Integer, TYPE_INT, Drop_Method);
+   package Drop_Binding is new Screen_Class.Procedure_1
+     (Long_Long_Integer, Drop_Method, "drop", "index") with Unreferenced;
 
    procedure Use_Method (Self : in out Screen; Index : Long_Long_Integer) is
    begin
       Item_Action (Self, Use_Item, Index);
    end Use_Method;
-   package Use_Binding is new Screen_Class.Procedure_1 (Long_Long_Integer, TYPE_INT, Use_Method);
+   package Use_Binding is new Screen_Class.Procedure_1
+     (Long_Long_Integer, Use_Method, "use_item", "index") with Unreferenced;
 
    --  use_on (index: int, target: int): a scroll aimed at another item, after need_target.
    procedure Use_On (Self : in out Screen; Index, Target : Long_Long_Integer) is
@@ -426,7 +434,7 @@ package body Delve.Screen is
       end if;
    end Use_On;
    package Use_On_Binding is new Screen_Class.Procedure_2
-     (Long_Long_Integer, TYPE_INT, Long_Long_Integer, TYPE_INT, Use_On);
+     (Long_Long_Integer, Long_Long_Integer, Use_On, "use_on", "index", "target") with Unreferenced;
 
    --  say (text: String): a line in the message log in dim text, for the UI's own remarks ("Your pack is empty.").
    procedure Say (Self : in out Screen; Text : GString) is
@@ -434,7 +442,7 @@ package body Delve.Screen is
       Log (Self.Game.all, DIM_TEXT, To_String (Text));
       Report (Self);
    end Say;
-   package Say_Binding is new Screen_Class.Procedure_1 (GString, TYPE_STRING, Say);
+   package Say_Binding is new Screen_Class.Procedure_1 (GString, Say, "say", "text") with Unreferenced;
 
    --  pack () -> [[label, color, glyph, usable, equippable, equipped], ...], in letter order.
    function Pack (Self : in out Screen) return GArray is
@@ -459,7 +467,7 @@ package body Delve.Screen is
       end loop;
       return Rows;
    end Pack;
-   package Pack_Binding is new Screen_Class.Function_0 (GArray, TYPE_ARRAY, Pack);
+   package Pack_Binding is new Screen_Class.Function_0 (GArray, Pack, "pack") with Unreferenced;
 
    --  targets (index: int) -> PackedInt32Array: what the item at index may be aimed at.
    function Targets (Self : in out Screen; Index : Long_Long_Integer) return PackedInt32Array is
@@ -468,15 +476,13 @@ package body Delve.Screen is
    begin
       if It /= null then
          for Aim of Choices (Self.Game.all, It.all) loop
-            if Append (Result, Long_Long_Integer (Self.Game.Player.Pack.Find_Index (Aim) - 1)) then
-               raise Godot_Error with "cannot grow an array";
-            end if;
+            Append (Result, Long_Long_Integer (Self.Game.Player.Pack.Find_Index (Aim) - 1));
          end loop;
       end if;
       return Result;
    end Targets;
    package Targets_Binding is new Screen_Class.Function_1
-     (Long_Long_Integer, TYPE_INT, PackedInt32Array, TYPE_PACKED_INT32_ARRAY, Targets);
+     (Long_Long_Integer, PackedInt32Array, Targets, "targets", "index") with Unreferenced;
 
    --  messages (count: int) -> [[text, color, recent], ...]: the newest, oldest first; recent ones are from the last
    --  turn.
@@ -502,7 +508,7 @@ package body Delve.Screen is
       return Rows;
    end Messages;
    package Messages_Binding is new Screen_Class.Function_1
-     (Long_Long_Integer, TYPE_INT, GArray, TYPE_ARRAY, Messages);
+     (Long_Long_Integer, GArray, Messages, "messages", "count") with Unreferenced;
 
    --  creatures () -> [[glyph, color, name, state, hp, max_hp], ...]: the player, then each monster in view.
    function Creatures (Self : in out Screen) return GArray is
@@ -531,7 +537,7 @@ package body Delve.Screen is
       end loop;
       return Rows;
    end Creatures;
-   package Creatures_Binding is new Screen_Class.Function_0 (GArray, TYPE_ARRAY, Creatures);
+   package Creatures_Binding is new Screen_Class.Function_0 (GArray, Creatures, "creatures") with Unreferenced;
 
    --  statuses () -> ["Hasted (12)", ...]
    function Statuses (Self : in out Screen) return GArray is
@@ -545,7 +551,7 @@ package body Delve.Screen is
       end loop;
       return Rows;
    end Statuses;
-   package Statuses_Binding is new Screen_Class.Function_0 (GArray, TYPE_ARRAY, Statuses);
+   package Statuses_Binding is new Screen_Class.Function_0 (GArray, Statuses, "statuses") with Unreferenced;
 
    --  bot_turn (cheat: bool) -> String: one turn of the autopilot, for the self-test; "" or what went wrong.
    function Bot_Turn (Self : in out Screen; Cheat : Boolean) return String is
@@ -556,32 +562,54 @@ package body Delve.Screen is
    end Bot_Turn;
 
    function Bot_Turn_Method (Self : in out Screen; Cheat : Boolean) return GString is (+Bot_Turn (Self, Cheat));
-   package Bot_Turn_Binding is new Screen_Class.Function_1 (Boolean, TYPE_BOOL, GString, TYPE_STRING, Bot_Turn_Method);
+   package Bot_Turn_Binding is new Screen_Class.Function_1
+     (Boolean, GString, Bot_Turn_Method, "bot_turn", "cheat") with Unreferenced;
 
    procedure Bot_Arm (Self : in out Screen) is
    begin
       Bot.Arm (Self.Game.all);
    end Bot_Arm;
-   package Bot_Arm_Binding is new Screen_Class.Procedure_0 (Bot_Arm);
+   package Bot_Arm_Binding is new Screen_Class.Procedure_0 (Bot_Arm, "bot_arm") with Unreferenced;
 
    ----------------
    -- Properties --
    ----------------
 
-   function Depth_Of (Self : Screen) return Variant is (Int (Self.Game.Level.Depth));
-   function Turn_Of (Self : Screen) return Variant is (To_Variant (Self.Game.Now / NORMAL_SPEED));
-   function Defense_Of (Self : Screen) return Variant is (Int (Defense (Self.Game.Player.all)));
-   function Hunger_Of (Self : Screen) return Variant is (To_Variant (Hunger_Status (Self.Game.all)));
-   function Over_Of (Self : Screen) return Variant is (To_Variant (Over (Self.Game.all)));
-   function Won_Of (Self : Screen) return Variant is (To_Variant (Self.Game.Won));
-   function Epitaph_Of (Self : Screen) return Variant is (To_Variant (To_String (Self.Game.Epitaph)));
-   function Kills_Of (Self : Screen) return Variant is (Int (Self.Game.Kills));
-   function Deepest_Of (Self : Screen) return Variant is (Int (Self.Game.Deepest));
-   function Auto_Of (Self : Screen) return Variant is (To_Variant (Self.Auto /= Off));
-   function Usec_Of (Self : Screen) return Variant is (To_Variant (Self.Turn_Usec));
-   function Has_Amulet_Of (Self : Screen) return Variant is (To_Variant (Has_Amulet (Self.Game.all)));
-   function Map_Size_Of (Self : Screen) return Variant is
-     (To_Variant (Vector2'(Self.Cell_W * Float (WIDTH), Self.Cell_H * Float (HEIGHT))));
+   function Depth_Of (Self : Screen) return Long_Long_Integer is (Long_Long_Integer (Self.Game.Level.Depth));
+   function Turn_Of (Self : Screen) return Long_Long_Integer is (Self.Game.Now / NORMAL_SPEED);
+   function Defense_Of (Self : Screen) return Long_Long_Integer is (Long_Long_Integer (Defense (Self.Game.Player.all)));
+   function Hunger_Of (Self : Screen) return String is (Hunger_Status (Self.Game.all));
+   function Over_Of (Self : Screen) return Boolean is (Over (Self.Game.all));
+   function Won_Of (Self : Screen) return Boolean is (Self.Game.Won);
+   function Epitaph_Of (Self : Screen) return String is (To_String (Self.Game.Epitaph));
+   function Kills_Of (Self : Screen) return Long_Long_Integer is (Long_Long_Integer (Self.Game.Kills));
+   function Deepest_Of (Self : Screen) return Long_Long_Integer is (Long_Long_Integer (Self.Game.Deepest));
+   function Auto_Of (Self : Screen) return Boolean is (Self.Auto /= Off);
+   function Usec_Of (Self : Screen) return Long_Long_Integer is (Self.Turn_Usec);
+   function Has_Amulet_Of (Self : Screen) return Boolean is (Has_Amulet (Self.Game.all));
+   function Map_Size_Of (Self : Screen) return Vector2 is
+     (Vector2'(Self.Cell_W * Float (WIDTH), Self.Cell_H * Float (HEIGHT)));
+
+   package Depth_Property is new Screen_Class.Read_Only_Property (Long_Long_Integer, Depth_Of, "depth")
+     with Unreferenced;
+   package Turn_Property is new Screen_Class.Read_Only_Property (Long_Long_Integer, Turn_Of, "turn") with Unreferenced;
+   package Defense_Property is new Screen_Class.Read_Only_Property (Long_Long_Integer, Defense_Of, "defense")
+     with Unreferenced;
+   package Hunger_Property is new Screen_Class.Read_Only_Property (String, Hunger_Of, "hunger") with Unreferenced;
+   package Over_Property is new Screen_Class.Read_Only_Property (Boolean, Over_Of, "over") with Unreferenced;
+   package Won_Property is new Screen_Class.Read_Only_Property (Boolean, Won_Of, "won") with Unreferenced;
+   package Epitaph_Property is new Screen_Class.Read_Only_Property (String, Epitaph_Of, "epitaph") with Unreferenced;
+   package Kills_Property is new Screen_Class.Read_Only_Property (Long_Long_Integer, Kills_Of, "kills")
+     with Unreferenced;
+   package Deepest_Property is new Screen_Class.Read_Only_Property (Long_Long_Integer, Deepest_Of, "deepest")
+     with Unreferenced;
+   package Auto_Property is new Screen_Class.Read_Only_Property (Boolean, Auto_Of, "auto_moving") with Unreferenced;
+   package Usec_Property is new Screen_Class.Read_Only_Property (Long_Long_Integer, Usec_Of, "turn_usec")
+     with Unreferenced;
+   package Has_Amulet_Property is new Screen_Class.Read_Only_Property (Boolean, Has_Amulet_Of, "has_amulet")
+     with Unreferenced;
+   package Map_Size_Property is new Screen_Class.Read_Only_Property (Vector2, Map_Size_Of, "map_size")
+     with Unreferenced;
 
    function Cell_Size (Self : Screen) return Vector2 is ((Self.Cell_W, Self.Cell_H));
 
@@ -592,7 +620,8 @@ package body Delve.Screen is
       Self.Queue_Redraw;
    end Set_Cell_Size;
 
-   package Cell_Size_Property is new Screen_Class.Typed_Property (Vector2, TYPE_VECTOR2, Cell_Size, Set_Cell_Size);
+   package Cell_Size_Property is new Screen_Class.Property (Vector2, Cell_Size, Set_Cell_Size, "cell_size")
+     with Unreferenced;
 
    function Font_Size_Of (Self : Screen) return Long_Long_Integer is (Long_Long_Integer (Self.Font_Size));
 
@@ -602,49 +631,13 @@ package body Delve.Screen is
       Self.Queue_Redraw;
    end Set_Font_Size;
 
-   package Font_Size_Property is new Screen_Class.Typed_Property
-     (Long_Long_Integer, TYPE_INT, Font_Size_Of, Set_Font_Size);
+   package Font_Size_Property is new Screen_Class.Property
+     (Long_Long_Integer, Font_Size_Of, Set_Font_Size, "font_size", Godot.Global_Scope.PROPERTY_HINT_RANGE, "6,64,1")
+     with Unreferenced;
 
    procedure Register is
    begin
       Screen_Class.Register;
-      Screen_Class.Add_Signal ("changed");
-      Screen_Class.Add_Signal ("game_over", [("won", TYPE_BOOL)]);
-      Screen_Class.Add_Signal ("need_target", [("index", TYPE_INT)]);
-      New_Game_Binding.Add ("new_game", "seed");
-      Move_Binding.Add ("move", "dx", "dy");
-      Rest_Binding.Add ("rest");
-      Pick_Up_Binding.Add ("pick_up");
-      Explore_Binding.Add ("explore");
-      Stairs_Binding.Add ("travel_to_stairs");
-      Stop_Binding.Add ("stop");
-      Equip_Binding.Add ("equip", "index");
-      Drop_Binding.Add ("drop", "index");
-      Use_Binding.Add ("use_item", "index");
-      Use_On_Binding.Add ("use_on", "index", "target");
-      Say_Binding.Add ("say", "text");
-      Pack_Binding.Add ("pack");
-      Targets_Binding.Add ("targets", "index");
-      Messages_Binding.Add ("messages", "count");
-      Creatures_Binding.Add ("creatures");
-      Statuses_Binding.Add ("statuses");
-      Bot_Turn_Binding.Add ("bot_turn", "cheat");
-      Bot_Arm_Binding.Add ("bot_arm");
-      Cell_Size_Property.Add ("cell_size");
-      Font_Size_Property.Add ("font_size", Hint => Godot.Global_Scope.PROPERTY_HINT_RANGE, Hint_String => "6,64,1");
-      Screen_Class.Add_Property ("depth", TYPE_INT, Depth_Of'Access);
-      Screen_Class.Add_Property ("turn", TYPE_INT, Turn_Of'Access);
-      Screen_Class.Add_Property ("defense", TYPE_INT, Defense_Of'Access);
-      Screen_Class.Add_Property ("hunger", TYPE_STRING, Hunger_Of'Access);
-      Screen_Class.Add_Property ("over", TYPE_BOOL, Over_Of'Access);
-      Screen_Class.Add_Property ("won", TYPE_BOOL, Won_Of'Access);
-      Screen_Class.Add_Property ("epitaph", TYPE_STRING, Epitaph_Of'Access);
-      Screen_Class.Add_Property ("kills", TYPE_INT, Kills_Of'Access);
-      Screen_Class.Add_Property ("deepest", TYPE_INT, Deepest_Of'Access);
-      Screen_Class.Add_Property ("auto_moving", TYPE_BOOL, Auto_Of'Access);
-      Screen_Class.Add_Property ("turn_usec", TYPE_INT, Usec_Of'Access);
-      Screen_Class.Add_Property ("has_amulet", TYPE_BOOL, Has_Amulet_Of'Access);
-      Screen_Class.Add_Property ("map_size", TYPE_VECTOR2, Map_Size_Of'Access);
    end Register;
 
 end Delve.Screen;

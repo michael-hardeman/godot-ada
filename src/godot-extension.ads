@@ -35,6 +35,13 @@ pragma Interrupt_State (Name => SIGABRT, State => System);
 --  * Each Godot thread that enters Ada keeps a small GNAT record (its secondary stack and exception state) until the
 --    program exits. Godot's own threads are few and long-lived; a game that starts threads of its own and calls Ada
 --    from each should reuse them.
+--
+--  Speed. The bindings link GNAT's tasking runtime, and in a program with tasks every `for X of V` over an
+--  Ada.Containers container finalizes its iterator under one lock for the whole runtime. In a hot loop over small
+--  vectors that is about 25 times slower than indexing with V.Element (I), and slower still when several threads do
+--  it at once (four threads took ten times as long as one). V (I) and V.Reference (I) take no lock but finalize a
+--  reference each: about 40 times slower than V.Element (I) unless the unit says pragma Suppress (Container_Checks).
+--  In code that runs every frame, read with Element, write with Replace_Element or Swap, and loop over indices.
 private with Godot.Thin;
 
 package Godot.Extension is
