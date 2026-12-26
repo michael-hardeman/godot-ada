@@ -1,0 +1,630 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.Control;
+with Godot.Global_Scope;
+with Godot.Node;
+with Godot.Object;
+with Interfaces;
+limited with Godot.Font;
+limited with Godot.InputEvent;
+limited with Godot.PopupMenu;
+limited with Godot.RichTextEffect;
+limited with Godot.TextServer;
+limited with Godot.Texture2D;
+limited with Godot.VScrollBar;
+
+package Godot.RichTextLabel is
+
+   type RichTextLabel is new Godot.Control.Control with null record;
+
+   type ListType is
+     (LIST_NUMBERS,
+      LIST_LETTERS,
+      LIST_ROMAN,
+      LIST_DOTS);
+   for ListType use
+     (LIST_NUMBERS => 0,
+      LIST_LETTERS => 1,
+      LIST_ROMAN => 2,
+      LIST_DOTS => 3);
+   for ListType'Size use 64;
+
+   type MenuItems is
+     (MENU_COPY,
+      MENU_SELECT_ALL,
+      MENU_MAX);
+   for MenuItems use
+     (MENU_COPY => 0,
+      MENU_SELECT_ALL => 1,
+      MENU_MAX => 2);
+   for MenuItems'Size use 64;
+
+   type MetaUnderline is
+     (META_UNDERLINE_NEVER,
+      META_UNDERLINE_ALWAYS,
+      META_UNDERLINE_ON_HOVER);
+   for MetaUnderline use
+     (META_UNDERLINE_NEVER => 0,
+      META_UNDERLINE_ALWAYS => 1,
+      META_UNDERLINE_ON_HOVER => 2);
+   for MetaUnderline'Size use 64;
+
+   type ImageUpdateMask is new Interfaces.Unsigned_64;
+   UPDATE_TEXTURE    : constant ImageUpdateMask := 1;
+   UPDATE_SIZE       : constant ImageUpdateMask := 2;
+   UPDATE_COLOR      : constant ImageUpdateMask := 4;
+   UPDATE_ALIGNMENT  : constant ImageUpdateMask := 8;
+   UPDATE_REGION     : constant ImageUpdateMask := 16;
+   UPDATE_PAD        : constant ImageUpdateMask := 32;
+   UPDATE_TOOLTIP    : constant ImageUpdateMask := 64;
+   UPDATE_WIDTH_UNIT : constant ImageUpdateMask := 128;
+
+   type ResourceAccessFlag is new Interfaces.Unsigned_64;
+   RESOURCE_ACCESS_RESOURCES  : constant ResourceAccessFlag := 1;
+   RESOURCE_ACCESS_USERDATA   : constant ResourceAccessFlag := 2;
+   RESOURCE_ACCESS_FILESYSTEM : constant ResourceAccessFlag := 4;
+   RESOURCE_ACCESS_PIPE       : constant ResourceAccessFlag := 8;
+   RESOURCE_ACCESS_NETWORK    : constant ResourceAccessFlag := 16;
+
+   type ImageUnit is
+     (IMAGE_UNIT_PIXEL,
+      IMAGE_UNIT_PERCENT,
+      IMAGE_UNIT_EM);
+   for ImageUnit use
+     (IMAGE_UNIT_PIXEL => 0,
+      IMAGE_UNIT_PERCENT => 1,
+      IMAGE_UNIT_EM => 2);
+   for ImageUnit'Size use 64;
+
+   --  A new RichTextLabel, like RichTextLabel.new () in GDScript.
+   function Create return RichTextLabel'Class;
+
+   function Get_Parsed_Text (Self : Godot.RichTextLabel.RichTextLabel) return Godot.GString;
+
+   procedure Add_Text (Self : Godot.RichTextLabel.RichTextLabel; Text : Godot.GString);
+
+   procedure Set_Text (Self : Godot.RichTextLabel.RichTextLabel; Text : Godot.GString);
+
+   procedure Add_Hr
+     (Self              : Godot.RichTextLabel.RichTextLabel;
+      Width             : Integer := 90;
+      Height            : Integer := 2;
+      Color_Value       : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
+      Alignment         : Godot.Global_Scope.HorizontalAlignment := Godot.Global_Scope.HORIZONTAL_ALIGNMENT_CENTER;
+      Width_In_Percent  : Boolean := True;
+      Height_In_Percent : Boolean := False);
+
+   procedure Add_Image
+     (Self         : Godot.RichTextLabel.RichTextLabel;
+      Image        : Godot.Texture2D.Texture2D'Class;
+      Width        : Float := 0.0;
+      Height       : Float := 0.0;
+      Color_Value  : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
+      Inline_Align : Godot.Global_Scope.InlineAlignment := Godot.Global_Scope.INLINE_ALIGNMENT_CENTER;
+      Region       : Godot.Rect2 := Godot.Rect2'((0.0, 0.0), (0.0, 0.0));
+      Key          : Godot.Variant := Godot.NIL;
+      Pad          : Boolean := False;
+      Tooltip      : Godot.GString := +"";
+      Width_Unit   : Godot.RichTextLabel.ImageUnit := Godot.RichTextLabel.IMAGE_UNIT_PIXEL;
+      Height_Unit  : Godot.RichTextLabel.ImageUnit := Godot.RichTextLabel.IMAGE_UNIT_PIXEL;
+      Alt_Text     : Godot.GString := +"");
+
+   procedure Update_Image
+     (Self         : Godot.RichTextLabel.RichTextLabel;
+      Key          : Godot.Variant;
+      Mask         : Godot.RichTextLabel.ImageUpdateMask;
+      Image        : Godot.Texture2D.Texture2D'Class;
+      Width        : Float := 0.0;
+      Height       : Float := 0.0;
+      Color_Value  : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
+      Inline_Align : Godot.Global_Scope.InlineAlignment := Godot.Global_Scope.INLINE_ALIGNMENT_CENTER;
+      Region       : Godot.Rect2 := Godot.Rect2'((0.0, 0.0), (0.0, 0.0));
+      Pad          : Boolean := False;
+      Tooltip      : Godot.GString := +"";
+      Width_Unit   : Godot.RichTextLabel.ImageUnit := Godot.RichTextLabel.IMAGE_UNIT_PIXEL;
+      Height_Unit  : Godot.RichTextLabel.ImageUnit := Godot.RichTextLabel.IMAGE_UNIT_PIXEL);
+
+   procedure Newline (Self : Godot.RichTextLabel.RichTextLabel);
+
+   function Remove_Paragraph
+     (Self          : Godot.RichTextLabel.RichTextLabel;
+      Paragraph     : Integer;
+      No_Invalidate : Boolean := False) return Boolean;
+
+   function Invalidate_Paragraph (Self : Godot.RichTextLabel.RichTextLabel; Paragraph : Integer) return Boolean;
+
+   procedure Push_Font
+     (Self       : Godot.RichTextLabel.RichTextLabel;
+      Font_Value : Godot.Font.Font'Class;
+      Font_Size  : Integer := 0);
+
+   procedure Push_Font_Size (Self : Godot.RichTextLabel.RichTextLabel; Font_Size : Integer);
+
+   procedure Push_Normal (Self : Godot.RichTextLabel.RichTextLabel);
+
+   procedure Push_Bold (Self : Godot.RichTextLabel.RichTextLabel);
+
+   procedure Push_Bold_Italics (Self : Godot.RichTextLabel.RichTextLabel);
+
+   procedure Push_Italics (Self : Godot.RichTextLabel.RichTextLabel);
+
+   procedure Push_Mono (Self : Godot.RichTextLabel.RichTextLabel);
+
+   procedure Push_Color (Self : Godot.RichTextLabel.RichTextLabel; Color_Value : Godot.Color);
+
+   procedure Push_Outline_Size (Self : Godot.RichTextLabel.RichTextLabel; Outline_Size : Integer);
+
+   procedure Push_Outline_Color (Self : Godot.RichTextLabel.RichTextLabel; Color_Value : Godot.Color);
+
+   procedure Push_Paragraph
+     (Self                : Godot.RichTextLabel.RichTextLabel;
+      Alignment           : Godot.Global_Scope.HorizontalAlignment;
+      Base_Direction      : Godot.Control.TextDirection := Godot.Control.TEXT_DIRECTION_AUTO;
+      Language            : Godot.GString := +"";
+      St_Parser           : Godot.TextServer.StructuredTextParser;
+      Justification_Flags : Godot.TextServer.JustificationFlag;
+      Tab_Stops           : Godot.PackedFloat32Array := Godot.Empty);
+
+   procedure Push_Indent (Self : Godot.RichTextLabel.RichTextLabel; Level : Integer);
+
+   procedure Push_List
+     (Self       : Godot.RichTextLabel.RichTextLabel;
+      Level      : Integer;
+      Type_Value : Godot.RichTextLabel.ListType;
+      Capitalize : Boolean;
+      Bullet     : Godot.GString := +"•");
+
+   procedure Push_Meta
+     (Self           : Godot.RichTextLabel.RichTextLabel;
+      Data           : Godot.Variant;
+      Underline_Mode : Godot.RichTextLabel.MetaUnderline := Godot.RichTextLabel.META_UNDERLINE_ALWAYS;
+      Tooltip        : Godot.GString := +"");
+
+   procedure Push_Hint (Self : Godot.RichTextLabel.RichTextLabel; Description : Godot.GString);
+
+   procedure Push_Language (Self : Godot.RichTextLabel.RichTextLabel; Language : Godot.GString);
+
+   procedure Push_Underline
+     (Self        : Godot.RichTextLabel.RichTextLabel;
+      Color_Value : Godot.Color := Godot.Color'(0.0, 0.0, 0.0, 0.0));
+
+   procedure Push_Strikethrough
+     (Self        : Godot.RichTextLabel.RichTextLabel;
+      Color_Value : Godot.Color := Godot.Color'(0.0, 0.0, 0.0, 0.0));
+
+   procedure Push_Table
+     (Self         : Godot.RichTextLabel.RichTextLabel;
+      Columns      : Integer;
+      Inline_Align : Godot.Global_Scope.InlineAlignment := Godot.Global_Scope.INLINE_ALIGNMENT_TOP_TO;
+      Align_To_Row : Integer := -1;
+      Name         : Godot.GString := +"");
+
+   procedure Push_Dropcap
+     (Self            : Godot.RichTextLabel.RichTextLabel;
+      String          : Godot.GString;
+      Font_Value      : Godot.Font.Font'Class;
+      Size            : Integer;
+      Dropcap_Margins : Godot.Rect2 := Godot.Rect2'((0.0, 0.0), (0.0, 0.0));
+      Color_Value     : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
+      Outline_Size    : Integer := 0;
+      Outline_Color   : Godot.Color := Godot.Color'(0.0, 0.0, 0.0, 0.0));
+
+   procedure Set_Table_Column_Expand
+     (Self   : Godot.RichTextLabel.RichTextLabel;
+      Column : Integer;
+      Expand : Boolean;
+      Ratio  : Integer := 1;
+      Shrink : Boolean := True);
+
+   procedure Set_Table_Column_Name
+     (Self   : Godot.RichTextLabel.RichTextLabel;
+      Column : Integer;
+      Name   : Godot.GString);
+
+   procedure Set_Cell_Row_Background_Color
+     (Self        : Godot.RichTextLabel.RichTextLabel;
+      Odd_Row_Bg  : Godot.Color;
+      Even_Row_Bg : Godot.Color);
+
+   procedure Set_Cell_Border_Color (Self : Godot.RichTextLabel.RichTextLabel; Color_Value : Godot.Color);
+
+   procedure Set_Cell_Size_Override
+     (Self     : Godot.RichTextLabel.RichTextLabel;
+      Min_Size : Godot.Vector2;
+      Max_Size : Godot.Vector2);
+
+   procedure Set_Cell_Padding (Self : Godot.RichTextLabel.RichTextLabel; Padding : Godot.Rect2);
+
+   procedure Push_Cell (Self : Godot.RichTextLabel.RichTextLabel);
+
+   procedure Push_Fgcolor (Self : Godot.RichTextLabel.RichTextLabel; Fgcolor : Godot.Color);
+
+   procedure Push_Bgcolor (Self : Godot.RichTextLabel.RichTextLabel; Bgcolor : Godot.Color);
+
+   procedure Push_Customfx
+     (Self   : Godot.RichTextLabel.RichTextLabel;
+      Effect : Godot.RichTextEffect.RichTextEffect'Class;
+      Env    : Godot.Dictionary);
+
+   procedure Push_Context (Self : Godot.RichTextLabel.RichTextLabel);
+
+   procedure Pop_Context (Self : Godot.RichTextLabel.RichTextLabel);
+
+   procedure Pop (Self : Godot.RichTextLabel.RichTextLabel);
+
+   procedure Pop_All (Self : Godot.RichTextLabel.RichTextLabel);
+
+   procedure Clear (Self : Godot.RichTextLabel.RichTextLabel);
+
+   procedure Set_Structured_Text_Bidi_Override
+     (Self   : Godot.RichTextLabel.RichTextLabel;
+      Parser : Godot.TextServer.StructuredTextParser);
+
+   function Get_Structured_Text_Bidi_Override
+     (Self : Godot.RichTextLabel.RichTextLabel) return Godot.TextServer.StructuredTextParser;
+
+   procedure Set_Structured_Text_Bidi_Override_Options
+     (Self : Godot.RichTextLabel.RichTextLabel;
+      Args : Godot.GArray);
+
+   function Get_Structured_Text_Bidi_Override_Options (Self : Godot.RichTextLabel.RichTextLabel) return Godot.GArray;
+
+   procedure Set_Text_Direction (Self : Godot.RichTextLabel.RichTextLabel; Direction : Godot.Control.TextDirection);
+
+   function Get_Text_Direction (Self : Godot.RichTextLabel.RichTextLabel) return Godot.Control.TextDirection;
+
+   procedure Set_Language (Self : Godot.RichTextLabel.RichTextLabel; Language : Godot.GString);
+
+   function Get_Language (Self : Godot.RichTextLabel.RichTextLabel) return Godot.GString;
+
+   procedure Set_Horizontal_Alignment
+     (Self      : Godot.RichTextLabel.RichTextLabel;
+      Alignment : Godot.Global_Scope.HorizontalAlignment);
+
+   function Get_Horizontal_Alignment
+     (Self : Godot.RichTextLabel.RichTextLabel) return Godot.Global_Scope.HorizontalAlignment;
+
+   procedure Set_Vertical_Alignment
+     (Self      : Godot.RichTextLabel.RichTextLabel;
+      Alignment : Godot.Global_Scope.VerticalAlignment);
+
+   function Get_Vertical_Alignment
+     (Self : Godot.RichTextLabel.RichTextLabel) return Godot.Global_Scope.VerticalAlignment;
+
+   procedure Set_Justification_Flags
+     (Self                : Godot.RichTextLabel.RichTextLabel;
+      Justification_Flags : Godot.TextServer.JustificationFlag);
+
+   function Get_Justification_Flags
+     (Self : Godot.RichTextLabel.RichTextLabel) return Godot.TextServer.JustificationFlag;
+
+   procedure Set_Tab_Stops (Self : Godot.RichTextLabel.RichTextLabel; Tab_Stops : Godot.PackedFloat32Array);
+
+   function Get_Tab_Stops (Self : Godot.RichTextLabel.RichTextLabel) return Godot.PackedFloat32Array;
+
+   procedure Set_Autowrap_Mode
+     (Self          : Godot.RichTextLabel.RichTextLabel;
+      Autowrap_Mode : Godot.TextServer.AutowrapMode);
+
+   function Get_Autowrap_Mode (Self : Godot.RichTextLabel.RichTextLabel) return Godot.TextServer.AutowrapMode;
+
+   procedure Set_Autowrap_Trim_Flags
+     (Self                : Godot.RichTextLabel.RichTextLabel;
+      Autowrap_Trim_Flags : Godot.TextServer.LineBreakFlag);
+
+   function Get_Autowrap_Trim_Flags (Self : Godot.RichTextLabel.RichTextLabel) return Godot.TextServer.LineBreakFlag;
+
+   procedure Set_Meta_Underline (Self : Godot.RichTextLabel.RichTextLabel; Enable : Boolean);
+
+   function Is_Meta_Underlined (Self : Godot.RichTextLabel.RichTextLabel) return Boolean;
+
+   procedure Set_Hint_Underline (Self : Godot.RichTextLabel.RichTextLabel; Enable : Boolean);
+
+   function Is_Hint_Underlined (Self : Godot.RichTextLabel.RichTextLabel) return Boolean;
+
+   procedure Set_Scroll_Active (Self : Godot.RichTextLabel.RichTextLabel; Active : Boolean);
+
+   function Is_Scroll_Active (Self : Godot.RichTextLabel.RichTextLabel) return Boolean;
+
+   procedure Set_Scroll_Follow_Visible_Characters (Self : Godot.RichTextLabel.RichTextLabel; Follow : Boolean);
+
+   function Is_Scroll_Following_Visible_Characters (Self : Godot.RichTextLabel.RichTextLabel) return Boolean;
+
+   procedure Set_Scroll_Follow (Self : Godot.RichTextLabel.RichTextLabel; Follow : Boolean);
+
+   function Is_Scroll_Following (Self : Godot.RichTextLabel.RichTextLabel) return Boolean;
+
+   function Get_V_Scroll_Bar (Self : Godot.RichTextLabel.RichTextLabel) return Godot.VScrollBar.VScrollBar'Class;
+
+   procedure Scroll_To_Line (Self : Godot.RichTextLabel.RichTextLabel; Line : Integer);
+
+   procedure Scroll_To_Paragraph (Self : Godot.RichTextLabel.RichTextLabel; Paragraph : Integer);
+
+   procedure Scroll_To_Selection (Self : Godot.RichTextLabel.RichTextLabel);
+
+   procedure Set_Tab_Size (Self : Godot.RichTextLabel.RichTextLabel; Spaces : Integer);
+
+   function Get_Tab_Size (Self : Godot.RichTextLabel.RichTextLabel) return Integer;
+
+   procedure Set_Fit_Content (Self : Godot.RichTextLabel.RichTextLabel; Enabled : Boolean);
+
+   function Is_Fit_Content_Enabled (Self : Godot.RichTextLabel.RichTextLabel) return Boolean;
+
+   procedure Set_Resize_Font_To_Fit (Self : Godot.RichTextLabel.RichTextLabel; Enabled : Boolean);
+
+   function Is_Resize_Font_To_Fit_Enabled (Self : Godot.RichTextLabel.RichTextLabel) return Boolean;
+
+   procedure Set_Minimum_Font_Size (Self : Godot.RichTextLabel.RichTextLabel; Size : Integer);
+
+   function Get_Minimum_Font_Size (Self : Godot.RichTextLabel.RichTextLabel) return Integer;
+
+   procedure Set_Maximum_Font_Size (Self : Godot.RichTextLabel.RichTextLabel; Size : Integer);
+
+   function Get_Maximum_Font_Size (Self : Godot.RichTextLabel.RichTextLabel) return Integer;
+
+   function Get_Rendered_Font_Size (Self : Godot.RichTextLabel.RichTextLabel) return Integer;
+
+   procedure Set_Selection_Enabled (Self : Godot.RichTextLabel.RichTextLabel; Enabled : Boolean);
+
+   function Is_Selection_Enabled (Self : Godot.RichTextLabel.RichTextLabel) return Boolean;
+
+   procedure Set_Context_Menu_Enabled (Self : Godot.RichTextLabel.RichTextLabel; Enabled : Boolean);
+
+   function Is_Context_Menu_Enabled (Self : Godot.RichTextLabel.RichTextLabel) return Boolean;
+
+   procedure Set_Shortcut_Keys_Enabled (Self : Godot.RichTextLabel.RichTextLabel; Enabled : Boolean);
+
+   function Is_Shortcut_Keys_Enabled (Self : Godot.RichTextLabel.RichTextLabel) return Boolean;
+
+   procedure Set_Deselect_On_Focus_Loss_Enabled (Self : Godot.RichTextLabel.RichTextLabel; Enable : Boolean);
+
+   function Is_Deselect_On_Focus_Loss_Enabled (Self : Godot.RichTextLabel.RichTextLabel) return Boolean;
+
+   procedure Set_Drag_And_Drop_Selection_Enabled (Self : Godot.RichTextLabel.RichTextLabel; Enable : Boolean);
+
+   function Is_Drag_And_Drop_Selection_Enabled (Self : Godot.RichTextLabel.RichTextLabel) return Boolean;
+
+   function Get_Selection_From (Self : Godot.RichTextLabel.RichTextLabel) return Integer;
+
+   function Get_Selection_To (Self : Godot.RichTextLabel.RichTextLabel) return Integer;
+
+   function Get_Selection_Line_Offset (Self : Godot.RichTextLabel.RichTextLabel) return Float;
+
+   procedure Select_All (Self : Godot.RichTextLabel.RichTextLabel);
+
+   function Get_Selected_Text (Self : Godot.RichTextLabel.RichTextLabel) return Godot.GString;
+
+   procedure Deselect (Self : Godot.RichTextLabel.RichTextLabel);
+
+   procedure Parse_Bbcode (Self : Godot.RichTextLabel.RichTextLabel; Bbcode : Godot.GString);
+
+   procedure Append_Text (Self : Godot.RichTextLabel.RichTextLabel; Bbcode : Godot.GString);
+
+   function Get_Text (Self : Godot.RichTextLabel.RichTextLabel) return Godot.GString;
+
+   function Is_Ready (Self : Godot.RichTextLabel.RichTextLabel) return Boolean;
+
+   function Is_Finished (Self : Godot.RichTextLabel.RichTextLabel) return Boolean;
+
+   procedure Set_Threaded (Self : Godot.RichTextLabel.RichTextLabel; Threaded : Boolean);
+
+   function Is_Threaded (Self : Godot.RichTextLabel.RichTextLabel) return Boolean;
+
+   procedure Set_Progress_Bar_Delay (Self : Godot.RichTextLabel.RichTextLabel; Delay_Ms : Integer);
+
+   function Get_Progress_Bar_Delay (Self : Godot.RichTextLabel.RichTextLabel) return Integer;
+
+   procedure Set_Visible_Characters (Self : Godot.RichTextLabel.RichTextLabel; Amount : Integer);
+
+   function Get_Visible_Characters (Self : Godot.RichTextLabel.RichTextLabel) return Integer;
+
+   function Get_Visible_Characters_Behavior
+     (Self : Godot.RichTextLabel.RichTextLabel) return Godot.TextServer.VisibleCharactersBehavior;
+
+   procedure Set_Visible_Characters_Behavior
+     (Self     : Godot.RichTextLabel.RichTextLabel;
+      Behavior : Godot.TextServer.VisibleCharactersBehavior);
+
+   procedure Set_Visible_Ratio (Self : Godot.RichTextLabel.RichTextLabel; Ratio : Float);
+
+   function Get_Visible_Ratio (Self : Godot.RichTextLabel.RichTextLabel) return Float;
+
+   function Get_Character_Line (Self : Godot.RichTextLabel.RichTextLabel; Character : Integer) return Integer;
+
+   function Get_Character_Paragraph (Self : Godot.RichTextLabel.RichTextLabel; Character : Integer) return Integer;
+
+   function Get_Total_Character_Count (Self : Godot.RichTextLabel.RichTextLabel) return Integer;
+
+   procedure Set_Use_Bbcode (Self : Godot.RichTextLabel.RichTextLabel; Enable : Boolean);
+
+   function Is_Using_Bbcode (Self : Godot.RichTextLabel.RichTextLabel) return Boolean;
+
+   function Get_Line_Count (Self : Godot.RichTextLabel.RichTextLabel) return Integer;
+
+   function Get_Line_Range (Self : Godot.RichTextLabel.RichTextLabel; Line : Integer) return Godot.Vector2i;
+
+   function Get_Visible_Line_Count (Self : Godot.RichTextLabel.RichTextLabel) return Integer;
+
+   function Get_Paragraph_Count (Self : Godot.RichTextLabel.RichTextLabel) return Integer;
+
+   function Get_Visible_Paragraph_Count (Self : Godot.RichTextLabel.RichTextLabel) return Integer;
+
+   function Get_Content_Height (Self : Godot.RichTextLabel.RichTextLabel) return Integer;
+
+   function Get_Content_Width (Self : Godot.RichTextLabel.RichTextLabel) return Integer;
+
+   function Get_Line_Height (Self : Godot.RichTextLabel.RichTextLabel; Line : Integer) return Integer;
+
+   function Get_Line_Width (Self : Godot.RichTextLabel.RichTextLabel; Line : Integer) return Integer;
+
+   function Get_Visible_Content_Rect (Self : Godot.RichTextLabel.RichTextLabel) return Godot.Rect2i;
+
+   function Get_Line_Offset (Self : Godot.RichTextLabel.RichTextLabel; Line : Integer) return Float;
+
+   function Get_Paragraph_Offset (Self : Godot.RichTextLabel.RichTextLabel; Paragraph : Integer) return Float;
+
+   function Parse_Expressions_For_Values
+     (Self        : Godot.RichTextLabel.RichTextLabel;
+      Expressions : Godot.PackedStringArray) return Godot.Dictionary;
+
+   procedure Set_Effects (Self : Godot.RichTextLabel.RichTextLabel; Effects : Godot.GArray);
+
+   function Get_Effects (Self : Godot.RichTextLabel.RichTextLabel) return Godot.GArray;
+
+   procedure Install_Effect (Self : Godot.RichTextLabel.RichTextLabel; Effect : Godot.Variant);
+
+   procedure Reload_Effects (Self : Godot.RichTextLabel.RichTextLabel);
+
+   function Get_Menu (Self : Godot.RichTextLabel.RichTextLabel) return Godot.PopupMenu.PopupMenu'Class;
+
+   function Is_Menu_Visible (Self : Godot.RichTextLabel.RichTextLabel) return Boolean;
+
+   procedure Menu_Option (Self : Godot.RichTextLabel.RichTextLabel; Option : Integer);
+
+   function Get_Resource_Access_Flags
+     (Self : Godot.RichTextLabel.RichTextLabel) return Godot.RichTextLabel.ResourceAccessFlag;
+
+   procedure Set_Resource_Access_Flags
+     (Self  : Godot.RichTextLabel.RichTextLabel;
+      Flags : Godot.RichTextLabel.ResourceAccessFlag);
+
+   --  Make Extended, an Ada type derived from RichTextLabel, a new Godot class named Name. Give the procedures
+   --  that override Godot's virtual methods (Ready => My_Ready'Access...); leave out the others. Instantiate at
+   --  library level, and call Register when your library initializes at the Scene level.
+   --  Runs_In_Editor: run the class's code in the editor too, as GDScript's @tool does.
+   generic
+      type Extended is new Godot.RichTextLabel.RichTextLabel with private;
+      Name : Standard.String;
+      Runs_In_Editor : Boolean := False;
+      Has_Point :
+        access function
+          (Self  : in out Extended;
+           Point : Godot.Vector2)
+          return Boolean := null;
+      Structured_Text_Parser :
+        access function
+          (Self : in out Extended;
+           Args : Godot.GArray;
+           Text : Godot.GString)
+          return Godot.GArray := null;
+      Get_Maximum_Size :
+        access function
+          (Self : in out Extended)
+          return Godot.Vector2 := null;
+      Get_Minimum_Size :
+        access function
+          (Self : in out Extended)
+          return Godot.Vector2 := null;
+      Get_Tooltip :
+        access function
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2)
+          return Godot.GString := null;
+      Get_Tooltip_Auto_Translate_Mode_At :
+        access function
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2)
+          return Godot.Node.AutoTranslateMode := null;
+      Get_Drag_Data :
+        access function
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2)
+          return Godot.Variant := null;
+      Can_Drop_Data :
+        access function
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2;
+           Data        : Godot.Variant)
+          return Boolean := null;
+      Drop_Data :
+        access procedure
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2;
+           Data        : Godot.Variant) := null;
+      Make_Custom_Tooltip :
+        access function
+          (Self     : in out Extended;
+           For_Text : Godot.GString)
+          return Godot.Object.Object'Class := null;
+      Get_Cursor_Shape :
+        access function
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2)
+          return Integer := null;
+      Accessibility_Get_Contextual_Info :
+        access function
+          (Self : in out Extended)
+          return Godot.GString := null;
+      Get_Accessibility_Container_Name :
+        access function
+          (Self       : in out Extended;
+           Node_Value : Godot.Node.Node'Class)
+          return Godot.GString := null;
+      Gui_Input :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := null;
+      Draw :
+        access procedure
+          (Self : in out Extended) := null;
+      Process :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := null;
+      Physics_Process :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := null;
+      Enter_Tree :
+        access procedure
+          (Self : in out Extended) := null;
+      Exit_Tree :
+        access procedure
+          (Self : in out Extended) := null;
+      Ready :
+        access procedure
+          (Self : in out Extended) := null;
+      Get_Configuration_Warnings :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := null;
+      Get_Accessibility_Configuration_Warnings :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := null;
+      Input :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := null;
+      Shortcut_Input :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := null;
+      Unhandled_Input :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := null;
+      Unhandled_Key_Input :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := null;
+      Get_Focused_Accessibility_Element :
+        access function
+          (Self : in out Extended)
+          return Godot.RID := null;
+   package Extension is
+
+      procedure Register;
+
+      --  The Ada object of Item, or null if Item is not an instance of this class.
+      function Get (Item : Godot.Wrapper'Class) return access Extended;
+
+   end Extension;
+
+private
+
+   --  Tell the runtime about this class, as the package elaborates.
+   procedure Register;
+
+end Godot.RichTextLabel;

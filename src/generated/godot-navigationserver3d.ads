@@ -1,0 +1,713 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.Object;
+with Interfaces;
+limited with Godot.NavigationMesh;
+limited with Godot.NavigationMeshSourceGeometryData3D;
+limited with Godot.NavigationPathQueryParameters3D;
+limited with Godot.NavigationPathQueryResult3D;
+limited with Godot.Node;
+
+package Godot.NavigationServer3D is
+
+   type NavigationServer3D is new Godot.Object.Object with null record;
+
+   type ProcessInfo is
+     (INFO_ACTIVE_MAPS,
+      INFO_REGION_COUNT,
+      INFO_AGENT_COUNT,
+      INFO_LINK_COUNT,
+      INFO_POLYGON_COUNT,
+      INFO_EDGE_COUNT,
+      INFO_EDGE_MERGE_COUNT,
+      INFO_EDGE_CONNECTION_COUNT,
+      INFO_EDGE_FREE_COUNT,
+      INFO_OBSTACLE_COUNT);
+   for ProcessInfo use
+     (INFO_ACTIVE_MAPS => 0,
+      INFO_REGION_COUNT => 1,
+      INFO_AGENT_COUNT => 2,
+      INFO_LINK_COUNT => 3,
+      INFO_POLYGON_COUNT => 4,
+      INFO_EDGE_COUNT => 5,
+      INFO_EDGE_MERGE_COUNT => 6,
+      INFO_EDGE_CONNECTION_COUNT => 7,
+      INFO_EDGE_FREE_COUNT => 8,
+      INFO_OBSTACLE_COUNT => 9);
+   for ProcessInfo'Size use 64;
+
+   --  The engine's one instance of this class.
+   function Singleton return NavigationServer3D;
+
+   function Get_Maps (Self : Godot.NavigationServer3D.NavigationServer3D) return Godot.GArray;
+
+   function Map_Create (Self : Godot.NavigationServer3D.NavigationServer3D) return Godot.RID;
+
+   procedure Map_Set_Active
+     (Self   : Godot.NavigationServer3D.NavigationServer3D;
+      Map    : Godot.RID;
+      Active : Boolean);
+
+   function Map_Is_Active (Self : Godot.NavigationServer3D.NavigationServer3D; Map : Godot.RID) return Boolean;
+
+   procedure Map_Set_Up
+     (Self : Godot.NavigationServer3D.NavigationServer3D;
+      Map  : Godot.RID;
+      Up   : Godot.Vector3);
+
+   function Map_Get_Up (Self : Godot.NavigationServer3D.NavigationServer3D; Map : Godot.RID) return Godot.Vector3;
+
+   procedure Map_Set_Cell_Size
+     (Self      : Godot.NavigationServer3D.NavigationServer3D;
+      Map       : Godot.RID;
+      Cell_Size : Float);
+
+   function Map_Get_Cell_Size (Self : Godot.NavigationServer3D.NavigationServer3D; Map : Godot.RID) return Float;
+
+   procedure Map_Set_Cell_Height
+     (Self        : Godot.NavigationServer3D.NavigationServer3D;
+      Map         : Godot.RID;
+      Cell_Height : Float);
+
+   function Map_Get_Cell_Height (Self : Godot.NavigationServer3D.NavigationServer3D; Map : Godot.RID) return Float;
+
+   procedure Map_Set_Merge_Rasterizer_Cell_Scale
+     (Self  : Godot.NavigationServer3D.NavigationServer3D;
+      Map   : Godot.RID;
+      Scale : Float);
+
+   function Map_Get_Merge_Rasterizer_Cell_Scale
+     (Self : Godot.NavigationServer3D.NavigationServer3D;
+      Map  : Godot.RID) return Float;
+
+   procedure Map_Set_Use_Edge_Connections
+     (Self    : Godot.NavigationServer3D.NavigationServer3D;
+      Map     : Godot.RID;
+      Enabled : Boolean);
+
+   function Map_Get_Use_Edge_Connections
+     (Self : Godot.NavigationServer3D.NavigationServer3D;
+      Map  : Godot.RID) return Boolean;
+
+   procedure Map_Set_Edge_Connection_Margin
+     (Self   : Godot.NavigationServer3D.NavigationServer3D;
+      Map    : Godot.RID;
+      Margin : Float);
+
+   function Map_Get_Edge_Connection_Margin
+     (Self : Godot.NavigationServer3D.NavigationServer3D;
+      Map  : Godot.RID) return Float;
+
+   procedure Map_Set_Link_Connection_Radius
+     (Self   : Godot.NavigationServer3D.NavigationServer3D;
+      Map    : Godot.RID;
+      Radius : Float);
+
+   function Map_Get_Link_Connection_Radius
+     (Self : Godot.NavigationServer3D.NavigationServer3D;
+      Map  : Godot.RID) return Float;
+
+   function Map_Get_Path
+     (Self              : Godot.NavigationServer3D.NavigationServer3D;
+      Map               : Godot.RID;
+      Origin            : Godot.Vector3;
+      Destination       : Godot.Vector3;
+      Optimize          : Boolean;
+      Navigation_Layers : Interfaces.Unsigned_32 := 1) return Godot.PackedVector3Array;
+
+   function Map_Get_Closest_Point_To_Segment
+     (Self          : Godot.NavigationServer3D.NavigationServer3D;
+      Map           : Godot.RID;
+      Start         : Godot.Vector3;
+      End_Value     : Godot.Vector3;
+      Use_Collision : Boolean := False) return Godot.Vector3;
+
+   function Map_Get_Closest_Point
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Map      : Godot.RID;
+      To_Point : Godot.Vector3) return Godot.Vector3;
+
+   function Map_Get_Closest_Point_Normal
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Map      : Godot.RID;
+      To_Point : Godot.Vector3) return Godot.Vector3;
+
+   function Map_Get_Closest_Point_Owner
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Map      : Godot.RID;
+      To_Point : Godot.Vector3) return Godot.RID;
+
+   function Map_Get_Links (Self : Godot.NavigationServer3D.NavigationServer3D; Map : Godot.RID) return Godot.GArray;
+
+   function Map_Get_Regions (Self : Godot.NavigationServer3D.NavigationServer3D; Map : Godot.RID) return Godot.GArray;
+
+   function Map_Get_Agents (Self : Godot.NavigationServer3D.NavigationServer3D; Map : Godot.RID) return Godot.GArray;
+
+   function Map_Get_Obstacles
+     (Self : Godot.NavigationServer3D.NavigationServer3D;
+      Map  : Godot.RID) return Godot.GArray;
+
+   procedure Map_Force_Update (Self : Godot.NavigationServer3D.NavigationServer3D; Map : Godot.RID);
+
+   function Map_Get_Iteration_Id
+     (Self : Godot.NavigationServer3D.NavigationServer3D;
+      Map  : Godot.RID) return Interfaces.Unsigned_32;
+
+   procedure Map_Set_Use_Async_Iterations
+     (Self    : Godot.NavigationServer3D.NavigationServer3D;
+      Map     : Godot.RID;
+      Enabled : Boolean);
+
+   function Map_Get_Use_Async_Iterations
+     (Self : Godot.NavigationServer3D.NavigationServer3D;
+      Map  : Godot.RID) return Boolean;
+
+   function Map_Get_Random_Point
+     (Self              : Godot.NavigationServer3D.NavigationServer3D;
+      Map               : Godot.RID;
+      Navigation_Layers : Interfaces.Unsigned_32;
+      Uniformly         : Boolean) return Godot.Vector3;
+
+   procedure Query_Path
+     (Self         : Godot.NavigationServer3D.NavigationServer3D;
+      Parameters   : Godot.NavigationPathQueryParameters3D.NavigationPathQueryParameters3D'Class;
+      Result_Value : Godot.NavigationPathQueryResult3D.NavigationPathQueryResult3D'Class;
+      Callback     : Godot.Callable := Godot.Empty);
+
+   function Region_Create (Self : Godot.NavigationServer3D.NavigationServer3D) return Godot.RID;
+
+   function Region_Get_Iteration_Id
+     (Self   : Godot.NavigationServer3D.NavigationServer3D;
+      Region : Godot.RID) return Interfaces.Unsigned_32;
+
+   procedure Region_Set_Use_Async_Iterations
+     (Self    : Godot.NavigationServer3D.NavigationServer3D;
+      Region  : Godot.RID;
+      Enabled : Boolean);
+
+   function Region_Get_Use_Async_Iterations
+     (Self   : Godot.NavigationServer3D.NavigationServer3D;
+      Region : Godot.RID) return Boolean;
+
+   procedure Region_Set_Enabled
+     (Self    : Godot.NavigationServer3D.NavigationServer3D;
+      Region  : Godot.RID;
+      Enabled : Boolean);
+
+   function Region_Get_Enabled
+     (Self   : Godot.NavigationServer3D.NavigationServer3D;
+      Region : Godot.RID) return Boolean;
+
+   procedure Region_Set_Use_Edge_Connections
+     (Self    : Godot.NavigationServer3D.NavigationServer3D;
+      Region  : Godot.RID;
+      Enabled : Boolean);
+
+   function Region_Get_Use_Edge_Connections
+     (Self   : Godot.NavigationServer3D.NavigationServer3D;
+      Region : Godot.RID) return Boolean;
+
+   procedure Region_Set_Enter_Cost
+     (Self       : Godot.NavigationServer3D.NavigationServer3D;
+      Region     : Godot.RID;
+      Enter_Cost : Float);
+
+   function Region_Get_Enter_Cost
+     (Self   : Godot.NavigationServer3D.NavigationServer3D;
+      Region : Godot.RID) return Float;
+
+   procedure Region_Set_Travel_Cost
+     (Self        : Godot.NavigationServer3D.NavigationServer3D;
+      Region      : Godot.RID;
+      Travel_Cost : Float);
+
+   function Region_Get_Travel_Cost
+     (Self   : Godot.NavigationServer3D.NavigationServer3D;
+      Region : Godot.RID) return Float;
+
+   procedure Region_Set_Owner_Id
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Region   : Godot.RID;
+      Owner_Id : Interfaces.Unsigned_64);
+
+   function Region_Get_Owner_Id
+     (Self   : Godot.NavigationServer3D.NavigationServer3D;
+      Region : Godot.RID) return Interfaces.Unsigned_64;
+
+   function Region_Owns_Point
+     (Self   : Godot.NavigationServer3D.NavigationServer3D;
+      Region : Godot.RID;
+      Point  : Godot.Vector3) return Boolean;
+
+   procedure Region_Set_Map
+     (Self   : Godot.NavigationServer3D.NavigationServer3D;
+      Region : Godot.RID;
+      Map    : Godot.RID);
+
+   function Region_Get_Map (Self : Godot.NavigationServer3D.NavigationServer3D; Region : Godot.RID) return Godot.RID;
+
+   procedure Region_Set_Navigation_Layers
+     (Self              : Godot.NavigationServer3D.NavigationServer3D;
+      Region            : Godot.RID;
+      Navigation_Layers : Interfaces.Unsigned_32);
+
+   function Region_Get_Navigation_Layers
+     (Self   : Godot.NavigationServer3D.NavigationServer3D;
+      Region : Godot.RID) return Interfaces.Unsigned_32;
+
+   procedure Region_Set_Transform
+     (Self      : Godot.NavigationServer3D.NavigationServer3D;
+      Region    : Godot.RID;
+      Transform : Godot.Transform3D);
+
+   function Region_Get_Transform
+     (Self   : Godot.NavigationServer3D.NavigationServer3D;
+      Region : Godot.RID) return Godot.Transform3D;
+
+   procedure Region_Set_Navigation_Mesh
+     (Self            : Godot.NavigationServer3D.NavigationServer3D;
+      Region          : Godot.RID;
+      Navigation_Mesh : Godot.NavigationMesh.NavigationMesh'Class);
+
+   procedure Region_Bake_Navigation_Mesh
+     (Self            : Godot.NavigationServer3D.NavigationServer3D;
+      Navigation_Mesh : Godot.NavigationMesh.NavigationMesh'Class;
+      Root_Node       : Godot.Node.Node'Class);
+
+   function Region_Get_Connections_Count
+     (Self   : Godot.NavigationServer3D.NavigationServer3D;
+      Region : Godot.RID) return Integer;
+
+   function Region_Get_Connection_Pathway_Start
+     (Self       : Godot.NavigationServer3D.NavigationServer3D;
+      Region     : Godot.RID;
+      Connection : Integer) return Godot.Vector3;
+
+   function Region_Get_Connection_Pathway_End
+     (Self       : Godot.NavigationServer3D.NavigationServer3D;
+      Region     : Godot.RID;
+      Connection : Integer) return Godot.Vector3;
+
+   function Region_Get_Closest_Point_To_Segment
+     (Self          : Godot.NavigationServer3D.NavigationServer3D;
+      Region        : Godot.RID;
+      Start         : Godot.Vector3;
+      End_Value     : Godot.Vector3;
+      Use_Collision : Boolean := False) return Godot.Vector3;
+
+   function Region_Get_Closest_Point
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Region   : Godot.RID;
+      To_Point : Godot.Vector3) return Godot.Vector3;
+
+   function Region_Get_Closest_Point_Normal
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Region   : Godot.RID;
+      To_Point : Godot.Vector3) return Godot.Vector3;
+
+   function Region_Get_Random_Point
+     (Self              : Godot.NavigationServer3D.NavigationServer3D;
+      Region            : Godot.RID;
+      Navigation_Layers : Interfaces.Unsigned_32;
+      Uniformly         : Boolean) return Godot.Vector3;
+
+   function Region_Get_Bounds
+     (Self   : Godot.NavigationServer3D.NavigationServer3D;
+      Region : Godot.RID) return Godot.AABB;
+
+   function Link_Create (Self : Godot.NavigationServer3D.NavigationServer3D) return Godot.RID;
+
+   function Link_Get_Iteration_Id
+     (Self : Godot.NavigationServer3D.NavigationServer3D;
+      Link : Godot.RID) return Interfaces.Unsigned_32;
+
+   procedure Link_Set_Map
+     (Self : Godot.NavigationServer3D.NavigationServer3D;
+      Link : Godot.RID;
+      Map  : Godot.RID);
+
+   function Link_Get_Map (Self : Godot.NavigationServer3D.NavigationServer3D; Link : Godot.RID) return Godot.RID;
+
+   procedure Link_Set_Enabled
+     (Self    : Godot.NavigationServer3D.NavigationServer3D;
+      Link    : Godot.RID;
+      Enabled : Boolean);
+
+   function Link_Get_Enabled (Self : Godot.NavigationServer3D.NavigationServer3D; Link : Godot.RID) return Boolean;
+
+   procedure Link_Set_Bidirectional
+     (Self          : Godot.NavigationServer3D.NavigationServer3D;
+      Link          : Godot.RID;
+      Bidirectional : Boolean);
+
+   function Link_Is_Bidirectional
+     (Self : Godot.NavigationServer3D.NavigationServer3D;
+      Link : Godot.RID) return Boolean;
+
+   procedure Link_Set_Navigation_Layers
+     (Self              : Godot.NavigationServer3D.NavigationServer3D;
+      Link              : Godot.RID;
+      Navigation_Layers : Interfaces.Unsigned_32);
+
+   function Link_Get_Navigation_Layers
+     (Self : Godot.NavigationServer3D.NavigationServer3D;
+      Link : Godot.RID) return Interfaces.Unsigned_32;
+
+   procedure Link_Set_Start_Position
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Link     : Godot.RID;
+      Position : Godot.Vector3);
+
+   function Link_Get_Start_Position
+     (Self : Godot.NavigationServer3D.NavigationServer3D;
+      Link : Godot.RID) return Godot.Vector3;
+
+   procedure Link_Set_End_Position
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Link     : Godot.RID;
+      Position : Godot.Vector3);
+
+   function Link_Get_End_Position
+     (Self : Godot.NavigationServer3D.NavigationServer3D;
+      Link : Godot.RID) return Godot.Vector3;
+
+   procedure Link_Set_Enter_Cost
+     (Self       : Godot.NavigationServer3D.NavigationServer3D;
+      Link       : Godot.RID;
+      Enter_Cost : Float);
+
+   function Link_Get_Enter_Cost (Self : Godot.NavigationServer3D.NavigationServer3D; Link : Godot.RID) return Float;
+
+   procedure Link_Set_Travel_Cost
+     (Self        : Godot.NavigationServer3D.NavigationServer3D;
+      Link        : Godot.RID;
+      Travel_Cost : Float);
+
+   function Link_Get_Travel_Cost (Self : Godot.NavigationServer3D.NavigationServer3D; Link : Godot.RID) return Float;
+
+   procedure Link_Set_Owner_Id
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Link     : Godot.RID;
+      Owner_Id : Interfaces.Unsigned_64);
+
+   function Link_Get_Owner_Id
+     (Self : Godot.NavigationServer3D.NavigationServer3D;
+      Link : Godot.RID) return Interfaces.Unsigned_64;
+
+   function Agent_Create (Self : Godot.NavigationServer3D.NavigationServer3D) return Godot.RID;
+
+   procedure Agent_Set_Avoidance_Enabled
+     (Self    : Godot.NavigationServer3D.NavigationServer3D;
+      Agent   : Godot.RID;
+      Enabled : Boolean);
+
+   function Agent_Get_Avoidance_Enabled
+     (Self  : Godot.NavigationServer3D.NavigationServer3D;
+      Agent : Godot.RID) return Boolean;
+
+   procedure Agent_Set_Use_3d_Avoidance
+     (Self    : Godot.NavigationServer3D.NavigationServer3D;
+      Agent   : Godot.RID;
+      Enabled : Boolean);
+
+   function Agent_Get_Use_3d_Avoidance
+     (Self  : Godot.NavigationServer3D.NavigationServer3D;
+      Agent : Godot.RID) return Boolean;
+
+   procedure Agent_Set_Map
+     (Self  : Godot.NavigationServer3D.NavigationServer3D;
+      Agent : Godot.RID;
+      Map   : Godot.RID);
+
+   function Agent_Get_Map (Self : Godot.NavigationServer3D.NavigationServer3D; Agent : Godot.RID) return Godot.RID;
+
+   procedure Agent_Set_Paused
+     (Self   : Godot.NavigationServer3D.NavigationServer3D;
+      Agent  : Godot.RID;
+      Paused : Boolean);
+
+   function Agent_Get_Paused (Self : Godot.NavigationServer3D.NavigationServer3D; Agent : Godot.RID) return Boolean;
+
+   procedure Agent_Set_Neighbor_Distance
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Agent    : Godot.RID;
+      Distance : Float);
+
+   function Agent_Get_Neighbor_Distance
+     (Self  : Godot.NavigationServer3D.NavigationServer3D;
+      Agent : Godot.RID) return Float;
+
+   procedure Agent_Set_Max_Neighbors
+     (Self  : Godot.NavigationServer3D.NavigationServer3D;
+      Agent : Godot.RID;
+      Count : Integer);
+
+   function Agent_Get_Max_Neighbors
+     (Self  : Godot.NavigationServer3D.NavigationServer3D;
+      Agent : Godot.RID) return Integer;
+
+   procedure Agent_Set_Time_Horizon_Agents
+     (Self         : Godot.NavigationServer3D.NavigationServer3D;
+      Agent        : Godot.RID;
+      Time_Horizon : Float);
+
+   function Agent_Get_Time_Horizon_Agents
+     (Self  : Godot.NavigationServer3D.NavigationServer3D;
+      Agent : Godot.RID) return Float;
+
+   procedure Agent_Set_Time_Horizon_Obstacles
+     (Self         : Godot.NavigationServer3D.NavigationServer3D;
+      Agent        : Godot.RID;
+      Time_Horizon : Float);
+
+   function Agent_Get_Time_Horizon_Obstacles
+     (Self  : Godot.NavigationServer3D.NavigationServer3D;
+      Agent : Godot.RID) return Float;
+
+   procedure Agent_Set_Radius
+     (Self   : Godot.NavigationServer3D.NavigationServer3D;
+      Agent  : Godot.RID;
+      Radius : Float);
+
+   function Agent_Get_Radius (Self : Godot.NavigationServer3D.NavigationServer3D; Agent : Godot.RID) return Float;
+
+   procedure Agent_Set_Height
+     (Self   : Godot.NavigationServer3D.NavigationServer3D;
+      Agent  : Godot.RID;
+      Height : Float);
+
+   function Agent_Get_Height (Self : Godot.NavigationServer3D.NavigationServer3D; Agent : Godot.RID) return Float;
+
+   procedure Agent_Set_Max_Speed
+     (Self      : Godot.NavigationServer3D.NavigationServer3D;
+      Agent     : Godot.RID;
+      Max_Speed : Float);
+
+   function Agent_Get_Max_Speed (Self : Godot.NavigationServer3D.NavigationServer3D; Agent : Godot.RID) return Float;
+
+   procedure Agent_Set_Velocity_Forced
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Agent    : Godot.RID;
+      Velocity : Godot.Vector3);
+
+   procedure Agent_Set_Velocity
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Agent    : Godot.RID;
+      Velocity : Godot.Vector3);
+
+   function Agent_Get_Velocity
+     (Self  : Godot.NavigationServer3D.NavigationServer3D;
+      Agent : Godot.RID) return Godot.Vector3;
+
+   procedure Agent_Set_Position
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Agent    : Godot.RID;
+      Position : Godot.Vector3);
+
+   function Agent_Get_Position
+     (Self  : Godot.NavigationServer3D.NavigationServer3D;
+      Agent : Godot.RID) return Godot.Vector3;
+
+   function Agent_Is_Map_Changed
+     (Self  : Godot.NavigationServer3D.NavigationServer3D;
+      Agent : Godot.RID) return Boolean;
+
+   procedure Agent_Set_Avoidance_Callback
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Agent    : Godot.RID;
+      Callback : Godot.Callable);
+
+   function Agent_Has_Avoidance_Callback
+     (Self  : Godot.NavigationServer3D.NavigationServer3D;
+      Agent : Godot.RID) return Boolean;
+
+   procedure Agent_Set_Avoidance_Layers
+     (Self   : Godot.NavigationServer3D.NavigationServer3D;
+      Agent  : Godot.RID;
+      Layers : Interfaces.Unsigned_32);
+
+   function Agent_Get_Avoidance_Layers
+     (Self  : Godot.NavigationServer3D.NavigationServer3D;
+      Agent : Godot.RID) return Interfaces.Unsigned_32;
+
+   procedure Agent_Set_Avoidance_Mask
+     (Self  : Godot.NavigationServer3D.NavigationServer3D;
+      Agent : Godot.RID;
+      Mask  : Interfaces.Unsigned_32);
+
+   function Agent_Get_Avoidance_Mask
+     (Self  : Godot.NavigationServer3D.NavigationServer3D;
+      Agent : Godot.RID) return Interfaces.Unsigned_32;
+
+   procedure Agent_Set_Avoidance_Priority
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Agent    : Godot.RID;
+      Priority : Float);
+
+   function Agent_Get_Avoidance_Priority
+     (Self  : Godot.NavigationServer3D.NavigationServer3D;
+      Agent : Godot.RID) return Float;
+
+   function Obstacle_Create (Self : Godot.NavigationServer3D.NavigationServer3D) return Godot.RID;
+
+   procedure Obstacle_Set_Avoidance_Enabled
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Obstacle : Godot.RID;
+      Enabled  : Boolean);
+
+   function Obstacle_Get_Avoidance_Enabled
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Obstacle : Godot.RID) return Boolean;
+
+   procedure Obstacle_Set_Use_3d_Avoidance
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Obstacle : Godot.RID;
+      Enabled  : Boolean);
+
+   function Obstacle_Get_Use_3d_Avoidance
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Obstacle : Godot.RID) return Boolean;
+
+   procedure Obstacle_Set_Map
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Obstacle : Godot.RID;
+      Map      : Godot.RID);
+
+   function Obstacle_Get_Map
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Obstacle : Godot.RID) return Godot.RID;
+
+   procedure Obstacle_Set_Paused
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Obstacle : Godot.RID;
+      Paused   : Boolean);
+
+   function Obstacle_Get_Paused
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Obstacle : Godot.RID) return Boolean;
+
+   procedure Obstacle_Set_Radius
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Obstacle : Godot.RID;
+      Radius   : Float);
+
+   function Obstacle_Get_Radius
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Obstacle : Godot.RID) return Float;
+
+   procedure Obstacle_Set_Height
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Obstacle : Godot.RID;
+      Height   : Float);
+
+   function Obstacle_Get_Height
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Obstacle : Godot.RID) return Float;
+
+   procedure Obstacle_Set_Velocity
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Obstacle : Godot.RID;
+      Velocity : Godot.Vector3);
+
+   function Obstacle_Get_Velocity
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Obstacle : Godot.RID) return Godot.Vector3;
+
+   procedure Obstacle_Set_Position
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Obstacle : Godot.RID;
+      Position : Godot.Vector3);
+
+   function Obstacle_Get_Position
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Obstacle : Godot.RID) return Godot.Vector3;
+
+   procedure Obstacle_Set_Vertices
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Obstacle : Godot.RID;
+      Vertices : Godot.PackedVector3Array);
+
+   function Obstacle_Get_Vertices
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Obstacle : Godot.RID) return Godot.PackedVector3Array;
+
+   procedure Obstacle_Set_Avoidance_Layers
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Obstacle : Godot.RID;
+      Layers   : Interfaces.Unsigned_32);
+
+   function Obstacle_Get_Avoidance_Layers
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Obstacle : Godot.RID) return Interfaces.Unsigned_32;
+
+   procedure Parse_Source_Geometry_Data
+     (Self                 : Godot.NavigationServer3D.NavigationServer3D;
+      Navigation_Mesh      : Godot.NavigationMesh.NavigationMesh'Class;
+      Source_Geometry_Data : Godot.NavigationMeshSourceGeometryData3D.NavigationMeshSourceGeometryData3D'Class;
+      Root_Node            : Godot.Node.Node'Class;
+      Callback             : Godot.Callable := Godot.Empty);
+
+   procedure Bake_From_Source_Geometry_Data
+     (Self                 : Godot.NavigationServer3D.NavigationServer3D;
+      Navigation_Mesh      : Godot.NavigationMesh.NavigationMesh'Class;
+      Source_Geometry_Data : Godot.NavigationMeshSourceGeometryData3D.NavigationMeshSourceGeometryData3D'Class;
+      Callback             : Godot.Callable := Godot.Empty);
+
+   procedure Bake_From_Source_Geometry_Data_Async
+     (Self                 : Godot.NavigationServer3D.NavigationServer3D;
+      Navigation_Mesh      : Godot.NavigationMesh.NavigationMesh'Class;
+      Source_Geometry_Data : Godot.NavigationMeshSourceGeometryData3D.NavigationMeshSourceGeometryData3D'Class;
+      Callback             : Godot.Callable := Godot.Empty);
+
+   function Is_Baking_Navigation_Mesh
+     (Self            : Godot.NavigationServer3D.NavigationServer3D;
+      Navigation_Mesh : Godot.NavigationMesh.NavigationMesh'Class) return Boolean;
+
+   function Source_Geometry_Parser_Create (Self : Godot.NavigationServer3D.NavigationServer3D) return Godot.RID;
+
+   procedure Source_Geometry_Parser_Set_Callback
+     (Self     : Godot.NavigationServer3D.NavigationServer3D;
+      Parser   : Godot.RID;
+      Callback : Godot.Callable);
+
+   function Simplify_Path
+     (Self    : Godot.NavigationServer3D.NavigationServer3D;
+      Path    : Godot.PackedVector3Array;
+      Epsilon : Float) return Godot.PackedVector3Array;
+
+   procedure Free_Rid (Self : Godot.NavigationServer3D.NavigationServer3D; Rid_Value : Godot.RID);
+
+   procedure Set_Active (Self : Godot.NavigationServer3D.NavigationServer3D; Active : Boolean);
+
+   procedure Set_Debug_Enabled (Self : Godot.NavigationServer3D.NavigationServer3D; Enabled : Boolean);
+
+   function Get_Debug_Enabled (Self : Godot.NavigationServer3D.NavigationServer3D) return Boolean;
+
+   function Get_Process_Info
+     (Self         : Godot.NavigationServer3D.NavigationServer3D;
+      Process_Info : Godot.NavigationServer3D.ProcessInfo) return Integer;
+
+   --  Make Extended, an Ada type derived from NavigationServer3D, a new Godot class named Name. Give the
+   --  procedures that override Godot's virtual methods (Ready => My_Ready'Access...); leave out the others.
+   --  Instantiate at library level, and call Register when your library initializes at the Scene level.
+   --  Runs_In_Editor: run the class's code in the editor too, as GDScript's @tool does.
+   generic
+      type Extended is new Godot.NavigationServer3D.NavigationServer3D with private;
+      Name : Standard.String;
+      Runs_In_Editor : Boolean := False;
+   package Extension is
+
+      procedure Register;
+
+      --  The Ada object of Item, or null if Item is not an instance of this class.
+      function Get (Item : Godot.Wrapper'Class) return access Extended;
+
+   end Extension;
+
+private
+
+   --  Tell the runtime about this class, as the package elaborates.
+   procedure Register;
+
+end Godot.NavigationServer3D;

@@ -1,0 +1,199 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.Runtime;
+with Godot.Virtuals;
+with Ada.Unchecked_Deallocation;
+with System.Address_To_Access_Conversions;
+with Godot.Registry;
+with Godot.Virtuals.PhysicsDirectSpaceState2DExtension;
+
+package body Godot.PhysicsDirectSpaceState2DExtension is
+
+   pragma Warnings (Off, "use clause for type*");
+   use type Interfaces.Integer_64;
+   use type Interfaces.Unsigned_8;
+   pragma Warnings (On, "use clause for type*");
+
+   function Make (Handle : System.Address; Counted : Boolean) return Godot.Wrapper'Class is
+   begin
+      return Result : Godot.PhysicsDirectSpaceState2DExtension.PhysicsDirectSpaceState2DExtension do
+         Godot.Wrapper (Result).Handle := Handle;
+         Godot.Wrapper (Result).Counted := Counted;
+      end return;
+   end Make;
+
+   function Create return PhysicsDirectSpaceState2DExtension'Class is
+   begin
+      return PhysicsDirectSpaceState2DExtension'Class (Runtime.Construct_Object ("PhysicsDirectSpaceState2DExtension",
+        PhysicsDirectSpaceState2DExtension'Tag, Counted => False));
+   end Create;
+
+   Is_Body_Excluded_From_Query_Bind : Runtime.Method_Cache;
+
+   function Is_Body_Excluded_From_Query
+     (Self       : Godot.PhysicsDirectSpaceState2DExtension.PhysicsDirectSpaceState2DExtension;
+      Body_Value : Godot.RID) return Boolean is
+      Body_Value_Argument : aliased constant Godot.RID := Body_Value;
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Body_Excluded_From_Query_Bind, "PhysicsDirectSpaceState2DExtension",
+         "is_body_excluded_from_query", 4155700596, Godot.Handle (Self), [Body_Value_Argument'Address], Result'Address);
+      return Result /= 0;
+   end Is_Body_Excluded_From_Query;
+
+   package body Extension is
+
+      package Conversions is new System.Address_To_Access_Conversions (Extended);
+      procedure Deallocate is new Ada.Unchecked_Deallocation (Extended, Conversions.Object_Pointer);
+
+      Class : Registry.Class_Access;
+
+      function New_Instance (Object : System.Address) return System.Address is
+         Instance : constant Conversions.Object_Pointer := new Extended;
+      begin
+         Godot.Wrapper (Instance.all).Handle := Object;
+         return Conversions.To_Address (Instance);
+      end New_Instance;
+
+      procedure Free_Instance (Instance : System.Address) is
+         Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
+      begin
+         Godot.Wrapper (Pointer.all).Handle := System.Null_Address;
+         Deallocate (Pointer);
+      end Free_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Intersect_Ray_Callback :
+        access function
+          (Self                : in out Extended;
+           From                : Godot.Vector2;
+           To                  : Godot.Vector2;
+           Collision_Mask      : Interfaces.Unsigned_32;
+           Collide_With_Bodies : Boolean;
+           Collide_With_Areas  : Boolean;
+           Hit_From_Inside     : Boolean;
+           R_Result            : System.Address)
+          return Boolean := Intersect_Ray;
+      procedure Intersect_Ray_Thunk
+        is new Godot.Virtuals.PhysicsDirectSpaceState2DExtension.Intersect_Ray
+          (Extended, Intersect_Ray_Callback);
+      Intersect_Point_Callback :
+        access function
+          (Self                : in out Extended;
+           Position            : Godot.Vector2;
+           Canvas_Instance_Id  : Interfaces.Unsigned_64;
+           Collision_Mask      : Interfaces.Unsigned_32;
+           Collide_With_Bodies : Boolean;
+           Collide_With_Areas  : Boolean;
+           R_Results           : System.Address;
+           Max_Results         : Integer)
+          return Integer := Intersect_Point;
+      procedure Intersect_Point_Thunk
+        is new Godot.Virtuals.PhysicsDirectSpaceState2DExtension.Intersect_Point
+          (Extended, Intersect_Point_Callback);
+      Intersect_Shape_Callback :
+        access function
+          (Self                : in out Extended;
+           Shape_Rid           : Godot.RID;
+           Transform           : Godot.Transform2D;
+           Motion              : Godot.Vector2;
+           Margin              : Float;
+           Collision_Mask      : Interfaces.Unsigned_32;
+           Collide_With_Bodies : Boolean;
+           Collide_With_Areas  : Boolean;
+           R_Result            : System.Address;
+           Max_Results         : Integer)
+          return Integer := Intersect_Shape;
+      procedure Intersect_Shape_Thunk
+        is new Godot.Virtuals.PhysicsDirectSpaceState2DExtension.Intersect_Shape
+          (Extended, Intersect_Shape_Callback);
+      Cast_Motion_Callback :
+        access function
+          (Self                : in out Extended;
+           Shape_Rid           : Godot.RID;
+           Transform           : Godot.Transform2D;
+           Motion              : Godot.Vector2;
+           Margin              : Float;
+           Collision_Mask      : Interfaces.Unsigned_32;
+           Collide_With_Bodies : Boolean;
+           Collide_With_Areas  : Boolean;
+           R_Closest_Safe      : System.Address;
+           R_Closest_Unsafe    : System.Address)
+          return Boolean := Cast_Motion;
+      procedure Cast_Motion_Thunk
+        is new Godot.Virtuals.PhysicsDirectSpaceState2DExtension.Cast_Motion
+          (Extended, Cast_Motion_Callback);
+      Collide_Shape_Callback :
+        access function
+          (Self                : in out Extended;
+           Shape_Rid           : Godot.RID;
+           Transform           : Godot.Transform2D;
+           Motion              : Godot.Vector2;
+           Margin              : Float;
+           Collision_Mask      : Interfaces.Unsigned_32;
+           Collide_With_Bodies : Boolean;
+           Collide_With_Areas  : Boolean;
+           R_Results           : System.Address;
+           Max_Results         : Integer;
+           R_Result_Count      : System.Address)
+          return Boolean := Collide_Shape;
+      procedure Collide_Shape_Thunk
+        is new Godot.Virtuals.PhysicsDirectSpaceState2DExtension.Collide_Shape
+          (Extended, Collide_Shape_Callback);
+      Rest_Info_Callback :
+        access function
+          (Self                : in out Extended;
+           Shape_Rid           : Godot.RID;
+           Transform           : Godot.Transform2D;
+           Motion              : Godot.Vector2;
+           Margin              : Float;
+           Collision_Mask      : Interfaces.Unsigned_32;
+           Collide_With_Bodies : Boolean;
+           Collide_With_Areas  : Boolean;
+           R_Rest_Info         : System.Address)
+          return Boolean := Rest_Info;
+      procedure Rest_Info_Thunk
+        is new Godot.Virtuals.PhysicsDirectSpaceState2DExtension.Rest_Info
+          (Extended, Rest_Info_Callback);
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Register is
+      begin
+         Class := Registry.New_Class (Name, "PhysicsDirectSpaceState2DExtension", New_Instance'Unrestricted_Access,
+           Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Intersect_Ray /= null then
+            Registry.Add_Virtual (Class, "_intersect_ray", Intersect_Ray_Thunk'Unrestricted_Access);
+         end if;
+         if Intersect_Point /= null then
+            Registry.Add_Virtual (Class, "_intersect_point", Intersect_Point_Thunk'Unrestricted_Access);
+         end if;
+         if Intersect_Shape /= null then
+            Registry.Add_Virtual (Class, "_intersect_shape", Intersect_Shape_Thunk'Unrestricted_Access);
+         end if;
+         if Cast_Motion /= null then
+            Registry.Add_Virtual (Class, "_cast_motion", Cast_Motion_Thunk'Unrestricted_Access);
+         end if;
+         if Collide_Shape /= null then
+            Registry.Add_Virtual (Class, "_collide_shape", Collide_Shape_Thunk'Unrestricted_Access);
+         end if;
+         if Rest_Info /= null then
+            Registry.Add_Virtual (Class, "_rest_info", Rest_Info_Thunk'Unrestricted_Access);
+         end if;
+         Registry.Register (Class);
+      end Register;
+
+      function Get (Item : Godot.Wrapper'Class) return access Extended is
+        (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
+
+   end Extension;
+
+   procedure Register is
+   begin
+      Runtime.Register_Class ("PhysicsDirectSpaceState2DExtension",
+        Godot.PhysicsDirectSpaceState2DExtension.PhysicsDirectSpaceState2DExtension'Tag, Make'Access);
+   end Register;
+
+begin
+   Register;
+end Godot.PhysicsDirectSpaceState2DExtension;

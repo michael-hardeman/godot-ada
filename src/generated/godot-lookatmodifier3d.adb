@@ -1,0 +1,874 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.InputEvent;
+with Godot.Runtime;
+with Godot.Skeleton3D;
+with Godot.Tween;
+with Godot.Virtuals;
+with Interfaces;
+with System;
+with Ada.Unchecked_Deallocation;
+with System.Address_To_Access_Conversions;
+with Godot.Registry;
+with Godot.Virtuals.Node;
+with Godot.Virtuals.SkeletonModifier3D;
+
+package body Godot.LookAtModifier3D is
+
+   pragma Warnings (Off, "use clause for type*");
+   use type Interfaces.Integer_64;
+   use type Interfaces.Unsigned_8;
+   pragma Warnings (On, "use clause for type*");
+
+   function Make (Handle : System.Address; Counted : Boolean) return Godot.Wrapper'Class is
+   begin
+      return Result : Godot.LookAtModifier3D.LookAtModifier3D do
+         Godot.Wrapper (Result).Handle := Handle;
+         Godot.Wrapper (Result).Counted := Counted;
+      end return;
+   end Make;
+
+   function Create return LookAtModifier3D'Class is
+   begin
+      return LookAtModifier3D'Class (Runtime.Construct_Object ("LookAtModifier3D", LookAtModifier3D'Tag,
+        Counted => False));
+   end Create;
+
+   Set_Target_Node_Bind : Runtime.Method_Cache;
+
+   procedure Set_Target_Node (Self : Godot.LookAtModifier3D.LookAtModifier3D; Target_Node : Godot.NodePath) is
+   begin
+      Runtime.Call (Set_Target_Node_Bind, "LookAtModifier3D", "set_target_node", 1348162250, Godot.Handle (Self),
+         [Target_Node.Value.Native'Address], System.Null_Address);
+   end Set_Target_Node;
+
+   Get_Target_Node_Bind : Runtime.Method_Cache;
+
+   function Get_Target_Node (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Godot.NodePath is
+      Result : aliased Godot.NodePath;
+   begin
+      Runtime.Call (Get_Target_Node_Bind, "LookAtModifier3D", "get_target_node", 4075236667, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      return Result;
+   end Get_Target_Node;
+
+   Set_Bone_Name_Bind : Runtime.Method_Cache;
+
+   procedure Set_Bone_Name (Self : Godot.LookAtModifier3D.LookAtModifier3D; Bone_Name : Godot.GString) is
+   begin
+      Runtime.Call (Set_Bone_Name_Bind, "LookAtModifier3D", "set_bone_name", 83702148, Godot.Handle (Self),
+         [Bone_Name.Value.Native'Address], System.Null_Address);
+   end Set_Bone_Name;
+
+   Get_Bone_Name_Bind : Runtime.Method_Cache;
+
+   function Get_Bone_Name (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Godot.GString is
+      Result : aliased Godot.GString;
+   begin
+      Runtime.Call (Get_Bone_Name_Bind, "LookAtModifier3D", "get_bone_name", 201670096, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      return Result;
+   end Get_Bone_Name;
+
+   Set_Bone_Bind : Runtime.Method_Cache;
+
+   procedure Set_Bone (Self : Godot.LookAtModifier3D.LookAtModifier3D; Bone : Integer) is
+      Bone_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone);
+   begin
+      Runtime.Call (Set_Bone_Bind, "LookAtModifier3D", "set_bone", 1286410249, Godot.Handle (Self),
+         [Bone_Argument'Address], System.Null_Address);
+   end Set_Bone;
+
+   Get_Bone_Bind : Runtime.Method_Cache;
+
+   function Get_Bone (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Integer is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Bone_Bind, "LookAtModifier3D", "get_bone", 3905245786, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Integer (Result);
+   end Get_Bone;
+
+   Set_Forward_Axis_Bind : Runtime.Method_Cache;
+
+   procedure Set_Forward_Axis
+     (Self         : Godot.LookAtModifier3D.LookAtModifier3D;
+      Forward_Axis : Godot.SkeletonModifier3D.BoneAxis) is
+      Forward_Axis_Argument : aliased constant Interfaces.Integer_64 :=
+        Godot.SkeletonModifier3D.BoneAxis'Enum_Rep (Forward_Axis);
+   begin
+      Runtime.Call (Set_Forward_Axis_Bind, "LookAtModifier3D", "set_forward_axis", 3199955933, Godot.Handle (Self),
+         [Forward_Axis_Argument'Address], System.Null_Address);
+   end Set_Forward_Axis;
+
+   Get_Forward_Axis_Bind : Runtime.Method_Cache;
+
+   function Get_Forward_Axis
+     (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Godot.SkeletonModifier3D.BoneAxis is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Forward_Axis_Bind, "LookAtModifier3D", "get_forward_axis", 4076020284, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.SkeletonModifier3D.BoneAxis'Enum_Val (Result);
+   end Get_Forward_Axis;
+
+   Set_Primary_Rotation_Axis_Bind : Runtime.Method_Cache;
+
+   procedure Set_Primary_Rotation_Axis (Self : Godot.LookAtModifier3D.LookAtModifier3D; Axis : Godot.Vector3_Axis) is
+      Axis_Argument : aliased constant Interfaces.Integer_64 := Godot.Vector3_Axis'Enum_Rep (Axis);
+   begin
+      Runtime.Call (Set_Primary_Rotation_Axis_Bind, "LookAtModifier3D", "set_primary_rotation_axis", 1144690656,
+         Godot.Handle (Self), [Axis_Argument'Address], System.Null_Address);
+   end Set_Primary_Rotation_Axis;
+
+   Get_Primary_Rotation_Axis_Bind : Runtime.Method_Cache;
+
+   function Get_Primary_Rotation_Axis (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Godot.Vector3_Axis is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Primary_Rotation_Axis_Bind, "LookAtModifier3D", "get_primary_rotation_axis", 3050976882,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Vector3_Axis'Enum_Val (Result);
+   end Get_Primary_Rotation_Axis;
+
+   Set_Use_Secondary_Rotation_Bind : Runtime.Method_Cache;
+
+   procedure Set_Use_Secondary_Rotation (Self : Godot.LookAtModifier3D.LookAtModifier3D; Enabled : Boolean) is
+      Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
+   begin
+      Runtime.Call (Set_Use_Secondary_Rotation_Bind, "LookAtModifier3D", "set_use_secondary_rotation", 2586408642,
+         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+   end Set_Use_Secondary_Rotation;
+
+   Is_Using_Secondary_Rotation_Bind : Runtime.Method_Cache;
+
+   function Is_Using_Secondary_Rotation (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Using_Secondary_Rotation_Bind, "LookAtModifier3D", "is_using_secondary_rotation", 36873697,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Is_Using_Secondary_Rotation;
+
+   Set_Relative_Bind : Runtime.Method_Cache;
+
+   procedure Set_Relative (Self : Godot.LookAtModifier3D.LookAtModifier3D; Enabled : Boolean) is
+      Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
+   begin
+      Runtime.Call (Set_Relative_Bind, "LookAtModifier3D", "set_relative", 2586408642, Godot.Handle (Self),
+         [Enabled_Argument'Address], System.Null_Address);
+   end Set_Relative;
+
+   Is_Relative_Bind : Runtime.Method_Cache;
+
+   function Is_Relative (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Relative_Bind, "LookAtModifier3D", "is_relative", 36873697, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Is_Relative;
+
+   Set_Origin_Safe_Margin_Bind : Runtime.Method_Cache;
+
+   procedure Set_Origin_Safe_Margin (Self : Godot.LookAtModifier3D.LookAtModifier3D; Margin : Float) is
+      Margin_Argument : aliased constant Long_Float := Long_Float (Margin);
+   begin
+      Runtime.Call (Set_Origin_Safe_Margin_Bind, "LookAtModifier3D", "set_origin_safe_margin", 373806689,
+         Godot.Handle (Self), [Margin_Argument'Address], System.Null_Address);
+   end Set_Origin_Safe_Margin;
+
+   Get_Origin_Safe_Margin_Bind : Runtime.Method_Cache;
+
+   function Get_Origin_Safe_Margin (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Origin_Safe_Margin_Bind, "LookAtModifier3D", "get_origin_safe_margin", 1740695150,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Origin_Safe_Margin;
+
+   Set_Origin_From_Bind : Runtime.Method_Cache;
+
+   procedure Set_Origin_From
+     (Self        : Godot.LookAtModifier3D.LookAtModifier3D;
+      Origin_From : Godot.LookAtModifier3D.OriginFrom) is
+      Origin_From_Argument : aliased constant Interfaces.Integer_64 :=
+        Godot.LookAtModifier3D.OriginFrom'Enum_Rep (Origin_From);
+   begin
+      Runtime.Call (Set_Origin_From_Bind, "LookAtModifier3D", "set_origin_from", 4254695669, Godot.Handle (Self),
+         [Origin_From_Argument'Address], System.Null_Address);
+   end Set_Origin_From;
+
+   Get_Origin_From_Bind : Runtime.Method_Cache;
+
+   function Get_Origin_From (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Godot.LookAtModifier3D.OriginFrom is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Origin_From_Bind, "LookAtModifier3D", "get_origin_from", 4057166297, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.LookAtModifier3D.OriginFrom'Enum_Val (Result);
+   end Get_Origin_From;
+
+   Set_Origin_Bone_Name_Bind : Runtime.Method_Cache;
+
+   procedure Set_Origin_Bone_Name (Self : Godot.LookAtModifier3D.LookAtModifier3D; Bone_Name : Godot.GString) is
+   begin
+      Runtime.Call (Set_Origin_Bone_Name_Bind, "LookAtModifier3D", "set_origin_bone_name", 83702148,
+         Godot.Handle (Self), [Bone_Name.Value.Native'Address], System.Null_Address);
+   end Set_Origin_Bone_Name;
+
+   Get_Origin_Bone_Name_Bind : Runtime.Method_Cache;
+
+   function Get_Origin_Bone_Name (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Godot.GString is
+      Result : aliased Godot.GString;
+   begin
+      Runtime.Call (Get_Origin_Bone_Name_Bind, "LookAtModifier3D", "get_origin_bone_name", 201670096,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      return Result;
+   end Get_Origin_Bone_Name;
+
+   Set_Origin_Bone_Bind : Runtime.Method_Cache;
+
+   procedure Set_Origin_Bone (Self : Godot.LookAtModifier3D.LookAtModifier3D; Bone : Integer) is
+      Bone_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone);
+   begin
+      Runtime.Call (Set_Origin_Bone_Bind, "LookAtModifier3D", "set_origin_bone", 1286410249, Godot.Handle (Self),
+         [Bone_Argument'Address], System.Null_Address);
+   end Set_Origin_Bone;
+
+   Get_Origin_Bone_Bind : Runtime.Method_Cache;
+
+   function Get_Origin_Bone (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Integer is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Origin_Bone_Bind, "LookAtModifier3D", "get_origin_bone", 3905245786, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Integer (Result);
+   end Get_Origin_Bone;
+
+   Set_Origin_External_Node_Bind : Runtime.Method_Cache;
+
+   procedure Set_Origin_External_Node
+     (Self          : Godot.LookAtModifier3D.LookAtModifier3D;
+      External_Node : Godot.NodePath) is
+   begin
+      Runtime.Call (Set_Origin_External_Node_Bind, "LookAtModifier3D", "set_origin_external_node", 1348162250,
+         Godot.Handle (Self), [External_Node.Value.Native'Address], System.Null_Address);
+   end Set_Origin_External_Node;
+
+   Get_Origin_External_Node_Bind : Runtime.Method_Cache;
+
+   function Get_Origin_External_Node (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Godot.NodePath is
+      Result : aliased Godot.NodePath;
+   begin
+      Runtime.Call (Get_Origin_External_Node_Bind, "LookAtModifier3D", "get_origin_external_node", 4075236667,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      return Result;
+   end Get_Origin_External_Node;
+
+   Set_Origin_Offset_Bind : Runtime.Method_Cache;
+
+   procedure Set_Origin_Offset (Self : Godot.LookAtModifier3D.LookAtModifier3D; Offset : Godot.Vector3) is
+      Offset_Argument : aliased constant Godot.Vector3 := Offset;
+   begin
+      Runtime.Call (Set_Origin_Offset_Bind, "LookAtModifier3D", "set_origin_offset", 3460891852, Godot.Handle (Self),
+         [Offset_Argument'Address], System.Null_Address);
+   end Set_Origin_Offset;
+
+   Get_Origin_Offset_Bind : Runtime.Method_Cache;
+
+   function Get_Origin_Offset (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Godot.Vector3 is
+      Result : aliased Godot.Vector3;
+   begin
+      Runtime.Call (Get_Origin_Offset_Bind, "LookAtModifier3D", "get_origin_offset", 3360562783, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result;
+   end Get_Origin_Offset;
+
+   Set_Duration_Bind : Runtime.Method_Cache;
+
+   procedure Set_Duration (Self : Godot.LookAtModifier3D.LookAtModifier3D; Duration : Float) is
+      Duration_Argument : aliased constant Long_Float := Long_Float (Duration);
+   begin
+      Runtime.Call (Set_Duration_Bind, "LookAtModifier3D", "set_duration", 373806689, Godot.Handle (Self),
+         [Duration_Argument'Address], System.Null_Address);
+   end Set_Duration;
+
+   Get_Duration_Bind : Runtime.Method_Cache;
+
+   function Get_Duration (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Duration_Bind, "LookAtModifier3D", "get_duration", 1740695150, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Duration;
+
+   Set_Transition_Type_Bind : Runtime.Method_Cache;
+
+   procedure Set_Transition_Type
+     (Self            : Godot.LookAtModifier3D.LookAtModifier3D;
+      Transition_Type : Godot.Tween.TransitionType) is
+      Transition_Type_Argument : aliased constant Interfaces.Integer_64 :=
+        Godot.Tween.TransitionType'Enum_Rep (Transition_Type);
+   begin
+      Runtime.Call (Set_Transition_Type_Bind, "LookAtModifier3D", "set_transition_type", 1058637742,
+         Godot.Handle (Self), [Transition_Type_Argument'Address], System.Null_Address);
+   end Set_Transition_Type;
+
+   Get_Transition_Type_Bind : Runtime.Method_Cache;
+
+   function Get_Transition_Type (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Godot.Tween.TransitionType is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Transition_Type_Bind, "LookAtModifier3D", "get_transition_type", 3842314528,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Tween.TransitionType'Enum_Val (Result);
+   end Get_Transition_Type;
+
+   Set_Ease_Type_Bind : Runtime.Method_Cache;
+
+   procedure Set_Ease_Type (Self : Godot.LookAtModifier3D.LookAtModifier3D; Ease_Type : Godot.Tween.EaseType) is
+      Ease_Type_Argument : aliased constant Interfaces.Integer_64 := Godot.Tween.EaseType'Enum_Rep (Ease_Type);
+   begin
+      Runtime.Call (Set_Ease_Type_Bind, "LookAtModifier3D", "set_ease_type", 1208105857, Godot.Handle (Self),
+         [Ease_Type_Argument'Address], System.Null_Address);
+   end Set_Ease_Type;
+
+   Get_Ease_Type_Bind : Runtime.Method_Cache;
+
+   function Get_Ease_Type (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Godot.Tween.EaseType is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Ease_Type_Bind, "LookAtModifier3D", "get_ease_type", 631880200, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Tween.EaseType'Enum_Val (Result);
+   end Get_Ease_Type;
+
+   Set_Use_Angle_Limitation_Bind : Runtime.Method_Cache;
+
+   procedure Set_Use_Angle_Limitation (Self : Godot.LookAtModifier3D.LookAtModifier3D; Enabled : Boolean) is
+      Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
+   begin
+      Runtime.Call (Set_Use_Angle_Limitation_Bind, "LookAtModifier3D", "set_use_angle_limitation", 2586408642,
+         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+   end Set_Use_Angle_Limitation;
+
+   Is_Using_Angle_Limitation_Bind : Runtime.Method_Cache;
+
+   function Is_Using_Angle_Limitation (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Using_Angle_Limitation_Bind, "LookAtModifier3D", "is_using_angle_limitation", 36873697,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Is_Using_Angle_Limitation;
+
+   Set_Symmetry_Limitation_Bind : Runtime.Method_Cache;
+
+   procedure Set_Symmetry_Limitation (Self : Godot.LookAtModifier3D.LookAtModifier3D; Enabled : Boolean) is
+      Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
+   begin
+      Runtime.Call (Set_Symmetry_Limitation_Bind, "LookAtModifier3D", "set_symmetry_limitation", 2586408642,
+         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+   end Set_Symmetry_Limitation;
+
+   Is_Limitation_Symmetry_Bind : Runtime.Method_Cache;
+
+   function Is_Limitation_Symmetry (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Limitation_Symmetry_Bind, "LookAtModifier3D", "is_limitation_symmetry", 36873697,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Is_Limitation_Symmetry;
+
+   Set_Use_Rest_For_Limitation_Bind : Runtime.Method_Cache;
+
+   procedure Set_Use_Rest_For_Limitation (Self : Godot.LookAtModifier3D.LookAtModifier3D; Enabled : Boolean) is
+      Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
+   begin
+      Runtime.Call (Set_Use_Rest_For_Limitation_Bind, "LookAtModifier3D", "set_use_rest_for_limitation", 2586408642,
+         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+   end Set_Use_Rest_For_Limitation;
+
+   Is_Using_Rest_For_Limitation_Bind : Runtime.Method_Cache;
+
+   function Is_Using_Rest_For_Limitation (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Using_Rest_For_Limitation_Bind, "LookAtModifier3D", "is_using_rest_for_limitation", 36873697,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Is_Using_Rest_For_Limitation;
+
+   Set_Primary_Limit_Angle_Bind : Runtime.Method_Cache;
+
+   procedure Set_Primary_Limit_Angle (Self : Godot.LookAtModifier3D.LookAtModifier3D; Angle : Float) is
+      Angle_Argument : aliased constant Long_Float := Long_Float (Angle);
+   begin
+      Runtime.Call (Set_Primary_Limit_Angle_Bind, "LookAtModifier3D", "set_primary_limit_angle", 373806689,
+         Godot.Handle (Self), [Angle_Argument'Address], System.Null_Address);
+   end Set_Primary_Limit_Angle;
+
+   Get_Primary_Limit_Angle_Bind : Runtime.Method_Cache;
+
+   function Get_Primary_Limit_Angle (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Primary_Limit_Angle_Bind, "LookAtModifier3D", "get_primary_limit_angle", 1740695150,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Primary_Limit_Angle;
+
+   Set_Primary_Damp_Threshold_Bind : Runtime.Method_Cache;
+
+   procedure Set_Primary_Damp_Threshold (Self : Godot.LookAtModifier3D.LookAtModifier3D; Power : Float) is
+      Power_Argument : aliased constant Long_Float := Long_Float (Power);
+   begin
+      Runtime.Call (Set_Primary_Damp_Threshold_Bind, "LookAtModifier3D", "set_primary_damp_threshold", 373806689,
+         Godot.Handle (Self), [Power_Argument'Address], System.Null_Address);
+   end Set_Primary_Damp_Threshold;
+
+   Get_Primary_Damp_Threshold_Bind : Runtime.Method_Cache;
+
+   function Get_Primary_Damp_Threshold (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Primary_Damp_Threshold_Bind, "LookAtModifier3D", "get_primary_damp_threshold", 1740695150,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Primary_Damp_Threshold;
+
+   Set_Primary_Positive_Limit_Angle_Bind : Runtime.Method_Cache;
+
+   procedure Set_Primary_Positive_Limit_Angle (Self : Godot.LookAtModifier3D.LookAtModifier3D; Angle : Float) is
+      Angle_Argument : aliased constant Long_Float := Long_Float (Angle);
+   begin
+      Runtime.Call (Set_Primary_Positive_Limit_Angle_Bind, "LookAtModifier3D", "set_primary_positive_limit_angle",
+         373806689, Godot.Handle (Self), [Angle_Argument'Address], System.Null_Address);
+   end Set_Primary_Positive_Limit_Angle;
+
+   Get_Primary_Positive_Limit_Angle_Bind : Runtime.Method_Cache;
+
+   function Get_Primary_Positive_Limit_Angle (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Primary_Positive_Limit_Angle_Bind, "LookAtModifier3D", "get_primary_positive_limit_angle",
+         1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Primary_Positive_Limit_Angle;
+
+   Set_Primary_Positive_Damp_Threshold_Bind : Runtime.Method_Cache;
+
+   procedure Set_Primary_Positive_Damp_Threshold (Self : Godot.LookAtModifier3D.LookAtModifier3D; Power : Float) is
+      Power_Argument : aliased constant Long_Float := Long_Float (Power);
+   begin
+      Runtime.Call (Set_Primary_Positive_Damp_Threshold_Bind, "LookAtModifier3D",
+         "set_primary_positive_damp_threshold", 373806689, Godot.Handle (Self), [Power_Argument'Address],
+         System.Null_Address);
+   end Set_Primary_Positive_Damp_Threshold;
+
+   Get_Primary_Positive_Damp_Threshold_Bind : Runtime.Method_Cache;
+
+   function Get_Primary_Positive_Damp_Threshold (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Primary_Positive_Damp_Threshold_Bind, "LookAtModifier3D",
+         "get_primary_positive_damp_threshold", 1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Primary_Positive_Damp_Threshold;
+
+   Set_Primary_Negative_Limit_Angle_Bind : Runtime.Method_Cache;
+
+   procedure Set_Primary_Negative_Limit_Angle (Self : Godot.LookAtModifier3D.LookAtModifier3D; Angle : Float) is
+      Angle_Argument : aliased constant Long_Float := Long_Float (Angle);
+   begin
+      Runtime.Call (Set_Primary_Negative_Limit_Angle_Bind, "LookAtModifier3D", "set_primary_negative_limit_angle",
+         373806689, Godot.Handle (Self), [Angle_Argument'Address], System.Null_Address);
+   end Set_Primary_Negative_Limit_Angle;
+
+   Get_Primary_Negative_Limit_Angle_Bind : Runtime.Method_Cache;
+
+   function Get_Primary_Negative_Limit_Angle (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Primary_Negative_Limit_Angle_Bind, "LookAtModifier3D", "get_primary_negative_limit_angle",
+         1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Primary_Negative_Limit_Angle;
+
+   Set_Primary_Negative_Damp_Threshold_Bind : Runtime.Method_Cache;
+
+   procedure Set_Primary_Negative_Damp_Threshold (Self : Godot.LookAtModifier3D.LookAtModifier3D; Power : Float) is
+      Power_Argument : aliased constant Long_Float := Long_Float (Power);
+   begin
+      Runtime.Call (Set_Primary_Negative_Damp_Threshold_Bind, "LookAtModifier3D",
+         "set_primary_negative_damp_threshold", 373806689, Godot.Handle (Self), [Power_Argument'Address],
+         System.Null_Address);
+   end Set_Primary_Negative_Damp_Threshold;
+
+   Get_Primary_Negative_Damp_Threshold_Bind : Runtime.Method_Cache;
+
+   function Get_Primary_Negative_Damp_Threshold (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Primary_Negative_Damp_Threshold_Bind, "LookAtModifier3D",
+         "get_primary_negative_damp_threshold", 1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Primary_Negative_Damp_Threshold;
+
+   Set_Secondary_Limit_Angle_Bind : Runtime.Method_Cache;
+
+   procedure Set_Secondary_Limit_Angle (Self : Godot.LookAtModifier3D.LookAtModifier3D; Angle : Float) is
+      Angle_Argument : aliased constant Long_Float := Long_Float (Angle);
+   begin
+      Runtime.Call (Set_Secondary_Limit_Angle_Bind, "LookAtModifier3D", "set_secondary_limit_angle", 373806689,
+         Godot.Handle (Self), [Angle_Argument'Address], System.Null_Address);
+   end Set_Secondary_Limit_Angle;
+
+   Get_Secondary_Limit_Angle_Bind : Runtime.Method_Cache;
+
+   function Get_Secondary_Limit_Angle (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Secondary_Limit_Angle_Bind, "LookAtModifier3D", "get_secondary_limit_angle", 1740695150,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Secondary_Limit_Angle;
+
+   Set_Secondary_Damp_Threshold_Bind : Runtime.Method_Cache;
+
+   procedure Set_Secondary_Damp_Threshold (Self : Godot.LookAtModifier3D.LookAtModifier3D; Power : Float) is
+      Power_Argument : aliased constant Long_Float := Long_Float (Power);
+   begin
+      Runtime.Call (Set_Secondary_Damp_Threshold_Bind, "LookAtModifier3D", "set_secondary_damp_threshold", 373806689,
+         Godot.Handle (Self), [Power_Argument'Address], System.Null_Address);
+   end Set_Secondary_Damp_Threshold;
+
+   Get_Secondary_Damp_Threshold_Bind : Runtime.Method_Cache;
+
+   function Get_Secondary_Damp_Threshold (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Secondary_Damp_Threshold_Bind, "LookAtModifier3D", "get_secondary_damp_threshold", 1740695150,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Secondary_Damp_Threshold;
+
+   Set_Secondary_Positive_Limit_Angle_Bind : Runtime.Method_Cache;
+
+   procedure Set_Secondary_Positive_Limit_Angle (Self : Godot.LookAtModifier3D.LookAtModifier3D; Angle : Float) is
+      Angle_Argument : aliased constant Long_Float := Long_Float (Angle);
+   begin
+      Runtime.Call (Set_Secondary_Positive_Limit_Angle_Bind, "LookAtModifier3D", "set_secondary_positive_limit_angle",
+         373806689, Godot.Handle (Self), [Angle_Argument'Address], System.Null_Address);
+   end Set_Secondary_Positive_Limit_Angle;
+
+   Get_Secondary_Positive_Limit_Angle_Bind : Runtime.Method_Cache;
+
+   function Get_Secondary_Positive_Limit_Angle (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Secondary_Positive_Limit_Angle_Bind, "LookAtModifier3D", "get_secondary_positive_limit_angle",
+         1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Secondary_Positive_Limit_Angle;
+
+   Set_Secondary_Positive_Damp_Threshold_Bind : Runtime.Method_Cache;
+
+   procedure Set_Secondary_Positive_Damp_Threshold (Self : Godot.LookAtModifier3D.LookAtModifier3D; Power : Float) is
+      Power_Argument : aliased constant Long_Float := Long_Float (Power);
+   begin
+      Runtime.Call (Set_Secondary_Positive_Damp_Threshold_Bind, "LookAtModifier3D",
+         "set_secondary_positive_damp_threshold", 373806689, Godot.Handle (Self), [Power_Argument'Address],
+         System.Null_Address);
+   end Set_Secondary_Positive_Damp_Threshold;
+
+   Get_Secondary_Positive_Damp_Threshold_Bind : Runtime.Method_Cache;
+
+   function Get_Secondary_Positive_Damp_Threshold (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Secondary_Positive_Damp_Threshold_Bind, "LookAtModifier3D",
+         "get_secondary_positive_damp_threshold", 1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
+         Result'Address);
+      return Float (Result);
+   end Get_Secondary_Positive_Damp_Threshold;
+
+   Set_Secondary_Negative_Limit_Angle_Bind : Runtime.Method_Cache;
+
+   procedure Set_Secondary_Negative_Limit_Angle (Self : Godot.LookAtModifier3D.LookAtModifier3D; Angle : Float) is
+      Angle_Argument : aliased constant Long_Float := Long_Float (Angle);
+   begin
+      Runtime.Call (Set_Secondary_Negative_Limit_Angle_Bind, "LookAtModifier3D", "set_secondary_negative_limit_angle",
+         373806689, Godot.Handle (Self), [Angle_Argument'Address], System.Null_Address);
+   end Set_Secondary_Negative_Limit_Angle;
+
+   Get_Secondary_Negative_Limit_Angle_Bind : Runtime.Method_Cache;
+
+   function Get_Secondary_Negative_Limit_Angle (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Secondary_Negative_Limit_Angle_Bind, "LookAtModifier3D", "get_secondary_negative_limit_angle",
+         1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Secondary_Negative_Limit_Angle;
+
+   Set_Secondary_Negative_Damp_Threshold_Bind : Runtime.Method_Cache;
+
+   procedure Set_Secondary_Negative_Damp_Threshold (Self : Godot.LookAtModifier3D.LookAtModifier3D; Power : Float) is
+      Power_Argument : aliased constant Long_Float := Long_Float (Power);
+   begin
+      Runtime.Call (Set_Secondary_Negative_Damp_Threshold_Bind, "LookAtModifier3D",
+         "set_secondary_negative_damp_threshold", 373806689, Godot.Handle (Self), [Power_Argument'Address],
+         System.Null_Address);
+   end Set_Secondary_Negative_Damp_Threshold;
+
+   Get_Secondary_Negative_Damp_Threshold_Bind : Runtime.Method_Cache;
+
+   function Get_Secondary_Negative_Damp_Threshold (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Secondary_Negative_Damp_Threshold_Bind, "LookAtModifier3D",
+         "get_secondary_negative_damp_threshold", 1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
+         Result'Address);
+      return Float (Result);
+   end Get_Secondary_Negative_Damp_Threshold;
+
+   Get_Interpolation_Remaining_Bind : Runtime.Method_Cache;
+
+   function Get_Interpolation_Remaining (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Interpolation_Remaining_Bind, "LookAtModifier3D", "get_interpolation_remaining", 1740695150,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Interpolation_Remaining;
+
+   Is_Interpolating_Bind : Runtime.Method_Cache;
+
+   function Is_Interpolating (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Interpolating_Bind, "LookAtModifier3D", "is_interpolating", 36873697, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Is_Interpolating;
+
+   Is_Target_Within_Limitation_Bind : Runtime.Method_Cache;
+
+   function Is_Target_Within_Limitation (Self : Godot.LookAtModifier3D.LookAtModifier3D) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Target_Within_Limitation_Bind, "LookAtModifier3D", "is_target_within_limitation", 36873697,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Is_Target_Within_Limitation;
+
+   package body Extension is
+
+      package Conversions is new System.Address_To_Access_Conversions (Extended);
+      procedure Deallocate is new Ada.Unchecked_Deallocation (Extended, Conversions.Object_Pointer);
+
+      Class : Registry.Class_Access;
+
+      function New_Instance (Object : System.Address) return System.Address is
+         Instance : constant Conversions.Object_Pointer := new Extended;
+      begin
+         Godot.Wrapper (Instance.all).Handle := Object;
+         return Conversions.To_Address (Instance);
+      end New_Instance;
+
+      procedure Free_Instance (Instance : System.Address) is
+         Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
+      begin
+         Godot.Wrapper (Pointer.all).Handle := System.Null_Address;
+         Deallocate (Pointer);
+      end Free_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Process_Modification_With_Delta_Callback :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := Process_Modification_With_Delta;
+      procedure Process_Modification_With_Delta_Thunk
+        is new Godot.Virtuals.SkeletonModifier3D.Process_Modification_With_Delta
+          (Extended, Process_Modification_With_Delta_Callback);
+      Process_Modification_Callback :
+        access procedure
+          (Self : in out Extended) := Process_Modification;
+      procedure Process_Modification_Thunk
+        is new Godot.Virtuals.SkeletonModifier3D.Process_Modification
+          (Extended, Process_Modification_Callback);
+      Skeleton_Changed_Callback :
+        access procedure
+          (Self         : in out Extended;
+           Old_Skeleton : Godot.Skeleton3D.Skeleton3D'Class;
+           New_Skeleton : Godot.Skeleton3D.Skeleton3D'Class) := Skeleton_Changed;
+      procedure Skeleton_Changed_Thunk
+        is new Godot.Virtuals.SkeletonModifier3D.Skeleton_Changed
+          (Extended, Skeleton_Changed_Callback);
+      Validate_Bone_Names_Callback :
+        access procedure
+          (Self : in out Extended) := Validate_Bone_Names;
+      procedure Validate_Bone_Names_Thunk
+        is new Godot.Virtuals.SkeletonModifier3D.Validate_Bone_Names
+          (Extended, Validate_Bone_Names_Callback);
+      Process_Callback :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := Process;
+      procedure Process_Thunk
+        is new Godot.Virtuals.Node.Process
+          (Extended, Process_Callback);
+      Physics_Process_Callback :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := Physics_Process;
+      procedure Physics_Process_Thunk
+        is new Godot.Virtuals.Node.Physics_Process
+          (Extended, Physics_Process_Callback);
+      Enter_Tree_Callback :
+        access procedure
+          (Self : in out Extended) := Enter_Tree;
+      procedure Enter_Tree_Thunk
+        is new Godot.Virtuals.Node.Enter_Tree
+          (Extended, Enter_Tree_Callback);
+      Exit_Tree_Callback :
+        access procedure
+          (Self : in out Extended) := Exit_Tree;
+      procedure Exit_Tree_Thunk
+        is new Godot.Virtuals.Node.Exit_Tree
+          (Extended, Exit_Tree_Callback);
+      Ready_Callback :
+        access procedure
+          (Self : in out Extended) := Ready;
+      procedure Ready_Thunk
+        is new Godot.Virtuals.Node.Ready
+          (Extended, Ready_Callback);
+      Get_Configuration_Warnings_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := Get_Configuration_Warnings;
+      procedure Get_Configuration_Warnings_Thunk
+        is new Godot.Virtuals.Node.Get_Configuration_Warnings
+          (Extended, Get_Configuration_Warnings_Callback);
+      Get_Accessibility_Configuration_Warnings_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := Get_Accessibility_Configuration_Warnings;
+      procedure Get_Accessibility_Configuration_Warnings_Thunk
+        is new Godot.Virtuals.Node.Get_Accessibility_Configuration_Warnings
+          (Extended, Get_Accessibility_Configuration_Warnings_Callback);
+      Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Input;
+      procedure Input_Thunk
+        is new Godot.Virtuals.Node.Input
+          (Extended, Input_Callback);
+      Shortcut_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Shortcut_Input;
+      procedure Shortcut_Input_Thunk
+        is new Godot.Virtuals.Node.Shortcut_Input
+          (Extended, Shortcut_Input_Callback);
+      Unhandled_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Unhandled_Input;
+      procedure Unhandled_Input_Thunk
+        is new Godot.Virtuals.Node.Unhandled_Input
+          (Extended, Unhandled_Input_Callback);
+      Unhandled_Key_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Unhandled_Key_Input;
+      procedure Unhandled_Key_Input_Thunk
+        is new Godot.Virtuals.Node.Unhandled_Key_Input
+          (Extended, Unhandled_Key_Input_Callback);
+      Get_Focused_Accessibility_Element_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.RID := Get_Focused_Accessibility_Element;
+      procedure Get_Focused_Accessibility_Element_Thunk
+        is new Godot.Virtuals.Node.Get_Focused_Accessibility_Element
+          (Extended, Get_Focused_Accessibility_Element_Callback);
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Register is
+      begin
+         Class := Registry.New_Class (Name, "LookAtModifier3D", New_Instance'Unrestricted_Access,
+           Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Process_Modification_With_Delta /= null then
+            Registry.Add_Virtual (Class, "_process_modification_with_delta",
+              Process_Modification_With_Delta_Thunk'Unrestricted_Access);
+         end if;
+         if Process_Modification /= null then
+            Registry.Add_Virtual (Class, "_process_modification", Process_Modification_Thunk'Unrestricted_Access);
+         end if;
+         if Skeleton_Changed /= null then
+            Registry.Add_Virtual (Class, "_skeleton_changed", Skeleton_Changed_Thunk'Unrestricted_Access);
+         end if;
+         if Validate_Bone_Names /= null then
+            Registry.Add_Virtual (Class, "_validate_bone_names", Validate_Bone_Names_Thunk'Unrestricted_Access);
+         end if;
+         if Process /= null then
+            Registry.Add_Virtual (Class, "_process", Process_Thunk'Unrestricted_Access);
+         end if;
+         if Physics_Process /= null then
+            Registry.Add_Virtual (Class, "_physics_process", Physics_Process_Thunk'Unrestricted_Access);
+         end if;
+         if Enter_Tree /= null then
+            Registry.Add_Virtual (Class, "_enter_tree", Enter_Tree_Thunk'Unrestricted_Access);
+         end if;
+         if Exit_Tree /= null then
+            Registry.Add_Virtual (Class, "_exit_tree", Exit_Tree_Thunk'Unrestricted_Access);
+         end if;
+         if Ready /= null then
+            Registry.Add_Virtual (Class, "_ready", Ready_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Configuration_Warnings /= null then
+            Registry.Add_Virtual (Class, "_get_configuration_warnings",
+              Get_Configuration_Warnings_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Accessibility_Configuration_Warnings /= null then
+            Registry.Add_Virtual (Class, "_get_accessibility_configuration_warnings",
+              Get_Accessibility_Configuration_Warnings_Thunk'Unrestricted_Access);
+         end if;
+         if Input /= null then
+            Registry.Add_Virtual (Class, "_input", Input_Thunk'Unrestricted_Access);
+         end if;
+         if Shortcut_Input /= null then
+            Registry.Add_Virtual (Class, "_shortcut_input", Shortcut_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Unhandled_Input /= null then
+            Registry.Add_Virtual (Class, "_unhandled_input", Unhandled_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Unhandled_Key_Input /= null then
+            Registry.Add_Virtual (Class, "_unhandled_key_input", Unhandled_Key_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Focused_Accessibility_Element /= null then
+            Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
+              Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
+         end if;
+         Registry.Register (Class);
+      end Register;
+
+      function Get (Item : Godot.Wrapper'Class) return access Extended is
+        (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
+
+   end Extension;
+
+   procedure Register is
+   begin
+      Runtime.Register_Class ("LookAtModifier3D", Godot.LookAtModifier3D.LookAtModifier3D'Tag, Make'Access);
+   end Register;
+
+begin
+   Register;
+end Godot.LookAtModifier3D;

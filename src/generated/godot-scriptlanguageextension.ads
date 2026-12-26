@@ -1,0 +1,395 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.Global_Scope;
+with Godot.Object;
+with Godot.ScriptLanguage;
+with System;
+limited with Godot.Script;
+
+package Godot.ScriptLanguageExtension is
+
+   type ScriptLanguageExtension is new Godot.ScriptLanguage.ScriptLanguage with null record;
+
+   type LookupResultType is
+     (LOOKUP_RESULT_SCRIPT_LOCATION,
+      LOOKUP_RESULT_CLASS,
+      LOOKUP_RESULT_CLASS_CONSTANT,
+      LOOKUP_RESULT_CLASS_PROPERTY,
+      LOOKUP_RESULT_CLASS_METHOD,
+      LOOKUP_RESULT_CLASS_SIGNAL,
+      LOOKUP_RESULT_CLASS_ENUM,
+      LOOKUP_RESULT_CLASS_TBD_GLOBALSCOPE,
+      LOOKUP_RESULT_CLASS_ANNOTATION,
+      LOOKUP_RESULT_LOCAL_CONSTANT,
+      LOOKUP_RESULT_LOCAL_VARIABLE,
+      LOOKUP_RESULT_MAX);
+   for LookupResultType use
+     (LOOKUP_RESULT_SCRIPT_LOCATION => 0,
+      LOOKUP_RESULT_CLASS => 1,
+      LOOKUP_RESULT_CLASS_CONSTANT => 2,
+      LOOKUP_RESULT_CLASS_PROPERTY => 3,
+      LOOKUP_RESULT_CLASS_METHOD => 4,
+      LOOKUP_RESULT_CLASS_SIGNAL => 5,
+      LOOKUP_RESULT_CLASS_ENUM => 6,
+      LOOKUP_RESULT_CLASS_TBD_GLOBALSCOPE => 7,
+      LOOKUP_RESULT_CLASS_ANNOTATION => 8,
+      LOOKUP_RESULT_LOCAL_CONSTANT => 9,
+      LOOKUP_RESULT_LOCAL_VARIABLE => 10,
+      LOOKUP_RESULT_MAX => 11);
+   for LookupResultType'Size use 64;
+
+   type CodeCompletionLocation is
+     (LOCATION_LOCAL,
+      LOCATION_PARENT_MASK,
+      LOCATION_OTHER_USER_CODE,
+      LOCATION_OTHER);
+   for CodeCompletionLocation use
+     (LOCATION_LOCAL => 0,
+      LOCATION_PARENT_MASK => 256,
+      LOCATION_OTHER_USER_CODE => 512,
+      LOCATION_OTHER => 1024);
+   for CodeCompletionLocation'Size use 64;
+
+   type CodeCompletionKind is
+     (CODE_COMPLETION_KIND_CLASS,
+      CODE_COMPLETION_KIND_FUNCTION,
+      CODE_COMPLETION_KIND_SIGNAL,
+      CODE_COMPLETION_KIND_VARIABLE,
+      CODE_COMPLETION_KIND_MEMBER,
+      CODE_COMPLETION_KIND_ENUM,
+      CODE_COMPLETION_KIND_CONSTANT,
+      CODE_COMPLETION_KIND_NODE_PATH,
+      CODE_COMPLETION_KIND_FILE_PATH,
+      CODE_COMPLETION_KIND_PLAIN_TEXT,
+      CODE_COMPLETION_KIND_KEYWORD,
+      CODE_COMPLETION_KIND_MAX);
+   for CodeCompletionKind use
+     (CODE_COMPLETION_KIND_CLASS => 0,
+      CODE_COMPLETION_KIND_FUNCTION => 1,
+      CODE_COMPLETION_KIND_SIGNAL => 2,
+      CODE_COMPLETION_KIND_VARIABLE => 3,
+      CODE_COMPLETION_KIND_MEMBER => 4,
+      CODE_COMPLETION_KIND_ENUM => 5,
+      CODE_COMPLETION_KIND_CONSTANT => 6,
+      CODE_COMPLETION_KIND_NODE_PATH => 7,
+      CODE_COMPLETION_KIND_FILE_PATH => 8,
+      CODE_COMPLETION_KIND_PLAIN_TEXT => 9,
+      CODE_COMPLETION_KIND_KEYWORD => 10,
+      CODE_COMPLETION_KIND_MAX => 11);
+   for CodeCompletionKind'Size use 64;
+
+   --  A new ScriptLanguageExtension, like ScriptLanguageExtension.new () in GDScript.
+   function Create return ScriptLanguageExtension'Class;
+
+   --  Make Extended, an Ada type derived from ScriptLanguageExtension, a new Godot class named Name. Give the
+   --  procedures that override Godot's virtual methods (Ready => My_Ready'Access...); leave out the others.
+   --  Instantiate at library level, and call Register when your library initializes at the Scene level.
+   --  Runs_In_Editor: run the class's code in the editor too, as GDScript's @tool does.
+   generic
+      type Extended is new Godot.ScriptLanguageExtension.ScriptLanguageExtension with private;
+      Name : Standard.String;
+      Runs_In_Editor : Boolean := False;
+      Get_Name :
+        access function
+          (Self : in out Extended)
+          return Godot.GString := null;
+      Init :
+        access procedure
+          (Self : in out Extended) := null;
+      Get_Type :
+        access function
+          (Self : in out Extended)
+          return Godot.GString := null;
+      Get_Extension :
+        access function
+          (Self : in out Extended)
+          return Godot.GString := null;
+      Finish :
+        access procedure
+          (Self : in out Extended) := null;
+      Get_Reserved_Words :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := null;
+      Is_Control_Flow_Keyword :
+        access function
+          (Self    : in out Extended;
+           Keyword : Godot.GString)
+          return Boolean := null;
+      Get_Comment_Delimiters :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := null;
+      Get_Doc_Comment_Delimiters :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := null;
+      Get_String_Delimiters :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := null;
+      Make_Template :
+        access function
+          (Self            : in out Extended;
+           Template        : Godot.GString;
+           Class_Name      : Godot.GString;
+           Base_Class_Name : Godot.GString)
+          return Godot.Script.Script'Class := null;
+      Get_Built_In_Templates :
+        access function
+          (Self   : in out Extended;
+           Object : Godot.StringName)
+          return Godot.GArray := null;
+      Is_Using_Templates :
+        access function
+          (Self : in out Extended)
+          return Boolean := null;
+      Validate :
+        access function
+          (Self                : in out Extended;
+           Script              : Godot.GString;
+           Path                : Godot.GString;
+           Validate_Functions  : Boolean;
+           Validate_Errors     : Boolean;
+           Validate_Warnings   : Boolean;
+           Validate_Safe_Lines : Boolean)
+          return Godot.Dictionary := null;
+      Validate_Path :
+        access function
+          (Self : in out Extended;
+           Path : Godot.GString)
+          return Godot.GString := null;
+      Create_Script :
+        access function
+          (Self : in out Extended)
+          return Godot.Object.Object'Class := null;
+      Has_Named_Classes :
+        access function
+          (Self : in out Extended)
+          return Boolean := null;
+      Get_Recognized_Extensions :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := null;
+      Supports_Builtin_Mode :
+        access function
+          (Self : in out Extended)
+          return Boolean := null;
+      Supports_Documentation :
+        access function
+          (Self : in out Extended)
+          return Boolean := null;
+      Can_Inherit_From_File :
+        access function
+          (Self : in out Extended)
+          return Boolean := null;
+      Find_Function :
+        access function
+          (Self           : in out Extended;
+           Function_Value : Godot.GString;
+           Code           : Godot.GString)
+          return Integer := null;
+      Make_Function :
+        access function
+          (Self          : in out Extended;
+           Class_Name    : Godot.GString;
+           Function_Name : Godot.GString;
+           Function_Args : Godot.PackedStringArray)
+          return Godot.GString := null;
+      Can_Make_Function :
+        access function
+          (Self : in out Extended)
+          return Boolean := null;
+      Open_In_External_Editor :
+        access function
+          (Self         : in out Extended;
+           Script_Value : Godot.Script.Script'Class;
+           Line         : Integer;
+           Column       : Integer)
+          return Godot.Global_Scope.Error := null;
+      Overrides_External_Editor :
+        access function
+          (Self : in out Extended)
+          return Boolean := null;
+      Preferred_File_Name_Casing :
+        access function
+          (Self : in out Extended)
+          return Godot.ScriptLanguage.ScriptNameCasing := null;
+      Complete_Code :
+        access function
+          (Self  : in out Extended;
+           Code  : Godot.GString;
+           Path  : Godot.GString;
+           Owner : Godot.Object.Object'Class)
+          return Godot.Dictionary := null;
+      Lookup_Code :
+        access function
+          (Self   : in out Extended;
+           Code   : Godot.GString;
+           Symbol : Godot.GString;
+           Path   : Godot.GString;
+           Owner  : Godot.Object.Object'Class)
+          return Godot.Dictionary := null;
+      Auto_Indent_Code :
+        access function
+          (Self      : in out Extended;
+           Code      : Godot.GString;
+           From_Line : Integer;
+           To_Line   : Integer)
+          return Godot.GString := null;
+      Add_Global_Constant :
+        access procedure
+          (Self  : in out Extended;
+           Name  : Godot.StringName;
+           Value : Godot.Variant) := null;
+      Add_Named_Global_Constant :
+        access procedure
+          (Self  : in out Extended;
+           Name  : Godot.StringName;
+           Value : Godot.Variant) := null;
+      Remove_Named_Global_Constant :
+        access procedure
+          (Self : in out Extended;
+           Name : Godot.StringName) := null;
+      Thread_Enter :
+        access procedure
+          (Self : in out Extended) := null;
+      Thread_Exit :
+        access procedure
+          (Self : in out Extended) := null;
+      Debug_Get_Error :
+        access function
+          (Self : in out Extended)
+          return Godot.GString := null;
+      Debug_Get_Stack_Level_Count :
+        access function
+          (Self : in out Extended)
+          return Integer := null;
+      Debug_Get_Stack_Level_Line :
+        access function
+          (Self  : in out Extended;
+           Level : Integer)
+          return Integer := null;
+      Debug_Get_Stack_Level_Function :
+        access function
+          (Self  : in out Extended;
+           Level : Integer)
+          return Godot.GString := null;
+      Debug_Get_Stack_Level_Source :
+        access function
+          (Self  : in out Extended;
+           Level : Integer)
+          return Godot.GString := null;
+      Debug_Get_Stack_Level_Locals :
+        access function
+          (Self         : in out Extended;
+           Level        : Integer;
+           Max_Subitems : Integer;
+           Max_Depth    : Integer)
+          return Godot.Dictionary := null;
+      Debug_Get_Stack_Level_Members :
+        access function
+          (Self         : in out Extended;
+           Level        : Integer;
+           Max_Subitems : Integer;
+           Max_Depth    : Integer)
+          return Godot.Dictionary := null;
+      Debug_Get_Stack_Level_Instance :
+        access function
+          (Self  : in out Extended;
+           Level : Integer)
+          return System.Address := null;
+      Debug_Get_Globals :
+        access function
+          (Self         : in out Extended;
+           Max_Subitems : Integer;
+           Max_Depth    : Integer)
+          return Godot.Dictionary := null;
+      Debug_Parse_Stack_Level_Expression :
+        access function
+          (Self         : in out Extended;
+           Level        : Integer;
+           Expression   : Godot.GString;
+           Max_Subitems : Integer;
+           Max_Depth    : Integer)
+          return Godot.GString := null;
+      Debug_Get_Current_Stack_Info :
+        access function
+          (Self : in out Extended)
+          return Godot.GArray := null;
+      Reload_All_Scripts :
+        access procedure
+          (Self : in out Extended) := null;
+      Reload_Scripts :
+        access procedure
+          (Self        : in out Extended;
+           Scripts     : Godot.GArray;
+           Soft_Reload : Boolean) := null;
+      Reload_Tool_Script :
+        access procedure
+          (Self         : in out Extended;
+           Script_Value : Godot.Script.Script'Class;
+           Soft_Reload  : Boolean) := null;
+      Get_Public_Functions :
+        access function
+          (Self : in out Extended)
+          return Godot.GArray := null;
+      Get_Public_Constants :
+        access function
+          (Self : in out Extended)
+          return Godot.Dictionary := null;
+      Get_Public_Annotations :
+        access function
+          (Self : in out Extended)
+          return Godot.GArray := null;
+      Profiling_Start :
+        access procedure
+          (Self : in out Extended) := null;
+      Profiling_Stop :
+        access procedure
+          (Self : in out Extended) := null;
+      Profiling_Set_Save_Native_Calls :
+        access procedure
+          (Self   : in out Extended;
+           Enable : Boolean) := null;
+      Profiling_Get_Accumulated_Data :
+        access function
+          (Self       : in out Extended;
+           Info_Array : System.Address;
+           Info_Max   : Integer)
+          return Integer := null;
+      Profiling_Get_Frame_Data :
+        access function
+          (Self       : in out Extended;
+           Info_Array : System.Address;
+           Info_Max   : Integer)
+          return Integer := null;
+      Frame :
+        access procedure
+          (Self : in out Extended) := null;
+      Handles_Global_Class_Type :
+        access function
+          (Self       : in out Extended;
+           Type_Value : Godot.GString)
+          return Boolean := null;
+      Get_Global_Class_Name :
+        access function
+          (Self : in out Extended;
+           Path : Godot.GString)
+          return Godot.Dictionary := null;
+   package Extension is
+
+      procedure Register;
+
+      --  The Ada object of Item, or null if Item is not an instance of this class.
+      function Get (Item : Godot.Wrapper'Class) return access Extended;
+
+   end Extension;
+
+private
+
+   --  Tell the runtime about this class, as the package elaborates.
+   procedure Register;
+
+end Godot.ScriptLanguageExtension;

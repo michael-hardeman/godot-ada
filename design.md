@@ -37,24 +37,27 @@ The header is still dumped and kept, as a cross-check and for humans to read.
 Three layers. Only layer 3 is hand-written.
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│ 3. Godot.*            hand-written, idiomatic Ada            │
-│    Godot.Extension (entry point, init levels)                │
-│    Godot.Registration (generic: register Ada tagged types)   │
-│    Godot.Strings / Godot.Variants (Ada <-> Godot conversion) │
-├─────────────────────────────────────────────────────────────┤
-│ 2. Godot.API.*        GENERATED from extension_api.json      │
-│    Builtins (Vector2, Color, String, Array, …)               │
-│    Classes  (Godot.API.Classes.Node, .Input, …)              │
-│    Singletons, Utility functions, Global enums/constants     │
-├─────────────────────────────────────────────────────────────┤
-│ 1. Godot.Thin         GENERATED from gdextension_interface.json │
-│    C types, handles, callback access types,                  │
-│    the 179 interface function pointers + Load procedure      │
-└─────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────┐
+│ 3. hand-written (src/)                                           │
+│    Godot.Extension   entry point (generic Library), init levels  │
+│    Godot.Runtime     private: caches, lifetimes, object wrapping │
+│    Godot.Registry    private: extension classes, instance map    │
+├──────────────────────────────────────────────────────────────────┤
+│ 2. GENERATED from extension_api.json (src/generated/)            │
+│    Godot             built-ins (Vector2, GString, Variant…),     │
+│                      Wrapper, conversions, operators             │
+│    Godot.Global_Scope global enums, constants, utility functions │
+│    Godot.<Class>     one package per engine class, with its      │
+│                      generic Extension for Ada subclasses        │
+│    Godot.Virtuals.<Class>  private: virtual-method thunks        │
+├──────────────────────────────────────────────────────────────────┤
+│ 1. Godot.Thin  GENERATED from gdextension_interface.json         │
+│    C types, handles, callback access types,                      │
+│    the interface function pointers + Load                        │
+└──────────────────────────────────────────────────────────────────┘
 ```
 
-Rename the root package from `GDNative` to `Godot`. GDNative no longer exists, and keeping the name would mislead. The repo can keep its name or become `godot_ada`; that is up to you.
+The root package is `Godot`: GDNative no longer exists.
 
 ### 3.1 Layer 1: `Godot.Thin` (generated, about 2 k lines)
 
@@ -71,37 +74,39 @@ Mapping rules, by JSON `kind`:
 
 The type strings in the JSON are plain C spellings (`const GDExtensionClassCreationInfo6*`, `char32_t*`, `GDExtensionBool*`). That grammar is tiny: an optional `const`, a base name, then N `*`. One small function in the generator maps it to Ada.
 
-Version gating: the generator takes `--min-version` (default: the dumped version). Functions whose `since` is later than the minimum get loaded, but are checked for `null` before use. With `--skip-deprecated`, which is on by default, the 19 deprecated functions (e.g. `classdb_register_extension_class` through `class5` and `mem_alloc`) are not emitted.
+Version gating: the generator takes `--minimum` (default: the dumped version). `Load` returns the names of missing functions whose `since` is not later than the minimum, and the entry point refuses to start if there are any; later ones may be null. Deprecated functions (e.g. `classdb_register_extension_class` through `class5`) are not emitted.
 
 Naming: keep the C names (`variant_new_copy`) in `Thin`. It is thin, so it should be greppable against the header and the Godot docs.
 
-### 3.2 Layer 2: `Godot.API.*` (generated from `extension_api.json`)
+### 3.2 Layer 2: `Godot` and `Godot.<Class>` (generated from `extension_api.json`)
 
-Every engine class and singleton comes for free.
+Every engine class, singleton and utility function comes for free.
 
-- **Builtins** (Vector2, Vector3, Color, Rect2, Transform3D, …): plain Ada records laid out from `builtin_class_member_offsets`, with a `'Size` check against `builtin_class_sizes` for the chosen build configuration. Opaque builtins (String, StringName, Array, Dictionary, Packed*Array) become limited private types with storage of the right size, made `Controlled`, so destructors run (`variant_get_ptr_destructor`).
-- **Builtin methods/operators**: fetched once through `variant_get_ptr_builtin_method(type, name, hash)` and `variant_get_ptr_operator_evaluator`.
-- **Engine classes**: a tagged type hierarchy that mirrors `inherits` (`Node` is new `Object`, …), wrapping a `GDExtensionObjectPtr`. Each method body is:
-  1. fetch the bind **lazily** on first call, `classdb_get_method_bind(class, method, hash)`, cached in a package-level variable;
-  2. call `object_method_bind_ptrcall` with an array of argument addresses.
-
-  Vararg methods (`is_vararg`) go through `object_method_bind_call` with Variants instead.
-- `RefCounted` descendants get a controlled wrapper that does reference counting. Plain `Object`s do not.
-- **One child package per class** (`Godot.API.Classes.Character_Body_2D`). 1069 classes will make a big library. Two levers:
-  - `--classes Node,Node2D,Input,…`: generate only these plus their closure (parents and argument/return types). This should be the default for examples.
-  - `--all`: generate everything, for the published library.
-- Ada naming: `CharacterBody2D` → `Character_Body_2D`, `is_action_pressed` → `Is_Action_Pressed`. Ada keywords (`type`, `range`, `delta`, …) get a suffix (`Type_K`). Ada is case-insensitive, so the generator must also detect collisions such as a method `get_x` vs a property `X`.
+- **Names** keep Godot's spelling for types (`Node2D`, `Vector2i`); three clash with Ada and become `GString`, `GArray`, `GRange`. Methods and parameters are Ada `Mixed_Case`; a reserved word gets `_Value` (`Delta_Value`). A class enum named like a reserved word or like one of its own values gets `_Kind` (`VisualShader.Type_Kind`, `GradientTexture2D.Repeat_Kind`). Built-in constants are `<TYPE>_<NAME>` (`VECTOR2_ONE`).
+- **Built-ins** with members (Vector2, Color, Transform3D…) are plain Ada records, each checked by `pragma Compile_Time_Error` against `builtin_class_sizes`. Opaque built-ins (GString, StringName, GArray, Dictionary, Packed*Array, Variant) are private records holding a controlled holder (in a nested `Holders` package: a subprogram can dispatch on only one tagged type per package), so copies and destructors go through the engine.
+- **Enums** are Ada enumerations with representation clauses and `'Size use 64`; bitfields are `new Interfaces.Unsigned_64`.
+- **Engine classes** are a tagged hierarchy under `Godot.Wrapper` mirroring `inherits`. Each method fetches its bind lazily (`classdb_get_method_bind` with the hash) and calls `object_method_bind_ptrcall`; vararg methods go through `object_method_bind_call`. A returned object is wrapped with the Ada tag of its dynamic class (`Runtime.Wrap` walks `get_parent_class`). RefCounted wrappers count references. `Create` returns `T'Class`, so Ada subclasses need not override it.
+- **Cyclic references** between classes use `limited with`; a user who calls through a limited view (`Self.Get_Tree.Get_Root`) adds `with Godot.Window;` themselves.
+- **Package per class**: the full API (1069 classes, about 2400 files) generates in 1.5 s and builds in about 30 s with `gprbuild -j0` on 16 cores. `--classes A,B` generates only those classes and their closure.
 
 Method hashes are what make this survive updates: an extension generated against 4.8 keeps loading on 4.9 or later, because the engine keeps compatibility hashes for old signatures.
 
 ### 3.3 Layer 3: hand-written
 
-Small by design:
+- `Godot.Extension`: the generic `Library (Initialize, Deinitialize, Minimum_Level)`. The user instantiates it in their library's interface unit, which exports `godot_ada_init` (a gprbuild encapsulated library exports only its interface units). It loads `Thin`, reports missing interface functions, dispatches the level callbacks, and turns any Ada exception into an engine error.
+- `Godot.Registry` (private) and the generated `Godot.<Class>.Extension` generic make an Ada type a Godot class:
 
-- `Godot.Extension`: the exported C entry point. `entry_symbol` calls `Thin.Load`, sets `minimum_initialization_level`, and dispatches the level callbacks to user procedures. 
-- `Godot.Registration`: a generic over an Ada tagged type. It builds `GDExtensionClassCreationInfo6` (create/free instance, `get_virtual_call_data`/`call_virtual_with_data` for `_ready`/`_process`/…), calls `classdb_register_extension_class6`, and registers methods, properties and signals. Virtual dispatch goes by name through `get_virtual_call_data`, so the Ada type only needs to override primitives.
-- `Godot.Strings` / `Godot.Variants`: `Wide_Wide_String` (UTF-32) ↔ String via `string_new_with_utf32_chars_and_len`, and Variant ↔ Ada.
-- `Godot.Exceptions`: never let an Ada exception cross back into the engine: every exported callback gets a handler that logs through `print_error_with_message` and returns.
+  ```ada
+  type Mover is new Godot.Node2D.Node2D with record ... end record;
+  procedure Ready (Self : in out Mover);
+  procedure Process (Self : in out Mover; Delta_Value : Long_Float);
+
+  package Mover_Class is new Godot.Node2D.Extension
+    (Mover, "AdaMover", Ready => Ready'Access, Process => Process'Access);
+  --  at the Scene level: Mover_Class.Register;
+  ```
+
+  The virtuals are optional access-to-subprogram formals, so the registry knows exactly which ones the user overrides and tells the engine only about those (`get_virtual_call_data` / `call_virtual_with_data`). `Mover_Class.Get (Any_Wrapper)` returns the Ada object behind an engine object. Classes are unregistered when the Scene level shuts down.
 
 ### 3.4 Shipping an extension
 
@@ -109,14 +114,14 @@ Each example is a `library project` with `Library_Kind "dynamic"` and `Library_S
 
 ```ini
 [configuration]
-entry_symbol = "minimal_library_init"
+entry_symbol = "godot_ada_init"
 compatibility_minimum = "4.8"
 
 [libraries]
-linux.debug.x86_64 = "res://lib/libminimal.so"
+linux.x86_64 = "res://lib/libminimal.so"
 ```
 
-Encapsulated standalone libraries auto-run `adainit`. Confirm that elaboration happens before Godot calls `entry_symbol` (the default `Library_Auto_Init` is `true`).
+Encapsulated standalone libraries run `adainit` when loaded (`Library_Auto_Init` defaults to `true`), so elaboration is done before Godot calls `godot_ada_init`.
 
 ## 4. Automated update pipeline
 
@@ -125,8 +130,8 @@ Goal: `make update GODOT=4.9-stable` → new bindings → build → smoke test.
 ```
 tools/
   fetch_api.sh        # get the godot binary for a tag, verify its checksum, dump the JSON
-  gen_bindings.py     # JSON -> Ada (layer 1 + layer 2)
-  test_gen.py         # golden tests for the generator
+  generate.py         # JSON -> Ada (layer 1 + layer 2), with thin.py, api.py, ada.py
+  test_gen.py         # generator tests: output matches src/generated, splitter, failure on unknown input
 api/<version>/        # vendored, committed: both JSONs + the .h
 src/generated/        # generated Ada, committed, DO NOT EDIT header
 ```
@@ -143,11 +148,11 @@ Why the binary and not raw files from the godot or godot-cpp repos: the dump is 
 
 ### 4.2 Generate
 
-`gen_bindings.py api/<tag> --out src/generated [--classes …] [--min-version 4.8] [--build-config float_64]`
+`generate.py api/<tag> [--out src/generated] [--classes …] [--minimum 4.8] [--build-configuration float_64]`
 
 - **Python 3 with the standard library only** (`json`, `argparse`, `pathlib`). It is already on every dev and CI machine and needs no dependency. Writing it in Ada with GNATCOLL.JSON is possible, but the generator is a build tool, not shipped code.
 - Deterministic output (sorted, stable formatting), so a version bump shows up as a readable `git diff` of the API.
-- Every file starts with `-- GENERATED from api/<tag>/… by tools/gen_bindings.py. DO NOT EDIT.`
+- Every file starts with a `GENERATED … DO NOT EDIT` header.
 - Fail loudly on any JSON `kind` or type spelling it does not know. A new Godot construct should stop the pipeline, not be silently dropped.
 - Check `format_version == 1` and stop if it is anything else.
 
@@ -155,10 +160,10 @@ Commit both the vendored JSON and the generated Ada. Users then need only GNAT t
 
 ### 4.3 Verify
 
-- **Generator golden test**: a tiny hand-made fixture JSON (one of each kind) → expected `.ads`, compared byte for byte. It is fast and catches mapping regressions.
+- **Generator test** (`tools/test_gen.py`): regenerates from the vendored dump and compares with `src/generated` byte for byte, so a generator change must come with its output; checks the line splitter and that unknown types or a new `format_version` stop generation.
 - **Compile**: `gprbuild -P godot_ada.gpr` with `-gnatwe` (already in the Debug switches).
 - **Layout check**: generated `pragma Compile_Time_Error (Vector2'Size /= 8 * 8, …)` for every builtin, so a size change in a new Godot version breaks the build instead of corrupting memory.
-- **Engine smoke test**: `godot --headless --path examples/minimal --quit-after 2`, then grep stdout for a line printed from Ada `_ready`. This proves that loading, registration and virtual dispatch work end to end.
+- **Engine smoke test** (`tests/smoke`, `make smoke`): checks strings, vectors, variants and objects at the Scene level, then runs a scene whose root is an Ada class (`AdaMover`) and checks `Ready`, three `Process` frames and `Extension.Get`. It prints `SMOKE PASS` and exits 0, or names each failed check and exits 1.
 - **API break report**: `godot --validate-extension-api api/<old>/extension_api.json`, run with the new binary, lists what the bump broke.
 
 ### 4.4 Update flow for a new Godot release
@@ -169,20 +174,33 @@ git diff api/ src/generated/   # review what Godot changed
 # fix layer 3 only if a hand-written call used something deprecated/removed
 ```
 
-## 5. Migration plan
+## 5. Status
 
-1. **Spike** (1–2 evenings): write `Godot.Thin` by hand for about 6 functions (`get_proc_address`, `print_warning`, `classdb_register_extension_class6`, …), plus `examples/minimal` with a `.gdextension` file. This proves the entry point, encapsulated `adainit`, and the logging path on 4.8 before any generator work.
-2. **Layer 1 generator** replaces the hand stubs. Add the golden test.
-3. **Layer 3 registration**: one Ada `Node2D` subclass whose `_process` moves it. 
-4. **Layer 2 generator**: builtins first, then classes behind `--classes`.
-5. **Rebuild an example game** (e.g. a fresh action RPG) on `Godot.API.Classes.*`.
-6. Write the fetch script and the CI job.
+Done, and checked in the engine (Godot 4.8):
+
+1. Layer 1 generator, `examples/minimal` (prints at each init level).
+2. Layer 2 generator for the full API; it builds with `-gnatwa -gnatwe` and all style checks.
+3. Layer 3: entry point, extension classes with virtual overrides (including virtuals with results), `Extension.Get`.
+4. `tools/fetch_api.sh` (checked against the official 4.8 release and its SHA512 sum), `Makefile`, `tools/test_gen.py`, smoke test.
+
+Next:
+
+- Methods, properties and signals of Ada classes (`classdb_register_extension_class_method`, `…_property`, `…_signal`).
+- Doc comments from `--dump-extension-api-with-docs`.
+- CI: `make test` and `git diff --exit-code src/generated`.
+- An example game.
+- Not yet supported: vararg built-in methods, typed arrays (they are `GArray`), default values for object parameters, calls from threads other than the main one.
+
+Known issues:
+
+- **Godot 4.8 aborts on a project's first import when an extension registers a class**, before writing `.godot/extension_list.cfg`. A plain C extension that registers one class does the same, so this is the engine. The second start works. `make smoke` writes `extension_list.cfg` itself.
+- The GNAT runtime in the extension installs its own SIGSEGV handler, so an engine crash is reported as `PROGRAM_ERROR : unhandled signal` instead of Godot's backtrace.
 
 The Godot 3 code is preserved at tag `godot3-final`.
 
 ## 6. Open decisions
 
-- **Minimum Godot version**: I recommend 4.8, the current release, to start; lower it later with `--min-version`. For example, `classdb_register_extension_class6` only exists since 4.7, so supporting 4.4 means layer 3 must also fall back to `…class4`.
+- **Minimum Godot version**: I recommend 4.8, the current release, to start; lower it later with `--minimum`. For example, `classdb_register_extension_class6` only exists since 4.7, so supporting 4.4 means layer 3 must also fall back to `…class4`.
 - **Precision**: default to `float_64` (single precision, 64-bit OS). Support `double_*` only on request, since it needs a separate build of Godot.
 - **Platforms**: Linux first. Windows needs the entry symbol exported from the DLL (GNAT usually handles this) and a `windows.*` line in `.gdextension`.
 - **Hot reload** (`reloadable = true`): skip it for now. It needs instance state recreation callbacks.

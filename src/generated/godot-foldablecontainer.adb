@@ -1,0 +1,621 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.FoldableGroup;
+with Godot.InputEvent;
+with Godot.Runtime;
+with Godot.TextServer;
+with Godot.Virtuals;
+with Interfaces;
+with System;
+with Ada.Unchecked_Deallocation;
+with System.Address_To_Access_Conversions;
+with Godot.Registry;
+with Godot.Virtuals.CanvasItem;
+with Godot.Virtuals.Container;
+with Godot.Virtuals.Control;
+with Godot.Virtuals.Node;
+
+package body Godot.FoldableContainer is
+
+   pragma Warnings (Off, "use clause for type*");
+   use type Interfaces.Integer_64;
+   use type Interfaces.Unsigned_8;
+   pragma Warnings (On, "use clause for type*");
+
+   function Make (Handle : System.Address; Counted : Boolean) return Godot.Wrapper'Class is
+   begin
+      return Result : Godot.FoldableContainer.FoldableContainer do
+         Godot.Wrapper (Result).Handle := Handle;
+         Godot.Wrapper (Result).Counted := Counted;
+      end return;
+   end Make;
+
+   function Create return FoldableContainer'Class is
+   begin
+      return FoldableContainer'Class (Runtime.Construct_Object ("FoldableContainer", FoldableContainer'Tag,
+        Counted => False));
+   end Create;
+
+   Fold_Bind : Runtime.Method_Cache;
+
+   procedure Fold (Self : Godot.FoldableContainer.FoldableContainer) is
+   begin
+      Runtime.Call (Fold_Bind, "FoldableContainer", "fold", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
+         System.Null_Address);
+   end Fold;
+
+   Expand_Bind : Runtime.Method_Cache;
+
+   procedure Expand (Self : Godot.FoldableContainer.FoldableContainer) is
+   begin
+      Runtime.Call (Expand_Bind, "FoldableContainer", "expand", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
+         System.Null_Address);
+   end Expand;
+
+   Set_Folded_Bind : Runtime.Method_Cache;
+
+   procedure Set_Folded (Self : Godot.FoldableContainer.FoldableContainer; Folded : Boolean) is
+      Folded_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Folded);
+   begin
+      Runtime.Call (Set_Folded_Bind, "FoldableContainer", "set_folded", 2586408642, Godot.Handle (Self),
+         [Folded_Argument'Address], System.Null_Address);
+   end Set_Folded;
+
+   Is_Folded_Bind : Runtime.Method_Cache;
+
+   function Is_Folded (Self : Godot.FoldableContainer.FoldableContainer) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Folded_Bind, "FoldableContainer", "is_folded", 36873697, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Is_Folded;
+
+   Set_Foldable_Group_Bind : Runtime.Method_Cache;
+
+   procedure Set_Foldable_Group
+     (Self         : Godot.FoldableContainer.FoldableContainer;
+      Button_Group : Godot.FoldableGroup.FoldableGroup'Class) is
+      Button_Group_Argument : aliased constant System.Address := Godot.Handle (Button_Group);
+   begin
+      Runtime.Call (Set_Foldable_Group_Bind, "FoldableContainer", "set_foldable_group", 3001390597,
+         Godot.Handle (Self), [Button_Group_Argument'Address], System.Null_Address);
+   end Set_Foldable_Group;
+
+   Get_Foldable_Group_Bind : Runtime.Method_Cache;
+
+   function Get_Foldable_Group
+     (Self : Godot.FoldableContainer.FoldableContainer) return Godot.FoldableGroup.FoldableGroup'Class is
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Get_Foldable_Group_Bind, "FoldableContainer", "get_foldable_group", 66499518, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.FoldableGroup.FoldableGroup'Class (Runtime.Wrap (Result, Godot.FoldableGroup.FoldableGroup'Tag,
+         Counted => True, Owned => True));
+   end Get_Foldable_Group;
+
+   Set_Title_Bind : Runtime.Method_Cache;
+
+   procedure Set_Title (Self : Godot.FoldableContainer.FoldableContainer; Text : Godot.GString) is
+   begin
+      Runtime.Call (Set_Title_Bind, "FoldableContainer", "set_title", 83702148, Godot.Handle (Self),
+         [Text.Value.Native'Address], System.Null_Address);
+   end Set_Title;
+
+   Get_Title_Bind : Runtime.Method_Cache;
+
+   function Get_Title (Self : Godot.FoldableContainer.FoldableContainer) return Godot.GString is
+      Result : aliased Godot.GString;
+   begin
+      Runtime.Call (Get_Title_Bind, "FoldableContainer", "get_title", 201670096, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      return Result;
+   end Get_Title;
+
+   Set_Title_Alignment_Bind : Runtime.Method_Cache;
+
+   procedure Set_Title_Alignment
+     (Self      : Godot.FoldableContainer.FoldableContainer;
+      Alignment : Godot.Global_Scope.HorizontalAlignment) is
+      Alignment_Argument : aliased constant Interfaces.Integer_64 :=
+        Godot.Global_Scope.HorizontalAlignment'Enum_Rep (Alignment);
+   begin
+      Runtime.Call (Set_Title_Alignment_Bind, "FoldableContainer", "set_title_alignment", 2312603777,
+         Godot.Handle (Self), [Alignment_Argument'Address], System.Null_Address);
+   end Set_Title_Alignment;
+
+   Get_Title_Alignment_Bind : Runtime.Method_Cache;
+
+   function Get_Title_Alignment
+     (Self : Godot.FoldableContainer.FoldableContainer) return Godot.Global_Scope.HorizontalAlignment is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Title_Alignment_Bind, "FoldableContainer", "get_title_alignment", 341400642,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Global_Scope.HorizontalAlignment'Enum_Val (Result);
+   end Get_Title_Alignment;
+
+   Set_Language_Bind : Runtime.Method_Cache;
+
+   procedure Set_Language (Self : Godot.FoldableContainer.FoldableContainer; Language : Godot.GString) is
+   begin
+      Runtime.Call (Set_Language_Bind, "FoldableContainer", "set_language", 83702148, Godot.Handle (Self),
+         [Language.Value.Native'Address], System.Null_Address);
+   end Set_Language;
+
+   Get_Language_Bind : Runtime.Method_Cache;
+
+   function Get_Language (Self : Godot.FoldableContainer.FoldableContainer) return Godot.GString is
+      Result : aliased Godot.GString;
+   begin
+      Runtime.Call (Get_Language_Bind, "FoldableContainer", "get_language", 201670096, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      return Result;
+   end Get_Language;
+
+   Set_Title_Text_Direction_Bind : Runtime.Method_Cache;
+
+   procedure Set_Title_Text_Direction
+     (Self           : Godot.FoldableContainer.FoldableContainer;
+      Text_Direction : Godot.Control.TextDirection) is
+      Text_Direction_Argument : aliased constant Interfaces.Integer_64 :=
+        Godot.Control.TextDirection'Enum_Rep (Text_Direction);
+   begin
+      Runtime.Call (Set_Title_Text_Direction_Bind, "FoldableContainer", "set_title_text_direction", 119160795,
+         Godot.Handle (Self), [Text_Direction_Argument'Address], System.Null_Address);
+   end Set_Title_Text_Direction;
+
+   Get_Title_Text_Direction_Bind : Runtime.Method_Cache;
+
+   function Get_Title_Text_Direction
+     (Self : Godot.FoldableContainer.FoldableContainer) return Godot.Control.TextDirection is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Title_Text_Direction_Bind, "FoldableContainer", "get_title_text_direction", 797257663,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Control.TextDirection'Enum_Val (Result);
+   end Get_Title_Text_Direction;
+
+   Set_Title_Text_Overrun_Behavior_Bind : Runtime.Method_Cache;
+
+   procedure Set_Title_Text_Overrun_Behavior
+     (Self             : Godot.FoldableContainer.FoldableContainer;
+      Overrun_Behavior : Godot.TextServer.OverrunBehavior) is
+      Overrun_Behavior_Argument : aliased constant Interfaces.Integer_64 :=
+        Godot.TextServer.OverrunBehavior'Enum_Rep (Overrun_Behavior);
+   begin
+      Runtime.Call (Set_Title_Text_Overrun_Behavior_Bind, "FoldableContainer", "set_title_text_overrun_behavior",
+         1008890932, Godot.Handle (Self), [Overrun_Behavior_Argument'Address], System.Null_Address);
+   end Set_Title_Text_Overrun_Behavior;
+
+   Get_Title_Text_Overrun_Behavior_Bind : Runtime.Method_Cache;
+
+   function Get_Title_Text_Overrun_Behavior
+     (Self : Godot.FoldableContainer.FoldableContainer) return Godot.TextServer.OverrunBehavior is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Title_Text_Overrun_Behavior_Bind, "FoldableContainer", "get_title_text_overrun_behavior",
+         3779142101, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.TextServer.OverrunBehavior'Enum_Val (Result);
+   end Get_Title_Text_Overrun_Behavior;
+
+   Set_Title_Position_Bind : Runtime.Method_Cache;
+
+   procedure Set_Title_Position
+     (Self           : Godot.FoldableContainer.FoldableContainer;
+      Title_Position : Godot.FoldableContainer.TitlePosition) is
+      Title_Position_Argument : aliased constant Interfaces.Integer_64 :=
+        Godot.FoldableContainer.TitlePosition'Enum_Rep (Title_Position);
+   begin
+      Runtime.Call (Set_Title_Position_Bind, "FoldableContainer", "set_title_position", 2276829442,
+         Godot.Handle (Self), [Title_Position_Argument'Address], System.Null_Address);
+   end Set_Title_Position;
+
+   Get_Title_Position_Bind : Runtime.Method_Cache;
+
+   function Get_Title_Position
+     (Self : Godot.FoldableContainer.FoldableContainer) return Godot.FoldableContainer.TitlePosition is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Title_Position_Bind, "FoldableContainer", "get_title_position", 3028840207,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.FoldableContainer.TitlePosition'Enum_Val (Result);
+   end Get_Title_Position;
+
+   Add_Title_Bar_Control_Bind : Runtime.Method_Cache;
+
+   procedure Add_Title_Bar_Control
+     (Self          : Godot.FoldableContainer.FoldableContainer;
+      Control_Value : Godot.Control.Control'Class) is
+      Control_Value_Argument : aliased constant System.Address := Godot.Handle (Control_Value);
+   begin
+      Runtime.Call (Add_Title_Bar_Control_Bind, "FoldableContainer", "add_title_bar_control", 1496901182,
+         Godot.Handle (Self), [Control_Value_Argument'Address], System.Null_Address);
+   end Add_Title_Bar_Control;
+
+   Get_Title_Bar_Control_Bind : Runtime.Method_Cache;
+
+   function Get_Title_Bar_Control
+     (Self  : Godot.FoldableContainer.FoldableContainer;
+      Index : Long_Long_Integer) return Godot.Control.Control'Class is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Get_Title_Bar_Control_Bind, "FoldableContainer", "get_title_bar_control", 1065994134,
+         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+      return Godot.Control.Control'Class (Runtime.Wrap (Result, Godot.Control.Control'Tag, Counted => False,
+         Owned => True));
+   end Get_Title_Bar_Control;
+
+   Get_Title_Bar_Control_Count_Bind : Runtime.Method_Cache;
+
+   function Get_Title_Bar_Control_Count (Self : Godot.FoldableContainer.FoldableContainer) return Integer is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Title_Bar_Control_Count_Bind, "FoldableContainer", "get_title_bar_control_count", 3905245786,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Integer (Result);
+   end Get_Title_Bar_Control_Count;
+
+   Remove_Title_Bar_Control_Bind : Runtime.Method_Cache;
+
+   procedure Remove_Title_Bar_Control
+     (Self          : Godot.FoldableContainer.FoldableContainer;
+      Control_Value : Godot.Control.Control'Class) is
+      Control_Value_Argument : aliased constant System.Address := Godot.Handle (Control_Value);
+   begin
+      Runtime.Call (Remove_Title_Bar_Control_Bind, "FoldableContainer", "remove_title_bar_control", 1496901182,
+         Godot.Handle (Self), [Control_Value_Argument'Address], System.Null_Address);
+   end Remove_Title_Bar_Control;
+
+   package body Extension is
+
+      package Conversions is new System.Address_To_Access_Conversions (Extended);
+      procedure Deallocate is new Ada.Unchecked_Deallocation (Extended, Conversions.Object_Pointer);
+
+      Class : Registry.Class_Access;
+
+      function New_Instance (Object : System.Address) return System.Address is
+         Instance : constant Conversions.Object_Pointer := new Extended;
+      begin
+         Godot.Wrapper (Instance.all).Handle := Object;
+         return Conversions.To_Address (Instance);
+      end New_Instance;
+
+      procedure Free_Instance (Instance : System.Address) is
+         Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
+      begin
+         Godot.Wrapper (Pointer.all).Handle := System.Null_Address;
+         Deallocate (Pointer);
+      end Free_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Get_Allowed_Size_Flags_Horizontal_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedInt32Array := Get_Allowed_Size_Flags_Horizontal;
+      procedure Get_Allowed_Size_Flags_Horizontal_Thunk
+        is new Godot.Virtuals.Container.Get_Allowed_Size_Flags_Horizontal
+          (Extended, Get_Allowed_Size_Flags_Horizontal_Callback);
+      Get_Allowed_Size_Flags_Vertical_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedInt32Array := Get_Allowed_Size_Flags_Vertical;
+      procedure Get_Allowed_Size_Flags_Vertical_Thunk
+        is new Godot.Virtuals.Container.Get_Allowed_Size_Flags_Vertical
+          (Extended, Get_Allowed_Size_Flags_Vertical_Callback);
+      Has_Point_Callback :
+        access function
+          (Self  : in out Extended;
+           Point : Godot.Vector2)
+          return Boolean := Has_Point;
+      procedure Has_Point_Thunk
+        is new Godot.Virtuals.Control.Has_Point
+          (Extended, Has_Point_Callback);
+      Structured_Text_Parser_Callback :
+        access function
+          (Self : in out Extended;
+           Args : Godot.GArray;
+           Text : Godot.GString)
+          return Godot.GArray := Structured_Text_Parser;
+      procedure Structured_Text_Parser_Thunk
+        is new Godot.Virtuals.Control.Structured_Text_Parser
+          (Extended, Structured_Text_Parser_Callback);
+      Get_Maximum_Size_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.Vector2 := Get_Maximum_Size;
+      procedure Get_Maximum_Size_Thunk
+        is new Godot.Virtuals.Control.Get_Maximum_Size
+          (Extended, Get_Maximum_Size_Callback);
+      Get_Minimum_Size_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.Vector2 := Get_Minimum_Size;
+      procedure Get_Minimum_Size_Thunk
+        is new Godot.Virtuals.Control.Get_Minimum_Size
+          (Extended, Get_Minimum_Size_Callback);
+      Get_Tooltip_Callback :
+        access function
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2)
+          return Godot.GString := Get_Tooltip;
+      procedure Get_Tooltip_Thunk
+        is new Godot.Virtuals.Control.Get_Tooltip
+          (Extended, Get_Tooltip_Callback);
+      Get_Tooltip_Auto_Translate_Mode_At_Callback :
+        access function
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2)
+          return Godot.Node.AutoTranslateMode := Get_Tooltip_Auto_Translate_Mode_At;
+      procedure Get_Tooltip_Auto_Translate_Mode_At_Thunk
+        is new Godot.Virtuals.Control.Get_Tooltip_Auto_Translate_Mode_At
+          (Extended, Get_Tooltip_Auto_Translate_Mode_At_Callback);
+      Get_Drag_Data_Callback :
+        access function
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2)
+          return Godot.Variant := Get_Drag_Data;
+      procedure Get_Drag_Data_Thunk
+        is new Godot.Virtuals.Control.Get_Drag_Data
+          (Extended, Get_Drag_Data_Callback);
+      Can_Drop_Data_Callback :
+        access function
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2;
+           Data        : Godot.Variant)
+          return Boolean := Can_Drop_Data;
+      procedure Can_Drop_Data_Thunk
+        is new Godot.Virtuals.Control.Can_Drop_Data
+          (Extended, Can_Drop_Data_Callback);
+      Drop_Data_Callback :
+        access procedure
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2;
+           Data        : Godot.Variant) := Drop_Data;
+      procedure Drop_Data_Thunk
+        is new Godot.Virtuals.Control.Drop_Data
+          (Extended, Drop_Data_Callback);
+      Make_Custom_Tooltip_Callback :
+        access function
+          (Self     : in out Extended;
+           For_Text : Godot.GString)
+          return Godot.Object.Object'Class := Make_Custom_Tooltip;
+      procedure Make_Custom_Tooltip_Thunk
+        is new Godot.Virtuals.Control.Make_Custom_Tooltip
+          (Extended, Make_Custom_Tooltip_Callback);
+      Get_Cursor_Shape_Callback :
+        access function
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2)
+          return Integer := Get_Cursor_Shape;
+      procedure Get_Cursor_Shape_Thunk
+        is new Godot.Virtuals.Control.Get_Cursor_Shape
+          (Extended, Get_Cursor_Shape_Callback);
+      Accessibility_Get_Contextual_Info_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.GString := Accessibility_Get_Contextual_Info;
+      procedure Accessibility_Get_Contextual_Info_Thunk
+        is new Godot.Virtuals.Control.Accessibility_Get_Contextual_Info
+          (Extended, Accessibility_Get_Contextual_Info_Callback);
+      Get_Accessibility_Container_Name_Callback :
+        access function
+          (Self       : in out Extended;
+           Node_Value : Godot.Node.Node'Class)
+          return Godot.GString := Get_Accessibility_Container_Name;
+      procedure Get_Accessibility_Container_Name_Thunk
+        is new Godot.Virtuals.Control.Get_Accessibility_Container_Name
+          (Extended, Get_Accessibility_Container_Name_Callback);
+      Gui_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Gui_Input;
+      procedure Gui_Input_Thunk
+        is new Godot.Virtuals.Control.Gui_Input
+          (Extended, Gui_Input_Callback);
+      Draw_Callback :
+        access procedure
+          (Self : in out Extended) := Draw;
+      procedure Draw_Thunk
+        is new Godot.Virtuals.CanvasItem.Draw
+          (Extended, Draw_Callback);
+      Process_Callback :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := Process;
+      procedure Process_Thunk
+        is new Godot.Virtuals.Node.Process
+          (Extended, Process_Callback);
+      Physics_Process_Callback :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := Physics_Process;
+      procedure Physics_Process_Thunk
+        is new Godot.Virtuals.Node.Physics_Process
+          (Extended, Physics_Process_Callback);
+      Enter_Tree_Callback :
+        access procedure
+          (Self : in out Extended) := Enter_Tree;
+      procedure Enter_Tree_Thunk
+        is new Godot.Virtuals.Node.Enter_Tree
+          (Extended, Enter_Tree_Callback);
+      Exit_Tree_Callback :
+        access procedure
+          (Self : in out Extended) := Exit_Tree;
+      procedure Exit_Tree_Thunk
+        is new Godot.Virtuals.Node.Exit_Tree
+          (Extended, Exit_Tree_Callback);
+      Ready_Callback :
+        access procedure
+          (Self : in out Extended) := Ready;
+      procedure Ready_Thunk
+        is new Godot.Virtuals.Node.Ready
+          (Extended, Ready_Callback);
+      Get_Configuration_Warnings_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := Get_Configuration_Warnings;
+      procedure Get_Configuration_Warnings_Thunk
+        is new Godot.Virtuals.Node.Get_Configuration_Warnings
+          (Extended, Get_Configuration_Warnings_Callback);
+      Get_Accessibility_Configuration_Warnings_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := Get_Accessibility_Configuration_Warnings;
+      procedure Get_Accessibility_Configuration_Warnings_Thunk
+        is new Godot.Virtuals.Node.Get_Accessibility_Configuration_Warnings
+          (Extended, Get_Accessibility_Configuration_Warnings_Callback);
+      Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Input;
+      procedure Input_Thunk
+        is new Godot.Virtuals.Node.Input
+          (Extended, Input_Callback);
+      Shortcut_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Shortcut_Input;
+      procedure Shortcut_Input_Thunk
+        is new Godot.Virtuals.Node.Shortcut_Input
+          (Extended, Shortcut_Input_Callback);
+      Unhandled_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Unhandled_Input;
+      procedure Unhandled_Input_Thunk
+        is new Godot.Virtuals.Node.Unhandled_Input
+          (Extended, Unhandled_Input_Callback);
+      Unhandled_Key_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Unhandled_Key_Input;
+      procedure Unhandled_Key_Input_Thunk
+        is new Godot.Virtuals.Node.Unhandled_Key_Input
+          (Extended, Unhandled_Key_Input_Callback);
+      Get_Focused_Accessibility_Element_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.RID := Get_Focused_Accessibility_Element;
+      procedure Get_Focused_Accessibility_Element_Thunk
+        is new Godot.Virtuals.Node.Get_Focused_Accessibility_Element
+          (Extended, Get_Focused_Accessibility_Element_Callback);
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Register is
+      begin
+         Class := Registry.New_Class (Name, "FoldableContainer", New_Instance'Unrestricted_Access,
+           Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Get_Allowed_Size_Flags_Horizontal /= null then
+            Registry.Add_Virtual (Class, "_get_allowed_size_flags_horizontal",
+              Get_Allowed_Size_Flags_Horizontal_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Allowed_Size_Flags_Vertical /= null then
+            Registry.Add_Virtual (Class, "_get_allowed_size_flags_vertical",
+              Get_Allowed_Size_Flags_Vertical_Thunk'Unrestricted_Access);
+         end if;
+         if Has_Point /= null then
+            Registry.Add_Virtual (Class, "_has_point", Has_Point_Thunk'Unrestricted_Access);
+         end if;
+         if Structured_Text_Parser /= null then
+            Registry.Add_Virtual (Class, "_structured_text_parser", Structured_Text_Parser_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Maximum_Size /= null then
+            Registry.Add_Virtual (Class, "_get_maximum_size", Get_Maximum_Size_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Minimum_Size /= null then
+            Registry.Add_Virtual (Class, "_get_minimum_size", Get_Minimum_Size_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Tooltip /= null then
+            Registry.Add_Virtual (Class, "_get_tooltip", Get_Tooltip_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Tooltip_Auto_Translate_Mode_At /= null then
+            Registry.Add_Virtual (Class, "_get_tooltip_auto_translate_mode_at",
+              Get_Tooltip_Auto_Translate_Mode_At_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Drag_Data /= null then
+            Registry.Add_Virtual (Class, "_get_drag_data", Get_Drag_Data_Thunk'Unrestricted_Access);
+         end if;
+         if Can_Drop_Data /= null then
+            Registry.Add_Virtual (Class, "_can_drop_data", Can_Drop_Data_Thunk'Unrestricted_Access);
+         end if;
+         if Drop_Data /= null then
+            Registry.Add_Virtual (Class, "_drop_data", Drop_Data_Thunk'Unrestricted_Access);
+         end if;
+         if Make_Custom_Tooltip /= null then
+            Registry.Add_Virtual (Class, "_make_custom_tooltip", Make_Custom_Tooltip_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Cursor_Shape /= null then
+            Registry.Add_Virtual (Class, "_get_cursor_shape", Get_Cursor_Shape_Thunk'Unrestricted_Access);
+         end if;
+         if Accessibility_Get_Contextual_Info /= null then
+            Registry.Add_Virtual (Class, "_accessibility_get_contextual_info",
+              Accessibility_Get_Contextual_Info_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Accessibility_Container_Name /= null then
+            Registry.Add_Virtual (Class, "_get_accessibility_container_name",
+              Get_Accessibility_Container_Name_Thunk'Unrestricted_Access);
+         end if;
+         if Gui_Input /= null then
+            Registry.Add_Virtual (Class, "_gui_input", Gui_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Draw /= null then
+            Registry.Add_Virtual (Class, "_draw", Draw_Thunk'Unrestricted_Access);
+         end if;
+         if Process /= null then
+            Registry.Add_Virtual (Class, "_process", Process_Thunk'Unrestricted_Access);
+         end if;
+         if Physics_Process /= null then
+            Registry.Add_Virtual (Class, "_physics_process", Physics_Process_Thunk'Unrestricted_Access);
+         end if;
+         if Enter_Tree /= null then
+            Registry.Add_Virtual (Class, "_enter_tree", Enter_Tree_Thunk'Unrestricted_Access);
+         end if;
+         if Exit_Tree /= null then
+            Registry.Add_Virtual (Class, "_exit_tree", Exit_Tree_Thunk'Unrestricted_Access);
+         end if;
+         if Ready /= null then
+            Registry.Add_Virtual (Class, "_ready", Ready_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Configuration_Warnings /= null then
+            Registry.Add_Virtual (Class, "_get_configuration_warnings",
+              Get_Configuration_Warnings_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Accessibility_Configuration_Warnings /= null then
+            Registry.Add_Virtual (Class, "_get_accessibility_configuration_warnings",
+              Get_Accessibility_Configuration_Warnings_Thunk'Unrestricted_Access);
+         end if;
+         if Input /= null then
+            Registry.Add_Virtual (Class, "_input", Input_Thunk'Unrestricted_Access);
+         end if;
+         if Shortcut_Input /= null then
+            Registry.Add_Virtual (Class, "_shortcut_input", Shortcut_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Unhandled_Input /= null then
+            Registry.Add_Virtual (Class, "_unhandled_input", Unhandled_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Unhandled_Key_Input /= null then
+            Registry.Add_Virtual (Class, "_unhandled_key_input", Unhandled_Key_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Focused_Accessibility_Element /= null then
+            Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
+              Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
+         end if;
+         Registry.Register (Class);
+      end Register;
+
+      function Get (Item : Godot.Wrapper'Class) return access Extended is
+        (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
+
+   end Extension;
+
+   procedure Register is
+   begin
+      Runtime.Register_Class ("FoldableContainer", Godot.FoldableContainer.FoldableContainer'Tag, Make'Access);
+   end Register;
+
+begin
+   Register;
+end Godot.FoldableContainer;

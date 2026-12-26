@@ -1,0 +1,134 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.CollisionObject3D;
+with Godot.Node;
+limited with Godot.Camera3D;
+limited with Godot.InputEvent;
+limited with Godot.KinematicCollision3D;
+limited with Godot.PhysicsServer3D;
+
+package Godot.PhysicsBody3D is
+
+   type PhysicsBody3D is new Godot.CollisionObject3D.CollisionObject3D with null record;
+
+   function Move_And_Collide
+     (Self                  : Godot.PhysicsBody3D.PhysicsBody3D;
+      Motion                : Godot.Vector3;
+      Test_Only             : Boolean := False;
+      Safe_Margin           : Float := 0.001;
+      Recovery_As_Collision : Boolean := False;
+      Max_Collisions        : Integer := 1) return Godot.KinematicCollision3D.KinematicCollision3D'Class;
+
+   function Test_Move
+     (Self                  : Godot.PhysicsBody3D.PhysicsBody3D;
+      From                  : Godot.Transform3D;
+      Motion                : Godot.Vector3;
+      Collision             : Godot.KinematicCollision3D.KinematicCollision3D'Class;
+      Safe_Margin           : Float := 0.001;
+      Recovery_As_Collision : Boolean := False;
+      Max_Collisions        : Integer := 1) return Boolean;
+
+   function Get_Gravity (Self : Godot.PhysicsBody3D.PhysicsBody3D) return Godot.Vector3;
+
+   procedure Set_Axis_Lock
+     (Self : Godot.PhysicsBody3D.PhysicsBody3D;
+      Axis : Godot.PhysicsServer3D.BodyAxis;
+      Lock : Boolean);
+
+   function Get_Axis_Lock
+     (Self : Godot.PhysicsBody3D.PhysicsBody3D;
+      Axis : Godot.PhysicsServer3D.BodyAxis) return Boolean;
+
+   function Get_Collision_Exceptions (Self : Godot.PhysicsBody3D.PhysicsBody3D) return Godot.GArray;
+
+   procedure Add_Collision_Exception_With
+     (Self       : Godot.PhysicsBody3D.PhysicsBody3D;
+      Body_Value : Godot.Node.Node'Class);
+
+   procedure Remove_Collision_Exception_With
+     (Self       : Godot.PhysicsBody3D.PhysicsBody3D;
+      Body_Value : Godot.Node.Node'Class);
+
+   --  Make Extended, an Ada type derived from PhysicsBody3D, a new Godot class named Name. Give the procedures
+   --  that override Godot's virtual methods (Ready => My_Ready'Access...); leave out the others. Instantiate at
+   --  library level, and call Register when your library initializes at the Scene level.
+   --  Runs_In_Editor: run the class's code in the editor too, as GDScript's @tool does.
+   generic
+      type Extended is new Godot.PhysicsBody3D.PhysicsBody3D with private;
+      Name : Standard.String;
+      Runs_In_Editor : Boolean := False;
+      Input_Event :
+        access procedure
+          (Self           : in out Extended;
+           Camera         : Godot.Camera3D.Camera3D'Class;
+           Event          : Godot.InputEvent.InputEvent'Class;
+           Event_Position : Godot.Vector3;
+           Normal         : Godot.Vector3;
+           Shape_Idx      : Integer) := null;
+      Mouse_Enter :
+        access procedure
+          (Self : in out Extended) := null;
+      Mouse_Exit :
+        access procedure
+          (Self : in out Extended) := null;
+      Process :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := null;
+      Physics_Process :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := null;
+      Enter_Tree :
+        access procedure
+          (Self : in out Extended) := null;
+      Exit_Tree :
+        access procedure
+          (Self : in out Extended) := null;
+      Ready :
+        access procedure
+          (Self : in out Extended) := null;
+      Get_Configuration_Warnings :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := null;
+      Get_Accessibility_Configuration_Warnings :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := null;
+      Input :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := null;
+      Shortcut_Input :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := null;
+      Unhandled_Input :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := null;
+      Unhandled_Key_Input :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := null;
+      Get_Focused_Accessibility_Element :
+        access function
+          (Self : in out Extended)
+          return Godot.RID := null;
+   package Extension is
+
+      procedure Register;
+
+      --  The Ada object of Item, or null if Item is not an instance of this class.
+      function Get (Item : Godot.Wrapper'Class) return access Extended;
+
+   end Extension;
+
+private
+
+   --  Tell the runtime about this class, as the package elaborates.
+   procedure Register;
+
+end Godot.PhysicsBody3D;

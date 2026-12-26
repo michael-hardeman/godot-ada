@@ -1,0 +1,532 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.InputEvent;
+with Godot.Runtime;
+with Godot.Virtuals;
+with Interfaces;
+with System;
+with Ada.Unchecked_Deallocation;
+with System.Address_To_Access_Conversions;
+with Godot.Registry;
+with Godot.Virtuals.CanvasItem;
+with Godot.Virtuals.Node;
+
+package body Godot.Node2D is
+
+   pragma Warnings (Off, "use clause for type*");
+   use type Interfaces.Integer_64;
+   use type Interfaces.Unsigned_8;
+   pragma Warnings (On, "use clause for type*");
+
+   function Make (Handle : System.Address; Counted : Boolean) return Godot.Wrapper'Class is
+   begin
+      return Result : Godot.Node2D.Node2D do
+         Godot.Wrapper (Result).Handle := Handle;
+         Godot.Wrapper (Result).Counted := Counted;
+      end return;
+   end Make;
+
+   function Create return Node2D'Class is
+   begin
+      return Node2D'Class (Runtime.Construct_Object ("Node2D", Node2D'Tag, Counted => False));
+   end Create;
+
+   Set_Position_Bind : Runtime.Method_Cache;
+
+   procedure Set_Position (Self : Godot.Node2D.Node2D; Position : Godot.Vector2) is
+      Position_Argument : aliased constant Godot.Vector2 := Position;
+   begin
+      Runtime.Call (Set_Position_Bind, "Node2D", "set_position", 743155724, Godot.Handle (Self),
+         [Position_Argument'Address], System.Null_Address);
+   end Set_Position;
+
+   Set_Rotation_Bind : Runtime.Method_Cache;
+
+   procedure Set_Rotation (Self : Godot.Node2D.Node2D; Radians : Float) is
+      Radians_Argument : aliased constant Long_Float := Long_Float (Radians);
+   begin
+      Runtime.Call (Set_Rotation_Bind, "Node2D", "set_rotation", 373806689, Godot.Handle (Self),
+         [Radians_Argument'Address], System.Null_Address);
+   end Set_Rotation;
+
+   Set_Rotation_Degrees_Bind : Runtime.Method_Cache;
+
+   procedure Set_Rotation_Degrees (Self : Godot.Node2D.Node2D; Degrees : Float) is
+      Degrees_Argument : aliased constant Long_Float := Long_Float (Degrees);
+   begin
+      Runtime.Call (Set_Rotation_Degrees_Bind, "Node2D", "set_rotation_degrees", 373806689, Godot.Handle (Self),
+         [Degrees_Argument'Address], System.Null_Address);
+   end Set_Rotation_Degrees;
+
+   Set_Skew_Bind : Runtime.Method_Cache;
+
+   procedure Set_Skew (Self : Godot.Node2D.Node2D; Radians : Float) is
+      Radians_Argument : aliased constant Long_Float := Long_Float (Radians);
+   begin
+      Runtime.Call (Set_Skew_Bind, "Node2D", "set_skew", 373806689, Godot.Handle (Self), [Radians_Argument'Address],
+         System.Null_Address);
+   end Set_Skew;
+
+   Set_Scale_Bind : Runtime.Method_Cache;
+
+   procedure Set_Scale (Self : Godot.Node2D.Node2D; Scale : Godot.Vector2) is
+      Scale_Argument : aliased constant Godot.Vector2 := Scale;
+   begin
+      Runtime.Call (Set_Scale_Bind, "Node2D", "set_scale", 743155724, Godot.Handle (Self), [Scale_Argument'Address],
+         System.Null_Address);
+   end Set_Scale;
+
+   Get_Position_Bind : Runtime.Method_Cache;
+
+   function Get_Position (Self : Godot.Node2D.Node2D) return Godot.Vector2 is
+      Result : aliased Godot.Vector2;
+   begin
+      Runtime.Call (Get_Position_Bind, "Node2D", "get_position", 3341600327, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result;
+   end Get_Position;
+
+   Get_Rotation_Bind : Runtime.Method_Cache;
+
+   function Get_Rotation (Self : Godot.Node2D.Node2D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Rotation_Bind, "Node2D", "get_rotation", 1740695150, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Rotation;
+
+   Get_Rotation_Degrees_Bind : Runtime.Method_Cache;
+
+   function Get_Rotation_Degrees (Self : Godot.Node2D.Node2D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Rotation_Degrees_Bind, "Node2D", "get_rotation_degrees", 1740695150, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Rotation_Degrees;
+
+   Get_Skew_Bind : Runtime.Method_Cache;
+
+   function Get_Skew (Self : Godot.Node2D.Node2D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Skew_Bind, "Node2D", "get_skew", 1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
+         Result'Address);
+      return Float (Result);
+   end Get_Skew;
+
+   Get_Scale_Bind : Runtime.Method_Cache;
+
+   function Get_Scale (Self : Godot.Node2D.Node2D) return Godot.Vector2 is
+      Result : aliased Godot.Vector2;
+   begin
+      Runtime.Call (Get_Scale_Bind, "Node2D", "get_scale", 3341600327, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
+         Result'Address);
+      return Result;
+   end Get_Scale;
+
+   Rotate_Bind : Runtime.Method_Cache;
+
+   procedure Rotate (Self : Godot.Node2D.Node2D; Radians : Float) is
+      Radians_Argument : aliased constant Long_Float := Long_Float (Radians);
+   begin
+      Runtime.Call (Rotate_Bind, "Node2D", "rotate", 373806689, Godot.Handle (Self), [Radians_Argument'Address],
+         System.Null_Address);
+   end Rotate;
+
+   Move_Local_X_Bind : Runtime.Method_Cache;
+
+   procedure Move_Local_X
+     (Self        : Godot.Node2D.Node2D;
+      Delta_Value : Float;
+      Scaled      : Boolean := False) is
+      Delta_Value_Argument : aliased constant Long_Float := Long_Float (Delta_Value);
+      Scaled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Scaled);
+   begin
+      Runtime.Call (Move_Local_X_Bind, "Node2D", "move_local_x", 2087892650, Godot.Handle (Self),
+         [Delta_Value_Argument'Address, Scaled_Argument'Address], System.Null_Address);
+   end Move_Local_X;
+
+   Move_Local_Y_Bind : Runtime.Method_Cache;
+
+   procedure Move_Local_Y
+     (Self        : Godot.Node2D.Node2D;
+      Delta_Value : Float;
+      Scaled      : Boolean := False) is
+      Delta_Value_Argument : aliased constant Long_Float := Long_Float (Delta_Value);
+      Scaled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Scaled);
+   begin
+      Runtime.Call (Move_Local_Y_Bind, "Node2D", "move_local_y", 2087892650, Godot.Handle (Self),
+         [Delta_Value_Argument'Address, Scaled_Argument'Address], System.Null_Address);
+   end Move_Local_Y;
+
+   Translate_Bind : Runtime.Method_Cache;
+
+   procedure Translate (Self : Godot.Node2D.Node2D; Offset : Godot.Vector2) is
+      Offset_Argument : aliased constant Godot.Vector2 := Offset;
+   begin
+      Runtime.Call (Translate_Bind, "Node2D", "translate", 743155724, Godot.Handle (Self), [Offset_Argument'Address],
+         System.Null_Address);
+   end Translate;
+
+   Global_Translate_Bind : Runtime.Method_Cache;
+
+   procedure Global_Translate (Self : Godot.Node2D.Node2D; Offset : Godot.Vector2) is
+      Offset_Argument : aliased constant Godot.Vector2 := Offset;
+   begin
+      Runtime.Call (Global_Translate_Bind, "Node2D", "global_translate", 743155724, Godot.Handle (Self),
+         [Offset_Argument'Address], System.Null_Address);
+   end Global_Translate;
+
+   Apply_Scale_Bind : Runtime.Method_Cache;
+
+   procedure Apply_Scale (Self : Godot.Node2D.Node2D; Ratio : Godot.Vector2) is
+      Ratio_Argument : aliased constant Godot.Vector2 := Ratio;
+   begin
+      Runtime.Call (Apply_Scale_Bind, "Node2D", "apply_scale", 743155724, Godot.Handle (Self),
+         [Ratio_Argument'Address], System.Null_Address);
+   end Apply_Scale;
+
+   Set_Global_Position_Bind : Runtime.Method_Cache;
+
+   procedure Set_Global_Position (Self : Godot.Node2D.Node2D; Position : Godot.Vector2) is
+      Position_Argument : aliased constant Godot.Vector2 := Position;
+   begin
+      Runtime.Call (Set_Global_Position_Bind, "Node2D", "set_global_position", 743155724, Godot.Handle (Self),
+         [Position_Argument'Address], System.Null_Address);
+   end Set_Global_Position;
+
+   Get_Global_Position_Bind : Runtime.Method_Cache;
+
+   function Get_Global_Position (Self : Godot.Node2D.Node2D) return Godot.Vector2 is
+      Result : aliased Godot.Vector2;
+   begin
+      Runtime.Call (Get_Global_Position_Bind, "Node2D", "get_global_position", 3341600327, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result;
+   end Get_Global_Position;
+
+   Set_Global_Rotation_Bind : Runtime.Method_Cache;
+
+   procedure Set_Global_Rotation (Self : Godot.Node2D.Node2D; Radians : Float) is
+      Radians_Argument : aliased constant Long_Float := Long_Float (Radians);
+   begin
+      Runtime.Call (Set_Global_Rotation_Bind, "Node2D", "set_global_rotation", 373806689, Godot.Handle (Self),
+         [Radians_Argument'Address], System.Null_Address);
+   end Set_Global_Rotation;
+
+   Set_Global_Rotation_Degrees_Bind : Runtime.Method_Cache;
+
+   procedure Set_Global_Rotation_Degrees (Self : Godot.Node2D.Node2D; Degrees : Float) is
+      Degrees_Argument : aliased constant Long_Float := Long_Float (Degrees);
+   begin
+      Runtime.Call (Set_Global_Rotation_Degrees_Bind, "Node2D", "set_global_rotation_degrees", 373806689,
+         Godot.Handle (Self), [Degrees_Argument'Address], System.Null_Address);
+   end Set_Global_Rotation_Degrees;
+
+   Get_Global_Rotation_Bind : Runtime.Method_Cache;
+
+   function Get_Global_Rotation (Self : Godot.Node2D.Node2D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Global_Rotation_Bind, "Node2D", "get_global_rotation", 1740695150, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Global_Rotation;
+
+   Get_Global_Rotation_Degrees_Bind : Runtime.Method_Cache;
+
+   function Get_Global_Rotation_Degrees (Self : Godot.Node2D.Node2D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Global_Rotation_Degrees_Bind, "Node2D", "get_global_rotation_degrees", 1740695150,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Global_Rotation_Degrees;
+
+   Set_Global_Skew_Bind : Runtime.Method_Cache;
+
+   procedure Set_Global_Skew (Self : Godot.Node2D.Node2D; Radians : Float) is
+      Radians_Argument : aliased constant Long_Float := Long_Float (Radians);
+   begin
+      Runtime.Call (Set_Global_Skew_Bind, "Node2D", "set_global_skew", 373806689, Godot.Handle (Self),
+         [Radians_Argument'Address], System.Null_Address);
+   end Set_Global_Skew;
+
+   Get_Global_Skew_Bind : Runtime.Method_Cache;
+
+   function Get_Global_Skew (Self : Godot.Node2D.Node2D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Global_Skew_Bind, "Node2D", "get_global_skew", 1740695150, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Global_Skew;
+
+   Set_Global_Scale_Bind : Runtime.Method_Cache;
+
+   procedure Set_Global_Scale (Self : Godot.Node2D.Node2D; Scale : Godot.Vector2) is
+      Scale_Argument : aliased constant Godot.Vector2 := Scale;
+   begin
+      Runtime.Call (Set_Global_Scale_Bind, "Node2D", "set_global_scale", 743155724, Godot.Handle (Self),
+         [Scale_Argument'Address], System.Null_Address);
+   end Set_Global_Scale;
+
+   Get_Global_Scale_Bind : Runtime.Method_Cache;
+
+   function Get_Global_Scale (Self : Godot.Node2D.Node2D) return Godot.Vector2 is
+      Result : aliased Godot.Vector2;
+   begin
+      Runtime.Call (Get_Global_Scale_Bind, "Node2D", "get_global_scale", 3341600327, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result;
+   end Get_Global_Scale;
+
+   Set_Transform_Bind : Runtime.Method_Cache;
+
+   procedure Set_Transform (Self : Godot.Node2D.Node2D; Xform : Godot.Transform2D) is
+      Xform_Argument : aliased constant Godot.Transform2D := Xform;
+   begin
+      Runtime.Call (Set_Transform_Bind, "Node2D", "set_transform", 2761652528, Godot.Handle (Self),
+         [Xform_Argument'Address], System.Null_Address);
+   end Set_Transform;
+
+   Set_Global_Transform_Bind : Runtime.Method_Cache;
+
+   procedure Set_Global_Transform (Self : Godot.Node2D.Node2D; Xform : Godot.Transform2D) is
+      Xform_Argument : aliased constant Godot.Transform2D := Xform;
+   begin
+      Runtime.Call (Set_Global_Transform_Bind, "Node2D", "set_global_transform", 2761652528, Godot.Handle (Self),
+         [Xform_Argument'Address], System.Null_Address);
+   end Set_Global_Transform;
+
+   Look_At_Bind : Runtime.Method_Cache;
+
+   procedure Look_At (Self : Godot.Node2D.Node2D; Point : Godot.Vector2) is
+      Point_Argument : aliased constant Godot.Vector2 := Point;
+   begin
+      Runtime.Call (Look_At_Bind, "Node2D", "look_at", 743155724, Godot.Handle (Self), [Point_Argument'Address],
+         System.Null_Address);
+   end Look_At;
+
+   Get_Angle_To_Bind : Runtime.Method_Cache;
+
+   function Get_Angle_To (Self : Godot.Node2D.Node2D; Point : Godot.Vector2) return Float is
+      Point_Argument : aliased constant Godot.Vector2 := Point;
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Angle_To_Bind, "Node2D", "get_angle_to", 2276447920, Godot.Handle (Self),
+         [Point_Argument'Address], Result'Address);
+      return Float (Result);
+   end Get_Angle_To;
+
+   To_Local_Bind : Runtime.Method_Cache;
+
+   function To_Local (Self : Godot.Node2D.Node2D; Global_Point : Godot.Vector2) return Godot.Vector2 is
+      Global_Point_Argument : aliased constant Godot.Vector2 := Global_Point;
+      Result : aliased Godot.Vector2;
+   begin
+      Runtime.Call (To_Local_Bind, "Node2D", "to_local", 2656412154, Godot.Handle (Self),
+         [Global_Point_Argument'Address], Result'Address);
+      return Result;
+   end To_Local;
+
+   To_Global_Bind : Runtime.Method_Cache;
+
+   function To_Global (Self : Godot.Node2D.Node2D; Local_Point : Godot.Vector2) return Godot.Vector2 is
+      Local_Point_Argument : aliased constant Godot.Vector2 := Local_Point;
+      Result : aliased Godot.Vector2;
+   begin
+      Runtime.Call (To_Global_Bind, "Node2D", "to_global", 2656412154, Godot.Handle (Self),
+         [Local_Point_Argument'Address], Result'Address);
+      return Result;
+   end To_Global;
+
+   Get_Relative_Transform_To_Parent_Bind : Runtime.Method_Cache;
+
+   function Get_Relative_Transform_To_Parent
+     (Self   : Godot.Node2D.Node2D;
+      Parent : Godot.Node.Node'Class) return Godot.Transform2D is
+      Parent_Argument : aliased constant System.Address := Godot.Handle (Parent);
+      Result : aliased Godot.Transform2D;
+   begin
+      Runtime.Call (Get_Relative_Transform_To_Parent_Bind, "Node2D", "get_relative_transform_to_parent", 904556875,
+         Godot.Handle (Self), [Parent_Argument'Address], Result'Address);
+      return Result;
+   end Get_Relative_Transform_To_Parent;
+
+   package body Extension is
+
+      package Conversions is new System.Address_To_Access_Conversions (Extended);
+      procedure Deallocate is new Ada.Unchecked_Deallocation (Extended, Conversions.Object_Pointer);
+
+      Class : Registry.Class_Access;
+
+      function New_Instance (Object : System.Address) return System.Address is
+         Instance : constant Conversions.Object_Pointer := new Extended;
+      begin
+         Godot.Wrapper (Instance.all).Handle := Object;
+         return Conversions.To_Address (Instance);
+      end New_Instance;
+
+      procedure Free_Instance (Instance : System.Address) is
+         Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
+      begin
+         Godot.Wrapper (Pointer.all).Handle := System.Null_Address;
+         Deallocate (Pointer);
+      end Free_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Draw_Callback :
+        access procedure
+          (Self : in out Extended) := Draw;
+      procedure Draw_Thunk
+        is new Godot.Virtuals.CanvasItem.Draw
+          (Extended, Draw_Callback);
+      Process_Callback :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := Process;
+      procedure Process_Thunk
+        is new Godot.Virtuals.Node.Process
+          (Extended, Process_Callback);
+      Physics_Process_Callback :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := Physics_Process;
+      procedure Physics_Process_Thunk
+        is new Godot.Virtuals.Node.Physics_Process
+          (Extended, Physics_Process_Callback);
+      Enter_Tree_Callback :
+        access procedure
+          (Self : in out Extended) := Enter_Tree;
+      procedure Enter_Tree_Thunk
+        is new Godot.Virtuals.Node.Enter_Tree
+          (Extended, Enter_Tree_Callback);
+      Exit_Tree_Callback :
+        access procedure
+          (Self : in out Extended) := Exit_Tree;
+      procedure Exit_Tree_Thunk
+        is new Godot.Virtuals.Node.Exit_Tree
+          (Extended, Exit_Tree_Callback);
+      Ready_Callback :
+        access procedure
+          (Self : in out Extended) := Ready;
+      procedure Ready_Thunk
+        is new Godot.Virtuals.Node.Ready
+          (Extended, Ready_Callback);
+      Get_Configuration_Warnings_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := Get_Configuration_Warnings;
+      procedure Get_Configuration_Warnings_Thunk
+        is new Godot.Virtuals.Node.Get_Configuration_Warnings
+          (Extended, Get_Configuration_Warnings_Callback);
+      Get_Accessibility_Configuration_Warnings_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := Get_Accessibility_Configuration_Warnings;
+      procedure Get_Accessibility_Configuration_Warnings_Thunk
+        is new Godot.Virtuals.Node.Get_Accessibility_Configuration_Warnings
+          (Extended, Get_Accessibility_Configuration_Warnings_Callback);
+      Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Input;
+      procedure Input_Thunk
+        is new Godot.Virtuals.Node.Input
+          (Extended, Input_Callback);
+      Shortcut_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Shortcut_Input;
+      procedure Shortcut_Input_Thunk
+        is new Godot.Virtuals.Node.Shortcut_Input
+          (Extended, Shortcut_Input_Callback);
+      Unhandled_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Unhandled_Input;
+      procedure Unhandled_Input_Thunk
+        is new Godot.Virtuals.Node.Unhandled_Input
+          (Extended, Unhandled_Input_Callback);
+      Unhandled_Key_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Unhandled_Key_Input;
+      procedure Unhandled_Key_Input_Thunk
+        is new Godot.Virtuals.Node.Unhandled_Key_Input
+          (Extended, Unhandled_Key_Input_Callback);
+      Get_Focused_Accessibility_Element_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.RID := Get_Focused_Accessibility_Element;
+      procedure Get_Focused_Accessibility_Element_Thunk
+        is new Godot.Virtuals.Node.Get_Focused_Accessibility_Element
+          (Extended, Get_Focused_Accessibility_Element_Callback);
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Register is
+      begin
+         Class := Registry.New_Class (Name, "Node2D", New_Instance'Unrestricted_Access,
+           Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Draw /= null then
+            Registry.Add_Virtual (Class, "_draw", Draw_Thunk'Unrestricted_Access);
+         end if;
+         if Process /= null then
+            Registry.Add_Virtual (Class, "_process", Process_Thunk'Unrestricted_Access);
+         end if;
+         if Physics_Process /= null then
+            Registry.Add_Virtual (Class, "_physics_process", Physics_Process_Thunk'Unrestricted_Access);
+         end if;
+         if Enter_Tree /= null then
+            Registry.Add_Virtual (Class, "_enter_tree", Enter_Tree_Thunk'Unrestricted_Access);
+         end if;
+         if Exit_Tree /= null then
+            Registry.Add_Virtual (Class, "_exit_tree", Exit_Tree_Thunk'Unrestricted_Access);
+         end if;
+         if Ready /= null then
+            Registry.Add_Virtual (Class, "_ready", Ready_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Configuration_Warnings /= null then
+            Registry.Add_Virtual (Class, "_get_configuration_warnings",
+              Get_Configuration_Warnings_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Accessibility_Configuration_Warnings /= null then
+            Registry.Add_Virtual (Class, "_get_accessibility_configuration_warnings",
+              Get_Accessibility_Configuration_Warnings_Thunk'Unrestricted_Access);
+         end if;
+         if Input /= null then
+            Registry.Add_Virtual (Class, "_input", Input_Thunk'Unrestricted_Access);
+         end if;
+         if Shortcut_Input /= null then
+            Registry.Add_Virtual (Class, "_shortcut_input", Shortcut_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Unhandled_Input /= null then
+            Registry.Add_Virtual (Class, "_unhandled_input", Unhandled_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Unhandled_Key_Input /= null then
+            Registry.Add_Virtual (Class, "_unhandled_key_input", Unhandled_Key_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Focused_Accessibility_Element /= null then
+            Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
+              Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
+         end if;
+         Registry.Register (Class);
+      end Register;
+
+      function Get (Item : Godot.Wrapper'Class) return access Extended is
+        (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
+
+   end Extension;
+
+   procedure Register is
+   begin
+      Runtime.Register_Class ("Node2D", Godot.Node2D.Node2D'Tag, Make'Access);
+   end Register;
+
+begin
+   Register;
+end Godot.Node2D;

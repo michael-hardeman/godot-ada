@@ -1,0 +1,317 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.Runtime;
+with System;
+with Ada.Unchecked_Deallocation;
+with System.Address_To_Access_Conversions;
+with Godot.Registry;
+
+package body Godot.CharFXTransform is
+
+   pragma Warnings (Off, "use clause for type*");
+   use type Interfaces.Integer_64;
+   use type Interfaces.Unsigned_8;
+   pragma Warnings (On, "use clause for type*");
+
+   function Make (Handle : System.Address; Counted : Boolean) return Godot.Wrapper'Class is
+   begin
+      return Result : Godot.CharFXTransform.CharFXTransform do
+         Godot.Wrapper (Result).Handle := Handle;
+         Godot.Wrapper (Result).Counted := Counted;
+      end return;
+   end Make;
+
+   function Create return CharFXTransform'Class is
+   begin
+      return CharFXTransform'Class (Runtime.Construct_Object ("CharFXTransform", CharFXTransform'Tag, Counted => True));
+   end Create;
+
+   Get_Transform_Bind : Runtime.Method_Cache;
+
+   function Get_Transform (Self : Godot.CharFXTransform.CharFXTransform) return Godot.Transform2D is
+      Result : aliased Godot.Transform2D;
+   begin
+      Runtime.Call (Get_Transform_Bind, "CharFXTransform", "get_transform", 3761352769, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result;
+   end Get_Transform;
+
+   Set_Transform_Bind : Runtime.Method_Cache;
+
+   procedure Set_Transform (Self : Godot.CharFXTransform.CharFXTransform; Transform : Godot.Transform2D) is
+      Transform_Argument : aliased constant Godot.Transform2D := Transform;
+   begin
+      Runtime.Call (Set_Transform_Bind, "CharFXTransform", "set_transform", 2761652528, Godot.Handle (Self),
+         [Transform_Argument'Address], System.Null_Address);
+   end Set_Transform;
+
+   Get_Range_Bind : Runtime.Method_Cache;
+
+   function Get_Range (Self : Godot.CharFXTransform.CharFXTransform) return Godot.Vector2i is
+      Result : aliased Godot.Vector2i;
+   begin
+      Runtime.Call (Get_Range_Bind, "CharFXTransform", "get_range", 2741790807, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result;
+   end Get_Range;
+
+   Set_Range_Bind : Runtime.Method_Cache;
+
+   procedure Set_Range (Self : Godot.CharFXTransform.CharFXTransform; Range_Value : Godot.Vector2i) is
+      Range_Value_Argument : aliased constant Godot.Vector2i := Range_Value;
+   begin
+      Runtime.Call (Set_Range_Bind, "CharFXTransform", "set_range", 1130785943, Godot.Handle (Self),
+         [Range_Value_Argument'Address], System.Null_Address);
+   end Set_Range;
+
+   Get_Elapsed_Time_Bind : Runtime.Method_Cache;
+
+   function Get_Elapsed_Time (Self : Godot.CharFXTransform.CharFXTransform) return Long_Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Elapsed_Time_Bind, "CharFXTransform", "get_elapsed_time", 191475506, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result;
+   end Get_Elapsed_Time;
+
+   Set_Elapsed_Time_Bind : Runtime.Method_Cache;
+
+   procedure Set_Elapsed_Time (Self : Godot.CharFXTransform.CharFXTransform; Time : Long_Float) is
+      Time_Argument : aliased constant Long_Float := Time;
+   begin
+      Runtime.Call (Set_Elapsed_Time_Bind, "CharFXTransform", "set_elapsed_time", 373806689, Godot.Handle (Self),
+         [Time_Argument'Address], System.Null_Address);
+   end Set_Elapsed_Time;
+
+   Is_Visible_Bind : Runtime.Method_Cache;
+
+   function Is_Visible (Self : Godot.CharFXTransform.CharFXTransform) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Visible_Bind, "CharFXTransform", "is_visible", 2240911060, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Is_Visible;
+
+   Set_Visibility_Bind : Runtime.Method_Cache;
+
+   procedure Set_Visibility (Self : Godot.CharFXTransform.CharFXTransform; Visibility : Boolean) is
+      Visibility_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Visibility);
+   begin
+      Runtime.Call (Set_Visibility_Bind, "CharFXTransform", "set_visibility", 2586408642, Godot.Handle (Self),
+         [Visibility_Argument'Address], System.Null_Address);
+   end Set_Visibility;
+
+   Is_Outline_Bind : Runtime.Method_Cache;
+
+   function Is_Outline (Self : Godot.CharFXTransform.CharFXTransform) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Outline_Bind, "CharFXTransform", "is_outline", 2240911060, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Is_Outline;
+
+   Set_Outline_Bind : Runtime.Method_Cache;
+
+   procedure Set_Outline (Self : Godot.CharFXTransform.CharFXTransform; Outline : Boolean) is
+      Outline_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Outline);
+   begin
+      Runtime.Call (Set_Outline_Bind, "CharFXTransform", "set_outline", 2586408642, Godot.Handle (Self),
+         [Outline_Argument'Address], System.Null_Address);
+   end Set_Outline;
+
+   Get_Offset_Bind : Runtime.Method_Cache;
+
+   function Get_Offset (Self : Godot.CharFXTransform.CharFXTransform) return Godot.Vector2 is
+      Result : aliased Godot.Vector2;
+   begin
+      Runtime.Call (Get_Offset_Bind, "CharFXTransform", "get_offset", 1497962370, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result;
+   end Get_Offset;
+
+   Set_Offset_Bind : Runtime.Method_Cache;
+
+   procedure Set_Offset (Self : Godot.CharFXTransform.CharFXTransform; Offset : Godot.Vector2) is
+      Offset_Argument : aliased constant Godot.Vector2 := Offset;
+   begin
+      Runtime.Call (Set_Offset_Bind, "CharFXTransform", "set_offset", 743155724, Godot.Handle (Self),
+         [Offset_Argument'Address], System.Null_Address);
+   end Set_Offset;
+
+   Get_Color_Bind : Runtime.Method_Cache;
+
+   function Get_Color (Self : Godot.CharFXTransform.CharFXTransform) return Godot.Color is
+      Result : aliased Godot.Color;
+   begin
+      Runtime.Call (Get_Color_Bind, "CharFXTransform", "get_color", 3200896285, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result;
+   end Get_Color;
+
+   Set_Color_Bind : Runtime.Method_Cache;
+
+   procedure Set_Color (Self : Godot.CharFXTransform.CharFXTransform; Color_Value : Godot.Color) is
+      Color_Value_Argument : aliased constant Godot.Color := Color_Value;
+   begin
+      Runtime.Call (Set_Color_Bind, "CharFXTransform", "set_color", 2920490490, Godot.Handle (Self),
+         [Color_Value_Argument'Address], System.Null_Address);
+   end Set_Color;
+
+   Get_Environment_Bind : Runtime.Method_Cache;
+
+   function Get_Environment (Self : Godot.CharFXTransform.CharFXTransform) return Godot.Dictionary is
+      Result : aliased Godot.Dictionary;
+   begin
+      Runtime.Call (Get_Environment_Bind, "CharFXTransform", "get_environment", 2382534195, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      return Result;
+   end Get_Environment;
+
+   Set_Environment_Bind : Runtime.Method_Cache;
+
+   procedure Set_Environment (Self : Godot.CharFXTransform.CharFXTransform; Environment : Godot.Dictionary) is
+   begin
+      Runtime.Call (Set_Environment_Bind, "CharFXTransform", "set_environment", 4155329257, Godot.Handle (Self),
+         [Environment.Value.Native'Address], System.Null_Address);
+   end Set_Environment;
+
+   Get_Glyph_Index_Bind : Runtime.Method_Cache;
+
+   function Get_Glyph_Index (Self : Godot.CharFXTransform.CharFXTransform) return Interfaces.Unsigned_32 is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Glyph_Index_Bind, "CharFXTransform", "get_glyph_index", 3905245786, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Interfaces.Unsigned_32 (Result);
+   end Get_Glyph_Index;
+
+   Set_Glyph_Index_Bind : Runtime.Method_Cache;
+
+   procedure Set_Glyph_Index (Self : Godot.CharFXTransform.CharFXTransform; Glyph_Index : Interfaces.Unsigned_32) is
+      Glyph_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Glyph_Index);
+   begin
+      Runtime.Call (Set_Glyph_Index_Bind, "CharFXTransform", "set_glyph_index", 1286410249, Godot.Handle (Self),
+         [Glyph_Index_Argument'Address], System.Null_Address);
+   end Set_Glyph_Index;
+
+   Get_Relative_Index_Bind : Runtime.Method_Cache;
+
+   function Get_Relative_Index (Self : Godot.CharFXTransform.CharFXTransform) return Integer is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Relative_Index_Bind, "CharFXTransform", "get_relative_index", 3905245786, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Integer (Result);
+   end Get_Relative_Index;
+
+   Set_Relative_Index_Bind : Runtime.Method_Cache;
+
+   procedure Set_Relative_Index (Self : Godot.CharFXTransform.CharFXTransform; Relative_Index : Integer) is
+      Relative_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Relative_Index);
+   begin
+      Runtime.Call (Set_Relative_Index_Bind, "CharFXTransform", "set_relative_index", 1286410249, Godot.Handle (Self),
+         [Relative_Index_Argument'Address], System.Null_Address);
+   end Set_Relative_Index;
+
+   Get_Glyph_Count_Bind : Runtime.Method_Cache;
+
+   function Get_Glyph_Count (Self : Godot.CharFXTransform.CharFXTransform) return Interfaces.Unsigned_8 is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Glyph_Count_Bind, "CharFXTransform", "get_glyph_count", 3905245786, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Interfaces.Unsigned_8 (Result);
+   end Get_Glyph_Count;
+
+   Set_Glyph_Count_Bind : Runtime.Method_Cache;
+
+   procedure Set_Glyph_Count (Self : Godot.CharFXTransform.CharFXTransform; Glyph_Count : Interfaces.Unsigned_8) is
+      Glyph_Count_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Glyph_Count);
+   begin
+      Runtime.Call (Set_Glyph_Count_Bind, "CharFXTransform", "set_glyph_count", 1286410249, Godot.Handle (Self),
+         [Glyph_Count_Argument'Address], System.Null_Address);
+   end Set_Glyph_Count;
+
+   Get_Glyph_Flags_Bind : Runtime.Method_Cache;
+
+   function Get_Glyph_Flags (Self : Godot.CharFXTransform.CharFXTransform) return Interfaces.Unsigned_16 is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Glyph_Flags_Bind, "CharFXTransform", "get_glyph_flags", 3905245786, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Interfaces.Unsigned_16 (Result);
+   end Get_Glyph_Flags;
+
+   Set_Glyph_Flags_Bind : Runtime.Method_Cache;
+
+   procedure Set_Glyph_Flags (Self : Godot.CharFXTransform.CharFXTransform; Glyph_Flags : Interfaces.Unsigned_16) is
+      Glyph_Flags_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Glyph_Flags);
+   begin
+      Runtime.Call (Set_Glyph_Flags_Bind, "CharFXTransform", "set_glyph_flags", 1286410249, Godot.Handle (Self),
+         [Glyph_Flags_Argument'Address], System.Null_Address);
+   end Set_Glyph_Flags;
+
+   Get_Font_Bind : Runtime.Method_Cache;
+
+   function Get_Font (Self : Godot.CharFXTransform.CharFXTransform) return Godot.RID is
+      Result : aliased Godot.RID;
+   begin
+      Runtime.Call (Get_Font_Bind, "CharFXTransform", "get_font", 2944877500, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result;
+   end Get_Font;
+
+   Set_Font_Bind : Runtime.Method_Cache;
+
+   procedure Set_Font (Self : Godot.CharFXTransform.CharFXTransform; Font : Godot.RID) is
+      Font_Argument : aliased constant Godot.RID := Font;
+   begin
+      Runtime.Call (Set_Font_Bind, "CharFXTransform", "set_font", 2722037293, Godot.Handle (Self),
+         [Font_Argument'Address], System.Null_Address);
+   end Set_Font;
+
+   package body Extension is
+
+      package Conversions is new System.Address_To_Access_Conversions (Extended);
+      procedure Deallocate is new Ada.Unchecked_Deallocation (Extended, Conversions.Object_Pointer);
+
+      Class : Registry.Class_Access;
+
+      function New_Instance (Object : System.Address) return System.Address is
+         Instance : constant Conversions.Object_Pointer := new Extended;
+      begin
+         Godot.Wrapper (Instance.all).Handle := Object;
+         return Conversions.To_Address (Instance);
+      end New_Instance;
+
+      procedure Free_Instance (Instance : System.Address) is
+         Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
+      begin
+         Godot.Wrapper (Pointer.all).Handle := System.Null_Address;
+         Deallocate (Pointer);
+      end Free_Instance;
+
+
+      procedure Register is
+      begin
+         Class := Registry.New_Class (Name, "CharFXTransform", New_Instance'Unrestricted_Access,
+           Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         Registry.Register (Class);
+      end Register;
+
+      function Get (Item : Godot.Wrapper'Class) return access Extended is
+        (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
+
+   end Extension;
+
+   procedure Register is
+   begin
+      Runtime.Register_Class ("CharFXTransform", Godot.CharFXTransform.CharFXTransform'Tag, Make'Access);
+   end Register;
+
+begin
+   Register;
+end Godot.CharFXTransform;

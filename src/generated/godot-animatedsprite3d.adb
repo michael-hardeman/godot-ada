@@ -1,0 +1,397 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.InputEvent;
+with Godot.Runtime;
+with Godot.SpriteFrames;
+with Godot.Virtuals;
+with Interfaces;
+with System;
+with Ada.Unchecked_Deallocation;
+with System.Address_To_Access_Conversions;
+with Godot.Registry;
+with Godot.Virtuals.Node;
+with Godot.Virtuals.VisualInstance3D;
+
+package body Godot.AnimatedSprite3D is
+
+   pragma Warnings (Off, "use clause for type*");
+   use type Interfaces.Integer_64;
+   use type Interfaces.Unsigned_8;
+   pragma Warnings (On, "use clause for type*");
+
+   function Make (Handle : System.Address; Counted : Boolean) return Godot.Wrapper'Class is
+   begin
+      return Result : Godot.AnimatedSprite3D.AnimatedSprite3D do
+         Godot.Wrapper (Result).Handle := Handle;
+         Godot.Wrapper (Result).Counted := Counted;
+      end return;
+   end Make;
+
+   function Create return AnimatedSprite3D'Class is
+   begin
+      return AnimatedSprite3D'Class (Runtime.Construct_Object ("AnimatedSprite3D", AnimatedSprite3D'Tag,
+        Counted => False));
+   end Create;
+
+   Set_Sprite_Frames_Bind : Runtime.Method_Cache;
+
+   procedure Set_Sprite_Frames
+     (Self          : Godot.AnimatedSprite3D.AnimatedSprite3D;
+      Sprite_Frames : Godot.SpriteFrames.SpriteFrames'Class) is
+      Sprite_Frames_Argument : aliased constant System.Address := Godot.Handle (Sprite_Frames);
+   begin
+      Runtime.Call (Set_Sprite_Frames_Bind, "AnimatedSprite3D", "set_sprite_frames", 905781144, Godot.Handle (Self),
+         [Sprite_Frames_Argument'Address], System.Null_Address);
+   end Set_Sprite_Frames;
+
+   Get_Sprite_Frames_Bind : Runtime.Method_Cache;
+
+   function Get_Sprite_Frames
+     (Self : Godot.AnimatedSprite3D.AnimatedSprite3D) return Godot.SpriteFrames.SpriteFrames'Class is
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Get_Sprite_Frames_Bind, "AnimatedSprite3D", "get_sprite_frames", 3804851214, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.SpriteFrames.SpriteFrames'Class (Runtime.Wrap (Result, Godot.SpriteFrames.SpriteFrames'Tag,
+         Counted => True, Owned => True));
+   end Get_Sprite_Frames;
+
+   Set_Animation_Bind : Runtime.Method_Cache;
+
+   procedure Set_Animation (Self : Godot.AnimatedSprite3D.AnimatedSprite3D; Name : Godot.StringName) is
+   begin
+      Runtime.Call (Set_Animation_Bind, "AnimatedSprite3D", "set_animation", 3304788590, Godot.Handle (Self),
+         [Name.Value.Native'Address], System.Null_Address);
+   end Set_Animation;
+
+   Get_Animation_Bind : Runtime.Method_Cache;
+
+   function Get_Animation (Self : Godot.AnimatedSprite3D.AnimatedSprite3D) return Godot.StringName is
+      Result : aliased Godot.StringName;
+   begin
+      Runtime.Call (Get_Animation_Bind, "AnimatedSprite3D", "get_animation", 2002593661, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      return Result;
+   end Get_Animation;
+
+   Set_Autoplay_Bind : Runtime.Method_Cache;
+
+   procedure Set_Autoplay (Self : Godot.AnimatedSprite3D.AnimatedSprite3D; Name : Godot.GString) is
+   begin
+      Runtime.Call (Set_Autoplay_Bind, "AnimatedSprite3D", "set_autoplay", 83702148, Godot.Handle (Self),
+         [Name.Value.Native'Address], System.Null_Address);
+   end Set_Autoplay;
+
+   Get_Autoplay_Bind : Runtime.Method_Cache;
+
+   function Get_Autoplay (Self : Godot.AnimatedSprite3D.AnimatedSprite3D) return Godot.GString is
+      Result : aliased Godot.GString;
+   begin
+      Runtime.Call (Get_Autoplay_Bind, "AnimatedSprite3D", "get_autoplay", 201670096, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      return Result;
+   end Get_Autoplay;
+
+   Is_Playing_Bind : Runtime.Method_Cache;
+
+   function Is_Playing (Self : Godot.AnimatedSprite3D.AnimatedSprite3D) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Playing_Bind, "AnimatedSprite3D", "is_playing", 36873697, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Is_Playing;
+
+   Play_Bind : Runtime.Method_Cache;
+
+   procedure Play
+     (Self         : Godot.AnimatedSprite3D.AnimatedSprite3D;
+      Name         : Godot.StringName := +"";
+      Custom_Speed : Float := 1.0;
+      From_End     : Boolean := False) is
+      Custom_Speed_Argument : aliased constant Long_Float := Long_Float (Custom_Speed);
+      From_End_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (From_End);
+   begin
+      Runtime.Call (Play_Bind, "AnimatedSprite3D", "play", 3269405555, Godot.Handle (Self),
+         [Name.Value.Native'Address, Custom_Speed_Argument'Address, From_End_Argument'Address], System.Null_Address);
+   end Play;
+
+   Play_Backwards_Bind : Runtime.Method_Cache;
+
+   procedure Play_Backwards (Self : Godot.AnimatedSprite3D.AnimatedSprite3D; Name : Godot.StringName := +"") is
+   begin
+      Runtime.Call (Play_Backwards_Bind, "AnimatedSprite3D", "play_backwards", 3323268493, Godot.Handle (Self),
+         [Name.Value.Native'Address], System.Null_Address);
+   end Play_Backwards;
+
+   Pause_Bind : Runtime.Method_Cache;
+
+   procedure Pause (Self : Godot.AnimatedSprite3D.AnimatedSprite3D) is
+   begin
+      Runtime.Call (Pause_Bind, "AnimatedSprite3D", "pause", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
+         System.Null_Address);
+   end Pause;
+
+   Stop_Bind : Runtime.Method_Cache;
+
+   procedure Stop (Self : Godot.AnimatedSprite3D.AnimatedSprite3D) is
+   begin
+      Runtime.Call (Stop_Bind, "AnimatedSprite3D", "stop", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
+         System.Null_Address);
+   end Stop;
+
+   Set_Frame_Bind : Runtime.Method_Cache;
+
+   procedure Set_Frame (Self : Godot.AnimatedSprite3D.AnimatedSprite3D; Frame : Integer) is
+      Frame_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Frame);
+   begin
+      Runtime.Call (Set_Frame_Bind, "AnimatedSprite3D", "set_frame", 1286410249, Godot.Handle (Self),
+         [Frame_Argument'Address], System.Null_Address);
+   end Set_Frame;
+
+   Get_Frame_Bind : Runtime.Method_Cache;
+
+   function Get_Frame (Self : Godot.AnimatedSprite3D.AnimatedSprite3D) return Integer is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Frame_Bind, "AnimatedSprite3D", "get_frame", 3905245786, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Integer (Result);
+   end Get_Frame;
+
+   Set_Frame_Progress_Bind : Runtime.Method_Cache;
+
+   procedure Set_Frame_Progress (Self : Godot.AnimatedSprite3D.AnimatedSprite3D; Progress : Float) is
+      Progress_Argument : aliased constant Long_Float := Long_Float (Progress);
+   begin
+      Runtime.Call (Set_Frame_Progress_Bind, "AnimatedSprite3D", "set_frame_progress", 373806689, Godot.Handle (Self),
+         [Progress_Argument'Address], System.Null_Address);
+   end Set_Frame_Progress;
+
+   Get_Frame_Progress_Bind : Runtime.Method_Cache;
+
+   function Get_Frame_Progress (Self : Godot.AnimatedSprite3D.AnimatedSprite3D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Frame_Progress_Bind, "AnimatedSprite3D", "get_frame_progress", 1740695150,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Frame_Progress;
+
+   Set_Frame_And_Progress_Bind : Runtime.Method_Cache;
+
+   procedure Set_Frame_And_Progress
+     (Self     : Godot.AnimatedSprite3D.AnimatedSprite3D;
+      Frame    : Integer;
+      Progress : Float) is
+      Frame_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Frame);
+      Progress_Argument : aliased constant Long_Float := Long_Float (Progress);
+   begin
+      Runtime.Call (Set_Frame_And_Progress_Bind, "AnimatedSprite3D", "set_frame_and_progress", 1602489585,
+         Godot.Handle (Self), [Frame_Argument'Address, Progress_Argument'Address], System.Null_Address);
+   end Set_Frame_And_Progress;
+
+   Set_Speed_Scale_Bind : Runtime.Method_Cache;
+
+   procedure Set_Speed_Scale (Self : Godot.AnimatedSprite3D.AnimatedSprite3D; Speed_Scale : Float) is
+      Speed_Scale_Argument : aliased constant Long_Float := Long_Float (Speed_Scale);
+   begin
+      Runtime.Call (Set_Speed_Scale_Bind, "AnimatedSprite3D", "set_speed_scale", 373806689, Godot.Handle (Self),
+         [Speed_Scale_Argument'Address], System.Null_Address);
+   end Set_Speed_Scale;
+
+   Get_Speed_Scale_Bind : Runtime.Method_Cache;
+
+   function Get_Speed_Scale (Self : Godot.AnimatedSprite3D.AnimatedSprite3D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Speed_Scale_Bind, "AnimatedSprite3D", "get_speed_scale", 1740695150, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Speed_Scale;
+
+   Get_Playing_Speed_Bind : Runtime.Method_Cache;
+
+   function Get_Playing_Speed (Self : Godot.AnimatedSprite3D.AnimatedSprite3D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Playing_Speed_Bind, "AnimatedSprite3D", "get_playing_speed", 1740695150, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Playing_Speed;
+
+   package body Extension is
+
+      package Conversions is new System.Address_To_Access_Conversions (Extended);
+      procedure Deallocate is new Ada.Unchecked_Deallocation (Extended, Conversions.Object_Pointer);
+
+      Class : Registry.Class_Access;
+
+      function New_Instance (Object : System.Address) return System.Address is
+         Instance : constant Conversions.Object_Pointer := new Extended;
+      begin
+         Godot.Wrapper (Instance.all).Handle := Object;
+         return Conversions.To_Address (Instance);
+      end New_Instance;
+
+      procedure Free_Instance (Instance : System.Address) is
+         Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
+      begin
+         Godot.Wrapper (Pointer.all).Handle := System.Null_Address;
+         Deallocate (Pointer);
+      end Free_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Get_Aabb_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.AABB := Get_Aabb;
+      procedure Get_Aabb_Thunk
+        is new Godot.Virtuals.VisualInstance3D.Get_Aabb
+          (Extended, Get_Aabb_Callback);
+      Process_Callback :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := Process;
+      procedure Process_Thunk
+        is new Godot.Virtuals.Node.Process
+          (Extended, Process_Callback);
+      Physics_Process_Callback :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := Physics_Process;
+      procedure Physics_Process_Thunk
+        is new Godot.Virtuals.Node.Physics_Process
+          (Extended, Physics_Process_Callback);
+      Enter_Tree_Callback :
+        access procedure
+          (Self : in out Extended) := Enter_Tree;
+      procedure Enter_Tree_Thunk
+        is new Godot.Virtuals.Node.Enter_Tree
+          (Extended, Enter_Tree_Callback);
+      Exit_Tree_Callback :
+        access procedure
+          (Self : in out Extended) := Exit_Tree;
+      procedure Exit_Tree_Thunk
+        is new Godot.Virtuals.Node.Exit_Tree
+          (Extended, Exit_Tree_Callback);
+      Ready_Callback :
+        access procedure
+          (Self : in out Extended) := Ready;
+      procedure Ready_Thunk
+        is new Godot.Virtuals.Node.Ready
+          (Extended, Ready_Callback);
+      Get_Configuration_Warnings_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := Get_Configuration_Warnings;
+      procedure Get_Configuration_Warnings_Thunk
+        is new Godot.Virtuals.Node.Get_Configuration_Warnings
+          (Extended, Get_Configuration_Warnings_Callback);
+      Get_Accessibility_Configuration_Warnings_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := Get_Accessibility_Configuration_Warnings;
+      procedure Get_Accessibility_Configuration_Warnings_Thunk
+        is new Godot.Virtuals.Node.Get_Accessibility_Configuration_Warnings
+          (Extended, Get_Accessibility_Configuration_Warnings_Callback);
+      Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Input;
+      procedure Input_Thunk
+        is new Godot.Virtuals.Node.Input
+          (Extended, Input_Callback);
+      Shortcut_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Shortcut_Input;
+      procedure Shortcut_Input_Thunk
+        is new Godot.Virtuals.Node.Shortcut_Input
+          (Extended, Shortcut_Input_Callback);
+      Unhandled_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Unhandled_Input;
+      procedure Unhandled_Input_Thunk
+        is new Godot.Virtuals.Node.Unhandled_Input
+          (Extended, Unhandled_Input_Callback);
+      Unhandled_Key_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Unhandled_Key_Input;
+      procedure Unhandled_Key_Input_Thunk
+        is new Godot.Virtuals.Node.Unhandled_Key_Input
+          (Extended, Unhandled_Key_Input_Callback);
+      Get_Focused_Accessibility_Element_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.RID := Get_Focused_Accessibility_Element;
+      procedure Get_Focused_Accessibility_Element_Thunk
+        is new Godot.Virtuals.Node.Get_Focused_Accessibility_Element
+          (Extended, Get_Focused_Accessibility_Element_Callback);
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Register is
+      begin
+         Class := Registry.New_Class (Name, "AnimatedSprite3D", New_Instance'Unrestricted_Access,
+           Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Get_Aabb /= null then
+            Registry.Add_Virtual (Class, "_get_aabb", Get_Aabb_Thunk'Unrestricted_Access);
+         end if;
+         if Process /= null then
+            Registry.Add_Virtual (Class, "_process", Process_Thunk'Unrestricted_Access);
+         end if;
+         if Physics_Process /= null then
+            Registry.Add_Virtual (Class, "_physics_process", Physics_Process_Thunk'Unrestricted_Access);
+         end if;
+         if Enter_Tree /= null then
+            Registry.Add_Virtual (Class, "_enter_tree", Enter_Tree_Thunk'Unrestricted_Access);
+         end if;
+         if Exit_Tree /= null then
+            Registry.Add_Virtual (Class, "_exit_tree", Exit_Tree_Thunk'Unrestricted_Access);
+         end if;
+         if Ready /= null then
+            Registry.Add_Virtual (Class, "_ready", Ready_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Configuration_Warnings /= null then
+            Registry.Add_Virtual (Class, "_get_configuration_warnings",
+              Get_Configuration_Warnings_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Accessibility_Configuration_Warnings /= null then
+            Registry.Add_Virtual (Class, "_get_accessibility_configuration_warnings",
+              Get_Accessibility_Configuration_Warnings_Thunk'Unrestricted_Access);
+         end if;
+         if Input /= null then
+            Registry.Add_Virtual (Class, "_input", Input_Thunk'Unrestricted_Access);
+         end if;
+         if Shortcut_Input /= null then
+            Registry.Add_Virtual (Class, "_shortcut_input", Shortcut_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Unhandled_Input /= null then
+            Registry.Add_Virtual (Class, "_unhandled_input", Unhandled_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Unhandled_Key_Input /= null then
+            Registry.Add_Virtual (Class, "_unhandled_key_input", Unhandled_Key_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Focused_Accessibility_Element /= null then
+            Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
+              Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
+         end if;
+         Registry.Register (Class);
+      end Register;
+
+      function Get (Item : Godot.Wrapper'Class) return access Extended is
+        (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
+
+   end Extension;
+
+   procedure Register is
+   begin
+      Runtime.Register_Class ("AnimatedSprite3D", Godot.AnimatedSprite3D.AnimatedSprite3D'Tag, Make'Access);
+   end Register;
+
+begin
+   Register;
+end Godot.AnimatedSprite3D;

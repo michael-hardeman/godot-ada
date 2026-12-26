@@ -1,0 +1,273 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.Node2D;
+limited with Godot.InputEvent;
+limited with Godot.TileData;
+limited with Godot.TileMapPattern;
+limited with Godot.TileSet;
+
+package Godot.TileMapLayer is
+
+   type TileMapLayer is new Godot.Node2D.Node2D with null record;
+
+   type DebugVisibilityMode is
+     (DEBUG_VISIBILITY_MODE_DEFAULT,
+      DEBUG_VISIBILITY_MODE_FORCE_SHOW,
+      DEBUG_VISIBILITY_MODE_FORCE_HIDE);
+   for DebugVisibilityMode use
+     (DEBUG_VISIBILITY_MODE_DEFAULT => 0,
+      DEBUG_VISIBILITY_MODE_FORCE_SHOW => 1,
+      DEBUG_VISIBILITY_MODE_FORCE_HIDE => 2);
+   for DebugVisibilityMode'Size use 64;
+
+   --  A new TileMapLayer, like TileMapLayer.new () in GDScript.
+   function Create return TileMapLayer'Class;
+
+   procedure Set_Cell
+     (Self             : Godot.TileMapLayer.TileMapLayer;
+      Coords           : Godot.Vector2i;
+      Source_Id        : Integer := -1;
+      Atlas_Coords     : Godot.Vector2i := Godot.Vector2i'(-1, -1);
+      Alternative_Tile : Integer := 0);
+
+   procedure Erase_Cell (Self : Godot.TileMapLayer.TileMapLayer; Coords : Godot.Vector2i);
+
+   procedure Fix_Invalid_Tiles (Self : Godot.TileMapLayer.TileMapLayer);
+
+   procedure Clear (Self : Godot.TileMapLayer.TileMapLayer);
+
+   function Get_Cell_Source_Id (Self : Godot.TileMapLayer.TileMapLayer; Coords : Godot.Vector2i) return Integer;
+
+   function Get_Cell_Atlas_Coords
+     (Self   : Godot.TileMapLayer.TileMapLayer;
+      Coords : Godot.Vector2i) return Godot.Vector2i;
+
+   function Get_Cell_Alternative_Tile
+     (Self   : Godot.TileMapLayer.TileMapLayer;
+      Coords : Godot.Vector2i) return Integer;
+
+   function Get_Cell_Tile_Data
+     (Self   : Godot.TileMapLayer.TileMapLayer;
+      Coords : Godot.Vector2i) return Godot.TileData.TileData'Class;
+
+   function Is_Cell_Flipped_H (Self : Godot.TileMapLayer.TileMapLayer; Coords : Godot.Vector2i) return Boolean;
+
+   function Is_Cell_Flipped_V (Self : Godot.TileMapLayer.TileMapLayer; Coords : Godot.Vector2i) return Boolean;
+
+   function Is_Cell_Transposed (Self : Godot.TileMapLayer.TileMapLayer; Coords : Godot.Vector2i) return Boolean;
+
+   function Get_Used_Cells (Self : Godot.TileMapLayer.TileMapLayer) return Godot.GArray;
+
+   function Get_Used_Cells_By_Id
+     (Self             : Godot.TileMapLayer.TileMapLayer;
+      Source_Id        : Integer := -1;
+      Atlas_Coords     : Godot.Vector2i := Godot.Vector2i'(-1, -1);
+      Alternative_Tile : Integer := -1) return Godot.GArray;
+
+   function Get_Used_Rect (Self : Godot.TileMapLayer.TileMapLayer) return Godot.Rect2i;
+
+   function Get_Pattern
+     (Self         : Godot.TileMapLayer.TileMapLayer;
+      Coords_Array : Godot.GArray) return Godot.TileMapPattern.TileMapPattern'Class;
+
+   procedure Set_Pattern
+     (Self     : Godot.TileMapLayer.TileMapLayer;
+      Position : Godot.Vector2i;
+      Pattern  : Godot.TileMapPattern.TileMapPattern'Class);
+
+   procedure Set_Cells_Terrain_Connect
+     (Self                  : Godot.TileMapLayer.TileMapLayer;
+      Cells                 : Godot.GArray;
+      Terrain_Set           : Integer;
+      Terrain               : Integer;
+      Ignore_Empty_Terrains : Boolean := True);
+
+   procedure Set_Cells_Terrain_Path
+     (Self                  : Godot.TileMapLayer.TileMapLayer;
+      Path                  : Godot.GArray;
+      Terrain_Set           : Integer;
+      Terrain               : Integer;
+      Ignore_Empty_Terrains : Boolean := True);
+
+   function Has_Body_Rid (Self : Godot.TileMapLayer.TileMapLayer; Body_Value : Godot.RID) return Boolean;
+
+   function Get_Coords_For_Body_Rid
+     (Self       : Godot.TileMapLayer.TileMapLayer;
+      Body_Value : Godot.RID) return Godot.Vector2i;
+
+   procedure Update_Internals (Self : Godot.TileMapLayer.TileMapLayer);
+
+   procedure Notify_Runtime_Tile_Data_Update (Self : Godot.TileMapLayer.TileMapLayer);
+
+   function Map_Pattern
+     (Self                : Godot.TileMapLayer.TileMapLayer;
+      Position_In_Tilemap : Godot.Vector2i;
+      Coords_In_Pattern   : Godot.Vector2i;
+      Pattern             : Godot.TileMapPattern.TileMapPattern'Class) return Godot.Vector2i;
+
+   function Get_Surrounding_Cells
+     (Self   : Godot.TileMapLayer.TileMapLayer;
+      Coords : Godot.Vector2i) return Godot.GArray;
+
+   function Get_Neighbor_Cell
+     (Self     : Godot.TileMapLayer.TileMapLayer;
+      Coords   : Godot.Vector2i;
+      Neighbor : Godot.TileSet.CellNeighbor) return Godot.Vector2i;
+
+   function Map_To_Local (Self : Godot.TileMapLayer.TileMapLayer; Map_Position : Godot.Vector2i) return Godot.Vector2;
+
+   function Local_To_Map
+     (Self           : Godot.TileMapLayer.TileMapLayer;
+      Local_Position : Godot.Vector2) return Godot.Vector2i;
+
+   procedure Set_Tile_Map_Data_From_Array
+     (Self                : Godot.TileMapLayer.TileMapLayer;
+      Tile_Map_Layer_Data : Godot.PackedByteArray);
+
+   function Get_Tile_Map_Data_As_Array (Self : Godot.TileMapLayer.TileMapLayer) return Godot.PackedByteArray;
+
+   procedure Set_Enabled (Self : Godot.TileMapLayer.TileMapLayer; Enabled : Boolean);
+
+   function Is_Enabled (Self : Godot.TileMapLayer.TileMapLayer) return Boolean;
+
+   procedure Set_Tile_Set (Self : Godot.TileMapLayer.TileMapLayer; Tile_Set : Godot.TileSet.TileSet'Class);
+
+   function Get_Tile_Set (Self : Godot.TileMapLayer.TileMapLayer) return Godot.TileSet.TileSet'Class;
+
+   procedure Set_Y_Sort_Origin (Self : Godot.TileMapLayer.TileMapLayer; Y_Sort_Origin : Integer);
+
+   function Get_Y_Sort_Origin (Self : Godot.TileMapLayer.TileMapLayer) return Integer;
+
+   procedure Set_X_Draw_Order_Reversed (Self : Godot.TileMapLayer.TileMapLayer; X_Draw_Order_Reversed : Boolean);
+
+   function Is_X_Draw_Order_Reversed (Self : Godot.TileMapLayer.TileMapLayer) return Boolean;
+
+   procedure Set_Rendering_Quadrant_Size (Self : Godot.TileMapLayer.TileMapLayer; Size : Integer);
+
+   function Get_Rendering_Quadrant_Size (Self : Godot.TileMapLayer.TileMapLayer) return Integer;
+
+   procedure Set_Collision_Enabled (Self : Godot.TileMapLayer.TileMapLayer; Enabled : Boolean);
+
+   function Is_Collision_Enabled (Self : Godot.TileMapLayer.TileMapLayer) return Boolean;
+
+   procedure Set_Use_Kinematic_Bodies (Self : Godot.TileMapLayer.TileMapLayer; Use_Kinematic_Bodies : Boolean);
+
+   function Is_Using_Kinematic_Bodies (Self : Godot.TileMapLayer.TileMapLayer) return Boolean;
+
+   procedure Set_Collision_Visibility_Mode
+     (Self            : Godot.TileMapLayer.TileMapLayer;
+      Visibility_Mode : Godot.TileMapLayer.DebugVisibilityMode);
+
+   function Get_Collision_Visibility_Mode
+     (Self : Godot.TileMapLayer.TileMapLayer) return Godot.TileMapLayer.DebugVisibilityMode;
+
+   procedure Set_Physics_Quadrant_Size (Self : Godot.TileMapLayer.TileMapLayer; Size : Integer);
+
+   function Get_Physics_Quadrant_Size (Self : Godot.TileMapLayer.TileMapLayer) return Integer;
+
+   procedure Set_Occlusion_Enabled (Self : Godot.TileMapLayer.TileMapLayer; Enabled : Boolean);
+
+   function Is_Occlusion_Enabled (Self : Godot.TileMapLayer.TileMapLayer) return Boolean;
+
+   procedure Set_Navigation_Enabled (Self : Godot.TileMapLayer.TileMapLayer; Enabled : Boolean);
+
+   function Is_Navigation_Enabled (Self : Godot.TileMapLayer.TileMapLayer) return Boolean;
+
+   procedure Set_Navigation_Map (Self : Godot.TileMapLayer.TileMapLayer; Map : Godot.RID);
+
+   function Get_Navigation_Map (Self : Godot.TileMapLayer.TileMapLayer) return Godot.RID;
+
+   procedure Set_Navigation_Visibility_Mode
+     (Self            : Godot.TileMapLayer.TileMapLayer;
+      Show_Navigation : Godot.TileMapLayer.DebugVisibilityMode);
+
+   function Get_Navigation_Visibility_Mode
+     (Self : Godot.TileMapLayer.TileMapLayer) return Godot.TileMapLayer.DebugVisibilityMode;
+
+   --  Make Extended, an Ada type derived from TileMapLayer, a new Godot class named Name. Give the procedures
+   --  that override Godot's virtual methods (Ready => My_Ready'Access...); leave out the others. Instantiate at
+   --  library level, and call Register when your library initializes at the Scene level.
+   --  Runs_In_Editor: run the class's code in the editor too, as GDScript's @tool does.
+   generic
+      type Extended is new Godot.TileMapLayer.TileMapLayer with private;
+      Name : Standard.String;
+      Runs_In_Editor : Boolean := False;
+      Use_Tile_Data_Runtime_Update :
+        access function
+          (Self   : in out Extended;
+           Coords : Godot.Vector2i)
+          return Boolean := null;
+      Tile_Data_Runtime_Update :
+        access procedure
+          (Self      : in out Extended;
+           Coords    : Godot.Vector2i;
+           Tile_Data : Godot.TileData.TileData'Class) := null;
+      Update_Cells :
+        access procedure
+          (Self           : in out Extended;
+           Coords         : Godot.GArray;
+           Forced_Cleanup : Boolean) := null;
+      Draw :
+        access procedure
+          (Self : in out Extended) := null;
+      Process :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := null;
+      Physics_Process :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := null;
+      Enter_Tree :
+        access procedure
+          (Self : in out Extended) := null;
+      Exit_Tree :
+        access procedure
+          (Self : in out Extended) := null;
+      Ready :
+        access procedure
+          (Self : in out Extended) := null;
+      Get_Configuration_Warnings :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := null;
+      Get_Accessibility_Configuration_Warnings :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := null;
+      Input :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := null;
+      Shortcut_Input :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := null;
+      Unhandled_Input :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := null;
+      Unhandled_Key_Input :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := null;
+      Get_Focused_Accessibility_Element :
+        access function
+          (Self : in out Extended)
+          return Godot.RID := null;
+   package Extension is
+
+      procedure Register;
+
+      --  The Ada object of Item, or null if Item is not an instance of this class.
+      function Get (Item : Godot.Wrapper'Class) return access Extended;
+
+   end Extension;
+
+private
+
+   --  Tell the runtime about this class, as the package elaborates.
+   procedure Register;
+
+end Godot.TileMapLayer;

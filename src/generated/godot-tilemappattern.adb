@@ -1,0 +1,232 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.Runtime;
+with Godot.Virtuals;
+with Interfaces;
+with System;
+with Ada.Unchecked_Deallocation;
+with System.Address_To_Access_Conversions;
+with Godot.Registry;
+with Godot.Virtuals.Resource;
+
+package body Godot.TileMapPattern is
+
+   pragma Warnings (Off, "use clause for type*");
+   use type Interfaces.Integer_64;
+   use type Interfaces.Unsigned_8;
+   pragma Warnings (On, "use clause for type*");
+
+   function Make (Handle : System.Address; Counted : Boolean) return Godot.Wrapper'Class is
+   begin
+      return Result : Godot.TileMapPattern.TileMapPattern do
+         Godot.Wrapper (Result).Handle := Handle;
+         Godot.Wrapper (Result).Counted := Counted;
+      end return;
+   end Make;
+
+   function Create return TileMapPattern'Class is
+   begin
+      return TileMapPattern'Class (Runtime.Construct_Object ("TileMapPattern", TileMapPattern'Tag, Counted => True));
+   end Create;
+
+   Set_Cell_Bind : Runtime.Method_Cache;
+
+   procedure Set_Cell
+     (Self             : Godot.TileMapPattern.TileMapPattern;
+      Coords           : Godot.Vector2i;
+      Source_Id        : Integer := -1;
+      Atlas_Coords     : Godot.Vector2i := Godot.Vector2i'(-1, -1);
+      Alternative_Tile : Integer := -1) is
+      Coords_Argument : aliased constant Godot.Vector2i := Coords;
+      Source_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Source_Id);
+      Atlas_Coords_Argument : aliased constant Godot.Vector2i := Atlas_Coords;
+      Alternative_Tile_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Alternative_Tile);
+   begin
+      Runtime.Call (Set_Cell_Bind, "TileMapPattern", "set_cell", 2224802556, Godot.Handle (Self),
+         [Coords_Argument'Address, Source_Id_Argument'Address, Atlas_Coords_Argument'Address,
+         Alternative_Tile_Argument'Address], System.Null_Address);
+   end Set_Cell;
+
+   Has_Cell_Bind : Runtime.Method_Cache;
+
+   function Has_Cell (Self : Godot.TileMapPattern.TileMapPattern; Coords : Godot.Vector2i) return Boolean is
+      Coords_Argument : aliased constant Godot.Vector2i := Coords;
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Has_Cell_Bind, "TileMapPattern", "has_cell", 3900751641, Godot.Handle (Self),
+         [Coords_Argument'Address], Result'Address);
+      return Result /= 0;
+   end Has_Cell;
+
+   Remove_Cell_Bind : Runtime.Method_Cache;
+
+   procedure Remove_Cell
+     (Self        : Godot.TileMapPattern.TileMapPattern;
+      Coords      : Godot.Vector2i;
+      Update_Size : Boolean) is
+      Coords_Argument : aliased constant Godot.Vector2i := Coords;
+      Update_Size_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Update_Size);
+   begin
+      Runtime.Call (Remove_Cell_Bind, "TileMapPattern", "remove_cell", 4153096796, Godot.Handle (Self),
+         [Coords_Argument'Address, Update_Size_Argument'Address], System.Null_Address);
+   end Remove_Cell;
+
+   Get_Cell_Source_Id_Bind : Runtime.Method_Cache;
+
+   function Get_Cell_Source_Id (Self : Godot.TileMapPattern.TileMapPattern; Coords : Godot.Vector2i) return Integer is
+      Coords_Argument : aliased constant Godot.Vector2i := Coords;
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Cell_Source_Id_Bind, "TileMapPattern", "get_cell_source_id", 2485466453, Godot.Handle (Self),
+         [Coords_Argument'Address], Result'Address);
+      return Integer (Result);
+   end Get_Cell_Source_Id;
+
+   Get_Cell_Atlas_Coords_Bind : Runtime.Method_Cache;
+
+   function Get_Cell_Atlas_Coords
+     (Self   : Godot.TileMapPattern.TileMapPattern;
+      Coords : Godot.Vector2i) return Godot.Vector2i is
+      Coords_Argument : aliased constant Godot.Vector2i := Coords;
+      Result : aliased Godot.Vector2i;
+   begin
+      Runtime.Call (Get_Cell_Atlas_Coords_Bind, "TileMapPattern", "get_cell_atlas_coords", 3050897911,
+         Godot.Handle (Self), [Coords_Argument'Address], Result'Address);
+      return Result;
+   end Get_Cell_Atlas_Coords;
+
+   Get_Cell_Alternative_Tile_Bind : Runtime.Method_Cache;
+
+   function Get_Cell_Alternative_Tile
+     (Self   : Godot.TileMapPattern.TileMapPattern;
+      Coords : Godot.Vector2i) return Integer is
+      Coords_Argument : aliased constant Godot.Vector2i := Coords;
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Cell_Alternative_Tile_Bind, "TileMapPattern", "get_cell_alternative_tile", 2485466453,
+         Godot.Handle (Self), [Coords_Argument'Address], Result'Address);
+      return Integer (Result);
+   end Get_Cell_Alternative_Tile;
+
+   Get_Used_Cells_Bind : Runtime.Method_Cache;
+
+   function Get_Used_Cells (Self : Godot.TileMapPattern.TileMapPattern) return Godot.GArray is
+      Result : aliased Godot.GArray;
+   begin
+      Runtime.Call (Get_Used_Cells_Bind, "TileMapPattern", "get_used_cells", 3995934104, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      return Result;
+   end Get_Used_Cells;
+
+   Get_Size_Bind : Runtime.Method_Cache;
+
+   function Get_Size (Self : Godot.TileMapPattern.TileMapPattern) return Godot.Vector2i is
+      Result : aliased Godot.Vector2i;
+   begin
+      Runtime.Call (Get_Size_Bind, "TileMapPattern", "get_size", 3690982128, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result;
+   end Get_Size;
+
+   Set_Size_Bind : Runtime.Method_Cache;
+
+   procedure Set_Size (Self : Godot.TileMapPattern.TileMapPattern; Size : Godot.Vector2i) is
+      Size_Argument : aliased constant Godot.Vector2i := Size;
+   begin
+      Runtime.Call (Set_Size_Bind, "TileMapPattern", "set_size", 1130785943, Godot.Handle (Self),
+         [Size_Argument'Address], System.Null_Address);
+   end Set_Size;
+
+   Is_Empty_Bind : Runtime.Method_Cache;
+
+   function Is_Empty (Self : Godot.TileMapPattern.TileMapPattern) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Empty_Bind, "TileMapPattern", "is_empty", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
+         Result'Address);
+      return Result /= 0;
+   end Is_Empty;
+
+   package body Extension is
+
+      package Conversions is new System.Address_To_Access_Conversions (Extended);
+      procedure Deallocate is new Ada.Unchecked_Deallocation (Extended, Conversions.Object_Pointer);
+
+      Class : Registry.Class_Access;
+
+      function New_Instance (Object : System.Address) return System.Address is
+         Instance : constant Conversions.Object_Pointer := new Extended;
+      begin
+         Godot.Wrapper (Instance.all).Handle := Object;
+         return Conversions.To_Address (Instance);
+      end New_Instance;
+
+      procedure Free_Instance (Instance : System.Address) is
+         Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
+      begin
+         Godot.Wrapper (Pointer.all).Handle := System.Null_Address;
+         Deallocate (Pointer);
+      end Free_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Setup_Local_To_Scene_Callback :
+        access procedure
+          (Self : in out Extended) := Setup_Local_To_Scene;
+      procedure Setup_Local_To_Scene_Thunk
+        is new Godot.Virtuals.Resource.Setup_Local_To_Scene
+          (Extended, Setup_Local_To_Scene_Callback);
+      Get_Rid_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.RID := Get_Rid;
+      procedure Get_Rid_Thunk
+        is new Godot.Virtuals.Resource.Get_Rid
+          (Extended, Get_Rid_Callback);
+      Reset_State_Callback :
+        access procedure
+          (Self : in out Extended) := Reset_State;
+      procedure Reset_State_Thunk
+        is new Godot.Virtuals.Resource.Reset_State
+          (Extended, Reset_State_Callback);
+      Set_Path_Cache_Callback :
+        access procedure
+          (Self : in out Extended;
+           Path : Godot.GString) := Set_Path_Cache;
+      procedure Set_Path_Cache_Thunk
+        is new Godot.Virtuals.Resource.Set_Path_Cache
+          (Extended, Set_Path_Cache_Callback);
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Register is
+      begin
+         Class := Registry.New_Class (Name, "TileMapPattern", New_Instance'Unrestricted_Access,
+           Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Setup_Local_To_Scene /= null then
+            Registry.Add_Virtual (Class, "_setup_local_to_scene", Setup_Local_To_Scene_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Rid /= null then
+            Registry.Add_Virtual (Class, "_get_rid", Get_Rid_Thunk'Unrestricted_Access);
+         end if;
+         if Reset_State /= null then
+            Registry.Add_Virtual (Class, "_reset_state", Reset_State_Thunk'Unrestricted_Access);
+         end if;
+         if Set_Path_Cache /= null then
+            Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
+         end if;
+         Registry.Register (Class);
+      end Register;
+
+      function Get (Item : Godot.Wrapper'Class) return access Extended is
+        (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
+
+   end Extension;
+
+   procedure Register is
+   begin
+      Runtime.Register_Class ("TileMapPattern", Godot.TileMapPattern.TileMapPattern'Tag, Make'Access);
+   end Register;
+
+begin
+   Register;
+end Godot.TileMapPattern;

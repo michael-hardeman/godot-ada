@@ -1,0 +1,311 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.CameraAttributes;
+with Godot.InputEvent;
+with Godot.Runtime;
+with Godot.Virtuals;
+with Godot.VoxelGIData;
+with Interfaces;
+with System;
+with Ada.Unchecked_Deallocation;
+with System.Address_To_Access_Conversions;
+with Godot.Registry;
+with Godot.Virtuals.Node;
+with Godot.Virtuals.VisualInstance3D;
+
+package body Godot.VoxelGI is
+
+   pragma Warnings (Off, "use clause for type*");
+   use type Interfaces.Integer_64;
+   use type Interfaces.Unsigned_8;
+   pragma Warnings (On, "use clause for type*");
+
+   function Make (Handle : System.Address; Counted : Boolean) return Godot.Wrapper'Class is
+   begin
+      return Result : Godot.VoxelGI.VoxelGI do
+         Godot.Wrapper (Result).Handle := Handle;
+         Godot.Wrapper (Result).Counted := Counted;
+      end return;
+   end Make;
+
+   function Create return VoxelGI'Class is
+   begin
+      return VoxelGI'Class (Runtime.Construct_Object ("VoxelGI", VoxelGI'Tag, Counted => False));
+   end Create;
+
+   Set_Probe_Data_Bind : Runtime.Method_Cache;
+
+   procedure Set_Probe_Data (Self : Godot.VoxelGI.VoxelGI; Data : Godot.VoxelGIData.VoxelGIData'Class) is
+      Data_Argument : aliased constant System.Address := Godot.Handle (Data);
+   begin
+      Runtime.Call (Set_Probe_Data_Bind, "VoxelGI", "set_probe_data", 1637849675, Godot.Handle (Self),
+         [Data_Argument'Address], System.Null_Address);
+   end Set_Probe_Data;
+
+   Get_Probe_Data_Bind : Runtime.Method_Cache;
+
+   function Get_Probe_Data (Self : Godot.VoxelGI.VoxelGI) return Godot.VoxelGIData.VoxelGIData'Class is
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Get_Probe_Data_Bind, "VoxelGI", "get_probe_data", 1730645405, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.VoxelGIData.VoxelGIData'Class (Runtime.Wrap (Result, Godot.VoxelGIData.VoxelGIData'Tag,
+         Counted => True, Owned => True));
+   end Get_Probe_Data;
+
+   Set_Subdiv_Bind : Runtime.Method_Cache;
+
+   procedure Set_Subdiv (Self : Godot.VoxelGI.VoxelGI; Subdiv_Value : Godot.VoxelGI.Subdiv) is
+      Subdiv_Value_Argument : aliased constant Interfaces.Integer_64 := Godot.VoxelGI.Subdiv'Enum_Rep (Subdiv_Value);
+   begin
+      Runtime.Call (Set_Subdiv_Bind, "VoxelGI", "set_subdiv", 2240898472, Godot.Handle (Self),
+         [Subdiv_Value_Argument'Address], System.Null_Address);
+   end Set_Subdiv;
+
+   Get_Subdiv_Bind : Runtime.Method_Cache;
+
+   function Get_Subdiv (Self : Godot.VoxelGI.VoxelGI) return Godot.VoxelGI.Subdiv is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Subdiv_Bind, "VoxelGI", "get_subdiv", 4261647950, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
+         Result'Address);
+      return Godot.VoxelGI.Subdiv'Enum_Val (Result);
+   end Get_Subdiv;
+
+   Set_Size_Bind : Runtime.Method_Cache;
+
+   procedure Set_Size (Self : Godot.VoxelGI.VoxelGI; Size : Godot.Vector3) is
+      Size_Argument : aliased constant Godot.Vector3 := Size;
+   begin
+      Runtime.Call (Set_Size_Bind, "VoxelGI", "set_size", 3460891852, Godot.Handle (Self), [Size_Argument'Address],
+         System.Null_Address);
+   end Set_Size;
+
+   Get_Size_Bind : Runtime.Method_Cache;
+
+   function Get_Size (Self : Godot.VoxelGI.VoxelGI) return Godot.Vector3 is
+      Result : aliased Godot.Vector3;
+   begin
+      Runtime.Call (Get_Size_Bind, "VoxelGI", "get_size", 3360562783, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
+         Result'Address);
+      return Result;
+   end Get_Size;
+
+   Set_Camera_Attributes_Bind : Runtime.Method_Cache;
+
+   procedure Set_Camera_Attributes
+     (Self              : Godot.VoxelGI.VoxelGI;
+      Camera_Attributes : Godot.CameraAttributes.CameraAttributes'Class) is
+      Camera_Attributes_Argument : aliased constant System.Address := Godot.Handle (Camera_Attributes);
+   begin
+      Runtime.Call (Set_Camera_Attributes_Bind, "VoxelGI", "set_camera_attributes", 2817810567, Godot.Handle (Self),
+         [Camera_Attributes_Argument'Address], System.Null_Address);
+   end Set_Camera_Attributes;
+
+   Get_Camera_Attributes_Bind : Runtime.Method_Cache;
+
+   function Get_Camera_Attributes (Self : Godot.VoxelGI.VoxelGI) return Godot.CameraAttributes.CameraAttributes'Class is
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Get_Camera_Attributes_Bind, "VoxelGI", "get_camera_attributes", 3921283215, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.CameraAttributes.CameraAttributes'Class (Runtime.Wrap (Result,
+         Godot.CameraAttributes.CameraAttributes'Tag, Counted => True, Owned => True));
+   end Get_Camera_Attributes;
+
+   Bake_Bind : Runtime.Method_Cache;
+
+   procedure Bake
+     (Self                : Godot.VoxelGI.VoxelGI;
+      From_Node           : Godot.Node.Node'Class;
+      Create_Visual_Debug : Boolean := False) is
+      From_Node_Argument : aliased constant System.Address := Godot.Handle (From_Node);
+      Create_Visual_Debug_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Create_Visual_Debug);
+   begin
+      Runtime.Call (Bake_Bind, "VoxelGI", "bake", 2781551026, Godot.Handle (Self), [From_Node_Argument'Address,
+         Create_Visual_Debug_Argument'Address], System.Null_Address);
+   end Bake;
+
+   Debug_Bake_Bind : Runtime.Method_Cache;
+
+   procedure Debug_Bake (Self : Godot.VoxelGI.VoxelGI) is
+   begin
+      Runtime.Call (Debug_Bake_Bind, "VoxelGI", "debug_bake", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
+         System.Null_Address);
+   end Debug_Bake;
+
+   package body Extension is
+
+      package Conversions is new System.Address_To_Access_Conversions (Extended);
+      procedure Deallocate is new Ada.Unchecked_Deallocation (Extended, Conversions.Object_Pointer);
+
+      Class : Registry.Class_Access;
+
+      function New_Instance (Object : System.Address) return System.Address is
+         Instance : constant Conversions.Object_Pointer := new Extended;
+      begin
+         Godot.Wrapper (Instance.all).Handle := Object;
+         return Conversions.To_Address (Instance);
+      end New_Instance;
+
+      procedure Free_Instance (Instance : System.Address) is
+         Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
+      begin
+         Godot.Wrapper (Pointer.all).Handle := System.Null_Address;
+         Deallocate (Pointer);
+      end Free_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Get_Aabb_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.AABB := Get_Aabb;
+      procedure Get_Aabb_Thunk
+        is new Godot.Virtuals.VisualInstance3D.Get_Aabb
+          (Extended, Get_Aabb_Callback);
+      Process_Callback :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := Process;
+      procedure Process_Thunk
+        is new Godot.Virtuals.Node.Process
+          (Extended, Process_Callback);
+      Physics_Process_Callback :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := Physics_Process;
+      procedure Physics_Process_Thunk
+        is new Godot.Virtuals.Node.Physics_Process
+          (Extended, Physics_Process_Callback);
+      Enter_Tree_Callback :
+        access procedure
+          (Self : in out Extended) := Enter_Tree;
+      procedure Enter_Tree_Thunk
+        is new Godot.Virtuals.Node.Enter_Tree
+          (Extended, Enter_Tree_Callback);
+      Exit_Tree_Callback :
+        access procedure
+          (Self : in out Extended) := Exit_Tree;
+      procedure Exit_Tree_Thunk
+        is new Godot.Virtuals.Node.Exit_Tree
+          (Extended, Exit_Tree_Callback);
+      Ready_Callback :
+        access procedure
+          (Self : in out Extended) := Ready;
+      procedure Ready_Thunk
+        is new Godot.Virtuals.Node.Ready
+          (Extended, Ready_Callback);
+      Get_Configuration_Warnings_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := Get_Configuration_Warnings;
+      procedure Get_Configuration_Warnings_Thunk
+        is new Godot.Virtuals.Node.Get_Configuration_Warnings
+          (Extended, Get_Configuration_Warnings_Callback);
+      Get_Accessibility_Configuration_Warnings_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := Get_Accessibility_Configuration_Warnings;
+      procedure Get_Accessibility_Configuration_Warnings_Thunk
+        is new Godot.Virtuals.Node.Get_Accessibility_Configuration_Warnings
+          (Extended, Get_Accessibility_Configuration_Warnings_Callback);
+      Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Input;
+      procedure Input_Thunk
+        is new Godot.Virtuals.Node.Input
+          (Extended, Input_Callback);
+      Shortcut_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Shortcut_Input;
+      procedure Shortcut_Input_Thunk
+        is new Godot.Virtuals.Node.Shortcut_Input
+          (Extended, Shortcut_Input_Callback);
+      Unhandled_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Unhandled_Input;
+      procedure Unhandled_Input_Thunk
+        is new Godot.Virtuals.Node.Unhandled_Input
+          (Extended, Unhandled_Input_Callback);
+      Unhandled_Key_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Unhandled_Key_Input;
+      procedure Unhandled_Key_Input_Thunk
+        is new Godot.Virtuals.Node.Unhandled_Key_Input
+          (Extended, Unhandled_Key_Input_Callback);
+      Get_Focused_Accessibility_Element_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.RID := Get_Focused_Accessibility_Element;
+      procedure Get_Focused_Accessibility_Element_Thunk
+        is new Godot.Virtuals.Node.Get_Focused_Accessibility_Element
+          (Extended, Get_Focused_Accessibility_Element_Callback);
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Register is
+      begin
+         Class := Registry.New_Class (Name, "VoxelGI", New_Instance'Unrestricted_Access,
+           Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Get_Aabb /= null then
+            Registry.Add_Virtual (Class, "_get_aabb", Get_Aabb_Thunk'Unrestricted_Access);
+         end if;
+         if Process /= null then
+            Registry.Add_Virtual (Class, "_process", Process_Thunk'Unrestricted_Access);
+         end if;
+         if Physics_Process /= null then
+            Registry.Add_Virtual (Class, "_physics_process", Physics_Process_Thunk'Unrestricted_Access);
+         end if;
+         if Enter_Tree /= null then
+            Registry.Add_Virtual (Class, "_enter_tree", Enter_Tree_Thunk'Unrestricted_Access);
+         end if;
+         if Exit_Tree /= null then
+            Registry.Add_Virtual (Class, "_exit_tree", Exit_Tree_Thunk'Unrestricted_Access);
+         end if;
+         if Ready /= null then
+            Registry.Add_Virtual (Class, "_ready", Ready_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Configuration_Warnings /= null then
+            Registry.Add_Virtual (Class, "_get_configuration_warnings",
+              Get_Configuration_Warnings_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Accessibility_Configuration_Warnings /= null then
+            Registry.Add_Virtual (Class, "_get_accessibility_configuration_warnings",
+              Get_Accessibility_Configuration_Warnings_Thunk'Unrestricted_Access);
+         end if;
+         if Input /= null then
+            Registry.Add_Virtual (Class, "_input", Input_Thunk'Unrestricted_Access);
+         end if;
+         if Shortcut_Input /= null then
+            Registry.Add_Virtual (Class, "_shortcut_input", Shortcut_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Unhandled_Input /= null then
+            Registry.Add_Virtual (Class, "_unhandled_input", Unhandled_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Unhandled_Key_Input /= null then
+            Registry.Add_Virtual (Class, "_unhandled_key_input", Unhandled_Key_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Focused_Accessibility_Element /= null then
+            Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
+              Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
+         end if;
+         Registry.Register (Class);
+      end Register;
+
+      function Get (Item : Godot.Wrapper'Class) return access Extended is
+        (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
+
+   end Extension;
+
+   procedure Register is
+   begin
+      Runtime.Register_Class ("VoxelGI", Godot.VoxelGI.VoxelGI'Tag, Make'Access);
+   end Register;
+
+begin
+   Register;
+end Godot.VoxelGI;

@@ -1,0 +1,514 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.Node;
+with Godot.Object;
+with Godot.TextEdit;
+limited with Godot.InputEvent;
+limited with Godot.Resource;
+
+package Godot.CodeEdit is
+
+   type CodeEdit is new Godot.TextEdit.TextEdit with null record;
+
+   type CodeCompletionKind is
+     (KIND_CLASS,
+      KIND_FUNCTION,
+      KIND_SIGNAL,
+      KIND_VARIABLE,
+      KIND_MEMBER,
+      KIND_ENUM,
+      KIND_CONSTANT,
+      KIND_NODE_PATH,
+      KIND_FILE_PATH,
+      KIND_PLAIN_TEXT,
+      KIND_KEYWORD);
+   for CodeCompletionKind use
+     (KIND_CLASS => 0,
+      KIND_FUNCTION => 1,
+      KIND_SIGNAL => 2,
+      KIND_VARIABLE => 3,
+      KIND_MEMBER => 4,
+      KIND_ENUM => 5,
+      KIND_CONSTANT => 6,
+      KIND_NODE_PATH => 7,
+      KIND_FILE_PATH => 8,
+      KIND_PLAIN_TEXT => 9,
+      KIND_KEYWORD => 10);
+   for CodeCompletionKind'Size use 64;
+
+   type CodeCompletionLocation is
+     (LOCATION_LOCAL,
+      LOCATION_PARENT_MASK,
+      LOCATION_OTHER_USER_CODE,
+      LOCATION_OTHER);
+   for CodeCompletionLocation use
+     (LOCATION_LOCAL => 0,
+      LOCATION_PARENT_MASK => 256,
+      LOCATION_OTHER_USER_CODE => 512,
+      LOCATION_OTHER => 1024);
+   for CodeCompletionLocation'Size use 64;
+
+   --  A new CodeEdit, like CodeEdit.new () in GDScript.
+   function Create return CodeEdit'Class;
+
+   procedure Set_Indent_Size (Self : Godot.CodeEdit.CodeEdit; Size : Integer);
+
+   function Get_Indent_Size (Self : Godot.CodeEdit.CodeEdit) return Integer;
+
+   procedure Set_Indent_Using_Spaces (Self : Godot.CodeEdit.CodeEdit; Use_Spaces : Boolean);
+
+   function Is_Indent_Using_Spaces (Self : Godot.CodeEdit.CodeEdit) return Boolean;
+
+   procedure Set_Auto_Indent_Enabled (Self : Godot.CodeEdit.CodeEdit; Enable : Boolean);
+
+   function Is_Auto_Indent_Enabled (Self : Godot.CodeEdit.CodeEdit) return Boolean;
+
+   procedure Set_Auto_Indent_Prefixes (Self : Godot.CodeEdit.CodeEdit; Prefixes : Godot.GArray);
+
+   function Get_Auto_Indent_Prefixes (Self : Godot.CodeEdit.CodeEdit) return Godot.GArray;
+
+   procedure Do_Indent (Self : Godot.CodeEdit.CodeEdit);
+
+   procedure Indent_Lines (Self : Godot.CodeEdit.CodeEdit);
+
+   procedure Unindent_Lines (Self : Godot.CodeEdit.CodeEdit);
+
+   procedure Convert_Indent
+     (Self      : Godot.CodeEdit.CodeEdit;
+      From_Line : Integer := -1;
+      To_Line   : Integer := -1);
+
+   procedure Set_Auto_Brace_Completion_Enabled (Self : Godot.CodeEdit.CodeEdit; Enable : Boolean);
+
+   function Is_Auto_Brace_Completion_Enabled (Self : Godot.CodeEdit.CodeEdit) return Boolean;
+
+   procedure Set_Highlight_Matching_Braces_Enabled (Self : Godot.CodeEdit.CodeEdit; Enable : Boolean);
+
+   function Is_Highlight_Matching_Braces_Enabled (Self : Godot.CodeEdit.CodeEdit) return Boolean;
+
+   procedure Add_Auto_Brace_Completion_Pair
+     (Self      : Godot.CodeEdit.CodeEdit;
+      Start_Key : Godot.GString;
+      End_Key   : Godot.GString);
+
+   procedure Set_Auto_Brace_Completion_Pairs (Self : Godot.CodeEdit.CodeEdit; Pairs : Godot.Dictionary);
+
+   function Get_Auto_Brace_Completion_Pairs (Self : Godot.CodeEdit.CodeEdit) return Godot.Dictionary;
+
+   function Has_Auto_Brace_Completion_Open_Key
+     (Self     : Godot.CodeEdit.CodeEdit;
+      Open_Key : Godot.GString) return Boolean;
+
+   function Has_Auto_Brace_Completion_Close_Key
+     (Self      : Godot.CodeEdit.CodeEdit;
+      Close_Key : Godot.GString) return Boolean;
+
+   function Get_Auto_Brace_Completion_Close_Key
+     (Self     : Godot.CodeEdit.CodeEdit;
+      Open_Key : Godot.GString) return Godot.GString;
+
+   procedure Set_Draw_Breakpoints_Gutter (Self : Godot.CodeEdit.CodeEdit; Enable : Boolean);
+
+   function Is_Drawing_Breakpoints_Gutter (Self : Godot.CodeEdit.CodeEdit) return Boolean;
+
+   procedure Set_Draw_Bookmarks_Gutter (Self : Godot.CodeEdit.CodeEdit; Enable : Boolean);
+
+   function Is_Drawing_Bookmarks_Gutter (Self : Godot.CodeEdit.CodeEdit) return Boolean;
+
+   procedure Set_Draw_Executing_Lines_Gutter (Self : Godot.CodeEdit.CodeEdit; Enable : Boolean);
+
+   function Is_Drawing_Executing_Lines_Gutter (Self : Godot.CodeEdit.CodeEdit) return Boolean;
+
+   procedure Set_Line_As_Breakpoint
+     (Self         : Godot.CodeEdit.CodeEdit;
+      Line         : Integer;
+      Breakpointed : Boolean);
+
+   function Is_Line_Breakpointed (Self : Godot.CodeEdit.CodeEdit; Line : Integer) return Boolean;
+
+   procedure Clear_Breakpointed_Lines (Self : Godot.CodeEdit.CodeEdit);
+
+   function Get_Breakpointed_Lines (Self : Godot.CodeEdit.CodeEdit) return Godot.PackedInt32Array;
+
+   procedure Set_Line_As_Bookmarked
+     (Self       : Godot.CodeEdit.CodeEdit;
+      Line       : Integer;
+      Bookmarked : Boolean);
+
+   function Is_Line_Bookmarked (Self : Godot.CodeEdit.CodeEdit; Line : Integer) return Boolean;
+
+   procedure Clear_Bookmarked_Lines (Self : Godot.CodeEdit.CodeEdit);
+
+   function Get_Bookmarked_Lines (Self : Godot.CodeEdit.CodeEdit) return Godot.PackedInt32Array;
+
+   procedure Set_Line_As_Executing
+     (Self      : Godot.CodeEdit.CodeEdit;
+      Line      : Integer;
+      Executing : Boolean);
+
+   function Is_Line_Executing (Self : Godot.CodeEdit.CodeEdit; Line : Integer) return Boolean;
+
+   procedure Clear_Executing_Lines (Self : Godot.CodeEdit.CodeEdit);
+
+   function Get_Executing_Lines (Self : Godot.CodeEdit.CodeEdit) return Godot.PackedInt32Array;
+
+   procedure Set_Draw_Line_Numbers (Self : Godot.CodeEdit.CodeEdit; Enable : Boolean);
+
+   function Is_Draw_Line_Numbers_Enabled (Self : Godot.CodeEdit.CodeEdit) return Boolean;
+
+   procedure Set_Line_Numbers_Zero_Padded (Self : Godot.CodeEdit.CodeEdit; Enable : Boolean);
+
+   function Is_Line_Numbers_Zero_Padded (Self : Godot.CodeEdit.CodeEdit) return Boolean;
+
+   procedure Set_Line_Numbers_Min_Digits (Self : Godot.CodeEdit.CodeEdit; Count : Integer);
+
+   function Get_Line_Numbers_Min_Digits (Self : Godot.CodeEdit.CodeEdit) return Integer;
+
+   procedure Set_Draw_Fold_Gutter (Self : Godot.CodeEdit.CodeEdit; Enable : Boolean);
+
+   function Is_Drawing_Fold_Gutter (Self : Godot.CodeEdit.CodeEdit) return Boolean;
+
+   procedure Set_Line_Folding_Enabled (Self : Godot.CodeEdit.CodeEdit; Enabled : Boolean);
+
+   function Is_Line_Folding_Enabled (Self : Godot.CodeEdit.CodeEdit) return Boolean;
+
+   function Can_Fold_Line (Self : Godot.CodeEdit.CodeEdit; Line : Integer) return Boolean;
+
+   procedure Fold_Line (Self : Godot.CodeEdit.CodeEdit; Line : Integer);
+
+   procedure Unfold_Line (Self : Godot.CodeEdit.CodeEdit; Line : Integer);
+
+   procedure Fold_All_Lines (Self : Godot.CodeEdit.CodeEdit);
+
+   procedure Unfold_All_Lines (Self : Godot.CodeEdit.CodeEdit);
+
+   procedure Toggle_Foldable_Line (Self : Godot.CodeEdit.CodeEdit; Line : Integer);
+
+   procedure Toggle_Foldable_Lines_At_Carets (Self : Godot.CodeEdit.CodeEdit);
+
+   function Is_Line_Folded (Self : Godot.CodeEdit.CodeEdit; Line : Integer) return Boolean;
+
+   function Get_Folded_Lines (Self : Godot.CodeEdit.CodeEdit) return Godot.GArray;
+
+   procedure Create_Code_Region (Self : Godot.CodeEdit.CodeEdit);
+
+   function Get_Code_Region_Start_Tag (Self : Godot.CodeEdit.CodeEdit) return Godot.GString;
+
+   function Get_Code_Region_End_Tag (Self : Godot.CodeEdit.CodeEdit) return Godot.GString;
+
+   procedure Set_Code_Region_Tags
+     (Self      : Godot.CodeEdit.CodeEdit;
+      Start     : Godot.GString := +"region";
+      End_Value : Godot.GString := +"endregion");
+
+   function Is_Line_Code_Region_Start (Self : Godot.CodeEdit.CodeEdit; Line : Integer) return Boolean;
+
+   function Is_Line_Code_Region_End (Self : Godot.CodeEdit.CodeEdit; Line : Integer) return Boolean;
+
+   procedure Add_String_Delimiter
+     (Self      : Godot.CodeEdit.CodeEdit;
+      Start_Key : Godot.GString;
+      End_Key   : Godot.GString;
+      Line_Only : Boolean := False);
+
+   procedure Remove_String_Delimiter (Self : Godot.CodeEdit.CodeEdit; Start_Key : Godot.GString);
+
+   function Has_String_Delimiter (Self : Godot.CodeEdit.CodeEdit; Start_Key : Godot.GString) return Boolean;
+
+   procedure Set_String_Delimiters (Self : Godot.CodeEdit.CodeEdit; String_Delimiters : Godot.GArray);
+
+   procedure Clear_String_Delimiters (Self : Godot.CodeEdit.CodeEdit);
+
+   function Get_String_Delimiters (Self : Godot.CodeEdit.CodeEdit) return Godot.GArray;
+
+   function Is_In_String
+     (Self   : Godot.CodeEdit.CodeEdit;
+      Line   : Integer;
+      Column : Integer := -1) return Integer;
+
+   procedure Add_Comment_Delimiter
+     (Self      : Godot.CodeEdit.CodeEdit;
+      Start_Key : Godot.GString;
+      End_Key   : Godot.GString;
+      Line_Only : Boolean := False);
+
+   procedure Remove_Comment_Delimiter (Self : Godot.CodeEdit.CodeEdit; Start_Key : Godot.GString);
+
+   function Has_Comment_Delimiter (Self : Godot.CodeEdit.CodeEdit; Start_Key : Godot.GString) return Boolean;
+
+   procedure Set_Comment_Delimiters (Self : Godot.CodeEdit.CodeEdit; Comment_Delimiters : Godot.GArray);
+
+   procedure Clear_Comment_Delimiters (Self : Godot.CodeEdit.CodeEdit);
+
+   function Get_Comment_Delimiters (Self : Godot.CodeEdit.CodeEdit) return Godot.GArray;
+
+   function Is_In_Comment
+     (Self   : Godot.CodeEdit.CodeEdit;
+      Line   : Integer;
+      Column : Integer := -1) return Integer;
+
+   function Get_Delimiter_Start_Key (Self : Godot.CodeEdit.CodeEdit; Delimiter_Index : Integer) return Godot.GString;
+
+   function Get_Delimiter_End_Key (Self : Godot.CodeEdit.CodeEdit; Delimiter_Index : Integer) return Godot.GString;
+
+   function Get_Delimiter_Start_Position
+     (Self   : Godot.CodeEdit.CodeEdit;
+      Line   : Integer;
+      Column : Integer) return Godot.Vector2;
+
+   function Get_Delimiter_End_Position
+     (Self   : Godot.CodeEdit.CodeEdit;
+      Line   : Integer;
+      Column : Integer) return Godot.Vector2;
+
+   procedure Set_Code_Hint (Self : Godot.CodeEdit.CodeEdit; Code_Hint : Godot.GString);
+
+   procedure Set_Code_Hint_Draw_Below (Self : Godot.CodeEdit.CodeEdit; Draw_Below : Boolean);
+
+   function Get_Text_For_Code_Completion (Self : Godot.CodeEdit.CodeEdit) return Godot.GString;
+
+   procedure Request_Code_Completion (Self : Godot.CodeEdit.CodeEdit; Force : Boolean := False);
+
+   procedure Add_Code_Completion_Option
+     (Self         : Godot.CodeEdit.CodeEdit;
+      Type_Value   : Godot.CodeEdit.CodeCompletionKind;
+      Display_Text : Godot.GString;
+      Insert_Text  : Godot.GString;
+      Text_Color   : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
+      Icon         : Godot.Resource.Resource'Class;
+      Value        : Godot.Variant := Godot.NIL;
+      Location     : Integer := 1024);
+
+   procedure Update_Code_Completion_Options (Self : Godot.CodeEdit.CodeEdit; Force : Boolean);
+
+   function Get_Code_Completion_Options (Self : Godot.CodeEdit.CodeEdit) return Godot.GArray;
+
+   function Get_Code_Completion_Option (Self : Godot.CodeEdit.CodeEdit; Index : Integer) return Godot.Dictionary;
+
+   function Get_Code_Completion_Selected_Index (Self : Godot.CodeEdit.CodeEdit) return Integer;
+
+   procedure Set_Code_Completion_Selected_Index (Self : Godot.CodeEdit.CodeEdit; Index : Integer);
+
+   procedure Confirm_Code_Completion (Self : Godot.CodeEdit.CodeEdit; Replace : Boolean := False);
+
+   procedure Cancel_Code_Completion (Self : Godot.CodeEdit.CodeEdit);
+
+   procedure Set_Code_Completion_Enabled (Self : Godot.CodeEdit.CodeEdit; Enable : Boolean);
+
+   function Is_Code_Completion_Enabled (Self : Godot.CodeEdit.CodeEdit) return Boolean;
+
+   procedure Set_Code_Completion_Prefixes (Self : Godot.CodeEdit.CodeEdit; Prefixes : Godot.GArray);
+
+   function Get_Code_Completion_Prefixes (Self : Godot.CodeEdit.CodeEdit) return Godot.GArray;
+
+   procedure Set_Line_Length_Guidelines (Self : Godot.CodeEdit.CodeEdit; Guideline_Columns : Godot.GArray);
+
+   function Get_Line_Length_Guidelines (Self : Godot.CodeEdit.CodeEdit) return Godot.GArray;
+
+   procedure Set_Symbol_Lookup_On_Click_Enabled (Self : Godot.CodeEdit.CodeEdit; Enable : Boolean);
+
+   function Is_Symbol_Lookup_On_Click_Enabled (Self : Godot.CodeEdit.CodeEdit) return Boolean;
+
+   function Get_Text_For_Symbol_Lookup (Self : Godot.CodeEdit.CodeEdit) return Godot.GString;
+
+   function Get_Text_With_Cursor_Char
+     (Self   : Godot.CodeEdit.CodeEdit;
+      Line   : Integer;
+      Column : Integer) return Godot.GString;
+
+   procedure Set_Symbol_Lookup_Word_As_Valid (Self : Godot.CodeEdit.CodeEdit; Valid : Boolean);
+
+   procedure Set_Symbol_Tooltip_On_Hover_Enabled (Self : Godot.CodeEdit.CodeEdit; Enable : Boolean);
+
+   function Is_Symbol_Tooltip_On_Hover_Enabled (Self : Godot.CodeEdit.CodeEdit) return Boolean;
+
+   procedure Move_Lines_Up (Self : Godot.CodeEdit.CodeEdit);
+
+   procedure Move_Lines_Down (Self : Godot.CodeEdit.CodeEdit);
+
+   procedure Delete_Lines (Self : Godot.CodeEdit.CodeEdit);
+
+   procedure Join_Lines (Self : Godot.CodeEdit.CodeEdit; Line_Ending : Godot.GString := +" ");
+
+   procedure Duplicate_Selection (Self : Godot.CodeEdit.CodeEdit);
+
+   procedure Duplicate_Lines (Self : Godot.CodeEdit.CodeEdit);
+
+   --  Make Extended, an Ada type derived from CodeEdit, a new Godot class named Name. Give the procedures that
+   --  override Godot's virtual methods (Ready => My_Ready'Access...); leave out the others. Instantiate at
+   --  library level, and call Register when your library initializes at the Scene level.
+   --  Runs_In_Editor: run the class's code in the editor too, as GDScript's @tool does.
+   generic
+      type Extended is new Godot.CodeEdit.CodeEdit with private;
+      Name : Standard.String;
+      Runs_In_Editor : Boolean := False;
+      Confirm_Code_Completion :
+        access procedure
+          (Self    : in out Extended;
+           Replace : Boolean) := null;
+      Request_Code_Completion :
+        access procedure
+          (Self  : in out Extended;
+           Force : Boolean) := null;
+      Filter_Code_Completion_Candidates :
+        access function
+          (Self       : in out Extended;
+           Candidates : Godot.GArray)
+          return Godot.GArray := null;
+      Handle_Unicode_Input :
+        access procedure
+          (Self         : in out Extended;
+           Unicode_Char : Integer;
+           Caret_Index  : Integer) := null;
+      Backspace :
+        access procedure
+          (Self        : in out Extended;
+           Caret_Index : Integer) := null;
+      Cut :
+        access procedure
+          (Self        : in out Extended;
+           Caret_Index : Integer) := null;
+      Copy :
+        access procedure
+          (Self        : in out Extended;
+           Caret_Index : Integer) := null;
+      Paste :
+        access procedure
+          (Self        : in out Extended;
+           Caret_Index : Integer) := null;
+      Paste_Primary_Clipboard :
+        access procedure
+          (Self        : in out Extended;
+           Caret_Index : Integer) := null;
+      Has_Point :
+        access function
+          (Self  : in out Extended;
+           Point : Godot.Vector2)
+          return Boolean := null;
+      Structured_Text_Parser :
+        access function
+          (Self : in out Extended;
+           Args : Godot.GArray;
+           Text : Godot.GString)
+          return Godot.GArray := null;
+      Get_Maximum_Size :
+        access function
+          (Self : in out Extended)
+          return Godot.Vector2 := null;
+      Get_Minimum_Size :
+        access function
+          (Self : in out Extended)
+          return Godot.Vector2 := null;
+      Get_Tooltip :
+        access function
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2)
+          return Godot.GString := null;
+      Get_Tooltip_Auto_Translate_Mode_At :
+        access function
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2)
+          return Godot.Node.AutoTranslateMode := null;
+      Get_Drag_Data :
+        access function
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2)
+          return Godot.Variant := null;
+      Can_Drop_Data :
+        access function
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2;
+           Data        : Godot.Variant)
+          return Boolean := null;
+      Drop_Data :
+        access procedure
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2;
+           Data        : Godot.Variant) := null;
+      Make_Custom_Tooltip :
+        access function
+          (Self     : in out Extended;
+           For_Text : Godot.GString)
+          return Godot.Object.Object'Class := null;
+      Get_Cursor_Shape :
+        access function
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2)
+          return Integer := null;
+      Accessibility_Get_Contextual_Info :
+        access function
+          (Self : in out Extended)
+          return Godot.GString := null;
+      Get_Accessibility_Container_Name :
+        access function
+          (Self       : in out Extended;
+           Node_Value : Godot.Node.Node'Class)
+          return Godot.GString := null;
+      Gui_Input :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := null;
+      Draw :
+        access procedure
+          (Self : in out Extended) := null;
+      Process :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := null;
+      Physics_Process :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := null;
+      Enter_Tree :
+        access procedure
+          (Self : in out Extended) := null;
+      Exit_Tree :
+        access procedure
+          (Self : in out Extended) := null;
+      Ready :
+        access procedure
+          (Self : in out Extended) := null;
+      Get_Configuration_Warnings :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := null;
+      Get_Accessibility_Configuration_Warnings :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := null;
+      Input :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := null;
+      Shortcut_Input :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := null;
+      Unhandled_Input :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := null;
+      Unhandled_Key_Input :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := null;
+      Get_Focused_Accessibility_Element :
+        access function
+          (Self : in out Extended)
+          return Godot.RID := null;
+   package Extension is
+
+      procedure Register;
+
+      --  The Ada object of Item, or null if Item is not an instance of this class.
+      function Get (Item : Godot.Wrapper'Class) return access Extended;
+
+   end Extension;
+
+private
+
+   --  Tell the runtime about this class, as the package elaborates.
+   procedure Register;
+
+end Godot.CodeEdit;

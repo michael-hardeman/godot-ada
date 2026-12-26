@@ -1,0 +1,191 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.Node2D;
+limited with Godot.Curve;
+limited with Godot.Gradient;
+limited with Godot.InputEvent;
+limited with Godot.Texture2D;
+
+package Godot.Line2D is
+
+   type Line2D is new Godot.Node2D.Node2D with null record;
+
+   type LineJointMode is
+     (LINE_JOINT_SHARP,
+      LINE_JOINT_BEVEL,
+      LINE_JOINT_ROUND);
+   for LineJointMode use
+     (LINE_JOINT_SHARP => 0,
+      LINE_JOINT_BEVEL => 1,
+      LINE_JOINT_ROUND => 2);
+   for LineJointMode'Size use 64;
+
+   type LineCapMode is
+     (LINE_CAP_NONE,
+      LINE_CAP_BOX,
+      LINE_CAP_ROUND);
+   for LineCapMode use
+     (LINE_CAP_NONE => 0,
+      LINE_CAP_BOX => 1,
+      LINE_CAP_ROUND => 2);
+   for LineCapMode'Size use 64;
+
+   type LineTextureMode is
+     (LINE_TEXTURE_NONE,
+      LINE_TEXTURE_TILE,
+      LINE_TEXTURE_STRETCH);
+   for LineTextureMode use
+     (LINE_TEXTURE_NONE => 0,
+      LINE_TEXTURE_TILE => 1,
+      LINE_TEXTURE_STRETCH => 2);
+   for LineTextureMode'Size use 64;
+
+   --  A new Line2D, like Line2D.new () in GDScript.
+   function Create return Line2D'Class;
+
+   procedure Set_Points (Self : Godot.Line2D.Line2D; Points : Godot.PackedVector2Array);
+
+   function Get_Points (Self : Godot.Line2D.Line2D) return Godot.PackedVector2Array;
+
+   procedure Set_Point_Position
+     (Self     : Godot.Line2D.Line2D;
+      Index    : Integer;
+      Position : Godot.Vector2);
+
+   function Get_Point_Position (Self : Godot.Line2D.Line2D; Index : Integer) return Godot.Vector2;
+
+   function Get_Point_Count (Self : Godot.Line2D.Line2D) return Integer;
+
+   procedure Add_Point
+     (Self     : Godot.Line2D.Line2D;
+      Position : Godot.Vector2;
+      Index    : Integer := -1);
+
+   procedure Remove_Point (Self : Godot.Line2D.Line2D; Index : Integer);
+
+   procedure Clear_Points (Self : Godot.Line2D.Line2D);
+
+   procedure Set_Closed (Self : Godot.Line2D.Line2D; Closed : Boolean);
+
+   function Is_Closed (Self : Godot.Line2D.Line2D) return Boolean;
+
+   procedure Set_Width (Self : Godot.Line2D.Line2D; Width : Float);
+
+   function Get_Width (Self : Godot.Line2D.Line2D) return Float;
+
+   procedure Set_Curve (Self : Godot.Line2D.Line2D; Curve_Value : Godot.Curve.Curve'Class);
+
+   function Get_Curve (Self : Godot.Line2D.Line2D) return Godot.Curve.Curve'Class;
+
+   procedure Set_Default_Color (Self : Godot.Line2D.Line2D; Color_Value : Godot.Color);
+
+   function Get_Default_Color (Self : Godot.Line2D.Line2D) return Godot.Color;
+
+   procedure Set_Gradient (Self : Godot.Line2D.Line2D; Color : Godot.Gradient.Gradient'Class);
+
+   function Get_Gradient (Self : Godot.Line2D.Line2D) return Godot.Gradient.Gradient'Class;
+
+   procedure Set_Texture (Self : Godot.Line2D.Line2D; Texture : Godot.Texture2D.Texture2D'Class);
+
+   function Get_Texture (Self : Godot.Line2D.Line2D) return Godot.Texture2D.Texture2D'Class;
+
+   procedure Set_Texture_Mode (Self : Godot.Line2D.Line2D; Mode : Godot.Line2D.LineTextureMode);
+
+   function Get_Texture_Mode (Self : Godot.Line2D.Line2D) return Godot.Line2D.LineTextureMode;
+
+   procedure Set_Joint_Mode (Self : Godot.Line2D.Line2D; Mode : Godot.Line2D.LineJointMode);
+
+   function Get_Joint_Mode (Self : Godot.Line2D.Line2D) return Godot.Line2D.LineJointMode;
+
+   procedure Set_Begin_Cap_Mode (Self : Godot.Line2D.Line2D; Mode : Godot.Line2D.LineCapMode);
+
+   function Get_Begin_Cap_Mode (Self : Godot.Line2D.Line2D) return Godot.Line2D.LineCapMode;
+
+   procedure Set_End_Cap_Mode (Self : Godot.Line2D.Line2D; Mode : Godot.Line2D.LineCapMode);
+
+   function Get_End_Cap_Mode (Self : Godot.Line2D.Line2D) return Godot.Line2D.LineCapMode;
+
+   procedure Set_Sharp_Limit (Self : Godot.Line2D.Line2D; Limit : Float);
+
+   function Get_Sharp_Limit (Self : Godot.Line2D.Line2D) return Float;
+
+   procedure Set_Round_Precision (Self : Godot.Line2D.Line2D; Precision : Integer);
+
+   function Get_Round_Precision (Self : Godot.Line2D.Line2D) return Integer;
+
+   procedure Set_Antialiased (Self : Godot.Line2D.Line2D; Antialiased : Boolean);
+
+   function Get_Antialiased (Self : Godot.Line2D.Line2D) return Boolean;
+
+   --  Make Extended, an Ada type derived from Line2D, a new Godot class named Name. Give the procedures that
+   --  override Godot's virtual methods (Ready => My_Ready'Access...); leave out the others. Instantiate at
+   --  library level, and call Register when your library initializes at the Scene level.
+   --  Runs_In_Editor: run the class's code in the editor too, as GDScript's @tool does.
+   generic
+      type Extended is new Godot.Line2D.Line2D with private;
+      Name : Standard.String;
+      Runs_In_Editor : Boolean := False;
+      Draw :
+        access procedure
+          (Self : in out Extended) := null;
+      Process :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := null;
+      Physics_Process :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := null;
+      Enter_Tree :
+        access procedure
+          (Self : in out Extended) := null;
+      Exit_Tree :
+        access procedure
+          (Self : in out Extended) := null;
+      Ready :
+        access procedure
+          (Self : in out Extended) := null;
+      Get_Configuration_Warnings :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := null;
+      Get_Accessibility_Configuration_Warnings :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := null;
+      Input :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := null;
+      Shortcut_Input :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := null;
+      Unhandled_Input :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := null;
+      Unhandled_Key_Input :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := null;
+      Get_Focused_Accessibility_Element :
+        access function
+          (Self : in out Extended)
+          return Godot.RID := null;
+   package Extension is
+
+      procedure Register;
+
+      --  The Ada object of Item, or null if Item is not an instance of this class.
+      function Get (Item : Godot.Wrapper'Class) return access Extended;
+
+   end Extension;
+
+private
+
+   --  Tell the runtime about this class, as the package elaborates.
+   procedure Register;
+
+end Godot.Line2D;

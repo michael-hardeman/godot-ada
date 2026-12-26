@@ -1,0 +1,780 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.Material;
+limited with Godot.Shader;
+limited with Godot.Texture2D;
+
+package Godot.BaseMaterial3D is
+
+   type BaseMaterial3D is new Godot.Material.Material with null record;
+
+   type TextureParam is
+     (TEXTURE_ALBEDO,
+      TEXTURE_METALLIC,
+      TEXTURE_ROUGHNESS,
+      TEXTURE_EMISSION,
+      TEXTURE_NORMAL,
+      TEXTURE_RIM,
+      TEXTURE_CLEARCOAT,
+      TEXTURE_FLOWMAP,
+      TEXTURE_AMBIENT_OCCLUSION,
+      TEXTURE_HEIGHTMAP,
+      TEXTURE_SUBSURFACE_SCATTERING,
+      TEXTURE_SUBSURFACE_TRANSMITTANCE,
+      TEXTURE_BACKLIGHT,
+      TEXTURE_REFRACTION,
+      TEXTURE_DETAIL_MASK,
+      TEXTURE_DETAIL_ALBEDO,
+      TEXTURE_DETAIL_NORMAL,
+      TEXTURE_ORM,
+      TEXTURE_BENT_NORMAL,
+      TEXTURE_MAX);
+   for TextureParam use
+     (TEXTURE_ALBEDO => 0,
+      TEXTURE_METALLIC => 1,
+      TEXTURE_ROUGHNESS => 2,
+      TEXTURE_EMISSION => 3,
+      TEXTURE_NORMAL => 4,
+      TEXTURE_RIM => 5,
+      TEXTURE_CLEARCOAT => 6,
+      TEXTURE_FLOWMAP => 7,
+      TEXTURE_AMBIENT_OCCLUSION => 8,
+      TEXTURE_HEIGHTMAP => 9,
+      TEXTURE_SUBSURFACE_SCATTERING => 10,
+      TEXTURE_SUBSURFACE_TRANSMITTANCE => 11,
+      TEXTURE_BACKLIGHT => 12,
+      TEXTURE_REFRACTION => 13,
+      TEXTURE_DETAIL_MASK => 14,
+      TEXTURE_DETAIL_ALBEDO => 15,
+      TEXTURE_DETAIL_NORMAL => 16,
+      TEXTURE_ORM => 17,
+      TEXTURE_BENT_NORMAL => 18,
+      TEXTURE_MAX => 19);
+   for TextureParam'Size use 64;
+
+   type TextureFilter is
+     (TEXTURE_FILTER_NEAREST,
+      TEXTURE_FILTER_LINEAR,
+      TEXTURE_FILTER_NEAREST_WITH_MIPMAPS,
+      TEXTURE_FILTER_LINEAR_WITH_MIPMAPS,
+      TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC,
+      TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC,
+      TEXTURE_FILTER_MAX);
+   for TextureFilter use
+     (TEXTURE_FILTER_NEAREST => 0,
+      TEXTURE_FILTER_LINEAR => 1,
+      TEXTURE_FILTER_NEAREST_WITH_MIPMAPS => 2,
+      TEXTURE_FILTER_LINEAR_WITH_MIPMAPS => 3,
+      TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC => 4,
+      TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC => 5,
+      TEXTURE_FILTER_MAX => 6);
+   for TextureFilter'Size use 64;
+
+   type DetailUV is
+     (DETAIL_UV_1,
+      DETAIL_UV_2);
+   for DetailUV use
+     (DETAIL_UV_1 => 0,
+      DETAIL_UV_2 => 1);
+   for DetailUV'Size use 64;
+
+   type Transparency is
+     (TRANSPARENCY_DISABLED,
+      TRANSPARENCY_ALPHA,
+      TRANSPARENCY_ALPHA_SCISSOR,
+      TRANSPARENCY_ALPHA_HASH,
+      TRANSPARENCY_ALPHA_DEPTH_PRE_PASS,
+      TRANSPARENCY_MAX);
+   for Transparency use
+     (TRANSPARENCY_DISABLED => 0,
+      TRANSPARENCY_ALPHA => 1,
+      TRANSPARENCY_ALPHA_SCISSOR => 2,
+      TRANSPARENCY_ALPHA_HASH => 3,
+      TRANSPARENCY_ALPHA_DEPTH_PRE_PASS => 4,
+      TRANSPARENCY_MAX => 5);
+   for Transparency'Size use 64;
+
+   type ShadingMode is
+     (SHADING_MODE_UNSHADED,
+      SHADING_MODE_PER_PIXEL,
+      SHADING_MODE_PER_VERTEX,
+      SHADING_MODE_MAX);
+   for ShadingMode use
+     (SHADING_MODE_UNSHADED => 0,
+      SHADING_MODE_PER_PIXEL => 1,
+      SHADING_MODE_PER_VERTEX => 2,
+      SHADING_MODE_MAX => 3);
+   for ShadingMode'Size use 64;
+
+   type Feature is
+     (FEATURE_EMISSION,
+      FEATURE_NORMAL_MAPPING,
+      FEATURE_RIM,
+      FEATURE_CLEARCOAT,
+      FEATURE_ANISOTROPY,
+      FEATURE_AMBIENT_OCCLUSION,
+      FEATURE_HEIGHT_MAPPING,
+      FEATURE_SUBSURFACE_SCATTERING,
+      FEATURE_SUBSURFACE_TRANSMITTANCE,
+      FEATURE_BACKLIGHT,
+      FEATURE_REFRACTION,
+      FEATURE_DETAIL,
+      FEATURE_BENT_NORMAL_MAPPING,
+      FEATURE_PARTICLES_ANIMATION,
+      FEATURE_MAX);
+   for Feature use
+     (FEATURE_EMISSION => 0,
+      FEATURE_NORMAL_MAPPING => 1,
+      FEATURE_RIM => 2,
+      FEATURE_CLEARCOAT => 3,
+      FEATURE_ANISOTROPY => 4,
+      FEATURE_AMBIENT_OCCLUSION => 5,
+      FEATURE_HEIGHT_MAPPING => 6,
+      FEATURE_SUBSURFACE_SCATTERING => 7,
+      FEATURE_SUBSURFACE_TRANSMITTANCE => 8,
+      FEATURE_BACKLIGHT => 9,
+      FEATURE_REFRACTION => 10,
+      FEATURE_DETAIL => 11,
+      FEATURE_BENT_NORMAL_MAPPING => 12,
+      FEATURE_PARTICLES_ANIMATION => 13,
+      FEATURE_MAX => 14);
+   for Feature'Size use 64;
+
+   type BlendMode is
+     (BLEND_MODE_MIX,
+      BLEND_MODE_ADD,
+      BLEND_MODE_SUB,
+      BLEND_MODE_MUL,
+      BLEND_MODE_PREMULT_ALPHA);
+   for BlendMode use
+     (BLEND_MODE_MIX => 0,
+      BLEND_MODE_ADD => 1,
+      BLEND_MODE_SUB => 2,
+      BLEND_MODE_MUL => 3,
+      BLEND_MODE_PREMULT_ALPHA => 4);
+   for BlendMode'Size use 64;
+
+   type AlphaAntiAliasing is
+     (ALPHA_ANTIALIASING_OFF,
+      ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE,
+      ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE_AND_TO_ONE);
+   for AlphaAntiAliasing use
+     (ALPHA_ANTIALIASING_OFF => 0,
+      ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE => 1,
+      ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE_AND_TO_ONE => 2);
+   for AlphaAntiAliasing'Size use 64;
+
+   type DepthDrawMode is
+     (DEPTH_DRAW_OPAQUE_ONLY,
+      DEPTH_DRAW_ALWAYS,
+      DEPTH_DRAW_DISABLED);
+   for DepthDrawMode use
+     (DEPTH_DRAW_OPAQUE_ONLY => 0,
+      DEPTH_DRAW_ALWAYS => 1,
+      DEPTH_DRAW_DISABLED => 2);
+   for DepthDrawMode'Size use 64;
+
+   type DepthTest is
+     (DEPTH_TEST_DEFAULT,
+      DEPTH_TEST_INVERTED);
+   for DepthTest use
+     (DEPTH_TEST_DEFAULT => 0,
+      DEPTH_TEST_INVERTED => 1);
+   for DepthTest'Size use 64;
+
+   type CullMode is
+     (CULL_BACK,
+      CULL_FRONT,
+      CULL_DISABLED);
+   for CullMode use
+     (CULL_BACK => 0,
+      CULL_FRONT => 1,
+      CULL_DISABLED => 2);
+   for CullMode'Size use 64;
+
+   type Flags is
+     (FLAG_DISABLE_DEPTH_TEST,
+      FLAG_ALBEDO_FROM_VERTEX_COLOR,
+      FLAG_SRGB_VERTEX_COLOR,
+      FLAG_USE_POINT_SIZE,
+      FLAG_FIXED_SIZE,
+      FLAG_BILLBOARD_KEEP_SCALE,
+      FLAG_UV1_USE_TRIPLANAR,
+      FLAG_UV2_USE_TRIPLANAR,
+      FLAG_UV1_USE_WORLD_TRIPLANAR,
+      FLAG_UV2_USE_WORLD_TRIPLANAR,
+      FLAG_AO_ON_UV2,
+      FLAG_EMISSION_ON_UV2,
+      FLAG_ALBEDO_TEXTURE_FORCE_SRGB,
+      FLAG_DONT_RECEIVE_SHADOWS,
+      FLAG_DISABLE_AMBIENT_LIGHT,
+      FLAG_USE_SHADOW_TO_OPACITY,
+      FLAG_USE_TEXTURE_REPEAT,
+      FLAG_INVERT_HEIGHTMAP,
+      FLAG_SUBSURFACE_MODE_SKIN,
+      FLAG_PARTICLE_TRAILS_MODE,
+      FLAG_ALBEDO_TEXTURE_MSDF,
+      FLAG_DISABLE_FOG,
+      FLAG_DISABLE_SPECULAR_OCCLUSION,
+      FLAG_USE_Z_CLIP_SCALE,
+      FLAG_USE_FOV_OVERRIDE,
+      FLAG_MAX);
+   for Flags use
+     (FLAG_DISABLE_DEPTH_TEST => 0,
+      FLAG_ALBEDO_FROM_VERTEX_COLOR => 1,
+      FLAG_SRGB_VERTEX_COLOR => 2,
+      FLAG_USE_POINT_SIZE => 3,
+      FLAG_FIXED_SIZE => 4,
+      FLAG_BILLBOARD_KEEP_SCALE => 5,
+      FLAG_UV1_USE_TRIPLANAR => 6,
+      FLAG_UV2_USE_TRIPLANAR => 7,
+      FLAG_UV1_USE_WORLD_TRIPLANAR => 8,
+      FLAG_UV2_USE_WORLD_TRIPLANAR => 9,
+      FLAG_AO_ON_UV2 => 10,
+      FLAG_EMISSION_ON_UV2 => 11,
+      FLAG_ALBEDO_TEXTURE_FORCE_SRGB => 12,
+      FLAG_DONT_RECEIVE_SHADOWS => 13,
+      FLAG_DISABLE_AMBIENT_LIGHT => 14,
+      FLAG_USE_SHADOW_TO_OPACITY => 15,
+      FLAG_USE_TEXTURE_REPEAT => 16,
+      FLAG_INVERT_HEIGHTMAP => 17,
+      FLAG_SUBSURFACE_MODE_SKIN => 18,
+      FLAG_PARTICLE_TRAILS_MODE => 19,
+      FLAG_ALBEDO_TEXTURE_MSDF => 20,
+      FLAG_DISABLE_FOG => 21,
+      FLAG_DISABLE_SPECULAR_OCCLUSION => 22,
+      FLAG_USE_Z_CLIP_SCALE => 23,
+      FLAG_USE_FOV_OVERRIDE => 24,
+      FLAG_MAX => 25);
+   for Flags'Size use 64;
+
+   type DiffuseMode is
+     (DIFFUSE_BURLEY,
+      DIFFUSE_LAMBERT,
+      DIFFUSE_LAMBERT_WRAP,
+      DIFFUSE_TOON);
+   for DiffuseMode use
+     (DIFFUSE_BURLEY => 0,
+      DIFFUSE_LAMBERT => 1,
+      DIFFUSE_LAMBERT_WRAP => 2,
+      DIFFUSE_TOON => 3);
+   for DiffuseMode'Size use 64;
+
+   type SpecularMode is
+     (SPECULAR_SCHLICK_GGX,
+      SPECULAR_TOON,
+      SPECULAR_DISABLED);
+   for SpecularMode use
+     (SPECULAR_SCHLICK_GGX => 0,
+      SPECULAR_TOON => 1,
+      SPECULAR_DISABLED => 2);
+   for SpecularMode'Size use 64;
+
+   type BillboardMode is
+     (BILLBOARD_DISABLED,
+      BILLBOARD_ENABLED,
+      BILLBOARD_FIXED_Y,
+      BILLBOARD_PARTICLES);
+   for BillboardMode use
+     (BILLBOARD_DISABLED => 0,
+      BILLBOARD_ENABLED => 1,
+      BILLBOARD_FIXED_Y => 2,
+      BILLBOARD_PARTICLES => 3);
+   for BillboardMode'Size use 64;
+
+   type TextureChannel is
+     (TEXTURE_CHANNEL_RED,
+      TEXTURE_CHANNEL_GREEN,
+      TEXTURE_CHANNEL_BLUE,
+      TEXTURE_CHANNEL_ALPHA,
+      TEXTURE_CHANNEL_GRAYSCALE);
+   for TextureChannel use
+     (TEXTURE_CHANNEL_RED => 0,
+      TEXTURE_CHANNEL_GREEN => 1,
+      TEXTURE_CHANNEL_BLUE => 2,
+      TEXTURE_CHANNEL_ALPHA => 3,
+      TEXTURE_CHANNEL_GRAYSCALE => 4);
+   for TextureChannel'Size use 64;
+
+   type EmissionOperator is
+     (EMISSION_OP_ADD,
+      EMISSION_OP_MULTIPLY);
+   for EmissionOperator use
+     (EMISSION_OP_ADD => 0,
+      EMISSION_OP_MULTIPLY => 1);
+   for EmissionOperator'Size use 64;
+
+   type DistanceFadeMode is
+     (DISTANCE_FADE_DISABLED,
+      DISTANCE_FADE_PIXEL_ALPHA,
+      DISTANCE_FADE_PIXEL_DITHER,
+      DISTANCE_FADE_OBJECT_DITHER);
+   for DistanceFadeMode use
+     (DISTANCE_FADE_DISABLED => 0,
+      DISTANCE_FADE_PIXEL_ALPHA => 1,
+      DISTANCE_FADE_PIXEL_DITHER => 2,
+      DISTANCE_FADE_OBJECT_DITHER => 3);
+   for DistanceFadeMode'Size use 64;
+
+   type StencilMode is
+     (STENCIL_MODE_DISABLED,
+      STENCIL_MODE_OUTLINE,
+      STENCIL_MODE_XRAY,
+      STENCIL_MODE_CUSTOM);
+   for StencilMode use
+     (STENCIL_MODE_DISABLED => 0,
+      STENCIL_MODE_OUTLINE => 1,
+      STENCIL_MODE_XRAY => 2,
+      STENCIL_MODE_CUSTOM => 3);
+   for StencilMode'Size use 64;
+
+   type StencilFlags is
+     (STENCIL_FLAG_READ,
+      STENCIL_FLAG_WRITE,
+      STENCIL_FLAG_WRITE_DEPTH_FAIL);
+   for StencilFlags use
+     (STENCIL_FLAG_READ => 1,
+      STENCIL_FLAG_WRITE => 2,
+      STENCIL_FLAG_WRITE_DEPTH_FAIL => 4);
+   for StencilFlags'Size use 64;
+
+   type StencilCompare is
+     (STENCIL_COMPARE_ALWAYS,
+      STENCIL_COMPARE_LESS,
+      STENCIL_COMPARE_EQUAL,
+      STENCIL_COMPARE_LESS_OR_EQUAL,
+      STENCIL_COMPARE_GREATER,
+      STENCIL_COMPARE_NOT_EQUAL,
+      STENCIL_COMPARE_GREATER_OR_EQUAL);
+   for StencilCompare use
+     (STENCIL_COMPARE_ALWAYS => 0,
+      STENCIL_COMPARE_LESS => 1,
+      STENCIL_COMPARE_EQUAL => 2,
+      STENCIL_COMPARE_LESS_OR_EQUAL => 3,
+      STENCIL_COMPARE_GREATER => 4,
+      STENCIL_COMPARE_NOT_EQUAL => 5,
+      STENCIL_COMPARE_GREATER_OR_EQUAL => 6);
+   for StencilCompare'Size use 64;
+
+   procedure Set_Albedo (Self : Godot.BaseMaterial3D.BaseMaterial3D; Albedo : Godot.Color);
+
+   function Get_Albedo (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.Color;
+
+   procedure Set_Transparency
+     (Self               : Godot.BaseMaterial3D.BaseMaterial3D;
+      Transparency_Value : Godot.BaseMaterial3D.Transparency);
+
+   function Get_Transparency (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.BaseMaterial3D.Transparency;
+
+   procedure Set_Alpha_Antialiasing
+     (Self     : Godot.BaseMaterial3D.BaseMaterial3D;
+      Alpha_Aa : Godot.BaseMaterial3D.AlphaAntiAliasing);
+
+   function Get_Alpha_Antialiasing
+     (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.BaseMaterial3D.AlphaAntiAliasing;
+
+   procedure Set_Alpha_Antialiasing_Edge (Self : Godot.BaseMaterial3D.BaseMaterial3D; Edge : Float);
+
+   function Get_Alpha_Antialiasing_Edge (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Shading_Mode
+     (Self         : Godot.BaseMaterial3D.BaseMaterial3D;
+      Shading_Mode : Godot.BaseMaterial3D.ShadingMode);
+
+   function Get_Shading_Mode (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.BaseMaterial3D.ShadingMode;
+
+   procedure Set_Specular (Self : Godot.BaseMaterial3D.BaseMaterial3D; Specular : Float);
+
+   function Get_Specular (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Metallic (Self : Godot.BaseMaterial3D.BaseMaterial3D; Metallic : Float);
+
+   function Get_Metallic (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Roughness (Self : Godot.BaseMaterial3D.BaseMaterial3D; Roughness : Float);
+
+   function Get_Roughness (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Emission (Self : Godot.BaseMaterial3D.BaseMaterial3D; Emission : Godot.Color);
+
+   function Get_Emission (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.Color;
+
+   procedure Set_Emission_Energy_Multiplier
+     (Self                       : Godot.BaseMaterial3D.BaseMaterial3D;
+      Emission_Energy_Multiplier : Float);
+
+   function Get_Emission_Energy_Multiplier (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Emission_Intensity (Self : Godot.BaseMaterial3D.BaseMaterial3D; Emission_Energy_Multiplier : Float);
+
+   function Get_Emission_Intensity (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Normal_Scale (Self : Godot.BaseMaterial3D.BaseMaterial3D; Normal_Scale : Float);
+
+   function Get_Normal_Scale (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Rim (Self : Godot.BaseMaterial3D.BaseMaterial3D; Rim : Float);
+
+   function Get_Rim (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Rim_Tint (Self : Godot.BaseMaterial3D.BaseMaterial3D; Rim_Tint : Float);
+
+   function Get_Rim_Tint (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Clearcoat (Self : Godot.BaseMaterial3D.BaseMaterial3D; Clearcoat : Float);
+
+   function Get_Clearcoat (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Clearcoat_Roughness (Self : Godot.BaseMaterial3D.BaseMaterial3D; Clearcoat_Roughness : Float);
+
+   function Get_Clearcoat_Roughness (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Anisotropy (Self : Godot.BaseMaterial3D.BaseMaterial3D; Anisotropy : Float);
+
+   function Get_Anisotropy (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Heightmap_Scale (Self : Godot.BaseMaterial3D.BaseMaterial3D; Heightmap_Scale : Float);
+
+   function Get_Heightmap_Scale (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Subsurface_Scattering_Strength (Self : Godot.BaseMaterial3D.BaseMaterial3D; Strength : Float);
+
+   function Get_Subsurface_Scattering_Strength (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Transmittance_Color (Self : Godot.BaseMaterial3D.BaseMaterial3D; Color_Value : Godot.Color);
+
+   function Get_Transmittance_Color (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.Color;
+
+   procedure Set_Transmittance_Depth (Self : Godot.BaseMaterial3D.BaseMaterial3D; Depth : Float);
+
+   function Get_Transmittance_Depth (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Transmittance_Boost (Self : Godot.BaseMaterial3D.BaseMaterial3D; Boost : Float);
+
+   function Get_Transmittance_Boost (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Backlight (Self : Godot.BaseMaterial3D.BaseMaterial3D; Backlight : Godot.Color);
+
+   function Get_Backlight (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.Color;
+
+   procedure Set_Refraction (Self : Godot.BaseMaterial3D.BaseMaterial3D; Refraction : Float);
+
+   function Get_Refraction (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Point_Size (Self : Godot.BaseMaterial3D.BaseMaterial3D; Point_Size : Float);
+
+   function Get_Point_Size (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Detail_Uv (Self : Godot.BaseMaterial3D.BaseMaterial3D; Detail_Uv : Godot.BaseMaterial3D.DetailUV);
+
+   function Get_Detail_Uv (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.BaseMaterial3D.DetailUV;
+
+   procedure Set_Blend_Mode (Self : Godot.BaseMaterial3D.BaseMaterial3D; Blend_Mode : Godot.BaseMaterial3D.BlendMode);
+
+   function Get_Blend_Mode (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.BaseMaterial3D.BlendMode;
+
+   procedure Set_Depth_Draw_Mode
+     (Self            : Godot.BaseMaterial3D.BaseMaterial3D;
+      Depth_Draw_Mode : Godot.BaseMaterial3D.DepthDrawMode);
+
+   function Get_Depth_Draw_Mode
+     (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.BaseMaterial3D.DepthDrawMode;
+
+   procedure Set_Depth_Test (Self : Godot.BaseMaterial3D.BaseMaterial3D; Depth_Test : Godot.BaseMaterial3D.DepthTest);
+
+   function Get_Depth_Test (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.BaseMaterial3D.DepthTest;
+
+   procedure Set_Cull_Mode (Self : Godot.BaseMaterial3D.BaseMaterial3D; Cull_Mode : Godot.BaseMaterial3D.CullMode);
+
+   function Get_Cull_Mode (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.BaseMaterial3D.CullMode;
+
+   procedure Set_Diffuse_Mode
+     (Self         : Godot.BaseMaterial3D.BaseMaterial3D;
+      Diffuse_Mode : Godot.BaseMaterial3D.DiffuseMode);
+
+   function Get_Diffuse_Mode (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.BaseMaterial3D.DiffuseMode;
+
+   procedure Set_Specular_Mode
+     (Self          : Godot.BaseMaterial3D.BaseMaterial3D;
+      Specular_Mode : Godot.BaseMaterial3D.SpecularMode);
+
+   function Get_Specular_Mode (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.BaseMaterial3D.SpecularMode;
+
+   procedure Set_Flag
+     (Self   : Godot.BaseMaterial3D.BaseMaterial3D;
+      Flag   : Godot.BaseMaterial3D.Flags;
+      Enable : Boolean);
+
+   function Get_Flag (Self : Godot.BaseMaterial3D.BaseMaterial3D; Flag : Godot.BaseMaterial3D.Flags) return Boolean;
+
+   procedure Set_Texture_Filter
+     (Self : Godot.BaseMaterial3D.BaseMaterial3D;
+      Mode : Godot.BaseMaterial3D.TextureFilter);
+
+   function Get_Texture_Filter (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.BaseMaterial3D.TextureFilter;
+
+   procedure Set_Feature
+     (Self          : Godot.BaseMaterial3D.BaseMaterial3D;
+      Feature_Value : Godot.BaseMaterial3D.Feature;
+      Enable        : Boolean);
+
+   function Get_Feature
+     (Self          : Godot.BaseMaterial3D.BaseMaterial3D;
+      Feature_Value : Godot.BaseMaterial3D.Feature) return Boolean;
+
+   procedure Set_Texture
+     (Self    : Godot.BaseMaterial3D.BaseMaterial3D;
+      Param   : Godot.BaseMaterial3D.TextureParam;
+      Texture : Godot.Texture2D.Texture2D'Class);
+
+   function Get_Texture
+     (Self  : Godot.BaseMaterial3D.BaseMaterial3D;
+      Param : Godot.BaseMaterial3D.TextureParam) return Godot.Texture2D.Texture2D'Class;
+
+   procedure Set_Detail_Blend_Mode
+     (Self              : Godot.BaseMaterial3D.BaseMaterial3D;
+      Detail_Blend_Mode : Godot.BaseMaterial3D.BlendMode);
+
+   function Get_Detail_Blend_Mode (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.BaseMaterial3D.BlendMode;
+
+   procedure Set_Uv_1_Scale (Self : Godot.BaseMaterial3D.BaseMaterial3D; Scale : Godot.Vector3);
+
+   function Get_Uv_1_Scale (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.Vector3;
+
+   procedure Set_Uv_1_Offset (Self : Godot.BaseMaterial3D.BaseMaterial3D; Offset : Godot.Vector3);
+
+   function Get_Uv_1_Offset (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.Vector3;
+
+   procedure Set_Uv_1_Triplanar_Blend_Sharpness (Self : Godot.BaseMaterial3D.BaseMaterial3D; Sharpness : Float);
+
+   function Get_Uv_1_Triplanar_Blend_Sharpness (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Uv_2_Scale (Self : Godot.BaseMaterial3D.BaseMaterial3D; Scale : Godot.Vector3);
+
+   function Get_Uv_2_Scale (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.Vector3;
+
+   procedure Set_Uv_2_Offset (Self : Godot.BaseMaterial3D.BaseMaterial3D; Offset : Godot.Vector3);
+
+   function Get_Uv_2_Offset (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.Vector3;
+
+   procedure Set_Uv_2_Triplanar_Blend_Sharpness (Self : Godot.BaseMaterial3D.BaseMaterial3D; Sharpness : Float);
+
+   function Get_Uv_2_Triplanar_Blend_Sharpness (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Billboard_Mode
+     (Self : Godot.BaseMaterial3D.BaseMaterial3D;
+      Mode : Godot.BaseMaterial3D.BillboardMode);
+
+   function Get_Billboard_Mode (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.BaseMaterial3D.BillboardMode;
+
+   procedure Set_Particles_Anim_H_Frames (Self : Godot.BaseMaterial3D.BaseMaterial3D; Frames : Integer);
+
+   function Get_Particles_Anim_H_Frames (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Integer;
+
+   procedure Set_Particles_Anim_V_Frames (Self : Godot.BaseMaterial3D.BaseMaterial3D; Frames : Integer);
+
+   function Get_Particles_Anim_V_Frames (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Integer;
+
+   procedure Set_Particles_Anim_Loop (Self : Godot.BaseMaterial3D.BaseMaterial3D; Loop_Value : Boolean);
+
+   function Get_Particles_Anim_Loop (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Boolean;
+
+   procedure Set_Heightmap_Deep_Parallax (Self : Godot.BaseMaterial3D.BaseMaterial3D; Enable : Boolean);
+
+   function Is_Heightmap_Deep_Parallax_Enabled (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Boolean;
+
+   procedure Set_Heightmap_Deep_Parallax_Min_Layers (Self : Godot.BaseMaterial3D.BaseMaterial3D; Layer : Integer);
+
+   function Get_Heightmap_Deep_Parallax_Min_Layers (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Integer;
+
+   procedure Set_Heightmap_Deep_Parallax_Max_Layers (Self : Godot.BaseMaterial3D.BaseMaterial3D; Layer : Integer);
+
+   function Get_Heightmap_Deep_Parallax_Max_Layers (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Integer;
+
+   procedure Set_Heightmap_Deep_Parallax_Flip_Tangent (Self : Godot.BaseMaterial3D.BaseMaterial3D; Flip : Boolean);
+
+   function Get_Heightmap_Deep_Parallax_Flip_Tangent (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Boolean;
+
+   procedure Set_Heightmap_Deep_Parallax_Flip_Binormal (Self : Godot.BaseMaterial3D.BaseMaterial3D; Flip : Boolean);
+
+   function Get_Heightmap_Deep_Parallax_Flip_Binormal (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Boolean;
+
+   procedure Set_Grow (Self : Godot.BaseMaterial3D.BaseMaterial3D; Amount : Float);
+
+   function Get_Grow (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Emission_Operator
+     (Self     : Godot.BaseMaterial3D.BaseMaterial3D;
+      Operator : Godot.BaseMaterial3D.EmissionOperator);
+
+   function Get_Emission_Operator
+     (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.BaseMaterial3D.EmissionOperator;
+
+   procedure Set_Ao_Light_Affect (Self : Godot.BaseMaterial3D.BaseMaterial3D; Amount : Float);
+
+   function Get_Ao_Light_Affect (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Alpha_Scissor_Threshold (Self : Godot.BaseMaterial3D.BaseMaterial3D; Threshold : Float);
+
+   function Get_Alpha_Scissor_Threshold (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Alpha_Hash_Scale (Self : Godot.BaseMaterial3D.BaseMaterial3D; Threshold : Float);
+
+   function Get_Alpha_Hash_Scale (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Grow_Enabled (Self : Godot.BaseMaterial3D.BaseMaterial3D; Enable : Boolean);
+
+   function Is_Grow_Enabled (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Boolean;
+
+   procedure Set_Metallic_Texture_Channel
+     (Self    : Godot.BaseMaterial3D.BaseMaterial3D;
+      Channel : Godot.BaseMaterial3D.TextureChannel);
+
+   function Get_Metallic_Texture_Channel
+     (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.BaseMaterial3D.TextureChannel;
+
+   procedure Set_Roughness_Texture_Channel
+     (Self    : Godot.BaseMaterial3D.BaseMaterial3D;
+      Channel : Godot.BaseMaterial3D.TextureChannel);
+
+   function Get_Roughness_Texture_Channel
+     (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.BaseMaterial3D.TextureChannel;
+
+   procedure Set_Ao_Texture_Channel
+     (Self    : Godot.BaseMaterial3D.BaseMaterial3D;
+      Channel : Godot.BaseMaterial3D.TextureChannel);
+
+   function Get_Ao_Texture_Channel
+     (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.BaseMaterial3D.TextureChannel;
+
+   procedure Set_Refraction_Texture_Channel
+     (Self    : Godot.BaseMaterial3D.BaseMaterial3D;
+      Channel : Godot.BaseMaterial3D.TextureChannel);
+
+   function Get_Refraction_Texture_Channel
+     (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.BaseMaterial3D.TextureChannel;
+
+   procedure Set_Proximity_Fade_Enabled (Self : Godot.BaseMaterial3D.BaseMaterial3D; Enabled : Boolean);
+
+   function Is_Proximity_Fade_Enabled (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Boolean;
+
+   procedure Set_Proximity_Fade_Distance (Self : Godot.BaseMaterial3D.BaseMaterial3D; Distance : Float);
+
+   function Get_Proximity_Fade_Distance (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Msdf_Pixel_Range (Self : Godot.BaseMaterial3D.BaseMaterial3D; Range_Value : Float);
+
+   function Get_Msdf_Pixel_Range (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Msdf_Outline_Size (Self : Godot.BaseMaterial3D.BaseMaterial3D; Size : Float);
+
+   function Get_Msdf_Outline_Size (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Distance_Fade
+     (Self : Godot.BaseMaterial3D.BaseMaterial3D;
+      Mode : Godot.BaseMaterial3D.DistanceFadeMode);
+
+   function Get_Distance_Fade
+     (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.BaseMaterial3D.DistanceFadeMode;
+
+   procedure Set_Distance_Fade_Max_Distance (Self : Godot.BaseMaterial3D.BaseMaterial3D; Distance : Float);
+
+   function Get_Distance_Fade_Max_Distance (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Distance_Fade_Min_Distance (Self : Godot.BaseMaterial3D.BaseMaterial3D; Distance : Float);
+
+   function Get_Distance_Fade_Min_Distance (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Z_Clip_Scale (Self : Godot.BaseMaterial3D.BaseMaterial3D; Scale : Float);
+
+   function Get_Z_Clip_Scale (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Fov_Override (Self : Godot.BaseMaterial3D.BaseMaterial3D; Scale : Float);
+
+   function Get_Fov_Override (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   procedure Set_Stencil_Mode
+     (Self         : Godot.BaseMaterial3D.BaseMaterial3D;
+      Stencil_Mode : Godot.BaseMaterial3D.StencilMode);
+
+   function Get_Stencil_Mode (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.BaseMaterial3D.StencilMode;
+
+   procedure Set_Stencil_Flags (Self : Godot.BaseMaterial3D.BaseMaterial3D; Stencil_Flags : Integer);
+
+   function Get_Stencil_Flags (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Integer;
+
+   procedure Set_Stencil_Compare
+     (Self            : Godot.BaseMaterial3D.BaseMaterial3D;
+      Stencil_Compare : Godot.BaseMaterial3D.StencilCompare);
+
+   function Get_Stencil_Compare
+     (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.BaseMaterial3D.StencilCompare;
+
+   procedure Set_Stencil_Reference (Self : Godot.BaseMaterial3D.BaseMaterial3D; Stencil_Reference : Integer);
+
+   function Get_Stencil_Reference (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Integer;
+
+   procedure Set_Stencil_Effect_Color (Self : Godot.BaseMaterial3D.BaseMaterial3D; Stencil_Color : Godot.Color);
+
+   function Get_Stencil_Effect_Color (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Godot.Color;
+
+   procedure Set_Stencil_Effect_Outline_Thickness
+     (Self                      : Godot.BaseMaterial3D.BaseMaterial3D;
+      Stencil_Outline_Thickness : Float);
+
+   function Get_Stencil_Effect_Outline_Thickness (Self : Godot.BaseMaterial3D.BaseMaterial3D) return Float;
+
+   --  Make Extended, an Ada type derived from BaseMaterial3D, a new Godot class named Name. Give the procedures
+   --  that override Godot's virtual methods (Ready => My_Ready'Access...); leave out the others. Instantiate at
+   --  library level, and call Register when your library initializes at the Scene level.
+   --  Runs_In_Editor: run the class's code in the editor too, as GDScript's @tool does.
+   generic
+      type Extended is new Godot.BaseMaterial3D.BaseMaterial3D with private;
+      Name : Standard.String;
+      Runs_In_Editor : Boolean := False;
+      Get_Shader_Rid :
+        access function
+          (Self : in out Extended)
+          return Godot.RID := null;
+      Get_Shader_Mode :
+        access function
+          (Self : in out Extended)
+          return Godot.Shader.Mode := null;
+      Can_Do_Next_Pass :
+        access function
+          (Self : in out Extended)
+          return Boolean := null;
+      Can_Use_Render_Priority :
+        access function
+          (Self : in out Extended)
+          return Boolean := null;
+      Setup_Local_To_Scene :
+        access procedure
+          (Self : in out Extended) := null;
+      Get_Rid :
+        access function
+          (Self : in out Extended)
+          return Godot.RID := null;
+      Reset_State :
+        access procedure
+          (Self : in out Extended) := null;
+      Set_Path_Cache :
+        access procedure
+          (Self : in out Extended;
+           Path : Godot.GString) := null;
+   package Extension is
+
+      procedure Register;
+
+      --  The Ada object of Item, or null if Item is not an instance of this class.
+      function Get (Item : Godot.Wrapper'Class) return access Extended;
+
+   end Extension;
+
+private
+
+   --  Tell the runtime about this class, as the package elaborates.
+   procedure Register;
+
+end Godot.BaseMaterial3D;

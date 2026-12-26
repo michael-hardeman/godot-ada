@@ -1,0 +1,667 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.Curve;
+with Godot.InputEvent;
+with Godot.Runtime;
+with Godot.Skeleton3D;
+with Godot.Virtuals;
+with Interfaces;
+with System;
+with Ada.Unchecked_Deallocation;
+with System.Address_To_Access_Conversions;
+with Godot.Registry;
+with Godot.Virtuals.Node;
+with Godot.Virtuals.SkeletonModifier3D;
+
+package body Godot.BoneTwistDisperser3D is
+
+   pragma Warnings (Off, "use clause for type*");
+   use type Interfaces.Integer_64;
+   use type Interfaces.Unsigned_8;
+   pragma Warnings (On, "use clause for type*");
+
+   function Make (Handle : System.Address; Counted : Boolean) return Godot.Wrapper'Class is
+   begin
+      return Result : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D do
+         Godot.Wrapper (Result).Handle := Handle;
+         Godot.Wrapper (Result).Counted := Counted;
+      end return;
+   end Make;
+
+   function Create return BoneTwistDisperser3D'Class is
+   begin
+      return BoneTwistDisperser3D'Class (Runtime.Construct_Object ("BoneTwistDisperser3D", BoneTwistDisperser3D'Tag,
+        Counted => False));
+   end Create;
+
+   Set_Setting_Count_Bind : Runtime.Method_Cache;
+
+   procedure Set_Setting_Count (Self : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D; Count : Integer) is
+      Count_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Count);
+   begin
+      Runtime.Call (Set_Setting_Count_Bind, "BoneTwistDisperser3D", "set_setting_count", 1286410249,
+         Godot.Handle (Self), [Count_Argument'Address], System.Null_Address);
+   end Set_Setting_Count;
+
+   Get_Setting_Count_Bind : Runtime.Method_Cache;
+
+   function Get_Setting_Count (Self : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D) return Integer is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Setting_Count_Bind, "BoneTwistDisperser3D", "get_setting_count", 3905245786,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Integer (Result);
+   end Get_Setting_Count;
+
+   Clear_Settings_Bind : Runtime.Method_Cache;
+
+   procedure Clear_Settings (Self : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D) is
+   begin
+      Runtime.Call (Clear_Settings_Bind, "BoneTwistDisperser3D", "clear_settings", 3218959716, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
+   end Clear_Settings;
+
+   Set_Mutable_Bone_Axes_Bind : Runtime.Method_Cache;
+
+   procedure Set_Mutable_Bone_Axes (Self : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D; Enabled : Boolean) is
+      Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
+   begin
+      Runtime.Call (Set_Mutable_Bone_Axes_Bind, "BoneTwistDisperser3D", "set_mutable_bone_axes", 2586408642,
+         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+   end Set_Mutable_Bone_Axes;
+
+   Are_Bone_Axes_Mutable_Bind : Runtime.Method_Cache;
+
+   function Are_Bone_Axes_Mutable (Self : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Are_Bone_Axes_Mutable_Bind, "BoneTwistDisperser3D", "are_bone_axes_mutable", 36873697,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Are_Bone_Axes_Mutable;
+
+   Set_Root_Bone_Name_Bind : Runtime.Method_Cache;
+
+   procedure Set_Root_Bone_Name
+     (Self      : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
+      Index     : Integer;
+      Bone_Name : Godot.GString) is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+   begin
+      Runtime.Call (Set_Root_Bone_Name_Bind, "BoneTwistDisperser3D", "set_root_bone_name", 501894301,
+         Godot.Handle (Self), [Index_Argument'Address, Bone_Name.Value.Native'Address], System.Null_Address);
+   end Set_Root_Bone_Name;
+
+   Get_Root_Bone_Name_Bind : Runtime.Method_Cache;
+
+   function Get_Root_Bone_Name
+     (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
+      Index : Integer) return Godot.GString is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Result : aliased Godot.GString;
+   begin
+      Runtime.Call (Get_Root_Bone_Name_Bind, "BoneTwistDisperser3D", "get_root_bone_name", 844755477,
+         Godot.Handle (Self), [Index_Argument'Address], Result.Value.Native'Address);
+      return Result;
+   end Get_Root_Bone_Name;
+
+   Set_Root_Bone_Bind : Runtime.Method_Cache;
+
+   procedure Set_Root_Bone
+     (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
+      Index : Integer;
+      Bone  : Integer) is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Bone_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone);
+   begin
+      Runtime.Call (Set_Root_Bone_Bind, "BoneTwistDisperser3D", "set_root_bone", 3937882851, Godot.Handle (Self),
+         [Index_Argument'Address, Bone_Argument'Address], System.Null_Address);
+   end Set_Root_Bone;
+
+   Get_Root_Bone_Bind : Runtime.Method_Cache;
+
+   function Get_Root_Bone (Self : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D; Index : Integer) return Integer is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Root_Bone_Bind, "BoneTwistDisperser3D", "get_root_bone", 923996154, Godot.Handle (Self),
+         [Index_Argument'Address], Result'Address);
+      return Integer (Result);
+   end Get_Root_Bone;
+
+   Set_End_Bone_Name_Bind : Runtime.Method_Cache;
+
+   procedure Set_End_Bone_Name
+     (Self      : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
+      Index     : Integer;
+      Bone_Name : Godot.GString) is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+   begin
+      Runtime.Call (Set_End_Bone_Name_Bind, "BoneTwistDisperser3D", "set_end_bone_name", 501894301,
+         Godot.Handle (Self), [Index_Argument'Address, Bone_Name.Value.Native'Address], System.Null_Address);
+   end Set_End_Bone_Name;
+
+   Get_End_Bone_Name_Bind : Runtime.Method_Cache;
+
+   function Get_End_Bone_Name
+     (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
+      Index : Integer) return Godot.GString is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Result : aliased Godot.GString;
+   begin
+      Runtime.Call (Get_End_Bone_Name_Bind, "BoneTwistDisperser3D", "get_end_bone_name", 844755477,
+         Godot.Handle (Self), [Index_Argument'Address], Result.Value.Native'Address);
+      return Result;
+   end Get_End_Bone_Name;
+
+   Set_End_Bone_Bind : Runtime.Method_Cache;
+
+   procedure Set_End_Bone
+     (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
+      Index : Integer;
+      Bone  : Integer) is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Bone_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone);
+   begin
+      Runtime.Call (Set_End_Bone_Bind, "BoneTwistDisperser3D", "set_end_bone", 3937882851, Godot.Handle (Self),
+         [Index_Argument'Address, Bone_Argument'Address], System.Null_Address);
+   end Set_End_Bone;
+
+   Get_End_Bone_Bind : Runtime.Method_Cache;
+
+   function Get_End_Bone (Self : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D; Index : Integer) return Integer is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_End_Bone_Bind, "BoneTwistDisperser3D", "get_end_bone", 923996154, Godot.Handle (Self),
+         [Index_Argument'Address], Result'Address);
+      return Integer (Result);
+   end Get_End_Bone;
+
+   Get_Reference_Bone_Name_Bind : Runtime.Method_Cache;
+
+   function Get_Reference_Bone_Name
+     (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
+      Index : Integer) return Godot.GString is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Result : aliased Godot.GString;
+   begin
+      Runtime.Call (Get_Reference_Bone_Name_Bind, "BoneTwistDisperser3D", "get_reference_bone_name", 844755477,
+         Godot.Handle (Self), [Index_Argument'Address], Result.Value.Native'Address);
+      return Result;
+   end Get_Reference_Bone_Name;
+
+   Get_Reference_Bone_Bind : Runtime.Method_Cache;
+
+   function Get_Reference_Bone
+     (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
+      Index : Integer) return Integer is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Reference_Bone_Bind, "BoneTwistDisperser3D", "get_reference_bone", 923996154,
+         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+      return Integer (Result);
+   end Get_Reference_Bone;
+
+   Set_Extend_End_Bone_Bind : Runtime.Method_Cache;
+
+   procedure Set_Extend_End_Bone
+     (Self    : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
+      Index   : Integer;
+      Enabled : Boolean) is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
+   begin
+      Runtime.Call (Set_Extend_End_Bone_Bind, "BoneTwistDisperser3D", "set_extend_end_bone", 300928843,
+         Godot.Handle (Self), [Index_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+   end Set_Extend_End_Bone;
+
+   Is_End_Bone_Extended_Bind : Runtime.Method_Cache;
+
+   function Is_End_Bone_Extended
+     (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
+      Index : Integer) return Boolean is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_End_Bone_Extended_Bind, "BoneTwistDisperser3D", "is_end_bone_extended", 1116898809,
+         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+      return Result /= 0;
+   end Is_End_Bone_Extended;
+
+   Set_End_Bone_Direction_Bind : Runtime.Method_Cache;
+
+   procedure Set_End_Bone_Direction
+     (Self           : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
+      Index          : Integer;
+      Bone_Direction : Godot.SkeletonModifier3D.BoneDirection) is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Bone_Direction_Argument : aliased constant Interfaces.Integer_64 :=
+        Godot.SkeletonModifier3D.BoneDirection'Enum_Rep (Bone_Direction);
+   begin
+      Runtime.Call (Set_End_Bone_Direction_Bind, "BoneTwistDisperser3D", "set_end_bone_direction", 2838484201,
+         Godot.Handle (Self), [Index_Argument'Address, Bone_Direction_Argument'Address], System.Null_Address);
+   end Set_End_Bone_Direction;
+
+   Get_End_Bone_Direction_Bind : Runtime.Method_Cache;
+
+   function Get_End_Bone_Direction
+     (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
+      Index : Integer) return Godot.SkeletonModifier3D.BoneDirection is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_End_Bone_Direction_Bind, "BoneTwistDisperser3D", "get_end_bone_direction", 1843036459,
+         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+      return Godot.SkeletonModifier3D.BoneDirection'Enum_Val (Result);
+   end Get_End_Bone_Direction;
+
+   Set_Twist_From_Rest_Bind : Runtime.Method_Cache;
+
+   procedure Set_Twist_From_Rest
+     (Self    : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
+      Index   : Integer;
+      Enabled : Boolean) is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
+   begin
+      Runtime.Call (Set_Twist_From_Rest_Bind, "BoneTwistDisperser3D", "set_twist_from_rest", 300928843,
+         Godot.Handle (Self), [Index_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+   end Set_Twist_From_Rest;
+
+   Is_Twist_From_Rest_Bind : Runtime.Method_Cache;
+
+   function Is_Twist_From_Rest
+     (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
+      Index : Integer) return Boolean is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Twist_From_Rest_Bind, "BoneTwistDisperser3D", "is_twist_from_rest", 1116898809,
+         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+      return Result /= 0;
+   end Is_Twist_From_Rest;
+
+   Set_Twist_From_Bind : Runtime.Method_Cache;
+
+   procedure Set_Twist_From
+     (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
+      Index : Integer;
+      From  : Godot.Quaternion) is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      From_Argument : aliased constant Godot.Quaternion := From;
+   begin
+      Runtime.Call (Set_Twist_From_Bind, "BoneTwistDisperser3D", "set_twist_from", 2823819782, Godot.Handle (Self),
+         [Index_Argument'Address, From_Argument'Address], System.Null_Address);
+   end Set_Twist_From;
+
+   Get_Twist_From_Bind : Runtime.Method_Cache;
+
+   function Get_Twist_From
+     (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
+      Index : Integer) return Godot.Quaternion is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Result : aliased Godot.Quaternion;
+   begin
+      Runtime.Call (Get_Twist_From_Bind, "BoneTwistDisperser3D", "get_twist_from", 476865136, Godot.Handle (Self),
+         [Index_Argument'Address], Result'Address);
+      return Result;
+   end Get_Twist_From;
+
+   Set_Disperse_Mode_Bind : Runtime.Method_Cache;
+
+   procedure Set_Disperse_Mode
+     (Self          : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
+      Index         : Integer;
+      Disperse_Mode : Godot.BoneTwistDisperser3D.DisperseMode) is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Disperse_Mode_Argument : aliased constant Interfaces.Integer_64 :=
+        Godot.BoneTwistDisperser3D.DisperseMode'Enum_Rep (Disperse_Mode);
+   begin
+      Runtime.Call (Set_Disperse_Mode_Bind, "BoneTwistDisperser3D", "set_disperse_mode", 2954194337,
+         Godot.Handle (Self), [Index_Argument'Address, Disperse_Mode_Argument'Address], System.Null_Address);
+   end Set_Disperse_Mode;
+
+   Get_Disperse_Mode_Bind : Runtime.Method_Cache;
+
+   function Get_Disperse_Mode
+     (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
+      Index : Integer) return Godot.BoneTwistDisperser3D.DisperseMode is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Disperse_Mode_Bind, "BoneTwistDisperser3D", "get_disperse_mode", 1326397005,
+         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+      return Godot.BoneTwistDisperser3D.DisperseMode'Enum_Val (Result);
+   end Get_Disperse_Mode;
+
+   Set_Weight_Position_Bind : Runtime.Method_Cache;
+
+   procedure Set_Weight_Position
+     (Self            : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
+      Index           : Integer;
+      Weight_Position : Float) is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Weight_Position_Argument : aliased constant Long_Float := Long_Float (Weight_Position);
+   begin
+      Runtime.Call (Set_Weight_Position_Bind, "BoneTwistDisperser3D", "set_weight_position", 1602489585,
+         Godot.Handle (Self), [Index_Argument'Address, Weight_Position_Argument'Address], System.Null_Address);
+   end Set_Weight_Position;
+
+   Get_Weight_Position_Bind : Runtime.Method_Cache;
+
+   function Get_Weight_Position
+     (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
+      Index : Integer) return Float is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Weight_Position_Bind, "BoneTwistDisperser3D", "get_weight_position", 2339986948,
+         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+      return Float (Result);
+   end Get_Weight_Position;
+
+   Set_Damping_Curve_Bind : Runtime.Method_Cache;
+
+   procedure Set_Damping_Curve
+     (Self        : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
+      Index       : Integer;
+      Curve_Value : Godot.Curve.Curve'Class) is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Curve_Value_Argument : aliased constant System.Address := Godot.Handle (Curve_Value);
+   begin
+      Runtime.Call (Set_Damping_Curve_Bind, "BoneTwistDisperser3D", "set_damping_curve", 1447180063,
+         Godot.Handle (Self), [Index_Argument'Address, Curve_Value_Argument'Address], System.Null_Address);
+   end Set_Damping_Curve;
+
+   Get_Damping_Curve_Bind : Runtime.Method_Cache;
+
+   function Get_Damping_Curve
+     (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
+      Index : Integer) return Godot.Curve.Curve'Class is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Get_Damping_Curve_Bind, "BoneTwistDisperser3D", "get_damping_curve", 747537754,
+         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+      return Godot.Curve.Curve'Class (Runtime.Wrap (Result, Godot.Curve.Curve'Tag, Counted => True, Owned => True));
+   end Get_Damping_Curve;
+
+   Get_Joint_Bone_Name_Bind : Runtime.Method_Cache;
+
+   function Get_Joint_Bone_Name
+     (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
+      Index : Integer;
+      Joint : Integer) return Godot.GString is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Joint_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Joint);
+      Result : aliased Godot.GString;
+   begin
+      Runtime.Call (Get_Joint_Bone_Name_Bind, "BoneTwistDisperser3D", "get_joint_bone_name", 1391810591,
+         Godot.Handle (Self), [Index_Argument'Address, Joint_Argument'Address], Result.Value.Native'Address);
+      return Result;
+   end Get_Joint_Bone_Name;
+
+   Get_Joint_Bone_Bind : Runtime.Method_Cache;
+
+   function Get_Joint_Bone
+     (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
+      Index : Integer;
+      Joint : Integer) return Integer is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Joint_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Joint);
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Joint_Bone_Bind, "BoneTwistDisperser3D", "get_joint_bone", 3175239445, Godot.Handle (Self),
+         [Index_Argument'Address, Joint_Argument'Address], Result'Address);
+      return Integer (Result);
+   end Get_Joint_Bone;
+
+   Get_Joint_Twist_Amount_Bind : Runtime.Method_Cache;
+
+   function Get_Joint_Twist_Amount
+     (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
+      Index : Integer;
+      Joint : Integer) return Float is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Joint_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Joint);
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Joint_Twist_Amount_Bind, "BoneTwistDisperser3D", "get_joint_twist_amount", 3085491603,
+         Godot.Handle (Self), [Index_Argument'Address, Joint_Argument'Address], Result'Address);
+      return Float (Result);
+   end Get_Joint_Twist_Amount;
+
+   Set_Joint_Twist_Amount_Bind : Runtime.Method_Cache;
+
+   procedure Set_Joint_Twist_Amount
+     (Self         : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
+      Index        : Integer;
+      Joint        : Integer;
+      Twist_Amount : Float) is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Joint_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Joint);
+      Twist_Amount_Argument : aliased constant Long_Float := Long_Float (Twist_Amount);
+   begin
+      Runtime.Call (Set_Joint_Twist_Amount_Bind, "BoneTwistDisperser3D", "set_joint_twist_amount", 3506521499,
+         Godot.Handle (Self), [Index_Argument'Address, Joint_Argument'Address, Twist_Amount_Argument'Address],
+         System.Null_Address);
+   end Set_Joint_Twist_Amount;
+
+   Get_Joint_Count_Bind : Runtime.Method_Cache;
+
+   function Get_Joint_Count (Self : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D; Index : Integer) return Integer is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Joint_Count_Bind, "BoneTwistDisperser3D", "get_joint_count", 923996154, Godot.Handle (Self),
+         [Index_Argument'Address], Result'Address);
+      return Integer (Result);
+   end Get_Joint_Count;
+
+   package body Extension is
+
+      package Conversions is new System.Address_To_Access_Conversions (Extended);
+      procedure Deallocate is new Ada.Unchecked_Deallocation (Extended, Conversions.Object_Pointer);
+
+      Class : Registry.Class_Access;
+
+      function New_Instance (Object : System.Address) return System.Address is
+         Instance : constant Conversions.Object_Pointer := new Extended;
+      begin
+         Godot.Wrapper (Instance.all).Handle := Object;
+         return Conversions.To_Address (Instance);
+      end New_Instance;
+
+      procedure Free_Instance (Instance : System.Address) is
+         Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
+      begin
+         Godot.Wrapper (Pointer.all).Handle := System.Null_Address;
+         Deallocate (Pointer);
+      end Free_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Process_Modification_With_Delta_Callback :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := Process_Modification_With_Delta;
+      procedure Process_Modification_With_Delta_Thunk
+        is new Godot.Virtuals.SkeletonModifier3D.Process_Modification_With_Delta
+          (Extended, Process_Modification_With_Delta_Callback);
+      Process_Modification_Callback :
+        access procedure
+          (Self : in out Extended) := Process_Modification;
+      procedure Process_Modification_Thunk
+        is new Godot.Virtuals.SkeletonModifier3D.Process_Modification
+          (Extended, Process_Modification_Callback);
+      Skeleton_Changed_Callback :
+        access procedure
+          (Self         : in out Extended;
+           Old_Skeleton : Godot.Skeleton3D.Skeleton3D'Class;
+           New_Skeleton : Godot.Skeleton3D.Skeleton3D'Class) := Skeleton_Changed;
+      procedure Skeleton_Changed_Thunk
+        is new Godot.Virtuals.SkeletonModifier3D.Skeleton_Changed
+          (Extended, Skeleton_Changed_Callback);
+      Validate_Bone_Names_Callback :
+        access procedure
+          (Self : in out Extended) := Validate_Bone_Names;
+      procedure Validate_Bone_Names_Thunk
+        is new Godot.Virtuals.SkeletonModifier3D.Validate_Bone_Names
+          (Extended, Validate_Bone_Names_Callback);
+      Process_Callback :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := Process;
+      procedure Process_Thunk
+        is new Godot.Virtuals.Node.Process
+          (Extended, Process_Callback);
+      Physics_Process_Callback :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := Physics_Process;
+      procedure Physics_Process_Thunk
+        is new Godot.Virtuals.Node.Physics_Process
+          (Extended, Physics_Process_Callback);
+      Enter_Tree_Callback :
+        access procedure
+          (Self : in out Extended) := Enter_Tree;
+      procedure Enter_Tree_Thunk
+        is new Godot.Virtuals.Node.Enter_Tree
+          (Extended, Enter_Tree_Callback);
+      Exit_Tree_Callback :
+        access procedure
+          (Self : in out Extended) := Exit_Tree;
+      procedure Exit_Tree_Thunk
+        is new Godot.Virtuals.Node.Exit_Tree
+          (Extended, Exit_Tree_Callback);
+      Ready_Callback :
+        access procedure
+          (Self : in out Extended) := Ready;
+      procedure Ready_Thunk
+        is new Godot.Virtuals.Node.Ready
+          (Extended, Ready_Callback);
+      Get_Configuration_Warnings_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := Get_Configuration_Warnings;
+      procedure Get_Configuration_Warnings_Thunk
+        is new Godot.Virtuals.Node.Get_Configuration_Warnings
+          (Extended, Get_Configuration_Warnings_Callback);
+      Get_Accessibility_Configuration_Warnings_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := Get_Accessibility_Configuration_Warnings;
+      procedure Get_Accessibility_Configuration_Warnings_Thunk
+        is new Godot.Virtuals.Node.Get_Accessibility_Configuration_Warnings
+          (Extended, Get_Accessibility_Configuration_Warnings_Callback);
+      Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Input;
+      procedure Input_Thunk
+        is new Godot.Virtuals.Node.Input
+          (Extended, Input_Callback);
+      Shortcut_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Shortcut_Input;
+      procedure Shortcut_Input_Thunk
+        is new Godot.Virtuals.Node.Shortcut_Input
+          (Extended, Shortcut_Input_Callback);
+      Unhandled_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Unhandled_Input;
+      procedure Unhandled_Input_Thunk
+        is new Godot.Virtuals.Node.Unhandled_Input
+          (Extended, Unhandled_Input_Callback);
+      Unhandled_Key_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Unhandled_Key_Input;
+      procedure Unhandled_Key_Input_Thunk
+        is new Godot.Virtuals.Node.Unhandled_Key_Input
+          (Extended, Unhandled_Key_Input_Callback);
+      Get_Focused_Accessibility_Element_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.RID := Get_Focused_Accessibility_Element;
+      procedure Get_Focused_Accessibility_Element_Thunk
+        is new Godot.Virtuals.Node.Get_Focused_Accessibility_Element
+          (Extended, Get_Focused_Accessibility_Element_Callback);
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Register is
+      begin
+         Class := Registry.New_Class (Name, "BoneTwistDisperser3D", New_Instance'Unrestricted_Access,
+           Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Process_Modification_With_Delta /= null then
+            Registry.Add_Virtual (Class, "_process_modification_with_delta",
+              Process_Modification_With_Delta_Thunk'Unrestricted_Access);
+         end if;
+         if Process_Modification /= null then
+            Registry.Add_Virtual (Class, "_process_modification", Process_Modification_Thunk'Unrestricted_Access);
+         end if;
+         if Skeleton_Changed /= null then
+            Registry.Add_Virtual (Class, "_skeleton_changed", Skeleton_Changed_Thunk'Unrestricted_Access);
+         end if;
+         if Validate_Bone_Names /= null then
+            Registry.Add_Virtual (Class, "_validate_bone_names", Validate_Bone_Names_Thunk'Unrestricted_Access);
+         end if;
+         if Process /= null then
+            Registry.Add_Virtual (Class, "_process", Process_Thunk'Unrestricted_Access);
+         end if;
+         if Physics_Process /= null then
+            Registry.Add_Virtual (Class, "_physics_process", Physics_Process_Thunk'Unrestricted_Access);
+         end if;
+         if Enter_Tree /= null then
+            Registry.Add_Virtual (Class, "_enter_tree", Enter_Tree_Thunk'Unrestricted_Access);
+         end if;
+         if Exit_Tree /= null then
+            Registry.Add_Virtual (Class, "_exit_tree", Exit_Tree_Thunk'Unrestricted_Access);
+         end if;
+         if Ready /= null then
+            Registry.Add_Virtual (Class, "_ready", Ready_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Configuration_Warnings /= null then
+            Registry.Add_Virtual (Class, "_get_configuration_warnings",
+              Get_Configuration_Warnings_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Accessibility_Configuration_Warnings /= null then
+            Registry.Add_Virtual (Class, "_get_accessibility_configuration_warnings",
+              Get_Accessibility_Configuration_Warnings_Thunk'Unrestricted_Access);
+         end if;
+         if Input /= null then
+            Registry.Add_Virtual (Class, "_input", Input_Thunk'Unrestricted_Access);
+         end if;
+         if Shortcut_Input /= null then
+            Registry.Add_Virtual (Class, "_shortcut_input", Shortcut_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Unhandled_Input /= null then
+            Registry.Add_Virtual (Class, "_unhandled_input", Unhandled_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Unhandled_Key_Input /= null then
+            Registry.Add_Virtual (Class, "_unhandled_key_input", Unhandled_Key_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Focused_Accessibility_Element /= null then
+            Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
+              Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
+         end if;
+         Registry.Register (Class);
+      end Register;
+
+      function Get (Item : Godot.Wrapper'Class) return access Extended is
+        (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
+
+   end Extension;
+
+   procedure Register is
+   begin
+      Runtime.Register_Class ("BoneTwistDisperser3D", Godot.BoneTwistDisperser3D.BoneTwistDisperser3D'Tag, Make'Access);
+   end Register;
+
+begin
+   Register;
+end Godot.BoneTwistDisperser3D;

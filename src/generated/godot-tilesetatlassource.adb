@@ -1,0 +1,651 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.Runtime;
+with Godot.Texture2D;
+with Godot.TileData;
+with Godot.Virtuals;
+with Interfaces;
+with System;
+with Ada.Unchecked_Deallocation;
+with System.Address_To_Access_Conversions;
+with Godot.Registry;
+with Godot.Virtuals.Resource;
+
+package body Godot.TileSetAtlasSource is
+
+   pragma Warnings (Off, "use clause for type*");
+   use type Interfaces.Integer_64;
+   use type Interfaces.Unsigned_8;
+   pragma Warnings (On, "use clause for type*");
+
+   function Make (Handle : System.Address; Counted : Boolean) return Godot.Wrapper'Class is
+   begin
+      return Result : Godot.TileSetAtlasSource.TileSetAtlasSource do
+         Godot.Wrapper (Result).Handle := Handle;
+         Godot.Wrapper (Result).Counted := Counted;
+      end return;
+   end Make;
+
+   function Create return TileSetAtlasSource'Class is
+   begin
+      return TileSetAtlasSource'Class (Runtime.Construct_Object ("TileSetAtlasSource", TileSetAtlasSource'Tag,
+        Counted => True));
+   end Create;
+
+   Set_Texture_Bind : Runtime.Method_Cache;
+
+   procedure Set_Texture
+     (Self    : Godot.TileSetAtlasSource.TileSetAtlasSource;
+      Texture : Godot.Texture2D.Texture2D'Class) is
+      Texture_Argument : aliased constant System.Address := Godot.Handle (Texture);
+   begin
+      Runtime.Call (Set_Texture_Bind, "TileSetAtlasSource", "set_texture", 4051416890, Godot.Handle (Self),
+         [Texture_Argument'Address], System.Null_Address);
+   end Set_Texture;
+
+   Get_Texture_Bind : Runtime.Method_Cache;
+
+   function Get_Texture (Self : Godot.TileSetAtlasSource.TileSetAtlasSource) return Godot.Texture2D.Texture2D'Class is
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Get_Texture_Bind, "TileSetAtlasSource", "get_texture", 3635182373, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
+         Owned => True));
+   end Get_Texture;
+
+   Set_Margins_Bind : Runtime.Method_Cache;
+
+   procedure Set_Margins (Self : Godot.TileSetAtlasSource.TileSetAtlasSource; Margins : Godot.Vector2i) is
+      Margins_Argument : aliased constant Godot.Vector2i := Margins;
+   begin
+      Runtime.Call (Set_Margins_Bind, "TileSetAtlasSource", "set_margins", 1130785943, Godot.Handle (Self),
+         [Margins_Argument'Address], System.Null_Address);
+   end Set_Margins;
+
+   Get_Margins_Bind : Runtime.Method_Cache;
+
+   function Get_Margins (Self : Godot.TileSetAtlasSource.TileSetAtlasSource) return Godot.Vector2i is
+      Result : aliased Godot.Vector2i;
+   begin
+      Runtime.Call (Get_Margins_Bind, "TileSetAtlasSource", "get_margins", 3690982128, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result;
+   end Get_Margins;
+
+   Set_Separation_Bind : Runtime.Method_Cache;
+
+   procedure Set_Separation (Self : Godot.TileSetAtlasSource.TileSetAtlasSource; Separation : Godot.Vector2i) is
+      Separation_Argument : aliased constant Godot.Vector2i := Separation;
+   begin
+      Runtime.Call (Set_Separation_Bind, "TileSetAtlasSource", "set_separation", 1130785943, Godot.Handle (Self),
+         [Separation_Argument'Address], System.Null_Address);
+   end Set_Separation;
+
+   Get_Separation_Bind : Runtime.Method_Cache;
+
+   function Get_Separation (Self : Godot.TileSetAtlasSource.TileSetAtlasSource) return Godot.Vector2i is
+      Result : aliased Godot.Vector2i;
+   begin
+      Runtime.Call (Get_Separation_Bind, "TileSetAtlasSource", "get_separation", 3690982128, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result;
+   end Get_Separation;
+
+   Set_Texture_Region_Size_Bind : Runtime.Method_Cache;
+
+   procedure Set_Texture_Region_Size
+     (Self                : Godot.TileSetAtlasSource.TileSetAtlasSource;
+      Texture_Region_Size : Godot.Vector2i) is
+      Texture_Region_Size_Argument : aliased constant Godot.Vector2i := Texture_Region_Size;
+   begin
+      Runtime.Call (Set_Texture_Region_Size_Bind, "TileSetAtlasSource", "set_texture_region_size", 1130785943,
+         Godot.Handle (Self), [Texture_Region_Size_Argument'Address], System.Null_Address);
+   end Set_Texture_Region_Size;
+
+   Get_Texture_Region_Size_Bind : Runtime.Method_Cache;
+
+   function Get_Texture_Region_Size (Self : Godot.TileSetAtlasSource.TileSetAtlasSource) return Godot.Vector2i is
+      Result : aliased Godot.Vector2i;
+   begin
+      Runtime.Call (Get_Texture_Region_Size_Bind, "TileSetAtlasSource", "get_texture_region_size", 3690982128,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Result;
+   end Get_Texture_Region_Size;
+
+   Set_Use_Texture_Padding_Bind : Runtime.Method_Cache;
+
+   procedure Set_Use_Texture_Padding
+     (Self                : Godot.TileSetAtlasSource.TileSetAtlasSource;
+      Use_Texture_Padding : Boolean) is
+      Use_Texture_Padding_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Use_Texture_Padding);
+   begin
+      Runtime.Call (Set_Use_Texture_Padding_Bind, "TileSetAtlasSource", "set_use_texture_padding", 2586408642,
+         Godot.Handle (Self), [Use_Texture_Padding_Argument'Address], System.Null_Address);
+   end Set_Use_Texture_Padding;
+
+   Get_Use_Texture_Padding_Bind : Runtime.Method_Cache;
+
+   function Get_Use_Texture_Padding (Self : Godot.TileSetAtlasSource.TileSetAtlasSource) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Get_Use_Texture_Padding_Bind, "TileSetAtlasSource", "get_use_texture_padding", 36873697,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Get_Use_Texture_Padding;
+
+   Create_Tile_Bind : Runtime.Method_Cache;
+
+   procedure Create_Tile
+     (Self         : Godot.TileSetAtlasSource.TileSetAtlasSource;
+      Atlas_Coords : Godot.Vector2i;
+      Size         : Godot.Vector2i := Godot.Vector2i'(1, 1)) is
+      Atlas_Coords_Argument : aliased constant Godot.Vector2i := Atlas_Coords;
+      Size_Argument : aliased constant Godot.Vector2i := Size;
+   begin
+      Runtime.Call (Create_Tile_Bind, "TileSetAtlasSource", "create_tile", 190528769, Godot.Handle (Self),
+         [Atlas_Coords_Argument'Address, Size_Argument'Address], System.Null_Address);
+   end Create_Tile;
+
+   Remove_Tile_Bind : Runtime.Method_Cache;
+
+   procedure Remove_Tile (Self : Godot.TileSetAtlasSource.TileSetAtlasSource; Atlas_Coords : Godot.Vector2i) is
+      Atlas_Coords_Argument : aliased constant Godot.Vector2i := Atlas_Coords;
+   begin
+      Runtime.Call (Remove_Tile_Bind, "TileSetAtlasSource", "remove_tile", 1130785943, Godot.Handle (Self),
+         [Atlas_Coords_Argument'Address], System.Null_Address);
+   end Remove_Tile;
+
+   Move_Tile_In_Atlas_Bind : Runtime.Method_Cache;
+
+   procedure Move_Tile_In_Atlas
+     (Self             : Godot.TileSetAtlasSource.TileSetAtlasSource;
+      Atlas_Coords     : Godot.Vector2i;
+      New_Atlas_Coords : Godot.Vector2i := Godot.Vector2i'(-1, -1);
+      New_Size         : Godot.Vector2i := Godot.Vector2i'(-1, -1)) is
+      Atlas_Coords_Argument : aliased constant Godot.Vector2i := Atlas_Coords;
+      New_Atlas_Coords_Argument : aliased constant Godot.Vector2i := New_Atlas_Coords;
+      New_Size_Argument : aliased constant Godot.Vector2i := New_Size;
+   begin
+      Runtime.Call (Move_Tile_In_Atlas_Bind, "TileSetAtlasSource", "move_tile_in_atlas", 3870111920,
+         Godot.Handle (Self), [Atlas_Coords_Argument'Address, New_Atlas_Coords_Argument'Address,
+         New_Size_Argument'Address], System.Null_Address);
+   end Move_Tile_In_Atlas;
+
+   Get_Tile_Size_In_Atlas_Bind : Runtime.Method_Cache;
+
+   function Get_Tile_Size_In_Atlas
+     (Self         : Godot.TileSetAtlasSource.TileSetAtlasSource;
+      Atlas_Coords : Godot.Vector2i) return Godot.Vector2i is
+      Atlas_Coords_Argument : aliased constant Godot.Vector2i := Atlas_Coords;
+      Result : aliased Godot.Vector2i;
+   begin
+      Runtime.Call (Get_Tile_Size_In_Atlas_Bind, "TileSetAtlasSource", "get_tile_size_in_atlas", 3050897911,
+         Godot.Handle (Self), [Atlas_Coords_Argument'Address], Result'Address);
+      return Result;
+   end Get_Tile_Size_In_Atlas;
+
+   Has_Room_For_Tile_Bind : Runtime.Method_Cache;
+
+   function Has_Room_For_Tile
+     (Self                 : Godot.TileSetAtlasSource.TileSetAtlasSource;
+      Atlas_Coords         : Godot.Vector2i;
+      Size                 : Godot.Vector2i;
+      Animation_Columns    : Integer;
+      Animation_Separation : Godot.Vector2i;
+      Frames_Count         : Integer;
+      Ignored_Tile         : Godot.Vector2i := Godot.Vector2i'(-1, -1)) return Boolean is
+      Atlas_Coords_Argument : aliased constant Godot.Vector2i := Atlas_Coords;
+      Size_Argument : aliased constant Godot.Vector2i := Size;
+      Animation_Columns_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Animation_Columns);
+      Animation_Separation_Argument : aliased constant Godot.Vector2i := Animation_Separation;
+      Frames_Count_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Frames_Count);
+      Ignored_Tile_Argument : aliased constant Godot.Vector2i := Ignored_Tile;
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Has_Room_For_Tile_Bind, "TileSetAtlasSource", "has_room_for_tile", 3018597268,
+         Godot.Handle (Self), [Atlas_Coords_Argument'Address, Size_Argument'Address,
+         Animation_Columns_Argument'Address, Animation_Separation_Argument'Address, Frames_Count_Argument'Address,
+         Ignored_Tile_Argument'Address], Result'Address);
+      return Result /= 0;
+   end Has_Room_For_Tile;
+
+   Get_Tiles_To_Be_Removed_On_Change_Bind : Runtime.Method_Cache;
+
+   function Get_Tiles_To_Be_Removed_On_Change
+     (Self                : Godot.TileSetAtlasSource.TileSetAtlasSource;
+      Texture             : Godot.Texture2D.Texture2D'Class;
+      Margins             : Godot.Vector2i;
+      Separation          : Godot.Vector2i;
+      Texture_Region_Size : Godot.Vector2i) return Godot.PackedVector2Array is
+      Texture_Argument : aliased constant System.Address := Godot.Handle (Texture);
+      Margins_Argument : aliased constant Godot.Vector2i := Margins;
+      Separation_Argument : aliased constant Godot.Vector2i := Separation;
+      Texture_Region_Size_Argument : aliased constant Godot.Vector2i := Texture_Region_Size;
+      Result : aliased Godot.PackedVector2Array;
+   begin
+      Runtime.Call (Get_Tiles_To_Be_Removed_On_Change_Bind, "TileSetAtlasSource", "get_tiles_to_be_removed_on_change",
+         1240378054, Godot.Handle (Self), [Texture_Argument'Address, Margins_Argument'Address,
+         Separation_Argument'Address, Texture_Region_Size_Argument'Address], Result.Value.Native'Address);
+      return Result;
+   end Get_Tiles_To_Be_Removed_On_Change;
+
+   Get_Tile_At_Coords_Bind : Runtime.Method_Cache;
+
+   function Get_Tile_At_Coords
+     (Self         : Godot.TileSetAtlasSource.TileSetAtlasSource;
+      Atlas_Coords : Godot.Vector2i) return Godot.Vector2i is
+      Atlas_Coords_Argument : aliased constant Godot.Vector2i := Atlas_Coords;
+      Result : aliased Godot.Vector2i;
+   begin
+      Runtime.Call (Get_Tile_At_Coords_Bind, "TileSetAtlasSource", "get_tile_at_coords", 3050897911,
+         Godot.Handle (Self), [Atlas_Coords_Argument'Address], Result'Address);
+      return Result;
+   end Get_Tile_At_Coords;
+
+   Has_Tiles_Outside_Texture_Bind : Runtime.Method_Cache;
+
+   function Has_Tiles_Outside_Texture (Self : Godot.TileSetAtlasSource.TileSetAtlasSource) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Has_Tiles_Outside_Texture_Bind, "TileSetAtlasSource", "has_tiles_outside_texture", 36873697,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Has_Tiles_Outside_Texture;
+
+   Clear_Tiles_Outside_Texture_Bind : Runtime.Method_Cache;
+
+   procedure Clear_Tiles_Outside_Texture (Self : Godot.TileSetAtlasSource.TileSetAtlasSource) is
+   begin
+      Runtime.Call (Clear_Tiles_Outside_Texture_Bind, "TileSetAtlasSource", "clear_tiles_outside_texture", 3218959716,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, System.Null_Address);
+   end Clear_Tiles_Outside_Texture;
+
+   Set_Tile_Animation_Columns_Bind : Runtime.Method_Cache;
+
+   procedure Set_Tile_Animation_Columns
+     (Self          : Godot.TileSetAtlasSource.TileSetAtlasSource;
+      Atlas_Coords  : Godot.Vector2i;
+      Frame_Columns : Integer) is
+      Atlas_Coords_Argument : aliased constant Godot.Vector2i := Atlas_Coords;
+      Frame_Columns_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Frame_Columns);
+   begin
+      Runtime.Call (Set_Tile_Animation_Columns_Bind, "TileSetAtlasSource", "set_tile_animation_columns", 3200960707,
+         Godot.Handle (Self), [Atlas_Coords_Argument'Address, Frame_Columns_Argument'Address], System.Null_Address);
+   end Set_Tile_Animation_Columns;
+
+   Get_Tile_Animation_Columns_Bind : Runtime.Method_Cache;
+
+   function Get_Tile_Animation_Columns
+     (Self         : Godot.TileSetAtlasSource.TileSetAtlasSource;
+      Atlas_Coords : Godot.Vector2i) return Integer is
+      Atlas_Coords_Argument : aliased constant Godot.Vector2i := Atlas_Coords;
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Tile_Animation_Columns_Bind, "TileSetAtlasSource", "get_tile_animation_columns", 2485466453,
+         Godot.Handle (Self), [Atlas_Coords_Argument'Address], Result'Address);
+      return Integer (Result);
+   end Get_Tile_Animation_Columns;
+
+   Set_Tile_Animation_Separation_Bind : Runtime.Method_Cache;
+
+   procedure Set_Tile_Animation_Separation
+     (Self         : Godot.TileSetAtlasSource.TileSetAtlasSource;
+      Atlas_Coords : Godot.Vector2i;
+      Separation   : Godot.Vector2i) is
+      Atlas_Coords_Argument : aliased constant Godot.Vector2i := Atlas_Coords;
+      Separation_Argument : aliased constant Godot.Vector2i := Separation;
+   begin
+      Runtime.Call (Set_Tile_Animation_Separation_Bind, "TileSetAtlasSource", "set_tile_animation_separation",
+         1941061099, Godot.Handle (Self), [Atlas_Coords_Argument'Address, Separation_Argument'Address],
+         System.Null_Address);
+   end Set_Tile_Animation_Separation;
+
+   Get_Tile_Animation_Separation_Bind : Runtime.Method_Cache;
+
+   function Get_Tile_Animation_Separation
+     (Self         : Godot.TileSetAtlasSource.TileSetAtlasSource;
+      Atlas_Coords : Godot.Vector2i) return Godot.Vector2i is
+      Atlas_Coords_Argument : aliased constant Godot.Vector2i := Atlas_Coords;
+      Result : aliased Godot.Vector2i;
+   begin
+      Runtime.Call (Get_Tile_Animation_Separation_Bind, "TileSetAtlasSource", "get_tile_animation_separation",
+         3050897911, Godot.Handle (Self), [Atlas_Coords_Argument'Address], Result'Address);
+      return Result;
+   end Get_Tile_Animation_Separation;
+
+   Set_Tile_Animation_Speed_Bind : Runtime.Method_Cache;
+
+   procedure Set_Tile_Animation_Speed
+     (Self         : Godot.TileSetAtlasSource.TileSetAtlasSource;
+      Atlas_Coords : Godot.Vector2i;
+      Speed        : Float) is
+      Atlas_Coords_Argument : aliased constant Godot.Vector2i := Atlas_Coords;
+      Speed_Argument : aliased constant Long_Float := Long_Float (Speed);
+   begin
+      Runtime.Call (Set_Tile_Animation_Speed_Bind, "TileSetAtlasSource", "set_tile_animation_speed", 2262553149,
+         Godot.Handle (Self), [Atlas_Coords_Argument'Address, Speed_Argument'Address], System.Null_Address);
+   end Set_Tile_Animation_Speed;
+
+   Get_Tile_Animation_Speed_Bind : Runtime.Method_Cache;
+
+   function Get_Tile_Animation_Speed
+     (Self         : Godot.TileSetAtlasSource.TileSetAtlasSource;
+      Atlas_Coords : Godot.Vector2i) return Float is
+      Atlas_Coords_Argument : aliased constant Godot.Vector2i := Atlas_Coords;
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Tile_Animation_Speed_Bind, "TileSetAtlasSource", "get_tile_animation_speed", 719993801,
+         Godot.Handle (Self), [Atlas_Coords_Argument'Address], Result'Address);
+      return Float (Result);
+   end Get_Tile_Animation_Speed;
+
+   Set_Tile_Animation_Mode_Bind : Runtime.Method_Cache;
+
+   procedure Set_Tile_Animation_Mode
+     (Self         : Godot.TileSetAtlasSource.TileSetAtlasSource;
+      Atlas_Coords : Godot.Vector2i;
+      Mode         : Godot.TileSetAtlasSource.TileAnimationMode) is
+      Atlas_Coords_Argument : aliased constant Godot.Vector2i := Atlas_Coords;
+      Mode_Argument : aliased constant Interfaces.Integer_64 :=
+        Godot.TileSetAtlasSource.TileAnimationMode'Enum_Rep (Mode);
+   begin
+      Runtime.Call (Set_Tile_Animation_Mode_Bind, "TileSetAtlasSource", "set_tile_animation_mode", 3192753483,
+         Godot.Handle (Self), [Atlas_Coords_Argument'Address, Mode_Argument'Address], System.Null_Address);
+   end Set_Tile_Animation_Mode;
+
+   Get_Tile_Animation_Mode_Bind : Runtime.Method_Cache;
+
+   function Get_Tile_Animation_Mode
+     (Self         : Godot.TileSetAtlasSource.TileSetAtlasSource;
+      Atlas_Coords : Godot.Vector2i) return Godot.TileSetAtlasSource.TileAnimationMode is
+      Atlas_Coords_Argument : aliased constant Godot.Vector2i := Atlas_Coords;
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Tile_Animation_Mode_Bind, "TileSetAtlasSource", "get_tile_animation_mode", 4025349959,
+         Godot.Handle (Self), [Atlas_Coords_Argument'Address], Result'Address);
+      return Godot.TileSetAtlasSource.TileAnimationMode'Enum_Val (Result);
+   end Get_Tile_Animation_Mode;
+
+   Set_Tile_Animation_Frames_Count_Bind : Runtime.Method_Cache;
+
+   procedure Set_Tile_Animation_Frames_Count
+     (Self         : Godot.TileSetAtlasSource.TileSetAtlasSource;
+      Atlas_Coords : Godot.Vector2i;
+      Frames_Count : Integer) is
+      Atlas_Coords_Argument : aliased constant Godot.Vector2i := Atlas_Coords;
+      Frames_Count_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Frames_Count);
+   begin
+      Runtime.Call (Set_Tile_Animation_Frames_Count_Bind, "TileSetAtlasSource", "set_tile_animation_frames_count",
+         3200960707, Godot.Handle (Self), [Atlas_Coords_Argument'Address, Frames_Count_Argument'Address],
+         System.Null_Address);
+   end Set_Tile_Animation_Frames_Count;
+
+   Get_Tile_Animation_Frames_Count_Bind : Runtime.Method_Cache;
+
+   function Get_Tile_Animation_Frames_Count
+     (Self         : Godot.TileSetAtlasSource.TileSetAtlasSource;
+      Atlas_Coords : Godot.Vector2i) return Integer is
+      Atlas_Coords_Argument : aliased constant Godot.Vector2i := Atlas_Coords;
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Tile_Animation_Frames_Count_Bind, "TileSetAtlasSource", "get_tile_animation_frames_count",
+         2485466453, Godot.Handle (Self), [Atlas_Coords_Argument'Address], Result'Address);
+      return Integer (Result);
+   end Get_Tile_Animation_Frames_Count;
+
+   Set_Tile_Animation_Frame_Duration_Bind : Runtime.Method_Cache;
+
+   procedure Set_Tile_Animation_Frame_Duration
+     (Self         : Godot.TileSetAtlasSource.TileSetAtlasSource;
+      Atlas_Coords : Godot.Vector2i;
+      Frame_Index  : Integer;
+      Duration     : Float) is
+      Atlas_Coords_Argument : aliased constant Godot.Vector2i := Atlas_Coords;
+      Frame_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Frame_Index);
+      Duration_Argument : aliased constant Long_Float := Long_Float (Duration);
+   begin
+      Runtime.Call (Set_Tile_Animation_Frame_Duration_Bind, "TileSetAtlasSource", "set_tile_animation_frame_duration",
+         2843487787, Godot.Handle (Self), [Atlas_Coords_Argument'Address, Frame_Index_Argument'Address,
+         Duration_Argument'Address], System.Null_Address);
+   end Set_Tile_Animation_Frame_Duration;
+
+   Get_Tile_Animation_Frame_Duration_Bind : Runtime.Method_Cache;
+
+   function Get_Tile_Animation_Frame_Duration
+     (Self         : Godot.TileSetAtlasSource.TileSetAtlasSource;
+      Atlas_Coords : Godot.Vector2i;
+      Frame_Index  : Integer) return Float is
+      Atlas_Coords_Argument : aliased constant Godot.Vector2i := Atlas_Coords;
+      Frame_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Frame_Index);
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Tile_Animation_Frame_Duration_Bind, "TileSetAtlasSource", "get_tile_animation_frame_duration",
+         1802448425, Godot.Handle (Self), [Atlas_Coords_Argument'Address, Frame_Index_Argument'Address],
+         Result'Address);
+      return Float (Result);
+   end Get_Tile_Animation_Frame_Duration;
+
+   Get_Tile_Animation_Total_Duration_Bind : Runtime.Method_Cache;
+
+   function Get_Tile_Animation_Total_Duration
+     (Self         : Godot.TileSetAtlasSource.TileSetAtlasSource;
+      Atlas_Coords : Godot.Vector2i) return Float is
+      Atlas_Coords_Argument : aliased constant Godot.Vector2i := Atlas_Coords;
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Tile_Animation_Total_Duration_Bind, "TileSetAtlasSource", "get_tile_animation_total_duration",
+         719993801, Godot.Handle (Self), [Atlas_Coords_Argument'Address], Result'Address);
+      return Float (Result);
+   end Get_Tile_Animation_Total_Duration;
+
+   Create_Alternative_Tile_Bind : Runtime.Method_Cache;
+
+   function Create_Alternative_Tile
+     (Self                    : Godot.TileSetAtlasSource.TileSetAtlasSource;
+      Atlas_Coords            : Godot.Vector2i;
+      Alternative_Id_Override : Integer := -1) return Integer is
+      Atlas_Coords_Argument : aliased constant Godot.Vector2i := Atlas_Coords;
+      Alternative_Id_Override_Argument : aliased constant Interfaces.Integer_64 :=
+        Interfaces.Integer_64 (Alternative_Id_Override);
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Create_Alternative_Tile_Bind, "TileSetAtlasSource", "create_alternative_tile", 2226298068,
+         Godot.Handle (Self), [Atlas_Coords_Argument'Address, Alternative_Id_Override_Argument'Address],
+         Result'Address);
+      return Integer (Result);
+   end Create_Alternative_Tile;
+
+   Remove_Alternative_Tile_Bind : Runtime.Method_Cache;
+
+   procedure Remove_Alternative_Tile
+     (Self             : Godot.TileSetAtlasSource.TileSetAtlasSource;
+      Atlas_Coords     : Godot.Vector2i;
+      Alternative_Tile : Integer) is
+      Atlas_Coords_Argument : aliased constant Godot.Vector2i := Atlas_Coords;
+      Alternative_Tile_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Alternative_Tile);
+   begin
+      Runtime.Call (Remove_Alternative_Tile_Bind, "TileSetAtlasSource", "remove_alternative_tile", 3200960707,
+         Godot.Handle (Self), [Atlas_Coords_Argument'Address, Alternative_Tile_Argument'Address], System.Null_Address);
+   end Remove_Alternative_Tile;
+
+   Set_Alternative_Tile_Id_Bind : Runtime.Method_Cache;
+
+   procedure Set_Alternative_Tile_Id
+     (Self             : Godot.TileSetAtlasSource.TileSetAtlasSource;
+      Atlas_Coords     : Godot.Vector2i;
+      Alternative_Tile : Integer;
+      New_Id           : Integer) is
+      Atlas_Coords_Argument : aliased constant Godot.Vector2i := Atlas_Coords;
+      Alternative_Tile_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Alternative_Tile);
+      New_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (New_Id);
+   begin
+      Runtime.Call (Set_Alternative_Tile_Id_Bind, "TileSetAtlasSource", "set_alternative_tile_id", 1499785778,
+         Godot.Handle (Self), [Atlas_Coords_Argument'Address, Alternative_Tile_Argument'Address,
+         New_Id_Argument'Address], System.Null_Address);
+   end Set_Alternative_Tile_Id;
+
+   Get_Next_Alternative_Tile_Id_Bind : Runtime.Method_Cache;
+
+   function Get_Next_Alternative_Tile_Id
+     (Self         : Godot.TileSetAtlasSource.TileSetAtlasSource;
+      Atlas_Coords : Godot.Vector2i) return Integer is
+      Atlas_Coords_Argument : aliased constant Godot.Vector2i := Atlas_Coords;
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Next_Alternative_Tile_Id_Bind, "TileSetAtlasSource", "get_next_alternative_tile_id",
+         2485466453, Godot.Handle (Self), [Atlas_Coords_Argument'Address], Result'Address);
+      return Integer (Result);
+   end Get_Next_Alternative_Tile_Id;
+
+   Get_Tile_Data_Bind : Runtime.Method_Cache;
+
+   function Get_Tile_Data
+     (Self             : Godot.TileSetAtlasSource.TileSetAtlasSource;
+      Atlas_Coords     : Godot.Vector2i;
+      Alternative_Tile : Integer) return Godot.TileData.TileData'Class is
+      Atlas_Coords_Argument : aliased constant Godot.Vector2i := Atlas_Coords;
+      Alternative_Tile_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Alternative_Tile);
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Get_Tile_Data_Bind, "TileSetAtlasSource", "get_tile_data", 3534028207, Godot.Handle (Self),
+         [Atlas_Coords_Argument'Address, Alternative_Tile_Argument'Address], Result'Address);
+      return Godot.TileData.TileData'Class (Runtime.Wrap (Result, Godot.TileData.TileData'Tag, Counted => False,
+         Owned => True));
+   end Get_Tile_Data;
+
+   Get_Atlas_Grid_Size_Bind : Runtime.Method_Cache;
+
+   function Get_Atlas_Grid_Size (Self : Godot.TileSetAtlasSource.TileSetAtlasSource) return Godot.Vector2i is
+      Result : aliased Godot.Vector2i;
+   begin
+      Runtime.Call (Get_Atlas_Grid_Size_Bind, "TileSetAtlasSource", "get_atlas_grid_size", 3690982128,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Result;
+   end Get_Atlas_Grid_Size;
+
+   Get_Tile_Texture_Region_Bind : Runtime.Method_Cache;
+
+   function Get_Tile_Texture_Region
+     (Self         : Godot.TileSetAtlasSource.TileSetAtlasSource;
+      Atlas_Coords : Godot.Vector2i;
+      Frame        : Integer := 0) return Godot.Rect2i is
+      Atlas_Coords_Argument : aliased constant Godot.Vector2i := Atlas_Coords;
+      Frame_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Frame);
+      Result : aliased Godot.Rect2i;
+   begin
+      Runtime.Call (Get_Tile_Texture_Region_Bind, "TileSetAtlasSource", "get_tile_texture_region", 241857547,
+         Godot.Handle (Self), [Atlas_Coords_Argument'Address, Frame_Argument'Address], Result'Address);
+      return Result;
+   end Get_Tile_Texture_Region;
+
+   Get_Runtime_Texture_Bind : Runtime.Method_Cache;
+
+   function Get_Runtime_Texture
+     (Self : Godot.TileSetAtlasSource.TileSetAtlasSource) return Godot.Texture2D.Texture2D'Class is
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Get_Runtime_Texture_Bind, "TileSetAtlasSource", "get_runtime_texture", 3635182373,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
+         Owned => True));
+   end Get_Runtime_Texture;
+
+   Get_Runtime_Tile_Texture_Region_Bind : Runtime.Method_Cache;
+
+   function Get_Runtime_Tile_Texture_Region
+     (Self         : Godot.TileSetAtlasSource.TileSetAtlasSource;
+      Atlas_Coords : Godot.Vector2i;
+      Frame        : Integer) return Godot.Rect2i is
+      Atlas_Coords_Argument : aliased constant Godot.Vector2i := Atlas_Coords;
+      Frame_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Frame);
+      Result : aliased Godot.Rect2i;
+   begin
+      Runtime.Call (Get_Runtime_Tile_Texture_Region_Bind, "TileSetAtlasSource", "get_runtime_tile_texture_region",
+         104874263, Godot.Handle (Self), [Atlas_Coords_Argument'Address, Frame_Argument'Address], Result'Address);
+      return Result;
+   end Get_Runtime_Tile_Texture_Region;
+
+   package body Extension is
+
+      package Conversions is new System.Address_To_Access_Conversions (Extended);
+      procedure Deallocate is new Ada.Unchecked_Deallocation (Extended, Conversions.Object_Pointer);
+
+      Class : Registry.Class_Access;
+
+      function New_Instance (Object : System.Address) return System.Address is
+         Instance : constant Conversions.Object_Pointer := new Extended;
+      begin
+         Godot.Wrapper (Instance.all).Handle := Object;
+         return Conversions.To_Address (Instance);
+      end New_Instance;
+
+      procedure Free_Instance (Instance : System.Address) is
+         Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
+      begin
+         Godot.Wrapper (Pointer.all).Handle := System.Null_Address;
+         Deallocate (Pointer);
+      end Free_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Setup_Local_To_Scene_Callback :
+        access procedure
+          (Self : in out Extended) := Setup_Local_To_Scene;
+      procedure Setup_Local_To_Scene_Thunk
+        is new Godot.Virtuals.Resource.Setup_Local_To_Scene
+          (Extended, Setup_Local_To_Scene_Callback);
+      Get_Rid_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.RID := Get_Rid;
+      procedure Get_Rid_Thunk
+        is new Godot.Virtuals.Resource.Get_Rid
+          (Extended, Get_Rid_Callback);
+      Reset_State_Callback :
+        access procedure
+          (Self : in out Extended) := Reset_State;
+      procedure Reset_State_Thunk
+        is new Godot.Virtuals.Resource.Reset_State
+          (Extended, Reset_State_Callback);
+      Set_Path_Cache_Callback :
+        access procedure
+          (Self : in out Extended;
+           Path : Godot.GString) := Set_Path_Cache;
+      procedure Set_Path_Cache_Thunk
+        is new Godot.Virtuals.Resource.Set_Path_Cache
+          (Extended, Set_Path_Cache_Callback);
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Register is
+      begin
+         Class := Registry.New_Class (Name, "TileSetAtlasSource", New_Instance'Unrestricted_Access,
+           Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Setup_Local_To_Scene /= null then
+            Registry.Add_Virtual (Class, "_setup_local_to_scene", Setup_Local_To_Scene_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Rid /= null then
+            Registry.Add_Virtual (Class, "_get_rid", Get_Rid_Thunk'Unrestricted_Access);
+         end if;
+         if Reset_State /= null then
+            Registry.Add_Virtual (Class, "_reset_state", Reset_State_Thunk'Unrestricted_Access);
+         end if;
+         if Set_Path_Cache /= null then
+            Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
+         end if;
+         Registry.Register (Class);
+      end Register;
+
+      function Get (Item : Godot.Wrapper'Class) return access Extended is
+        (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
+
+   end Extension;
+
+   procedure Register is
+   begin
+      Runtime.Register_Class ("TileSetAtlasSource", Godot.TileSetAtlasSource.TileSetAtlasSource'Tag, Make'Access);
+   end Register;
+
+begin
+   Register;
+end Godot.TileSetAtlasSource;

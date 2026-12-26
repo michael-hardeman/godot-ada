@@ -1,0 +1,337 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.Runtime;
+with System;
+with Ada.Unchecked_Deallocation;
+with System.Address_To_Access_Conversions;
+with Godot.Registry;
+
+package body Godot.Time is
+
+   pragma Warnings (Off, "use clause for type*");
+   use type Interfaces.Integer_64;
+   use type Interfaces.Unsigned_8;
+   pragma Warnings (On, "use clause for type*");
+
+   function Make (Handle : System.Address; Counted : Boolean) return Godot.Wrapper'Class is
+   begin
+      return Result : Godot.Time.Time do
+         Godot.Wrapper (Result).Handle := Handle;
+         Godot.Wrapper (Result).Counted := Counted;
+      end return;
+   end Make;
+
+   Singleton_Object : Runtime.Singleton_Cache;
+
+   function Singleton return Time is
+   begin
+      return Time (Runtime.Wrap (Runtime.Singleton (Singleton_Object, "Time"), Time'Tag, Counted => False,
+        Owned => False));
+   end Singleton;
+
+   function Create return Time'Class is
+   begin
+      return Time'Class (Runtime.Construct_Object ("Time", Time'Tag, Counted => False));
+   end Create;
+
+   Get_Datetime_Dict_From_Unix_Time_Bind : Runtime.Method_Cache;
+
+   function Get_Datetime_Dict_From_Unix_Time
+     (Self          : Godot.Time.Time;
+      Unix_Time_Val : Long_Long_Integer) return Godot.Dictionary is
+      Unix_Time_Val_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Unix_Time_Val);
+      Result : aliased Godot.Dictionary;
+   begin
+      Runtime.Call (Get_Datetime_Dict_From_Unix_Time_Bind, "Time", "get_datetime_dict_from_unix_time", 3485342025,
+         Godot.Handle (Self), [Unix_Time_Val_Argument'Address], Result.Value.Native'Address);
+      return Result;
+   end Get_Datetime_Dict_From_Unix_Time;
+
+   Get_Date_Dict_From_Unix_Time_Bind : Runtime.Method_Cache;
+
+   function Get_Date_Dict_From_Unix_Time
+     (Self          : Godot.Time.Time;
+      Unix_Time_Val : Long_Long_Integer) return Godot.Dictionary is
+      Unix_Time_Val_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Unix_Time_Val);
+      Result : aliased Godot.Dictionary;
+   begin
+      Runtime.Call (Get_Date_Dict_From_Unix_Time_Bind, "Time", "get_date_dict_from_unix_time", 3485342025,
+         Godot.Handle (Self), [Unix_Time_Val_Argument'Address], Result.Value.Native'Address);
+      return Result;
+   end Get_Date_Dict_From_Unix_Time;
+
+   Get_Time_Dict_From_Unix_Time_Bind : Runtime.Method_Cache;
+
+   function Get_Time_Dict_From_Unix_Time
+     (Self          : Godot.Time.Time;
+      Unix_Time_Val : Long_Long_Integer) return Godot.Dictionary is
+      Unix_Time_Val_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Unix_Time_Val);
+      Result : aliased Godot.Dictionary;
+   begin
+      Runtime.Call (Get_Time_Dict_From_Unix_Time_Bind, "Time", "get_time_dict_from_unix_time", 3485342025,
+         Godot.Handle (Self), [Unix_Time_Val_Argument'Address], Result.Value.Native'Address);
+      return Result;
+   end Get_Time_Dict_From_Unix_Time;
+
+   Get_Datetime_String_From_Unix_Time_Bind : Runtime.Method_Cache;
+
+   function Get_Datetime_String_From_Unix_Time
+     (Self          : Godot.Time.Time;
+      Unix_Time_Val : Long_Long_Integer;
+      Use_Space     : Boolean := False) return Godot.GString is
+      Unix_Time_Val_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Unix_Time_Val);
+      Use_Space_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Use_Space);
+      Result : aliased Godot.GString;
+   begin
+      Runtime.Call (Get_Datetime_String_From_Unix_Time_Bind, "Time", "get_datetime_string_from_unix_time", 2311239925,
+         Godot.Handle (Self), [Unix_Time_Val_Argument'Address, Use_Space_Argument'Address],
+         Result.Value.Native'Address);
+      return Result;
+   end Get_Datetime_String_From_Unix_Time;
+
+   Get_Date_String_From_Unix_Time_Bind : Runtime.Method_Cache;
+
+   function Get_Date_String_From_Unix_Time
+     (Self          : Godot.Time.Time;
+      Unix_Time_Val : Long_Long_Integer) return Godot.GString is
+      Unix_Time_Val_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Unix_Time_Val);
+      Result : aliased Godot.GString;
+   begin
+      Runtime.Call (Get_Date_String_From_Unix_Time_Bind, "Time", "get_date_string_from_unix_time", 844755477,
+         Godot.Handle (Self), [Unix_Time_Val_Argument'Address], Result.Value.Native'Address);
+      return Result;
+   end Get_Date_String_From_Unix_Time;
+
+   Get_Time_String_From_Unix_Time_Bind : Runtime.Method_Cache;
+
+   function Get_Time_String_From_Unix_Time
+     (Self          : Godot.Time.Time;
+      Unix_Time_Val : Long_Long_Integer) return Godot.GString is
+      Unix_Time_Val_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Unix_Time_Val);
+      Result : aliased Godot.GString;
+   begin
+      Runtime.Call (Get_Time_String_From_Unix_Time_Bind, "Time", "get_time_string_from_unix_time", 844755477,
+         Godot.Handle (Self), [Unix_Time_Val_Argument'Address], Result.Value.Native'Address);
+      return Result;
+   end Get_Time_String_From_Unix_Time;
+
+   Get_Datetime_Dict_From_Datetime_String_Bind : Runtime.Method_Cache;
+
+   function Get_Datetime_Dict_From_Datetime_String
+     (Self     : Godot.Time.Time;
+      Datetime : Godot.GString;
+      Weekday  : Boolean) return Godot.Dictionary is
+      Weekday_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Weekday);
+      Result : aliased Godot.Dictionary;
+   begin
+      Runtime.Call (Get_Datetime_Dict_From_Datetime_String_Bind, "Time", "get_datetime_dict_from_datetime_string",
+         3253569256, Godot.Handle (Self), [Datetime.Value.Native'Address, Weekday_Argument'Address],
+         Result.Value.Native'Address);
+      return Result;
+   end Get_Datetime_Dict_From_Datetime_String;
+
+   Get_Datetime_String_From_Datetime_Dict_Bind : Runtime.Method_Cache;
+
+   function Get_Datetime_String_From_Datetime_Dict
+     (Self      : Godot.Time.Time;
+      Datetime  : Godot.Dictionary;
+      Use_Space : Boolean) return Godot.GString is
+      Use_Space_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Use_Space);
+      Result : aliased Godot.GString;
+   begin
+      Runtime.Call (Get_Datetime_String_From_Datetime_Dict_Bind, "Time", "get_datetime_string_from_datetime_dict",
+         1898123706, Godot.Handle (Self), [Datetime.Value.Native'Address, Use_Space_Argument'Address],
+         Result.Value.Native'Address);
+      return Result;
+   end Get_Datetime_String_From_Datetime_Dict;
+
+   Get_Unix_Time_From_Datetime_Dict_Bind : Runtime.Method_Cache;
+
+   function Get_Unix_Time_From_Datetime_Dict
+     (Self     : Godot.Time.Time;
+      Datetime : Godot.Dictionary) return Long_Long_Integer is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Unix_Time_From_Datetime_Dict_Bind, "Time", "get_unix_time_from_datetime_dict", 3021115443,
+         Godot.Handle (Self), [Datetime.Value.Native'Address], Result'Address);
+      return Long_Long_Integer (Result);
+   end Get_Unix_Time_From_Datetime_Dict;
+
+   Get_Unix_Time_From_Datetime_String_Bind : Runtime.Method_Cache;
+
+   function Get_Unix_Time_From_Datetime_String
+     (Self     : Godot.Time.Time;
+      Datetime : Godot.GString) return Long_Long_Integer is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Unix_Time_From_Datetime_String_Bind, "Time", "get_unix_time_from_datetime_string", 1321353865,
+         Godot.Handle (Self), [Datetime.Value.Native'Address], Result'Address);
+      return Long_Long_Integer (Result);
+   end Get_Unix_Time_From_Datetime_String;
+
+   Get_Offset_String_From_Offset_Minutes_Bind : Runtime.Method_Cache;
+
+   function Get_Offset_String_From_Offset_Minutes
+     (Self           : Godot.Time.Time;
+      Offset_Minutes : Long_Long_Integer) return Godot.GString is
+      Offset_Minutes_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Offset_Minutes);
+      Result : aliased Godot.GString;
+   begin
+      Runtime.Call (Get_Offset_String_From_Offset_Minutes_Bind, "Time", "get_offset_string_from_offset_minutes",
+         844755477, Godot.Handle (Self), [Offset_Minutes_Argument'Address], Result.Value.Native'Address);
+      return Result;
+   end Get_Offset_String_From_Offset_Minutes;
+
+   Get_Datetime_Dict_From_System_Bind : Runtime.Method_Cache;
+
+   function Get_Datetime_Dict_From_System (Self : Godot.Time.Time; Utc : Boolean := False) return Godot.Dictionary is
+      Utc_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Utc);
+      Result : aliased Godot.Dictionary;
+   begin
+      Runtime.Call (Get_Datetime_Dict_From_System_Bind, "Time", "get_datetime_dict_from_system", 205769976,
+         Godot.Handle (Self), [Utc_Argument'Address], Result.Value.Native'Address);
+      return Result;
+   end Get_Datetime_Dict_From_System;
+
+   Get_Date_Dict_From_System_Bind : Runtime.Method_Cache;
+
+   function Get_Date_Dict_From_System (Self : Godot.Time.Time; Utc : Boolean := False) return Godot.Dictionary is
+      Utc_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Utc);
+      Result : aliased Godot.Dictionary;
+   begin
+      Runtime.Call (Get_Date_Dict_From_System_Bind, "Time", "get_date_dict_from_system", 205769976,
+         Godot.Handle (Self), [Utc_Argument'Address], Result.Value.Native'Address);
+      return Result;
+   end Get_Date_Dict_From_System;
+
+   Get_Time_Dict_From_System_Bind : Runtime.Method_Cache;
+
+   function Get_Time_Dict_From_System (Self : Godot.Time.Time; Utc : Boolean := False) return Godot.Dictionary is
+      Utc_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Utc);
+      Result : aliased Godot.Dictionary;
+   begin
+      Runtime.Call (Get_Time_Dict_From_System_Bind, "Time", "get_time_dict_from_system", 205769976,
+         Godot.Handle (Self), [Utc_Argument'Address], Result.Value.Native'Address);
+      return Result;
+   end Get_Time_Dict_From_System;
+
+   Get_Datetime_String_From_System_Bind : Runtime.Method_Cache;
+
+   function Get_Datetime_String_From_System
+     (Self      : Godot.Time.Time;
+      Utc       : Boolean := False;
+      Use_Space : Boolean := False) return Godot.GString is
+      Utc_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Utc);
+      Use_Space_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Use_Space);
+      Result : aliased Godot.GString;
+   begin
+      Runtime.Call (Get_Datetime_String_From_System_Bind, "Time", "get_datetime_string_from_system", 1136425492,
+         Godot.Handle (Self), [Utc_Argument'Address, Use_Space_Argument'Address], Result.Value.Native'Address);
+      return Result;
+   end Get_Datetime_String_From_System;
+
+   Get_Date_String_From_System_Bind : Runtime.Method_Cache;
+
+   function Get_Date_String_From_System (Self : Godot.Time.Time; Utc : Boolean := False) return Godot.GString is
+      Utc_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Utc);
+      Result : aliased Godot.GString;
+   begin
+      Runtime.Call (Get_Date_String_From_System_Bind, "Time", "get_date_string_from_system", 1162154673,
+         Godot.Handle (Self), [Utc_Argument'Address], Result.Value.Native'Address);
+      return Result;
+   end Get_Date_String_From_System;
+
+   Get_Time_String_From_System_Bind : Runtime.Method_Cache;
+
+   function Get_Time_String_From_System (Self : Godot.Time.Time; Utc : Boolean := False) return Godot.GString is
+      Utc_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Utc);
+      Result : aliased Godot.GString;
+   begin
+      Runtime.Call (Get_Time_String_From_System_Bind, "Time", "get_time_string_from_system", 1162154673,
+         Godot.Handle (Self), [Utc_Argument'Address], Result.Value.Native'Address);
+      return Result;
+   end Get_Time_String_From_System;
+
+   Get_Time_Zone_From_System_Bind : Runtime.Method_Cache;
+
+   function Get_Time_Zone_From_System (Self : Godot.Time.Time) return Godot.Dictionary is
+      Result : aliased Godot.Dictionary;
+   begin
+      Runtime.Call (Get_Time_Zone_From_System_Bind, "Time", "get_time_zone_from_system", 3102165223,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      return Result;
+   end Get_Time_Zone_From_System;
+
+   Get_Unix_Time_From_System_Bind : Runtime.Method_Cache;
+
+   function Get_Unix_Time_From_System (Self : Godot.Time.Time) return Long_Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Unix_Time_From_System_Bind, "Time", "get_unix_time_from_system", 1740695150,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Result;
+   end Get_Unix_Time_From_System;
+
+   Get_Ticks_Msec_Bind : Runtime.Method_Cache;
+
+   function Get_Ticks_Msec (Self : Godot.Time.Time) return Interfaces.Unsigned_64 is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Ticks_Msec_Bind, "Time", "get_ticks_msec", 3905245786, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Runtime.To_Unsigned_64 (Result);
+   end Get_Ticks_Msec;
+
+   Get_Ticks_Usec_Bind : Runtime.Method_Cache;
+
+   function Get_Ticks_Usec (Self : Godot.Time.Time) return Interfaces.Unsigned_64 is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Ticks_Usec_Bind, "Time", "get_ticks_usec", 3905245786, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Runtime.To_Unsigned_64 (Result);
+   end Get_Ticks_Usec;
+
+   package body Extension is
+
+      package Conversions is new System.Address_To_Access_Conversions (Extended);
+      procedure Deallocate is new Ada.Unchecked_Deallocation (Extended, Conversions.Object_Pointer);
+
+      Class : Registry.Class_Access;
+
+      function New_Instance (Object : System.Address) return System.Address is
+         Instance : constant Conversions.Object_Pointer := new Extended;
+      begin
+         Godot.Wrapper (Instance.all).Handle := Object;
+         return Conversions.To_Address (Instance);
+      end New_Instance;
+
+      procedure Free_Instance (Instance : System.Address) is
+         Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
+      begin
+         Godot.Wrapper (Pointer.all).Handle := System.Null_Address;
+         Deallocate (Pointer);
+      end Free_Instance;
+
+
+      procedure Register is
+      begin
+         Class := Registry.New_Class (Name, "Time", New_Instance'Unrestricted_Access,
+           Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         Registry.Register (Class);
+      end Register;
+
+      function Get (Item : Godot.Wrapper'Class) return access Extended is
+        (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
+
+   end Extension;
+
+   procedure Register is
+   begin
+      Runtime.Register_Class ("Time", Godot.Time.Time'Tag, Make'Access);
+   end Register;
+
+begin
+   Register;
+end Godot.Time;

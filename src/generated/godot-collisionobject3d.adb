@@ -1,0 +1,597 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.Camera3D;
+with Godot.InputEvent;
+with Godot.Runtime;
+with Godot.Shape3D;
+with Godot.Virtuals;
+with System;
+with Ada.Unchecked_Deallocation;
+with System.Address_To_Access_Conversions;
+with Godot.Registry;
+with Godot.Virtuals.CollisionObject3D;
+with Godot.Virtuals.Node;
+
+package body Godot.CollisionObject3D is
+
+   pragma Warnings (Off, "use clause for type*");
+   use type Interfaces.Integer_64;
+   use type Interfaces.Unsigned_8;
+   pragma Warnings (On, "use clause for type*");
+
+   function Make (Handle : System.Address; Counted : Boolean) return Godot.Wrapper'Class is
+   begin
+      return Result : Godot.CollisionObject3D.CollisionObject3D do
+         Godot.Wrapper (Result).Handle := Handle;
+         Godot.Wrapper (Result).Counted := Counted;
+      end return;
+   end Make;
+
+   Set_Collision_Layer_Bind : Runtime.Method_Cache;
+
+   procedure Set_Collision_Layer (Self : Godot.CollisionObject3D.CollisionObject3D; Layer : Interfaces.Unsigned_32) is
+      Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer);
+   begin
+      Runtime.Call (Set_Collision_Layer_Bind, "CollisionObject3D", "set_collision_layer", 1286410249,
+         Godot.Handle (Self), [Layer_Argument'Address], System.Null_Address);
+   end Set_Collision_Layer;
+
+   Get_Collision_Layer_Bind : Runtime.Method_Cache;
+
+   function Get_Collision_Layer (Self : Godot.CollisionObject3D.CollisionObject3D) return Interfaces.Unsigned_32 is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Collision_Layer_Bind, "CollisionObject3D", "get_collision_layer", 3905245786,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Interfaces.Unsigned_32 (Result);
+   end Get_Collision_Layer;
+
+   Set_Collision_Mask_Bind : Runtime.Method_Cache;
+
+   procedure Set_Collision_Mask (Self : Godot.CollisionObject3D.CollisionObject3D; Mask : Interfaces.Unsigned_32) is
+      Mask_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Mask);
+   begin
+      Runtime.Call (Set_Collision_Mask_Bind, "CollisionObject3D", "set_collision_mask", 1286410249,
+         Godot.Handle (Self), [Mask_Argument'Address], System.Null_Address);
+   end Set_Collision_Mask;
+
+   Get_Collision_Mask_Bind : Runtime.Method_Cache;
+
+   function Get_Collision_Mask (Self : Godot.CollisionObject3D.CollisionObject3D) return Interfaces.Unsigned_32 is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Collision_Mask_Bind, "CollisionObject3D", "get_collision_mask", 3905245786,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Interfaces.Unsigned_32 (Result);
+   end Get_Collision_Mask;
+
+   Set_Collision_Layer_Value_Bind : Runtime.Method_Cache;
+
+   procedure Set_Collision_Layer_Value
+     (Self         : Godot.CollisionObject3D.CollisionObject3D;
+      Layer_Number : Integer;
+      Value        : Boolean) is
+      Layer_Number_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer_Number);
+      Value_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Value);
+   begin
+      Runtime.Call (Set_Collision_Layer_Value_Bind, "CollisionObject3D", "set_collision_layer_value", 300928843,
+         Godot.Handle (Self), [Layer_Number_Argument'Address, Value_Argument'Address], System.Null_Address);
+   end Set_Collision_Layer_Value;
+
+   Get_Collision_Layer_Value_Bind : Runtime.Method_Cache;
+
+   function Get_Collision_Layer_Value
+     (Self         : Godot.CollisionObject3D.CollisionObject3D;
+      Layer_Number : Integer) return Boolean is
+      Layer_Number_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer_Number);
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Get_Collision_Layer_Value_Bind, "CollisionObject3D", "get_collision_layer_value", 1116898809,
+         Godot.Handle (Self), [Layer_Number_Argument'Address], Result'Address);
+      return Result /= 0;
+   end Get_Collision_Layer_Value;
+
+   Set_Collision_Mask_Value_Bind : Runtime.Method_Cache;
+
+   procedure Set_Collision_Mask_Value
+     (Self         : Godot.CollisionObject3D.CollisionObject3D;
+      Layer_Number : Integer;
+      Value        : Boolean) is
+      Layer_Number_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer_Number);
+      Value_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Value);
+   begin
+      Runtime.Call (Set_Collision_Mask_Value_Bind, "CollisionObject3D", "set_collision_mask_value", 300928843,
+         Godot.Handle (Self), [Layer_Number_Argument'Address, Value_Argument'Address], System.Null_Address);
+   end Set_Collision_Mask_Value;
+
+   Get_Collision_Mask_Value_Bind : Runtime.Method_Cache;
+
+   function Get_Collision_Mask_Value
+     (Self         : Godot.CollisionObject3D.CollisionObject3D;
+      Layer_Number : Integer) return Boolean is
+      Layer_Number_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer_Number);
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Get_Collision_Mask_Value_Bind, "CollisionObject3D", "get_collision_mask_value", 1116898809,
+         Godot.Handle (Self), [Layer_Number_Argument'Address], Result'Address);
+      return Result /= 0;
+   end Get_Collision_Mask_Value;
+
+   Set_Collision_Priority_Bind : Runtime.Method_Cache;
+
+   procedure Set_Collision_Priority (Self : Godot.CollisionObject3D.CollisionObject3D; Priority : Float) is
+      Priority_Argument : aliased constant Long_Float := Long_Float (Priority);
+   begin
+      Runtime.Call (Set_Collision_Priority_Bind, "CollisionObject3D", "set_collision_priority", 373806689,
+         Godot.Handle (Self), [Priority_Argument'Address], System.Null_Address);
+   end Set_Collision_Priority;
+
+   Get_Collision_Priority_Bind : Runtime.Method_Cache;
+
+   function Get_Collision_Priority (Self : Godot.CollisionObject3D.CollisionObject3D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Collision_Priority_Bind, "CollisionObject3D", "get_collision_priority", 1740695150,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Collision_Priority;
+
+   Set_Disable_Mode_Bind : Runtime.Method_Cache;
+
+   procedure Set_Disable_Mode
+     (Self : Godot.CollisionObject3D.CollisionObject3D;
+      Mode : Godot.CollisionObject3D.DisableMode) is
+      Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.CollisionObject3D.DisableMode'Enum_Rep (Mode);
+   begin
+      Runtime.Call (Set_Disable_Mode_Bind, "CollisionObject3D", "set_disable_mode", 1623620376, Godot.Handle (Self),
+         [Mode_Argument'Address], System.Null_Address);
+   end Set_Disable_Mode;
+
+   Get_Disable_Mode_Bind : Runtime.Method_Cache;
+
+   function Get_Disable_Mode
+     (Self : Godot.CollisionObject3D.CollisionObject3D) return Godot.CollisionObject3D.DisableMode is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Disable_Mode_Bind, "CollisionObject3D", "get_disable_mode", 410164780, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.CollisionObject3D.DisableMode'Enum_Val (Result);
+   end Get_Disable_Mode;
+
+   Set_Ray_Pickable_Bind : Runtime.Method_Cache;
+
+   procedure Set_Ray_Pickable (Self : Godot.CollisionObject3D.CollisionObject3D; Ray_Pickable : Boolean) is
+      Ray_Pickable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Ray_Pickable);
+   begin
+      Runtime.Call (Set_Ray_Pickable_Bind, "CollisionObject3D", "set_ray_pickable", 2586408642, Godot.Handle (Self),
+         [Ray_Pickable_Argument'Address], System.Null_Address);
+   end Set_Ray_Pickable;
+
+   Is_Ray_Pickable_Bind : Runtime.Method_Cache;
+
+   function Is_Ray_Pickable (Self : Godot.CollisionObject3D.CollisionObject3D) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Ray_Pickable_Bind, "CollisionObject3D", "is_ray_pickable", 36873697, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Is_Ray_Pickable;
+
+   Set_Capture_Input_On_Drag_Bind : Runtime.Method_Cache;
+
+   procedure Set_Capture_Input_On_Drag (Self : Godot.CollisionObject3D.CollisionObject3D; Enable : Boolean) is
+      Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
+   begin
+      Runtime.Call (Set_Capture_Input_On_Drag_Bind, "CollisionObject3D", "set_capture_input_on_drag", 2586408642,
+         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+   end Set_Capture_Input_On_Drag;
+
+   Get_Capture_Input_On_Drag_Bind : Runtime.Method_Cache;
+
+   function Get_Capture_Input_On_Drag (Self : Godot.CollisionObject3D.CollisionObject3D) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Get_Capture_Input_On_Drag_Bind, "CollisionObject3D", "get_capture_input_on_drag", 36873697,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Get_Capture_Input_On_Drag;
+
+   Get_Rid_Bind : Runtime.Method_Cache;
+
+   function Get_Rid (Self : Godot.CollisionObject3D.CollisionObject3D) return Godot.RID is
+      Result : aliased Godot.RID;
+   begin
+      Runtime.Call (Get_Rid_Bind, "CollisionObject3D", "get_rid", 2944877500, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result;
+   end Get_Rid;
+
+   Create_Shape_Owner_Bind : Runtime.Method_Cache;
+
+   function Create_Shape_Owner
+     (Self  : Godot.CollisionObject3D.CollisionObject3D;
+      Owner : Godot.Object.Object'Class) return Interfaces.Unsigned_32 is
+      Owner_Argument : aliased constant System.Address := Godot.Handle (Owner);
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Create_Shape_Owner_Bind, "CollisionObject3D", "create_shape_owner", 3429307534,
+         Godot.Handle (Self), [Owner_Argument'Address], Result'Address);
+      return Interfaces.Unsigned_32 (Result);
+   end Create_Shape_Owner;
+
+   Remove_Shape_Owner_Bind : Runtime.Method_Cache;
+
+   procedure Remove_Shape_Owner (Self : Godot.CollisionObject3D.CollisionObject3D; Owner_Id : Interfaces.Unsigned_32) is
+      Owner_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Owner_Id);
+   begin
+      Runtime.Call (Remove_Shape_Owner_Bind, "CollisionObject3D", "remove_shape_owner", 1286410249,
+         Godot.Handle (Self), [Owner_Id_Argument'Address], System.Null_Address);
+   end Remove_Shape_Owner;
+
+   Get_Shape_Owners_Bind : Runtime.Method_Cache;
+
+   function Get_Shape_Owners (Self : Godot.CollisionObject3D.CollisionObject3D) return Godot.PackedInt32Array is
+      Result : aliased Godot.PackedInt32Array;
+   begin
+      Runtime.Call (Get_Shape_Owners_Bind, "CollisionObject3D", "get_shape_owners", 969006518, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      return Result;
+   end Get_Shape_Owners;
+
+   Shape_Owner_Set_Transform_Bind : Runtime.Method_Cache;
+
+   procedure Shape_Owner_Set_Transform
+     (Self      : Godot.CollisionObject3D.CollisionObject3D;
+      Owner_Id  : Interfaces.Unsigned_32;
+      Transform : Godot.Transform3D) is
+      Owner_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Owner_Id);
+      Transform_Argument : aliased constant Godot.Transform3D := Transform;
+   begin
+      Runtime.Call (Shape_Owner_Set_Transform_Bind, "CollisionObject3D", "shape_owner_set_transform", 3616898986,
+         Godot.Handle (Self), [Owner_Id_Argument'Address, Transform_Argument'Address], System.Null_Address);
+   end Shape_Owner_Set_Transform;
+
+   Shape_Owner_Get_Transform_Bind : Runtime.Method_Cache;
+
+   function Shape_Owner_Get_Transform
+     (Self     : Godot.CollisionObject3D.CollisionObject3D;
+      Owner_Id : Interfaces.Unsigned_32) return Godot.Transform3D is
+      Owner_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Owner_Id);
+      Result : aliased Godot.Transform3D;
+   begin
+      Runtime.Call (Shape_Owner_Get_Transform_Bind, "CollisionObject3D", "shape_owner_get_transform", 1965739696,
+         Godot.Handle (Self), [Owner_Id_Argument'Address], Result'Address);
+      return Result;
+   end Shape_Owner_Get_Transform;
+
+   Shape_Owner_Get_Owner_Bind : Runtime.Method_Cache;
+
+   function Shape_Owner_Get_Owner
+     (Self     : Godot.CollisionObject3D.CollisionObject3D;
+      Owner_Id : Interfaces.Unsigned_32) return Godot.Object.Object'Class is
+      Owner_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Owner_Id);
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Shape_Owner_Get_Owner_Bind, "CollisionObject3D", "shape_owner_get_owner", 3332903315,
+         Godot.Handle (Self), [Owner_Id_Argument'Address], Result'Address);
+      return Godot.Object.Object'Class (Runtime.Wrap (Result, Godot.Object.Object'Tag, Counted => False,
+         Owned => True));
+   end Shape_Owner_Get_Owner;
+
+   Shape_Owner_Set_Disabled_Bind : Runtime.Method_Cache;
+
+   procedure Shape_Owner_Set_Disabled
+     (Self     : Godot.CollisionObject3D.CollisionObject3D;
+      Owner_Id : Interfaces.Unsigned_32;
+      Disabled : Boolean) is
+      Owner_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Owner_Id);
+      Disabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Disabled);
+   begin
+      Runtime.Call (Shape_Owner_Set_Disabled_Bind, "CollisionObject3D", "shape_owner_set_disabled", 300928843,
+         Godot.Handle (Self), [Owner_Id_Argument'Address, Disabled_Argument'Address], System.Null_Address);
+   end Shape_Owner_Set_Disabled;
+
+   Is_Shape_Owner_Disabled_Bind : Runtime.Method_Cache;
+
+   function Is_Shape_Owner_Disabled
+     (Self     : Godot.CollisionObject3D.CollisionObject3D;
+      Owner_Id : Interfaces.Unsigned_32) return Boolean is
+      Owner_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Owner_Id);
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Shape_Owner_Disabled_Bind, "CollisionObject3D", "is_shape_owner_disabled", 1116898809,
+         Godot.Handle (Self), [Owner_Id_Argument'Address], Result'Address);
+      return Result /= 0;
+   end Is_Shape_Owner_Disabled;
+
+   Shape_Owner_Add_Shape_Bind : Runtime.Method_Cache;
+
+   procedure Shape_Owner_Add_Shape
+     (Self     : Godot.CollisionObject3D.CollisionObject3D;
+      Owner_Id : Interfaces.Unsigned_32;
+      Shape    : Godot.Shape3D.Shape3D'Class) is
+      Owner_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Owner_Id);
+      Shape_Argument : aliased constant System.Address := Godot.Handle (Shape);
+   begin
+      Runtime.Call (Shape_Owner_Add_Shape_Bind, "CollisionObject3D", "shape_owner_add_shape", 2566676345,
+         Godot.Handle (Self), [Owner_Id_Argument'Address, Shape_Argument'Address], System.Null_Address);
+   end Shape_Owner_Add_Shape;
+
+   Shape_Owner_Get_Shape_Count_Bind : Runtime.Method_Cache;
+
+   function Shape_Owner_Get_Shape_Count
+     (Self     : Godot.CollisionObject3D.CollisionObject3D;
+      Owner_Id : Interfaces.Unsigned_32) return Integer is
+      Owner_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Owner_Id);
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Shape_Owner_Get_Shape_Count_Bind, "CollisionObject3D", "shape_owner_get_shape_count", 923996154,
+         Godot.Handle (Self), [Owner_Id_Argument'Address], Result'Address);
+      return Integer (Result);
+   end Shape_Owner_Get_Shape_Count;
+
+   Shape_Owner_Get_Shape_Bind : Runtime.Method_Cache;
+
+   function Shape_Owner_Get_Shape
+     (Self     : Godot.CollisionObject3D.CollisionObject3D;
+      Owner_Id : Interfaces.Unsigned_32;
+      Shape_Id : Integer) return Godot.Shape3D.Shape3D'Class is
+      Owner_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Owner_Id);
+      Shape_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Shape_Id);
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Shape_Owner_Get_Shape_Bind, "CollisionObject3D", "shape_owner_get_shape", 4015519174,
+         Godot.Handle (Self), [Owner_Id_Argument'Address, Shape_Id_Argument'Address], Result'Address);
+      return Godot.Shape3D.Shape3D'Class (Runtime.Wrap (Result, Godot.Shape3D.Shape3D'Tag, Counted => True,
+         Owned => True));
+   end Shape_Owner_Get_Shape;
+
+   Shape_Owner_Get_Shape_Index_Bind : Runtime.Method_Cache;
+
+   function Shape_Owner_Get_Shape_Index
+     (Self     : Godot.CollisionObject3D.CollisionObject3D;
+      Owner_Id : Interfaces.Unsigned_32;
+      Shape_Id : Integer) return Integer is
+      Owner_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Owner_Id);
+      Shape_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Shape_Id);
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Shape_Owner_Get_Shape_Index_Bind, "CollisionObject3D", "shape_owner_get_shape_index", 3175239445,
+         Godot.Handle (Self), [Owner_Id_Argument'Address, Shape_Id_Argument'Address], Result'Address);
+      return Integer (Result);
+   end Shape_Owner_Get_Shape_Index;
+
+   Shape_Owner_Remove_Shape_Bind : Runtime.Method_Cache;
+
+   procedure Shape_Owner_Remove_Shape
+     (Self     : Godot.CollisionObject3D.CollisionObject3D;
+      Owner_Id : Interfaces.Unsigned_32;
+      Shape_Id : Integer) is
+      Owner_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Owner_Id);
+      Shape_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Shape_Id);
+   begin
+      Runtime.Call (Shape_Owner_Remove_Shape_Bind, "CollisionObject3D", "shape_owner_remove_shape", 3937882851,
+         Godot.Handle (Self), [Owner_Id_Argument'Address, Shape_Id_Argument'Address], System.Null_Address);
+   end Shape_Owner_Remove_Shape;
+
+   Shape_Owner_Clear_Shapes_Bind : Runtime.Method_Cache;
+
+   procedure Shape_Owner_Clear_Shapes
+     (Self     : Godot.CollisionObject3D.CollisionObject3D;
+      Owner_Id : Interfaces.Unsigned_32) is
+      Owner_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Owner_Id);
+   begin
+      Runtime.Call (Shape_Owner_Clear_Shapes_Bind, "CollisionObject3D", "shape_owner_clear_shapes", 1286410249,
+         Godot.Handle (Self), [Owner_Id_Argument'Address], System.Null_Address);
+   end Shape_Owner_Clear_Shapes;
+
+   Shape_Find_Owner_Bind : Runtime.Method_Cache;
+
+   function Shape_Find_Owner
+     (Self        : Godot.CollisionObject3D.CollisionObject3D;
+      Shape_Index : Integer) return Interfaces.Unsigned_32 is
+      Shape_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Shape_Index);
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Shape_Find_Owner_Bind, "CollisionObject3D", "shape_find_owner", 923996154, Godot.Handle (Self),
+         [Shape_Index_Argument'Address], Result'Address);
+      return Interfaces.Unsigned_32 (Result);
+   end Shape_Find_Owner;
+
+   package body Extension is
+
+      package Conversions is new System.Address_To_Access_Conversions (Extended);
+      procedure Deallocate is new Ada.Unchecked_Deallocation (Extended, Conversions.Object_Pointer);
+
+      Class : Registry.Class_Access;
+
+      function New_Instance (Object : System.Address) return System.Address is
+         Instance : constant Conversions.Object_Pointer := new Extended;
+      begin
+         Godot.Wrapper (Instance.all).Handle := Object;
+         return Conversions.To_Address (Instance);
+      end New_Instance;
+
+      procedure Free_Instance (Instance : System.Address) is
+         Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
+      begin
+         Godot.Wrapper (Pointer.all).Handle := System.Null_Address;
+         Deallocate (Pointer);
+      end Free_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Input_Event_Callback :
+        access procedure
+          (Self           : in out Extended;
+           Camera         : Godot.Camera3D.Camera3D'Class;
+           Event          : Godot.InputEvent.InputEvent'Class;
+           Event_Position : Godot.Vector3;
+           Normal         : Godot.Vector3;
+           Shape_Idx      : Integer) := Input_Event;
+      procedure Input_Event_Thunk
+        is new Godot.Virtuals.CollisionObject3D.Input_Event
+          (Extended, Input_Event_Callback);
+      Mouse_Enter_Callback :
+        access procedure
+          (Self : in out Extended) := Mouse_Enter;
+      procedure Mouse_Enter_Thunk
+        is new Godot.Virtuals.CollisionObject3D.Mouse_Enter
+          (Extended, Mouse_Enter_Callback);
+      Mouse_Exit_Callback :
+        access procedure
+          (Self : in out Extended) := Mouse_Exit;
+      procedure Mouse_Exit_Thunk
+        is new Godot.Virtuals.CollisionObject3D.Mouse_Exit
+          (Extended, Mouse_Exit_Callback);
+      Process_Callback :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := Process;
+      procedure Process_Thunk
+        is new Godot.Virtuals.Node.Process
+          (Extended, Process_Callback);
+      Physics_Process_Callback :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := Physics_Process;
+      procedure Physics_Process_Thunk
+        is new Godot.Virtuals.Node.Physics_Process
+          (Extended, Physics_Process_Callback);
+      Enter_Tree_Callback :
+        access procedure
+          (Self : in out Extended) := Enter_Tree;
+      procedure Enter_Tree_Thunk
+        is new Godot.Virtuals.Node.Enter_Tree
+          (Extended, Enter_Tree_Callback);
+      Exit_Tree_Callback :
+        access procedure
+          (Self : in out Extended) := Exit_Tree;
+      procedure Exit_Tree_Thunk
+        is new Godot.Virtuals.Node.Exit_Tree
+          (Extended, Exit_Tree_Callback);
+      Ready_Callback :
+        access procedure
+          (Self : in out Extended) := Ready;
+      procedure Ready_Thunk
+        is new Godot.Virtuals.Node.Ready
+          (Extended, Ready_Callback);
+      Get_Configuration_Warnings_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := Get_Configuration_Warnings;
+      procedure Get_Configuration_Warnings_Thunk
+        is new Godot.Virtuals.Node.Get_Configuration_Warnings
+          (Extended, Get_Configuration_Warnings_Callback);
+      Get_Accessibility_Configuration_Warnings_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := Get_Accessibility_Configuration_Warnings;
+      procedure Get_Accessibility_Configuration_Warnings_Thunk
+        is new Godot.Virtuals.Node.Get_Accessibility_Configuration_Warnings
+          (Extended, Get_Accessibility_Configuration_Warnings_Callback);
+      Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Input;
+      procedure Input_Thunk
+        is new Godot.Virtuals.Node.Input
+          (Extended, Input_Callback);
+      Shortcut_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Shortcut_Input;
+      procedure Shortcut_Input_Thunk
+        is new Godot.Virtuals.Node.Shortcut_Input
+          (Extended, Shortcut_Input_Callback);
+      Unhandled_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Unhandled_Input;
+      procedure Unhandled_Input_Thunk
+        is new Godot.Virtuals.Node.Unhandled_Input
+          (Extended, Unhandled_Input_Callback);
+      Unhandled_Key_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Unhandled_Key_Input;
+      procedure Unhandled_Key_Input_Thunk
+        is new Godot.Virtuals.Node.Unhandled_Key_Input
+          (Extended, Unhandled_Key_Input_Callback);
+      Get_Focused_Accessibility_Element_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.RID := Get_Focused_Accessibility_Element;
+      procedure Get_Focused_Accessibility_Element_Thunk
+        is new Godot.Virtuals.Node.Get_Focused_Accessibility_Element
+          (Extended, Get_Focused_Accessibility_Element_Callback);
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Register is
+      begin
+         Class := Registry.New_Class (Name, "CollisionObject3D", New_Instance'Unrestricted_Access,
+           Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Input_Event /= null then
+            Registry.Add_Virtual (Class, "_input_event", Input_Event_Thunk'Unrestricted_Access);
+         end if;
+         if Mouse_Enter /= null then
+            Registry.Add_Virtual (Class, "_mouse_enter", Mouse_Enter_Thunk'Unrestricted_Access);
+         end if;
+         if Mouse_Exit /= null then
+            Registry.Add_Virtual (Class, "_mouse_exit", Mouse_Exit_Thunk'Unrestricted_Access);
+         end if;
+         if Process /= null then
+            Registry.Add_Virtual (Class, "_process", Process_Thunk'Unrestricted_Access);
+         end if;
+         if Physics_Process /= null then
+            Registry.Add_Virtual (Class, "_physics_process", Physics_Process_Thunk'Unrestricted_Access);
+         end if;
+         if Enter_Tree /= null then
+            Registry.Add_Virtual (Class, "_enter_tree", Enter_Tree_Thunk'Unrestricted_Access);
+         end if;
+         if Exit_Tree /= null then
+            Registry.Add_Virtual (Class, "_exit_tree", Exit_Tree_Thunk'Unrestricted_Access);
+         end if;
+         if Ready /= null then
+            Registry.Add_Virtual (Class, "_ready", Ready_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Configuration_Warnings /= null then
+            Registry.Add_Virtual (Class, "_get_configuration_warnings",
+              Get_Configuration_Warnings_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Accessibility_Configuration_Warnings /= null then
+            Registry.Add_Virtual (Class, "_get_accessibility_configuration_warnings",
+              Get_Accessibility_Configuration_Warnings_Thunk'Unrestricted_Access);
+         end if;
+         if Input /= null then
+            Registry.Add_Virtual (Class, "_input", Input_Thunk'Unrestricted_Access);
+         end if;
+         if Shortcut_Input /= null then
+            Registry.Add_Virtual (Class, "_shortcut_input", Shortcut_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Unhandled_Input /= null then
+            Registry.Add_Virtual (Class, "_unhandled_input", Unhandled_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Unhandled_Key_Input /= null then
+            Registry.Add_Virtual (Class, "_unhandled_key_input", Unhandled_Key_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Focused_Accessibility_Element /= null then
+            Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
+              Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
+         end if;
+         Registry.Register (Class);
+      end Register;
+
+      function Get (Item : Godot.Wrapper'Class) return access Extended is
+        (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
+
+   end Extension;
+
+   procedure Register is
+   begin
+      Runtime.Register_Class ("CollisionObject3D", Godot.CollisionObject3D.CollisionObject3D'Tag, Make'Access);
+   end Register;
+
+begin
+   Register;
+end Godot.CollisionObject3D;

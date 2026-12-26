@@ -1,0 +1,191 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.Resource;
+with Interfaces;
+limited with Godot.NavigationMesh;
+
+package Godot.NavigationPolygon is
+
+   type NavigationPolygon is new Godot.Resource.Resource with null record;
+
+   type SamplePartitionType is
+     (SAMPLE_PARTITION_CONVEX_PARTITION,
+      SAMPLE_PARTITION_TRIANGULATE,
+      SAMPLE_PARTITION_MAX);
+   for SamplePartitionType use
+     (SAMPLE_PARTITION_CONVEX_PARTITION => 0,
+      SAMPLE_PARTITION_TRIANGULATE => 1,
+      SAMPLE_PARTITION_MAX => 2);
+   for SamplePartitionType'Size use 64;
+
+   type ParsedGeometryType is
+     (PARSED_GEOMETRY_MESH_INSTANCES,
+      PARSED_GEOMETRY_STATIC_COLLIDERS,
+      PARSED_GEOMETRY_BOTH,
+      PARSED_GEOMETRY_MAX);
+   for ParsedGeometryType use
+     (PARSED_GEOMETRY_MESH_INSTANCES => 0,
+      PARSED_GEOMETRY_STATIC_COLLIDERS => 1,
+      PARSED_GEOMETRY_BOTH => 2,
+      PARSED_GEOMETRY_MAX => 3);
+   for ParsedGeometryType'Size use 64;
+
+   type SourceGeometryMode is
+     (SOURCE_GEOMETRY_ROOT_NODE_CHILDREN,
+      SOURCE_GEOMETRY_GROUPS_WITH_CHILDREN,
+      SOURCE_GEOMETRY_GROUPS_EXPLICIT,
+      SOURCE_GEOMETRY_MAX);
+   for SourceGeometryMode use
+     (SOURCE_GEOMETRY_ROOT_NODE_CHILDREN => 0,
+      SOURCE_GEOMETRY_GROUPS_WITH_CHILDREN => 1,
+      SOURCE_GEOMETRY_GROUPS_EXPLICIT => 2,
+      SOURCE_GEOMETRY_MAX => 3);
+   for SourceGeometryMode'Size use 64;
+
+   --  A new NavigationPolygon, like NavigationPolygon.new () in GDScript.
+   function Create return NavigationPolygon'Class;
+
+   procedure Set_Vertices (Self : Godot.NavigationPolygon.NavigationPolygon; Vertices : Godot.PackedVector2Array);
+
+   function Get_Vertices (Self : Godot.NavigationPolygon.NavigationPolygon) return Godot.PackedVector2Array;
+
+   procedure Add_Polygon (Self : Godot.NavigationPolygon.NavigationPolygon; Polygon : Godot.PackedInt32Array);
+
+   function Get_Polygon_Count (Self : Godot.NavigationPolygon.NavigationPolygon) return Integer;
+
+   function Get_Polygon
+     (Self : Godot.NavigationPolygon.NavigationPolygon;
+      Idx  : Integer) return Godot.PackedInt32Array;
+
+   procedure Clear_Polygons (Self : Godot.NavigationPolygon.NavigationPolygon);
+
+   function Get_Navigation_Mesh
+     (Self : Godot.NavigationPolygon.NavigationPolygon) return Godot.NavigationMesh.NavigationMesh'Class;
+
+   procedure Add_Outline (Self : Godot.NavigationPolygon.NavigationPolygon; Outline : Godot.PackedVector2Array);
+
+   procedure Add_Outline_At_Index
+     (Self    : Godot.NavigationPolygon.NavigationPolygon;
+      Outline : Godot.PackedVector2Array;
+      Index   : Integer);
+
+   function Get_Outline_Count (Self : Godot.NavigationPolygon.NavigationPolygon) return Integer;
+
+   procedure Set_Outline
+     (Self    : Godot.NavigationPolygon.NavigationPolygon;
+      Idx     : Integer;
+      Outline : Godot.PackedVector2Array);
+
+   function Get_Outline
+     (Self : Godot.NavigationPolygon.NavigationPolygon;
+      Idx  : Integer) return Godot.PackedVector2Array;
+
+   procedure Remove_Outline (Self : Godot.NavigationPolygon.NavigationPolygon; Idx : Integer);
+
+   procedure Clear_Outlines (Self : Godot.NavigationPolygon.NavigationPolygon);
+
+   procedure Make_Polygons_From_Outlines (Self : Godot.NavigationPolygon.NavigationPolygon);
+
+   procedure Set_Cell_Size (Self : Godot.NavigationPolygon.NavigationPolygon; Cell_Size : Float);
+
+   function Get_Cell_Size (Self : Godot.NavigationPolygon.NavigationPolygon) return Float;
+
+   procedure Set_Border_Size (Self : Godot.NavigationPolygon.NavigationPolygon; Border_Size : Float);
+
+   function Get_Border_Size (Self : Godot.NavigationPolygon.NavigationPolygon) return Float;
+
+   procedure Set_Sample_Partition_Type
+     (Self                  : Godot.NavigationPolygon.NavigationPolygon;
+      Sample_Partition_Type : Godot.NavigationPolygon.SamplePartitionType);
+
+   function Get_Sample_Partition_Type
+     (Self : Godot.NavigationPolygon.NavigationPolygon) return Godot.NavigationPolygon.SamplePartitionType;
+
+   procedure Set_Parsed_Geometry_Type
+     (Self          : Godot.NavigationPolygon.NavigationPolygon;
+      Geometry_Type : Godot.NavigationPolygon.ParsedGeometryType);
+
+   function Get_Parsed_Geometry_Type
+     (Self : Godot.NavigationPolygon.NavigationPolygon) return Godot.NavigationPolygon.ParsedGeometryType;
+
+   procedure Set_Parsed_Collision_Mask
+     (Self : Godot.NavigationPolygon.NavigationPolygon;
+      Mask : Interfaces.Unsigned_32);
+
+   function Get_Parsed_Collision_Mask
+     (Self : Godot.NavigationPolygon.NavigationPolygon) return Interfaces.Unsigned_32;
+
+   procedure Set_Parsed_Collision_Mask_Value
+     (Self         : Godot.NavigationPolygon.NavigationPolygon;
+      Layer_Number : Integer;
+      Value        : Boolean);
+
+   function Get_Parsed_Collision_Mask_Value
+     (Self         : Godot.NavigationPolygon.NavigationPolygon;
+      Layer_Number : Integer) return Boolean;
+
+   procedure Set_Source_Geometry_Mode
+     (Self          : Godot.NavigationPolygon.NavigationPolygon;
+      Geometry_Mode : Godot.NavigationPolygon.SourceGeometryMode);
+
+   function Get_Source_Geometry_Mode
+     (Self : Godot.NavigationPolygon.NavigationPolygon) return Godot.NavigationPolygon.SourceGeometryMode;
+
+   procedure Set_Source_Geometry_Group_Name
+     (Self       : Godot.NavigationPolygon.NavigationPolygon;
+      Group_Name : Godot.StringName);
+
+   function Get_Source_Geometry_Group_Name (Self : Godot.NavigationPolygon.NavigationPolygon) return Godot.StringName;
+
+   procedure Set_Agent_Radius (Self : Godot.NavigationPolygon.NavigationPolygon; Agent_Radius : Float);
+
+   function Get_Agent_Radius (Self : Godot.NavigationPolygon.NavigationPolygon) return Float;
+
+   procedure Set_Baking_Rect (Self : Godot.NavigationPolygon.NavigationPolygon; Rect : Godot.Rect2);
+
+   function Get_Baking_Rect (Self : Godot.NavigationPolygon.NavigationPolygon) return Godot.Rect2;
+
+   procedure Set_Baking_Rect_Offset (Self : Godot.NavigationPolygon.NavigationPolygon; Rect_Offset : Godot.Vector2);
+
+   function Get_Baking_Rect_Offset (Self : Godot.NavigationPolygon.NavigationPolygon) return Godot.Vector2;
+
+   procedure Clear (Self : Godot.NavigationPolygon.NavigationPolygon);
+
+   --  Make Extended, an Ada type derived from NavigationPolygon, a new Godot class named Name. Give the
+   --  procedures that override Godot's virtual methods (Ready => My_Ready'Access...); leave out the others.
+   --  Instantiate at library level, and call Register when your library initializes at the Scene level.
+   --  Runs_In_Editor: run the class's code in the editor too, as GDScript's @tool does.
+   generic
+      type Extended is new Godot.NavigationPolygon.NavigationPolygon with private;
+      Name : Standard.String;
+      Runs_In_Editor : Boolean := False;
+      Setup_Local_To_Scene :
+        access procedure
+          (Self : in out Extended) := null;
+      Get_Rid :
+        access function
+          (Self : in out Extended)
+          return Godot.RID := null;
+      Reset_State :
+        access procedure
+          (Self : in out Extended) := null;
+      Set_Path_Cache :
+        access procedure
+          (Self : in out Extended;
+           Path : Godot.GString) := null;
+   package Extension is
+
+      procedure Register;
+
+      --  The Ada object of Item, or null if Item is not an instance of this class.
+      function Get (Item : Godot.Wrapper'Class) return access Extended;
+
+   end Extension;
+
+private
+
+   --  Tell the runtime about this class, as the package elaborates.
+   procedure Register;
+
+end Godot.NavigationPolygon;

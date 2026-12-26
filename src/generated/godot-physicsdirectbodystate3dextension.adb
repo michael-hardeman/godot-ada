@@ -1,0 +1,604 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.PhysicsDirectSpaceState3D;
+with Godot.Runtime;
+with Godot.Virtuals;
+with System;
+with Ada.Unchecked_Deallocation;
+with System.Address_To_Access_Conversions;
+with Godot.Registry;
+with Godot.Virtuals.PhysicsDirectBodyState3DExtension;
+
+package body Godot.PhysicsDirectBodyState3DExtension is
+
+   pragma Warnings (Off, "use clause for type*");
+   use type Interfaces.Integer_64;
+   use type Interfaces.Unsigned_8;
+   pragma Warnings (On, "use clause for type*");
+
+   function Make (Handle : System.Address; Counted : Boolean) return Godot.Wrapper'Class is
+   begin
+      return Result : Godot.PhysicsDirectBodyState3DExtension.PhysicsDirectBodyState3DExtension do
+         Godot.Wrapper (Result).Handle := Handle;
+         Godot.Wrapper (Result).Counted := Counted;
+      end return;
+   end Make;
+
+   function Create return PhysicsDirectBodyState3DExtension'Class is
+   begin
+      return PhysicsDirectBodyState3DExtension'Class (Runtime.Construct_Object ("PhysicsDirectBodyState3DExtension",
+        PhysicsDirectBodyState3DExtension'Tag, Counted => False));
+   end Create;
+
+   package body Extension is
+
+      package Conversions is new System.Address_To_Access_Conversions (Extended);
+      procedure Deallocate is new Ada.Unchecked_Deallocation (Extended, Conversions.Object_Pointer);
+
+      Class : Registry.Class_Access;
+
+      function New_Instance (Object : System.Address) return System.Address is
+         Instance : constant Conversions.Object_Pointer := new Extended;
+      begin
+         Godot.Wrapper (Instance.all).Handle := Object;
+         return Conversions.To_Address (Instance);
+      end New_Instance;
+
+      procedure Free_Instance (Instance : System.Address) is
+         Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
+      begin
+         Godot.Wrapper (Pointer.all).Handle := System.Null_Address;
+         Deallocate (Pointer);
+      end Free_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Get_Total_Gravity_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.Vector3 := Get_Total_Gravity;
+      procedure Get_Total_Gravity_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Total_Gravity
+          (Extended, Get_Total_Gravity_Callback);
+      Get_Total_Linear_Damp_Callback :
+        access function
+          (Self : in out Extended)
+          return Float := Get_Total_Linear_Damp;
+      procedure Get_Total_Linear_Damp_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Total_Linear_Damp
+          (Extended, Get_Total_Linear_Damp_Callback);
+      Get_Total_Angular_Damp_Callback :
+        access function
+          (Self : in out Extended)
+          return Float := Get_Total_Angular_Damp;
+      procedure Get_Total_Angular_Damp_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Total_Angular_Damp
+          (Extended, Get_Total_Angular_Damp_Callback);
+      Get_Center_Of_Mass_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.Vector3 := Get_Center_Of_Mass;
+      procedure Get_Center_Of_Mass_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Center_Of_Mass
+          (Extended, Get_Center_Of_Mass_Callback);
+      Get_Center_Of_Mass_Local_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.Vector3 := Get_Center_Of_Mass_Local;
+      procedure Get_Center_Of_Mass_Local_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Center_Of_Mass_Local
+          (Extended, Get_Center_Of_Mass_Local_Callback);
+      Get_Principal_Inertia_Axes_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.Basis := Get_Principal_Inertia_Axes;
+      procedure Get_Principal_Inertia_Axes_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Principal_Inertia_Axes
+          (Extended, Get_Principal_Inertia_Axes_Callback);
+      Get_Inverse_Mass_Callback :
+        access function
+          (Self : in out Extended)
+          return Float := Get_Inverse_Mass;
+      procedure Get_Inverse_Mass_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Inverse_Mass
+          (Extended, Get_Inverse_Mass_Callback);
+      Get_Inverse_Inertia_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.Vector3 := Get_Inverse_Inertia;
+      procedure Get_Inverse_Inertia_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Inverse_Inertia
+          (Extended, Get_Inverse_Inertia_Callback);
+      Get_Inverse_Inertia_Tensor_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.Basis := Get_Inverse_Inertia_Tensor;
+      procedure Get_Inverse_Inertia_Tensor_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Inverse_Inertia_Tensor
+          (Extended, Get_Inverse_Inertia_Tensor_Callback);
+      Set_Linear_Velocity_Callback :
+        access procedure
+          (Self     : in out Extended;
+           Velocity : Godot.Vector3) := Set_Linear_Velocity;
+      procedure Set_Linear_Velocity_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Set_Linear_Velocity
+          (Extended, Set_Linear_Velocity_Callback);
+      Get_Linear_Velocity_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.Vector3 := Get_Linear_Velocity;
+      procedure Get_Linear_Velocity_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Linear_Velocity
+          (Extended, Get_Linear_Velocity_Callback);
+      Set_Angular_Velocity_Callback :
+        access procedure
+          (Self     : in out Extended;
+           Velocity : Godot.Vector3) := Set_Angular_Velocity;
+      procedure Set_Angular_Velocity_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Set_Angular_Velocity
+          (Extended, Set_Angular_Velocity_Callback);
+      Get_Angular_Velocity_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.Vector3 := Get_Angular_Velocity;
+      procedure Get_Angular_Velocity_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Angular_Velocity
+          (Extended, Get_Angular_Velocity_Callback);
+      Set_Transform_Callback :
+        access procedure
+          (Self      : in out Extended;
+           Transform : Godot.Transform3D) := Set_Transform;
+      procedure Set_Transform_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Set_Transform
+          (Extended, Set_Transform_Callback);
+      Get_Transform_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.Transform3D := Get_Transform;
+      procedure Get_Transform_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Transform
+          (Extended, Get_Transform_Callback);
+      Get_Velocity_At_Local_Position_Callback :
+        access function
+          (Self           : in out Extended;
+           Local_Position : Godot.Vector3)
+          return Godot.Vector3 := Get_Velocity_At_Local_Position;
+      procedure Get_Velocity_At_Local_Position_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Velocity_At_Local_Position
+          (Extended, Get_Velocity_At_Local_Position_Callback);
+      Apply_Central_Impulse_Callback :
+        access procedure
+          (Self    : in out Extended;
+           Impulse : Godot.Vector3) := Apply_Central_Impulse;
+      procedure Apply_Central_Impulse_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Apply_Central_Impulse
+          (Extended, Apply_Central_Impulse_Callback);
+      Apply_Impulse_Callback :
+        access procedure
+          (Self     : in out Extended;
+           Impulse  : Godot.Vector3;
+           Position : Godot.Vector3) := Apply_Impulse;
+      procedure Apply_Impulse_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Apply_Impulse
+          (Extended, Apply_Impulse_Callback);
+      Apply_Torque_Impulse_Callback :
+        access procedure
+          (Self    : in out Extended;
+           Impulse : Godot.Vector3) := Apply_Torque_Impulse;
+      procedure Apply_Torque_Impulse_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Apply_Torque_Impulse
+          (Extended, Apply_Torque_Impulse_Callback);
+      Apply_Central_Force_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Force : Godot.Vector3) := Apply_Central_Force;
+      procedure Apply_Central_Force_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Apply_Central_Force
+          (Extended, Apply_Central_Force_Callback);
+      Apply_Force_Callback :
+        access procedure
+          (Self     : in out Extended;
+           Force    : Godot.Vector3;
+           Position : Godot.Vector3) := Apply_Force;
+      procedure Apply_Force_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Apply_Force
+          (Extended, Apply_Force_Callback);
+      Apply_Torque_Callback :
+        access procedure
+          (Self   : in out Extended;
+           Torque : Godot.Vector3) := Apply_Torque;
+      procedure Apply_Torque_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Apply_Torque
+          (Extended, Apply_Torque_Callback);
+      Add_Constant_Central_Force_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Force : Godot.Vector3) := Add_Constant_Central_Force;
+      procedure Add_Constant_Central_Force_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Add_Constant_Central_Force
+          (Extended, Add_Constant_Central_Force_Callback);
+      Add_Constant_Force_Callback :
+        access procedure
+          (Self     : in out Extended;
+           Force    : Godot.Vector3;
+           Position : Godot.Vector3) := Add_Constant_Force;
+      procedure Add_Constant_Force_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Add_Constant_Force
+          (Extended, Add_Constant_Force_Callback);
+      Add_Constant_Torque_Callback :
+        access procedure
+          (Self   : in out Extended;
+           Torque : Godot.Vector3) := Add_Constant_Torque;
+      procedure Add_Constant_Torque_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Add_Constant_Torque
+          (Extended, Add_Constant_Torque_Callback);
+      Set_Constant_Force_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Force : Godot.Vector3) := Set_Constant_Force;
+      procedure Set_Constant_Force_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Set_Constant_Force
+          (Extended, Set_Constant_Force_Callback);
+      Get_Constant_Force_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.Vector3 := Get_Constant_Force;
+      procedure Get_Constant_Force_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Constant_Force
+          (Extended, Get_Constant_Force_Callback);
+      Set_Constant_Torque_Callback :
+        access procedure
+          (Self   : in out Extended;
+           Torque : Godot.Vector3) := Set_Constant_Torque;
+      procedure Set_Constant_Torque_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Set_Constant_Torque
+          (Extended, Set_Constant_Torque_Callback);
+      Get_Constant_Torque_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.Vector3 := Get_Constant_Torque;
+      procedure Get_Constant_Torque_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Constant_Torque
+          (Extended, Get_Constant_Torque_Callback);
+      Set_Sleep_State_Callback :
+        access procedure
+          (Self    : in out Extended;
+           Enabled : Boolean) := Set_Sleep_State;
+      procedure Set_Sleep_State_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Set_Sleep_State
+          (Extended, Set_Sleep_State_Callback);
+      Is_Sleeping_Callback :
+        access function
+          (Self : in out Extended)
+          return Boolean := Is_Sleeping;
+      procedure Is_Sleeping_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Is_Sleeping
+          (Extended, Is_Sleeping_Callback);
+      Set_Collision_Layer_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Layer : Interfaces.Unsigned_32) := Set_Collision_Layer;
+      procedure Set_Collision_Layer_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Set_Collision_Layer
+          (Extended, Set_Collision_Layer_Callback);
+      Get_Collision_Layer_Callback :
+        access function
+          (Self : in out Extended)
+          return Interfaces.Unsigned_32 := Get_Collision_Layer;
+      procedure Get_Collision_Layer_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Collision_Layer
+          (Extended, Get_Collision_Layer_Callback);
+      Set_Collision_Mask_Callback :
+        access procedure
+          (Self : in out Extended;
+           Mask : Interfaces.Unsigned_32) := Set_Collision_Mask;
+      procedure Set_Collision_Mask_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Set_Collision_Mask
+          (Extended, Set_Collision_Mask_Callback);
+      Get_Collision_Mask_Callback :
+        access function
+          (Self : in out Extended)
+          return Interfaces.Unsigned_32 := Get_Collision_Mask;
+      procedure Get_Collision_Mask_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Collision_Mask
+          (Extended, Get_Collision_Mask_Callback);
+      Get_Contact_Count_Callback :
+        access function
+          (Self : in out Extended)
+          return Integer := Get_Contact_Count;
+      procedure Get_Contact_Count_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Contact_Count
+          (Extended, Get_Contact_Count_Callback);
+      Get_Contact_Local_Position_Callback :
+        access function
+          (Self        : in out Extended;
+           Contact_Idx : Integer)
+          return Godot.Vector3 := Get_Contact_Local_Position;
+      procedure Get_Contact_Local_Position_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Contact_Local_Position
+          (Extended, Get_Contact_Local_Position_Callback);
+      Get_Contact_Local_Normal_Callback :
+        access function
+          (Self        : in out Extended;
+           Contact_Idx : Integer)
+          return Godot.Vector3 := Get_Contact_Local_Normal;
+      procedure Get_Contact_Local_Normal_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Contact_Local_Normal
+          (Extended, Get_Contact_Local_Normal_Callback);
+      Get_Contact_Impulse_Callback :
+        access function
+          (Self        : in out Extended;
+           Contact_Idx : Integer)
+          return Godot.Vector3 := Get_Contact_Impulse;
+      procedure Get_Contact_Impulse_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Contact_Impulse
+          (Extended, Get_Contact_Impulse_Callback);
+      Get_Contact_Local_Shape_Callback :
+        access function
+          (Self        : in out Extended;
+           Contact_Idx : Integer)
+          return Integer := Get_Contact_Local_Shape;
+      procedure Get_Contact_Local_Shape_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Contact_Local_Shape
+          (Extended, Get_Contact_Local_Shape_Callback);
+      Get_Contact_Local_Velocity_At_Position_Callback :
+        access function
+          (Self        : in out Extended;
+           Contact_Idx : Integer)
+          return Godot.Vector3 := Get_Contact_Local_Velocity_At_Position;
+      procedure Get_Contact_Local_Velocity_At_Position_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Contact_Local_Velocity_At_Position
+          (Extended, Get_Contact_Local_Velocity_At_Position_Callback);
+      Get_Contact_Collider_Callback :
+        access function
+          (Self        : in out Extended;
+           Contact_Idx : Integer)
+          return Godot.RID := Get_Contact_Collider;
+      procedure Get_Contact_Collider_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Contact_Collider
+          (Extended, Get_Contact_Collider_Callback);
+      Get_Contact_Collider_Position_Callback :
+        access function
+          (Self        : in out Extended;
+           Contact_Idx : Integer)
+          return Godot.Vector3 := Get_Contact_Collider_Position;
+      procedure Get_Contact_Collider_Position_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Contact_Collider_Position
+          (Extended, Get_Contact_Collider_Position_Callback);
+      Get_Contact_Collider_Id_Callback :
+        access function
+          (Self        : in out Extended;
+           Contact_Idx : Integer)
+          return Interfaces.Unsigned_64 := Get_Contact_Collider_Id;
+      procedure Get_Contact_Collider_Id_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Contact_Collider_Id
+          (Extended, Get_Contact_Collider_Id_Callback);
+      Get_Contact_Collider_Object_Callback :
+        access function
+          (Self        : in out Extended;
+           Contact_Idx : Integer)
+          return Godot.Object.Object'Class := Get_Contact_Collider_Object;
+      procedure Get_Contact_Collider_Object_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Contact_Collider_Object
+          (Extended, Get_Contact_Collider_Object_Callback);
+      Get_Contact_Collider_Shape_Callback :
+        access function
+          (Self        : in out Extended;
+           Contact_Idx : Integer)
+          return Integer := Get_Contact_Collider_Shape;
+      procedure Get_Contact_Collider_Shape_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Contact_Collider_Shape
+          (Extended, Get_Contact_Collider_Shape_Callback);
+      Get_Contact_Collider_Velocity_At_Position_Callback :
+        access function
+          (Self        : in out Extended;
+           Contact_Idx : Integer)
+          return Godot.Vector3 := Get_Contact_Collider_Velocity_At_Position;
+      procedure Get_Contact_Collider_Velocity_At_Position_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Contact_Collider_Velocity_At_Position
+          (Extended, Get_Contact_Collider_Velocity_At_Position_Callback);
+      Get_Step_Callback :
+        access function
+          (Self : in out Extended)
+          return Float := Get_Step;
+      procedure Get_Step_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Step
+          (Extended, Get_Step_Callback);
+      Integrate_Forces_Callback :
+        access procedure
+          (Self : in out Extended) := Integrate_Forces;
+      procedure Integrate_Forces_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Integrate_Forces
+          (Extended, Integrate_Forces_Callback);
+      Get_Space_State_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.PhysicsDirectSpaceState3D.PhysicsDirectSpaceState3D'Class := Get_Space_State;
+      procedure Get_Space_State_Thunk
+        is new Godot.Virtuals.PhysicsDirectBodyState3DExtension.Get_Space_State
+          (Extended, Get_Space_State_Callback);
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Register is
+      begin
+         Class := Registry.New_Class (Name, "PhysicsDirectBodyState3DExtension", New_Instance'Unrestricted_Access,
+           Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Get_Total_Gravity /= null then
+            Registry.Add_Virtual (Class, "_get_total_gravity", Get_Total_Gravity_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Total_Linear_Damp /= null then
+            Registry.Add_Virtual (Class, "_get_total_linear_damp", Get_Total_Linear_Damp_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Total_Angular_Damp /= null then
+            Registry.Add_Virtual (Class, "_get_total_angular_damp", Get_Total_Angular_Damp_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Center_Of_Mass /= null then
+            Registry.Add_Virtual (Class, "_get_center_of_mass", Get_Center_Of_Mass_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Center_Of_Mass_Local /= null then
+            Registry.Add_Virtual (Class, "_get_center_of_mass_local",
+              Get_Center_Of_Mass_Local_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Principal_Inertia_Axes /= null then
+            Registry.Add_Virtual (Class, "_get_principal_inertia_axes",
+              Get_Principal_Inertia_Axes_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Inverse_Mass /= null then
+            Registry.Add_Virtual (Class, "_get_inverse_mass", Get_Inverse_Mass_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Inverse_Inertia /= null then
+            Registry.Add_Virtual (Class, "_get_inverse_inertia", Get_Inverse_Inertia_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Inverse_Inertia_Tensor /= null then
+            Registry.Add_Virtual (Class, "_get_inverse_inertia_tensor",
+              Get_Inverse_Inertia_Tensor_Thunk'Unrestricted_Access);
+         end if;
+         if Set_Linear_Velocity /= null then
+            Registry.Add_Virtual (Class, "_set_linear_velocity", Set_Linear_Velocity_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Linear_Velocity /= null then
+            Registry.Add_Virtual (Class, "_get_linear_velocity", Get_Linear_Velocity_Thunk'Unrestricted_Access);
+         end if;
+         if Set_Angular_Velocity /= null then
+            Registry.Add_Virtual (Class, "_set_angular_velocity", Set_Angular_Velocity_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Angular_Velocity /= null then
+            Registry.Add_Virtual (Class, "_get_angular_velocity", Get_Angular_Velocity_Thunk'Unrestricted_Access);
+         end if;
+         if Set_Transform /= null then
+            Registry.Add_Virtual (Class, "_set_transform", Set_Transform_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Transform /= null then
+            Registry.Add_Virtual (Class, "_get_transform", Get_Transform_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Velocity_At_Local_Position /= null then
+            Registry.Add_Virtual (Class, "_get_velocity_at_local_position",
+              Get_Velocity_At_Local_Position_Thunk'Unrestricted_Access);
+         end if;
+         if Apply_Central_Impulse /= null then
+            Registry.Add_Virtual (Class, "_apply_central_impulse", Apply_Central_Impulse_Thunk'Unrestricted_Access);
+         end if;
+         if Apply_Impulse /= null then
+            Registry.Add_Virtual (Class, "_apply_impulse", Apply_Impulse_Thunk'Unrestricted_Access);
+         end if;
+         if Apply_Torque_Impulse /= null then
+            Registry.Add_Virtual (Class, "_apply_torque_impulse", Apply_Torque_Impulse_Thunk'Unrestricted_Access);
+         end if;
+         if Apply_Central_Force /= null then
+            Registry.Add_Virtual (Class, "_apply_central_force", Apply_Central_Force_Thunk'Unrestricted_Access);
+         end if;
+         if Apply_Force /= null then
+            Registry.Add_Virtual (Class, "_apply_force", Apply_Force_Thunk'Unrestricted_Access);
+         end if;
+         if Apply_Torque /= null then
+            Registry.Add_Virtual (Class, "_apply_torque", Apply_Torque_Thunk'Unrestricted_Access);
+         end if;
+         if Add_Constant_Central_Force /= null then
+            Registry.Add_Virtual (Class, "_add_constant_central_force",
+              Add_Constant_Central_Force_Thunk'Unrestricted_Access);
+         end if;
+         if Add_Constant_Force /= null then
+            Registry.Add_Virtual (Class, "_add_constant_force", Add_Constant_Force_Thunk'Unrestricted_Access);
+         end if;
+         if Add_Constant_Torque /= null then
+            Registry.Add_Virtual (Class, "_add_constant_torque", Add_Constant_Torque_Thunk'Unrestricted_Access);
+         end if;
+         if Set_Constant_Force /= null then
+            Registry.Add_Virtual (Class, "_set_constant_force", Set_Constant_Force_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Constant_Force /= null then
+            Registry.Add_Virtual (Class, "_get_constant_force", Get_Constant_Force_Thunk'Unrestricted_Access);
+         end if;
+         if Set_Constant_Torque /= null then
+            Registry.Add_Virtual (Class, "_set_constant_torque", Set_Constant_Torque_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Constant_Torque /= null then
+            Registry.Add_Virtual (Class, "_get_constant_torque", Get_Constant_Torque_Thunk'Unrestricted_Access);
+         end if;
+         if Set_Sleep_State /= null then
+            Registry.Add_Virtual (Class, "_set_sleep_state", Set_Sleep_State_Thunk'Unrestricted_Access);
+         end if;
+         if Is_Sleeping /= null then
+            Registry.Add_Virtual (Class, "_is_sleeping", Is_Sleeping_Thunk'Unrestricted_Access);
+         end if;
+         if Set_Collision_Layer /= null then
+            Registry.Add_Virtual (Class, "_set_collision_layer", Set_Collision_Layer_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Collision_Layer /= null then
+            Registry.Add_Virtual (Class, "_get_collision_layer", Get_Collision_Layer_Thunk'Unrestricted_Access);
+         end if;
+         if Set_Collision_Mask /= null then
+            Registry.Add_Virtual (Class, "_set_collision_mask", Set_Collision_Mask_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Collision_Mask /= null then
+            Registry.Add_Virtual (Class, "_get_collision_mask", Get_Collision_Mask_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Contact_Count /= null then
+            Registry.Add_Virtual (Class, "_get_contact_count", Get_Contact_Count_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Contact_Local_Position /= null then
+            Registry.Add_Virtual (Class, "_get_contact_local_position",
+              Get_Contact_Local_Position_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Contact_Local_Normal /= null then
+            Registry.Add_Virtual (Class, "_get_contact_local_normal",
+              Get_Contact_Local_Normal_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Contact_Impulse /= null then
+            Registry.Add_Virtual (Class, "_get_contact_impulse", Get_Contact_Impulse_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Contact_Local_Shape /= null then
+            Registry.Add_Virtual (Class, "_get_contact_local_shape", Get_Contact_Local_Shape_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Contact_Local_Velocity_At_Position /= null then
+            Registry.Add_Virtual (Class, "_get_contact_local_velocity_at_position",
+              Get_Contact_Local_Velocity_At_Position_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Contact_Collider /= null then
+            Registry.Add_Virtual (Class, "_get_contact_collider", Get_Contact_Collider_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Contact_Collider_Position /= null then
+            Registry.Add_Virtual (Class, "_get_contact_collider_position",
+              Get_Contact_Collider_Position_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Contact_Collider_Id /= null then
+            Registry.Add_Virtual (Class, "_get_contact_collider_id", Get_Contact_Collider_Id_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Contact_Collider_Object /= null then
+            Registry.Add_Virtual (Class, "_get_contact_collider_object",
+              Get_Contact_Collider_Object_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Contact_Collider_Shape /= null then
+            Registry.Add_Virtual (Class, "_get_contact_collider_shape",
+              Get_Contact_Collider_Shape_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Contact_Collider_Velocity_At_Position /= null then
+            Registry.Add_Virtual (Class, "_get_contact_collider_velocity_at_position",
+              Get_Contact_Collider_Velocity_At_Position_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Step /= null then
+            Registry.Add_Virtual (Class, "_get_step", Get_Step_Thunk'Unrestricted_Access);
+         end if;
+         if Integrate_Forces /= null then
+            Registry.Add_Virtual (Class, "_integrate_forces", Integrate_Forces_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Space_State /= null then
+            Registry.Add_Virtual (Class, "_get_space_state", Get_Space_State_Thunk'Unrestricted_Access);
+         end if;
+         Registry.Register (Class);
+      end Register;
+
+      function Get (Item : Godot.Wrapper'Class) return access Extended is
+        (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
+
+   end Extension;
+
+   procedure Register is
+   begin
+      Runtime.Register_Class ("PhysicsDirectBodyState3DExtension",
+        Godot.PhysicsDirectBodyState3DExtension.PhysicsDirectBodyState3DExtension'Tag, Make'Access);
+   end Register;
+
+begin
+   Register;
+end Godot.PhysicsDirectBodyState3DExtension;

@@ -1,0 +1,465 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.ColorPicker;
+with Godot.InputEvent;
+with Godot.PopupPanel;
+with Godot.Runtime;
+with Godot.Virtuals;
+with Interfaces;
+with System;
+with Ada.Unchecked_Deallocation;
+with System.Address_To_Access_Conversions;
+with Godot.Registry;
+with Godot.Virtuals.BaseButton;
+with Godot.Virtuals.CanvasItem;
+with Godot.Virtuals.Control;
+with Godot.Virtuals.Node;
+
+package body Godot.ColorPickerButton is
+
+   pragma Warnings (Off, "use clause for type*");
+   use type Interfaces.Integer_64;
+   use type Interfaces.Unsigned_8;
+   pragma Warnings (On, "use clause for type*");
+
+   function Make (Handle : System.Address; Counted : Boolean) return Godot.Wrapper'Class is
+   begin
+      return Result : Godot.ColorPickerButton.ColorPickerButton do
+         Godot.Wrapper (Result).Handle := Handle;
+         Godot.Wrapper (Result).Counted := Counted;
+      end return;
+   end Make;
+
+   function Create return ColorPickerButton'Class is
+   begin
+      return ColorPickerButton'Class (Runtime.Construct_Object ("ColorPickerButton", ColorPickerButton'Tag,
+        Counted => False));
+   end Create;
+
+   Set_Pick_Color_Bind : Runtime.Method_Cache;
+
+   procedure Set_Pick_Color (Self : Godot.ColorPickerButton.ColorPickerButton; Color_Value : Godot.Color) is
+      Color_Value_Argument : aliased constant Godot.Color := Color_Value;
+   begin
+      Runtime.Call (Set_Pick_Color_Bind, "ColorPickerButton", "set_pick_color", 2920490490, Godot.Handle (Self),
+         [Color_Value_Argument'Address], System.Null_Address);
+   end Set_Pick_Color;
+
+   Get_Pick_Color_Bind : Runtime.Method_Cache;
+
+   function Get_Pick_Color (Self : Godot.ColorPickerButton.ColorPickerButton) return Godot.Color is
+      Result : aliased Godot.Color;
+   begin
+      Runtime.Call (Get_Pick_Color_Bind, "ColorPickerButton", "get_pick_color", 3444240500, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result;
+   end Get_Pick_Color;
+
+   Get_Picker_Bind : Runtime.Method_Cache;
+
+   function Get_Picker (Self : Godot.ColorPickerButton.ColorPickerButton) return Godot.ColorPicker.ColorPicker'Class is
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Get_Picker_Bind, "ColorPickerButton", "get_picker", 331835996, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.ColorPicker.ColorPicker'Class (Runtime.Wrap (Result, Godot.ColorPicker.ColorPicker'Tag,
+         Counted => False, Owned => True));
+   end Get_Picker;
+
+   Get_Popup_Bind : Runtime.Method_Cache;
+
+   function Get_Popup (Self : Godot.ColorPickerButton.ColorPickerButton) return Godot.PopupPanel.PopupPanel'Class is
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Get_Popup_Bind, "ColorPickerButton", "get_popup", 1322440207, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.PopupPanel.PopupPanel'Class (Runtime.Wrap (Result, Godot.PopupPanel.PopupPanel'Tag,
+         Counted => False, Owned => True));
+   end Get_Popup;
+
+   Set_Edit_Alpha_Bind : Runtime.Method_Cache;
+
+   procedure Set_Edit_Alpha (Self : Godot.ColorPickerButton.ColorPickerButton; Show : Boolean) is
+      Show_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Show);
+   begin
+      Runtime.Call (Set_Edit_Alpha_Bind, "ColorPickerButton", "set_edit_alpha", 2586408642, Godot.Handle (Self),
+         [Show_Argument'Address], System.Null_Address);
+   end Set_Edit_Alpha;
+
+   Is_Editing_Alpha_Bind : Runtime.Method_Cache;
+
+   function Is_Editing_Alpha (Self : Godot.ColorPickerButton.ColorPickerButton) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Editing_Alpha_Bind, "ColorPickerButton", "is_editing_alpha", 36873697, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Is_Editing_Alpha;
+
+   Set_Edit_Intensity_Bind : Runtime.Method_Cache;
+
+   procedure Set_Edit_Intensity (Self : Godot.ColorPickerButton.ColorPickerButton; Show : Boolean) is
+      Show_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Show);
+   begin
+      Runtime.Call (Set_Edit_Intensity_Bind, "ColorPickerButton", "set_edit_intensity", 2586408642,
+         Godot.Handle (Self), [Show_Argument'Address], System.Null_Address);
+   end Set_Edit_Intensity;
+
+   Is_Editing_Intensity_Bind : Runtime.Method_Cache;
+
+   function Is_Editing_Intensity (Self : Godot.ColorPickerButton.ColorPickerButton) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Editing_Intensity_Bind, "ColorPickerButton", "is_editing_intensity", 36873697,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Is_Editing_Intensity;
+
+   package body Extension is
+
+      package Conversions is new System.Address_To_Access_Conversions (Extended);
+      procedure Deallocate is new Ada.Unchecked_Deallocation (Extended, Conversions.Object_Pointer);
+
+      Class : Registry.Class_Access;
+
+      function New_Instance (Object : System.Address) return System.Address is
+         Instance : constant Conversions.Object_Pointer := new Extended;
+      begin
+         Godot.Wrapper (Instance.all).Handle := Object;
+         return Conversions.To_Address (Instance);
+      end New_Instance;
+
+      procedure Free_Instance (Instance : System.Address) is
+         Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
+      begin
+         Godot.Wrapper (Pointer.all).Handle := System.Null_Address;
+         Deallocate (Pointer);
+      end Free_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Pressed_Callback :
+        access procedure
+          (Self : in out Extended) := Pressed;
+      procedure Pressed_Thunk
+        is new Godot.Virtuals.BaseButton.Pressed
+          (Extended, Pressed_Callback);
+      Toggled_Callback :
+        access procedure
+          (Self       : in out Extended;
+           Toggled_On : Boolean) := Toggled;
+      procedure Toggled_Thunk
+        is new Godot.Virtuals.BaseButton.Toggled
+          (Extended, Toggled_Callback);
+      Has_Point_Callback :
+        access function
+          (Self  : in out Extended;
+           Point : Godot.Vector2)
+          return Boolean := Has_Point;
+      procedure Has_Point_Thunk
+        is new Godot.Virtuals.Control.Has_Point
+          (Extended, Has_Point_Callback);
+      Structured_Text_Parser_Callback :
+        access function
+          (Self : in out Extended;
+           Args : Godot.GArray;
+           Text : Godot.GString)
+          return Godot.GArray := Structured_Text_Parser;
+      procedure Structured_Text_Parser_Thunk
+        is new Godot.Virtuals.Control.Structured_Text_Parser
+          (Extended, Structured_Text_Parser_Callback);
+      Get_Maximum_Size_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.Vector2 := Get_Maximum_Size;
+      procedure Get_Maximum_Size_Thunk
+        is new Godot.Virtuals.Control.Get_Maximum_Size
+          (Extended, Get_Maximum_Size_Callback);
+      Get_Minimum_Size_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.Vector2 := Get_Minimum_Size;
+      procedure Get_Minimum_Size_Thunk
+        is new Godot.Virtuals.Control.Get_Minimum_Size
+          (Extended, Get_Minimum_Size_Callback);
+      Get_Tooltip_Callback :
+        access function
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2)
+          return Godot.GString := Get_Tooltip;
+      procedure Get_Tooltip_Thunk
+        is new Godot.Virtuals.Control.Get_Tooltip
+          (Extended, Get_Tooltip_Callback);
+      Get_Tooltip_Auto_Translate_Mode_At_Callback :
+        access function
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2)
+          return Godot.Node.AutoTranslateMode := Get_Tooltip_Auto_Translate_Mode_At;
+      procedure Get_Tooltip_Auto_Translate_Mode_At_Thunk
+        is new Godot.Virtuals.Control.Get_Tooltip_Auto_Translate_Mode_At
+          (Extended, Get_Tooltip_Auto_Translate_Mode_At_Callback);
+      Get_Drag_Data_Callback :
+        access function
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2)
+          return Godot.Variant := Get_Drag_Data;
+      procedure Get_Drag_Data_Thunk
+        is new Godot.Virtuals.Control.Get_Drag_Data
+          (Extended, Get_Drag_Data_Callback);
+      Can_Drop_Data_Callback :
+        access function
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2;
+           Data        : Godot.Variant)
+          return Boolean := Can_Drop_Data;
+      procedure Can_Drop_Data_Thunk
+        is new Godot.Virtuals.Control.Can_Drop_Data
+          (Extended, Can_Drop_Data_Callback);
+      Drop_Data_Callback :
+        access procedure
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2;
+           Data        : Godot.Variant) := Drop_Data;
+      procedure Drop_Data_Thunk
+        is new Godot.Virtuals.Control.Drop_Data
+          (Extended, Drop_Data_Callback);
+      Make_Custom_Tooltip_Callback :
+        access function
+          (Self     : in out Extended;
+           For_Text : Godot.GString)
+          return Godot.Object.Object'Class := Make_Custom_Tooltip;
+      procedure Make_Custom_Tooltip_Thunk
+        is new Godot.Virtuals.Control.Make_Custom_Tooltip
+          (Extended, Make_Custom_Tooltip_Callback);
+      Get_Cursor_Shape_Callback :
+        access function
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2)
+          return Integer := Get_Cursor_Shape;
+      procedure Get_Cursor_Shape_Thunk
+        is new Godot.Virtuals.Control.Get_Cursor_Shape
+          (Extended, Get_Cursor_Shape_Callback);
+      Accessibility_Get_Contextual_Info_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.GString := Accessibility_Get_Contextual_Info;
+      procedure Accessibility_Get_Contextual_Info_Thunk
+        is new Godot.Virtuals.Control.Accessibility_Get_Contextual_Info
+          (Extended, Accessibility_Get_Contextual_Info_Callback);
+      Get_Accessibility_Container_Name_Callback :
+        access function
+          (Self       : in out Extended;
+           Node_Value : Godot.Node.Node'Class)
+          return Godot.GString := Get_Accessibility_Container_Name;
+      procedure Get_Accessibility_Container_Name_Thunk
+        is new Godot.Virtuals.Control.Get_Accessibility_Container_Name
+          (Extended, Get_Accessibility_Container_Name_Callback);
+      Gui_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Gui_Input;
+      procedure Gui_Input_Thunk
+        is new Godot.Virtuals.Control.Gui_Input
+          (Extended, Gui_Input_Callback);
+      Draw_Callback :
+        access procedure
+          (Self : in out Extended) := Draw;
+      procedure Draw_Thunk
+        is new Godot.Virtuals.CanvasItem.Draw
+          (Extended, Draw_Callback);
+      Process_Callback :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := Process;
+      procedure Process_Thunk
+        is new Godot.Virtuals.Node.Process
+          (Extended, Process_Callback);
+      Physics_Process_Callback :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := Physics_Process;
+      procedure Physics_Process_Thunk
+        is new Godot.Virtuals.Node.Physics_Process
+          (Extended, Physics_Process_Callback);
+      Enter_Tree_Callback :
+        access procedure
+          (Self : in out Extended) := Enter_Tree;
+      procedure Enter_Tree_Thunk
+        is new Godot.Virtuals.Node.Enter_Tree
+          (Extended, Enter_Tree_Callback);
+      Exit_Tree_Callback :
+        access procedure
+          (Self : in out Extended) := Exit_Tree;
+      procedure Exit_Tree_Thunk
+        is new Godot.Virtuals.Node.Exit_Tree
+          (Extended, Exit_Tree_Callback);
+      Ready_Callback :
+        access procedure
+          (Self : in out Extended) := Ready;
+      procedure Ready_Thunk
+        is new Godot.Virtuals.Node.Ready
+          (Extended, Ready_Callback);
+      Get_Configuration_Warnings_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := Get_Configuration_Warnings;
+      procedure Get_Configuration_Warnings_Thunk
+        is new Godot.Virtuals.Node.Get_Configuration_Warnings
+          (Extended, Get_Configuration_Warnings_Callback);
+      Get_Accessibility_Configuration_Warnings_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := Get_Accessibility_Configuration_Warnings;
+      procedure Get_Accessibility_Configuration_Warnings_Thunk
+        is new Godot.Virtuals.Node.Get_Accessibility_Configuration_Warnings
+          (Extended, Get_Accessibility_Configuration_Warnings_Callback);
+      Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Input;
+      procedure Input_Thunk
+        is new Godot.Virtuals.Node.Input
+          (Extended, Input_Callback);
+      Shortcut_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Shortcut_Input;
+      procedure Shortcut_Input_Thunk
+        is new Godot.Virtuals.Node.Shortcut_Input
+          (Extended, Shortcut_Input_Callback);
+      Unhandled_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Unhandled_Input;
+      procedure Unhandled_Input_Thunk
+        is new Godot.Virtuals.Node.Unhandled_Input
+          (Extended, Unhandled_Input_Callback);
+      Unhandled_Key_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Unhandled_Key_Input;
+      procedure Unhandled_Key_Input_Thunk
+        is new Godot.Virtuals.Node.Unhandled_Key_Input
+          (Extended, Unhandled_Key_Input_Callback);
+      Get_Focused_Accessibility_Element_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.RID := Get_Focused_Accessibility_Element;
+      procedure Get_Focused_Accessibility_Element_Thunk
+        is new Godot.Virtuals.Node.Get_Focused_Accessibility_Element
+          (Extended, Get_Focused_Accessibility_Element_Callback);
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Register is
+      begin
+         Class := Registry.New_Class (Name, "ColorPickerButton", New_Instance'Unrestricted_Access,
+           Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Pressed /= null then
+            Registry.Add_Virtual (Class, "_pressed", Pressed_Thunk'Unrestricted_Access);
+         end if;
+         if Toggled /= null then
+            Registry.Add_Virtual (Class, "_toggled", Toggled_Thunk'Unrestricted_Access);
+         end if;
+         if Has_Point /= null then
+            Registry.Add_Virtual (Class, "_has_point", Has_Point_Thunk'Unrestricted_Access);
+         end if;
+         if Structured_Text_Parser /= null then
+            Registry.Add_Virtual (Class, "_structured_text_parser", Structured_Text_Parser_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Maximum_Size /= null then
+            Registry.Add_Virtual (Class, "_get_maximum_size", Get_Maximum_Size_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Minimum_Size /= null then
+            Registry.Add_Virtual (Class, "_get_minimum_size", Get_Minimum_Size_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Tooltip /= null then
+            Registry.Add_Virtual (Class, "_get_tooltip", Get_Tooltip_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Tooltip_Auto_Translate_Mode_At /= null then
+            Registry.Add_Virtual (Class, "_get_tooltip_auto_translate_mode_at",
+              Get_Tooltip_Auto_Translate_Mode_At_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Drag_Data /= null then
+            Registry.Add_Virtual (Class, "_get_drag_data", Get_Drag_Data_Thunk'Unrestricted_Access);
+         end if;
+         if Can_Drop_Data /= null then
+            Registry.Add_Virtual (Class, "_can_drop_data", Can_Drop_Data_Thunk'Unrestricted_Access);
+         end if;
+         if Drop_Data /= null then
+            Registry.Add_Virtual (Class, "_drop_data", Drop_Data_Thunk'Unrestricted_Access);
+         end if;
+         if Make_Custom_Tooltip /= null then
+            Registry.Add_Virtual (Class, "_make_custom_tooltip", Make_Custom_Tooltip_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Cursor_Shape /= null then
+            Registry.Add_Virtual (Class, "_get_cursor_shape", Get_Cursor_Shape_Thunk'Unrestricted_Access);
+         end if;
+         if Accessibility_Get_Contextual_Info /= null then
+            Registry.Add_Virtual (Class, "_accessibility_get_contextual_info",
+              Accessibility_Get_Contextual_Info_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Accessibility_Container_Name /= null then
+            Registry.Add_Virtual (Class, "_get_accessibility_container_name",
+              Get_Accessibility_Container_Name_Thunk'Unrestricted_Access);
+         end if;
+         if Gui_Input /= null then
+            Registry.Add_Virtual (Class, "_gui_input", Gui_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Draw /= null then
+            Registry.Add_Virtual (Class, "_draw", Draw_Thunk'Unrestricted_Access);
+         end if;
+         if Process /= null then
+            Registry.Add_Virtual (Class, "_process", Process_Thunk'Unrestricted_Access);
+         end if;
+         if Physics_Process /= null then
+            Registry.Add_Virtual (Class, "_physics_process", Physics_Process_Thunk'Unrestricted_Access);
+         end if;
+         if Enter_Tree /= null then
+            Registry.Add_Virtual (Class, "_enter_tree", Enter_Tree_Thunk'Unrestricted_Access);
+         end if;
+         if Exit_Tree /= null then
+            Registry.Add_Virtual (Class, "_exit_tree", Exit_Tree_Thunk'Unrestricted_Access);
+         end if;
+         if Ready /= null then
+            Registry.Add_Virtual (Class, "_ready", Ready_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Configuration_Warnings /= null then
+            Registry.Add_Virtual (Class, "_get_configuration_warnings",
+              Get_Configuration_Warnings_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Accessibility_Configuration_Warnings /= null then
+            Registry.Add_Virtual (Class, "_get_accessibility_configuration_warnings",
+              Get_Accessibility_Configuration_Warnings_Thunk'Unrestricted_Access);
+         end if;
+         if Input /= null then
+            Registry.Add_Virtual (Class, "_input", Input_Thunk'Unrestricted_Access);
+         end if;
+         if Shortcut_Input /= null then
+            Registry.Add_Virtual (Class, "_shortcut_input", Shortcut_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Unhandled_Input /= null then
+            Registry.Add_Virtual (Class, "_unhandled_input", Unhandled_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Unhandled_Key_Input /= null then
+            Registry.Add_Virtual (Class, "_unhandled_key_input", Unhandled_Key_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Focused_Accessibility_Element /= null then
+            Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
+              Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
+         end if;
+         Registry.Register (Class);
+      end Register;
+
+      function Get (Item : Godot.Wrapper'Class) return access Extended is
+        (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
+
+   end Extension;
+
+   procedure Register is
+   begin
+      Runtime.Register_Class ("ColorPickerButton", Godot.ColorPickerButton.ColorPickerButton'Tag, Make'Access);
+   end Register;
+
+begin
+   Register;
+end Godot.ColorPickerButton;

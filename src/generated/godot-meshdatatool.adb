@@ -1,0 +1,521 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.ArrayMesh;
+with Godot.Material;
+with Godot.Runtime;
+with System;
+with Ada.Unchecked_Deallocation;
+with System.Address_To_Access_Conversions;
+with Godot.Registry;
+
+package body Godot.MeshDataTool is
+
+   pragma Warnings (Off, "use clause for type*");
+   use type Interfaces.Integer_64;
+   use type Interfaces.Unsigned_8;
+   pragma Warnings (On, "use clause for type*");
+
+   function Make (Handle : System.Address; Counted : Boolean) return Godot.Wrapper'Class is
+   begin
+      return Result : Godot.MeshDataTool.MeshDataTool do
+         Godot.Wrapper (Result).Handle := Handle;
+         Godot.Wrapper (Result).Counted := Counted;
+      end return;
+   end Make;
+
+   function Create return MeshDataTool'Class is
+   begin
+      return MeshDataTool'Class (Runtime.Construct_Object ("MeshDataTool", MeshDataTool'Tag, Counted => True));
+   end Create;
+
+   Clear_Bind : Runtime.Method_Cache;
+
+   procedure Clear (Self : Godot.MeshDataTool.MeshDataTool) is
+   begin
+      Runtime.Call (Clear_Bind, "MeshDataTool", "clear", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
+         System.Null_Address);
+   end Clear;
+
+   Create_From_Surface_Bind : Runtime.Method_Cache;
+
+   function Create_From_Surface
+     (Self    : Godot.MeshDataTool.MeshDataTool;
+      Mesh    : Godot.ArrayMesh.ArrayMesh'Class;
+      Surface : Integer) return Godot.Global_Scope.Error is
+      Mesh_Argument : aliased constant System.Address := Godot.Handle (Mesh);
+      Surface_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Surface);
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Create_From_Surface_Bind, "MeshDataTool", "create_from_surface", 2727020678, Godot.Handle (Self),
+         [Mesh_Argument'Address, Surface_Argument'Address], Result'Address);
+      return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Create_From_Surface;
+
+   Commit_To_Surface_Bind : Runtime.Method_Cache;
+
+   function Commit_To_Surface
+     (Self              : Godot.MeshDataTool.MeshDataTool;
+      Mesh              : Godot.ArrayMesh.ArrayMesh'Class;
+      Compression_Flags : Interfaces.Unsigned_64 := 0) return Godot.Global_Scope.Error is
+      Mesh_Argument : aliased constant System.Address := Godot.Handle (Mesh);
+      Compression_Flags_Argument : aliased constant Interfaces.Integer_64 := Runtime.To_Integer_64 (Compression_Flags);
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Commit_To_Surface_Bind, "MeshDataTool", "commit_to_surface", 2021686445, Godot.Handle (Self),
+         [Mesh_Argument'Address, Compression_Flags_Argument'Address], Result'Address);
+      return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Commit_To_Surface;
+
+   Get_Format_Bind : Runtime.Method_Cache;
+
+   function Get_Format (Self : Godot.MeshDataTool.MeshDataTool) return Interfaces.Unsigned_64 is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Format_Bind, "MeshDataTool", "get_format", 3905245786, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Runtime.To_Unsigned_64 (Result);
+   end Get_Format;
+
+   Get_Vertex_Count_Bind : Runtime.Method_Cache;
+
+   function Get_Vertex_Count (Self : Godot.MeshDataTool.MeshDataTool) return Integer is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Vertex_Count_Bind, "MeshDataTool", "get_vertex_count", 3905245786, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Integer (Result);
+   end Get_Vertex_Count;
+
+   Get_Edge_Count_Bind : Runtime.Method_Cache;
+
+   function Get_Edge_Count (Self : Godot.MeshDataTool.MeshDataTool) return Integer is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Edge_Count_Bind, "MeshDataTool", "get_edge_count", 3905245786, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Integer (Result);
+   end Get_Edge_Count;
+
+   Get_Face_Count_Bind : Runtime.Method_Cache;
+
+   function Get_Face_Count (Self : Godot.MeshDataTool.MeshDataTool) return Integer is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Face_Count_Bind, "MeshDataTool", "get_face_count", 3905245786, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Integer (Result);
+   end Get_Face_Count;
+
+   Set_Vertex_Bind : Runtime.Method_Cache;
+
+   procedure Set_Vertex
+     (Self   : Godot.MeshDataTool.MeshDataTool;
+      Idx    : Integer;
+      Vertex : Godot.Vector3) is
+      Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
+      Vertex_Argument : aliased constant Godot.Vector3 := Vertex;
+   begin
+      Runtime.Call (Set_Vertex_Bind, "MeshDataTool", "set_vertex", 1530502735, Godot.Handle (Self),
+         [Idx_Argument'Address, Vertex_Argument'Address], System.Null_Address);
+   end Set_Vertex;
+
+   Get_Vertex_Bind : Runtime.Method_Cache;
+
+   function Get_Vertex (Self : Godot.MeshDataTool.MeshDataTool; Idx : Integer) return Godot.Vector3 is
+      Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
+      Result : aliased Godot.Vector3;
+   begin
+      Runtime.Call (Get_Vertex_Bind, "MeshDataTool", "get_vertex", 711720468, Godot.Handle (Self),
+         [Idx_Argument'Address], Result'Address);
+      return Result;
+   end Get_Vertex;
+
+   Set_Vertex_Normal_Bind : Runtime.Method_Cache;
+
+   procedure Set_Vertex_Normal
+     (Self   : Godot.MeshDataTool.MeshDataTool;
+      Idx    : Integer;
+      Normal : Godot.Vector3) is
+      Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
+      Normal_Argument : aliased constant Godot.Vector3 := Normal;
+   begin
+      Runtime.Call (Set_Vertex_Normal_Bind, "MeshDataTool", "set_vertex_normal", 1530502735, Godot.Handle (Self),
+         [Idx_Argument'Address, Normal_Argument'Address], System.Null_Address);
+   end Set_Vertex_Normal;
+
+   Get_Vertex_Normal_Bind : Runtime.Method_Cache;
+
+   function Get_Vertex_Normal (Self : Godot.MeshDataTool.MeshDataTool; Idx : Integer) return Godot.Vector3 is
+      Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
+      Result : aliased Godot.Vector3;
+   begin
+      Runtime.Call (Get_Vertex_Normal_Bind, "MeshDataTool", "get_vertex_normal", 711720468, Godot.Handle (Self),
+         [Idx_Argument'Address], Result'Address);
+      return Result;
+   end Get_Vertex_Normal;
+
+   Set_Vertex_Tangent_Bind : Runtime.Method_Cache;
+
+   procedure Set_Vertex_Tangent
+     (Self    : Godot.MeshDataTool.MeshDataTool;
+      Idx     : Integer;
+      Tangent : Godot.Plane) is
+      Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
+      Tangent_Argument : aliased constant Godot.Plane := Tangent;
+   begin
+      Runtime.Call (Set_Vertex_Tangent_Bind, "MeshDataTool", "set_vertex_tangent", 1104099133, Godot.Handle (Self),
+         [Idx_Argument'Address, Tangent_Argument'Address], System.Null_Address);
+   end Set_Vertex_Tangent;
+
+   Get_Vertex_Tangent_Bind : Runtime.Method_Cache;
+
+   function Get_Vertex_Tangent (Self : Godot.MeshDataTool.MeshDataTool; Idx : Integer) return Godot.Plane is
+      Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
+      Result : aliased Godot.Plane;
+   begin
+      Runtime.Call (Get_Vertex_Tangent_Bind, "MeshDataTool", "get_vertex_tangent", 1372055458, Godot.Handle (Self),
+         [Idx_Argument'Address], Result'Address);
+      return Result;
+   end Get_Vertex_Tangent;
+
+   Set_Vertex_Uv_Bind : Runtime.Method_Cache;
+
+   procedure Set_Vertex_Uv
+     (Self : Godot.MeshDataTool.MeshDataTool;
+      Idx  : Integer;
+      Uv   : Godot.Vector2) is
+      Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
+      Uv_Argument : aliased constant Godot.Vector2 := Uv;
+   begin
+      Runtime.Call (Set_Vertex_Uv_Bind, "MeshDataTool", "set_vertex_uv", 163021252, Godot.Handle (Self),
+         [Idx_Argument'Address, Uv_Argument'Address], System.Null_Address);
+   end Set_Vertex_Uv;
+
+   Get_Vertex_Uv_Bind : Runtime.Method_Cache;
+
+   function Get_Vertex_Uv (Self : Godot.MeshDataTool.MeshDataTool; Idx : Integer) return Godot.Vector2 is
+      Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
+      Result : aliased Godot.Vector2;
+   begin
+      Runtime.Call (Get_Vertex_Uv_Bind, "MeshDataTool", "get_vertex_uv", 2299179447, Godot.Handle (Self),
+         [Idx_Argument'Address], Result'Address);
+      return Result;
+   end Get_Vertex_Uv;
+
+   Set_Vertex_Uv_2_Bind : Runtime.Method_Cache;
+
+   procedure Set_Vertex_Uv_2
+     (Self : Godot.MeshDataTool.MeshDataTool;
+      Idx  : Integer;
+      Uv_2 : Godot.Vector2) is
+      Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
+      Uv_2_Argument : aliased constant Godot.Vector2 := Uv_2;
+   begin
+      Runtime.Call (Set_Vertex_Uv_2_Bind, "MeshDataTool", "set_vertex_uv2", 163021252, Godot.Handle (Self),
+         [Idx_Argument'Address, Uv_2_Argument'Address], System.Null_Address);
+   end Set_Vertex_Uv_2;
+
+   Get_Vertex_Uv_2_Bind : Runtime.Method_Cache;
+
+   function Get_Vertex_Uv_2 (Self : Godot.MeshDataTool.MeshDataTool; Idx : Integer) return Godot.Vector2 is
+      Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
+      Result : aliased Godot.Vector2;
+   begin
+      Runtime.Call (Get_Vertex_Uv_2_Bind, "MeshDataTool", "get_vertex_uv2", 2299179447, Godot.Handle (Self),
+         [Idx_Argument'Address], Result'Address);
+      return Result;
+   end Get_Vertex_Uv_2;
+
+   Set_Vertex_Color_Bind : Runtime.Method_Cache;
+
+   procedure Set_Vertex_Color
+     (Self        : Godot.MeshDataTool.MeshDataTool;
+      Idx         : Integer;
+      Color_Value : Godot.Color) is
+      Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
+      Color_Value_Argument : aliased constant Godot.Color := Color_Value;
+   begin
+      Runtime.Call (Set_Vertex_Color_Bind, "MeshDataTool", "set_vertex_color", 2878471219, Godot.Handle (Self),
+         [Idx_Argument'Address, Color_Value_Argument'Address], System.Null_Address);
+   end Set_Vertex_Color;
+
+   Get_Vertex_Color_Bind : Runtime.Method_Cache;
+
+   function Get_Vertex_Color (Self : Godot.MeshDataTool.MeshDataTool; Idx : Integer) return Godot.Color is
+      Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
+      Result : aliased Godot.Color;
+   begin
+      Runtime.Call (Get_Vertex_Color_Bind, "MeshDataTool", "get_vertex_color", 3457211756, Godot.Handle (Self),
+         [Idx_Argument'Address], Result'Address);
+      return Result;
+   end Get_Vertex_Color;
+
+   Set_Vertex_Bones_Bind : Runtime.Method_Cache;
+
+   procedure Set_Vertex_Bones
+     (Self  : Godot.MeshDataTool.MeshDataTool;
+      Idx   : Integer;
+      Bones : Godot.PackedInt32Array) is
+      Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
+   begin
+      Runtime.Call (Set_Vertex_Bones_Bind, "MeshDataTool", "set_vertex_bones", 3500328261, Godot.Handle (Self),
+         [Idx_Argument'Address, Bones.Value.Native'Address], System.Null_Address);
+   end Set_Vertex_Bones;
+
+   Get_Vertex_Bones_Bind : Runtime.Method_Cache;
+
+   function Get_Vertex_Bones (Self : Godot.MeshDataTool.MeshDataTool; Idx : Integer) return Godot.PackedInt32Array is
+      Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
+      Result : aliased Godot.PackedInt32Array;
+   begin
+      Runtime.Call (Get_Vertex_Bones_Bind, "MeshDataTool", "get_vertex_bones", 1706082319, Godot.Handle (Self),
+         [Idx_Argument'Address], Result.Value.Native'Address);
+      return Result;
+   end Get_Vertex_Bones;
+
+   Set_Vertex_Weights_Bind : Runtime.Method_Cache;
+
+   procedure Set_Vertex_Weights
+     (Self    : Godot.MeshDataTool.MeshDataTool;
+      Idx     : Integer;
+      Weights : Godot.PackedFloat32Array) is
+      Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
+   begin
+      Runtime.Call (Set_Vertex_Weights_Bind, "MeshDataTool", "set_vertex_weights", 1345852415, Godot.Handle (Self),
+         [Idx_Argument'Address, Weights.Value.Native'Address], System.Null_Address);
+   end Set_Vertex_Weights;
+
+   Get_Vertex_Weights_Bind : Runtime.Method_Cache;
+
+   function Get_Vertex_Weights
+     (Self : Godot.MeshDataTool.MeshDataTool;
+      Idx  : Integer) return Godot.PackedFloat32Array is
+      Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
+      Result : aliased Godot.PackedFloat32Array;
+   begin
+      Runtime.Call (Get_Vertex_Weights_Bind, "MeshDataTool", "get_vertex_weights", 1542882410, Godot.Handle (Self),
+         [Idx_Argument'Address], Result.Value.Native'Address);
+      return Result;
+   end Get_Vertex_Weights;
+
+   Set_Vertex_Meta_Bind : Runtime.Method_Cache;
+
+   procedure Set_Vertex_Meta
+     (Self : Godot.MeshDataTool.MeshDataTool;
+      Idx  : Integer;
+      Meta : Godot.Variant) is
+      Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
+   begin
+      Runtime.Call (Set_Vertex_Meta_Bind, "MeshDataTool", "set_vertex_meta", 2152698145, Godot.Handle (Self),
+         [Idx_Argument'Address, Meta.Value.Native'Address], System.Null_Address);
+   end Set_Vertex_Meta;
+
+   Get_Vertex_Meta_Bind : Runtime.Method_Cache;
+
+   function Get_Vertex_Meta (Self : Godot.MeshDataTool.MeshDataTool; Idx : Integer) return Godot.Variant is
+      Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
+      Result : aliased Godot.Variant;
+   begin
+      Runtime.Call (Get_Vertex_Meta_Bind, "MeshDataTool", "get_vertex_meta", 4227898402, Godot.Handle (Self),
+         [Idx_Argument'Address], Result.Value.Native'Address);
+      return Result;
+   end Get_Vertex_Meta;
+
+   Get_Vertex_Edges_Bind : Runtime.Method_Cache;
+
+   function Get_Vertex_Edges (Self : Godot.MeshDataTool.MeshDataTool; Idx : Integer) return Godot.PackedInt32Array is
+      Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
+      Result : aliased Godot.PackedInt32Array;
+   begin
+      Runtime.Call (Get_Vertex_Edges_Bind, "MeshDataTool", "get_vertex_edges", 1706082319, Godot.Handle (Self),
+         [Idx_Argument'Address], Result.Value.Native'Address);
+      return Result;
+   end Get_Vertex_Edges;
+
+   Get_Vertex_Faces_Bind : Runtime.Method_Cache;
+
+   function Get_Vertex_Faces (Self : Godot.MeshDataTool.MeshDataTool; Idx : Integer) return Godot.PackedInt32Array is
+      Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
+      Result : aliased Godot.PackedInt32Array;
+   begin
+      Runtime.Call (Get_Vertex_Faces_Bind, "MeshDataTool", "get_vertex_faces", 1706082319, Godot.Handle (Self),
+         [Idx_Argument'Address], Result.Value.Native'Address);
+      return Result;
+   end Get_Vertex_Faces;
+
+   Get_Edge_Vertex_Bind : Runtime.Method_Cache;
+
+   function Get_Edge_Vertex
+     (Self   : Godot.MeshDataTool.MeshDataTool;
+      Idx    : Integer;
+      Vertex : Integer) return Integer is
+      Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
+      Vertex_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Vertex);
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Edge_Vertex_Bind, "MeshDataTool", "get_edge_vertex", 3175239445, Godot.Handle (Self),
+         [Idx_Argument'Address, Vertex_Argument'Address], Result'Address);
+      return Integer (Result);
+   end Get_Edge_Vertex;
+
+   Get_Edge_Faces_Bind : Runtime.Method_Cache;
+
+   function Get_Edge_Faces (Self : Godot.MeshDataTool.MeshDataTool; Idx : Integer) return Godot.PackedInt32Array is
+      Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
+      Result : aliased Godot.PackedInt32Array;
+   begin
+      Runtime.Call (Get_Edge_Faces_Bind, "MeshDataTool", "get_edge_faces", 1706082319, Godot.Handle (Self),
+         [Idx_Argument'Address], Result.Value.Native'Address);
+      return Result;
+   end Get_Edge_Faces;
+
+   Set_Edge_Meta_Bind : Runtime.Method_Cache;
+
+   procedure Set_Edge_Meta
+     (Self : Godot.MeshDataTool.MeshDataTool;
+      Idx  : Integer;
+      Meta : Godot.Variant) is
+      Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
+   begin
+      Runtime.Call (Set_Edge_Meta_Bind, "MeshDataTool", "set_edge_meta", 2152698145, Godot.Handle (Self),
+         [Idx_Argument'Address, Meta.Value.Native'Address], System.Null_Address);
+   end Set_Edge_Meta;
+
+   Get_Edge_Meta_Bind : Runtime.Method_Cache;
+
+   function Get_Edge_Meta (Self : Godot.MeshDataTool.MeshDataTool; Idx : Integer) return Godot.Variant is
+      Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
+      Result : aliased Godot.Variant;
+   begin
+      Runtime.Call (Get_Edge_Meta_Bind, "MeshDataTool", "get_edge_meta", 4227898402, Godot.Handle (Self),
+         [Idx_Argument'Address], Result.Value.Native'Address);
+      return Result;
+   end Get_Edge_Meta;
+
+   Get_Face_Vertex_Bind : Runtime.Method_Cache;
+
+   function Get_Face_Vertex
+     (Self   : Godot.MeshDataTool.MeshDataTool;
+      Idx    : Integer;
+      Vertex : Integer) return Integer is
+      Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
+      Vertex_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Vertex);
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Face_Vertex_Bind, "MeshDataTool", "get_face_vertex", 3175239445, Godot.Handle (Self),
+         [Idx_Argument'Address, Vertex_Argument'Address], Result'Address);
+      return Integer (Result);
+   end Get_Face_Vertex;
+
+   Get_Face_Edge_Bind : Runtime.Method_Cache;
+
+   function Get_Face_Edge
+     (Self : Godot.MeshDataTool.MeshDataTool;
+      Idx  : Integer;
+      Edge : Integer) return Integer is
+      Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
+      Edge_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Edge);
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Face_Edge_Bind, "MeshDataTool", "get_face_edge", 3175239445, Godot.Handle (Self),
+         [Idx_Argument'Address, Edge_Argument'Address], Result'Address);
+      return Integer (Result);
+   end Get_Face_Edge;
+
+   Set_Face_Meta_Bind : Runtime.Method_Cache;
+
+   procedure Set_Face_Meta
+     (Self : Godot.MeshDataTool.MeshDataTool;
+      Idx  : Integer;
+      Meta : Godot.Variant) is
+      Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
+   begin
+      Runtime.Call (Set_Face_Meta_Bind, "MeshDataTool", "set_face_meta", 2152698145, Godot.Handle (Self),
+         [Idx_Argument'Address, Meta.Value.Native'Address], System.Null_Address);
+   end Set_Face_Meta;
+
+   Get_Face_Meta_Bind : Runtime.Method_Cache;
+
+   function Get_Face_Meta (Self : Godot.MeshDataTool.MeshDataTool; Idx : Integer) return Godot.Variant is
+      Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
+      Result : aliased Godot.Variant;
+   begin
+      Runtime.Call (Get_Face_Meta_Bind, "MeshDataTool", "get_face_meta", 4227898402, Godot.Handle (Self),
+         [Idx_Argument'Address], Result.Value.Native'Address);
+      return Result;
+   end Get_Face_Meta;
+
+   Get_Face_Normal_Bind : Runtime.Method_Cache;
+
+   function Get_Face_Normal (Self : Godot.MeshDataTool.MeshDataTool; Idx : Integer) return Godot.Vector3 is
+      Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
+      Result : aliased Godot.Vector3;
+   begin
+      Runtime.Call (Get_Face_Normal_Bind, "MeshDataTool", "get_face_normal", 711720468, Godot.Handle (Self),
+         [Idx_Argument'Address], Result'Address);
+      return Result;
+   end Get_Face_Normal;
+
+   Set_Material_Bind : Runtime.Method_Cache;
+
+   procedure Set_Material (Self : Godot.MeshDataTool.MeshDataTool; Material_Value : Godot.Material.Material'Class) is
+      Material_Value_Argument : aliased constant System.Address := Godot.Handle (Material_Value);
+   begin
+      Runtime.Call (Set_Material_Bind, "MeshDataTool", "set_material", 2757459619, Godot.Handle (Self),
+         [Material_Value_Argument'Address], System.Null_Address);
+   end Set_Material;
+
+   Get_Material_Bind : Runtime.Method_Cache;
+
+   function Get_Material (Self : Godot.MeshDataTool.MeshDataTool) return Godot.Material.Material'Class is
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Get_Material_Bind, "MeshDataTool", "get_material", 5934680, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Material.Material'Class (Runtime.Wrap (Result, Godot.Material.Material'Tag, Counted => True,
+         Owned => True));
+   end Get_Material;
+
+   package body Extension is
+
+      package Conversions is new System.Address_To_Access_Conversions (Extended);
+      procedure Deallocate is new Ada.Unchecked_Deallocation (Extended, Conversions.Object_Pointer);
+
+      Class : Registry.Class_Access;
+
+      function New_Instance (Object : System.Address) return System.Address is
+         Instance : constant Conversions.Object_Pointer := new Extended;
+      begin
+         Godot.Wrapper (Instance.all).Handle := Object;
+         return Conversions.To_Address (Instance);
+      end New_Instance;
+
+      procedure Free_Instance (Instance : System.Address) is
+         Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
+      begin
+         Godot.Wrapper (Pointer.all).Handle := System.Null_Address;
+         Deallocate (Pointer);
+      end Free_Instance;
+
+
+      procedure Register is
+      begin
+         Class := Registry.New_Class (Name, "MeshDataTool", New_Instance'Unrestricted_Access,
+           Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         Registry.Register (Class);
+      end Register;
+
+      function Get (Item : Godot.Wrapper'Class) return access Extended is
+        (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
+
+   end Extension;
+
+   procedure Register is
+   begin
+      Runtime.Register_Class ("MeshDataTool", Godot.MeshDataTool.MeshDataTool'Tag, Make'Access);
+   end Register;
+
+begin
+   Register;
+end Godot.MeshDataTool;

@@ -1,0 +1,425 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.GLTFDocumentExtension;
+with Godot.GLTFObjectModelProperty;
+with Godot.GLTFState;
+with Godot.Node;
+with Godot.Runtime;
+with Godot.Virtuals;
+with System;
+with Ada.Unchecked_Deallocation;
+with System.Address_To_Access_Conversions;
+with Godot.Registry;
+with Godot.Virtuals.Resource;
+
+package body Godot.GLTFDocument is
+
+   pragma Warnings (Off, "use clause for type*");
+   use type Interfaces.Integer_64;
+   use type Interfaces.Unsigned_8;
+   pragma Warnings (On, "use clause for type*");
+
+   function Make (Handle : System.Address; Counted : Boolean) return Godot.Wrapper'Class is
+   begin
+      return Result : Godot.GLTFDocument.GLTFDocument do
+         Godot.Wrapper (Result).Handle := Handle;
+         Godot.Wrapper (Result).Counted := Counted;
+      end return;
+   end Make;
+
+   function Create return GLTFDocument'Class is
+   begin
+      return GLTFDocument'Class (Runtime.Construct_Object ("GLTFDocument", GLTFDocument'Tag, Counted => True));
+   end Create;
+
+   Set_Image_Format_Bind : Runtime.Method_Cache;
+
+   procedure Set_Image_Format (Self : Godot.GLTFDocument.GLTFDocument; Image_Format : Godot.GString) is
+   begin
+      Runtime.Call (Set_Image_Format_Bind, "GLTFDocument", "set_image_format", 83702148, Godot.Handle (Self),
+         [Image_Format.Value.Native'Address], System.Null_Address);
+   end Set_Image_Format;
+
+   Get_Image_Format_Bind : Runtime.Method_Cache;
+
+   function Get_Image_Format (Self : Godot.GLTFDocument.GLTFDocument) return Godot.GString is
+      Result : aliased Godot.GString;
+   begin
+      Runtime.Call (Get_Image_Format_Bind, "GLTFDocument", "get_image_format", 201670096, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      return Result;
+   end Get_Image_Format;
+
+   Set_Lossy_Quality_Bind : Runtime.Method_Cache;
+
+   procedure Set_Lossy_Quality (Self : Godot.GLTFDocument.GLTFDocument; Lossy_Quality : Float) is
+      Lossy_Quality_Argument : aliased constant Long_Float := Long_Float (Lossy_Quality);
+   begin
+      Runtime.Call (Set_Lossy_Quality_Bind, "GLTFDocument", "set_lossy_quality", 373806689, Godot.Handle (Self),
+         [Lossy_Quality_Argument'Address], System.Null_Address);
+   end Set_Lossy_Quality;
+
+   Get_Lossy_Quality_Bind : Runtime.Method_Cache;
+
+   function Get_Lossy_Quality (Self : Godot.GLTFDocument.GLTFDocument) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Lossy_Quality_Bind, "GLTFDocument", "get_lossy_quality", 1740695150, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Lossy_Quality;
+
+   Set_Fallback_Image_Format_Bind : Runtime.Method_Cache;
+
+   procedure Set_Fallback_Image_Format
+     (Self                  : Godot.GLTFDocument.GLTFDocument;
+      Fallback_Image_Format : Godot.GString) is
+   begin
+      Runtime.Call (Set_Fallback_Image_Format_Bind, "GLTFDocument", "set_fallback_image_format", 83702148,
+         Godot.Handle (Self), [Fallback_Image_Format.Value.Native'Address], System.Null_Address);
+   end Set_Fallback_Image_Format;
+
+   Get_Fallback_Image_Format_Bind : Runtime.Method_Cache;
+
+   function Get_Fallback_Image_Format (Self : Godot.GLTFDocument.GLTFDocument) return Godot.GString is
+      Result : aliased Godot.GString;
+   begin
+      Runtime.Call (Get_Fallback_Image_Format_Bind, "GLTFDocument", "get_fallback_image_format", 201670096,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      return Result;
+   end Get_Fallback_Image_Format;
+
+   Set_Fallback_Image_Quality_Bind : Runtime.Method_Cache;
+
+   procedure Set_Fallback_Image_Quality (Self : Godot.GLTFDocument.GLTFDocument; Fallback_Image_Quality : Float) is
+      Fallback_Image_Quality_Argument : aliased constant Long_Float := Long_Float (Fallback_Image_Quality);
+   begin
+      Runtime.Call (Set_Fallback_Image_Quality_Bind, "GLTFDocument", "set_fallback_image_quality", 373806689,
+         Godot.Handle (Self), [Fallback_Image_Quality_Argument'Address], System.Null_Address);
+   end Set_Fallback_Image_Quality;
+
+   Get_Fallback_Image_Quality_Bind : Runtime.Method_Cache;
+
+   function Get_Fallback_Image_Quality (Self : Godot.GLTFDocument.GLTFDocument) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Fallback_Image_Quality_Bind, "GLTFDocument", "get_fallback_image_quality", 1740695150,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Fallback_Image_Quality;
+
+   Set_Root_Node_Mode_Bind : Runtime.Method_Cache;
+
+   procedure Set_Root_Node_Mode
+     (Self           : Godot.GLTFDocument.GLTFDocument;
+      Root_Node_Mode : Godot.GLTFDocument.RootNodeMode) is
+      Root_Node_Mode_Argument : aliased constant Interfaces.Integer_64 :=
+        Godot.GLTFDocument.RootNodeMode'Enum_Rep (Root_Node_Mode);
+   begin
+      Runtime.Call (Set_Root_Node_Mode_Bind, "GLTFDocument", "set_root_node_mode", 463633402, Godot.Handle (Self),
+         [Root_Node_Mode_Argument'Address], System.Null_Address);
+   end Set_Root_Node_Mode;
+
+   Get_Root_Node_Mode_Bind : Runtime.Method_Cache;
+
+   function Get_Root_Node_Mode (Self : Godot.GLTFDocument.GLTFDocument) return Godot.GLTFDocument.RootNodeMode is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Root_Node_Mode_Bind, "GLTFDocument", "get_root_node_mode", 948057992, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.GLTFDocument.RootNodeMode'Enum_Val (Result);
+   end Get_Root_Node_Mode;
+
+   Set_Texture_Map_Mode_Bind : Runtime.Method_Cache;
+
+   procedure Set_Texture_Map_Mode
+     (Self             : Godot.GLTFDocument.GLTFDocument;
+      Texture_Map_Mode : Godot.GLTFDocument.TextureMapMode) is
+      Texture_Map_Mode_Argument : aliased constant Interfaces.Integer_64 :=
+        Godot.GLTFDocument.TextureMapMode'Enum_Rep (Texture_Map_Mode);
+   begin
+      Runtime.Call (Set_Texture_Map_Mode_Bind, "GLTFDocument", "set_texture_map_mode", 3144426102,
+         Godot.Handle (Self), [Texture_Map_Mode_Argument'Address], System.Null_Address);
+   end Set_Texture_Map_Mode;
+
+   Get_Texture_Map_Mode_Bind : Runtime.Method_Cache;
+
+   function Get_Texture_Map_Mode (Self : Godot.GLTFDocument.GLTFDocument) return Godot.GLTFDocument.TextureMapMode is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Texture_Map_Mode_Bind, "GLTFDocument", "get_texture_map_mode", 2113256994,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.GLTFDocument.TextureMapMode'Enum_Val (Result);
+   end Get_Texture_Map_Mode;
+
+   Set_Visibility_Mode_Bind : Runtime.Method_Cache;
+
+   procedure Set_Visibility_Mode
+     (Self            : Godot.GLTFDocument.GLTFDocument;
+      Visibility_Mode : Godot.GLTFDocument.VisibilityMode) is
+      Visibility_Mode_Argument : aliased constant Interfaces.Integer_64 :=
+        Godot.GLTFDocument.VisibilityMode'Enum_Rep (Visibility_Mode);
+   begin
+      Runtime.Call (Set_Visibility_Mode_Bind, "GLTFDocument", "set_visibility_mode", 2803579218, Godot.Handle (Self),
+         [Visibility_Mode_Argument'Address], System.Null_Address);
+   end Set_Visibility_Mode;
+
+   Get_Visibility_Mode_Bind : Runtime.Method_Cache;
+
+   function Get_Visibility_Mode (Self : Godot.GLTFDocument.GLTFDocument) return Godot.GLTFDocument.VisibilityMode is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Visibility_Mode_Bind, "GLTFDocument", "get_visibility_mode", 3885445962, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.GLTFDocument.VisibilityMode'Enum_Val (Result);
+   end Get_Visibility_Mode;
+
+   Append_From_File_Bind : Runtime.Method_Cache;
+
+   function Append_From_File
+     (Self      : Godot.GLTFDocument.GLTFDocument;
+      Path      : Godot.GString;
+      State     : Godot.GLTFState.GLTFState'Class;
+      Flags     : Interfaces.Unsigned_32 := 0;
+      Base_Path : Godot.GString := +"") return Godot.Global_Scope.Error is
+      State_Argument : aliased constant System.Address := Godot.Handle (State);
+      Flags_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Flags);
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Append_From_File_Bind, "GLTFDocument", "append_from_file", 866380864, Godot.Handle (Self),
+         [Path.Value.Native'Address, State_Argument'Address, Flags_Argument'Address, Base_Path.Value.Native'Address],
+         Result'Address);
+      return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Append_From_File;
+
+   Append_From_Buffer_Bind : Runtime.Method_Cache;
+
+   function Append_From_Buffer
+     (Self      : Godot.GLTFDocument.GLTFDocument;
+      Bytes     : Godot.PackedByteArray;
+      Base_Path : Godot.GString;
+      State     : Godot.GLTFState.GLTFState'Class;
+      Flags     : Interfaces.Unsigned_32 := 0) return Godot.Global_Scope.Error is
+      State_Argument : aliased constant System.Address := Godot.Handle (State);
+      Flags_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Flags);
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Append_From_Buffer_Bind, "GLTFDocument", "append_from_buffer", 1616081266, Godot.Handle (Self),
+         [Bytes.Value.Native'Address, Base_Path.Value.Native'Address, State_Argument'Address, Flags_Argument'Address],
+         Result'Address);
+      return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Append_From_Buffer;
+
+   Append_From_Scene_Bind : Runtime.Method_Cache;
+
+   function Append_From_Scene
+     (Self       : Godot.GLTFDocument.GLTFDocument;
+      Node_Value : Godot.Node.Node'Class;
+      State      : Godot.GLTFState.GLTFState'Class;
+      Flags      : Interfaces.Unsigned_32 := 0) return Godot.Global_Scope.Error is
+      Node_Value_Argument : aliased constant System.Address := Godot.Handle (Node_Value);
+      State_Argument : aliased constant System.Address := Godot.Handle (State);
+      Flags_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Flags);
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Append_From_Scene_Bind, "GLTFDocument", "append_from_scene", 1622574258, Godot.Handle (Self),
+         [Node_Value_Argument'Address, State_Argument'Address, Flags_Argument'Address], Result'Address);
+      return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Append_From_Scene;
+
+   Generate_Scene_Bind : Runtime.Method_Cache;
+
+   function Generate_Scene
+     (Self                    : Godot.GLTFDocument.GLTFDocument;
+      State                   : Godot.GLTFState.GLTFState'Class;
+      Bake_Fps                : Float := 30.0;
+      Trimming                : Boolean := False;
+      Remove_Immutable_Tracks : Boolean := True) return Godot.Node.Node'Class is
+      State_Argument : aliased constant System.Address := Godot.Handle (State);
+      Bake_Fps_Argument : aliased constant Long_Float := Long_Float (Bake_Fps);
+      Trimming_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Trimming);
+      Remove_Immutable_Tracks_Argument : aliased constant Interfaces.Unsigned_8 :=
+        Boolean'Pos (Remove_Immutable_Tracks);
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Generate_Scene_Bind, "GLTFDocument", "generate_scene", 596118388, Godot.Handle (Self),
+         [State_Argument'Address, Bake_Fps_Argument'Address, Trimming_Argument'Address,
+         Remove_Immutable_Tracks_Argument'Address], Result'Address);
+      return Godot.Node.Node'Class (Runtime.Wrap (Result, Godot.Node.Node'Tag, Counted => False, Owned => True));
+   end Generate_Scene;
+
+   Generate_Buffer_Bind : Runtime.Method_Cache;
+
+   function Generate_Buffer
+     (Self  : Godot.GLTFDocument.GLTFDocument;
+      State : Godot.GLTFState.GLTFState'Class) return Godot.PackedByteArray is
+      State_Argument : aliased constant System.Address := Godot.Handle (State);
+      Result : aliased Godot.PackedByteArray;
+   begin
+      Runtime.Call (Generate_Buffer_Bind, "GLTFDocument", "generate_buffer", 741783455, Godot.Handle (Self),
+         [State_Argument'Address], Result.Value.Native'Address);
+      return Result;
+   end Generate_Buffer;
+
+   Write_To_Filesystem_Bind : Runtime.Method_Cache;
+
+   function Write_To_Filesystem
+     (Self  : Godot.GLTFDocument.GLTFDocument;
+      State : Godot.GLTFState.GLTFState'Class;
+      Path  : Godot.GString) return Godot.Global_Scope.Error is
+      State_Argument : aliased constant System.Address := Godot.Handle (State);
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Write_To_Filesystem_Bind, "GLTFDocument", "write_to_filesystem", 1784551478, Godot.Handle (Self),
+         [State_Argument'Address, Path.Value.Native'Address], Result'Address);
+      return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Write_To_Filesystem;
+
+   Import_Object_Model_Property_Bind : Runtime.Method_Cache;
+
+   function Import_Object_Model_Property
+     (State        : Godot.GLTFState.GLTFState'Class;
+      Json_Pointer : Godot.GString) return Godot.GLTFObjectModelProperty.GLTFObjectModelProperty'Class is
+      State_Argument : aliased constant System.Address := Godot.Handle (State);
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Import_Object_Model_Property_Bind, "GLTFDocument", "import_object_model_property", 1206708632,
+         System.Null_Address, [State_Argument'Address, Json_Pointer.Value.Native'Address], Result'Address);
+      return Godot.GLTFObjectModelProperty.GLTFObjectModelProperty'Class (Runtime.Wrap (Result,
+         Godot.GLTFObjectModelProperty.GLTFObjectModelProperty'Tag, Counted => True, Owned => True));
+   end Import_Object_Model_Property;
+
+   Export_Object_Model_Property_Bind : Runtime.Method_Cache;
+
+   function Export_Object_Model_Property
+     (State           : Godot.GLTFState.GLTFState'Class;
+      Node_Path       : Godot.NodePath;
+      Godot_Node      : Godot.Node.Node'Class;
+      Gltf_Node_Index : Integer) return Godot.GLTFObjectModelProperty.GLTFObjectModelProperty'Class is
+      State_Argument : aliased constant System.Address := Godot.Handle (State);
+      Godot_Node_Argument : aliased constant System.Address := Godot.Handle (Godot_Node);
+      Gltf_Node_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Gltf_Node_Index);
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Export_Object_Model_Property_Bind, "GLTFDocument", "export_object_model_property", 314209806,
+         System.Null_Address, [State_Argument'Address, Node_Path.Value.Native'Address, Godot_Node_Argument'Address,
+         Gltf_Node_Index_Argument'Address], Result'Address);
+      return Godot.GLTFObjectModelProperty.GLTFObjectModelProperty'Class (Runtime.Wrap (Result,
+         Godot.GLTFObjectModelProperty.GLTFObjectModelProperty'Tag, Counted => True, Owned => True));
+   end Export_Object_Model_Property;
+
+   Register_Gltf_Document_Extension_Bind : Runtime.Method_Cache;
+
+   procedure Register_Gltf_Document_Extension
+     (Extension      : Godot.GLTFDocumentExtension.GLTFDocumentExtension'Class;
+      First_Priority : Boolean := False) is
+      Extension_Argument : aliased constant System.Address := Godot.Handle (Extension);
+      First_Priority_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (First_Priority);
+   begin
+      Runtime.Call (Register_Gltf_Document_Extension_Bind, "GLTFDocument", "register_gltf_document_extension",
+         3752678331, System.Null_Address, [Extension_Argument'Address, First_Priority_Argument'Address],
+         System.Null_Address);
+   end Register_Gltf_Document_Extension;
+
+   Unregister_Gltf_Document_Extension_Bind : Runtime.Method_Cache;
+
+   procedure Unregister_Gltf_Document_Extension (Extension : Godot.GLTFDocumentExtension.GLTFDocumentExtension'Class) is
+      Extension_Argument : aliased constant System.Address := Godot.Handle (Extension);
+   begin
+      Runtime.Call (Unregister_Gltf_Document_Extension_Bind, "GLTFDocument", "unregister_gltf_document_extension",
+         2684415758, System.Null_Address, [Extension_Argument'Address], System.Null_Address);
+   end Unregister_Gltf_Document_Extension;
+
+   Get_Supported_Gltf_Extensions_Bind : Runtime.Method_Cache;
+
+   function Get_Supported_Gltf_Extensions return Godot.PackedStringArray is
+      Result : aliased Godot.PackedStringArray;
+   begin
+      Runtime.Call (Get_Supported_Gltf_Extensions_Bind, "GLTFDocument", "get_supported_gltf_extensions", 2981934095,
+         System.Null_Address, Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      return Result;
+   end Get_Supported_Gltf_Extensions;
+
+   package body Extension is
+
+      package Conversions is new System.Address_To_Access_Conversions (Extended);
+      procedure Deallocate is new Ada.Unchecked_Deallocation (Extended, Conversions.Object_Pointer);
+
+      Class : Registry.Class_Access;
+
+      function New_Instance (Object : System.Address) return System.Address is
+         Instance : constant Conversions.Object_Pointer := new Extended;
+      begin
+         Godot.Wrapper (Instance.all).Handle := Object;
+         return Conversions.To_Address (Instance);
+      end New_Instance;
+
+      procedure Free_Instance (Instance : System.Address) is
+         Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
+      begin
+         Godot.Wrapper (Pointer.all).Handle := System.Null_Address;
+         Deallocate (Pointer);
+      end Free_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Setup_Local_To_Scene_Callback :
+        access procedure
+          (Self : in out Extended) := Setup_Local_To_Scene;
+      procedure Setup_Local_To_Scene_Thunk
+        is new Godot.Virtuals.Resource.Setup_Local_To_Scene
+          (Extended, Setup_Local_To_Scene_Callback);
+      Get_Rid_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.RID := Get_Rid;
+      procedure Get_Rid_Thunk
+        is new Godot.Virtuals.Resource.Get_Rid
+          (Extended, Get_Rid_Callback);
+      Reset_State_Callback :
+        access procedure
+          (Self : in out Extended) := Reset_State;
+      procedure Reset_State_Thunk
+        is new Godot.Virtuals.Resource.Reset_State
+          (Extended, Reset_State_Callback);
+      Set_Path_Cache_Callback :
+        access procedure
+          (Self : in out Extended;
+           Path : Godot.GString) := Set_Path_Cache;
+      procedure Set_Path_Cache_Thunk
+        is new Godot.Virtuals.Resource.Set_Path_Cache
+          (Extended, Set_Path_Cache_Callback);
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Register is
+      begin
+         Class := Registry.New_Class (Name, "GLTFDocument", New_Instance'Unrestricted_Access,
+           Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Setup_Local_To_Scene /= null then
+            Registry.Add_Virtual (Class, "_setup_local_to_scene", Setup_Local_To_Scene_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Rid /= null then
+            Registry.Add_Virtual (Class, "_get_rid", Get_Rid_Thunk'Unrestricted_Access);
+         end if;
+         if Reset_State /= null then
+            Registry.Add_Virtual (Class, "_reset_state", Reset_State_Thunk'Unrestricted_Access);
+         end if;
+         if Set_Path_Cache /= null then
+            Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
+         end if;
+         Registry.Register (Class);
+      end Register;
+
+      function Get (Item : Godot.Wrapper'Class) return access Extended is
+        (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
+
+   end Extension;
+
+   procedure Register is
+   begin
+      Runtime.Register_Class ("GLTFDocument", Godot.GLTFDocument.GLTFDocument'Tag, Make'Access);
+   end Register;
+
+begin
+   Register;
+end Godot.GLTFDocument;

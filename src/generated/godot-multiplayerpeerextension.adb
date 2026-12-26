@@ -1,0 +1,315 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.Runtime;
+with Godot.Virtuals;
+with Interfaces;
+with Ada.Unchecked_Deallocation;
+with System.Address_To_Access_Conversions;
+with Godot.Registry;
+with Godot.Virtuals.MultiplayerPeerExtension;
+
+package body Godot.MultiplayerPeerExtension is
+
+   pragma Warnings (Off, "use clause for type*");
+   use type Interfaces.Integer_64;
+   use type Interfaces.Unsigned_8;
+   pragma Warnings (On, "use clause for type*");
+
+   function Make (Handle : System.Address; Counted : Boolean) return Godot.Wrapper'Class is
+   begin
+      return Result : Godot.MultiplayerPeerExtension.MultiplayerPeerExtension do
+         Godot.Wrapper (Result).Handle := Handle;
+         Godot.Wrapper (Result).Counted := Counted;
+      end return;
+   end Make;
+
+   function Create return MultiplayerPeerExtension'Class is
+   begin
+      return MultiplayerPeerExtension'Class (Runtime.Construct_Object ("MultiplayerPeerExtension",
+        MultiplayerPeerExtension'Tag, Counted => True));
+   end Create;
+
+   package body Extension is
+
+      package Conversions is new System.Address_To_Access_Conversions (Extended);
+      procedure Deallocate is new Ada.Unchecked_Deallocation (Extended, Conversions.Object_Pointer);
+
+      Class : Registry.Class_Access;
+
+      function New_Instance (Object : System.Address) return System.Address is
+         Instance : constant Conversions.Object_Pointer := new Extended;
+      begin
+         Godot.Wrapper (Instance.all).Handle := Object;
+         return Conversions.To_Address (Instance);
+      end New_Instance;
+
+      procedure Free_Instance (Instance : System.Address) is
+         Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
+      begin
+         Godot.Wrapper (Pointer.all).Handle := System.Null_Address;
+         Deallocate (Pointer);
+      end Free_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Get_Packet_Callback :
+        access function
+          (Self          : in out Extended;
+           R_Buffer      : System.Address;
+           R_Buffer_Size : System.Address)
+          return Godot.Global_Scope.Error := Get_Packet;
+      procedure Get_Packet_Thunk
+        is new Godot.Virtuals.MultiplayerPeerExtension.Get_Packet
+          (Extended, Get_Packet_Callback);
+      Put_Packet_Callback :
+        access function
+          (Self        : in out Extended;
+           Buffer      : System.Address;
+           Buffer_Size : Integer)
+          return Godot.Global_Scope.Error := Put_Packet;
+      procedure Put_Packet_Thunk
+        is new Godot.Virtuals.MultiplayerPeerExtension.Put_Packet
+          (Extended, Put_Packet_Callback);
+      Get_Available_Packet_Count_Callback :
+        access function
+          (Self : in out Extended)
+          return Integer := Get_Available_Packet_Count;
+      procedure Get_Available_Packet_Count_Thunk
+        is new Godot.Virtuals.MultiplayerPeerExtension.Get_Available_Packet_Count
+          (Extended, Get_Available_Packet_Count_Callback);
+      Get_Max_Packet_Size_Callback :
+        access function
+          (Self : in out Extended)
+          return Integer := Get_Max_Packet_Size;
+      procedure Get_Max_Packet_Size_Thunk
+        is new Godot.Virtuals.MultiplayerPeerExtension.Get_Max_Packet_Size
+          (Extended, Get_Max_Packet_Size_Callback);
+      Get_Packet_Script_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedByteArray := Get_Packet_Script;
+      procedure Get_Packet_Script_Thunk
+        is new Godot.Virtuals.MultiplayerPeerExtension.Get_Packet_Script
+          (Extended, Get_Packet_Script_Callback);
+      Put_Packet_Script_Callback :
+        access function
+          (Self   : in out Extended;
+           Buffer : Godot.PackedByteArray)
+          return Godot.Global_Scope.Error := Put_Packet_Script;
+      procedure Put_Packet_Script_Thunk
+        is new Godot.Virtuals.MultiplayerPeerExtension.Put_Packet_Script
+          (Extended, Put_Packet_Script_Callback);
+      Get_Packet_Channel_Callback :
+        access function
+          (Self : in out Extended)
+          return Integer := Get_Packet_Channel;
+      procedure Get_Packet_Channel_Thunk
+        is new Godot.Virtuals.MultiplayerPeerExtension.Get_Packet_Channel
+          (Extended, Get_Packet_Channel_Callback);
+      Get_Packet_Mode_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.MultiplayerPeer.TransferMode := Get_Packet_Mode;
+      procedure Get_Packet_Mode_Thunk
+        is new Godot.Virtuals.MultiplayerPeerExtension.Get_Packet_Mode
+          (Extended, Get_Packet_Mode_Callback);
+      Set_Transfer_Channel_Callback :
+        access procedure
+          (Self    : in out Extended;
+           Channel : Integer) := Set_Transfer_Channel;
+      procedure Set_Transfer_Channel_Thunk
+        is new Godot.Virtuals.MultiplayerPeerExtension.Set_Transfer_Channel
+          (Extended, Set_Transfer_Channel_Callback);
+      Get_Transfer_Channel_Callback :
+        access function
+          (Self : in out Extended)
+          return Integer := Get_Transfer_Channel;
+      procedure Get_Transfer_Channel_Thunk
+        is new Godot.Virtuals.MultiplayerPeerExtension.Get_Transfer_Channel
+          (Extended, Get_Transfer_Channel_Callback);
+      Set_Transfer_Mode_Callback :
+        access procedure
+          (Self : in out Extended;
+           Mode : Godot.MultiplayerPeer.TransferMode) := Set_Transfer_Mode;
+      procedure Set_Transfer_Mode_Thunk
+        is new Godot.Virtuals.MultiplayerPeerExtension.Set_Transfer_Mode
+          (Extended, Set_Transfer_Mode_Callback);
+      Get_Transfer_Mode_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.MultiplayerPeer.TransferMode := Get_Transfer_Mode;
+      procedure Get_Transfer_Mode_Thunk
+        is new Godot.Virtuals.MultiplayerPeerExtension.Get_Transfer_Mode
+          (Extended, Get_Transfer_Mode_Callback);
+      Set_Target_Peer_Callback :
+        access procedure
+          (Self : in out Extended;
+           Peer : Integer) := Set_Target_Peer;
+      procedure Set_Target_Peer_Thunk
+        is new Godot.Virtuals.MultiplayerPeerExtension.Set_Target_Peer
+          (Extended, Set_Target_Peer_Callback);
+      Get_Packet_Peer_Callback :
+        access function
+          (Self : in out Extended)
+          return Integer := Get_Packet_Peer;
+      procedure Get_Packet_Peer_Thunk
+        is new Godot.Virtuals.MultiplayerPeerExtension.Get_Packet_Peer
+          (Extended, Get_Packet_Peer_Callback);
+      Is_Server_Callback :
+        access function
+          (Self : in out Extended)
+          return Boolean := Is_Server;
+      procedure Is_Server_Thunk
+        is new Godot.Virtuals.MultiplayerPeerExtension.Is_Server
+          (Extended, Is_Server_Callback);
+      Poll_Callback :
+        access procedure
+          (Self : in out Extended) := Poll;
+      procedure Poll_Thunk
+        is new Godot.Virtuals.MultiplayerPeerExtension.Poll
+          (Extended, Poll_Callback);
+      Close_Callback :
+        access procedure
+          (Self : in out Extended) := Close;
+      procedure Close_Thunk
+        is new Godot.Virtuals.MultiplayerPeerExtension.Close
+          (Extended, Close_Callback);
+      Disconnect_Peer_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Peer  : Integer;
+           Force : Boolean) := Disconnect_Peer;
+      procedure Disconnect_Peer_Thunk
+        is new Godot.Virtuals.MultiplayerPeerExtension.Disconnect_Peer
+          (Extended, Disconnect_Peer_Callback);
+      Get_Unique_Id_Callback :
+        access function
+          (Self : in out Extended)
+          return Integer := Get_Unique_Id;
+      procedure Get_Unique_Id_Thunk
+        is new Godot.Virtuals.MultiplayerPeerExtension.Get_Unique_Id
+          (Extended, Get_Unique_Id_Callback);
+      Set_Refuse_New_Connections_Callback :
+        access procedure
+          (Self   : in out Extended;
+           Enable : Boolean) := Set_Refuse_New_Connections;
+      procedure Set_Refuse_New_Connections_Thunk
+        is new Godot.Virtuals.MultiplayerPeerExtension.Set_Refuse_New_Connections
+          (Extended, Set_Refuse_New_Connections_Callback);
+      Is_Refusing_New_Connections_Callback :
+        access function
+          (Self : in out Extended)
+          return Boolean := Is_Refusing_New_Connections;
+      procedure Is_Refusing_New_Connections_Thunk
+        is new Godot.Virtuals.MultiplayerPeerExtension.Is_Refusing_New_Connections
+          (Extended, Is_Refusing_New_Connections_Callback);
+      Is_Server_Relay_Supported_Callback :
+        access function
+          (Self : in out Extended)
+          return Boolean := Is_Server_Relay_Supported;
+      procedure Is_Server_Relay_Supported_Thunk
+        is new Godot.Virtuals.MultiplayerPeerExtension.Is_Server_Relay_Supported
+          (Extended, Is_Server_Relay_Supported_Callback);
+      Get_Connection_Status_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.MultiplayerPeer.ConnectionStatus := Get_Connection_Status;
+      procedure Get_Connection_Status_Thunk
+        is new Godot.Virtuals.MultiplayerPeerExtension.Get_Connection_Status
+          (Extended, Get_Connection_Status_Callback);
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Register is
+      begin
+         Class := Registry.New_Class (Name, "MultiplayerPeerExtension", New_Instance'Unrestricted_Access,
+           Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Get_Packet /= null then
+            Registry.Add_Virtual (Class, "_get_packet", Get_Packet_Thunk'Unrestricted_Access);
+         end if;
+         if Put_Packet /= null then
+            Registry.Add_Virtual (Class, "_put_packet", Put_Packet_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Available_Packet_Count /= null then
+            Registry.Add_Virtual (Class, "_get_available_packet_count",
+              Get_Available_Packet_Count_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Max_Packet_Size /= null then
+            Registry.Add_Virtual (Class, "_get_max_packet_size", Get_Max_Packet_Size_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Packet_Script /= null then
+            Registry.Add_Virtual (Class, "_get_packet_script", Get_Packet_Script_Thunk'Unrestricted_Access);
+         end if;
+         if Put_Packet_Script /= null then
+            Registry.Add_Virtual (Class, "_put_packet_script", Put_Packet_Script_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Packet_Channel /= null then
+            Registry.Add_Virtual (Class, "_get_packet_channel", Get_Packet_Channel_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Packet_Mode /= null then
+            Registry.Add_Virtual (Class, "_get_packet_mode", Get_Packet_Mode_Thunk'Unrestricted_Access);
+         end if;
+         if Set_Transfer_Channel /= null then
+            Registry.Add_Virtual (Class, "_set_transfer_channel", Set_Transfer_Channel_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Transfer_Channel /= null then
+            Registry.Add_Virtual (Class, "_get_transfer_channel", Get_Transfer_Channel_Thunk'Unrestricted_Access);
+         end if;
+         if Set_Transfer_Mode /= null then
+            Registry.Add_Virtual (Class, "_set_transfer_mode", Set_Transfer_Mode_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Transfer_Mode /= null then
+            Registry.Add_Virtual (Class, "_get_transfer_mode", Get_Transfer_Mode_Thunk'Unrestricted_Access);
+         end if;
+         if Set_Target_Peer /= null then
+            Registry.Add_Virtual (Class, "_set_target_peer", Set_Target_Peer_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Packet_Peer /= null then
+            Registry.Add_Virtual (Class, "_get_packet_peer", Get_Packet_Peer_Thunk'Unrestricted_Access);
+         end if;
+         if Is_Server /= null then
+            Registry.Add_Virtual (Class, "_is_server", Is_Server_Thunk'Unrestricted_Access);
+         end if;
+         if Poll /= null then
+            Registry.Add_Virtual (Class, "_poll", Poll_Thunk'Unrestricted_Access);
+         end if;
+         if Close /= null then
+            Registry.Add_Virtual (Class, "_close", Close_Thunk'Unrestricted_Access);
+         end if;
+         if Disconnect_Peer /= null then
+            Registry.Add_Virtual (Class, "_disconnect_peer", Disconnect_Peer_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Unique_Id /= null then
+            Registry.Add_Virtual (Class, "_get_unique_id", Get_Unique_Id_Thunk'Unrestricted_Access);
+         end if;
+         if Set_Refuse_New_Connections /= null then
+            Registry.Add_Virtual (Class, "_set_refuse_new_connections",
+              Set_Refuse_New_Connections_Thunk'Unrestricted_Access);
+         end if;
+         if Is_Refusing_New_Connections /= null then
+            Registry.Add_Virtual (Class, "_is_refusing_new_connections",
+              Is_Refusing_New_Connections_Thunk'Unrestricted_Access);
+         end if;
+         if Is_Server_Relay_Supported /= null then
+            Registry.Add_Virtual (Class, "_is_server_relay_supported",
+              Is_Server_Relay_Supported_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Connection_Status /= null then
+            Registry.Add_Virtual (Class, "_get_connection_status", Get_Connection_Status_Thunk'Unrestricted_Access);
+         end if;
+         Registry.Register (Class);
+      end Register;
+
+      function Get (Item : Godot.Wrapper'Class) return access Extended is
+        (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
+
+   end Extension;
+
+   procedure Register is
+   begin
+      Runtime.Register_Class ("MultiplayerPeerExtension", Godot.MultiplayerPeerExtension.MultiplayerPeerExtension'Tag,
+        Make'Access);
+   end Register;
+
+begin
+   Register;
+end Godot.MultiplayerPeerExtension;

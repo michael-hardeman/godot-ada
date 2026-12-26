@@ -1,0 +1,1009 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.OpenXRFutureResult;
+with Godot.OpenXRInteractionProfileMetadata;
+with Godot.OpenXRStructureBase;
+with Godot.Runtime;
+with Godot.Virtuals;
+with Ada.Unchecked_Deallocation;
+with System.Address_To_Access_Conversions;
+with Godot.Registry;
+with Godot.Virtuals.OpenXRExtensionWrapper;
+
+package body Godot.OpenXRSpatialEntityExtension is
+
+   pragma Warnings (Off, "use clause for type*");
+   use type Interfaces.Integer_64;
+   use type Interfaces.Unsigned_8;
+   pragma Warnings (On, "use clause for type*");
+
+   function Make (Handle : System.Address; Counted : Boolean) return Godot.Wrapper'Class is
+   begin
+      return Result : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension do
+         Godot.Wrapper (Result).Handle := Handle;
+         Godot.Wrapper (Result).Counted := Counted;
+      end return;
+   end Make;
+
+   function Create return OpenXRSpatialEntityExtension'Class is
+   begin
+      return OpenXRSpatialEntityExtension'Class (Runtime.Construct_Object ("OpenXRSpatialEntityExtension",
+        OpenXRSpatialEntityExtension'Tag, Counted => False));
+   end Create;
+
+   Supports_Capability_Bind : Runtime.Method_Cache;
+
+   function Supports_Capability
+     (Self             : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Capability_Value : Godot.OpenXRSpatialEntityExtension.Capability) return Boolean is
+      Capability_Value_Argument : aliased constant Interfaces.Integer_64 :=
+        Godot.OpenXRSpatialEntityExtension.Capability'Enum_Rep (Capability_Value);
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Supports_Capability_Bind, "OpenXRSpatialEntityExtension", "supports_capability", 1940837202,
+         Godot.Handle (Self), [Capability_Value_Argument'Address], Result'Address);
+      return Result /= 0;
+   end Supports_Capability;
+
+   Supports_Component_Type_Bind : Runtime.Method_Cache;
+
+   function Supports_Component_Type
+     (Self             : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Capability_Value : Godot.OpenXRSpatialEntityExtension.Capability;
+      Component_Type   : Godot.OpenXRSpatialEntityExtension.ComponentType) return Boolean is
+      Capability_Value_Argument : aliased constant Interfaces.Integer_64 :=
+        Godot.OpenXRSpatialEntityExtension.Capability'Enum_Rep (Capability_Value);
+      Component_Type_Argument : aliased constant Interfaces.Integer_64 :=
+        Godot.OpenXRSpatialEntityExtension.ComponentType'Enum_Rep (Component_Type);
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Supports_Component_Type_Bind, "OpenXRSpatialEntityExtension", "supports_component_type", 26842779,
+         Godot.Handle (Self), [Capability_Value_Argument'Address, Component_Type_Argument'Address], Result'Address);
+      return Result /= 0;
+   end Supports_Component_Type;
+
+   Create_Spatial_Context_Bind : Runtime.Method_Cache;
+
+   function Create_Spatial_Context
+     (Self                      : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Capability_Configurations : Godot.GArray;
+      Next                      : Godot.OpenXRStructureBase.OpenXRStructureBase'Class;
+      User_Callback             : Godot.Callable := Godot.Empty;
+      Failed_Callback           : Godot.Callable := Godot.Empty)
+     return Godot.OpenXRFutureResult.OpenXRFutureResult'Class is
+      Next_Argument : aliased constant System.Address := Godot.Handle (Next);
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Create_Spatial_Context_Bind, "OpenXRSpatialEntityExtension", "create_spatial_context", 1586751596,
+         Godot.Handle (Self), [Capability_Configurations.Value.Native'Address, Next_Argument'Address,
+         User_Callback.Value.Native'Address, Failed_Callback.Value.Native'Address], Result'Address);
+      return Godot.OpenXRFutureResult.OpenXRFutureResult'Class (Runtime.Wrap (Result,
+         Godot.OpenXRFutureResult.OpenXRFutureResult'Tag, Counted => True, Owned => True));
+   end Create_Spatial_Context;
+
+   Get_Spatial_Context_Ready_Bind : Runtime.Method_Cache;
+
+   function Get_Spatial_Context_Ready
+     (Self            : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Spatial_Context : Godot.RID) return Boolean is
+      Spatial_Context_Argument : aliased constant Godot.RID := Spatial_Context;
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Get_Spatial_Context_Ready_Bind, "OpenXRSpatialEntityExtension", "get_spatial_context_ready",
+         4155700596, Godot.Handle (Self), [Spatial_Context_Argument'Address], Result'Address);
+      return Result /= 0;
+   end Get_Spatial_Context_Ready;
+
+   Free_Spatial_Context_Bind : Runtime.Method_Cache;
+
+   procedure Free_Spatial_Context
+     (Self            : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Spatial_Context : Godot.RID) is
+      Spatial_Context_Argument : aliased constant Godot.RID := Spatial_Context;
+   begin
+      Runtime.Call (Free_Spatial_Context_Bind, "OpenXRSpatialEntityExtension", "free_spatial_context", 2722037293,
+         Godot.Handle (Self), [Spatial_Context_Argument'Address], System.Null_Address);
+   end Free_Spatial_Context;
+
+   Get_Spatial_Context_Handle_Bind : Runtime.Method_Cache;
+
+   function Get_Spatial_Context_Handle
+     (Self            : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Spatial_Context : Godot.RID) return Interfaces.Unsigned_64 is
+      Spatial_Context_Argument : aliased constant Godot.RID := Spatial_Context;
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Spatial_Context_Handle_Bind, "OpenXRSpatialEntityExtension", "get_spatial_context_handle",
+         2198884583, Godot.Handle (Self), [Spatial_Context_Argument'Address], Result'Address);
+      return Runtime.To_Unsigned_64 (Result);
+   end Get_Spatial_Context_Handle;
+
+   Discover_Spatial_Entities_With_Component_Data_Bind : Runtime.Method_Cache;
+
+   function Discover_Spatial_Entities_With_Component_Data
+     (Self            : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Spatial_Context : Godot.RID;
+      Component_Data  : Godot.GArray;
+      Next            : Godot.OpenXRStructureBase.OpenXRStructureBase'Class;
+      User_Callback   : Godot.Callable := Godot.Empty) return Godot.OpenXRFutureResult.OpenXRFutureResult'Class is
+      Spatial_Context_Argument : aliased constant Godot.RID := Spatial_Context;
+      Next_Argument : aliased constant System.Address := Godot.Handle (Next);
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Discover_Spatial_Entities_With_Component_Data_Bind, "OpenXRSpatialEntityExtension",
+         "discover_spatial_entities_with_component_data", 1830928590, Godot.Handle (Self),
+         [Spatial_Context_Argument'Address, Component_Data.Value.Native'Address, Next_Argument'Address,
+         User_Callback.Value.Native'Address], Result'Address);
+      return Godot.OpenXRFutureResult.OpenXRFutureResult'Class (Runtime.Wrap (Result,
+         Godot.OpenXRFutureResult.OpenXRFutureResult'Tag, Counted => True, Owned => True));
+   end Discover_Spatial_Entities_With_Component_Data;
+
+   Discover_Spatial_Entities_Bind : Runtime.Method_Cache;
+
+   function Discover_Spatial_Entities
+     (Self            : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Spatial_Context : Godot.RID;
+      Component_Types : Godot.PackedInt64Array;
+      Next            : Godot.OpenXRStructureBase.OpenXRStructureBase'Class;
+      User_Callback   : Godot.Callable := Godot.Empty) return Godot.OpenXRFutureResult.OpenXRFutureResult'Class is
+      Spatial_Context_Argument : aliased constant Godot.RID := Spatial_Context;
+      Next_Argument : aliased constant System.Address := Godot.Handle (Next);
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Discover_Spatial_Entities_Bind, "OpenXRSpatialEntityExtension", "discover_spatial_entities",
+         2252833536, Godot.Handle (Self), [Spatial_Context_Argument'Address, Component_Types.Value.Native'Address,
+         Next_Argument'Address, User_Callback.Value.Native'Address], Result'Address);
+      return Godot.OpenXRFutureResult.OpenXRFutureResult'Class (Runtime.Wrap (Result,
+         Godot.OpenXRFutureResult.OpenXRFutureResult'Tag, Counted => True, Owned => True));
+   end Discover_Spatial_Entities;
+
+   Update_Spatial_Entities_Bind : Runtime.Method_Cache;
+
+   function Update_Spatial_Entities
+     (Self            : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Spatial_Context : Godot.RID;
+      Entities        : Godot.GArray;
+      Component_Types : Godot.PackedInt64Array;
+      Next            : Godot.OpenXRStructureBase.OpenXRStructureBase'Class) return Godot.RID is
+      Spatial_Context_Argument : aliased constant Godot.RID := Spatial_Context;
+      Next_Argument : aliased constant System.Address := Godot.Handle (Next);
+      Result : aliased Godot.RID;
+   begin
+      Runtime.Call (Update_Spatial_Entities_Bind, "OpenXRSpatialEntityExtension", "update_spatial_entities",
+         3446086438, Godot.Handle (Self), [Spatial_Context_Argument'Address, Entities.Value.Native'Address,
+         Component_Types.Value.Native'Address, Next_Argument'Address], Result'Address);
+      return Result;
+   end Update_Spatial_Entities;
+
+   Free_Spatial_Snapshot_Bind : Runtime.Method_Cache;
+
+   procedure Free_Spatial_Snapshot
+     (Self             : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Spatial_Snapshot : Godot.RID) is
+      Spatial_Snapshot_Argument : aliased constant Godot.RID := Spatial_Snapshot;
+   begin
+      Runtime.Call (Free_Spatial_Snapshot_Bind, "OpenXRSpatialEntityExtension", "free_spatial_snapshot", 2722037293,
+         Godot.Handle (Self), [Spatial_Snapshot_Argument'Address], System.Null_Address);
+   end Free_Spatial_Snapshot;
+
+   Get_Spatial_Snapshot_Handle_Bind : Runtime.Method_Cache;
+
+   function Get_Spatial_Snapshot_Handle
+     (Self             : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Spatial_Snapshot : Godot.RID) return Interfaces.Unsigned_64 is
+      Spatial_Snapshot_Argument : aliased constant Godot.RID := Spatial_Snapshot;
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Spatial_Snapshot_Handle_Bind, "OpenXRSpatialEntityExtension", "get_spatial_snapshot_handle",
+         2198884583, Godot.Handle (Self), [Spatial_Snapshot_Argument'Address], Result'Address);
+      return Runtime.To_Unsigned_64 (Result);
+   end Get_Spatial_Snapshot_Handle;
+
+   Get_Spatial_Snapshot_Context_Bind : Runtime.Method_Cache;
+
+   function Get_Spatial_Snapshot_Context
+     (Self             : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Spatial_Snapshot : Godot.RID) return Godot.RID is
+      Spatial_Snapshot_Argument : aliased constant Godot.RID := Spatial_Snapshot;
+      Result : aliased Godot.RID;
+   begin
+      Runtime.Call (Get_Spatial_Snapshot_Context_Bind, "OpenXRSpatialEntityExtension", "get_spatial_snapshot_context",
+         3814569979, Godot.Handle (Self), [Spatial_Snapshot_Argument'Address], Result'Address);
+      return Result;
+   end Get_Spatial_Snapshot_Context;
+
+   Query_Snapshot_Bind : Runtime.Method_Cache;
+
+   function Query_Snapshot
+     (Self             : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Spatial_Snapshot : Godot.RID;
+      Component_Data   : Godot.GArray;
+      Next             : Godot.OpenXRStructureBase.OpenXRStructureBase'Class) return Boolean is
+      Spatial_Snapshot_Argument : aliased constant Godot.RID := Spatial_Snapshot;
+      Next_Argument : aliased constant System.Address := Godot.Handle (Next);
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Query_Snapshot_Bind, "OpenXRSpatialEntityExtension", "query_snapshot", 641015484,
+         Godot.Handle (Self), [Spatial_Snapshot_Argument'Address, Component_Data.Value.Native'Address,
+         Next_Argument'Address], Result'Address);
+      return Result /= 0;
+   end Query_Snapshot;
+
+   Get_String_Bind : Runtime.Method_Cache;
+
+   function Get_String
+     (Self             : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Spatial_Snapshot : Godot.RID;
+      Buffer_Id        : Interfaces.Unsigned_64) return Godot.GString is
+      Spatial_Snapshot_Argument : aliased constant Godot.RID := Spatial_Snapshot;
+      Buffer_Id_Argument : aliased constant Interfaces.Integer_64 := Runtime.To_Integer_64 (Buffer_Id);
+      Result : aliased Godot.GString;
+   begin
+      Runtime.Call (Get_String_Bind, "OpenXRSpatialEntityExtension", "get_string", 1464764419, Godot.Handle (Self),
+         [Spatial_Snapshot_Argument'Address, Buffer_Id_Argument'Address], Result.Value.Native'Address);
+      return Result;
+   end Get_String;
+
+   Get_Uint_8_Buffer_Bind : Runtime.Method_Cache;
+
+   function Get_Uint_8_Buffer
+     (Self             : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Spatial_Snapshot : Godot.RID;
+      Buffer_Id        : Interfaces.Unsigned_64) return Godot.PackedByteArray is
+      Spatial_Snapshot_Argument : aliased constant Godot.RID := Spatial_Snapshot;
+      Buffer_Id_Argument : aliased constant Interfaces.Integer_64 := Runtime.To_Integer_64 (Buffer_Id);
+      Result : aliased Godot.PackedByteArray;
+   begin
+      Runtime.Call (Get_Uint_8_Buffer_Bind, "OpenXRSpatialEntityExtension", "get_uint8_buffer", 3570600051,
+         Godot.Handle (Self), [Spatial_Snapshot_Argument'Address, Buffer_Id_Argument'Address],
+         Result.Value.Native'Address);
+      return Result;
+   end Get_Uint_8_Buffer;
+
+   Get_Uint_16_Buffer_Bind : Runtime.Method_Cache;
+
+   function Get_Uint_16_Buffer
+     (Self             : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Spatial_Snapshot : Godot.RID;
+      Buffer_Id        : Interfaces.Unsigned_64) return Godot.PackedInt32Array is
+      Spatial_Snapshot_Argument : aliased constant Godot.RID := Spatial_Snapshot;
+      Buffer_Id_Argument : aliased constant Interfaces.Integer_64 := Runtime.To_Integer_64 (Buffer_Id);
+      Result : aliased Godot.PackedInt32Array;
+   begin
+      Runtime.Call (Get_Uint_16_Buffer_Bind, "OpenXRSpatialEntityExtension", "get_uint16_buffer", 3393655756,
+         Godot.Handle (Self), [Spatial_Snapshot_Argument'Address, Buffer_Id_Argument'Address],
+         Result.Value.Native'Address);
+      return Result;
+   end Get_Uint_16_Buffer;
+
+   Get_Uint_32_Buffer_Bind : Runtime.Method_Cache;
+
+   function Get_Uint_32_Buffer
+     (Self             : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Spatial_Snapshot : Godot.RID;
+      Buffer_Id        : Interfaces.Unsigned_64) return Godot.PackedInt32Array is
+      Spatial_Snapshot_Argument : aliased constant Godot.RID := Spatial_Snapshot;
+      Buffer_Id_Argument : aliased constant Interfaces.Integer_64 := Runtime.To_Integer_64 (Buffer_Id);
+      Result : aliased Godot.PackedInt32Array;
+   begin
+      Runtime.Call (Get_Uint_32_Buffer_Bind, "OpenXRSpatialEntityExtension", "get_uint32_buffer", 3393655756,
+         Godot.Handle (Self), [Spatial_Snapshot_Argument'Address, Buffer_Id_Argument'Address],
+         Result.Value.Native'Address);
+      return Result;
+   end Get_Uint_32_Buffer;
+
+   Get_Float_Buffer_Bind : Runtime.Method_Cache;
+
+   function Get_Float_Buffer
+     (Self             : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Spatial_Snapshot : Godot.RID;
+      Buffer_Id        : Interfaces.Unsigned_64) return Godot.PackedFloat32Array is
+      Spatial_Snapshot_Argument : aliased constant Godot.RID := Spatial_Snapshot;
+      Buffer_Id_Argument : aliased constant Interfaces.Integer_64 := Runtime.To_Integer_64 (Buffer_Id);
+      Result : aliased Godot.PackedFloat32Array;
+   begin
+      Runtime.Call (Get_Float_Buffer_Bind, "OpenXRSpatialEntityExtension", "get_float_buffer", 2313216651,
+         Godot.Handle (Self), [Spatial_Snapshot_Argument'Address, Buffer_Id_Argument'Address],
+         Result.Value.Native'Address);
+      return Result;
+   end Get_Float_Buffer;
+
+   Get_Vector_2_Buffer_Bind : Runtime.Method_Cache;
+
+   function Get_Vector_2_Buffer
+     (Self             : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Spatial_Snapshot : Godot.RID;
+      Buffer_Id        : Interfaces.Unsigned_64) return Godot.PackedVector2Array is
+      Spatial_Snapshot_Argument : aliased constant Godot.RID := Spatial_Snapshot;
+      Buffer_Id_Argument : aliased constant Interfaces.Integer_64 := Runtime.To_Integer_64 (Buffer_Id);
+      Result : aliased Godot.PackedVector2Array;
+   begin
+      Runtime.Call (Get_Vector_2_Buffer_Bind, "OpenXRSpatialEntityExtension", "get_vector2_buffer", 110850971,
+         Godot.Handle (Self), [Spatial_Snapshot_Argument'Address, Buffer_Id_Argument'Address],
+         Result.Value.Native'Address);
+      return Result;
+   end Get_Vector_2_Buffer;
+
+   Get_Vector_3_Buffer_Bind : Runtime.Method_Cache;
+
+   function Get_Vector_3_Buffer
+     (Self             : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Spatial_Snapshot : Godot.RID;
+      Buffer_Id        : Interfaces.Unsigned_64) return Godot.PackedVector3Array is
+      Spatial_Snapshot_Argument : aliased constant Godot.RID := Spatial_Snapshot;
+      Buffer_Id_Argument : aliased constant Interfaces.Integer_64 := Runtime.To_Integer_64 (Buffer_Id);
+      Result : aliased Godot.PackedVector3Array;
+   begin
+      Runtime.Call (Get_Vector_3_Buffer_Bind, "OpenXRSpatialEntityExtension", "get_vector3_buffer", 1166453791,
+         Godot.Handle (Self), [Spatial_Snapshot_Argument'Address, Buffer_Id_Argument'Address],
+         Result.Value.Native'Address);
+      return Result;
+   end Get_Vector_3_Buffer;
+
+   Find_Spatial_Entity_Bind : Runtime.Method_Cache;
+
+   function Find_Spatial_Entity
+     (Self      : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Entity_Id : Interfaces.Unsigned_64) return Godot.RID is
+      Entity_Id_Argument : aliased constant Interfaces.Integer_64 := Runtime.To_Integer_64 (Entity_Id);
+      Result : aliased Godot.RID;
+   begin
+      Runtime.Call (Find_Spatial_Entity_Bind, "OpenXRSpatialEntityExtension", "find_spatial_entity", 937000113,
+         Godot.Handle (Self), [Entity_Id_Argument'Address], Result'Address);
+      return Result;
+   end Find_Spatial_Entity;
+
+   Add_Spatial_Entity_Bind : Runtime.Method_Cache;
+
+   function Add_Spatial_Entity
+     (Self            : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Spatial_Context : Godot.RID;
+      Entity_Id       : Interfaces.Unsigned_64;
+      Entity          : Interfaces.Unsigned_64) return Godot.RID is
+      Spatial_Context_Argument : aliased constant Godot.RID := Spatial_Context;
+      Entity_Id_Argument : aliased constant Interfaces.Integer_64 := Runtime.To_Integer_64 (Entity_Id);
+      Entity_Argument : aliased constant Interfaces.Integer_64 := Runtime.To_Integer_64 (Entity);
+      Result : aliased Godot.RID;
+   begin
+      Runtime.Call (Add_Spatial_Entity_Bind, "OpenXRSpatialEntityExtension", "add_spatial_entity", 2256026069,
+         Godot.Handle (Self), [Spatial_Context_Argument'Address, Entity_Id_Argument'Address, Entity_Argument'Address],
+         Result'Address);
+      return Result;
+   end Add_Spatial_Entity;
+
+   Make_Spatial_Entity_Bind : Runtime.Method_Cache;
+
+   function Make_Spatial_Entity
+     (Self            : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Spatial_Context : Godot.RID;
+      Entity_Id       : Interfaces.Unsigned_64) return Godot.RID is
+      Spatial_Context_Argument : aliased constant Godot.RID := Spatial_Context;
+      Entity_Id_Argument : aliased constant Interfaces.Integer_64 := Runtime.To_Integer_64 (Entity_Id);
+      Result : aliased Godot.RID;
+   begin
+      Runtime.Call (Make_Spatial_Entity_Bind, "OpenXRSpatialEntityExtension", "make_spatial_entity", 2233757277,
+         Godot.Handle (Self), [Spatial_Context_Argument'Address, Entity_Id_Argument'Address], Result'Address);
+      return Result;
+   end Make_Spatial_Entity;
+
+   Get_Spatial_Entity_Id_Bind : Runtime.Method_Cache;
+
+   function Get_Spatial_Entity_Id
+     (Self   : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Entity : Godot.RID) return Interfaces.Unsigned_64 is
+      Entity_Argument : aliased constant Godot.RID := Entity;
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Spatial_Entity_Id_Bind, "OpenXRSpatialEntityExtension", "get_spatial_entity_id", 2198884583,
+         Godot.Handle (Self), [Entity_Argument'Address], Result'Address);
+      return Runtime.To_Unsigned_64 (Result);
+   end Get_Spatial_Entity_Id;
+
+   Get_Spatial_Entity_Context_Bind : Runtime.Method_Cache;
+
+   function Get_Spatial_Entity_Context
+     (Self   : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Entity : Godot.RID) return Godot.RID is
+      Entity_Argument : aliased constant Godot.RID := Entity;
+      Result : aliased Godot.RID;
+   begin
+      Runtime.Call (Get_Spatial_Entity_Context_Bind, "OpenXRSpatialEntityExtension", "get_spatial_entity_context",
+         3814569979, Godot.Handle (Self), [Entity_Argument'Address], Result'Address);
+      return Result;
+   end Get_Spatial_Entity_Context;
+
+   Free_Spatial_Entity_Bind : Runtime.Method_Cache;
+
+   procedure Free_Spatial_Entity
+     (Self   : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Entity : Godot.RID) is
+      Entity_Argument : aliased constant Godot.RID := Entity;
+   begin
+      Runtime.Call (Free_Spatial_Entity_Bind, "OpenXRSpatialEntityExtension", "free_spatial_entity", 2722037293,
+         Godot.Handle (Self), [Entity_Argument'Address], System.Null_Address);
+   end Free_Spatial_Entity;
+
+   package body Extension is
+
+      package Conversions is new System.Address_To_Access_Conversions (Extended);
+      procedure Deallocate is new Ada.Unchecked_Deallocation (Extended, Conversions.Object_Pointer);
+
+      Class : Registry.Class_Access;
+
+      function New_Instance (Object : System.Address) return System.Address is
+         Instance : constant Conversions.Object_Pointer := new Extended;
+      begin
+         Godot.Wrapper (Instance.all).Handle := Object;
+         return Conversions.To_Address (Instance);
+      end New_Instance;
+
+      procedure Free_Instance (Instance : System.Address) is
+         Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
+      begin
+         Godot.Wrapper (Pointer.all).Handle := System.Null_Address;
+         Deallocate (Pointer);
+      end Free_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Get_Requested_Extensions_Callback :
+        access function
+          (Self       : in out Extended;
+           Xr_Version : Interfaces.Unsigned_64)
+          return Godot.Dictionary := Get_Requested_Extensions;
+      procedure Get_Requested_Extensions_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.Get_Requested_Extensions
+          (Extended, Get_Requested_Extensions_Callback);
+      Set_System_Properties_And_Get_Next_Pointer_Callback :
+        access function
+          (Self         : in out Extended;
+           Next_Pointer : System.Address)
+          return Interfaces.Unsigned_64 := Set_System_Properties_And_Get_Next_Pointer;
+      procedure Set_System_Properties_And_Get_Next_Pointer_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.Set_System_Properties_And_Get_Next_Pointer
+          (Extended, Set_System_Properties_And_Get_Next_Pointer_Callback);
+      Set_Instance_Create_Info_And_Get_Next_Pointer_Callback :
+        access function
+          (Self         : in out Extended;
+           Xr_Version   : Interfaces.Unsigned_64;
+           Next_Pointer : System.Address)
+          return Interfaces.Unsigned_64 := Set_Instance_Create_Info_And_Get_Next_Pointer;
+      procedure Set_Instance_Create_Info_And_Get_Next_Pointer_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.Set_Instance_Create_Info_And_Get_Next_Pointer
+          (Extended, Set_Instance_Create_Info_And_Get_Next_Pointer_Callback);
+      Set_Session_Create_And_Get_Next_Pointer_Callback :
+        access function
+          (Self         : in out Extended;
+           Next_Pointer : System.Address)
+          return Interfaces.Unsigned_64 := Set_Session_Create_And_Get_Next_Pointer;
+      procedure Set_Session_Create_And_Get_Next_Pointer_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.Set_Session_Create_And_Get_Next_Pointer
+          (Extended, Set_Session_Create_And_Get_Next_Pointer_Callback);
+      Set_Swapchain_Create_Info_And_Get_Next_Pointer_Callback :
+        access function
+          (Self         : in out Extended;
+           Next_Pointer : System.Address)
+          return Interfaces.Unsigned_64 := Set_Swapchain_Create_Info_And_Get_Next_Pointer;
+      procedure Set_Swapchain_Create_Info_And_Get_Next_Pointer_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.Set_Swapchain_Create_Info_And_Get_Next_Pointer
+          (Extended, Set_Swapchain_Create_Info_And_Get_Next_Pointer_Callback);
+      Set_Hand_Joint_Locations_And_Get_Next_Pointer_Callback :
+        access function
+          (Self         : in out Extended;
+           Hand_Index   : Integer;
+           Next_Pointer : System.Address)
+          return Interfaces.Unsigned_64 := Set_Hand_Joint_Locations_And_Get_Next_Pointer;
+      procedure Set_Hand_Joint_Locations_And_Get_Next_Pointer_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.Set_Hand_Joint_Locations_And_Get_Next_Pointer
+          (Extended, Set_Hand_Joint_Locations_And_Get_Next_Pointer_Callback);
+      Set_Projection_Views_And_Get_Next_Pointer_Callback :
+        access function
+          (Self         : in out Extended;
+           View_Index   : Integer;
+           Next_Pointer : System.Address)
+          return Interfaces.Unsigned_64 := Set_Projection_Views_And_Get_Next_Pointer;
+      procedure Set_Projection_Views_And_Get_Next_Pointer_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.Set_Projection_Views_And_Get_Next_Pointer
+          (Extended, Set_Projection_Views_And_Get_Next_Pointer_Callback);
+      Set_Frame_Wait_Info_And_Get_Next_Pointer_Callback :
+        access function
+          (Self         : in out Extended;
+           Next_Pointer : System.Address)
+          return Interfaces.Unsigned_64 := Set_Frame_Wait_Info_And_Get_Next_Pointer;
+      procedure Set_Frame_Wait_Info_And_Get_Next_Pointer_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.Set_Frame_Wait_Info_And_Get_Next_Pointer
+          (Extended, Set_Frame_Wait_Info_And_Get_Next_Pointer_Callback);
+      Set_Frame_End_Info_And_Get_Next_Pointer_Callback :
+        access function
+          (Self         : in out Extended;
+           Next_Pointer : System.Address)
+          return Interfaces.Unsigned_64 := Set_Frame_End_Info_And_Get_Next_Pointer;
+      procedure Set_Frame_End_Info_And_Get_Next_Pointer_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.Set_Frame_End_Info_And_Get_Next_Pointer
+          (Extended, Set_Frame_End_Info_And_Get_Next_Pointer_Callback);
+      Set_Projection_Layer_And_Get_Next_Pointer_Callback :
+        access function
+          (Self         : in out Extended;
+           Next_Pointer : System.Address)
+          return Interfaces.Unsigned_64 := Set_Projection_Layer_And_Get_Next_Pointer;
+      procedure Set_Projection_Layer_And_Get_Next_Pointer_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.Set_Projection_Layer_And_Get_Next_Pointer
+          (Extended, Set_Projection_Layer_And_Get_Next_Pointer_Callback);
+      Set_View_Locate_Info_And_Get_Next_Pointer_Callback :
+        access function
+          (Self         : in out Extended;
+           Next_Pointer : System.Address)
+          return Interfaces.Unsigned_64 := Set_View_Locate_Info_And_Get_Next_Pointer;
+      procedure Set_View_Locate_Info_And_Get_Next_Pointer_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.Set_View_Locate_Info_And_Get_Next_Pointer
+          (Extended, Set_View_Locate_Info_And_Get_Next_Pointer_Callback);
+      Set_Spatial_Container_Views_Locate_Info_And_Get_Next_Pointer_Callback :
+        access function
+          (Self              : in out Extended;
+           Spatial_Container : Godot.RID;
+           Next_Pointer      : System.Address)
+          return Interfaces.Unsigned_64 := Set_Spatial_Container_Views_Locate_Info_And_Get_Next_Pointer;
+      procedure Set_Spatial_Container_Views_Locate_Info_And_Get_Next_Pointer_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.Set_Spatial_Container_Views_Locate_Info_And_Get_Next_Pointer
+          (Extended, Set_Spatial_Container_Views_Locate_Info_And_Get_Next_Pointer_Callback);
+      Set_Reference_Space_Create_Info_And_Get_Next_Pointer_Callback :
+        access function
+          (Self                 : in out Extended;
+           Reference_Space_Type : Integer;
+           Next_Pointer         : System.Address)
+          return Interfaces.Unsigned_64 := Set_Reference_Space_Create_Info_And_Get_Next_Pointer;
+      procedure Set_Reference_Space_Create_Info_And_Get_Next_Pointer_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.Set_Reference_Space_Create_Info_And_Get_Next_Pointer
+          (Extended, Set_Reference_Space_Create_Info_And_Get_Next_Pointer_Callback);
+      Set_Spatial_Container_Create_Info_And_Get_Next_Pointer_Callback :
+        access function
+          (Self              : in out Extended;
+           Spatial_Container : Godot.RID;
+           Next_Pointer      : System.Address)
+          return Interfaces.Unsigned_64 := Set_Spatial_Container_Create_Info_And_Get_Next_Pointer;
+      procedure Set_Spatial_Container_Create_Info_And_Get_Next_Pointer_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.Set_Spatial_Container_Create_Info_And_Get_Next_Pointer
+          (Extended, Set_Spatial_Container_Create_Info_And_Get_Next_Pointer_Callback);
+      Prepare_View_Configuration_Callback :
+        access procedure
+          (Self       : in out Extended;
+           View_Count : Integer) := Prepare_View_Configuration;
+      procedure Prepare_View_Configuration_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.Prepare_View_Configuration
+          (Extended, Prepare_View_Configuration_Callback);
+      Set_View_Configuration_And_Get_Next_Pointer_Callback :
+        access function
+          (Self         : in out Extended;
+           View         : Interfaces.Unsigned_32;
+           Next_Pointer : System.Address)
+          return Interfaces.Unsigned_64 := Set_View_Configuration_And_Get_Next_Pointer;
+      procedure Set_View_Configuration_And_Get_Next_Pointer_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.Set_View_Configuration_And_Get_Next_Pointer
+          (Extended, Set_View_Configuration_And_Get_Next_Pointer_Callback);
+      Print_View_Configuration_Info_Callback :
+        access procedure
+          (Self : in out Extended;
+           View : Integer) := Print_View_Configuration_Info;
+      procedure Print_View_Configuration_Info_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.Print_View_Configuration_Info
+          (Extended, Print_View_Configuration_Info_Callback);
+      Get_Composition_Layer_Count_Callback :
+        access function
+          (Self : in out Extended)
+          return Integer := Get_Composition_Layer_Count;
+      procedure Get_Composition_Layer_Count_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.Get_Composition_Layer_Count
+          (Extended, Get_Composition_Layer_Count_Callback);
+      Get_Composition_Layer_Callback :
+        access function
+          (Self  : in out Extended;
+           Index : Integer)
+          return Interfaces.Unsigned_64 := Get_Composition_Layer;
+      procedure Get_Composition_Layer_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.Get_Composition_Layer
+          (Extended, Get_Composition_Layer_Callback);
+      Get_Composition_Layer_Order_Callback :
+        access function
+          (Self  : in out Extended;
+           Index : Integer)
+          return Integer := Get_Composition_Layer_Order;
+      procedure Get_Composition_Layer_Order_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.Get_Composition_Layer_Order
+          (Extended, Get_Composition_Layer_Order_Callback);
+      Get_Suggested_Tracker_Names_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := Get_Suggested_Tracker_Names;
+      procedure Get_Suggested_Tracker_Names_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.Get_Suggested_Tracker_Names
+          (Extended, Get_Suggested_Tracker_Names_Callback);
+      On_Register_Metadata_Callback :
+        access procedure
+          (Self                         : in out Extended;
+           Interaction_Profile_Metadata :
+               Godot.OpenXRInteractionProfileMetadata.OpenXRInteractionProfileMetadata'Class) := On_Register_Metadata;
+      procedure On_Register_Metadata_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.On_Register_Metadata
+          (Extended, On_Register_Metadata_Callback);
+      On_Before_Instance_Created_Callback :
+        access procedure
+          (Self : in out Extended) := On_Before_Instance_Created;
+      procedure On_Before_Instance_Created_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.On_Before_Instance_Created
+          (Extended, On_Before_Instance_Created_Callback);
+      On_Instance_Created_Callback :
+        access procedure
+          (Self     : in out Extended;
+           Instance : Interfaces.Unsigned_64) := On_Instance_Created;
+      procedure On_Instance_Created_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.On_Instance_Created
+          (Extended, On_Instance_Created_Callback);
+      On_Instance_Destroyed_Callback :
+        access procedure
+          (Self : in out Extended) := On_Instance_Destroyed;
+      procedure On_Instance_Destroyed_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.On_Instance_Destroyed
+          (Extended, On_Instance_Destroyed_Callback);
+      On_Session_Created_Callback :
+        access procedure
+          (Self    : in out Extended;
+           Session : Interfaces.Unsigned_64) := On_Session_Created;
+      procedure On_Session_Created_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.On_Session_Created
+          (Extended, On_Session_Created_Callback);
+      On_Process_Callback :
+        access procedure
+          (Self : in out Extended) := On_Process;
+      procedure On_Process_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.On_Process
+          (Extended, On_Process_Callback);
+      On_Sync_Actions_Callback :
+        access procedure
+          (Self : in out Extended) := On_Sync_Actions;
+      procedure On_Sync_Actions_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.On_Sync_Actions
+          (Extended, On_Sync_Actions_Callback);
+      On_Pre_Render_Callback :
+        access procedure
+          (Self : in out Extended) := On_Pre_Render;
+      procedure On_Pre_Render_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.On_Pre_Render
+          (Extended, On_Pre_Render_Callback);
+      On_Main_Swapchains_Created_Callback :
+        access procedure
+          (Self : in out Extended) := On_Main_Swapchains_Created;
+      procedure On_Main_Swapchains_Created_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.On_Main_Swapchains_Created
+          (Extended, On_Main_Swapchains_Created_Callback);
+      On_Pre_Draw_Viewport_Callback :
+        access procedure
+          (Self     : in out Extended;
+           Viewport : Godot.RID) := On_Pre_Draw_Viewport;
+      procedure On_Pre_Draw_Viewport_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.On_Pre_Draw_Viewport
+          (Extended, On_Pre_Draw_Viewport_Callback);
+      On_Post_Draw_Viewport_Callback :
+        access procedure
+          (Self     : in out Extended;
+           Viewport : Godot.RID) := On_Post_Draw_Viewport;
+      procedure On_Post_Draw_Viewport_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.On_Post_Draw_Viewport
+          (Extended, On_Post_Draw_Viewport_Callback);
+      On_Session_Destroyed_Callback :
+        access procedure
+          (Self : in out Extended) := On_Session_Destroyed;
+      procedure On_Session_Destroyed_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.On_Session_Destroyed
+          (Extended, On_Session_Destroyed_Callback);
+      On_State_Idle_Callback :
+        access procedure
+          (Self : in out Extended) := On_State_Idle;
+      procedure On_State_Idle_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.On_State_Idle
+          (Extended, On_State_Idle_Callback);
+      On_State_Ready_Callback :
+        access procedure
+          (Self : in out Extended) := On_State_Ready;
+      procedure On_State_Ready_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.On_State_Ready
+          (Extended, On_State_Ready_Callback);
+      On_State_Synchronized_Callback :
+        access procedure
+          (Self : in out Extended) := On_State_Synchronized;
+      procedure On_State_Synchronized_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.On_State_Synchronized
+          (Extended, On_State_Synchronized_Callback);
+      On_State_Visible_Callback :
+        access procedure
+          (Self : in out Extended) := On_State_Visible;
+      procedure On_State_Visible_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.On_State_Visible
+          (Extended, On_State_Visible_Callback);
+      On_State_Focused_Callback :
+        access procedure
+          (Self : in out Extended) := On_State_Focused;
+      procedure On_State_Focused_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.On_State_Focused
+          (Extended, On_State_Focused_Callback);
+      On_State_Stopping_Callback :
+        access procedure
+          (Self : in out Extended) := On_State_Stopping;
+      procedure On_State_Stopping_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.On_State_Stopping
+          (Extended, On_State_Stopping_Callback);
+      On_State_Loss_Pending_Callback :
+        access procedure
+          (Self : in out Extended) := On_State_Loss_Pending;
+      procedure On_State_Loss_Pending_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.On_State_Loss_Pending
+          (Extended, On_State_Loss_Pending_Callback);
+      On_State_Exiting_Callback :
+        access procedure
+          (Self : in out Extended) := On_State_Exiting;
+      procedure On_State_Exiting_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.On_State_Exiting
+          (Extended, On_State_Exiting_Callback);
+      On_Event_Polled_Callback :
+        access function
+          (Self  : in out Extended;
+           Event : System.Address)
+          return Boolean := On_Event_Polled;
+      procedure On_Event_Polled_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.On_Event_Polled
+          (Extended, On_Event_Polled_Callback);
+      Set_Viewport_Composition_Layer_And_Get_Next_Pointer_Callback :
+        access function
+          (Self            : in out Extended;
+           Layer           : System.Address;
+           Property_Values : Godot.Dictionary;
+           Next_Pointer    : System.Address)
+          return Interfaces.Unsigned_64 := Set_Viewport_Composition_Layer_And_Get_Next_Pointer;
+      procedure Set_Viewport_Composition_Layer_And_Get_Next_Pointer_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.Set_Viewport_Composition_Layer_And_Get_Next_Pointer
+          (Extended, Set_Viewport_Composition_Layer_And_Get_Next_Pointer_Callback);
+      Get_Viewport_Composition_Layer_Extension_Properties_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.GArray := Get_Viewport_Composition_Layer_Extension_Properties;
+      procedure Get_Viewport_Composition_Layer_Extension_Properties_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.Get_Viewport_Composition_Layer_Extension_Properties
+          (Extended, Get_Viewport_Composition_Layer_Extension_Properties_Callback);
+      Get_Viewport_Composition_Layer_Extension_Property_Defaults_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.Dictionary := Get_Viewport_Composition_Layer_Extension_Property_Defaults;
+      procedure Get_Viewport_Composition_Layer_Extension_Property_Defaults_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.Get_Viewport_Composition_Layer_Extension_Property_Defaults
+          (Extended, Get_Viewport_Composition_Layer_Extension_Property_Defaults_Callback);
+      On_Viewport_Composition_Layer_Destroyed_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Layer : System.Address) := On_Viewport_Composition_Layer_Destroyed;
+      procedure On_Viewport_Composition_Layer_Destroyed_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.On_Viewport_Composition_Layer_Destroyed
+          (Extended, On_Viewport_Composition_Layer_Destroyed_Callback);
+      Set_Android_Surface_Swapchain_Create_Info_And_Get_Next_Pointer_Callback :
+        access function
+          (Self            : in out Extended;
+           Property_Values : Godot.Dictionary;
+           Next_Pointer    : System.Address)
+          return Interfaces.Unsigned_64 := Set_Android_Surface_Swapchain_Create_Info_And_Get_Next_Pointer;
+      procedure Set_Android_Surface_Swapchain_Create_Info_And_Get_Next_Pointer_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.Set_Android_Surface_Swapchain_Create_Info_And_Get_Next_Pointer
+          (Extended, Set_Android_Surface_Swapchain_Create_Info_And_Get_Next_Pointer_Callback);
+      Get_Camera_Projections_Callback :
+        access function
+          (Self         : in out Extended;
+           Tracker_Name : Godot.StringName;
+           Aspect       : Long_Float;
+           Z_Near       : Long_Float;
+           Z_Far        : Long_Float)
+          return Godot.GArray := Get_Camera_Projections;
+      procedure Get_Camera_Projections_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.Get_Camera_Projections
+          (Extended, Get_Camera_Projections_Callback);
+      Get_Camera_Offsets_Callback :
+        access function
+          (Self         : in out Extended;
+           Tracker_Name : Godot.StringName)
+          return Godot.GArray := Get_Camera_Offsets;
+      procedure Get_Camera_Offsets_Thunk
+        is new Godot.Virtuals.OpenXRExtensionWrapper.Get_Camera_Offsets
+          (Extended, Get_Camera_Offsets_Callback);
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Register is
+      begin
+         Class := Registry.New_Class (Name, "OpenXRSpatialEntityExtension", New_Instance'Unrestricted_Access,
+           Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Get_Requested_Extensions /= null then
+            Registry.Add_Virtual (Class, "_get_requested_extensions",
+              Get_Requested_Extensions_Thunk'Unrestricted_Access);
+         end if;
+         if Set_System_Properties_And_Get_Next_Pointer /= null then
+            Registry.Add_Virtual (Class, "_set_system_properties_and_get_next_pointer",
+              Set_System_Properties_And_Get_Next_Pointer_Thunk'Unrestricted_Access);
+         end if;
+         if Set_Instance_Create_Info_And_Get_Next_Pointer /= null then
+            Registry.Add_Virtual (Class, "_set_instance_create_info_and_get_next_pointer",
+              Set_Instance_Create_Info_And_Get_Next_Pointer_Thunk'Unrestricted_Access);
+         end if;
+         if Set_Session_Create_And_Get_Next_Pointer /= null then
+            Registry.Add_Virtual (Class, "_set_session_create_and_get_next_pointer",
+              Set_Session_Create_And_Get_Next_Pointer_Thunk'Unrestricted_Access);
+         end if;
+         if Set_Swapchain_Create_Info_And_Get_Next_Pointer /= null then
+            Registry.Add_Virtual (Class, "_set_swapchain_create_info_and_get_next_pointer",
+              Set_Swapchain_Create_Info_And_Get_Next_Pointer_Thunk'Unrestricted_Access);
+         end if;
+         if Set_Hand_Joint_Locations_And_Get_Next_Pointer /= null then
+            Registry.Add_Virtual (Class, "_set_hand_joint_locations_and_get_next_pointer",
+              Set_Hand_Joint_Locations_And_Get_Next_Pointer_Thunk'Unrestricted_Access);
+         end if;
+         if Set_Projection_Views_And_Get_Next_Pointer /= null then
+            Registry.Add_Virtual (Class, "_set_projection_views_and_get_next_pointer",
+              Set_Projection_Views_And_Get_Next_Pointer_Thunk'Unrestricted_Access);
+         end if;
+         if Set_Frame_Wait_Info_And_Get_Next_Pointer /= null then
+            Registry.Add_Virtual (Class, "_set_frame_wait_info_and_get_next_pointer",
+              Set_Frame_Wait_Info_And_Get_Next_Pointer_Thunk'Unrestricted_Access);
+         end if;
+         if Set_Frame_End_Info_And_Get_Next_Pointer /= null then
+            Registry.Add_Virtual (Class, "_set_frame_end_info_and_get_next_pointer",
+              Set_Frame_End_Info_And_Get_Next_Pointer_Thunk'Unrestricted_Access);
+         end if;
+         if Set_Projection_Layer_And_Get_Next_Pointer /= null then
+            Registry.Add_Virtual (Class, "_set_projection_layer_and_get_next_pointer",
+              Set_Projection_Layer_And_Get_Next_Pointer_Thunk'Unrestricted_Access);
+         end if;
+         if Set_View_Locate_Info_And_Get_Next_Pointer /= null then
+            Registry.Add_Virtual (Class, "_set_view_locate_info_and_get_next_pointer",
+              Set_View_Locate_Info_And_Get_Next_Pointer_Thunk'Unrestricted_Access);
+         end if;
+         if Set_Spatial_Container_Views_Locate_Info_And_Get_Next_Pointer /= null then
+            Registry.Add_Virtual (Class, "_set_spatial_container_views_locate_info_and_get_next_pointer",
+              Set_Spatial_Container_Views_Locate_Info_And_Get_Next_Pointer_Thunk'Unrestricted_Access);
+         end if;
+         if Set_Reference_Space_Create_Info_And_Get_Next_Pointer /= null then
+            Registry.Add_Virtual (Class, "_set_reference_space_create_info_and_get_next_pointer",
+              Set_Reference_Space_Create_Info_And_Get_Next_Pointer_Thunk'Unrestricted_Access);
+         end if;
+         if Set_Spatial_Container_Create_Info_And_Get_Next_Pointer /= null then
+            Registry.Add_Virtual (Class, "_set_spatial_container_create_info_and_get_next_pointer",
+              Set_Spatial_Container_Create_Info_And_Get_Next_Pointer_Thunk'Unrestricted_Access);
+         end if;
+         if Prepare_View_Configuration /= null then
+            Registry.Add_Virtual (Class, "_prepare_view_configuration",
+              Prepare_View_Configuration_Thunk'Unrestricted_Access);
+         end if;
+         if Set_View_Configuration_And_Get_Next_Pointer /= null then
+            Registry.Add_Virtual (Class, "_set_view_configuration_and_get_next_pointer",
+              Set_View_Configuration_And_Get_Next_Pointer_Thunk'Unrestricted_Access);
+         end if;
+         if Print_View_Configuration_Info /= null then
+            Registry.Add_Virtual (Class, "_print_view_configuration_info",
+              Print_View_Configuration_Info_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Composition_Layer_Count /= null then
+            Registry.Add_Virtual (Class, "_get_composition_layer_count",
+              Get_Composition_Layer_Count_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Composition_Layer /= null then
+            Registry.Add_Virtual (Class, "_get_composition_layer", Get_Composition_Layer_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Composition_Layer_Order /= null then
+            Registry.Add_Virtual (Class, "_get_composition_layer_order",
+              Get_Composition_Layer_Order_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Suggested_Tracker_Names /= null then
+            Registry.Add_Virtual (Class, "_get_suggested_tracker_names",
+              Get_Suggested_Tracker_Names_Thunk'Unrestricted_Access);
+         end if;
+         if On_Register_Metadata /= null then
+            Registry.Add_Virtual (Class, "_on_register_metadata", On_Register_Metadata_Thunk'Unrestricted_Access);
+         end if;
+         if On_Before_Instance_Created /= null then
+            Registry.Add_Virtual (Class, "_on_before_instance_created",
+              On_Before_Instance_Created_Thunk'Unrestricted_Access);
+         end if;
+         if On_Instance_Created /= null then
+            Registry.Add_Virtual (Class, "_on_instance_created", On_Instance_Created_Thunk'Unrestricted_Access);
+         end if;
+         if On_Instance_Destroyed /= null then
+            Registry.Add_Virtual (Class, "_on_instance_destroyed", On_Instance_Destroyed_Thunk'Unrestricted_Access);
+         end if;
+         if On_Session_Created /= null then
+            Registry.Add_Virtual (Class, "_on_session_created", On_Session_Created_Thunk'Unrestricted_Access);
+         end if;
+         if On_Process /= null then
+            Registry.Add_Virtual (Class, "_on_process", On_Process_Thunk'Unrestricted_Access);
+         end if;
+         if On_Sync_Actions /= null then
+            Registry.Add_Virtual (Class, "_on_sync_actions", On_Sync_Actions_Thunk'Unrestricted_Access);
+         end if;
+         if On_Pre_Render /= null then
+            Registry.Add_Virtual (Class, "_on_pre_render", On_Pre_Render_Thunk'Unrestricted_Access);
+         end if;
+         if On_Main_Swapchains_Created /= null then
+            Registry.Add_Virtual (Class, "_on_main_swapchains_created",
+              On_Main_Swapchains_Created_Thunk'Unrestricted_Access);
+         end if;
+         if On_Pre_Draw_Viewport /= null then
+            Registry.Add_Virtual (Class, "_on_pre_draw_viewport", On_Pre_Draw_Viewport_Thunk'Unrestricted_Access);
+         end if;
+         if On_Post_Draw_Viewport /= null then
+            Registry.Add_Virtual (Class, "_on_post_draw_viewport", On_Post_Draw_Viewport_Thunk'Unrestricted_Access);
+         end if;
+         if On_Session_Destroyed /= null then
+            Registry.Add_Virtual (Class, "_on_session_destroyed", On_Session_Destroyed_Thunk'Unrestricted_Access);
+         end if;
+         if On_State_Idle /= null then
+            Registry.Add_Virtual (Class, "_on_state_idle", On_State_Idle_Thunk'Unrestricted_Access);
+         end if;
+         if On_State_Ready /= null then
+            Registry.Add_Virtual (Class, "_on_state_ready", On_State_Ready_Thunk'Unrestricted_Access);
+         end if;
+         if On_State_Synchronized /= null then
+            Registry.Add_Virtual (Class, "_on_state_synchronized", On_State_Synchronized_Thunk'Unrestricted_Access);
+         end if;
+         if On_State_Visible /= null then
+            Registry.Add_Virtual (Class, "_on_state_visible", On_State_Visible_Thunk'Unrestricted_Access);
+         end if;
+         if On_State_Focused /= null then
+            Registry.Add_Virtual (Class, "_on_state_focused", On_State_Focused_Thunk'Unrestricted_Access);
+         end if;
+         if On_State_Stopping /= null then
+            Registry.Add_Virtual (Class, "_on_state_stopping", On_State_Stopping_Thunk'Unrestricted_Access);
+         end if;
+         if On_State_Loss_Pending /= null then
+            Registry.Add_Virtual (Class, "_on_state_loss_pending", On_State_Loss_Pending_Thunk'Unrestricted_Access);
+         end if;
+         if On_State_Exiting /= null then
+            Registry.Add_Virtual (Class, "_on_state_exiting", On_State_Exiting_Thunk'Unrestricted_Access);
+         end if;
+         if On_Event_Polled /= null then
+            Registry.Add_Virtual (Class, "_on_event_polled", On_Event_Polled_Thunk'Unrestricted_Access);
+         end if;
+         if Set_Viewport_Composition_Layer_And_Get_Next_Pointer /= null then
+            Registry.Add_Virtual (Class, "_set_viewport_composition_layer_and_get_next_pointer",
+              Set_Viewport_Composition_Layer_And_Get_Next_Pointer_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Viewport_Composition_Layer_Extension_Properties /= null then
+            Registry.Add_Virtual (Class, "_get_viewport_composition_layer_extension_properties",
+              Get_Viewport_Composition_Layer_Extension_Properties_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Viewport_Composition_Layer_Extension_Property_Defaults /= null then
+            Registry.Add_Virtual (Class, "_get_viewport_composition_layer_extension_property_defaults",
+              Get_Viewport_Composition_Layer_Extension_Property_Defaults_Thunk'Unrestricted_Access);
+         end if;
+         if On_Viewport_Composition_Layer_Destroyed /= null then
+            Registry.Add_Virtual (Class, "_on_viewport_composition_layer_destroyed",
+              On_Viewport_Composition_Layer_Destroyed_Thunk'Unrestricted_Access);
+         end if;
+         if Set_Android_Surface_Swapchain_Create_Info_And_Get_Next_Pointer /= null then
+            Registry.Add_Virtual (Class, "_set_android_surface_swapchain_create_info_and_get_next_pointer",
+              Set_Android_Surface_Swapchain_Create_Info_And_Get_Next_Pointer_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Camera_Projections /= null then
+            Registry.Add_Virtual (Class, "_get_camera_projections", Get_Camera_Projections_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Camera_Offsets /= null then
+            Registry.Add_Virtual (Class, "_get_camera_offsets", Get_Camera_Offsets_Thunk'Unrestricted_Access);
+         end if;
+         Registry.Register (Class);
+      end Register;
+
+      function Get (Item : Godot.Wrapper'Class) return access Extended is
+        (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
+
+   end Extension;
+
+   procedure Register is
+   begin
+      Runtime.Register_Class ("OpenXRSpatialEntityExtension",
+        Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension'Tag, Make'Access);
+   end Register;
+
+begin
+   Register;
+end Godot.OpenXRSpatialEntityExtension;

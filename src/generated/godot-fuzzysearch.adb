@@ -1,0 +1,252 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.FuzzySearchMatch;
+with Godot.Runtime;
+with Interfaces;
+with System;
+with Ada.Unchecked_Deallocation;
+with System.Address_To_Access_Conversions;
+with Godot.Registry;
+
+package body Godot.FuzzySearch is
+
+   pragma Warnings (Off, "use clause for type*");
+   use type Interfaces.Integer_64;
+   use type Interfaces.Unsigned_8;
+   pragma Warnings (On, "use clause for type*");
+
+   function Make (Handle : System.Address; Counted : Boolean) return Godot.Wrapper'Class is
+   begin
+      return Result : Godot.FuzzySearch.FuzzySearch do
+         Godot.Wrapper (Result).Handle := Handle;
+         Godot.Wrapper (Result).Counted := Counted;
+      end return;
+   end Make;
+
+   function Create return FuzzySearch'Class is
+   begin
+      return FuzzySearch'Class (Runtime.Construct_Object ("FuzzySearch", FuzzySearch'Tag, Counted => True));
+   end Create;
+
+   Set_Start_Offset_Bind : Runtime.Method_Cache;
+
+   procedure Set_Start_Offset (Self : Godot.FuzzySearch.FuzzySearch; Start_Offset : Integer) is
+      Start_Offset_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Start_Offset);
+   begin
+      Runtime.Call (Set_Start_Offset_Bind, "FuzzySearch", "set_start_offset", 1286410249, Godot.Handle (Self),
+         [Start_Offset_Argument'Address], System.Null_Address);
+   end Set_Start_Offset;
+
+   Get_Start_Offset_Bind : Runtime.Method_Cache;
+
+   function Get_Start_Offset (Self : Godot.FuzzySearch.FuzzySearch) return Integer is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Start_Offset_Bind, "FuzzySearch", "get_start_offset", 3905245786, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Integer (Result);
+   end Get_Start_Offset;
+
+   Set_Max_Results_Bind : Runtime.Method_Cache;
+
+   procedure Set_Max_Results (Self : Godot.FuzzySearch.FuzzySearch; Max_Results : Integer) is
+      Max_Results_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Max_Results);
+   begin
+      Runtime.Call (Set_Max_Results_Bind, "FuzzySearch", "set_max_results", 1286410249, Godot.Handle (Self),
+         [Max_Results_Argument'Address], System.Null_Address);
+   end Set_Max_Results;
+
+   Get_Max_Results_Bind : Runtime.Method_Cache;
+
+   function Get_Max_Results (Self : Godot.FuzzySearch.FuzzySearch) return Integer is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Max_Results_Bind, "FuzzySearch", "get_max_results", 3905245786, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Integer (Result);
+   end Get_Max_Results;
+
+   Set_Max_Misses_Bind : Runtime.Method_Cache;
+
+   procedure Set_Max_Misses (Self : Godot.FuzzySearch.FuzzySearch; Max_Misses : Integer) is
+      Max_Misses_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Max_Misses);
+   begin
+      Runtime.Call (Set_Max_Misses_Bind, "FuzzySearch", "set_max_misses", 1286410249, Godot.Handle (Self),
+         [Max_Misses_Argument'Address], System.Null_Address);
+   end Set_Max_Misses;
+
+   Get_Max_Misses_Bind : Runtime.Method_Cache;
+
+   function Get_Max_Misses (Self : Godot.FuzzySearch.FuzzySearch) return Integer is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Max_Misses_Bind, "FuzzySearch", "get_max_misses", 3905245786, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Integer (Result);
+   end Get_Max_Misses;
+
+   Set_Use_Exact_Tokens_Bind : Runtime.Method_Cache;
+
+   procedure Set_Use_Exact_Tokens (Self : Godot.FuzzySearch.FuzzySearch; Use_Exact_Tokens : Boolean) is
+      Use_Exact_Tokens_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Use_Exact_Tokens);
+   begin
+      Runtime.Call (Set_Use_Exact_Tokens_Bind, "FuzzySearch", "set_use_exact_tokens", 2586408642, Godot.Handle (Self),
+         [Use_Exact_Tokens_Argument'Address], System.Null_Address);
+   end Set_Use_Exact_Tokens;
+
+   Get_Use_Exact_Tokens_Bind : Runtime.Method_Cache;
+
+   function Get_Use_Exact_Tokens (Self : Godot.FuzzySearch.FuzzySearch) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Get_Use_Exact_Tokens_Bind, "FuzzySearch", "get_use_exact_tokens", 36873697, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Get_Use_Exact_Tokens;
+
+   Set_Case_Sensitive_Bind : Runtime.Method_Cache;
+
+   procedure Set_Case_Sensitive (Self : Godot.FuzzySearch.FuzzySearch; Case_Sensitive : Boolean) is
+      Case_Sensitive_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Case_Sensitive);
+   begin
+      Runtime.Call (Set_Case_Sensitive_Bind, "FuzzySearch", "set_case_sensitive", 2586408642, Godot.Handle (Self),
+         [Case_Sensitive_Argument'Address], System.Null_Address);
+   end Set_Case_Sensitive;
+
+   Get_Case_Sensitive_Bind : Runtime.Method_Cache;
+
+   function Get_Case_Sensitive (Self : Godot.FuzzySearch.FuzzySearch) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Get_Case_Sensitive_Bind, "FuzzySearch", "get_case_sensitive", 36873697, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Get_Case_Sensitive;
+
+   Set_Filter_Low_Scores_Bind : Runtime.Method_Cache;
+
+   procedure Set_Filter_Low_Scores (Self : Godot.FuzzySearch.FuzzySearch; Filter_Low_Scores : Boolean) is
+      Filter_Low_Scores_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Filter_Low_Scores);
+   begin
+      Runtime.Call (Set_Filter_Low_Scores_Bind, "FuzzySearch", "set_filter_low_scores", 2586408642,
+         Godot.Handle (Self), [Filter_Low_Scores_Argument'Address], System.Null_Address);
+   end Set_Filter_Low_Scores;
+
+   Get_Filter_Low_Scores_Bind : Runtime.Method_Cache;
+
+   function Get_Filter_Low_Scores (Self : Godot.FuzzySearch.FuzzySearch) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Get_Filter_Low_Scores_Bind, "FuzzySearch", "get_filter_low_scores", 36873697, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Get_Filter_Low_Scores;
+
+   Set_Filter_Factor_Bind : Runtime.Method_Cache;
+
+   procedure Set_Filter_Factor (Self : Godot.FuzzySearch.FuzzySearch; Filter_Factor : Float) is
+      Filter_Factor_Argument : aliased constant Long_Float := Long_Float (Filter_Factor);
+   begin
+      Runtime.Call (Set_Filter_Factor_Bind, "FuzzySearch", "set_filter_factor", 373806689, Godot.Handle (Self),
+         [Filter_Factor_Argument'Address], System.Null_Address);
+   end Set_Filter_Factor;
+
+   Get_Filter_Factor_Bind : Runtime.Method_Cache;
+
+   function Get_Filter_Factor (Self : Godot.FuzzySearch.FuzzySearch) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Filter_Factor_Bind, "FuzzySearch", "get_filter_factor", 1740695150, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Filter_Factor;
+
+   Set_Filter_Cutoff_Bind : Runtime.Method_Cache;
+
+   procedure Set_Filter_Cutoff (Self : Godot.FuzzySearch.FuzzySearch; Filter_Cutoff : Float) is
+      Filter_Cutoff_Argument : aliased constant Long_Float := Long_Float (Filter_Cutoff);
+   begin
+      Runtime.Call (Set_Filter_Cutoff_Bind, "FuzzySearch", "set_filter_cutoff", 373806689, Godot.Handle (Self),
+         [Filter_Cutoff_Argument'Address], System.Null_Address);
+   end Set_Filter_Cutoff;
+
+   Get_Filter_Cutoff_Bind : Runtime.Method_Cache;
+
+   function Get_Filter_Cutoff (Self : Godot.FuzzySearch.FuzzySearch) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Filter_Cutoff_Bind, "FuzzySearch", "get_filter_cutoff", 1740695150, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Filter_Cutoff;
+
+   Search_Bind : Runtime.Method_Cache;
+
+   function Search
+     (Self   : Godot.FuzzySearch.FuzzySearch;
+      Query  : Godot.GString;
+      Target : Godot.GString) return Godot.FuzzySearchMatch.FuzzySearchMatch'Class is
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Search_Bind, "FuzzySearch", "search", 1830672150, Godot.Handle (Self),
+         [Query.Value.Native'Address, Target.Value.Native'Address], Result'Address);
+      return Godot.FuzzySearchMatch.FuzzySearchMatch'Class (Runtime.Wrap (Result,
+         Godot.FuzzySearchMatch.FuzzySearchMatch'Tag, Counted => True, Owned => True));
+   end Search;
+
+   Search_All_Bind : Runtime.Method_Cache;
+
+   function Search_All
+     (Self    : Godot.FuzzySearch.FuzzySearch;
+      Query   : Godot.GString;
+      Targets : Godot.PackedStringArray) return Godot.GArray is
+      Result : aliased Godot.GArray;
+   begin
+      Runtime.Call (Search_All_Bind, "FuzzySearch", "search_all", 4033994781, Godot.Handle (Self),
+         [Query.Value.Native'Address, Targets.Value.Native'Address], Result.Value.Native'Address);
+      return Result;
+   end Search_All;
+
+   package body Extension is
+
+      package Conversions is new System.Address_To_Access_Conversions (Extended);
+      procedure Deallocate is new Ada.Unchecked_Deallocation (Extended, Conversions.Object_Pointer);
+
+      Class : Registry.Class_Access;
+
+      function New_Instance (Object : System.Address) return System.Address is
+         Instance : constant Conversions.Object_Pointer := new Extended;
+      begin
+         Godot.Wrapper (Instance.all).Handle := Object;
+         return Conversions.To_Address (Instance);
+      end New_Instance;
+
+      procedure Free_Instance (Instance : System.Address) is
+         Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
+      begin
+         Godot.Wrapper (Pointer.all).Handle := System.Null_Address;
+         Deallocate (Pointer);
+      end Free_Instance;
+
+
+      procedure Register is
+      begin
+         Class := Registry.New_Class (Name, "FuzzySearch", New_Instance'Unrestricted_Access,
+           Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         Registry.Register (Class);
+      end Register;
+
+      function Get (Item : Godot.Wrapper'Class) return access Extended is
+        (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
+
+   end Extension;
+
+   procedure Register is
+   begin
+      Runtime.Register_Class ("FuzzySearch", Godot.FuzzySearch.FuzzySearch'Tag, Make'Access);
+   end Register;
+
+begin
+   Register;
+end Godot.FuzzySearch;

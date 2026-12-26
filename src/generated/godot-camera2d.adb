@@ -1,0 +1,708 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.InputEvent;
+with Godot.Runtime;
+with Godot.Virtuals;
+with Interfaces;
+with System;
+with Ada.Unchecked_Deallocation;
+with System.Address_To_Access_Conversions;
+with Godot.Registry;
+with Godot.Virtuals.CanvasItem;
+with Godot.Virtuals.Node;
+
+package body Godot.Camera2D is
+
+   pragma Warnings (Off, "use clause for type*");
+   use type Interfaces.Integer_64;
+   use type Interfaces.Unsigned_8;
+   pragma Warnings (On, "use clause for type*");
+
+   function Make (Handle : System.Address; Counted : Boolean) return Godot.Wrapper'Class is
+   begin
+      return Result : Godot.Camera2D.Camera2D do
+         Godot.Wrapper (Result).Handle := Handle;
+         Godot.Wrapper (Result).Counted := Counted;
+      end return;
+   end Make;
+
+   function Create return Camera2D'Class is
+   begin
+      return Camera2D'Class (Runtime.Construct_Object ("Camera2D", Camera2D'Tag, Counted => False));
+   end Create;
+
+   Set_Offset_Bind : Runtime.Method_Cache;
+
+   procedure Set_Offset (Self : Godot.Camera2D.Camera2D; Offset : Godot.Vector2) is
+      Offset_Argument : aliased constant Godot.Vector2 := Offset;
+   begin
+      Runtime.Call (Set_Offset_Bind, "Camera2D", "set_offset", 743155724, Godot.Handle (Self),
+         [Offset_Argument'Address], System.Null_Address);
+   end Set_Offset;
+
+   Get_Offset_Bind : Runtime.Method_Cache;
+
+   function Get_Offset (Self : Godot.Camera2D.Camera2D) return Godot.Vector2 is
+      Result : aliased Godot.Vector2;
+   begin
+      Runtime.Call (Get_Offset_Bind, "Camera2D", "get_offset", 3341600327, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
+         Result'Address);
+      return Result;
+   end Get_Offset;
+
+   Set_Anchor_Mode_Bind : Runtime.Method_Cache;
+
+   procedure Set_Anchor_Mode (Self : Godot.Camera2D.Camera2D; Anchor_Mode : Godot.Camera2D.AnchorMode) is
+      Anchor_Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.Camera2D.AnchorMode'Enum_Rep (Anchor_Mode);
+   begin
+      Runtime.Call (Set_Anchor_Mode_Bind, "Camera2D", "set_anchor_mode", 2050398218, Godot.Handle (Self),
+         [Anchor_Mode_Argument'Address], System.Null_Address);
+   end Set_Anchor_Mode;
+
+   Get_Anchor_Mode_Bind : Runtime.Method_Cache;
+
+   function Get_Anchor_Mode (Self : Godot.Camera2D.Camera2D) return Godot.Camera2D.AnchorMode is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Anchor_Mode_Bind, "Camera2D", "get_anchor_mode", 155978067, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Camera2D.AnchorMode'Enum_Val (Result);
+   end Get_Anchor_Mode;
+
+   Set_Ignore_Rotation_Bind : Runtime.Method_Cache;
+
+   procedure Set_Ignore_Rotation (Self : Godot.Camera2D.Camera2D; Ignore : Boolean) is
+      Ignore_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Ignore);
+   begin
+      Runtime.Call (Set_Ignore_Rotation_Bind, "Camera2D", "set_ignore_rotation", 2586408642, Godot.Handle (Self),
+         [Ignore_Argument'Address], System.Null_Address);
+   end Set_Ignore_Rotation;
+
+   Is_Ignoring_Rotation_Bind : Runtime.Method_Cache;
+
+   function Is_Ignoring_Rotation (Self : Godot.Camera2D.Camera2D) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Ignoring_Rotation_Bind, "Camera2D", "is_ignoring_rotation", 36873697, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Is_Ignoring_Rotation;
+
+   Set_Process_Callback_Bind : Runtime.Method_Cache;
+
+   procedure Set_Process_Callback (Self : Godot.Camera2D.Camera2D; Mode : Godot.Camera2D.Camera2DProcessCallback) is
+      Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.Camera2D.Camera2DProcessCallback'Enum_Rep (Mode);
+   begin
+      Runtime.Call (Set_Process_Callback_Bind, "Camera2D", "set_process_callback", 4201947462, Godot.Handle (Self),
+         [Mode_Argument'Address], System.Null_Address);
+   end Set_Process_Callback;
+
+   Get_Process_Callback_Bind : Runtime.Method_Cache;
+
+   function Get_Process_Callback (Self : Godot.Camera2D.Camera2D) return Godot.Camera2D.Camera2DProcessCallback is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Process_Callback_Bind, "Camera2D", "get_process_callback", 2325344499, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Camera2D.Camera2DProcessCallback'Enum_Val (Result);
+   end Get_Process_Callback;
+
+   Set_Enabled_Bind : Runtime.Method_Cache;
+
+   procedure Set_Enabled (Self : Godot.Camera2D.Camera2D; Enabled : Boolean) is
+      Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
+   begin
+      Runtime.Call (Set_Enabled_Bind, "Camera2D", "set_enabled", 2586408642, Godot.Handle (Self),
+         [Enabled_Argument'Address], System.Null_Address);
+   end Set_Enabled;
+
+   Is_Enabled_Bind : Runtime.Method_Cache;
+
+   function Is_Enabled (Self : Godot.Camera2D.Camera2D) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Enabled_Bind, "Camera2D", "is_enabled", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
+         Result'Address);
+      return Result /= 0;
+   end Is_Enabled;
+
+   Make_Current_Bind : Runtime.Method_Cache;
+
+   procedure Make_Current (Self : Godot.Camera2D.Camera2D) is
+   begin
+      Runtime.Call (Make_Current_Bind, "Camera2D", "make_current", 3218959716, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
+   end Make_Current;
+
+   Is_Current_Bind : Runtime.Method_Cache;
+
+   function Is_Current (Self : Godot.Camera2D.Camera2D) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Current_Bind, "Camera2D", "is_current", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
+         Result'Address);
+      return Result /= 0;
+   end Is_Current;
+
+   Set_Limit_Enabled_Bind : Runtime.Method_Cache;
+
+   procedure Set_Limit_Enabled (Self : Godot.Camera2D.Camera2D; Limit_Enabled : Boolean) is
+      Limit_Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Limit_Enabled);
+   begin
+      Runtime.Call (Set_Limit_Enabled_Bind, "Camera2D", "set_limit_enabled", 2586408642, Godot.Handle (Self),
+         [Limit_Enabled_Argument'Address], System.Null_Address);
+   end Set_Limit_Enabled;
+
+   Is_Limit_Enabled_Bind : Runtime.Method_Cache;
+
+   function Is_Limit_Enabled (Self : Godot.Camera2D.Camera2D) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Limit_Enabled_Bind, "Camera2D", "is_limit_enabled", 36873697, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Is_Limit_Enabled;
+
+   Set_Limit_Bind : Runtime.Method_Cache;
+
+   procedure Set_Limit
+     (Self   : Godot.Camera2D.Camera2D;
+      Margin : Godot.Global_Scope.Side;
+      Limit  : Integer) is
+      Margin_Argument : aliased constant Interfaces.Integer_64 := Godot.Global_Scope.Side'Enum_Rep (Margin);
+      Limit_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Limit);
+   begin
+      Runtime.Call (Set_Limit_Bind, "Camera2D", "set_limit", 437707142, Godot.Handle (Self), [Margin_Argument'Address,
+         Limit_Argument'Address], System.Null_Address);
+   end Set_Limit;
+
+   Get_Limit_Bind : Runtime.Method_Cache;
+
+   function Get_Limit (Self : Godot.Camera2D.Camera2D; Margin : Godot.Global_Scope.Side) return Integer is
+      Margin_Argument : aliased constant Interfaces.Integer_64 := Godot.Global_Scope.Side'Enum_Rep (Margin);
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Limit_Bind, "Camera2D", "get_limit", 1983885014, Godot.Handle (Self),
+         [Margin_Argument'Address], Result'Address);
+      return Integer (Result);
+   end Get_Limit;
+
+   Set_Limit_Smoothing_Enabled_Bind : Runtime.Method_Cache;
+
+   procedure Set_Limit_Smoothing_Enabled (Self : Godot.Camera2D.Camera2D; Limit_Smoothing_Enabled : Boolean) is
+      Limit_Smoothing_Enabled_Argument : aliased constant Interfaces.Unsigned_8 :=
+        Boolean'Pos (Limit_Smoothing_Enabled);
+   begin
+      Runtime.Call (Set_Limit_Smoothing_Enabled_Bind, "Camera2D", "set_limit_smoothing_enabled", 2586408642,
+         Godot.Handle (Self), [Limit_Smoothing_Enabled_Argument'Address], System.Null_Address);
+   end Set_Limit_Smoothing_Enabled;
+
+   Is_Limit_Smoothing_Enabled_Bind : Runtime.Method_Cache;
+
+   function Is_Limit_Smoothing_Enabled (Self : Godot.Camera2D.Camera2D) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Limit_Smoothing_Enabled_Bind, "Camera2D", "is_limit_smoothing_enabled", 36873697,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Is_Limit_Smoothing_Enabled;
+
+   Set_Drag_Vertical_Enabled_Bind : Runtime.Method_Cache;
+
+   procedure Set_Drag_Vertical_Enabled (Self : Godot.Camera2D.Camera2D; Enabled : Boolean) is
+      Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
+   begin
+      Runtime.Call (Set_Drag_Vertical_Enabled_Bind, "Camera2D", "set_drag_vertical_enabled", 2586408642,
+         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+   end Set_Drag_Vertical_Enabled;
+
+   Is_Drag_Vertical_Enabled_Bind : Runtime.Method_Cache;
+
+   function Is_Drag_Vertical_Enabled (Self : Godot.Camera2D.Camera2D) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Drag_Vertical_Enabled_Bind, "Camera2D", "is_drag_vertical_enabled", 36873697,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Is_Drag_Vertical_Enabled;
+
+   Set_Drag_Horizontal_Enabled_Bind : Runtime.Method_Cache;
+
+   procedure Set_Drag_Horizontal_Enabled (Self : Godot.Camera2D.Camera2D; Enabled : Boolean) is
+      Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
+   begin
+      Runtime.Call (Set_Drag_Horizontal_Enabled_Bind, "Camera2D", "set_drag_horizontal_enabled", 2586408642,
+         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+   end Set_Drag_Horizontal_Enabled;
+
+   Is_Drag_Horizontal_Enabled_Bind : Runtime.Method_Cache;
+
+   function Is_Drag_Horizontal_Enabled (Self : Godot.Camera2D.Camera2D) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Drag_Horizontal_Enabled_Bind, "Camera2D", "is_drag_horizontal_enabled", 36873697,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Is_Drag_Horizontal_Enabled;
+
+   Set_Drag_Vertical_Offset_Bind : Runtime.Method_Cache;
+
+   procedure Set_Drag_Vertical_Offset (Self : Godot.Camera2D.Camera2D; Offset : Float) is
+      Offset_Argument : aliased constant Long_Float := Long_Float (Offset);
+   begin
+      Runtime.Call (Set_Drag_Vertical_Offset_Bind, "Camera2D", "set_drag_vertical_offset", 373806689,
+         Godot.Handle (Self), [Offset_Argument'Address], System.Null_Address);
+   end Set_Drag_Vertical_Offset;
+
+   Get_Drag_Vertical_Offset_Bind : Runtime.Method_Cache;
+
+   function Get_Drag_Vertical_Offset (Self : Godot.Camera2D.Camera2D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Drag_Vertical_Offset_Bind, "Camera2D", "get_drag_vertical_offset", 1740695150,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Drag_Vertical_Offset;
+
+   Set_Drag_Horizontal_Offset_Bind : Runtime.Method_Cache;
+
+   procedure Set_Drag_Horizontal_Offset (Self : Godot.Camera2D.Camera2D; Offset : Float) is
+      Offset_Argument : aliased constant Long_Float := Long_Float (Offset);
+   begin
+      Runtime.Call (Set_Drag_Horizontal_Offset_Bind, "Camera2D", "set_drag_horizontal_offset", 373806689,
+         Godot.Handle (Self), [Offset_Argument'Address], System.Null_Address);
+   end Set_Drag_Horizontal_Offset;
+
+   Get_Drag_Horizontal_Offset_Bind : Runtime.Method_Cache;
+
+   function Get_Drag_Horizontal_Offset (Self : Godot.Camera2D.Camera2D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Drag_Horizontal_Offset_Bind, "Camera2D", "get_drag_horizontal_offset", 1740695150,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Drag_Horizontal_Offset;
+
+   Set_Drag_Margin_Bind : Runtime.Method_Cache;
+
+   procedure Set_Drag_Margin
+     (Self        : Godot.Camera2D.Camera2D;
+      Margin      : Godot.Global_Scope.Side;
+      Drag_Margin : Float) is
+      Margin_Argument : aliased constant Interfaces.Integer_64 := Godot.Global_Scope.Side'Enum_Rep (Margin);
+      Drag_Margin_Argument : aliased constant Long_Float := Long_Float (Drag_Margin);
+   begin
+      Runtime.Call (Set_Drag_Margin_Bind, "Camera2D", "set_drag_margin", 4290182280, Godot.Handle (Self),
+         [Margin_Argument'Address, Drag_Margin_Argument'Address], System.Null_Address);
+   end Set_Drag_Margin;
+
+   Get_Drag_Margin_Bind : Runtime.Method_Cache;
+
+   function Get_Drag_Margin (Self : Godot.Camera2D.Camera2D; Margin : Godot.Global_Scope.Side) return Float is
+      Margin_Argument : aliased constant Interfaces.Integer_64 := Godot.Global_Scope.Side'Enum_Rep (Margin);
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Drag_Margin_Bind, "Camera2D", "get_drag_margin", 2869120046, Godot.Handle (Self),
+         [Margin_Argument'Address], Result'Address);
+      return Float (Result);
+   end Get_Drag_Margin;
+
+   Get_Target_Position_Bind : Runtime.Method_Cache;
+
+   function Get_Target_Position (Self : Godot.Camera2D.Camera2D) return Godot.Vector2 is
+      Result : aliased Godot.Vector2;
+   begin
+      Runtime.Call (Get_Target_Position_Bind, "Camera2D", "get_target_position", 3341600327, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result;
+   end Get_Target_Position;
+
+   Get_Screen_Center_Position_Bind : Runtime.Method_Cache;
+
+   function Get_Screen_Center_Position (Self : Godot.Camera2D.Camera2D) return Godot.Vector2 is
+      Result : aliased Godot.Vector2;
+   begin
+      Runtime.Call (Get_Screen_Center_Position_Bind, "Camera2D", "get_screen_center_position", 3341600327,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Result;
+   end Get_Screen_Center_Position;
+
+   Get_Screen_Rotation_Bind : Runtime.Method_Cache;
+
+   function Get_Screen_Rotation (Self : Godot.Camera2D.Camera2D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Screen_Rotation_Bind, "Camera2D", "get_screen_rotation", 1740695150, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Screen_Rotation;
+
+   Set_Zoom_Bind : Runtime.Method_Cache;
+
+   procedure Set_Zoom (Self : Godot.Camera2D.Camera2D; Zoom : Godot.Vector2) is
+      Zoom_Argument : aliased constant Godot.Vector2 := Zoom;
+   begin
+      Runtime.Call (Set_Zoom_Bind, "Camera2D", "set_zoom", 743155724, Godot.Handle (Self), [Zoom_Argument'Address],
+         System.Null_Address);
+   end Set_Zoom;
+
+   Get_Zoom_Bind : Runtime.Method_Cache;
+
+   function Get_Zoom (Self : Godot.Camera2D.Camera2D) return Godot.Vector2 is
+      Result : aliased Godot.Vector2;
+   begin
+      Runtime.Call (Get_Zoom_Bind, "Camera2D", "get_zoom", 3341600327, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
+         Result'Address);
+      return Result;
+   end Get_Zoom;
+
+   Set_Custom_Viewport_Bind : Runtime.Method_Cache;
+
+   procedure Set_Custom_Viewport (Self : Godot.Camera2D.Camera2D; Viewport : Godot.Node.Node'Class) is
+      Viewport_Argument : aliased constant System.Address := Godot.Handle (Viewport);
+   begin
+      Runtime.Call (Set_Custom_Viewport_Bind, "Camera2D", "set_custom_viewport", 1078189570, Godot.Handle (Self),
+         [Viewport_Argument'Address], System.Null_Address);
+   end Set_Custom_Viewport;
+
+   Get_Custom_Viewport_Bind : Runtime.Method_Cache;
+
+   function Get_Custom_Viewport (Self : Godot.Camera2D.Camera2D) return Godot.Node.Node'Class is
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Get_Custom_Viewport_Bind, "Camera2D", "get_custom_viewport", 3160264692, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Node.Node'Class (Runtime.Wrap (Result, Godot.Node.Node'Tag, Counted => False, Owned => True));
+   end Get_Custom_Viewport;
+
+   Set_Position_Smoothing_Speed_Bind : Runtime.Method_Cache;
+
+   procedure Set_Position_Smoothing_Speed (Self : Godot.Camera2D.Camera2D; Position_Smoothing_Speed : Float) is
+      Position_Smoothing_Speed_Argument : aliased constant Long_Float := Long_Float (Position_Smoothing_Speed);
+   begin
+      Runtime.Call (Set_Position_Smoothing_Speed_Bind, "Camera2D", "set_position_smoothing_speed", 373806689,
+         Godot.Handle (Self), [Position_Smoothing_Speed_Argument'Address], System.Null_Address);
+   end Set_Position_Smoothing_Speed;
+
+   Get_Position_Smoothing_Speed_Bind : Runtime.Method_Cache;
+
+   function Get_Position_Smoothing_Speed (Self : Godot.Camera2D.Camera2D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Position_Smoothing_Speed_Bind, "Camera2D", "get_position_smoothing_speed", 1740695150,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Position_Smoothing_Speed;
+
+   Set_Position_Smoothing_Enabled_Bind : Runtime.Method_Cache;
+
+   procedure Set_Position_Smoothing_Enabled (Self : Godot.Camera2D.Camera2D; Enabled : Boolean) is
+      Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
+   begin
+      Runtime.Call (Set_Position_Smoothing_Enabled_Bind, "Camera2D", "set_position_smoothing_enabled", 2586408642,
+         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+   end Set_Position_Smoothing_Enabled;
+
+   Is_Position_Smoothing_Enabled_Bind : Runtime.Method_Cache;
+
+   function Is_Position_Smoothing_Enabled (Self : Godot.Camera2D.Camera2D) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Position_Smoothing_Enabled_Bind, "Camera2D", "is_position_smoothing_enabled", 36873697,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Is_Position_Smoothing_Enabled;
+
+   Set_Rotation_Smoothing_Enabled_Bind : Runtime.Method_Cache;
+
+   procedure Set_Rotation_Smoothing_Enabled (Self : Godot.Camera2D.Camera2D; Enabled : Boolean) is
+      Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
+   begin
+      Runtime.Call (Set_Rotation_Smoothing_Enabled_Bind, "Camera2D", "set_rotation_smoothing_enabled", 2586408642,
+         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+   end Set_Rotation_Smoothing_Enabled;
+
+   Is_Rotation_Smoothing_Enabled_Bind : Runtime.Method_Cache;
+
+   function Is_Rotation_Smoothing_Enabled (Self : Godot.Camera2D.Camera2D) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Rotation_Smoothing_Enabled_Bind, "Camera2D", "is_rotation_smoothing_enabled", 36873697,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Is_Rotation_Smoothing_Enabled;
+
+   Set_Rotation_Smoothing_Speed_Bind : Runtime.Method_Cache;
+
+   procedure Set_Rotation_Smoothing_Speed (Self : Godot.Camera2D.Camera2D; Speed : Float) is
+      Speed_Argument : aliased constant Long_Float := Long_Float (Speed);
+   begin
+      Runtime.Call (Set_Rotation_Smoothing_Speed_Bind, "Camera2D", "set_rotation_smoothing_speed", 373806689,
+         Godot.Handle (Self), [Speed_Argument'Address], System.Null_Address);
+   end Set_Rotation_Smoothing_Speed;
+
+   Get_Rotation_Smoothing_Speed_Bind : Runtime.Method_Cache;
+
+   function Get_Rotation_Smoothing_Speed (Self : Godot.Camera2D.Camera2D) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Rotation_Smoothing_Speed_Bind, "Camera2D", "get_rotation_smoothing_speed", 1740695150,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Rotation_Smoothing_Speed;
+
+   Force_Update_Scroll_Bind : Runtime.Method_Cache;
+
+   procedure Force_Update_Scroll (Self : Godot.Camera2D.Camera2D) is
+   begin
+      Runtime.Call (Force_Update_Scroll_Bind, "Camera2D", "force_update_scroll", 3218959716, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
+   end Force_Update_Scroll;
+
+   Reset_Smoothing_Bind : Runtime.Method_Cache;
+
+   procedure Reset_Smoothing (Self : Godot.Camera2D.Camera2D) is
+   begin
+      Runtime.Call (Reset_Smoothing_Bind, "Camera2D", "reset_smoothing", 3218959716, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
+   end Reset_Smoothing;
+
+   Align_Bind : Runtime.Method_Cache;
+
+   procedure Align (Self : Godot.Camera2D.Camera2D) is
+   begin
+      Runtime.Call (Align_Bind, "Camera2D", "align", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
+         System.Null_Address);
+   end Align;
+
+   Set_Screen_Drawing_Enabled_Bind : Runtime.Method_Cache;
+
+   procedure Set_Screen_Drawing_Enabled (Self : Godot.Camera2D.Camera2D; Screen_Drawing_Enabled : Boolean) is
+      Screen_Drawing_Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Screen_Drawing_Enabled);
+   begin
+      Runtime.Call (Set_Screen_Drawing_Enabled_Bind, "Camera2D", "set_screen_drawing_enabled", 2586408642,
+         Godot.Handle (Self), [Screen_Drawing_Enabled_Argument'Address], System.Null_Address);
+   end Set_Screen_Drawing_Enabled;
+
+   Is_Screen_Drawing_Enabled_Bind : Runtime.Method_Cache;
+
+   function Is_Screen_Drawing_Enabled (Self : Godot.Camera2D.Camera2D) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Screen_Drawing_Enabled_Bind, "Camera2D", "is_screen_drawing_enabled", 36873697,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Is_Screen_Drawing_Enabled;
+
+   Set_Limit_Drawing_Enabled_Bind : Runtime.Method_Cache;
+
+   procedure Set_Limit_Drawing_Enabled (Self : Godot.Camera2D.Camera2D; Limit_Drawing_Enabled : Boolean) is
+      Limit_Drawing_Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Limit_Drawing_Enabled);
+   begin
+      Runtime.Call (Set_Limit_Drawing_Enabled_Bind, "Camera2D", "set_limit_drawing_enabled", 2586408642,
+         Godot.Handle (Self), [Limit_Drawing_Enabled_Argument'Address], System.Null_Address);
+   end Set_Limit_Drawing_Enabled;
+
+   Is_Limit_Drawing_Enabled_Bind : Runtime.Method_Cache;
+
+   function Is_Limit_Drawing_Enabled (Self : Godot.Camera2D.Camera2D) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Limit_Drawing_Enabled_Bind, "Camera2D", "is_limit_drawing_enabled", 36873697,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Is_Limit_Drawing_Enabled;
+
+   Set_Margin_Drawing_Enabled_Bind : Runtime.Method_Cache;
+
+   procedure Set_Margin_Drawing_Enabled (Self : Godot.Camera2D.Camera2D; Margin_Drawing_Enabled : Boolean) is
+      Margin_Drawing_Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Margin_Drawing_Enabled);
+   begin
+      Runtime.Call (Set_Margin_Drawing_Enabled_Bind, "Camera2D", "set_margin_drawing_enabled", 2586408642,
+         Godot.Handle (Self), [Margin_Drawing_Enabled_Argument'Address], System.Null_Address);
+   end Set_Margin_Drawing_Enabled;
+
+   Is_Margin_Drawing_Enabled_Bind : Runtime.Method_Cache;
+
+   function Is_Margin_Drawing_Enabled (Self : Godot.Camera2D.Camera2D) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Margin_Drawing_Enabled_Bind, "Camera2D", "is_margin_drawing_enabled", 36873697,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Is_Margin_Drawing_Enabled;
+
+   package body Extension is
+
+      package Conversions is new System.Address_To_Access_Conversions (Extended);
+      procedure Deallocate is new Ada.Unchecked_Deallocation (Extended, Conversions.Object_Pointer);
+
+      Class : Registry.Class_Access;
+
+      function New_Instance (Object : System.Address) return System.Address is
+         Instance : constant Conversions.Object_Pointer := new Extended;
+      begin
+         Godot.Wrapper (Instance.all).Handle := Object;
+         return Conversions.To_Address (Instance);
+      end New_Instance;
+
+      procedure Free_Instance (Instance : System.Address) is
+         Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
+      begin
+         Godot.Wrapper (Pointer.all).Handle := System.Null_Address;
+         Deallocate (Pointer);
+      end Free_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Draw_Callback :
+        access procedure
+          (Self : in out Extended) := Draw;
+      procedure Draw_Thunk
+        is new Godot.Virtuals.CanvasItem.Draw
+          (Extended, Draw_Callback);
+      Process_Callback :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := Process;
+      procedure Process_Thunk
+        is new Godot.Virtuals.Node.Process
+          (Extended, Process_Callback);
+      Physics_Process_Callback :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := Physics_Process;
+      procedure Physics_Process_Thunk
+        is new Godot.Virtuals.Node.Physics_Process
+          (Extended, Physics_Process_Callback);
+      Enter_Tree_Callback :
+        access procedure
+          (Self : in out Extended) := Enter_Tree;
+      procedure Enter_Tree_Thunk
+        is new Godot.Virtuals.Node.Enter_Tree
+          (Extended, Enter_Tree_Callback);
+      Exit_Tree_Callback :
+        access procedure
+          (Self : in out Extended) := Exit_Tree;
+      procedure Exit_Tree_Thunk
+        is new Godot.Virtuals.Node.Exit_Tree
+          (Extended, Exit_Tree_Callback);
+      Ready_Callback :
+        access procedure
+          (Self : in out Extended) := Ready;
+      procedure Ready_Thunk
+        is new Godot.Virtuals.Node.Ready
+          (Extended, Ready_Callback);
+      Get_Configuration_Warnings_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := Get_Configuration_Warnings;
+      procedure Get_Configuration_Warnings_Thunk
+        is new Godot.Virtuals.Node.Get_Configuration_Warnings
+          (Extended, Get_Configuration_Warnings_Callback);
+      Get_Accessibility_Configuration_Warnings_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := Get_Accessibility_Configuration_Warnings;
+      procedure Get_Accessibility_Configuration_Warnings_Thunk
+        is new Godot.Virtuals.Node.Get_Accessibility_Configuration_Warnings
+          (Extended, Get_Accessibility_Configuration_Warnings_Callback);
+      Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Input;
+      procedure Input_Thunk
+        is new Godot.Virtuals.Node.Input
+          (Extended, Input_Callback);
+      Shortcut_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Shortcut_Input;
+      procedure Shortcut_Input_Thunk
+        is new Godot.Virtuals.Node.Shortcut_Input
+          (Extended, Shortcut_Input_Callback);
+      Unhandled_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Unhandled_Input;
+      procedure Unhandled_Input_Thunk
+        is new Godot.Virtuals.Node.Unhandled_Input
+          (Extended, Unhandled_Input_Callback);
+      Unhandled_Key_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Unhandled_Key_Input;
+      procedure Unhandled_Key_Input_Thunk
+        is new Godot.Virtuals.Node.Unhandled_Key_Input
+          (Extended, Unhandled_Key_Input_Callback);
+      Get_Focused_Accessibility_Element_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.RID := Get_Focused_Accessibility_Element;
+      procedure Get_Focused_Accessibility_Element_Thunk
+        is new Godot.Virtuals.Node.Get_Focused_Accessibility_Element
+          (Extended, Get_Focused_Accessibility_Element_Callback);
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Register is
+      begin
+         Class := Registry.New_Class (Name, "Camera2D", New_Instance'Unrestricted_Access,
+           Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Draw /= null then
+            Registry.Add_Virtual (Class, "_draw", Draw_Thunk'Unrestricted_Access);
+         end if;
+         if Process /= null then
+            Registry.Add_Virtual (Class, "_process", Process_Thunk'Unrestricted_Access);
+         end if;
+         if Physics_Process /= null then
+            Registry.Add_Virtual (Class, "_physics_process", Physics_Process_Thunk'Unrestricted_Access);
+         end if;
+         if Enter_Tree /= null then
+            Registry.Add_Virtual (Class, "_enter_tree", Enter_Tree_Thunk'Unrestricted_Access);
+         end if;
+         if Exit_Tree /= null then
+            Registry.Add_Virtual (Class, "_exit_tree", Exit_Tree_Thunk'Unrestricted_Access);
+         end if;
+         if Ready /= null then
+            Registry.Add_Virtual (Class, "_ready", Ready_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Configuration_Warnings /= null then
+            Registry.Add_Virtual (Class, "_get_configuration_warnings",
+              Get_Configuration_Warnings_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Accessibility_Configuration_Warnings /= null then
+            Registry.Add_Virtual (Class, "_get_accessibility_configuration_warnings",
+              Get_Accessibility_Configuration_Warnings_Thunk'Unrestricted_Access);
+         end if;
+         if Input /= null then
+            Registry.Add_Virtual (Class, "_input", Input_Thunk'Unrestricted_Access);
+         end if;
+         if Shortcut_Input /= null then
+            Registry.Add_Virtual (Class, "_shortcut_input", Shortcut_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Unhandled_Input /= null then
+            Registry.Add_Virtual (Class, "_unhandled_input", Unhandled_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Unhandled_Key_Input /= null then
+            Registry.Add_Virtual (Class, "_unhandled_key_input", Unhandled_Key_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Focused_Accessibility_Element /= null then
+            Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
+              Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
+         end if;
+         Registry.Register (Class);
+      end Register;
+
+      function Get (Item : Godot.Wrapper'Class) return access Extended is
+        (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
+
+   end Extension;
+
+   procedure Register is
+   begin
+      Runtime.Register_Class ("Camera2D", Godot.Camera2D.Camera2D'Tag, Make'Access);
+   end Register;
+
+begin
+   Register;
+end Godot.Camera2D;

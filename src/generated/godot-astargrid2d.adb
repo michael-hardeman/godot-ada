@@ -1,0 +1,463 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.Runtime;
+with Godot.Virtuals;
+with Interfaces;
+with System;
+with Ada.Unchecked_Deallocation;
+with System.Address_To_Access_Conversions;
+with Godot.Registry;
+with Godot.Virtuals.AStarGrid2D;
+
+package body Godot.AStarGrid2D is
+
+   pragma Warnings (Off, "use clause for type*");
+   use type Interfaces.Integer_64;
+   use type Interfaces.Unsigned_8;
+   pragma Warnings (On, "use clause for type*");
+
+   function Make (Handle : System.Address; Counted : Boolean) return Godot.Wrapper'Class is
+   begin
+      return Result : Godot.AStarGrid2D.AStarGrid2D do
+         Godot.Wrapper (Result).Handle := Handle;
+         Godot.Wrapper (Result).Counted := Counted;
+      end return;
+   end Make;
+
+   function Create return AStarGrid2D'Class is
+   begin
+      return AStarGrid2D'Class (Runtime.Construct_Object ("AStarGrid2D", AStarGrid2D'Tag, Counted => True));
+   end Create;
+
+   Set_Region_Bind : Runtime.Method_Cache;
+
+   procedure Set_Region (Self : Godot.AStarGrid2D.AStarGrid2D; Region : Godot.Rect2i) is
+      Region_Argument : aliased constant Godot.Rect2i := Region;
+   begin
+      Runtime.Call (Set_Region_Bind, "AStarGrid2D", "set_region", 1763793166, Godot.Handle (Self),
+         [Region_Argument'Address], System.Null_Address);
+   end Set_Region;
+
+   Get_Region_Bind : Runtime.Method_Cache;
+
+   function Get_Region (Self : Godot.AStarGrid2D.AStarGrid2D) return Godot.Rect2i is
+      Result : aliased Godot.Rect2i;
+   begin
+      Runtime.Call (Get_Region_Bind, "AStarGrid2D", "get_region", 410525958, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result;
+   end Get_Region;
+
+   Set_Size_Bind : Runtime.Method_Cache;
+
+   procedure Set_Size (Self : Godot.AStarGrid2D.AStarGrid2D; Size : Godot.Vector2i) is
+      Size_Argument : aliased constant Godot.Vector2i := Size;
+   begin
+      Runtime.Call (Set_Size_Bind, "AStarGrid2D", "set_size", 1130785943, Godot.Handle (Self),
+         [Size_Argument'Address], System.Null_Address);
+   end Set_Size;
+
+   Get_Size_Bind : Runtime.Method_Cache;
+
+   function Get_Size (Self : Godot.AStarGrid2D.AStarGrid2D) return Godot.Vector2i is
+      Result : aliased Godot.Vector2i;
+   begin
+      Runtime.Call (Get_Size_Bind, "AStarGrid2D", "get_size", 3690982128, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
+         Result'Address);
+      return Result;
+   end Get_Size;
+
+   Set_Offset_Bind : Runtime.Method_Cache;
+
+   procedure Set_Offset (Self : Godot.AStarGrid2D.AStarGrid2D; Offset : Godot.Vector2) is
+      Offset_Argument : aliased constant Godot.Vector2 := Offset;
+   begin
+      Runtime.Call (Set_Offset_Bind, "AStarGrid2D", "set_offset", 743155724, Godot.Handle (Self),
+         [Offset_Argument'Address], System.Null_Address);
+   end Set_Offset;
+
+   Get_Offset_Bind : Runtime.Method_Cache;
+
+   function Get_Offset (Self : Godot.AStarGrid2D.AStarGrid2D) return Godot.Vector2 is
+      Result : aliased Godot.Vector2;
+   begin
+      Runtime.Call (Get_Offset_Bind, "AStarGrid2D", "get_offset", 3341600327, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result;
+   end Get_Offset;
+
+   Set_Cell_Size_Bind : Runtime.Method_Cache;
+
+   procedure Set_Cell_Size (Self : Godot.AStarGrid2D.AStarGrid2D; Cell_Size : Godot.Vector2) is
+      Cell_Size_Argument : aliased constant Godot.Vector2 := Cell_Size;
+   begin
+      Runtime.Call (Set_Cell_Size_Bind, "AStarGrid2D", "set_cell_size", 743155724, Godot.Handle (Self),
+         [Cell_Size_Argument'Address], System.Null_Address);
+   end Set_Cell_Size;
+
+   Get_Cell_Size_Bind : Runtime.Method_Cache;
+
+   function Get_Cell_Size (Self : Godot.AStarGrid2D.AStarGrid2D) return Godot.Vector2 is
+      Result : aliased Godot.Vector2;
+   begin
+      Runtime.Call (Get_Cell_Size_Bind, "AStarGrid2D", "get_cell_size", 3341600327, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result;
+   end Get_Cell_Size;
+
+   Set_Cell_Shape_Bind : Runtime.Method_Cache;
+
+   procedure Set_Cell_Shape (Self : Godot.AStarGrid2D.AStarGrid2D; Cell_Shape : Godot.AStarGrid2D.CellShape) is
+      Cell_Shape_Argument : aliased constant Interfaces.Integer_64 := Godot.AStarGrid2D.CellShape'Enum_Rep (Cell_Shape);
+   begin
+      Runtime.Call (Set_Cell_Shape_Bind, "AStarGrid2D", "set_cell_shape", 4130591146, Godot.Handle (Self),
+         [Cell_Shape_Argument'Address], System.Null_Address);
+   end Set_Cell_Shape;
+
+   Get_Cell_Shape_Bind : Runtime.Method_Cache;
+
+   function Get_Cell_Shape (Self : Godot.AStarGrid2D.AStarGrid2D) return Godot.AStarGrid2D.CellShape is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Cell_Shape_Bind, "AStarGrid2D", "get_cell_shape", 3293463634, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.AStarGrid2D.CellShape'Enum_Val (Result);
+   end Get_Cell_Shape;
+
+   Is_In_Bounds_Bind : Runtime.Method_Cache;
+
+   function Is_In_Bounds
+     (Self : Godot.AStarGrid2D.AStarGrid2D;
+      X    : Integer;
+      Y    : Integer) return Boolean is
+      X_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (X);
+      Y_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Y);
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_In_Bounds_Bind, "AStarGrid2D", "is_in_bounds", 2522259332, Godot.Handle (Self),
+         [X_Argument'Address, Y_Argument'Address], Result'Address);
+      return Result /= 0;
+   end Is_In_Bounds;
+
+   Is_In_Boundsv_Bind : Runtime.Method_Cache;
+
+   function Is_In_Boundsv (Self : Godot.AStarGrid2D.AStarGrid2D; Id : Godot.Vector2i) return Boolean is
+      Id_Argument : aliased constant Godot.Vector2i := Id;
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_In_Boundsv_Bind, "AStarGrid2D", "is_in_boundsv", 3900751641, Godot.Handle (Self),
+         [Id_Argument'Address], Result'Address);
+      return Result /= 0;
+   end Is_In_Boundsv;
+
+   Is_Dirty_Bind : Runtime.Method_Cache;
+
+   function Is_Dirty (Self : Godot.AStarGrid2D.AStarGrid2D) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Dirty_Bind, "AStarGrid2D", "is_dirty", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
+         Result'Address);
+      return Result /= 0;
+   end Is_Dirty;
+
+   Update_Bind : Runtime.Method_Cache;
+
+   procedure Update (Self : Godot.AStarGrid2D.AStarGrid2D) is
+   begin
+      Runtime.Call (Update_Bind, "AStarGrid2D", "update", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
+         System.Null_Address);
+   end Update;
+
+   Set_Jumping_Enabled_Bind : Runtime.Method_Cache;
+
+   procedure Set_Jumping_Enabled (Self : Godot.AStarGrid2D.AStarGrid2D; Enabled : Boolean) is
+      Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
+   begin
+      Runtime.Call (Set_Jumping_Enabled_Bind, "AStarGrid2D", "set_jumping_enabled", 2586408642, Godot.Handle (Self),
+         [Enabled_Argument'Address], System.Null_Address);
+   end Set_Jumping_Enabled;
+
+   Is_Jumping_Enabled_Bind : Runtime.Method_Cache;
+
+   function Is_Jumping_Enabled (Self : Godot.AStarGrid2D.AStarGrid2D) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Jumping_Enabled_Bind, "AStarGrid2D", "is_jumping_enabled", 36873697, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Is_Jumping_Enabled;
+
+   Set_Diagonal_Mode_Bind : Runtime.Method_Cache;
+
+   procedure Set_Diagonal_Mode (Self : Godot.AStarGrid2D.AStarGrid2D; Mode : Godot.AStarGrid2D.DiagonalMode) is
+      Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.AStarGrid2D.DiagonalMode'Enum_Rep (Mode);
+   begin
+      Runtime.Call (Set_Diagonal_Mode_Bind, "AStarGrid2D", "set_diagonal_mode", 1017829798, Godot.Handle (Self),
+         [Mode_Argument'Address], System.Null_Address);
+   end Set_Diagonal_Mode;
+
+   Get_Diagonal_Mode_Bind : Runtime.Method_Cache;
+
+   function Get_Diagonal_Mode (Self : Godot.AStarGrid2D.AStarGrid2D) return Godot.AStarGrid2D.DiagonalMode is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Diagonal_Mode_Bind, "AStarGrid2D", "get_diagonal_mode", 3129282674, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.AStarGrid2D.DiagonalMode'Enum_Val (Result);
+   end Get_Diagonal_Mode;
+
+   Set_Default_Compute_Heuristic_Bind : Runtime.Method_Cache;
+
+   procedure Set_Default_Compute_Heuristic
+     (Self            : Godot.AStarGrid2D.AStarGrid2D;
+      Heuristic_Value : Godot.AStarGrid2D.Heuristic) is
+      Heuristic_Value_Argument : aliased constant Interfaces.Integer_64 :=
+        Godot.AStarGrid2D.Heuristic'Enum_Rep (Heuristic_Value);
+   begin
+      Runtime.Call (Set_Default_Compute_Heuristic_Bind, "AStarGrid2D", "set_default_compute_heuristic", 1044375519,
+         Godot.Handle (Self), [Heuristic_Value_Argument'Address], System.Null_Address);
+   end Set_Default_Compute_Heuristic;
+
+   Get_Default_Compute_Heuristic_Bind : Runtime.Method_Cache;
+
+   function Get_Default_Compute_Heuristic (Self : Godot.AStarGrid2D.AStarGrid2D) return Godot.AStarGrid2D.Heuristic is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Default_Compute_Heuristic_Bind, "AStarGrid2D", "get_default_compute_heuristic", 2074731422,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.AStarGrid2D.Heuristic'Enum_Val (Result);
+   end Get_Default_Compute_Heuristic;
+
+   Set_Default_Estimate_Heuristic_Bind : Runtime.Method_Cache;
+
+   procedure Set_Default_Estimate_Heuristic
+     (Self            : Godot.AStarGrid2D.AStarGrid2D;
+      Heuristic_Value : Godot.AStarGrid2D.Heuristic) is
+      Heuristic_Value_Argument : aliased constant Interfaces.Integer_64 :=
+        Godot.AStarGrid2D.Heuristic'Enum_Rep (Heuristic_Value);
+   begin
+      Runtime.Call (Set_Default_Estimate_Heuristic_Bind, "AStarGrid2D", "set_default_estimate_heuristic", 1044375519,
+         Godot.Handle (Self), [Heuristic_Value_Argument'Address], System.Null_Address);
+   end Set_Default_Estimate_Heuristic;
+
+   Get_Default_Estimate_Heuristic_Bind : Runtime.Method_Cache;
+
+   function Get_Default_Estimate_Heuristic (Self : Godot.AStarGrid2D.AStarGrid2D) return Godot.AStarGrid2D.Heuristic is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Default_Estimate_Heuristic_Bind, "AStarGrid2D", "get_default_estimate_heuristic", 2074731422,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.AStarGrid2D.Heuristic'Enum_Val (Result);
+   end Get_Default_Estimate_Heuristic;
+
+   Set_Point_Solid_Bind : Runtime.Method_Cache;
+
+   procedure Set_Point_Solid
+     (Self  : Godot.AStarGrid2D.AStarGrid2D;
+      Id    : Godot.Vector2i;
+      Solid : Boolean := True) is
+      Id_Argument : aliased constant Godot.Vector2i := Id;
+      Solid_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Solid);
+   begin
+      Runtime.Call (Set_Point_Solid_Bind, "AStarGrid2D", "set_point_solid", 1765703753, Godot.Handle (Self),
+         [Id_Argument'Address, Solid_Argument'Address], System.Null_Address);
+   end Set_Point_Solid;
+
+   Is_Point_Solid_Bind : Runtime.Method_Cache;
+
+   function Is_Point_Solid (Self : Godot.AStarGrid2D.AStarGrid2D; Id : Godot.Vector2i) return Boolean is
+      Id_Argument : aliased constant Godot.Vector2i := Id;
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Point_Solid_Bind, "AStarGrid2D", "is_point_solid", 3900751641, Godot.Handle (Self),
+         [Id_Argument'Address], Result'Address);
+      return Result /= 0;
+   end Is_Point_Solid;
+
+   Set_Point_Weight_Scale_Bind : Runtime.Method_Cache;
+
+   procedure Set_Point_Weight_Scale
+     (Self         : Godot.AStarGrid2D.AStarGrid2D;
+      Id           : Godot.Vector2i;
+      Weight_Scale : Float) is
+      Id_Argument : aliased constant Godot.Vector2i := Id;
+      Weight_Scale_Argument : aliased constant Long_Float := Long_Float (Weight_Scale);
+   begin
+      Runtime.Call (Set_Point_Weight_Scale_Bind, "AStarGrid2D", "set_point_weight_scale", 2262553149,
+         Godot.Handle (Self), [Id_Argument'Address, Weight_Scale_Argument'Address], System.Null_Address);
+   end Set_Point_Weight_Scale;
+
+   Get_Point_Weight_Scale_Bind : Runtime.Method_Cache;
+
+   function Get_Point_Weight_Scale (Self : Godot.AStarGrid2D.AStarGrid2D; Id : Godot.Vector2i) return Float is
+      Id_Argument : aliased constant Godot.Vector2i := Id;
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Point_Weight_Scale_Bind, "AStarGrid2D", "get_point_weight_scale", 719993801,
+         Godot.Handle (Self), [Id_Argument'Address], Result'Address);
+      return Float (Result);
+   end Get_Point_Weight_Scale;
+
+   Fill_Solid_Region_Bind : Runtime.Method_Cache;
+
+   procedure Fill_Solid_Region
+     (Self   : Godot.AStarGrid2D.AStarGrid2D;
+      Region : Godot.Rect2i;
+      Solid  : Boolean := True) is
+      Region_Argument : aliased constant Godot.Rect2i := Region;
+      Solid_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Solid);
+   begin
+      Runtime.Call (Fill_Solid_Region_Bind, "AStarGrid2D", "fill_solid_region", 2261970063, Godot.Handle (Self),
+         [Region_Argument'Address, Solid_Argument'Address], System.Null_Address);
+   end Fill_Solid_Region;
+
+   Fill_Weight_Scale_Region_Bind : Runtime.Method_Cache;
+
+   procedure Fill_Weight_Scale_Region
+     (Self         : Godot.AStarGrid2D.AStarGrid2D;
+      Region       : Godot.Rect2i;
+      Weight_Scale : Float) is
+      Region_Argument : aliased constant Godot.Rect2i := Region;
+      Weight_Scale_Argument : aliased constant Long_Float := Long_Float (Weight_Scale);
+   begin
+      Runtime.Call (Fill_Weight_Scale_Region_Bind, "AStarGrid2D", "fill_weight_scale_region", 2793244083,
+         Godot.Handle (Self), [Region_Argument'Address, Weight_Scale_Argument'Address], System.Null_Address);
+   end Fill_Weight_Scale_Region;
+
+   Clear_Bind : Runtime.Method_Cache;
+
+   procedure Clear (Self : Godot.AStarGrid2D.AStarGrid2D) is
+   begin
+      Runtime.Call (Clear_Bind, "AStarGrid2D", "clear", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
+         System.Null_Address);
+   end Clear;
+
+   Get_Point_Position_Bind : Runtime.Method_Cache;
+
+   function Get_Point_Position (Self : Godot.AStarGrid2D.AStarGrid2D; Id : Godot.Vector2i) return Godot.Vector2 is
+      Id_Argument : aliased constant Godot.Vector2i := Id;
+      Result : aliased Godot.Vector2;
+   begin
+      Runtime.Call (Get_Point_Position_Bind, "AStarGrid2D", "get_point_position", 108438297, Godot.Handle (Self),
+         [Id_Argument'Address], Result'Address);
+      return Result;
+   end Get_Point_Position;
+
+   Get_Point_Data_In_Region_Bind : Runtime.Method_Cache;
+
+   function Get_Point_Data_In_Region
+     (Self   : Godot.AStarGrid2D.AStarGrid2D;
+      Region : Godot.Rect2i) return Godot.GArray is
+      Region_Argument : aliased constant Godot.Rect2i := Region;
+      Result : aliased Godot.GArray;
+   begin
+      Runtime.Call (Get_Point_Data_In_Region_Bind, "AStarGrid2D", "get_point_data_in_region", 3893818462,
+         Godot.Handle (Self), [Region_Argument'Address], Result.Value.Native'Address);
+      return Result;
+   end Get_Point_Data_In_Region;
+
+   Get_Point_Path_Bind : Runtime.Method_Cache;
+
+   function Get_Point_Path
+     (Self               : Godot.AStarGrid2D.AStarGrid2D;
+      From_Id            : Godot.Vector2i;
+      To_Id              : Godot.Vector2i;
+      Allow_Partial_Path : Boolean := False) return Godot.PackedVector2Array is
+      From_Id_Argument : aliased constant Godot.Vector2i := From_Id;
+      To_Id_Argument : aliased constant Godot.Vector2i := To_Id;
+      Allow_Partial_Path_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Allow_Partial_Path);
+      Result : aliased Godot.PackedVector2Array;
+   begin
+      Runtime.Call (Get_Point_Path_Bind, "AStarGrid2D", "get_point_path", 1641925693, Godot.Handle (Self),
+         [From_Id_Argument'Address, To_Id_Argument'Address, Allow_Partial_Path_Argument'Address],
+         Result.Value.Native'Address);
+      return Result;
+   end Get_Point_Path;
+
+   Get_Id_Path_Bind : Runtime.Method_Cache;
+
+   function Get_Id_Path
+     (Self               : Godot.AStarGrid2D.AStarGrid2D;
+      From_Id            : Godot.Vector2i;
+      To_Id              : Godot.Vector2i;
+      Allow_Partial_Path : Boolean := False) return Godot.GArray is
+      From_Id_Argument : aliased constant Godot.Vector2i := From_Id;
+      To_Id_Argument : aliased constant Godot.Vector2i := To_Id;
+      Allow_Partial_Path_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Allow_Partial_Path);
+      Result : aliased Godot.GArray;
+   begin
+      Runtime.Call (Get_Id_Path_Bind, "AStarGrid2D", "get_id_path", 1918132273, Godot.Handle (Self),
+         [From_Id_Argument'Address, To_Id_Argument'Address, Allow_Partial_Path_Argument'Address],
+         Result.Value.Native'Address);
+      return Result;
+   end Get_Id_Path;
+
+   package body Extension is
+
+      package Conversions is new System.Address_To_Access_Conversions (Extended);
+      procedure Deallocate is new Ada.Unchecked_Deallocation (Extended, Conversions.Object_Pointer);
+
+      Class : Registry.Class_Access;
+
+      function New_Instance (Object : System.Address) return System.Address is
+         Instance : constant Conversions.Object_Pointer := new Extended;
+      begin
+         Godot.Wrapper (Instance.all).Handle := Object;
+         return Conversions.To_Address (Instance);
+      end New_Instance;
+
+      procedure Free_Instance (Instance : System.Address) is
+         Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
+      begin
+         Godot.Wrapper (Pointer.all).Handle := System.Null_Address;
+         Deallocate (Pointer);
+      end Free_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Estimate_Cost_Callback :
+        access function
+          (Self    : in out Extended;
+           From_Id : Godot.Vector2i;
+           End_Id  : Godot.Vector2i)
+          return Float := Estimate_Cost;
+      procedure Estimate_Cost_Thunk
+        is new Godot.Virtuals.AStarGrid2D.Estimate_Cost
+          (Extended, Estimate_Cost_Callback);
+      Compute_Cost_Callback :
+        access function
+          (Self    : in out Extended;
+           From_Id : Godot.Vector2i;
+           To_Id   : Godot.Vector2i)
+          return Float := Compute_Cost;
+      procedure Compute_Cost_Thunk
+        is new Godot.Virtuals.AStarGrid2D.Compute_Cost
+          (Extended, Compute_Cost_Callback);
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Register is
+      begin
+         Class := Registry.New_Class (Name, "AStarGrid2D", New_Instance'Unrestricted_Access,
+           Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Estimate_Cost /= null then
+            Registry.Add_Virtual (Class, "_estimate_cost", Estimate_Cost_Thunk'Unrestricted_Access);
+         end if;
+         if Compute_Cost /= null then
+            Registry.Add_Virtual (Class, "_compute_cost", Compute_Cost_Thunk'Unrestricted_Access);
+         end if;
+         Registry.Register (Class);
+      end Register;
+
+      function Get (Item : Godot.Wrapper'Class) return access Extended is
+        (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
+
+   end Extension;
+
+   procedure Register is
+   begin
+      Runtime.Register_Class ("AStarGrid2D", Godot.AStarGrid2D.AStarGrid2D'Tag, Make'Access);
+   end Register;
+
+begin
+   Register;
+end Godot.AStarGrid2D;

@@ -1,0 +1,553 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.InputEvent;
+with Godot.JointLimitation3D;
+with Godot.Runtime;
+with Godot.Skeleton3D;
+with Godot.Virtuals;
+with Interfaces;
+with System;
+with Ada.Unchecked_Deallocation;
+with System.Address_To_Access_Conversions;
+with Godot.Registry;
+with Godot.Virtuals.Node;
+with Godot.Virtuals.SkeletonModifier3D;
+
+package body Godot.IterateIK3D is
+
+   pragma Warnings (Off, "use clause for type*");
+   use type Interfaces.Integer_64;
+   use type Interfaces.Unsigned_8;
+   pragma Warnings (On, "use clause for type*");
+
+   function Make (Handle : System.Address; Counted : Boolean) return Godot.Wrapper'Class is
+   begin
+      return Result : Godot.IterateIK3D.IterateIK3D do
+         Godot.Wrapper (Result).Handle := Handle;
+         Godot.Wrapper (Result).Counted := Counted;
+      end return;
+   end Make;
+
+   Set_Max_Iterations_Bind : Runtime.Method_Cache;
+
+   procedure Set_Max_Iterations (Self : Godot.IterateIK3D.IterateIK3D; Max_Iterations : Integer) is
+      Max_Iterations_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Max_Iterations);
+   begin
+      Runtime.Call (Set_Max_Iterations_Bind, "IterateIK3D", "set_max_iterations", 1286410249, Godot.Handle (Self),
+         [Max_Iterations_Argument'Address], System.Null_Address);
+   end Set_Max_Iterations;
+
+   Get_Max_Iterations_Bind : Runtime.Method_Cache;
+
+   function Get_Max_Iterations (Self : Godot.IterateIK3D.IterateIK3D) return Integer is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Max_Iterations_Bind, "IterateIK3D", "get_max_iterations", 3905245786, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Integer (Result);
+   end Get_Max_Iterations;
+
+   Set_Min_Distance_Bind : Runtime.Method_Cache;
+
+   procedure Set_Min_Distance (Self : Godot.IterateIK3D.IterateIK3D; Min_Distance : Long_Float) is
+      Min_Distance_Argument : aliased constant Long_Float := Min_Distance;
+   begin
+      Runtime.Call (Set_Min_Distance_Bind, "IterateIK3D", "set_min_distance", 373806689, Godot.Handle (Self),
+         [Min_Distance_Argument'Address], System.Null_Address);
+   end Set_Min_Distance;
+
+   Get_Min_Distance_Bind : Runtime.Method_Cache;
+
+   function Get_Min_Distance (Self : Godot.IterateIK3D.IterateIK3D) return Long_Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Min_Distance_Bind, "IterateIK3D", "get_min_distance", 1740695150, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result;
+   end Get_Min_Distance;
+
+   Set_Angular_Delta_Limit_Bind : Runtime.Method_Cache;
+
+   procedure Set_Angular_Delta_Limit (Self : Godot.IterateIK3D.IterateIK3D; Angular_Delta_Limit : Long_Float) is
+      Angular_Delta_Limit_Argument : aliased constant Long_Float := Angular_Delta_Limit;
+   begin
+      Runtime.Call (Set_Angular_Delta_Limit_Bind, "IterateIK3D", "set_angular_delta_limit", 373806689,
+         Godot.Handle (Self), [Angular_Delta_Limit_Argument'Address], System.Null_Address);
+   end Set_Angular_Delta_Limit;
+
+   Get_Angular_Delta_Limit_Bind : Runtime.Method_Cache;
+
+   function Get_Angular_Delta_Limit (Self : Godot.IterateIK3D.IterateIK3D) return Long_Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Angular_Delta_Limit_Bind, "IterateIK3D", "get_angular_delta_limit", 1740695150,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Result;
+   end Get_Angular_Delta_Limit;
+
+   Set_Deterministic_Bind : Runtime.Method_Cache;
+
+   procedure Set_Deterministic (Self : Godot.IterateIK3D.IterateIK3D; Deterministic : Boolean) is
+      Deterministic_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Deterministic);
+   begin
+      Runtime.Call (Set_Deterministic_Bind, "IterateIK3D", "set_deterministic", 2586408642, Godot.Handle (Self),
+         [Deterministic_Argument'Address], System.Null_Address);
+   end Set_Deterministic;
+
+   Is_Deterministic_Bind : Runtime.Method_Cache;
+
+   function Is_Deterministic (Self : Godot.IterateIK3D.IterateIK3D) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Deterministic_Bind, "IterateIK3D", "is_deterministic", 36873697, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Is_Deterministic;
+
+   Set_Target_Node_Bind : Runtime.Method_Cache;
+
+   procedure Set_Target_Node
+     (Self        : Godot.IterateIK3D.IterateIK3D;
+      Index       : Integer;
+      Target_Node : Godot.NodePath) is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+   begin
+      Runtime.Call (Set_Target_Node_Bind, "IterateIK3D", "set_target_node", 2761262315, Godot.Handle (Self),
+         [Index_Argument'Address, Target_Node.Value.Native'Address], System.Null_Address);
+   end Set_Target_Node;
+
+   Get_Target_Node_Bind : Runtime.Method_Cache;
+
+   function Get_Target_Node (Self : Godot.IterateIK3D.IterateIK3D; Index : Integer) return Godot.NodePath is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Result : aliased Godot.NodePath;
+   begin
+      Runtime.Call (Get_Target_Node_Bind, "IterateIK3D", "get_target_node", 408788394, Godot.Handle (Self),
+         [Index_Argument'Address], Result.Value.Native'Address);
+      return Result;
+   end Get_Target_Node;
+
+   Set_Joint_Rotation_Axis_Bind : Runtime.Method_Cache;
+
+   procedure Set_Joint_Rotation_Axis
+     (Self  : Godot.IterateIK3D.IterateIK3D;
+      Index : Integer;
+      Joint : Integer;
+      Axis  : Godot.SkeletonModifier3D.RotationAxis) is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Joint_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Joint);
+      Axis_Argument : aliased constant Interfaces.Integer_64 := Godot.SkeletonModifier3D.RotationAxis'Enum_Rep (Axis);
+   begin
+      Runtime.Call (Set_Joint_Rotation_Axis_Bind, "IterateIK3D", "set_joint_rotation_axis", 1391134969,
+         Godot.Handle (Self), [Index_Argument'Address, Joint_Argument'Address, Axis_Argument'Address],
+         System.Null_Address);
+   end Set_Joint_Rotation_Axis;
+
+   Get_Joint_Rotation_Axis_Bind : Runtime.Method_Cache;
+
+   function Get_Joint_Rotation_Axis
+     (Self  : Godot.IterateIK3D.IterateIK3D;
+      Index : Integer;
+      Joint : Integer) return Godot.SkeletonModifier3D.RotationAxis is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Joint_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Joint);
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Joint_Rotation_Axis_Bind, "IterateIK3D", "get_joint_rotation_axis", 3312594080,
+         Godot.Handle (Self), [Index_Argument'Address, Joint_Argument'Address], Result'Address);
+      return Godot.SkeletonModifier3D.RotationAxis'Enum_Val (Result);
+   end Get_Joint_Rotation_Axis;
+
+   Set_Joint_Rotation_Axis_Vector_Bind : Runtime.Method_Cache;
+
+   procedure Set_Joint_Rotation_Axis_Vector
+     (Self        : Godot.IterateIK3D.IterateIK3D;
+      Index       : Integer;
+      Joint       : Integer;
+      Axis_Vector : Godot.Vector3) is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Joint_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Joint);
+      Axis_Vector_Argument : aliased constant Godot.Vector3 := Axis_Vector;
+   begin
+      Runtime.Call (Set_Joint_Rotation_Axis_Vector_Bind, "IterateIK3D", "set_joint_rotation_axis_vector", 2866752138,
+         Godot.Handle (Self), [Index_Argument'Address, Joint_Argument'Address, Axis_Vector_Argument'Address],
+         System.Null_Address);
+   end Set_Joint_Rotation_Axis_Vector;
+
+   Get_Joint_Rotation_Axis_Vector_Bind : Runtime.Method_Cache;
+
+   function Get_Joint_Rotation_Axis_Vector
+     (Self  : Godot.IterateIK3D.IterateIK3D;
+      Index : Integer;
+      Joint : Integer) return Godot.Vector3 is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Joint_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Joint);
+      Result : aliased Godot.Vector3;
+   begin
+      Runtime.Call (Get_Joint_Rotation_Axis_Vector_Bind, "IterateIK3D", "get_joint_rotation_axis_vector", 1592972041,
+         Godot.Handle (Self), [Index_Argument'Address, Joint_Argument'Address], Result'Address);
+      return Result;
+   end Get_Joint_Rotation_Axis_Vector;
+
+   Set_Joint_Limitation_Bind : Runtime.Method_Cache;
+
+   procedure Set_Joint_Limitation
+     (Self       : Godot.IterateIK3D.IterateIK3D;
+      Index      : Integer;
+      Joint      : Integer;
+      Limitation : Godot.JointLimitation3D.JointLimitation3D'Class) is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Joint_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Joint);
+      Limitation_Argument : aliased constant System.Address := Godot.Handle (Limitation);
+   begin
+      Runtime.Call (Set_Joint_Limitation_Bind, "IterateIK3D", "set_joint_limitation", 1194636955, Godot.Handle (Self),
+         [Index_Argument'Address, Joint_Argument'Address, Limitation_Argument'Address], System.Null_Address);
+   end Set_Joint_Limitation;
+
+   Get_Joint_Limitation_Bind : Runtime.Method_Cache;
+
+   function Get_Joint_Limitation
+     (Self  : Godot.IterateIK3D.IterateIK3D;
+      Index : Integer;
+      Joint : Integer) return Godot.JointLimitation3D.JointLimitation3D'Class is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Joint_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Joint);
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Get_Joint_Limitation_Bind, "IterateIK3D", "get_joint_limitation", 91665146, Godot.Handle (Self),
+         [Index_Argument'Address, Joint_Argument'Address], Result'Address);
+      return Godot.JointLimitation3D.JointLimitation3D'Class (Runtime.Wrap (Result,
+         Godot.JointLimitation3D.JointLimitation3D'Tag, Counted => True, Owned => True));
+   end Get_Joint_Limitation;
+
+   Set_Joint_Limitation_Right_Axis_Bind : Runtime.Method_Cache;
+
+   procedure Set_Joint_Limitation_Right_Axis
+     (Self      : Godot.IterateIK3D.IterateIK3D;
+      Index     : Integer;
+      Joint     : Integer;
+      Direction : Godot.SkeletonModifier3D.SecondaryDirection) is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Joint_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Joint);
+      Direction_Argument : aliased constant Interfaces.Integer_64 :=
+        Godot.SkeletonModifier3D.SecondaryDirection'Enum_Rep (Direction);
+   begin
+      Runtime.Call (Set_Joint_Limitation_Right_Axis_Bind, "IterateIK3D", "set_joint_limitation_right_axis",
+         3838967147, Godot.Handle (Self), [Index_Argument'Address, Joint_Argument'Address,
+         Direction_Argument'Address], System.Null_Address);
+   end Set_Joint_Limitation_Right_Axis;
+
+   Get_Joint_Limitation_Right_Axis_Bind : Runtime.Method_Cache;
+
+   function Get_Joint_Limitation_Right_Axis
+     (Self  : Godot.IterateIK3D.IterateIK3D;
+      Index : Integer;
+      Joint : Integer) return Godot.SkeletonModifier3D.SecondaryDirection is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Joint_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Joint);
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Joint_Limitation_Right_Axis_Bind, "IterateIK3D", "get_joint_limitation_right_axis", 623936134,
+         Godot.Handle (Self), [Index_Argument'Address, Joint_Argument'Address], Result'Address);
+      return Godot.SkeletonModifier3D.SecondaryDirection'Enum_Val (Result);
+   end Get_Joint_Limitation_Right_Axis;
+
+   Set_Joint_Limitation_Right_Axis_Vector_Bind : Runtime.Method_Cache;
+
+   procedure Set_Joint_Limitation_Right_Axis_Vector
+     (Self   : Godot.IterateIK3D.IterateIK3D;
+      Index  : Integer;
+      Joint  : Integer;
+      Vector : Godot.Vector3) is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Joint_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Joint);
+      Vector_Argument : aliased constant Godot.Vector3 := Vector;
+   begin
+      Runtime.Call (Set_Joint_Limitation_Right_Axis_Vector_Bind, "IterateIK3D",
+         "set_joint_limitation_right_axis_vector", 2866752138, Godot.Handle (Self), [Index_Argument'Address,
+         Joint_Argument'Address, Vector_Argument'Address], System.Null_Address);
+   end Set_Joint_Limitation_Right_Axis_Vector;
+
+   Get_Joint_Limitation_Right_Axis_Vector_Bind : Runtime.Method_Cache;
+
+   function Get_Joint_Limitation_Right_Axis_Vector
+     (Self  : Godot.IterateIK3D.IterateIK3D;
+      Index : Integer;
+      Joint : Integer) return Godot.Vector3 is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Joint_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Joint);
+      Result : aliased Godot.Vector3;
+   begin
+      Runtime.Call (Get_Joint_Limitation_Right_Axis_Vector_Bind, "IterateIK3D",
+         "get_joint_limitation_right_axis_vector", 1592972041, Godot.Handle (Self), [Index_Argument'Address,
+         Joint_Argument'Address], Result'Address);
+      return Result;
+   end Get_Joint_Limitation_Right_Axis_Vector;
+
+   Set_Joint_Limitation_Rotation_Offset_Bind : Runtime.Method_Cache;
+
+   procedure Set_Joint_Limitation_Rotation_Offset
+     (Self   : Godot.IterateIK3D.IterateIK3D;
+      Index  : Integer;
+      Joint  : Integer;
+      Offset : Godot.Quaternion) is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Joint_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Joint);
+      Offset_Argument : aliased constant Godot.Quaternion := Offset;
+   begin
+      Runtime.Call (Set_Joint_Limitation_Rotation_Offset_Bind, "IterateIK3D", "set_joint_limitation_rotation_offset",
+         4188936002, Godot.Handle (Self), [Index_Argument'Address, Joint_Argument'Address, Offset_Argument'Address],
+         System.Null_Address);
+   end Set_Joint_Limitation_Rotation_Offset;
+
+   Get_Joint_Limitation_Rotation_Offset_Bind : Runtime.Method_Cache;
+
+   function Get_Joint_Limitation_Rotation_Offset
+     (Self  : Godot.IterateIK3D.IterateIK3D;
+      Index : Integer;
+      Joint : Integer) return Godot.Quaternion is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Joint_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Joint);
+      Result : aliased Godot.Quaternion;
+   begin
+      Runtime.Call (Get_Joint_Limitation_Rotation_Offset_Bind, "IterateIK3D", "get_joint_limitation_rotation_offset",
+         2722473700, Godot.Handle (Self), [Index_Argument'Address, Joint_Argument'Address], Result'Address);
+      return Result;
+   end Get_Joint_Limitation_Rotation_Offset;
+
+   Set_Joint_Use_Rest_For_Limitation_Bind : Runtime.Method_Cache;
+
+   procedure Set_Joint_Use_Rest_For_Limitation
+     (Self    : Godot.IterateIK3D.IterateIK3D;
+      Index   : Integer;
+      Joint   : Integer;
+      Enabled : Boolean) is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Joint_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Joint);
+      Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
+   begin
+      Runtime.Call (Set_Joint_Use_Rest_For_Limitation_Bind, "IterateIK3D", "set_joint_use_rest_for_limitation",
+         1383440665, Godot.Handle (Self), [Index_Argument'Address, Joint_Argument'Address, Enabled_Argument'Address],
+         System.Null_Address);
+   end Set_Joint_Use_Rest_For_Limitation;
+
+   Is_Joint_Using_Rest_For_Limitation_Bind : Runtime.Method_Cache;
+
+   function Is_Joint_Using_Rest_For_Limitation
+     (Self  : Godot.IterateIK3D.IterateIK3D;
+      Index : Integer;
+      Joint : Integer) return Boolean is
+      Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
+      Joint_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Joint);
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Joint_Using_Rest_For_Limitation_Bind, "IterateIK3D", "is_joint_using_rest_for_limitation",
+         2522259332, Godot.Handle (Self), [Index_Argument'Address, Joint_Argument'Address], Result'Address);
+      return Result /= 0;
+   end Is_Joint_Using_Rest_For_Limitation;
+
+   package body Extension is
+
+      package Conversions is new System.Address_To_Access_Conversions (Extended);
+      procedure Deallocate is new Ada.Unchecked_Deallocation (Extended, Conversions.Object_Pointer);
+
+      Class : Registry.Class_Access;
+
+      function New_Instance (Object : System.Address) return System.Address is
+         Instance : constant Conversions.Object_Pointer := new Extended;
+      begin
+         Godot.Wrapper (Instance.all).Handle := Object;
+         return Conversions.To_Address (Instance);
+      end New_Instance;
+
+      procedure Free_Instance (Instance : System.Address) is
+         Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
+      begin
+         Godot.Wrapper (Pointer.all).Handle := System.Null_Address;
+         Deallocate (Pointer);
+      end Free_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Process_Modification_With_Delta_Callback :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := Process_Modification_With_Delta;
+      procedure Process_Modification_With_Delta_Thunk
+        is new Godot.Virtuals.SkeletonModifier3D.Process_Modification_With_Delta
+          (Extended, Process_Modification_With_Delta_Callback);
+      Process_Modification_Callback :
+        access procedure
+          (Self : in out Extended) := Process_Modification;
+      procedure Process_Modification_Thunk
+        is new Godot.Virtuals.SkeletonModifier3D.Process_Modification
+          (Extended, Process_Modification_Callback);
+      Skeleton_Changed_Callback :
+        access procedure
+          (Self         : in out Extended;
+           Old_Skeleton : Godot.Skeleton3D.Skeleton3D'Class;
+           New_Skeleton : Godot.Skeleton3D.Skeleton3D'Class) := Skeleton_Changed;
+      procedure Skeleton_Changed_Thunk
+        is new Godot.Virtuals.SkeletonModifier3D.Skeleton_Changed
+          (Extended, Skeleton_Changed_Callback);
+      Validate_Bone_Names_Callback :
+        access procedure
+          (Self : in out Extended) := Validate_Bone_Names;
+      procedure Validate_Bone_Names_Thunk
+        is new Godot.Virtuals.SkeletonModifier3D.Validate_Bone_Names
+          (Extended, Validate_Bone_Names_Callback);
+      Process_Callback :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := Process;
+      procedure Process_Thunk
+        is new Godot.Virtuals.Node.Process
+          (Extended, Process_Callback);
+      Physics_Process_Callback :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := Physics_Process;
+      procedure Physics_Process_Thunk
+        is new Godot.Virtuals.Node.Physics_Process
+          (Extended, Physics_Process_Callback);
+      Enter_Tree_Callback :
+        access procedure
+          (Self : in out Extended) := Enter_Tree;
+      procedure Enter_Tree_Thunk
+        is new Godot.Virtuals.Node.Enter_Tree
+          (Extended, Enter_Tree_Callback);
+      Exit_Tree_Callback :
+        access procedure
+          (Self : in out Extended) := Exit_Tree;
+      procedure Exit_Tree_Thunk
+        is new Godot.Virtuals.Node.Exit_Tree
+          (Extended, Exit_Tree_Callback);
+      Ready_Callback :
+        access procedure
+          (Self : in out Extended) := Ready;
+      procedure Ready_Thunk
+        is new Godot.Virtuals.Node.Ready
+          (Extended, Ready_Callback);
+      Get_Configuration_Warnings_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := Get_Configuration_Warnings;
+      procedure Get_Configuration_Warnings_Thunk
+        is new Godot.Virtuals.Node.Get_Configuration_Warnings
+          (Extended, Get_Configuration_Warnings_Callback);
+      Get_Accessibility_Configuration_Warnings_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := Get_Accessibility_Configuration_Warnings;
+      procedure Get_Accessibility_Configuration_Warnings_Thunk
+        is new Godot.Virtuals.Node.Get_Accessibility_Configuration_Warnings
+          (Extended, Get_Accessibility_Configuration_Warnings_Callback);
+      Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Input;
+      procedure Input_Thunk
+        is new Godot.Virtuals.Node.Input
+          (Extended, Input_Callback);
+      Shortcut_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Shortcut_Input;
+      procedure Shortcut_Input_Thunk
+        is new Godot.Virtuals.Node.Shortcut_Input
+          (Extended, Shortcut_Input_Callback);
+      Unhandled_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Unhandled_Input;
+      procedure Unhandled_Input_Thunk
+        is new Godot.Virtuals.Node.Unhandled_Input
+          (Extended, Unhandled_Input_Callback);
+      Unhandled_Key_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Unhandled_Key_Input;
+      procedure Unhandled_Key_Input_Thunk
+        is new Godot.Virtuals.Node.Unhandled_Key_Input
+          (Extended, Unhandled_Key_Input_Callback);
+      Get_Focused_Accessibility_Element_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.RID := Get_Focused_Accessibility_Element;
+      procedure Get_Focused_Accessibility_Element_Thunk
+        is new Godot.Virtuals.Node.Get_Focused_Accessibility_Element
+          (Extended, Get_Focused_Accessibility_Element_Callback);
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Register is
+      begin
+         Class := Registry.New_Class (Name, "IterateIK3D", New_Instance'Unrestricted_Access,
+           Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Process_Modification_With_Delta /= null then
+            Registry.Add_Virtual (Class, "_process_modification_with_delta",
+              Process_Modification_With_Delta_Thunk'Unrestricted_Access);
+         end if;
+         if Process_Modification /= null then
+            Registry.Add_Virtual (Class, "_process_modification", Process_Modification_Thunk'Unrestricted_Access);
+         end if;
+         if Skeleton_Changed /= null then
+            Registry.Add_Virtual (Class, "_skeleton_changed", Skeleton_Changed_Thunk'Unrestricted_Access);
+         end if;
+         if Validate_Bone_Names /= null then
+            Registry.Add_Virtual (Class, "_validate_bone_names", Validate_Bone_Names_Thunk'Unrestricted_Access);
+         end if;
+         if Process /= null then
+            Registry.Add_Virtual (Class, "_process", Process_Thunk'Unrestricted_Access);
+         end if;
+         if Physics_Process /= null then
+            Registry.Add_Virtual (Class, "_physics_process", Physics_Process_Thunk'Unrestricted_Access);
+         end if;
+         if Enter_Tree /= null then
+            Registry.Add_Virtual (Class, "_enter_tree", Enter_Tree_Thunk'Unrestricted_Access);
+         end if;
+         if Exit_Tree /= null then
+            Registry.Add_Virtual (Class, "_exit_tree", Exit_Tree_Thunk'Unrestricted_Access);
+         end if;
+         if Ready /= null then
+            Registry.Add_Virtual (Class, "_ready", Ready_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Configuration_Warnings /= null then
+            Registry.Add_Virtual (Class, "_get_configuration_warnings",
+              Get_Configuration_Warnings_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Accessibility_Configuration_Warnings /= null then
+            Registry.Add_Virtual (Class, "_get_accessibility_configuration_warnings",
+              Get_Accessibility_Configuration_Warnings_Thunk'Unrestricted_Access);
+         end if;
+         if Input /= null then
+            Registry.Add_Virtual (Class, "_input", Input_Thunk'Unrestricted_Access);
+         end if;
+         if Shortcut_Input /= null then
+            Registry.Add_Virtual (Class, "_shortcut_input", Shortcut_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Unhandled_Input /= null then
+            Registry.Add_Virtual (Class, "_unhandled_input", Unhandled_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Unhandled_Key_Input /= null then
+            Registry.Add_Virtual (Class, "_unhandled_key_input", Unhandled_Key_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Focused_Accessibility_Element /= null then
+            Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
+              Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
+         end if;
+         Registry.Register (Class);
+      end Register;
+
+      function Get (Item : Godot.Wrapper'Class) return access Extended is
+        (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
+
+   end Extension;
+
+   procedure Register is
+   begin
+      Runtime.Register_Class ("IterateIK3D", Godot.IterateIK3D.IterateIK3D'Tag, Make'Access);
+   end Register;
+
+begin
+   Register;
+end Godot.IterateIK3D;

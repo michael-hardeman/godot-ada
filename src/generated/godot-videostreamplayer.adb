@@ -1,0 +1,654 @@
+--  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
+--  Regenerate with: make generate
+
+with Godot.InputEvent;
+with Godot.Runtime;
+with Godot.Texture2D;
+with Godot.VideoStream;
+with Godot.Virtuals;
+with Interfaces;
+with System;
+with Ada.Unchecked_Deallocation;
+with System.Address_To_Access_Conversions;
+with Godot.Registry;
+with Godot.Virtuals.CanvasItem;
+with Godot.Virtuals.Control;
+with Godot.Virtuals.Node;
+
+package body Godot.VideoStreamPlayer is
+
+   pragma Warnings (Off, "use clause for type*");
+   use type Interfaces.Integer_64;
+   use type Interfaces.Unsigned_8;
+   pragma Warnings (On, "use clause for type*");
+
+   function Make (Handle : System.Address; Counted : Boolean) return Godot.Wrapper'Class is
+   begin
+      return Result : Godot.VideoStreamPlayer.VideoStreamPlayer do
+         Godot.Wrapper (Result).Handle := Handle;
+         Godot.Wrapper (Result).Counted := Counted;
+      end return;
+   end Make;
+
+   function Create return VideoStreamPlayer'Class is
+   begin
+      return VideoStreamPlayer'Class (Runtime.Construct_Object ("VideoStreamPlayer", VideoStreamPlayer'Tag,
+        Counted => False));
+   end Create;
+
+   Set_Stream_Bind : Runtime.Method_Cache;
+
+   procedure Set_Stream
+     (Self   : Godot.VideoStreamPlayer.VideoStreamPlayer;
+      Stream : Godot.VideoStream.VideoStream'Class) is
+      Stream_Argument : aliased constant System.Address := Godot.Handle (Stream);
+   begin
+      Runtime.Call (Set_Stream_Bind, "VideoStreamPlayer", "set_stream", 2317102564, Godot.Handle (Self),
+         [Stream_Argument'Address], System.Null_Address);
+   end Set_Stream;
+
+   Get_Stream_Bind : Runtime.Method_Cache;
+
+   function Get_Stream (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Godot.VideoStream.VideoStream'Class is
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Get_Stream_Bind, "VideoStreamPlayer", "get_stream", 438621487, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.VideoStream.VideoStream'Class (Runtime.Wrap (Result, Godot.VideoStream.VideoStream'Tag,
+         Counted => True, Owned => True));
+   end Get_Stream;
+
+   Play_Bind : Runtime.Method_Cache;
+
+   procedure Play (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) is
+   begin
+      Runtime.Call (Play_Bind, "VideoStreamPlayer", "play", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
+         System.Null_Address);
+   end Play;
+
+   Stop_Bind : Runtime.Method_Cache;
+
+   procedure Stop (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) is
+   begin
+      Runtime.Call (Stop_Bind, "VideoStreamPlayer", "stop", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
+         System.Null_Address);
+   end Stop;
+
+   Is_Playing_Bind : Runtime.Method_Cache;
+
+   function Is_Playing (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Playing_Bind, "VideoStreamPlayer", "is_playing", 36873697, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Is_Playing;
+
+   Set_Paused_Bind : Runtime.Method_Cache;
+
+   procedure Set_Paused (Self : Godot.VideoStreamPlayer.VideoStreamPlayer; Paused : Boolean) is
+      Paused_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Paused);
+   begin
+      Runtime.Call (Set_Paused_Bind, "VideoStreamPlayer", "set_paused", 2586408642, Godot.Handle (Self),
+         [Paused_Argument'Address], System.Null_Address);
+   end Set_Paused;
+
+   Is_Paused_Bind : Runtime.Method_Cache;
+
+   function Is_Paused (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Is_Paused_Bind, "VideoStreamPlayer", "is_paused", 36873697, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Is_Paused;
+
+   Set_Loop_Bind : Runtime.Method_Cache;
+
+   procedure Set_Loop (Self : Godot.VideoStreamPlayer.VideoStreamPlayer; Loop_Value : Boolean) is
+      Loop_Value_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Loop_Value);
+   begin
+      Runtime.Call (Set_Loop_Bind, "VideoStreamPlayer", "set_loop", 2586408642, Godot.Handle (Self),
+         [Loop_Value_Argument'Address], System.Null_Address);
+   end Set_Loop;
+
+   Has_Loop_Bind : Runtime.Method_Cache;
+
+   function Has_Loop (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Has_Loop_Bind, "VideoStreamPlayer", "has_loop", 36873697, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Has_Loop;
+
+   Set_Volume_Bind : Runtime.Method_Cache;
+
+   procedure Set_Volume (Self : Godot.VideoStreamPlayer.VideoStreamPlayer; Volume : Float) is
+      Volume_Argument : aliased constant Long_Float := Long_Float (Volume);
+   begin
+      Runtime.Call (Set_Volume_Bind, "VideoStreamPlayer", "set_volume", 373806689, Godot.Handle (Self),
+         [Volume_Argument'Address], System.Null_Address);
+   end Set_Volume;
+
+   Get_Volume_Bind : Runtime.Method_Cache;
+
+   function Get_Volume (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Volume_Bind, "VideoStreamPlayer", "get_volume", 1740695150, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Volume;
+
+   Set_Volume_Db_Bind : Runtime.Method_Cache;
+
+   procedure Set_Volume_Db (Self : Godot.VideoStreamPlayer.VideoStreamPlayer; Db : Float) is
+      Db_Argument : aliased constant Long_Float := Long_Float (Db);
+   begin
+      Runtime.Call (Set_Volume_Db_Bind, "VideoStreamPlayer", "set_volume_db", 373806689, Godot.Handle (Self),
+         [Db_Argument'Address], System.Null_Address);
+   end Set_Volume_Db;
+
+   Get_Volume_Db_Bind : Runtime.Method_Cache;
+
+   function Get_Volume_Db (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Volume_Db_Bind, "VideoStreamPlayer", "get_volume_db", 1740695150, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Volume_Db;
+
+   Set_Speed_Scale_Bind : Runtime.Method_Cache;
+
+   procedure Set_Speed_Scale (Self : Godot.VideoStreamPlayer.VideoStreamPlayer; Speed_Scale : Float) is
+      Speed_Scale_Argument : aliased constant Long_Float := Long_Float (Speed_Scale);
+   begin
+      Runtime.Call (Set_Speed_Scale_Bind, "VideoStreamPlayer", "set_speed_scale", 373806689, Godot.Handle (Self),
+         [Speed_Scale_Argument'Address], System.Null_Address);
+   end Set_Speed_Scale;
+
+   Get_Speed_Scale_Bind : Runtime.Method_Cache;
+
+   function Get_Speed_Scale (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Speed_Scale_Bind, "VideoStreamPlayer", "get_speed_scale", 1740695150, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Float (Result);
+   end Get_Speed_Scale;
+
+   Set_Audio_Track_Bind : Runtime.Method_Cache;
+
+   procedure Set_Audio_Track (Self : Godot.VideoStreamPlayer.VideoStreamPlayer; Track : Integer) is
+      Track_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Track);
+   begin
+      Runtime.Call (Set_Audio_Track_Bind, "VideoStreamPlayer", "set_audio_track", 1286410249, Godot.Handle (Self),
+         [Track_Argument'Address], System.Null_Address);
+   end Set_Audio_Track;
+
+   Get_Audio_Track_Bind : Runtime.Method_Cache;
+
+   function Get_Audio_Track (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Integer is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Audio_Track_Bind, "VideoStreamPlayer", "get_audio_track", 3905245786, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Integer (Result);
+   end Get_Audio_Track;
+
+   Get_Stream_Name_Bind : Runtime.Method_Cache;
+
+   function Get_Stream_Name (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Godot.GString is
+      Result : aliased Godot.GString;
+   begin
+      Runtime.Call (Get_Stream_Name_Bind, "VideoStreamPlayer", "get_stream_name", 201670096, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      return Result;
+   end Get_Stream_Name;
+
+   Get_Stream_Length_Bind : Runtime.Method_Cache;
+
+   function Get_Stream_Length (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Long_Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Stream_Length_Bind, "VideoStreamPlayer", "get_stream_length", 1740695150, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result;
+   end Get_Stream_Length;
+
+   Set_Stream_Position_Bind : Runtime.Method_Cache;
+
+   procedure Set_Stream_Position (Self : Godot.VideoStreamPlayer.VideoStreamPlayer; Position : Long_Float) is
+      Position_Argument : aliased constant Long_Float := Position;
+   begin
+      Runtime.Call (Set_Stream_Position_Bind, "VideoStreamPlayer", "set_stream_position", 373806689,
+         Godot.Handle (Self), [Position_Argument'Address], System.Null_Address);
+   end Set_Stream_Position;
+
+   Get_Stream_Position_Bind : Runtime.Method_Cache;
+
+   function Get_Stream_Position (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Long_Float is
+      Result : aliased Long_Float := 0.0;
+   begin
+      Runtime.Call (Get_Stream_Position_Bind, "VideoStreamPlayer", "get_stream_position", 1740695150,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Result;
+   end Get_Stream_Position;
+
+   Set_Autoplay_Bind : Runtime.Method_Cache;
+
+   procedure Set_Autoplay (Self : Godot.VideoStreamPlayer.VideoStreamPlayer; Enabled : Boolean) is
+      Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
+   begin
+      Runtime.Call (Set_Autoplay_Bind, "VideoStreamPlayer", "set_autoplay", 2586408642, Godot.Handle (Self),
+         [Enabled_Argument'Address], System.Null_Address);
+   end Set_Autoplay;
+
+   Has_Autoplay_Bind : Runtime.Method_Cache;
+
+   function Has_Autoplay (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Has_Autoplay_Bind, "VideoStreamPlayer", "has_autoplay", 36873697, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Has_Autoplay;
+
+   Set_Expand_Bind : Runtime.Method_Cache;
+
+   procedure Set_Expand (Self : Godot.VideoStreamPlayer.VideoStreamPlayer; Enable : Boolean) is
+      Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
+   begin
+      Runtime.Call (Set_Expand_Bind, "VideoStreamPlayer", "set_expand", 2586408642, Godot.Handle (Self),
+         [Enable_Argument'Address], System.Null_Address);
+   end Set_Expand;
+
+   Has_Expand_Bind : Runtime.Method_Cache;
+
+   function Has_Expand (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Boolean is
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Has_Expand_Bind, "VideoStreamPlayer", "has_expand", 36873697, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Result /= 0;
+   end Has_Expand;
+
+   Set_Buffering_Msec_Bind : Runtime.Method_Cache;
+
+   procedure Set_Buffering_Msec (Self : Godot.VideoStreamPlayer.VideoStreamPlayer; Msec : Integer) is
+      Msec_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Msec);
+   begin
+      Runtime.Call (Set_Buffering_Msec_Bind, "VideoStreamPlayer", "set_buffering_msec", 1286410249,
+         Godot.Handle (Self), [Msec_Argument'Address], System.Null_Address);
+   end Set_Buffering_Msec;
+
+   Get_Buffering_Msec_Bind : Runtime.Method_Cache;
+
+   function Get_Buffering_Msec (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Integer is
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Get_Buffering_Msec_Bind, "VideoStreamPlayer", "get_buffering_msec", 3905245786,
+         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+      return Integer (Result);
+   end Get_Buffering_Msec;
+
+   Set_Bus_Bind : Runtime.Method_Cache;
+
+   procedure Set_Bus (Self : Godot.VideoStreamPlayer.VideoStreamPlayer; Bus : Godot.StringName) is
+   begin
+      Runtime.Call (Set_Bus_Bind, "VideoStreamPlayer", "set_bus", 3304788590, Godot.Handle (Self),
+         [Bus.Value.Native'Address], System.Null_Address);
+   end Set_Bus;
+
+   Get_Bus_Bind : Runtime.Method_Cache;
+
+   function Get_Bus (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Godot.StringName is
+      Result : aliased Godot.StringName;
+   begin
+      Runtime.Call (Get_Bus_Bind, "VideoStreamPlayer", "get_bus", 2002593661, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      return Result;
+   end Get_Bus;
+
+   Get_Video_Texture_Bind : Runtime.Method_Cache;
+
+   function Get_Video_Texture
+     (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Godot.Texture2D.Texture2D'Class is
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Get_Video_Texture_Bind, "VideoStreamPlayer", "get_video_texture", 3635182373, Godot.Handle (Self),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
+         Owned => True));
+   end Get_Video_Texture;
+
+   package body Extension is
+
+      package Conversions is new System.Address_To_Access_Conversions (Extended);
+      procedure Deallocate is new Ada.Unchecked_Deallocation (Extended, Conversions.Object_Pointer);
+
+      Class : Registry.Class_Access;
+
+      function New_Instance (Object : System.Address) return System.Address is
+         Instance : constant Conversions.Object_Pointer := new Extended;
+      begin
+         Godot.Wrapper (Instance.all).Handle := Object;
+         return Conversions.To_Address (Instance);
+      end New_Instance;
+
+      procedure Free_Instance (Instance : System.Address) is
+         Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
+      begin
+         Godot.Wrapper (Pointer.all).Handle := System.Null_Address;
+         Deallocate (Pointer);
+      end Free_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Has_Point_Callback :
+        access function
+          (Self  : in out Extended;
+           Point : Godot.Vector2)
+          return Boolean := Has_Point;
+      procedure Has_Point_Thunk
+        is new Godot.Virtuals.Control.Has_Point
+          (Extended, Has_Point_Callback);
+      Structured_Text_Parser_Callback :
+        access function
+          (Self : in out Extended;
+           Args : Godot.GArray;
+           Text : Godot.GString)
+          return Godot.GArray := Structured_Text_Parser;
+      procedure Structured_Text_Parser_Thunk
+        is new Godot.Virtuals.Control.Structured_Text_Parser
+          (Extended, Structured_Text_Parser_Callback);
+      Get_Maximum_Size_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.Vector2 := Get_Maximum_Size;
+      procedure Get_Maximum_Size_Thunk
+        is new Godot.Virtuals.Control.Get_Maximum_Size
+          (Extended, Get_Maximum_Size_Callback);
+      Get_Minimum_Size_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.Vector2 := Get_Minimum_Size;
+      procedure Get_Minimum_Size_Thunk
+        is new Godot.Virtuals.Control.Get_Minimum_Size
+          (Extended, Get_Minimum_Size_Callback);
+      Get_Tooltip_Callback :
+        access function
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2)
+          return Godot.GString := Get_Tooltip;
+      procedure Get_Tooltip_Thunk
+        is new Godot.Virtuals.Control.Get_Tooltip
+          (Extended, Get_Tooltip_Callback);
+      Get_Tooltip_Auto_Translate_Mode_At_Callback :
+        access function
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2)
+          return Godot.Node.AutoTranslateMode := Get_Tooltip_Auto_Translate_Mode_At;
+      procedure Get_Tooltip_Auto_Translate_Mode_At_Thunk
+        is new Godot.Virtuals.Control.Get_Tooltip_Auto_Translate_Mode_At
+          (Extended, Get_Tooltip_Auto_Translate_Mode_At_Callback);
+      Get_Drag_Data_Callback :
+        access function
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2)
+          return Godot.Variant := Get_Drag_Data;
+      procedure Get_Drag_Data_Thunk
+        is new Godot.Virtuals.Control.Get_Drag_Data
+          (Extended, Get_Drag_Data_Callback);
+      Can_Drop_Data_Callback :
+        access function
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2;
+           Data        : Godot.Variant)
+          return Boolean := Can_Drop_Data;
+      procedure Can_Drop_Data_Thunk
+        is new Godot.Virtuals.Control.Can_Drop_Data
+          (Extended, Can_Drop_Data_Callback);
+      Drop_Data_Callback :
+        access procedure
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2;
+           Data        : Godot.Variant) := Drop_Data;
+      procedure Drop_Data_Thunk
+        is new Godot.Virtuals.Control.Drop_Data
+          (Extended, Drop_Data_Callback);
+      Make_Custom_Tooltip_Callback :
+        access function
+          (Self     : in out Extended;
+           For_Text : Godot.GString)
+          return Godot.Object.Object'Class := Make_Custom_Tooltip;
+      procedure Make_Custom_Tooltip_Thunk
+        is new Godot.Virtuals.Control.Make_Custom_Tooltip
+          (Extended, Make_Custom_Tooltip_Callback);
+      Get_Cursor_Shape_Callback :
+        access function
+          (Self        : in out Extended;
+           At_Position : Godot.Vector2)
+          return Integer := Get_Cursor_Shape;
+      procedure Get_Cursor_Shape_Thunk
+        is new Godot.Virtuals.Control.Get_Cursor_Shape
+          (Extended, Get_Cursor_Shape_Callback);
+      Accessibility_Get_Contextual_Info_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.GString := Accessibility_Get_Contextual_Info;
+      procedure Accessibility_Get_Contextual_Info_Thunk
+        is new Godot.Virtuals.Control.Accessibility_Get_Contextual_Info
+          (Extended, Accessibility_Get_Contextual_Info_Callback);
+      Get_Accessibility_Container_Name_Callback :
+        access function
+          (Self       : in out Extended;
+           Node_Value : Godot.Node.Node'Class)
+          return Godot.GString := Get_Accessibility_Container_Name;
+      procedure Get_Accessibility_Container_Name_Thunk
+        is new Godot.Virtuals.Control.Get_Accessibility_Container_Name
+          (Extended, Get_Accessibility_Container_Name_Callback);
+      Gui_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Gui_Input;
+      procedure Gui_Input_Thunk
+        is new Godot.Virtuals.Control.Gui_Input
+          (Extended, Gui_Input_Callback);
+      Draw_Callback :
+        access procedure
+          (Self : in out Extended) := Draw;
+      procedure Draw_Thunk
+        is new Godot.Virtuals.CanvasItem.Draw
+          (Extended, Draw_Callback);
+      Process_Callback :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := Process;
+      procedure Process_Thunk
+        is new Godot.Virtuals.Node.Process
+          (Extended, Process_Callback);
+      Physics_Process_Callback :
+        access procedure
+          (Self        : in out Extended;
+           Delta_Value : Long_Float) := Physics_Process;
+      procedure Physics_Process_Thunk
+        is new Godot.Virtuals.Node.Physics_Process
+          (Extended, Physics_Process_Callback);
+      Enter_Tree_Callback :
+        access procedure
+          (Self : in out Extended) := Enter_Tree;
+      procedure Enter_Tree_Thunk
+        is new Godot.Virtuals.Node.Enter_Tree
+          (Extended, Enter_Tree_Callback);
+      Exit_Tree_Callback :
+        access procedure
+          (Self : in out Extended) := Exit_Tree;
+      procedure Exit_Tree_Thunk
+        is new Godot.Virtuals.Node.Exit_Tree
+          (Extended, Exit_Tree_Callback);
+      Ready_Callback :
+        access procedure
+          (Self : in out Extended) := Ready;
+      procedure Ready_Thunk
+        is new Godot.Virtuals.Node.Ready
+          (Extended, Ready_Callback);
+      Get_Configuration_Warnings_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := Get_Configuration_Warnings;
+      procedure Get_Configuration_Warnings_Thunk
+        is new Godot.Virtuals.Node.Get_Configuration_Warnings
+          (Extended, Get_Configuration_Warnings_Callback);
+      Get_Accessibility_Configuration_Warnings_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.PackedStringArray := Get_Accessibility_Configuration_Warnings;
+      procedure Get_Accessibility_Configuration_Warnings_Thunk
+        is new Godot.Virtuals.Node.Get_Accessibility_Configuration_Warnings
+          (Extended, Get_Accessibility_Configuration_Warnings_Callback);
+      Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Input;
+      procedure Input_Thunk
+        is new Godot.Virtuals.Node.Input
+          (Extended, Input_Callback);
+      Shortcut_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Shortcut_Input;
+      procedure Shortcut_Input_Thunk
+        is new Godot.Virtuals.Node.Shortcut_Input
+          (Extended, Shortcut_Input_Callback);
+      Unhandled_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Unhandled_Input;
+      procedure Unhandled_Input_Thunk
+        is new Godot.Virtuals.Node.Unhandled_Input
+          (Extended, Unhandled_Input_Callback);
+      Unhandled_Key_Input_Callback :
+        access procedure
+          (Self  : in out Extended;
+           Event : Godot.InputEvent.InputEvent'Class) := Unhandled_Key_Input;
+      procedure Unhandled_Key_Input_Thunk
+        is new Godot.Virtuals.Node.Unhandled_Key_Input
+          (Extended, Unhandled_Key_Input_Callback);
+      Get_Focused_Accessibility_Element_Callback :
+        access function
+          (Self : in out Extended)
+          return Godot.RID := Get_Focused_Accessibility_Element;
+      procedure Get_Focused_Accessibility_Element_Thunk
+        is new Godot.Virtuals.Node.Get_Focused_Accessibility_Element
+          (Extended, Get_Focused_Accessibility_Element_Callback);
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Register is
+      begin
+         Class := Registry.New_Class (Name, "VideoStreamPlayer", New_Instance'Unrestricted_Access,
+           Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Has_Point /= null then
+            Registry.Add_Virtual (Class, "_has_point", Has_Point_Thunk'Unrestricted_Access);
+         end if;
+         if Structured_Text_Parser /= null then
+            Registry.Add_Virtual (Class, "_structured_text_parser", Structured_Text_Parser_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Maximum_Size /= null then
+            Registry.Add_Virtual (Class, "_get_maximum_size", Get_Maximum_Size_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Minimum_Size /= null then
+            Registry.Add_Virtual (Class, "_get_minimum_size", Get_Minimum_Size_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Tooltip /= null then
+            Registry.Add_Virtual (Class, "_get_tooltip", Get_Tooltip_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Tooltip_Auto_Translate_Mode_At /= null then
+            Registry.Add_Virtual (Class, "_get_tooltip_auto_translate_mode_at",
+              Get_Tooltip_Auto_Translate_Mode_At_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Drag_Data /= null then
+            Registry.Add_Virtual (Class, "_get_drag_data", Get_Drag_Data_Thunk'Unrestricted_Access);
+         end if;
+         if Can_Drop_Data /= null then
+            Registry.Add_Virtual (Class, "_can_drop_data", Can_Drop_Data_Thunk'Unrestricted_Access);
+         end if;
+         if Drop_Data /= null then
+            Registry.Add_Virtual (Class, "_drop_data", Drop_Data_Thunk'Unrestricted_Access);
+         end if;
+         if Make_Custom_Tooltip /= null then
+            Registry.Add_Virtual (Class, "_make_custom_tooltip", Make_Custom_Tooltip_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Cursor_Shape /= null then
+            Registry.Add_Virtual (Class, "_get_cursor_shape", Get_Cursor_Shape_Thunk'Unrestricted_Access);
+         end if;
+         if Accessibility_Get_Contextual_Info /= null then
+            Registry.Add_Virtual (Class, "_accessibility_get_contextual_info",
+              Accessibility_Get_Contextual_Info_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Accessibility_Container_Name /= null then
+            Registry.Add_Virtual (Class, "_get_accessibility_container_name",
+              Get_Accessibility_Container_Name_Thunk'Unrestricted_Access);
+         end if;
+         if Gui_Input /= null then
+            Registry.Add_Virtual (Class, "_gui_input", Gui_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Draw /= null then
+            Registry.Add_Virtual (Class, "_draw", Draw_Thunk'Unrestricted_Access);
+         end if;
+         if Process /= null then
+            Registry.Add_Virtual (Class, "_process", Process_Thunk'Unrestricted_Access);
+         end if;
+         if Physics_Process /= null then
+            Registry.Add_Virtual (Class, "_physics_process", Physics_Process_Thunk'Unrestricted_Access);
+         end if;
+         if Enter_Tree /= null then
+            Registry.Add_Virtual (Class, "_enter_tree", Enter_Tree_Thunk'Unrestricted_Access);
+         end if;
+         if Exit_Tree /= null then
+            Registry.Add_Virtual (Class, "_exit_tree", Exit_Tree_Thunk'Unrestricted_Access);
+         end if;
+         if Ready /= null then
+            Registry.Add_Virtual (Class, "_ready", Ready_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Configuration_Warnings /= null then
+            Registry.Add_Virtual (Class, "_get_configuration_warnings",
+              Get_Configuration_Warnings_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Accessibility_Configuration_Warnings /= null then
+            Registry.Add_Virtual (Class, "_get_accessibility_configuration_warnings",
+              Get_Accessibility_Configuration_Warnings_Thunk'Unrestricted_Access);
+         end if;
+         if Input /= null then
+            Registry.Add_Virtual (Class, "_input", Input_Thunk'Unrestricted_Access);
+         end if;
+         if Shortcut_Input /= null then
+            Registry.Add_Virtual (Class, "_shortcut_input", Shortcut_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Unhandled_Input /= null then
+            Registry.Add_Virtual (Class, "_unhandled_input", Unhandled_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Unhandled_Key_Input /= null then
+            Registry.Add_Virtual (Class, "_unhandled_key_input", Unhandled_Key_Input_Thunk'Unrestricted_Access);
+         end if;
+         if Get_Focused_Accessibility_Element /= null then
+            Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
+              Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
+         end if;
+         Registry.Register (Class);
+      end Register;
+
+      function Get (Item : Godot.Wrapper'Class) return access Extended is
+        (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
+
+   end Extension;
+
+   procedure Register is
+   begin
+      Runtime.Register_Class ("VideoStreamPlayer", Godot.VideoStreamPlayer.VideoStreamPlayer'Tag, Make'Access);
+   end Register;
+
+begin
+   Register;
+end Godot.VideoStreamPlayer;
