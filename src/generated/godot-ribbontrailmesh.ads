@@ -5,6 +5,7 @@ with Godot.Callables;
 with Godot.Classes;
 with Godot.Global_Scope;
 with Godot.PrimitiveMesh;
+with Godot.Properties;
 with Godot.Signals;
 with Interfaces;
 limited with Godot.Curve;
@@ -89,6 +90,21 @@ package Godot.RibbonTrailMesh is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  The class options and object callbacks below are documented in Godot.Classes.
+      Is_Abstract : Boolean := False;
+      Is_Virtual : Boolean := False;
+      Icon : Standard.String := "";
+      Image : access function (Self : Extended) return Standard.String := null;
+      Revert_Property : access function
+        (Self : Extended; Property : Standard.String; Value : out Godot.Variant) return Boolean := null;
+      Validate_Property : access procedure
+        (Self : Extended; Property : Standard.String; Usage : in out Godot.Global_Scope.PropertyUsageFlags)
+        := null;
+      Get_Property : access function
+        (Self : Extended; Property : Standard.String; Value : out Godot.Variant) return Boolean := null;
+      Set_Property : access function
+        (Self : in out Extended; Property : Standard.String; Value : Godot.Variant) return Boolean := null;
+      Property_List : access function (Self : Extended) return Godot.Properties.Property_List := null;
       --  Override this method to customize how this primitive mesh should be generated. Should return an
       --  Array where each element is another Array of values required for the mesh (see the Mesh.ArrayType
       --  constants). (Godot's _create_mesh_array; in full: Godot.PrimitiveMesh.Extension)
@@ -217,7 +233,9 @@ package Godot.RibbonTrailMesh is
            Path : Godot.GString) := null;
    package Extension is
 
-      package Shared is new Godot.Classes (Extended, Name, "RibbonTrailMesh", Runs_In_Editor, Notification);
+      package Shared is new Godot.Classes
+        (Extended, Name, "RibbonTrailMesh", Runs_In_Editor, Notification, Is_Abstract, Is_Virtual, Icon, Image,
+         Revert_Property, Validate_Property, Get_Property, Set_Property, Property_List);
 
       --  Make the class known to Godot, with the overrides given and every method, property and signal
       --  instantiated so far.
@@ -265,8 +283,21 @@ package Godot.RibbonTrailMesh is
          Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT)
         renames Shared.Add_Property;
       function Get (Item : Godot.Wrapper'Class) return access Extended renames Shared.Get;
+      procedure Add_Constant
+        (Constant_Name : Standard.String;
+         Value         : Long_Long_Integer;
+         Enum_Name     : Standard.String := "";
+         Bitfield      : Boolean := False) renames Shared.Add_Constant;
+      procedure Add_Group (Group_Name : Standard.String; Prefix : Standard.String := "")
+        renames Shared.Add_Group;
+      procedure Add_Subgroup (Subgroup_Name : Standard.String; Prefix : Standard.String := "")
+        renames Shared.Add_Subgroup;
+      procedure Add_Editor_Plugin renames Shared.Add_Editor_Plugin;
       generic package Property renames Shared.Property;
       generic package Read_Only_Property renames Shared.Read_Only_Property;
+      generic package Enumeration renames Shared.Enumeration;
+      generic package Group renames Shared.Group;
+      generic package Subgroup renames Shared.Subgroup;
       generic package Function_0 renames Shared.Function_0;
       generic package Function_1 renames Shared.Function_1;
       generic package Function_2 renames Shared.Function_2;
@@ -282,6 +313,16 @@ package Godot.RibbonTrailMesh is
       generic package Signal_2 renames Shared.Signal_2;
       generic package Signal_3 renames Shared.Signal_3;
       generic package Signal_4 renames Shared.Signal_4;
+      generic package Script_Procedure_0 renames Shared.Script_Procedure_0;
+      generic package Script_Procedure_1 renames Shared.Script_Procedure_1;
+      generic package Script_Procedure_2 renames Shared.Script_Procedure_2;
+      generic package Script_Procedure_3 renames Shared.Script_Procedure_3;
+      generic package Script_Procedure_4 renames Shared.Script_Procedure_4;
+      generic package Script_Function_0 renames Shared.Script_Function_0;
+      generic package Script_Function_1 renames Shared.Script_Function_1;
+      generic package Script_Function_2 renames Shared.Script_Function_2;
+      generic package Script_Function_3 renames Shared.Script_Function_3;
+      generic package Script_Function_4 renames Shared.Script_Function_4;
 
    end Extension;
 

@@ -4,6 +4,7 @@
 with Interfaces;
 with System;
 with Godot.Callables;
+with Godot.Properties;
 with Godot.Signals;
 
 private package Godot.Registry is
@@ -32,6 +33,36 @@ private package Godot.Registry is
    --  Send the class's notifications (_notification in GDScript) to Notify.
    procedure Set_Notification (Class : Class_Access; Notify : not null Notify_Procedure);
 
+   --  Callbacks on the Ada object at Instance, each optional (null): its text for str () and print (); the value a
+   --  property reverts to in the inspector (False: none); a change to how the inspector shows a property (Usage is
+   --  its PROPERTY_USAGE_ flags); properties the object decides itself: reading one, writing one (False: not one
+   --  of its own), listing them.
+   type Image_Function is access function (Instance : System.Address) return Standard.String;
+   type Revert_Function is access function
+     (Instance : System.Address; Property : Standard.String; Value : out Variant) return Boolean;
+   type Validate_Procedure is access procedure
+     (Instance : System.Address; Property : Standard.String; Usage : in out Interfaces.Unsigned_64);
+   type Get_Function is access function
+     (Instance : System.Address; Property : Standard.String; Value : out Variant) return Boolean;
+   type Set_Function is access function
+     (Instance : System.Address; Property : Standard.String; Value : Variant) return Boolean;
+   type List_Function is access function (Instance : System.Address) return Properties.Property_List;
+
+   --  Is_Abstract: Godot makes no object of the class, only of other extension classes derived from it.
+   --  Is_Virtual: no object of the class itself, but of scripts extending it. Icon: the editor's icon for the
+   --  class, a res:// path ("" for the parent's).
+   procedure Set_Options
+     (Class        : Class_Access;
+      Is_Abstract  : Boolean;
+      Is_Virtual   : Boolean;
+      Icon         : Standard.String;
+      Image        : Image_Function;
+      Revert       : Revert_Function;
+      Validate     : Validate_Procedure;
+      Get_Property : Get_Function;
+      Set_Property : Set_Function;
+      List         : List_Function);
+
    --  Make Thunk the class's override of the virtual method Name (as Godot spells it: _ready).
    procedure Add_Virtual (Class : Class_Access; Name : Standard.String; Thunk : not null Virtual_Thunk);
 
@@ -41,7 +72,34 @@ private package Godot.Registry is
    --  Add a signal to a registered class. Raises Program_Error if the class is not registered yet.
    procedure Add_Signal (Class : Class_Access; Name : Standard.String; Arguments : Signals.Argument_List);
 
-   --  Unregister every class, in the reverse order of registration.
+   --  The integer constant Name of a registered class, in its enum Enum_Name ("" for none).
+   procedure Add_Constant
+     (Class : Class_Access; Enum_Name, Name : Standard.String; Value : Interfaces.Integer_64; Bitfield : Boolean);
+
+   --  Start a group (or a subgroup of the current group) of the properties added after it; Prefix, if not empty,
+   --  limits it to the properties whose names start with it.
+   procedure Add_Group (Class : Class_Access; Name, Prefix : Standard.String; Subgroup : Boolean);
+
+   --  Declare the method Name of a registered class for scripts to override (a virtual method of the class).
+   procedure Add_Script_Method
+     (Class     : Class_Access;
+      Name      : Standard.String;
+      Arguments : Signals.Argument_List;
+      Returns   : Boolean;
+      Result    : Variant_Type);
+
+   --  Whether the script of the engine object Object overrides the method Name.
+   function Has_Script_Method (Object : System.Address; Name : Standard.String) return Boolean;
+
+   --  Call the script's method Name on Object; raises Godot_Error if the call fails.
+   function Call_Script_Method
+     (Object : System.Address; Name : Standard.String; Arguments : Variant_Array) return Variant;
+
+   --  Make the registered class Name, which extends EditorPlugin, a plugin of the editor; Remove_Editor_Plugins
+   --  takes every one away again, as the Editor level shuts down.
+   procedure Add_Editor_Plugin (Class : Class_Access);
+   procedure Remove_Editor_Plugins;
+
    --  An Ada method of a registered class: Invoke runs it on the Ada object at Instance.
    type Method_Binding is abstract tagged limited null record;
    procedure Invoke
@@ -94,6 +152,7 @@ private package Godot.Registry is
       Setter      : Standard.String;
       Getter      : Standard.String);
 
+   --  Unregister every class, in the reverse order of registration.
    procedure Unregister_All;
 
    --  The address of argument Index (from 1) in the engine's argument array.
@@ -129,6 +188,16 @@ private
       Virtuals       : Virtual_Access;
       Notify         : Notify_Procedure;
       Methods        : Method_Access;  --  Freed when the class is unregistered.
+      Is_Abstract    : Boolean := False;
+      Is_Virtual     : Boolean := False;
+      Icon           : Text;
+      Image          : Image_Function;
+      Revert         : Revert_Function;
+      Validate       : Validate_Procedure;
+      Get_Property   : Get_Function;
+      Set_Property   : Set_Function;
+      List           : List_Function;
+      Editor_Plugin  : Boolean := False;
       Registered     : Boolean := False;
       Next           : Class_Access;
    end record;

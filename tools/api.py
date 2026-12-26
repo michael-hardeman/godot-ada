@@ -1764,14 +1764,15 @@ class Generator:
         spec_text = code_text(visible)
         spec_withs, limited = set(), set()
         for unit in set(re.findall(r"\b(Godot\.\w+)\.", spec_text)) - {package, "Godot.Runtime"}:
-            if unit in ancestor_packages or unit in ("Godot.Global_Scope", "Godot.Signals", "Godot.Callables"):
+            if unit in ancestor_packages or unit in ("Godot.Global_Scope", "Godot.Signals", "Godot.Callables",
+                                                     "Godot.Properties"):
                 spec_withs.add(unit)
             else:
                 limited.add(unit)
         body_text = code_text(body)
         withs = (set(re.findall(r"\b(Godot\.\w+)\.", body_text)) | {"Godot.Runtime"}) - {package}
         spec_lines = header("extension_api.json")
-        if "Godot.Classes (" in spec_text:
+        if "is new Godot.Classes" in spec_text:
             spec_withs.add("Godot.Classes")
         spec_lines += [f"with {p};" for p in sorted(spec_withs)]
         spec_lines += [f"with {unit};" for unit in ("Interfaces", "System") if re.search(rf"(?<![\w.]){unit}\.", spec_text)]
@@ -1972,9 +1973,13 @@ class Generator:
         virtuals = self.virtuals_of(godot)
         reserved = {"extended", "name", "runs_in_editor", "notification", "register", "get", "add_signal", "method",
                     "to_callable", "add_method", "function_method", "getter", "setter", "add_property",
-                    "add_static_method", "property", "read_only_property", "shared"}
-        reserved |= {f"{kind}_{n}" for kind in ("function", "procedure", "signal")
-                     for n in range(MAX_TYPED_ARGUMENTS + 1)}
+                    "add_static_method", "property", "read_only_property", "shared", "is_abstract", "is_virtual",
+                    "icon", "image", "revert_property", "validate_property", "get_property", "set_property",
+                    "property_list",
+                    "add_constant", "add_group", "add_subgroup", "add_editor_plugin", "enumeration", "group",
+                    "subgroup"}
+        reserved |= {f"{kind}_{n}" for kind in ("function", "procedure", "signal", "script_procedure",
+                                                "script_function") for n in range(MAX_TYPED_ARGUMENTS + 1)}
         formals = []
         for owner, method in virtuals:
             formal = Names.subprogram(method["name"])
@@ -1993,6 +1998,21 @@ class Generator:
             "      --  Every notification the object receives, as _notification in GDScript: What is one of the",
             "      --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.",
             "      Notification : access procedure (Self : in out Extended; What : Integer) := null;",
+            "      --  The class options and object callbacks below are documented in Godot.Classes.",
+            "      Is_Abstract : Boolean := False;",
+            "      Is_Virtual : Boolean := False;",
+            "      Icon : Standard.String := \"\";",
+            "      Image : access function (Self : Extended) return Standard.String := null;",
+            "      Revert_Property : access function",
+            "        (Self : Extended; Property : Standard.String; Value : out Godot.Variant) return Boolean := null;",
+            "      Validate_Property : access procedure",
+            "        (Self : Extended; Property : Standard.String; Usage : in out Godot.Global_Scope.PropertyUsageFlags)",
+            "        := null;",
+            "      Get_Property : access function",
+            "        (Self : Extended; Property : Standard.String; Value : out Godot.Variant) return Boolean := null;",
+            "      Set_Property : access function",
+            "        (Self : in out Extended; Property : Standard.String; Value : Godot.Variant) return Boolean := null;",
+            "      Property_List : access function (Self : Extended) return Godot.Properties.Property_List := null;",
         ]
         for formal, owner, method in formals:
             parameters, typed, result_ty = self.virtual_profile(owner, method, "Extended")
@@ -2049,14 +2069,29 @@ class Generator:
             "        renames Shared.Add_Property;",
             "      function Get (Item : Godot.Wrapper'Class) return access Extended renames Shared.Get;",
         ]
+        shared_profiles += [
+            "      procedure Add_Constant",
+            "        (Constant_Name : Standard.String;",
+            "         Value         : Long_Long_Integer;",
+            "         Enum_Name     : Standard.String := \"\";",
+            "         Bitfield      : Boolean := False) renames Shared.Add_Constant;",
+            "      procedure Add_Group (Group_Name : Standard.String; Prefix : Standard.String := \"\")",
+            "        renames Shared.Add_Group;",
+            "      procedure Add_Subgroup (Subgroup_Name : Standard.String; Prefix : Standard.String := \"\")",
+            "        renames Shared.Add_Subgroup;",
+            "      procedure Add_Editor_Plugin renames Shared.Add_Editor_Plugin;",
+        ]
         shared_profiles += [f"      generic package {unit} renames Shared.{unit};" for unit in
-                            ["Property", "Read_Only_Property"]
-                            + [f"{kind}_{n}" for kind in ("Function", "Procedure", "Signal")
+                            ["Property", "Read_Only_Property", "Enumeration", "Group", "Subgroup"]
+                            + [f"{kind}_{n}" for kind in ("Function", "Procedure", "Signal", "Script_Procedure",
+                                                          "Script_Function")
                                for n in range(MAX_TYPED_ARGUMENTS + 1)]]
         spec += [
             "   package Extension is",
             "",
-            f"      package Shared is new Godot.Classes (Extended, Name, \"{godot}\", Runs_In_Editor, Notification);",
+            "      package Shared is new Godot.Classes",
+            f"        (Extended, Name, \"{godot}\", Runs_In_Editor, Notification, Is_Abstract, Is_Virtual, Icon, Image,",
+            "         Revert_Property, Validate_Property, Get_Property, Set_Property, Property_List);",
             "",
             "      --  Make the class known to Godot, with the overrides given and every method, property and signal",
             "      --  instantiated so far.",

@@ -37,6 +37,9 @@ package body Godot.Extension is
       pragma Unreferenced (Userdata);
    begin
       Dispatch (On_Level_Down, Level);
+      if Level = Initialization_Level'Pos (Editor) then
+         Registry.Remove_Editor_Plugins;
+      end if;
       --  Classes are registered at the Scene level; take them away as it shuts down.
       if Level = Initialization_Level'Pos (Scene) then
          Registry.Unregister_All;

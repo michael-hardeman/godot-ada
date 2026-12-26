@@ -155,7 +155,8 @@ package body Swarm_Defense.Swarm is
    package Positions_Binding is new Swarm_Class.Function_0 (PackedVector2Array, Positions, "get_drone_positions")
      with Unreferenced;
 
-   function Player_Position (Self : Swarm) return Vector2 is (To_Vector2 (Player (Self.Game.all)));
+   function Player_Position (Self : Swarm) return Vector2 is
+     (if Self.Game = null then (others => 0.0) else To_Vector2 (Player (Self.Game.all)));
 
    procedure Set_Player_Position (Self : in out Swarm; Value : Vector2) is
    begin
@@ -167,12 +168,18 @@ package body Swarm_Defense.Swarm is
 
    function Count (Value : Natural) return Long_Long_Integer is (Long_Long_Integer (Value));
 
-   function Score_Of (Self : Swarm) return Long_Long_Integer is (Count (Score (Self.Game.all)));
-   function Wave_Of (Self : Swarm) return Long_Long_Integer is (Count (Wave (Self.Game.all)));
-   function Health_Of (Self : Swarm) return Long_Long_Integer is (Count (Beacon_Health (Self.Game.all)));
-   function Drones_Of (Self : Swarm) return Long_Long_Integer is (Count (Drones (Self.Game.all)));
-   function Bullets_Of (Self : Swarm) return Long_Long_Integer is (Count (Bullets (Self.Game.all)));
-   function Over_Of (Self : Swarm) return Boolean is (Over (Self.Game.all));
+   function Score_Of (Self : Swarm) return Long_Long_Integer is
+     (if Self.Game = null then 0 else Count (Score (Self.Game.all)));
+   function Wave_Of (Self : Swarm) return Long_Long_Integer is
+     (if Self.Game = null then 0 else Count (Wave (Self.Game.all)));
+   function Health_Of (Self : Swarm) return Long_Long_Integer is
+     (if Self.Game = null then 0 else Count (Beacon_Health (Self.Game.all)));
+   function Drones_Of (Self : Swarm) return Long_Long_Integer is
+     (if Self.Game = null then 0 else Count (Drones (Self.Game.all)));
+   function Bullets_Of (Self : Swarm) return Long_Long_Integer is
+     (if Self.Game = null then 0 else Count (Bullets (Self.Game.all)));
+   function Over_Of (Self : Swarm) return Boolean is
+     (if Self.Game = null then False else Over (Self.Game.all));
    function Step_Usec_Of (Self : Swarm) return Long_Long_Integer is (Self.Step_Usec);
 
    package Score_Property is new Swarm_Class.Read_Only_Property (Long_Long_Integer, Score_Of, "score")

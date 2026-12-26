@@ -9,8 +9,10 @@ with Godot.ItemList;
 with Godot.JSON;
 with Godot.PhysicsRayQueryParameters2D;
 with Smoke.Mover;
+with Smoke.Plugin;
 with Smoke.Results;
 with Smoke.Scripted;
+with Smoke.Shapes;
 with Smoke.Signals;
 with Smoke.Threads;
 
@@ -159,6 +161,9 @@ package body Smoke is
    procedure Initialize (Level : Godot.Extension.Initialization_Level) is
       use type Godot.Extension.Initialization_Level;
    begin
+      if Level = Godot.Extension.Editor then
+         Plugin.Register;
+      end if;
       if Level /= Godot.Extension.Scene then
          return;
       end if;
@@ -167,6 +172,7 @@ package body Smoke is
       Threads.Worker_Class.Register;
       Mover.Mover_Class.Register;
       Scripted.Register;
+      Shapes.Register;
       --  In the editor these classes are placeholders that run no Ada code: nothing to check.
       if Engine.Is_Editor_Hint then
          return;

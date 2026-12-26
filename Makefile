@@ -43,6 +43,10 @@ smoke: build
 	mkdir -p tests/smoke/.godot && echo "res://smoke.gdextension" > tests/smoke/.godot/extension_list.cfg
 	cd tests/smoke && timeout $(GODOT_TIMEOUT) $(GODOT_BINARY) --headless --path . > smoke.log 2>&1; status=$$?; cat smoke.log; \
 		grep -q "^SMOKE PASS$$" smoke.log && [ $$status -eq 0 ]
+	@# The editor: the Ada editor plugin must enter, and no Ada code may raise.
+	cd tests/smoke && timeout $(GODOT_TIMEOUT) $(GODOT_BINARY) --headless --editor --quit-after 100 --path . \
+		> editor.log 2>&1; status=$$?; cat editor.log; grep -q "^SMOKE EDITOR PLUGIN ENTERED$$" editor.log \
+		&& ! grep "raised" editor.log && [ $$status -eq 0 ]
 
 # A new project from tools/new_project.py, in a scratch directory: it must build and pass its own check.
 scaffold: build
@@ -59,6 +63,9 @@ $(EXAMPLES): build
 	mkdir -p examples/$@/.godot && echo "res://$@.gdextension" > examples/$@/.godot/extension_list.cfg
 	cd examples/$@ && timeout $(GODOT_TIMEOUT) $(GODOT_BINARY) --headless --path . -- --selftest > selftest.log 2>&1; status=$$?; \
 		cat selftest.log; grep -q "^EXAMPLE PASS$$" selftest.log && [ $$status -eq 0 ]
+	@# The editor reads every property of a new object, before Ready; none may raise.
+	cd examples/$@ && timeout $(GODOT_TIMEOUT) $(GODOT_BINARY) --headless --editor --quit-after 200 --path . \
+		> editor.log 2>&1; status=$$?; ! grep "raised" editor.log && [ $$status -eq 0 ]
 
 # The library is preloaded too, so it stays mapped after Godot unloads it and the report can name its frames.
 # gprbuild does not relink for a changed scenario: remove the library first, and again for the normal build after.

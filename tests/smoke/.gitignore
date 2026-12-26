@@ -3,3 +3,4 @@ lib/
 .godot/
 smoke.log
 leaks.log
+editor.log

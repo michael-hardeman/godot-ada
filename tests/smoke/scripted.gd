@@ -1,6 +1,17 @@
 extends AdaScripted
 ## Drives the Ada class AdaScripted from GDScript; reports each check to Ada through its check method.
 
+var on_bumped_counts: Array[int] = []
+
+
+# Overrides of the Ada class's script methods.
+func _on_bumped(count: int) -> void:
+	on_bumped_counts.append(count)
+
+
+func _scaled(value: int) -> int:
+	return value * 3
+
 
 func _ready() -> void:
 	check(speed == 42.0, "the scene file's speed reaches the Ada setter: %s" % speed)
@@ -68,5 +79,57 @@ func _ready() -> void:
 				arguments.append([argument["name"], argument["type"]])
 	check(arguments == [["x", TYPE_INT], ["y", TYPE_INT], ["label", TYPE_STRING]],
 			"typed arguments' names and types: %s" % [arguments])
+
+	check(on_bumped_counts == [1, 2, 3], "Ada calls the script's override of a script method: %s" % [on_bumped_counts])
+	check(scaled_by_script(4) == 12 and overrides_scaled(), "a script function's override and its result")
+	var plain := AdaScripted.new()
+	check(plain.scaled_by_script(4) == -1 and not plain.overrides_scaled(), "the default where no script overrides")
+	plain.free()
+	var virtual_flags := -1
+	for method in ClassDB.class_get_method_list("AdaScripted", true):
+		if method["name"] == "_on_bumped":
+			virtual_flags = method["flags"]
+	check(virtual_flags != -1 and virtual_flags & METHOD_FLAG_VIRTUAL != 0, "a script method is virtual in ClassDB")
+
+	check(AdaScripted.MODE_SLOW == 0 and AdaScripted.MODE_FAST == 1 and AdaScripted.MODE_TURBO == 5,
+			"an Ada enum's literals are class constants, with their representation values")
+	var modes := ClassDB.class_get_enum_constants("AdaScripted", "Mode")
+	check(modes == PackedStringArray(["MODE_SLOW", "MODE_FAST", "MODE_TURBO"]), "the constants make the enum Mode: %s" % [modes])
+	check(mode == AdaScripted.MODE_SLOW, "an enum property's initial value")
+	mode = AdaScripted.MODE_TURBO
+	check(mode == 5, "an enum property set from GDScript")
+
+	var names: Array[String] = []
+	var groups := {}
+	var usages := {}
+	var hints := {}
+	for property in get_property_list():
+		names.append(property["name"])
+		usages[property["name"]] = property["usage"]
+		hints[property["name"]] = property["hint_string"]
+		if property["usage"] & (PROPERTY_USAGE_GROUP | PROPERTY_USAGE_SUBGROUP):
+			groups[property["name"]] = property["usage"] & (PROPERTY_USAGE_GROUP | PROPERTY_USAGE_SUBGROUP)
+	check(groups.get("Stats") == PROPERTY_USAGE_GROUP and groups.get("Counters") == PROPERTY_USAGE_SUBGROUP,
+			"a group and a subgroup: %s" % [groups])
+	check(names.find("Stats") < names.find("health") and names.find("health") < names.find("Counters")
+			and names.find("Counters") < names.find("bump_count"), "groups come before their properties: %s" % [names])
+	check(hints.get("mode") == "MODE_SLOW:0,MODE_FAST:1,MODE_TURBO:5", "an enum property's hint: %s" % hints.get("mode"))
+	check(usages.get("label", 0) & PROPERTY_USAGE_READ_ONLY != 0, "Validate_Property makes label read-only")
+	check(usages.get("speed", 0) & PROPERTY_USAGE_READ_ONLY == 0, "and leaves the others")
+
+	check(str(self) == "AdaScripted(health 25)", "the class's text for str: %s" % str(self))
+	check(property_can_revert("health") and property_get_revert("health") == 10, "health reverts to 10")
+	check(not property_can_revert("speed"), "speed has no revert value")
+
+	check("extra" in names, "a dynamic property is listed")
+	set("extra", 9)
+	check(get("extra") == 9, "a dynamic property set and read")
+	set("no_such", 1)
+	check(get("no_such") == null, "a name that is not a property stays unknown")
+
+	var shape: Object = load("res://shape.gd").new()
+	check(shape != null and shape.describe() == "a shape of 4 sides", "a script extending a virtual Ada class")
+	check(not ClassDB.can_instantiate("AdaBase") and ClassDB.is_class_enabled("AdaBase"),
+			"an abstract class is registered but cannot be instantiated")
 
 	script_done()

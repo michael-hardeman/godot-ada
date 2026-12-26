@@ -2,6 +2,7 @@ with Ada.Unchecked_Conversion;
 with Ada.Unchecked_Deallocation;
 with Ada.Containers.Hashed_Maps;
 with System.Storage_Elements;
+with Godot.Global_Scope;
 with Godot.Runtime;
 with Godot.Thin;
 
@@ -13,6 +14,7 @@ package body Godot.Registry is
    use type Thin.GDExtensionCallErrorType;
    use type Thin.GDExtensionClassMethodFlags;
    use type Interfaces.Unsigned_32;
+   use type Interfaces.Unsigned_64;
 
    --  Registered classes, most recent first. Changed only by Register and Unregister_All, which run as the library
    --  initializes and shuts down, on the main thread.
@@ -83,7 +85,8 @@ package body Godot.Registry is
          Notify         => null,
          Methods        => null,
          Registered     => False,
-         Next           => null);
+         Next           => null,
+         others         => <>);
    end New_Class;
 
    procedure Add_Virtual (Class : Class_Access; Name : Standard.String; Thunk : not null Virtual_Thunk) is
@@ -95,6 +98,29 @@ package body Godot.Registry is
    begin
       Class.Notify := Notify;
    end Set_Notification;
+
+   procedure Set_Options
+     (Class        : Class_Access;
+      Is_Abstract  : Boolean;
+      Is_Virtual   : Boolean;
+      Icon         : Standard.String;
+      Image        : Image_Function;
+      Revert       : Revert_Function;
+      Validate     : Validate_Procedure;
+      Get_Property : Get_Function;
+      Set_Property : Set_Function;
+      List         : List_Function) is
+   begin
+      Class.Is_Abstract := Is_Abstract;
+      Class.Is_Virtual := Is_Virtual;
+      Class.Icon := (if Icon = "" then null else new Standard.String'(Icon));
+      Class.Image := Image;
+      Class.Revert := Revert;
+      Class.Validate := Validate;
+      Class.Get_Property := Get_Property;
+      Class.Set_Property := Set_Property;
+      Class.List := List;
+   end Set_Options;
 
    function Argument (Arguments : System.Address; Index : Positive) return System.Address is
       use System.Storage_Elements;
@@ -265,28 +291,263 @@ package body Godot.Registry is
          Runtime.Report (Error);
    end Notification;
 
+   function Name_Of (Name : Thin.GDExtensionConstStringNamePtr) return Standard.String is
+     (Runtime.Name_To_UTF_8 (System.Address (Name)));
+
+   procedure To_String
+     (Instance : Thin.GDExtensionClassInstancePtr;
+      Valid    : access Thin.GDExtensionBool;
+      Text     : Thin.GDExtensionStringPtr)
+     with Convention => C;
+
+   procedure To_String
+     (Instance : Thin.GDExtensionClassInstancePtr;
+      Valid    : access Thin.GDExtensionBool;
+      Text     : Thin.GDExtensionStringPtr)
+   is
+      Header : constant Header_Access := To_Header (Instance);
+   begin
+      Store (System.Address (Text), GString'(+Header.Class.Image (Header.Instance)));
+      Valid.all := 1;
+   exception
+      when Error : others =>
+         Runtime.Report (Error);
+         Valid.all := 0;
+   end To_String;
+
+   function Can_Revert (Instance : Thin.GDExtensionClassInstancePtr; Name : Thin.GDExtensionConstStringNamePtr)
+     return Thin.GDExtensionBool
+     with Convention => C;
+
+   function Can_Revert (Instance : Thin.GDExtensionClassInstancePtr; Name : Thin.GDExtensionConstStringNamePtr)
+     return Thin.GDExtensionBool
+   is
+      Header : constant Header_Access := To_Header (Instance);
+      Value  : Variant;
+   begin
+      return (if Header.Class.Revert (Header.Instance, Name_Of (Name), Value) then 1 else 0);
+   exception
+      when Error : others =>
+         Runtime.Report (Error);
+         return 0;
+   end Can_Revert;
+
+   function Get_Revert
+     (Instance : Thin.GDExtensionClassInstancePtr;
+      Name     : Thin.GDExtensionConstStringNamePtr;
+      Result   : Thin.GDExtensionVariantPtr) return Thin.GDExtensionBool
+     with Convention => C;
+
+   function Get_Revert
+     (Instance : Thin.GDExtensionClassInstancePtr;
+      Name     : Thin.GDExtensionConstStringNamePtr;
+      Result   : Thin.GDExtensionVariantPtr) return Thin.GDExtensionBool
+   is
+      Header : constant Header_Access := To_Header (Instance);
+      Value  : Variant;
+   begin
+      if Header.Class.Revert (Header.Instance, Name_Of (Name), Value) then
+         Store (System.Address (Result), Value);
+         return 1;
+      end if;
+      return 0;
+   exception
+      when Error : others =>
+         Runtime.Report (Error);
+         return 0;
+   end Get_Revert;
+
+   function Validate (Instance : Thin.GDExtensionClassInstancePtr; Property : access Thin.GDExtensionPropertyInfo)
+     return Thin.GDExtensionBool
+     with Convention => C;
+
+   function Validate (Instance : Thin.GDExtensionClassInstancePtr; Property : access Thin.GDExtensionPropertyInfo)
+     return Thin.GDExtensionBool
+   is
+      Header : constant Header_Access := To_Header (Instance);
+      Usage  : Interfaces.Unsigned_64 := Interfaces.Unsigned_64 (Property.usage);
+   begin
+      Header.Class.Validate (Header.Instance, Name_Of (Thin.GDExtensionConstStringNamePtr (Property.name)), Usage);
+      Property.usage := Interfaces.Unsigned_32 (Usage and 16#FFFF_FFFF#);
+      return 1;
+   exception
+      when Error : others =>
+         Runtime.Report (Error);
+         return 0;
+   end Validate;
+
+   function Get_Property
+     (Instance : Thin.GDExtensionClassInstancePtr;
+      Name     : Thin.GDExtensionConstStringNamePtr;
+      Result   : Thin.GDExtensionVariantPtr) return Thin.GDExtensionBool
+     with Convention => C;
+
+   function Get_Property
+     (Instance : Thin.GDExtensionClassInstancePtr;
+      Name     : Thin.GDExtensionConstStringNamePtr;
+      Result   : Thin.GDExtensionVariantPtr) return Thin.GDExtensionBool
+   is
+      Header : constant Header_Access := To_Header (Instance);
+      Value  : Variant;
+   begin
+      if Header.Class.Get_Property (Header.Instance, Name_Of (Name), Value) then
+         Store (System.Address (Result), Value);
+         return 1;
+      end if;
+      return 0;
+   exception
+      when Error : others =>
+         Runtime.Report (Error);
+         return 0;
+   end Get_Property;
+
+   function Set_Property
+     (Instance : Thin.GDExtensionClassInstancePtr;
+      Name     : Thin.GDExtensionConstStringNamePtr;
+      Value    : Thin.GDExtensionConstVariantPtr) return Thin.GDExtensionBool
+     with Convention => C;
+
+   function Set_Property
+     (Instance : Thin.GDExtensionClassInstancePtr;
+      Name     : Thin.GDExtensionConstStringNamePtr;
+      Value    : Thin.GDExtensionConstVariantPtr) return Thin.GDExtensionBool
+   is
+      Header : constant Header_Access := To_Header (Instance);
+   begin
+      return (if Header.Class.Set_Property (Header.Instance, Name_Of (Name), Variant_At (System.Address (Value)))
+              then 1 else 0);
+   exception
+      when Error : others =>
+         Runtime.Report (Error);
+         return 0;
+   end Set_Property;
+
+   --  A list given to Godot by Get_Property_List, kept until Godot hands it back to Free_Property_List: the Ada
+   --  values its entries point into, and the entries.
+   type Info_List is array (Positive range <>) of aliased Thin.GDExtensionPropertyInfo;
+   type Property_Block (Count : Natural) is record
+      Items    : Properties.Property_List (1 .. Count);
+      No_Class : StringName;
+      Infos    : Info_List (1 .. Count);
+   end record;
+   type Block_Access is access Property_Block;
+   procedure Free is new Ada.Unchecked_Deallocation (Property_Block, Block_Access);
+
+   package Block_Maps is new Ada.Containers.Hashed_Maps
+     (Key_Type => System.Address, Element_Type => Block_Access, Hash => Hash, Equivalent_Keys => "=");
+
+   --  Godot may list properties on any thread.
+   protected Blocks is
+      procedure Include (Block : Block_Access);
+      procedure Take (List : System.Address; Block : out Block_Access);
+   private
+      Map : Block_Maps.Map;
+   end Blocks;
+
+   protected body Blocks is
+
+      procedure Include (Block : Block_Access) is
+      begin
+         Map.Include (Block.Infos (1)'Address, Block);
+      end Include;
+
+      procedure Take (List : System.Address; Block : out Block_Access) is
+         Cursor : Block_Maps.Cursor := Map.Find (List);
+      begin
+         Block := (if Block_Maps.Has_Element (Cursor) then Block_Maps.Element (Cursor) else null);
+         if Block /= null then
+            Map.Delete (Cursor);
+         end if;
+      end Take;
+
+   end Blocks;
+
+   function Get_Property_List (Instance : Thin.GDExtensionClassInstancePtr; Count : access Interfaces.Unsigned_32)
+     return access constant Thin.GDExtensionPropertyInfo
+     with Convention => C;
+
+   function Get_Property_List (Instance : Thin.GDExtensionClassInstancePtr; Count : access Interfaces.Unsigned_32)
+     return access constant Thin.GDExtensionPropertyInfo
+   is
+      Header : constant Header_Access := To_Header (Instance);
+      Items  : constant Properties.Property_List := Header.Class.List (Header.Instance);
+      Block  : Block_Access;
+   begin
+      Count.all := 0;
+      if Items'Length = 0 then
+         return null;
+      end if;
+      Block := new Property_Block'(Count => Items'Length, Items => Items, Infos => <>, No_Class => <>);
+      for Index in Block.Items'Range loop
+         declare
+            Item : Properties.Property renames Block.Items (Index);
+         begin
+            Block.Infos (Index) :=
+              (C_type      => Thin.GDExtensionVariantType (Variant_Type'Enum_Rep (Item.Kind)),
+               name        => Thin.GDExtensionStringNamePtr (Item.Name.Value.Native'Address),
+               class_name  => Thin.GDExtensionStringNamePtr (Block.No_Class.Value.Native'Address),
+               hint        => Interfaces.Unsigned_32 (Global_Scope.PropertyHint'Enum_Rep (Item.Hint)),
+               hint_string => Thin.GDExtensionStringPtr (Item.Hint_String.Value.Native'Address),
+               usage       => Interfaces.Unsigned_32 (Interfaces.Unsigned_64 (Item.Usage) and 16#FFFF_FFFF#)
+                 + (if Item.Kind = TYPE_NIL then 131_072 else 0));  --  PROPERTY_USAGE_NIL_IS_VARIANT
+         end;
+      end loop;
+      Blocks.Include (Block);
+      Count.all := Interfaces.Unsigned_32 (Items'Length);
+      return Block.Infos (1)'Access;
+   exception
+      when Error : others =>
+         Runtime.Report (Error);
+         Count.all := 0;
+         return null;
+   end Get_Property_List;
+
+   procedure Free_Property_List
+     (Instance : Thin.GDExtensionClassInstancePtr;
+      List     : access constant Thin.GDExtensionPropertyInfo;
+      Count    : Interfaces.Unsigned_32)
+     with Convention => C;
+
+   procedure Free_Property_List
+     (Instance : Thin.GDExtensionClassInstancePtr;
+      List     : access constant Thin.GDExtensionPropertyInfo;
+      Count    : Interfaces.Unsigned_32)
+   is
+      pragma Unreferenced (Instance, Count);
+      Block : Block_Access;
+   begin
+      if List /= null then
+         Blocks.Take (List.all'Address, Block);
+         Free (Block);
+      end if;
+   exception
+      when Error : others =>
+         Runtime.Report (Error);
+   end Free_Property_List;
+
    --------------------
    -- Registration --
    --------------------
 
    procedure Register (Class : Class_Access) is
+      Icon_Path   : constant GString := +(if Class.Icon = null then "" else Class.Icon.all);
       Class_Name  : aliased Interfaces.Unsigned_64 := 0;
       Parent_Name : aliased Interfaces.Unsigned_64 := 0;
       Information : aliased constant Thin.GDExtensionClassCreationInfo6 :=
-        (is_virtual                  => 0,
-         is_abstract                 => 0,
+        (is_virtual                  => (if Class.Is_Virtual then 1 else 0),
+         is_abstract                 => (if Class.Is_Abstract then 1 else 0),
          is_exposed                  => 1,
          is_runtime                  => (if Class.Runs_In_Editor then 0 else 1),
-         icon_path                   => Thin.GDExtensionConstStringPtr (System.Null_Address),
-         set_func                    => null,
-         get_func                    => null,
-         get_property_list_func      => null,
-         free_property_list_func     => null,
-         property_can_revert_func    => null,
-         property_get_revert_func    => null,
-         validate_property_func      => null,
+         icon_path                   => Thin.GDExtensionConstStringPtr (Icon_Path.Value.Native'Address),
+         set_func                    => (if Class.Set_Property = null then null else Set_Property'Access),
+         get_func                    => (if Class.Get_Property = null then null else Get_Property'Access),
+         get_property_list_func      => (if Class.List = null then null else Get_Property_List'Access),
+         free_property_list_func     => (if Class.List = null then null else Free_Property_List'Access),
+         property_can_revert_func    => (if Class.Revert = null then null else Can_Revert'Access),
+         property_get_revert_func    => (if Class.Revert = null then null else Get_Revert'Access),
+         validate_property_func      => (if Class.Validate = null then null else Validate'Access),
          notification_func           => (if Class.Notify = null then null else Notification'Access),
-         to_string_func              => null,
+         to_string_func              => (if Class.Image = null then null else To_String'Access),
          reference_func              => null,
          unreference_func            => null,
          create_instance_func        => Create_Instance'Access,
@@ -695,6 +956,140 @@ package body Godot.Registry is
          Thin.GDExtensionConstStringNamePtr (Getter_Name.Value.Native'Address));
    end Add_Property;
 
+   function Name_Pointer (Name : StringName) return Thin.GDExtensionConstStringNamePtr is
+     (Thin.GDExtensionConstStringNamePtr (Name.Value.Native'Address));
+
+   procedure Add_Constant
+     (Class : Class_Access; Enum_Name, Name : Standard.String; Value : Interfaces.Integer_64; Bitfield : Boolean)
+   is
+      Checked       : constant Class_Access := Registered (Class, "add constant " & Name);
+      Class_Name    : constant StringName := +Checked.Name.all;
+      Enum          : constant StringName := +Enum_Name;
+      Constant_Name : constant StringName := +Name;
+   begin
+      Thin.classdb_register_extension_class_integer_constant
+        (Runtime.Library, Name_Pointer (Class_Name), Name_Pointer (Enum), Name_Pointer (Constant_Name),
+         Thin.GDExtensionInt (Value), (if Bitfield then 1 else 0));
+   end Add_Constant;
+
+   procedure Add_Group (Class : Class_Access; Name, Prefix : Standard.String; Subgroup : Boolean) is
+      Checked     : constant Class_Access := Registered (Class, "add group " & Name);
+      Class_Name  : constant StringName := +Checked.Name.all;
+      Group_Name  : constant GString := +Name;
+      Group_Start : constant GString := +Prefix;
+      Group       : constant Thin.GDExtensionConstStringPtr :=
+        Thin.GDExtensionConstStringPtr (Group_Name.Value.Native'Address);
+      Start       : constant Thin.GDExtensionConstStringPtr :=
+        Thin.GDExtensionConstStringPtr (Group_Start.Value.Native'Address);
+   begin
+      if Subgroup then
+         Thin.classdb_register_extension_class_property_subgroup
+           (Runtime.Library, Name_Pointer (Class_Name), Group, Start);
+      else
+         Thin.classdb_register_extension_class_property_group
+           (Runtime.Library, Name_Pointer (Class_Name), Group, Start);
+      end if;
+   end Add_Group;
+
+   procedure Add_Script_Method
+     (Class     : Class_Access;
+      Name      : Standard.String;
+      Arguments : Signals.Argument_List;
+      Returns   : Boolean;
+      Result    : Variant_Type)
+   is
+      Checked     : constant Class_Access := Registered (Class, "add script method " & Name);
+      Count       : constant Natural := Arguments'Length;
+      Class_Name  : constant StringName := +Checked.Name.all;
+      Method_Name : constant StringName := +Name;
+      No_Class    : constant StringName := Empty;
+      No_Hint     : constant GString := Empty;
+      Infos       : aliased array (1 .. Integer'Max (Count, 1)) of aliased Thin.GDExtensionPropertyInfo;
+      Metadata    : aliased array (1 .. Integer'Max (Count, 1))
+        of aliased Thin.GDExtensionClassMethodArgumentMetadata :=
+          [others => Thin.GDEXTENSION_METHOD_ARGUMENT_METADATA_NONE];
+      Return_Info : Thin.GDExtensionPropertyInfo := Property_Info (Empty, Result, No_Class, No_Hint);
+   begin
+      if not Returns then
+         Return_Info.C_type := Thin_Type (TYPE_NIL);
+         Return_Info.usage := PROPERTY_USAGE_DEFAULT;  --  Nil without NIL_IS_VARIANT: no result.
+      end if;
+      for Index in 1 .. Count loop
+         Infos (Index) := Property_Info
+           (Arguments (Arguments'First + Index - 1).Name, Arguments (Arguments'First + Index - 1).Kind, No_Class,
+            No_Hint);
+      end loop;
+      declare
+         Information : aliased constant Thin.GDExtensionClassVirtualMethodInfo :=
+           (name                  => Thin.GDExtensionStringNamePtr (Method_Name.Value.Native'Address),
+            method_flags          =>
+              Interfaces.Unsigned_32 (Thin.GDEXTENSION_METHOD_FLAG_NORMAL + Thin.GDEXTENSION_METHOD_FLAG_VIRTUAL),
+            return_value          => Return_Info,
+            return_value_metadata => Thin.GDEXTENSION_METHOD_ARGUMENT_METADATA_NONE,
+            argument_count        => Interfaces.Unsigned_32 (Count),
+            arguments             => (if Count = 0 then null else Infos (1)'Unchecked_Access),
+            arguments_metadata    => (if Count = 0 then null else Metadata (1)'Unchecked_Access));
+      begin
+         Thin.classdb_register_extension_class_virtual_method
+           (Runtime.Library, Name_Pointer (Class_Name), Information'Access);
+      end;
+   end Add_Script_Method;
+
+   function Has_Script_Method (Object : System.Address; Name : Standard.String) return Boolean is
+      Method_Name : constant StringName := +Name;
+   begin
+      return Thin.object_has_script_method
+        (Thin.GDExtensionConstObjectPtr (Object), Name_Pointer (Method_Name)) /= 0;
+   end Has_Script_Method;
+
+   function Call_Script_Method
+     (Object : System.Address; Name : Standard.String; Arguments : Variant_Array) return Variant
+   is
+      Method_Name : constant StringName := +Name;
+      Pointers    : constant array (1 .. Integer'Max (Arguments'Length, 1))
+        of aliased Thin.GDExtensionConstVariantPtr :=
+        [for Index in 1 .. Integer'Max (Arguments'Length, 1) =>
+           (if Index > Arguments'Length then Thin.GDExtensionConstVariantPtr (System.Null_Address)
+            else Thin.GDExtensionConstVariantPtr (Arguments (Arguments'First + Index - 1).Value.Native'Address))];
+      Error       : aliased Thin.GDExtensionCallError := (Thin.GDEXTENSION_CALL_OK, 0, 0);
+   begin
+      return Result : Variant do  --  Nil: holds nothing, so the engine may construct over it.
+         Thin.object_call_script_method
+           (Thin.GDExtensionObjectPtr (Object), Name_Pointer (Method_Name),
+            (if Arguments'Length = 0 then null else Pointers (1)'Access),
+            Thin.GDExtensionInt (Arguments'Length),
+            Thin.GDExtensionUninitializedVariantPtr (Result.Value.Native'Address), Error'Access);
+         if Error.error /= Thin.GDEXTENSION_CALL_OK then
+            raise Godot_Error with "calling the script's " & Name & " failed: " & Error.error'Image
+              & " (argument" & Error.argument'Image & ")";
+         end if;
+      end return;
+   end Call_Script_Method;
+
+   procedure Add_Editor_Plugin (Class : Class_Access) is
+      Checked    : constant Class_Access := Registered (Class, "add editor plugin");
+      Class_Name : constant StringName := +Checked.Name.all;
+   begin
+      Thin.editor_add_plugin (Name_Pointer (Class_Name));
+      Checked.Editor_Plugin := True;
+   end Add_Editor_Plugin;
+
+   procedure Remove_Editor_Plugins is
+      Class : Class_Access := Classes;
+   begin
+      while Class /= null loop
+         if Class.Editor_Plugin then
+            declare
+               Class_Name : constant StringName := +Class.Name.all;
+            begin
+               Thin.editor_remove_plugin (Name_Pointer (Class_Name));
+               Class.Editor_Plugin := False;
+            end;
+         end if;
+         Class := Class.Next;
+      end loop;
+   end Remove_Editor_Plugins;
+
    type Text_Access is access all Standard.String;
    function To_Text_Access is new Ada.Unchecked_Conversion (Text, Text_Access);
    procedure Free is new Ada.Unchecked_Deallocation (Standard.String, Text_Access);
@@ -735,6 +1130,9 @@ package body Godot.Registry is
       end loop;
       Free (Class.Name);
       Free (Class.Parent);
+      if Class.Icon /= null then
+         Free (Class.Icon);
+      end if;
       Free (Class);
    end Free_Class;
 

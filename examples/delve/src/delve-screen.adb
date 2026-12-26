@@ -575,18 +575,28 @@ package body Delve.Screen is
    -- Properties --
    ----------------
 
-   function Depth_Of (Self : Screen) return Long_Long_Integer is (Long_Long_Integer (Self.Game.Level.Depth));
-   function Turn_Of (Self : Screen) return Long_Long_Integer is (Self.Game.Now / NORMAL_SPEED);
-   function Defense_Of (Self : Screen) return Long_Long_Integer is (Long_Long_Integer (Defense (Self.Game.Player.all)));
-   function Hunger_Of (Self : Screen) return String is (Hunger_Status (Self.Game.all));
-   function Over_Of (Self : Screen) return Boolean is (Over (Self.Game.all));
-   function Won_Of (Self : Screen) return Boolean is (Self.Game.Won);
-   function Epitaph_Of (Self : Screen) return String is (To_String (Self.Game.Epitaph));
-   function Kills_Of (Self : Screen) return Long_Long_Integer is (Long_Long_Integer (Self.Game.Kills));
-   function Deepest_Of (Self : Screen) return Long_Long_Integer is (Long_Long_Integer (Self.Game.Deepest));
+   function Depth_Of (Self : Screen) return Long_Long_Integer is
+     (if Self.Game = null then 0 else Long_Long_Integer (Self.Game.Level.Depth));
+   function Turn_Of (Self : Screen) return Long_Long_Integer is
+     (if Self.Game = null then 0 else Self.Game.Now / NORMAL_SPEED);
+   function Defense_Of (Self : Screen) return Long_Long_Integer is
+     (if Self.Game = null then 0 else Long_Long_Integer (Defense (Self.Game.Player.all)));
+   function Hunger_Of (Self : Screen) return String is
+     (if Self.Game = null then "" else Hunger_Status (Self.Game.all));
+   function Over_Of (Self : Screen) return Boolean is
+     (if Self.Game = null then False else Over (Self.Game.all));
+   function Won_Of (Self : Screen) return Boolean is
+     (if Self.Game = null then False else Self.Game.Won);
+   function Epitaph_Of (Self : Screen) return String is
+     (if Self.Game = null then "" else To_String (Self.Game.Epitaph));
+   function Kills_Of (Self : Screen) return Long_Long_Integer is
+     (if Self.Game = null then 0 else Long_Long_Integer (Self.Game.Kills));
+   function Deepest_Of (Self : Screen) return Long_Long_Integer is
+     (if Self.Game = null then 0 else Long_Long_Integer (Self.Game.Deepest));
    function Auto_Of (Self : Screen) return Boolean is (Self.Auto /= Off);
    function Usec_Of (Self : Screen) return Long_Long_Integer is (Self.Turn_Usec);
-   function Has_Amulet_Of (Self : Screen) return Boolean is (Has_Amulet (Self.Game.all));
+   function Has_Amulet_Of (Self : Screen) return Boolean is
+     (if Self.Game = null then False else Has_Amulet (Self.Game.all));
    function Map_Size_Of (Self : Screen) return Vector2 is
      (Vector2'(Self.Cell_W * Float (WIDTH), Self.Cell_H * Float (HEIGHT)));
 

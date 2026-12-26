@@ -1,6 +1,5 @@
 with Interfaces.C.Strings;
 with System;
-with Godot.Global_Scope;
 with Godot.Object_Values;
 with Godot.Thin;
 with Godot.RefCounted;
@@ -58,7 +57,9 @@ package body Smoke.Scripted is
       Result := To_Variant ("n" & Image (Image'First + 1 .. Image'Last));
    end Make_Name;
 
-   --  The typed forms.
+   --  The typed forms. The properties from here on are in the inspector group Stats.
+   package Stats_Group is new Scripted_Class.Group ("Stats") with Unreferenced;
+
    function Health (Self : Scripted) return Long_Long_Integer is (Self.Health);
 
    procedure Set_Health (Self : in out Scripted; Value : Long_Long_Integer) is
@@ -80,17 +81,95 @@ package body Smoke.Scripted is
 
    package Bumped is new Scripted_Class.Signal_1 (Long_Long_Integer, "bumped", "count");
 
+   --  Methods the script overrides.
+   package On_Bumped is new Scripted_Class.Script_Procedure_1 (Long_Long_Integer, "_on_bumped", "count");
+   package Scaled is new Scripted_Class.Script_Function_1 (Long_Long_Integer, Long_Long_Integer, "_scaled", "value");
+
    procedure Bump (Self : in out Scripted) is
    begin
       Self.Bumps := Self.Bumps + 1;
       Bumped.Emit (Self, Long_Long_Integer (Self.Bumps));
+      On_Bumped.Call (Self, Long_Long_Integer (Self.Bumps));
    end Bump;
+
+   --  scaled_by_script (value: int) -> int: the script's _scaled, or -1 for an object whose script has none.
+   function Scaled_By_Script (Self : in out Scripted; Value : Long_Long_Integer) return Long_Long_Integer is
+     (Scaled.Call (Self, Value, Default => -1));
+
+   package Scaled_By_Script_Method is new Scripted_Class.Function_1
+     (Long_Long_Integer, Long_Long_Integer, Scaled_By_Script, "scaled_by_script", "value") with Unreferenced;
+
+   function Overrides_Scaled (Self : in out Scripted) return Boolean is (Scaled.Overridden (Self));
+
+   package Overrides_Scaled_Method is new Scripted_Class.Function_0
+     (Boolean, Overrides_Scaled, "overrides_scaled") with Unreferenced;
+
+   --  The class enum Mode, and a property of it.
+   package Modes is new Scripted_Class.Enumeration (Mode, "Mode");
+   use Modes;
+
+   function Current (Self : Scripted) return Mode is (Self.Current);
+
+   procedure Set_Current (Self : in out Scripted; Value : Mode) is
+   begin
+      Self.Current := Value;
+   end Set_Current;
+
+   package Mode_Property is new Scripted_Class.Property
+     (Mode, Current, Set_Current, "mode", Global_Scope.PROPERTY_HINT_ENUM, Modes.Hint_String) with Unreferenced;
+
+   ----------------------
+   -- Object callbacks --
+   ----------------------
+
+   function Image (Self : Scripted) return String is
+     ("AdaScripted(health" & Self.Health'Image & ")");
+
+   function Revert (Self : Scripted; Property : String; Value : out Variant) return Boolean is
+      pragma Unreferenced (Self);
+      Nothing : Variant;
+   begin
+      Value := (if Property = "health" then To_Variant (Long_Long_Integer'(10)) else Nothing);
+      return Property = "health";
+   end Revert;
+
+   procedure Validate (Self : Scripted; Property : String; Usage : in out Global_Scope.PropertyUsageFlags) is
+      pragma Unreferenced (Self);
+      use type Global_Scope.PropertyUsageFlags;
+   begin
+      if Property = "label" then
+         Usage := Usage or Global_Scope.PROPERTY_USAGE_READ_ONLY;
+      end if;
+   end Validate;
+
+   function Get_Extra (Self : Scripted; Property : String; Value : out Variant) return Boolean is
+      Nothing : Variant;
+   begin
+      Value := (if Property = "extra" then Self.Extra else Nothing);
+      return Property = "extra";
+   end Get_Extra;
+
+   function Set_Extra (Self : in out Scripted; Property : String; Value : Variant) return Boolean is
+   begin
+      if Property = "extra" then
+         Self.Extra := Value;
+      end if;
+      return Property = "extra";
+   end Set_Extra;
+
+   function Extras (Self : Scripted) return Properties.Property_List is
+      pragma Unreferenced (Self);
+   begin
+      return [1 => (Name => +"extra", Kind => TYPE_INT, others => <>)];
+   end Extras;
 
    package Bump_Method is new Scripted_Class.Procedure_0 (Bump, "bump") with Unreferenced;
 
    function Bumps (Self : in out Scripted) return Long_Long_Integer is (Long_Long_Integer (Self.Bumps));
 
    package Bumps_Method is new Scripted_Class.Function_0 (Long_Long_Integer, Bumps, "bumps") with Unreferenced;
+
+   package Counters_Subgroup is new Scripted_Class.Subgroup ("Counters") with Unreferenced;
 
    function Bump_Count (Self : Scripted) return Long_Long_Integer is (Long_Long_Integer (Self.Bumps));
 

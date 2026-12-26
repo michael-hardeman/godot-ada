@@ -146,8 +146,10 @@ package body Falling_Sand.Sandbox is
       "1,8,1") with Unreferenced;
 
    function Step_Usec (Self : Sandbox) return Long_Long_Integer is (Self.Step_Usec);
-   function World_Width (Self : Sandbox) return Long_Long_Integer is (Long_Long_Integer (Self.World.Width));
-   function World_Height (Self : Sandbox) return Long_Long_Integer is (Long_Long_Integer (Self.World.Height));
+   function World_Width (Self : Sandbox) return Long_Long_Integer is
+     (if Self.World = null then 0 else Long_Long_Integer (Self.World.Width));
+   function World_Height (Self : Sandbox) return Long_Long_Integer is
+     (if Self.World = null then 0 else Long_Long_Integer (Self.World.Height));
 
    package Usec_Property is new Sandbox_Class.Read_Only_Property (Long_Long_Integer, Step_Usec, "step_usec")
      with Unreferenced;

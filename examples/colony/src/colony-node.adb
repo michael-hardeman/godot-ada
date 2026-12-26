@@ -300,13 +300,16 @@ package body Colony.Node is
    -- Properties --
    ----------------
 
-   function Money_Of (Self : Colony_Node) return String is (Money_Image (Money (Self.World.all)));
-   function Money_Cents_Of (Self : Colony_Node) return Long_Long_Integer is (Cents (Money (Self.World.all)));
-   function Tick_Of (Self : Colony_Node) return Long_Long_Integer is (Long_Long_Integer (Tick (Self.World.all)));
+   function Money_Of (Self : Colony_Node) return String is
+     (if Self.World = null then "" else Money_Image (Money (Self.World.all)));
+   function Money_Cents_Of (Self : Colony_Node) return Long_Long_Integer is
+     (if Self.World = null then 0 else Cents (Money (Self.World.all)));
+   function Tick_Of (Self : Colony_Node) return Long_Long_Integer is
+     (if Self.World = null then 0 else Long_Long_Integer (Tick (Self.World.all)));
    function Workers_Of (Self : Colony_Node) return Long_Long_Integer is
-     (Long_Long_Integer (Worker_Count (Self.World.all)));
+     (if Self.World = null then 0 else Long_Long_Integer (Worker_Count (Self.World.all)));
    function Belt_Of (Self : Colony_Node) return Long_Long_Integer is
-     (Long_Long_Integer (Belt_Deliveries (Self.World.all)));
+     (if Self.World = null then 0 else Long_Long_Integer (Belt_Deliveries (Self.World.all)));
    function Usec_Of (Self : Colony_Node) return Long_Long_Integer is (Self.Step_Usec);
    function Error_Of (Self : Colony_Node) return String is (To_String (Self.Last_Error));
 
@@ -346,7 +349,8 @@ package body Colony.Node is
 
    --  state: the whole colony as text. Setting it loads a colony; text that is not a sound save leaves the colony as
    --  it was, and says why in last_error.
-   function State_Of (Self : Colony_Node) return String is (Save (Self.World.all));
+   function State_Of (Self : Colony_Node) return String is
+     (if Self.World = null then "" else Save (Self.World.all));
 
    procedure Set_State (Self : in out Colony_Node; Value : String) is
       Loaded : constant World_Access := Load (Value, Self.Last_Error);

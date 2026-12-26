@@ -193,13 +193,13 @@ package body Godot.ScriptExtension is
       procedure Is_Valid_Thunk
         is new Godot.Virtuals.ScriptExtension.Is_Valid
           (Extended, Is_Valid_Callback);
-      Is_Abstract_Callback :
+      Is_Abstract_Method_Callback :
         access function
           (Self : in out Extended)
-          return Boolean := Is_Abstract;
-      procedure Is_Abstract_Thunk
+          return Boolean := Is_Abstract_Method;
+      procedure Is_Abstract_Method_Thunk
         is new Godot.Virtuals.ScriptExtension.Is_Abstract
-          (Extended, Is_Abstract_Callback);
+          (Extended, Is_Abstract_Method_Callback);
       Get_Language_Callback :
         access function
           (Self : in out Extended)
@@ -400,8 +400,8 @@ package body Godot.ScriptExtension is
          if Is_Valid /= null then
             Shared.Add_Virtual ("_is_valid", Is_Valid_Thunk'Unrestricted_Access);
          end if;
-         if Is_Abstract /= null then
-            Shared.Add_Virtual ("_is_abstract", Is_Abstract_Thunk'Unrestricted_Access);
+         if Is_Abstract_Method /= null then
+            Shared.Add_Virtual ("_is_abstract", Is_Abstract_Method_Thunk'Unrestricted_Access);
          end if;
          if Get_Language /= null then
             Shared.Add_Virtual ("_get_language", Get_Language_Thunk'Unrestricted_Access);

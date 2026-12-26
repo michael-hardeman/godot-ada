@@ -73,10 +73,60 @@ package body Godot.Classes is
       Godot.Object.Emit_Signal (Godot.Object.Object'Class (Self), +Signal_Name, Arguments);
    end Emit_Named;
 
+   --  Variables, not the formals: GNAT warns about a call through a formal instantiated with a static null.
+   pragma Warnings (Off, "*is not modified, could be declared constant");
+   Image_Callback : access function (Self : Extended) return Standard.String := Image;
+   Revert_Callback : access function
+     (Self : Extended; Property : Standard.String; Value : out Godot.Variant) return Boolean := Revert_Property;
+   Validate_Callback : access procedure
+     (Self : Extended; Property : Standard.String; Usage : in out Godot.Global_Scope.PropertyUsageFlags) :=
+     Validate_Property;
+   Get_Callback : access function
+     (Self : Extended; Property : Standard.String; Value : out Godot.Variant) return Boolean := Get_Property;
+   Set_Callback : access function
+     (Self : in out Extended; Property : Standard.String; Value : Godot.Variant) return Boolean := Set_Property;
+   List_Callback : access function (Self : Extended) return Godot.Properties.Property_List := Property_List;
+   pragma Warnings (On, "*is not modified, could be declared constant");
+
+   function Image_Thunk (Instance : System.Address) return Standard.String is
+     (Image_Callback (Conversions.To_Pointer (Instance).all));
+
+   function Revert_Thunk (Instance : System.Address; Property : Standard.String; Value : out Godot.Variant)
+     return Boolean is (Revert_Callback (Conversions.To_Pointer (Instance).all, Property, Value));
+
+   procedure Validate_Thunk
+     (Instance : System.Address; Property : Standard.String; Usage : in out Interfaces.Unsigned_64)
+   is
+      Flags : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PropertyUsageFlags (Usage);
+   begin
+      Validate_Callback (Conversions.To_Pointer (Instance).all, Property, Flags);
+      Usage := Interfaces.Unsigned_64 (Flags);
+   end Validate_Thunk;
+
+   function Dynamic_Get_Thunk (Instance : System.Address; Property : Standard.String; Value : out Godot.Variant)
+     return Boolean is (Get_Callback (Conversions.To_Pointer (Instance).all, Property, Value));
+
+   function Dynamic_Set_Thunk (Instance : System.Address; Property : Standard.String; Value : Godot.Variant)
+     return Boolean is (Set_Callback (Conversions.To_Pointer (Instance).all, Property, Value));
+
+   function List_Thunk (Instance : System.Address) return Godot.Properties.Property_List is
+     (List_Callback (Conversions.To_Pointer (Instance).all));
+
    procedure Start_Class is
    begin
       Class := Registry.New_Class
         (Name, Parent, New_Instance'Unrestricted_Access, Free_Instance'Unrestricted_Access, Runs_In_Editor);
+      Registry.Set_Options
+        (Class,
+         Is_Abstract  => Is_Abstract,
+         Is_Virtual   => Is_Virtual,
+         Icon         => Icon,
+         Image        => (if Image = null then null else Image_Thunk'Unrestricted_Access),
+         Revert       => (if Revert_Property = null then null else Revert_Thunk'Unrestricted_Access),
+         Validate     => (if Validate_Property = null then null else Validate_Thunk'Unrestricted_Access),
+         Get_Property => (if Get_Property = null then null else Dynamic_Get_Thunk'Unrestricted_Access),
+         Set_Property => (if Set_Property = null then null else Dynamic_Set_Thunk'Unrestricted_Access),
+         List         => (if Property_List = null then null else List_Thunk'Unrestricted_Access));
    end Start_Class;
 
    procedure Add_Virtual (Virtual_Name : Standard.String; Thunk : not null Virtual_Thunk) is
@@ -630,5 +680,423 @@ package body Godot.Classes is
       Enqueue (Add_To_Class'Unrestricted_Access);
    end Signal_4;
 
+   ---------------------------------
+   -- Constants, groups, plugins --
+   ---------------------------------
+
+   procedure Add_Constant
+     (Constant_Name : Standard.String;
+      Value         : Long_Long_Integer;
+      Enum_Name     : Standard.String := "";
+      Bitfield      : Boolean := False) is
+   begin
+      Registry.Add_Constant (Class, Enum_Name, Constant_Name, Interfaces.Integer_64 (Value), Bitfield);
+   end Add_Constant;
+
+   procedure Add_Group (Group_Name : Standard.String; Prefix : Standard.String := "") is
+   begin
+      Registry.Add_Group (Class, Group_Name, Prefix, Subgroup => False);
+   end Add_Group;
+
+   procedure Add_Subgroup (Subgroup_Name : Standard.String; Prefix : Standard.String := "") is
+   begin
+      Registry.Add_Group (Class, Subgroup_Name, Prefix, Subgroup => True);
+   end Add_Subgroup;
+
+   procedure Add_Editor_Plugin is
+   begin
+      Registry.Add_Editor_Plugin (Class);
+   end Add_Editor_Plugin;
+
+   package body Enumeration is
+
+      pragma Warnings (Off, "formal parameter ""Item"" is not referenced");
+      function Kind_Of (Item : access Enum) return Godot.Variant_Type is (Godot.TYPE_INT);
+      pragma Warnings (On, "formal parameter ""Item"" is not referenced");
+
+      function To_Variant (Item : Enum) return Godot.Variant is
+        (Godot.To_Variant (Long_Long_Integer (Enum'Enum_Rep (Item))));
+
+      function From_Variant (Item : Godot.Variant) return Enum is
+         Value : constant Long_Long_Integer := Godot.From_Variant (Item);
+      begin
+         for Literal in Enum loop
+            if Long_Long_Integer (Enum'Enum_Rep (Literal)) = Value then
+               return Literal;
+            end if;
+         end loop;
+         raise Godot_Error with Value'Image & " is no " & Enum_Name;
+      end From_Variant;
+
+      function Hint_String return Standard.String is
+         function Items (From : Enum) return Standard.String is
+           (Enum'Image (From) & ":" & Long_Long_Integer'Image (Long_Long_Integer (Enum'Enum_Rep (From)))
+              (2 .. Long_Long_Integer'Image (Long_Long_Integer (Enum'Enum_Rep (From)))'Last)
+            & (if From = Enum'Last then "" else "," & Items (Enum'Succ (From))));
+      begin
+         return Items (Enum'First);
+      end Hint_String;
+
+      procedure Add_To_Class is
+      begin
+         for Literal in Enum loop
+            Add_Constant (Enum'Image (Literal), Long_Long_Integer (Enum'Enum_Rep (Literal)), Enum_Name);
+         end loop;
+      end Add_To_Class;
+
+   begin
+      Enqueue (Add_To_Class'Unrestricted_Access);
+   end Enumeration;
+
+   package body Group is
+
+      procedure Add_To_Class is
+      begin
+         Add_Group (Group_Name, Prefix);
+      end Add_To_Class;
+
+   begin
+      Enqueue (Add_To_Class'Unrestricted_Access);
+   end Group;
+
+   package body Subgroup is
+
+      procedure Add_To_Class is
+      begin
+         Add_Subgroup (Subgroup_Name, Prefix);
+      end Add_To_Class;
+
+   begin
+      Enqueue (Add_To_Class'Unrestricted_Access);
+   end Subgroup;
+
+   --------------------
+   -- Script methods --
+   --------------------
+
+   function Script_Overrides (Self : Extended; Method_Name : Standard.String) return Boolean is
+     (Registry.Has_Script_Method (Godot.Handle (Self), Method_Name));
+
+   function Call_Script (Self : Extended; Method_Name : Standard.String; Arguments : Godot.Variant_Array)
+     return Godot.Variant is (Registry.Call_Script_Method (Godot.Handle (Self), Method_Name, Arguments));
+
+   package body Script_Procedure_0 is
+
+      function Overridden (Self : Extended) return Boolean is (Script_Overrides (Self, Method_Name));
+
+      procedure Call (Self : Extended) is
+      begin
+         if Overridden (Self) then
+            declare
+               Ignored : constant Godot.Variant := Call_Script (Self, Method_Name, Godot.NO_VARIANTS);
+               pragma Unreferenced (Ignored);
+            begin
+               null;
+            end;
+         end if;
+      end Call;
+
+      procedure Add_To_Class is
+      begin
+         Registry.Add_Script_Method
+           (Class, Method_Name, Godot.Signals.NO_ARGUMENTS,
+            False, Godot.TYPE_NIL);
+      end Add_To_Class;
+
+   begin
+      Enqueue (Add_To_Class'Unrestricted_Access);
+   end Script_Procedure_0;
+
+   package body Script_Procedure_1 is
+
+      type Pointer_1 is access all Argument_1;
+
+      function Overridden (Self : Extended) return Boolean is (Script_Overrides (Self, Method_Name));
+
+      procedure Call (Self : Extended; Item_1 : Argument_1) is
+      begin
+         if Overridden (Self) then
+            declare
+               Ignored : constant Godot.Variant := Call_Script (Self, Method_Name, [To_Variant (Item_1)]);
+               pragma Unreferenced (Ignored);
+            begin
+               null;
+            end;
+         end if;
+      end Call;
+
+      procedure Add_To_Class is
+      begin
+         Registry.Add_Script_Method
+           (Class, Method_Name, [(+Name_1, Kind_Of (Pointer_1'(null)))],
+            False, Godot.TYPE_NIL);
+      end Add_To_Class;
+
+   begin
+      Enqueue (Add_To_Class'Unrestricted_Access);
+   end Script_Procedure_1;
+
+   package body Script_Procedure_2 is
+
+      type Pointer_1 is access all Argument_1;
+      type Pointer_2 is access all Argument_2;
+
+      function Overridden (Self : Extended) return Boolean is (Script_Overrides (Self, Method_Name));
+
+      procedure Call (Self : Extended; Item_1 : Argument_1; Item_2 : Argument_2) is
+      begin
+         if Overridden (Self) then
+            declare
+               Ignored : constant Godot.Variant := Call_Script (Self, Method_Name, [To_Variant (Item_1),
+                 To_Variant (Item_2)]);
+               pragma Unreferenced (Ignored);
+            begin
+               null;
+            end;
+         end if;
+      end Call;
+
+      procedure Add_To_Class is
+      begin
+         Registry.Add_Script_Method
+           (Class, Method_Name, [(+Name_1, Kind_Of (Pointer_1'(null))), (+Name_2, Kind_Of (Pointer_2'(null)))],
+            False, Godot.TYPE_NIL);
+      end Add_To_Class;
+
+   begin
+      Enqueue (Add_To_Class'Unrestricted_Access);
+   end Script_Procedure_2;
+
+   package body Script_Procedure_3 is
+
+      type Pointer_1 is access all Argument_1;
+      type Pointer_2 is access all Argument_2;
+      type Pointer_3 is access all Argument_3;
+
+      function Overridden (Self : Extended) return Boolean is (Script_Overrides (Self, Method_Name));
+
+      procedure Call (Self : Extended; Item_1 : Argument_1; Item_2 : Argument_2; Item_3 : Argument_3) is
+      begin
+         if Overridden (Self) then
+            declare
+               Ignored : constant Godot.Variant := Call_Script (Self, Method_Name, [To_Variant (Item_1),
+                 To_Variant (Item_2), To_Variant (Item_3)]);
+               pragma Unreferenced (Ignored);
+            begin
+               null;
+            end;
+         end if;
+      end Call;
+
+      procedure Add_To_Class is
+      begin
+         Registry.Add_Script_Method
+           (Class, Method_Name, [(+Name_1, Kind_Of (Pointer_1'(null))), (+Name_2, Kind_Of (Pointer_2'(null))),
+             (+Name_3, Kind_Of (Pointer_3'(null)))],
+            False, Godot.TYPE_NIL);
+      end Add_To_Class;
+
+   begin
+      Enqueue (Add_To_Class'Unrestricted_Access);
+   end Script_Procedure_3;
+
+   package body Script_Procedure_4 is
+
+      type Pointer_1 is access all Argument_1;
+      type Pointer_2 is access all Argument_2;
+      type Pointer_3 is access all Argument_3;
+      type Pointer_4 is access all Argument_4;
+
+      function Overridden (Self : Extended) return Boolean is (Script_Overrides (Self, Method_Name));
+
+      procedure Call
+        (Self : Extended; Item_1 : Argument_1; Item_2 : Argument_2; Item_3 : Argument_3; Item_4 : Argument_4) is
+      begin
+         if Overridden (Self) then
+            declare
+               Ignored : constant Godot.Variant := Call_Script (Self, Method_Name, [To_Variant (Item_1),
+                 To_Variant (Item_2), To_Variant (Item_3), To_Variant (Item_4)]);
+               pragma Unreferenced (Ignored);
+            begin
+               null;
+            end;
+         end if;
+      end Call;
+
+      procedure Add_To_Class is
+      begin
+         Registry.Add_Script_Method
+           (Class, Method_Name, [(+Name_1, Kind_Of (Pointer_1'(null))), (+Name_2, Kind_Of (Pointer_2'(null))),
+             (+Name_3, Kind_Of (Pointer_3'(null))), (+Name_4, Kind_Of (Pointer_4'(null)))],
+            False, Godot.TYPE_NIL);
+      end Add_To_Class;
+
+   begin
+      Enqueue (Add_To_Class'Unrestricted_Access);
+   end Script_Procedure_4;
+
+   package body Script_Function_0 is
+
+      type Result_Pointer is access all Result_Type;
+
+      function Overridden (Self : Extended) return Boolean is (Script_Overrides (Self, Method_Name));
+
+      function Call
+        (Self    : Extended;
+         Default : Result_Type)
+        return Result_Type is
+      begin
+         if Overridden (Self) then
+            return From_Variant (Call_Script (Self, Method_Name, Godot.NO_VARIANTS));
+         end if;
+         return Default;
+      end Call;
+
+      procedure Add_To_Class is
+      begin
+         Registry.Add_Script_Method
+           (Class, Method_Name, Godot.Signals.NO_ARGUMENTS,
+            True, Kind_Of (Result_Pointer'(null)));
+      end Add_To_Class;
+
+   begin
+      Enqueue (Add_To_Class'Unrestricted_Access);
+   end Script_Function_0;
+
+   package body Script_Function_1 is
+
+      type Pointer_1 is access all Argument_1;
+      type Result_Pointer is access all Result_Type;
+
+      function Overridden (Self : Extended) return Boolean is (Script_Overrides (Self, Method_Name));
+
+      function Call
+        (Self    : Extended;
+         Item_1  : Argument_1;
+         Default : Result_Type)
+        return Result_Type is
+      begin
+         if Overridden (Self) then
+            return From_Variant (Call_Script (Self, Method_Name, [To_Variant (Item_1)]));
+         end if;
+         return Default;
+      end Call;
+
+      procedure Add_To_Class is
+      begin
+         Registry.Add_Script_Method
+           (Class, Method_Name, [(+Name_1, Kind_Of (Pointer_1'(null)))],
+            True, Kind_Of (Result_Pointer'(null)));
+      end Add_To_Class;
+
+   begin
+      Enqueue (Add_To_Class'Unrestricted_Access);
+   end Script_Function_1;
+
+   package body Script_Function_2 is
+
+      type Pointer_1 is access all Argument_1;
+      type Pointer_2 is access all Argument_2;
+      type Result_Pointer is access all Result_Type;
+
+      function Overridden (Self : Extended) return Boolean is (Script_Overrides (Self, Method_Name));
+
+      function Call
+        (Self    : Extended;
+         Item_1  : Argument_1;
+         Item_2  : Argument_2;
+         Default : Result_Type)
+        return Result_Type is
+      begin
+         if Overridden (Self) then
+            return From_Variant (Call_Script (Self, Method_Name, [To_Variant (Item_1), To_Variant (Item_2)]));
+         end if;
+         return Default;
+      end Call;
+
+      procedure Add_To_Class is
+      begin
+         Registry.Add_Script_Method
+           (Class, Method_Name, [(+Name_1, Kind_Of (Pointer_1'(null))), (+Name_2, Kind_Of (Pointer_2'(null)))],
+            True, Kind_Of (Result_Pointer'(null)));
+      end Add_To_Class;
+
+   begin
+      Enqueue (Add_To_Class'Unrestricted_Access);
+   end Script_Function_2;
+
+   package body Script_Function_3 is
+
+      type Pointer_1 is access all Argument_1;
+      type Pointer_2 is access all Argument_2;
+      type Pointer_3 is access all Argument_3;
+      type Result_Pointer is access all Result_Type;
+
+      function Overridden (Self : Extended) return Boolean is (Script_Overrides (Self, Method_Name));
+
+      function Call
+        (Self    : Extended;
+         Item_1  : Argument_1;
+         Item_2  : Argument_2;
+         Item_3  : Argument_3;
+         Default : Result_Type)
+        return Result_Type is
+      begin
+         if Overridden (Self) then
+            return From_Variant (Call_Script (Self, Method_Name, [To_Variant (Item_1), To_Variant (Item_2),
+              To_Variant (Item_3)]));
+         end if;
+         return Default;
+      end Call;
+
+      procedure Add_To_Class is
+      begin
+         Registry.Add_Script_Method
+           (Class, Method_Name, [(+Name_1, Kind_Of (Pointer_1'(null))), (+Name_2, Kind_Of (Pointer_2'(null))),
+             (+Name_3, Kind_Of (Pointer_3'(null)))],
+            True, Kind_Of (Result_Pointer'(null)));
+      end Add_To_Class;
+
+   begin
+      Enqueue (Add_To_Class'Unrestricted_Access);
+   end Script_Function_3;
+
+   package body Script_Function_4 is
+
+      type Pointer_1 is access all Argument_1;
+      type Pointer_2 is access all Argument_2;
+      type Pointer_3 is access all Argument_3;
+      type Pointer_4 is access all Argument_4;
+      type Result_Pointer is access all Result_Type;
+
+      function Overridden (Self : Extended) return Boolean is (Script_Overrides (Self, Method_Name));
+
+      function Call
+        (Self    : Extended;
+         Item_1  : Argument_1;
+         Item_2  : Argument_2;
+         Item_3  : Argument_3;
+         Item_4  : Argument_4;
+         Default : Result_Type)
+        return Result_Type is
+      begin
+         if Overridden (Self) then
+            return From_Variant (Call_Script (Self, Method_Name, [To_Variant (Item_1), To_Variant (Item_2),
+              To_Variant (Item_3), To_Variant (Item_4)]));
+         end if;
+         return Default;
+      end Call;
+
+      procedure Add_To_Class is
+      begin
+         Registry.Add_Script_Method
+           (Class, Method_Name, [(+Name_1, Kind_Of (Pointer_1'(null))), (+Name_2, Kind_Of (Pointer_2'(null))),
+             (+Name_3, Kind_Of (Pointer_3'(null))), (+Name_4, Kind_Of (Pointer_4'(null)))],
+            True, Kind_Of (Result_Pointer'(null)));
+      end Add_To_Class;
+
+   begin
+      Enqueue (Add_To_Class'Unrestricted_Access);
+   end Script_Function_4;
 
 end Godot.Classes;

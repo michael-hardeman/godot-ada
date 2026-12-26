@@ -36,6 +36,13 @@ package Turned is new Mover_Class.Signal_1 (Long_Long_Integer, "turned", "laps")
 ...  Turned.Emit (Self, Self.Laps);
 ```
 
+Beyond methods, properties and signals, a class can have enums (`Mover_Class.Enumeration (Mode, "Mode")` gives
+GDScript `AdaMover.MODE_FAST`), inspector groups, methods scripts override (`Script_Procedure_1 (..., "_on_hit")`,
+called with `On_Hit.Call (Self, 3)`), and, as `Extension` formals, `Image` (its `str ()`), revert values, property
+validation, properties decided at run time, `Is_Abstract`, `Is_Virtual` and `Icon`. An Ada class extending
+`EditorPlugin` becomes an editor plugin with `Add_Editor_Plugin`. `Godot.Classes` documents them all;
+`tests/smoke/src/smoke-scripted.adb` uses each.
+
 Hot reload: with the editor open, edit the Ada, run `gprbuild`, and switch back to the editor; it reloads the library
 and existing objects run the new code. It only works in the editor (not in a running game) and needs
 `reloadable = true` in the `.gdextension`, which new projects and the examples have. Godot keeps an object's
