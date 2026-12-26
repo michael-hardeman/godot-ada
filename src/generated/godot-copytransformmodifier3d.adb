@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Skeleton3D;
@@ -30,7 +31,7 @@ package body Godot.CopyTransformModifier3D is
    function Create return CopyTransformModifier3D'Class is
    begin
       return CopyTransformModifier3D'Class (Runtime.Construct_Object ("CopyTransformModifier3D",
-        CopyTransformModifier3D'Tag, Counted => False));
+        CopyTransformModifier3D'Tag));
    end Create;
 
    Set_Copy_Flags_Bind : Runtime.Method_Cache;
@@ -43,8 +44,9 @@ package body Godot.CopyTransformModifier3D is
       Copy_Flags_Argument : aliased constant Interfaces.Integer_64 :=
         Runtime.To_Integer_64 (Interfaces.Unsigned_64 (Copy_Flags));
    begin
-      Runtime.Call (Set_Copy_Flags_Bind, "CopyTransformModifier3D", "set_copy_flags", 2252507859, Godot.Handle (Self),
-         [Index_Argument'Address, Copy_Flags_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Copy_Flags_Bind, "CopyTransformModifier3D", "set_copy_flags", 2252507859,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Copy_Flags_Argument'Address],
+         System.Null_Address);
    end Set_Copy_Flags;
 
    Get_Copy_Flags_Bind : Runtime.Method_Cache;
@@ -55,8 +57,8 @@ package body Godot.CopyTransformModifier3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Copy_Flags_Bind, "CopyTransformModifier3D", "get_copy_flags", 1685185931, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Copy_Flags_Bind, "CopyTransformModifier3D", "get_copy_flags", 1685185931,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Godot.CopyTransformModifier3D.TransformFlag (Runtime.To_Unsigned_64 (Result));
    end Get_Copy_Flags;
 
@@ -70,8 +72,9 @@ package body Godot.CopyTransformModifier3D is
       Axis_Flags_Argument : aliased constant Interfaces.Integer_64 :=
         Runtime.To_Integer_64 (Interfaces.Unsigned_64 (Axis_Flags));
    begin
-      Runtime.Call (Set_Axis_Flags_Bind, "CopyTransformModifier3D", "set_axis_flags", 2044211897, Godot.Handle (Self),
-         [Index_Argument'Address, Axis_Flags_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Axis_Flags_Bind, "CopyTransformModifier3D", "set_axis_flags", 2044211897,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Axis_Flags_Argument'Address],
+         System.Null_Address);
    end Set_Axis_Flags;
 
    Get_Axis_Flags_Bind : Runtime.Method_Cache;
@@ -82,8 +85,8 @@ package body Godot.CopyTransformModifier3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Axis_Flags_Bind, "CopyTransformModifier3D", "get_axis_flags", 992162046, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Axis_Flags_Bind, "CopyTransformModifier3D", "get_axis_flags", 992162046,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Godot.CopyTransformModifier3D.AxisFlag (Runtime.To_Unsigned_64 (Result));
    end Get_Axis_Flags;
 
@@ -98,7 +101,8 @@ package body Godot.CopyTransformModifier3D is
         Runtime.To_Integer_64 (Interfaces.Unsigned_64 (Axis_Flags));
    begin
       Runtime.Call (Set_Invert_Flags_Bind, "CopyTransformModifier3D", "set_invert_flags", 2044211897,
-         Godot.Handle (Self), [Index_Argument'Address, Axis_Flags_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Axis_Flags_Argument'Address],
+         System.Null_Address);
    end Set_Invert_Flags;
 
    Get_Invert_Flags_Bind : Runtime.Method_Cache;
@@ -110,7 +114,7 @@ package body Godot.CopyTransformModifier3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Invert_Flags_Bind, "CopyTransformModifier3D", "get_invert_flags", 992162046,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Godot.CopyTransformModifier3D.AxisFlag (Runtime.To_Unsigned_64 (Result));
    end Get_Invert_Flags;
 
@@ -124,7 +128,8 @@ package body Godot.CopyTransformModifier3D is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Copy_Position_Bind, "CopyTransformModifier3D", "set_copy_position", 300928843,
-         Godot.Handle (Self), [Index_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Enabled_Argument'Address],
+         System.Null_Address);
    end Set_Copy_Position;
 
    Is_Position_Copying_Bind : Runtime.Method_Cache;
@@ -136,7 +141,7 @@ package body Godot.CopyTransformModifier3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Position_Copying_Bind, "CopyTransformModifier3D", "is_position_copying", 1116898809,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Position_Copying;
 
@@ -150,7 +155,8 @@ package body Godot.CopyTransformModifier3D is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Copy_Rotation_Bind, "CopyTransformModifier3D", "set_copy_rotation", 300928843,
-         Godot.Handle (Self), [Index_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Enabled_Argument'Address],
+         System.Null_Address);
    end Set_Copy_Rotation;
 
    Is_Rotation_Copying_Bind : Runtime.Method_Cache;
@@ -162,7 +168,7 @@ package body Godot.CopyTransformModifier3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Rotation_Copying_Bind, "CopyTransformModifier3D", "is_rotation_copying", 1116898809,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Rotation_Copying;
 
@@ -175,8 +181,9 @@ package body Godot.CopyTransformModifier3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Copy_Scale_Bind, "CopyTransformModifier3D", "set_copy_scale", 300928843, Godot.Handle (Self),
-         [Index_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Copy_Scale_Bind, "CopyTransformModifier3D", "set_copy_scale", 300928843,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Enabled_Argument'Address],
+         System.Null_Address);
    end Set_Copy_Scale;
 
    Is_Scale_Copying_Bind : Runtime.Method_Cache;
@@ -188,7 +195,7 @@ package body Godot.CopyTransformModifier3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Scale_Copying_Bind, "CopyTransformModifier3D", "is_scale_copying", 1116898809,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Scale_Copying;
 
@@ -202,7 +209,8 @@ package body Godot.CopyTransformModifier3D is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Axis_X_Enabled_Bind, "CopyTransformModifier3D", "set_axis_x_enabled", 300928843,
-         Godot.Handle (Self), [Index_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Enabled_Argument'Address],
+         System.Null_Address);
    end Set_Axis_X_Enabled;
 
    Is_Axis_X_Enabled_Bind : Runtime.Method_Cache;
@@ -214,7 +222,7 @@ package body Godot.CopyTransformModifier3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Axis_X_Enabled_Bind, "CopyTransformModifier3D", "is_axis_x_enabled", 1116898809,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Axis_X_Enabled;
 
@@ -228,7 +236,8 @@ package body Godot.CopyTransformModifier3D is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Axis_Y_Enabled_Bind, "CopyTransformModifier3D", "set_axis_y_enabled", 300928843,
-         Godot.Handle (Self), [Index_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Enabled_Argument'Address],
+         System.Null_Address);
    end Set_Axis_Y_Enabled;
 
    Is_Axis_Y_Enabled_Bind : Runtime.Method_Cache;
@@ -240,7 +249,7 @@ package body Godot.CopyTransformModifier3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Axis_Y_Enabled_Bind, "CopyTransformModifier3D", "is_axis_y_enabled", 1116898809,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Axis_Y_Enabled;
 
@@ -254,7 +263,8 @@ package body Godot.CopyTransformModifier3D is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Axis_Z_Enabled_Bind, "CopyTransformModifier3D", "set_axis_z_enabled", 300928843,
-         Godot.Handle (Self), [Index_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Enabled_Argument'Address],
+         System.Null_Address);
    end Set_Axis_Z_Enabled;
 
    Is_Axis_Z_Enabled_Bind : Runtime.Method_Cache;
@@ -266,7 +276,7 @@ package body Godot.CopyTransformModifier3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Axis_Z_Enabled_Bind, "CopyTransformModifier3D", "is_axis_z_enabled", 1116898809,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Axis_Z_Enabled;
 
@@ -280,7 +290,8 @@ package body Godot.CopyTransformModifier3D is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Axis_X_Inverted_Bind, "CopyTransformModifier3D", "set_axis_x_inverted", 300928843,
-         Godot.Handle (Self), [Index_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Enabled_Argument'Address],
+         System.Null_Address);
    end Set_Axis_X_Inverted;
 
    Is_Axis_X_Inverted_Bind : Runtime.Method_Cache;
@@ -292,7 +303,7 @@ package body Godot.CopyTransformModifier3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Axis_X_Inverted_Bind, "CopyTransformModifier3D", "is_axis_x_inverted", 1116898809,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Axis_X_Inverted;
 
@@ -306,7 +317,8 @@ package body Godot.CopyTransformModifier3D is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Axis_Y_Inverted_Bind, "CopyTransformModifier3D", "set_axis_y_inverted", 300928843,
-         Godot.Handle (Self), [Index_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Enabled_Argument'Address],
+         System.Null_Address);
    end Set_Axis_Y_Inverted;
 
    Is_Axis_Y_Inverted_Bind : Runtime.Method_Cache;
@@ -318,7 +330,7 @@ package body Godot.CopyTransformModifier3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Axis_Y_Inverted_Bind, "CopyTransformModifier3D", "is_axis_y_inverted", 1116898809,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Axis_Y_Inverted;
 
@@ -332,7 +344,8 @@ package body Godot.CopyTransformModifier3D is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Axis_Z_Inverted_Bind, "CopyTransformModifier3D", "set_axis_z_inverted", 300928843,
-         Godot.Handle (Self), [Index_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Enabled_Argument'Address],
+         System.Null_Address);
    end Set_Axis_Z_Inverted;
 
    Is_Axis_Z_Inverted_Bind : Runtime.Method_Cache;
@@ -344,7 +357,7 @@ package body Godot.CopyTransformModifier3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Axis_Z_Inverted_Bind, "CopyTransformModifier3D", "is_axis_z_inverted", 1116898809,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Axis_Z_Inverted;
 
@@ -357,8 +370,9 @@ package body Godot.CopyTransformModifier3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Global_Bind, "CopyTransformModifier3D", "set_global", 300928843, Godot.Handle (Self),
-         [Index_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Global_Bind, "CopyTransformModifier3D", "set_global", 300928843,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Enabled_Argument'Address],
+         System.Null_Address);
    end Set_Global;
 
    Is_Global_Bind : Runtime.Method_Cache;
@@ -367,8 +381,8 @@ package body Godot.CopyTransformModifier3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Global_Bind, "CopyTransformModifier3D", "is_global", 1116898809, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Is_Global_Bind, "CopyTransformModifier3D", "is_global", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Global;
 
@@ -381,8 +395,9 @@ package body Godot.CopyTransformModifier3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Relative_Bind, "CopyTransformModifier3D", "set_relative", 300928843, Godot.Handle (Self),
-         [Index_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Relative_Bind, "CopyTransformModifier3D", "set_relative", 300928843,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Enabled_Argument'Address],
+         System.Null_Address);
    end Set_Relative;
 
    Is_Relative_Bind : Runtime.Method_Cache;
@@ -393,8 +408,8 @@ package body Godot.CopyTransformModifier3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Relative_Bind, "CopyTransformModifier3D", "is_relative", 1116898809, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Is_Relative_Bind, "CopyTransformModifier3D", "is_relative", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Relative;
 
@@ -407,8 +422,9 @@ package body Godot.CopyTransformModifier3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Additive_Bind, "CopyTransformModifier3D", "set_additive", 300928843, Godot.Handle (Self),
-         [Index_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Additive_Bind, "CopyTransformModifier3D", "set_additive", 300928843,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Enabled_Argument'Address],
+         System.Null_Address);
    end Set_Additive;
 
    Is_Additive_Bind : Runtime.Method_Cache;
@@ -419,8 +435,8 @@ package body Godot.CopyTransformModifier3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Additive_Bind, "CopyTransformModifier3D", "is_additive", 1116898809, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Is_Additive_Bind, "CopyTransformModifier3D", "is_additive", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Additive;
 
@@ -437,6 +453,15 @@ package body Godot.CopyTransformModifier3D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -612,8 +637,167 @@ package body Godot.CopyTransformModifier3D is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -623,7 +807,7 @@ package body Godot.CopyTransformModifier3D is
    procedure Register is
    begin
       Runtime.Register_Class ("CopyTransformModifier3D", Godot.CopyTransformModifier3D.CopyTransformModifier3D'Tag,
-        Make'Access);
+        Make'Access, Counted => False);
    end Register;
 
 begin

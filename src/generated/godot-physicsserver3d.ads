@@ -1,7 +1,9 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Global_Scope;
 with Godot.Object;
+with Godot.Signals;
 with Interfaces;
 limited with Godot.PhysicsDirectBodyState3D;
 limited with Godot.PhysicsDirectSpaceState3D;
@@ -842,6 +844,12 @@ package Godot.PhysicsServer3D is
       Parameters   : Godot.PhysicsTestMotionParameters3D.PhysicsTestMotionParameters3D'Class;
       Result_Value : Godot.PhysicsTestMotionResult3D.PhysicsTestMotionResult3D'Class) return Boolean;
 
+   --  Body_Test_Motion with Result_Value at its default.
+   function Body_Test_Motion
+     (Self       : Godot.PhysicsServer3D.PhysicsServer3D;
+      Body_Value : Godot.RID;
+      Parameters : Godot.PhysicsTestMotionParameters3D.PhysicsTestMotionParameters3D'Class) return Boolean;
+
    function Body_Get_Direct_State
      (Self       : Godot.PhysicsServer3D.PhysicsServer3D;
       Body_Value : Godot.RID) return Godot.PhysicsDirectBodyState3D.PhysicsDirectBodyState3D'Class;
@@ -1214,19 +1222,388 @@ package Godot.PhysicsServer3D is
      (Self         : Godot.PhysicsServer3D.PhysicsServer3D;
       Process_Info : Godot.PhysicsServer3D.ProcessInfo) return Integer;
 
+   --  The methods above, called on the Singleton.
+   function World_Boundary_Shape_Create return Godot.RID;
+   function Separation_Ray_Shape_Create return Godot.RID;
+   function Sphere_Shape_Create return Godot.RID;
+   function Box_Shape_Create return Godot.RID;
+   function Capsule_Shape_Create return Godot.RID;
+   function Cylinder_Shape_Create return Godot.RID;
+   function Convex_Polygon_Shape_Create return Godot.RID;
+   function Concave_Polygon_Shape_Create return Godot.RID;
+   function Heightmap_Shape_Create return Godot.RID;
+   function Custom_Shape_Create return Godot.RID;
+   procedure Shape_Set_Data (Shape : Godot.RID; Data : Godot.Variant);
+   procedure Shape_Set_Margin (Shape : Godot.RID; Margin : Float);
+   function Shape_Get_Type (Shape : Godot.RID) return Godot.PhysicsServer3D.ShapeType;
+   function Shape_Get_Data (Shape : Godot.RID) return Godot.Variant;
+   function Shape_Get_Margin (Shape : Godot.RID) return Float;
+   function Space_Create return Godot.RID;
+   procedure Space_Set_Active (Space : Godot.RID; Active : Boolean);
+   function Space_Is_Active (Space : Godot.RID) return Boolean;
+   procedure Space_Set_Param
+     (Space : Godot.RID;
+      Param : Godot.PhysicsServer3D.SpaceParameter;
+      Value : Float);
+   function Space_Get_Param (Space : Godot.RID; Param : Godot.PhysicsServer3D.SpaceParameter) return Float;
+   function Space_Get_Direct_State
+     (Space : Godot.RID) return Godot.PhysicsDirectSpaceState3D.PhysicsDirectSpaceState3D'Class;
+   function Area_Create return Godot.RID;
+   procedure Area_Set_Space (Area : Godot.RID; Space : Godot.RID);
+   function Area_Get_Space (Area : Godot.RID) return Godot.RID;
+   procedure Area_Add_Shape
+     (Area      : Godot.RID;
+      Shape     : Godot.RID;
+      Transform : Godot.Transform3D := Godot.Transform3D'(((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)), (0.0,
+        0.0, 0.0));
+      Disabled  : Boolean := False);
+   procedure Area_Set_Shape
+     (Area      : Godot.RID;
+      Shape_Idx : Integer;
+      Shape     : Godot.RID);
+   procedure Area_Set_Shape_Transform
+     (Area      : Godot.RID;
+      Shape_Idx : Integer;
+      Transform : Godot.Transform3D);
+   procedure Area_Set_Shape_Disabled
+     (Area      : Godot.RID;
+      Shape_Idx : Integer;
+      Disabled  : Boolean);
+   function Area_Get_Shape_Count (Area : Godot.RID) return Integer;
+   function Area_Get_Shape (Area : Godot.RID; Shape_Idx : Integer) return Godot.RID;
+   function Area_Get_Shape_Transform (Area : Godot.RID; Shape_Idx : Integer) return Godot.Transform3D;
+   procedure Area_Remove_Shape (Area : Godot.RID; Shape_Idx : Integer);
+   procedure Area_Clear_Shapes (Area : Godot.RID);
+   procedure Area_Set_Collision_Layer (Area : Godot.RID; Layer : Interfaces.Unsigned_32);
+   function Area_Get_Collision_Layer (Area : Godot.RID) return Interfaces.Unsigned_32;
+   procedure Area_Set_Collision_Mask (Area : Godot.RID; Mask : Interfaces.Unsigned_32);
+   function Area_Get_Collision_Mask (Area : Godot.RID) return Interfaces.Unsigned_32;
+   procedure Area_Set_Param
+     (Area  : Godot.RID;
+      Param : Godot.PhysicsServer3D.AreaParameter;
+      Value : Godot.Variant);
+   procedure Area_Set_Transform (Area : Godot.RID; Transform : Godot.Transform3D);
+   function Area_Get_Param (Area : Godot.RID; Param : Godot.PhysicsServer3D.AreaParameter) return Godot.Variant;
+   function Area_Get_Transform (Area : Godot.RID) return Godot.Transform3D;
+   procedure Area_Attach_Object_Instance_Id (Area : Godot.RID; Id : Interfaces.Unsigned_64);
+   function Area_Get_Object_Instance_Id (Area : Godot.RID) return Interfaces.Unsigned_64;
+   procedure Area_Set_Monitor_Callback (Area : Godot.RID; Callback : Godot.Callable);
+   procedure Area_Set_Area_Monitor_Callback (Area : Godot.RID; Callback : Godot.Callable);
+   procedure Area_Set_Monitorable (Area : Godot.RID; Monitorable : Boolean);
+   procedure Area_Set_Ray_Pickable (Area : Godot.RID; Enable : Boolean);
+   function Body_Create return Godot.RID;
+   procedure Body_Set_Space (Body_Value : Godot.RID; Space : Godot.RID);
+   function Body_Get_Space (Body_Value : Godot.RID) return Godot.RID;
+   procedure Body_Set_Mode (Body_Value : Godot.RID; Mode : Godot.PhysicsServer3D.BodyMode);
+   function Body_Get_Mode (Body_Value : Godot.RID) return Godot.PhysicsServer3D.BodyMode;
+   procedure Body_Set_Collision_Layer (Body_Value : Godot.RID; Layer : Interfaces.Unsigned_32);
+   function Body_Get_Collision_Layer (Body_Value : Godot.RID) return Interfaces.Unsigned_32;
+   procedure Body_Set_Collision_Mask (Body_Value : Godot.RID; Mask : Interfaces.Unsigned_32);
+   function Body_Get_Collision_Mask (Body_Value : Godot.RID) return Interfaces.Unsigned_32;
+   procedure Body_Set_Collision_Priority (Body_Value : Godot.RID; Priority : Float);
+   function Body_Get_Collision_Priority (Body_Value : Godot.RID) return Float;
+   procedure Body_Add_Shape
+     (Body_Value : Godot.RID;
+      Shape      : Godot.RID;
+      Transform  : Godot.Transform3D := Godot.Transform3D'(((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)), (0.0,
+        0.0, 0.0));
+      Disabled   : Boolean := False);
+   procedure Body_Set_Shape
+     (Body_Value : Godot.RID;
+      Shape_Idx  : Integer;
+      Shape      : Godot.RID);
+   procedure Body_Set_Shape_Transform
+     (Body_Value : Godot.RID;
+      Shape_Idx  : Integer;
+      Transform  : Godot.Transform3D);
+   procedure Body_Set_Shape_Disabled
+     (Body_Value : Godot.RID;
+      Shape_Idx  : Integer;
+      Disabled   : Boolean);
+   function Body_Get_Shape_Count (Body_Value : Godot.RID) return Integer;
+   function Body_Get_Shape (Body_Value : Godot.RID; Shape_Idx : Integer) return Godot.RID;
+   function Body_Get_Shape_Transform (Body_Value : Godot.RID; Shape_Idx : Integer) return Godot.Transform3D;
+   procedure Body_Remove_Shape (Body_Value : Godot.RID; Shape_Idx : Integer);
+   procedure Body_Clear_Shapes (Body_Value : Godot.RID);
+   procedure Body_Attach_Object_Instance_Id (Body_Value : Godot.RID; Id : Interfaces.Unsigned_64);
+   function Body_Get_Object_Instance_Id (Body_Value : Godot.RID) return Interfaces.Unsigned_64;
+   procedure Body_Set_Enable_Continuous_Collision_Detection (Body_Value : Godot.RID; Enable : Boolean);
+   function Body_Is_Continuous_Collision_Detection_Enabled (Body_Value : Godot.RID) return Boolean;
+   procedure Body_Set_Param
+     (Body_Value : Godot.RID;
+      Param      : Godot.PhysicsServer3D.BodyParameter;
+      Value      : Godot.Variant);
+   function Body_Get_Param (Body_Value : Godot.RID; Param : Godot.PhysicsServer3D.BodyParameter) return Godot.Variant;
+   procedure Body_Reset_Mass_Properties (Body_Value : Godot.RID);
+   procedure Body_Set_State
+     (Body_Value : Godot.RID;
+      State      : Godot.PhysicsServer3D.BodyState;
+      Value      : Godot.Variant);
+   function Body_Get_State (Body_Value : Godot.RID; State : Godot.PhysicsServer3D.BodyState) return Godot.Variant;
+   procedure Body_Apply_Central_Impulse (Body_Value : Godot.RID; Impulse : Godot.Vector3);
+   procedure Body_Apply_Impulse
+     (Body_Value : Godot.RID;
+      Impulse    : Godot.Vector3;
+      Position   : Godot.Vector3 := Godot.Vector3'(0.0, 0.0, 0.0));
+   procedure Body_Apply_Torque_Impulse (Body_Value : Godot.RID; Impulse : Godot.Vector3);
+   procedure Body_Apply_Central_Force (Body_Value : Godot.RID; Force : Godot.Vector3);
+   procedure Body_Apply_Force
+     (Body_Value : Godot.RID;
+      Force      : Godot.Vector3;
+      Position   : Godot.Vector3 := Godot.Vector3'(0.0, 0.0, 0.0));
+   procedure Body_Apply_Torque (Body_Value : Godot.RID; Torque : Godot.Vector3);
+   procedure Body_Add_Constant_Central_Force (Body_Value : Godot.RID; Force : Godot.Vector3);
+   procedure Body_Add_Constant_Force
+     (Body_Value : Godot.RID;
+      Force      : Godot.Vector3;
+      Position   : Godot.Vector3 := Godot.Vector3'(0.0, 0.0, 0.0));
+   procedure Body_Add_Constant_Torque (Body_Value : Godot.RID; Torque : Godot.Vector3);
+   procedure Body_Set_Constant_Force (Body_Value : Godot.RID; Force : Godot.Vector3);
+   function Body_Get_Constant_Force (Body_Value : Godot.RID) return Godot.Vector3;
+   procedure Body_Set_Constant_Torque (Body_Value : Godot.RID; Torque : Godot.Vector3);
+   function Body_Get_Constant_Torque (Body_Value : Godot.RID) return Godot.Vector3;
+   procedure Body_Set_Axis_Velocity (Body_Value : Godot.RID; Axis_Velocity : Godot.Vector3);
+   procedure Body_Set_Axis_Lock
+     (Body_Value : Godot.RID;
+      Axis       : Godot.PhysicsServer3D.BodyAxis;
+      Lock       : Boolean);
+   function Body_Is_Axis_Locked (Body_Value : Godot.RID; Axis : Godot.PhysicsServer3D.BodyAxis) return Boolean;
+   procedure Body_Add_Collision_Exception (Body_Value : Godot.RID; Excepted_Body : Godot.RID);
+   procedure Body_Remove_Collision_Exception (Body_Value : Godot.RID; Excepted_Body : Godot.RID);
+   procedure Body_Set_Max_Contacts_Reported (Body_Value : Godot.RID; Amount : Integer);
+   function Body_Get_Max_Contacts_Reported (Body_Value : Godot.RID) return Integer;
+   procedure Body_Set_Omit_Force_Integration (Body_Value : Godot.RID; Enable : Boolean);
+   function Body_Is_Omitting_Force_Integration (Body_Value : Godot.RID) return Boolean;
+   procedure Body_Set_State_Sync_Callback (Body_Value : Godot.RID; Callable_Value : Godot.Callable);
+   procedure Body_Set_Force_Integration_Callback
+     (Body_Value     : Godot.RID;
+      Callable_Value : Godot.Callable;
+      Userdata       : Godot.Variant := Godot.NIL);
+   procedure Body_Set_Ray_Pickable (Body_Value : Godot.RID; Enable : Boolean);
+   function Body_Test_Motion
+     (Body_Value   : Godot.RID;
+      Parameters   : Godot.PhysicsTestMotionParameters3D.PhysicsTestMotionParameters3D'Class;
+      Result_Value : Godot.PhysicsTestMotionResult3D.PhysicsTestMotionResult3D'Class) return Boolean;
+   function Body_Test_Motion
+     (Body_Value : Godot.RID;
+      Parameters : Godot.PhysicsTestMotionParameters3D.PhysicsTestMotionParameters3D'Class) return Boolean;
+   function Body_Get_Direct_State
+     (Body_Value : Godot.RID) return Godot.PhysicsDirectBodyState3D.PhysicsDirectBodyState3D'Class;
+   function Soft_Body_Create return Godot.RID;
+   procedure Soft_Body_Update_Rendering_Server
+     (Body_Value               : Godot.RID;
+      Rendering_Server_Handler :
+          Godot.PhysicsServer3DRenderingServerHandler.PhysicsServer3DRenderingServerHandler'Class);
+   procedure Soft_Body_Set_Space (Body_Value : Godot.RID; Space : Godot.RID);
+   function Soft_Body_Get_Space (Body_Value : Godot.RID) return Godot.RID;
+   procedure Soft_Body_Set_Mesh (Body_Value : Godot.RID; Mesh : Godot.RID);
+   function Soft_Body_Get_Bounds (Body_Value : Godot.RID) return Godot.AABB;
+   procedure Soft_Body_Set_Collision_Layer (Body_Value : Godot.RID; Layer : Interfaces.Unsigned_32);
+   function Soft_Body_Get_Collision_Layer (Body_Value : Godot.RID) return Interfaces.Unsigned_32;
+   procedure Soft_Body_Set_Collision_Mask (Body_Value : Godot.RID; Mask : Interfaces.Unsigned_32);
+   function Soft_Body_Get_Collision_Mask (Body_Value : Godot.RID) return Interfaces.Unsigned_32;
+   procedure Soft_Body_Add_Collision_Exception (Body_Value : Godot.RID; Body_B : Godot.RID);
+   procedure Soft_Body_Remove_Collision_Exception (Body_Value : Godot.RID; Body_B : Godot.RID);
+   procedure Soft_Body_Set_State
+     (Body_Value    : Godot.RID;
+      State         : Godot.PhysicsServer3D.BodyState;
+      Variant_Value : Godot.Variant);
+   function Soft_Body_Get_State
+     (Body_Value : Godot.RID;
+      State      : Godot.PhysicsServer3D.BodyState) return Godot.Variant;
+   procedure Soft_Body_Set_Transform (Body_Value : Godot.RID; Transform : Godot.Transform3D);
+   procedure Soft_Body_Set_Ray_Pickable (Body_Value : Godot.RID; Enable : Boolean);
+   procedure Soft_Body_Set_Simulation_Precision (Body_Value : Godot.RID; Simulation_Precision : Integer);
+   function Soft_Body_Get_Simulation_Precision (Body_Value : Godot.RID) return Integer;
+   procedure Soft_Body_Set_Total_Mass (Body_Value : Godot.RID; Total_Mass : Float);
+   function Soft_Body_Get_Total_Mass (Body_Value : Godot.RID) return Float;
+   procedure Soft_Body_Set_Linear_Stiffness (Body_Value : Godot.RID; Stiffness : Float);
+   function Soft_Body_Get_Linear_Stiffness (Body_Value : Godot.RID) return Float;
+   procedure Soft_Body_Set_Shrinking_Factor (Body_Value : Godot.RID; Shrinking_Factor : Float);
+   function Soft_Body_Get_Shrinking_Factor (Body_Value : Godot.RID) return Float;
+   procedure Soft_Body_Set_Pressure_Coefficient (Body_Value : Godot.RID; Pressure_Coefficient : Float);
+   function Soft_Body_Get_Pressure_Coefficient (Body_Value : Godot.RID) return Float;
+   procedure Soft_Body_Set_Damping_Coefficient (Body_Value : Godot.RID; Damping_Coefficient : Float);
+   function Soft_Body_Get_Damping_Coefficient (Body_Value : Godot.RID) return Float;
+   procedure Soft_Body_Set_Drag_Coefficient (Body_Value : Godot.RID; Drag_Coefficient : Float);
+   function Soft_Body_Get_Drag_Coefficient (Body_Value : Godot.RID) return Float;
+   procedure Soft_Body_Move_Point
+     (Body_Value      : Godot.RID;
+      Point_Index     : Integer;
+      Global_Position : Godot.Vector3);
+   function Soft_Body_Get_Point_Global_Position (Body_Value : Godot.RID; Point_Index : Integer) return Godot.Vector3;
+   procedure Soft_Body_Remove_All_Pinned_Points (Body_Value : Godot.RID);
+   procedure Soft_Body_Pin_Point
+     (Body_Value  : Godot.RID;
+      Point_Index : Integer;
+      Pin         : Boolean);
+   function Soft_Body_Is_Point_Pinned (Body_Value : Godot.RID; Point_Index : Integer) return Boolean;
+   procedure Soft_Body_Apply_Point_Impulse
+     (Body_Value  : Godot.RID;
+      Point_Index : Integer;
+      Impulse     : Godot.Vector3);
+   procedure Soft_Body_Apply_Point_Force
+     (Body_Value  : Godot.RID;
+      Point_Index : Integer;
+      Force       : Godot.Vector3);
+   procedure Soft_Body_Apply_Central_Impulse (Body_Value : Godot.RID; Impulse : Godot.Vector3);
+   procedure Soft_Body_Apply_Central_Force (Body_Value : Godot.RID; Force : Godot.Vector3);
+   function Joint_Create return Godot.RID;
+   procedure Joint_Clear (Joint : Godot.RID);
+   procedure Joint_Make_Pin
+     (Joint   : Godot.RID;
+      Body_A  : Godot.RID;
+      Local_A : Godot.Vector3;
+      Body_B  : Godot.RID;
+      Local_B : Godot.Vector3);
+   procedure Pin_Joint_Set_Param
+     (Joint : Godot.RID;
+      Param : Godot.PhysicsServer3D.PinJointParam;
+      Value : Float);
+   function Pin_Joint_Get_Param (Joint : Godot.RID; Param : Godot.PhysicsServer3D.PinJointParam) return Float;
+   procedure Pin_Joint_Set_Local_A (Joint : Godot.RID; Local_A : Godot.Vector3);
+   function Pin_Joint_Get_Local_A (Joint : Godot.RID) return Godot.Vector3;
+   procedure Pin_Joint_Set_Local_B (Joint : Godot.RID; Local_B : Godot.Vector3);
+   function Pin_Joint_Get_Local_B (Joint : Godot.RID) return Godot.Vector3;
+   procedure Joint_Make_Hinge
+     (Joint   : Godot.RID;
+      Body_A  : Godot.RID;
+      Hinge_A : Godot.Transform3D;
+      Body_B  : Godot.RID;
+      Hinge_B : Godot.Transform3D);
+   procedure Hinge_Joint_Set_Param
+     (Joint : Godot.RID;
+      Param : Godot.PhysicsServer3D.HingeJointParam;
+      Value : Float);
+   function Hinge_Joint_Get_Param (Joint : Godot.RID; Param : Godot.PhysicsServer3D.HingeJointParam) return Float;
+   procedure Hinge_Joint_Set_Flag
+     (Joint   : Godot.RID;
+      Flag    : Godot.PhysicsServer3D.HingeJointFlag;
+      Enabled : Boolean);
+   function Hinge_Joint_Get_Flag (Joint : Godot.RID; Flag : Godot.PhysicsServer3D.HingeJointFlag) return Boolean;
+   procedure Joint_Make_Slider
+     (Joint       : Godot.RID;
+      Body_A      : Godot.RID;
+      Local_Ref_A : Godot.Transform3D;
+      Body_B      : Godot.RID;
+      Local_Ref_B : Godot.Transform3D);
+   procedure Slider_Joint_Set_Param
+     (Joint : Godot.RID;
+      Param : Godot.PhysicsServer3D.SliderJointParam;
+      Value : Float);
+   function Slider_Joint_Get_Param (Joint : Godot.RID; Param : Godot.PhysicsServer3D.SliderJointParam) return Float;
+   procedure Joint_Make_Cone_Twist
+     (Joint       : Godot.RID;
+      Body_A      : Godot.RID;
+      Local_Ref_A : Godot.Transform3D;
+      Body_B      : Godot.RID;
+      Local_Ref_B : Godot.Transform3D);
+   procedure Cone_Twist_Joint_Set_Param
+     (Joint : Godot.RID;
+      Param : Godot.PhysicsServer3D.ConeTwistJointParam;
+      Value : Float);
+   function Cone_Twist_Joint_Get_Param
+     (Joint : Godot.RID;
+      Param : Godot.PhysicsServer3D.ConeTwistJointParam) return Float;
+   function Joint_Get_Type (Joint : Godot.RID) return Godot.PhysicsServer3D.JointType;
+   procedure Joint_Set_Solver_Priority (Joint : Godot.RID; Priority : Integer);
+   function Joint_Get_Solver_Priority (Joint : Godot.RID) return Integer;
+   procedure Joint_Disable_Collisions_Between_Bodies (Joint : Godot.RID; Disable : Boolean);
+   function Joint_Is_Disabled_Collisions_Between_Bodies (Joint : Godot.RID) return Boolean;
+   procedure Joint_Make_Generic_6dof
+     (Joint       : Godot.RID;
+      Body_A      : Godot.RID;
+      Local_Ref_A : Godot.Transform3D;
+      Body_B      : Godot.RID;
+      Local_Ref_B : Godot.Transform3D);
+   procedure Generic_6dof_Joint_Set_Param
+     (Joint : Godot.RID;
+      Axis  : Godot.Vector3_Axis;
+      Param : Godot.PhysicsServer3D.G6DOFJointAxisParam;
+      Value : Float);
+   function Generic_6dof_Joint_Get_Param
+     (Joint : Godot.RID;
+      Axis  : Godot.Vector3_Axis;
+      Param : Godot.PhysicsServer3D.G6DOFJointAxisParam) return Float;
+   procedure Generic_6dof_Joint_Set_Flag
+     (Joint  : Godot.RID;
+      Axis   : Godot.Vector3_Axis;
+      Flag   : Godot.PhysicsServer3D.G6DOFJointAxisFlag;
+      Enable : Boolean);
+   function Generic_6dof_Joint_Get_Flag
+     (Joint : Godot.RID;
+      Axis  : Godot.Vector3_Axis;
+      Flag  : Godot.PhysicsServer3D.G6DOFJointAxisFlag) return Boolean;
+   procedure Generic_6dof_Joint_Set_Angular_Target_Rotation (Joint : Godot.RID; Target_Rotation : Godot.Quaternion);
+   function Generic_6dof_Joint_Get_Angular_Target_Rotation (Joint : Godot.RID) return Godot.Quaternion;
+   procedure Free_Rid (Rid_Value : Godot.RID);
+   procedure Set_Active (Active : Boolean);
+   function Get_Process_Info (Process_Info : Godot.PhysicsServer3D.ProcessInfo) return Integer;
+
    --  Make Extended, an Ada type derived from PhysicsServer3D, a new Godot class named Name. Give the procedures
    --  that override Godot's virtual methods (Ready => My_Ready'Access...); leave out the others. Instantiate at
-   --  library level, and call Register when your library initializes at the Scene level.
+   --  library level, and call Register when your library initializes at the Scene level (on the main thread).
    --  Runs_In_Editor: run the class's code in the editor too, as GDScript's @tool does.
    generic
       type Extended is new Godot.PhysicsServer3D.PhysicsServer3D with private;
       Name : Standard.String;
       Runs_In_Editor : Boolean := False;
+      --  Every notification the object receives, as _notification in GDScript: What is one of the
+      --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
+      Notification : access procedure (Self : in out Extended; What : Integer) := null;
    package Extension is
 
       procedure Register;
 
-      --  The Ada object of Item, or null if Item is not an instance of this class.
+      --  Add a signal to the class, as the signal keyword in GDScript. Call after Register.
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS);
+
+      type Method is access procedure (Self : in out Extended; Arguments : Godot.Variant_Array);
+
+      --  A Callable running Call on Self, for Connect and anything else taking a Callable. It is tied to
+      --  Self: when Self's engine object is freed, Godot disconnects it from every signal.
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable;
+
+      --  Add Call as the method Method_Name of the class, for GDScript, Object.Call, signals connected in the
+      --  editor and AnimationPlayer method tracks. Arguments name and type its arguments (TYPE_NIL: any
+      --  Variant); Godot refuses a call with another number of arguments, or with one it cannot convert to
+      --  the declared type. Call after Register.
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS);
+
+      type Function_Method is access procedure
+        (Self : in out Extended; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      --  The same for a method giving a value of type Result (TYPE_NIL: any Variant), which Call sets.
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL);
+
+      type Getter is access function (Self : Extended) return Godot.Variant;
+      type Setter is access procedure (Self : in out Extended; Value : Godot.Variant);
+
+      --  Add the property Property of type Kind, read by Get and written by Set (null: read-only), as
+      --  @export does in GDScript. It is registered with the methods get_<Property> and set_<Property>. The
+      --  inspector shows it and scenes save it, as Usage says; Hint and Hint_String refine how the editor
+      --  edits it (PROPERTY_HINT_RANGE with "0,100,1" for @export_range (0, 100, 1)). Call after Register.
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT);
+
+      --  The Ada object of Item, or null if Item is not an instance of this class. It lives as long as the
+      --  engine object: use it only while a wrapper such as Item keeps that alive, and not once another
+      --  thread may have freed the object.
       function Get (Item : Godot.Wrapper'Class) return access Extended;
 
    end Extension;

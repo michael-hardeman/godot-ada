@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Camera3D;
 with Godot.InputEvent;
 with Godot.Runtime;
@@ -30,7 +31,7 @@ package body Godot.Area3D is
 
    function Create return Area3D'Class is
    begin
-      return Area3D'Class (Runtime.Construct_Object ("Area3D", Area3D'Tag, Counted => False));
+      return Area3D'Class (Runtime.Construct_Object ("Area3D", Area3D'Tag));
    end Create;
 
    Set_Gravity_Space_Override_Mode_Bind : Runtime.Method_Cache;
@@ -42,7 +43,7 @@ package body Godot.Area3D is
         Godot.Area3D.SpaceOverride'Enum_Rep (Space_Override_Mode);
    begin
       Runtime.Call (Set_Gravity_Space_Override_Mode_Bind, "Area3D", "set_gravity_space_override_mode", 2311433571,
-         Godot.Handle (Self), [Space_Override_Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Space_Override_Mode_Argument'Address], System.Null_Address);
    end Set_Gravity_Space_Override_Mode;
 
    Get_Gravity_Space_Override_Mode_Bind : Runtime.Method_Cache;
@@ -51,7 +52,7 @@ package body Godot.Area3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Gravity_Space_Override_Mode_Bind, "Area3D", "get_gravity_space_override_mode", 958191869,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Area3D.SpaceOverride'Enum_Val (Result);
    end Get_Gravity_Space_Override_Mode;
 
@@ -60,8 +61,8 @@ package body Godot.Area3D is
    procedure Set_Gravity_Is_Point (Self : Godot.Area3D.Area3D; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Gravity_Is_Point_Bind, "Area3D", "set_gravity_is_point", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Gravity_Is_Point_Bind, "Area3D", "set_gravity_is_point", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Gravity_Is_Point;
 
    Is_Gravity_A_Point_Bind : Runtime.Method_Cache;
@@ -69,8 +70,8 @@ package body Godot.Area3D is
    function Is_Gravity_A_Point (Self : Godot.Area3D.Area3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Gravity_A_Point_Bind, "Area3D", "is_gravity_a_point", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Gravity_A_Point_Bind, "Area3D", "is_gravity_a_point", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Gravity_A_Point;
 
@@ -80,7 +81,7 @@ package body Godot.Area3D is
       Distance_Scale_Argument : aliased constant Long_Float := Long_Float (Distance_Scale);
    begin
       Runtime.Call (Set_Gravity_Point_Unit_Distance_Bind, "Area3D", "set_gravity_point_unit_distance", 373806689,
-         Godot.Handle (Self), [Distance_Scale_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Distance_Scale_Argument'Address], System.Null_Address);
    end Set_Gravity_Point_Unit_Distance;
 
    Get_Gravity_Point_Unit_Distance_Bind : Runtime.Method_Cache;
@@ -89,7 +90,7 @@ package body Godot.Area3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Gravity_Point_Unit_Distance_Bind, "Area3D", "get_gravity_point_unit_distance", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Gravity_Point_Unit_Distance;
 
@@ -99,7 +100,7 @@ package body Godot.Area3D is
       Center_Argument : aliased constant Godot.Vector3 := Center;
    begin
       Runtime.Call (Set_Gravity_Point_Center_Bind, "Area3D", "set_gravity_point_center", 3460891852,
-         Godot.Handle (Self), [Center_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Center_Argument'Address], System.Null_Address);
    end Set_Gravity_Point_Center;
 
    Get_Gravity_Point_Center_Bind : Runtime.Method_Cache;
@@ -108,7 +109,7 @@ package body Godot.Area3D is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Gravity_Point_Center_Bind, "Area3D", "get_gravity_point_center", 3360562783,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Gravity_Point_Center;
 
@@ -117,8 +118,8 @@ package body Godot.Area3D is
    procedure Set_Gravity_Direction (Self : Godot.Area3D.Area3D; Direction : Godot.Vector3) is
       Direction_Argument : aliased constant Godot.Vector3 := Direction;
    begin
-      Runtime.Call (Set_Gravity_Direction_Bind, "Area3D", "set_gravity_direction", 3460891852, Godot.Handle (Self),
-         [Direction_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Gravity_Direction_Bind, "Area3D", "set_gravity_direction", 3460891852,
+         Runtime.Not_Null (Godot.Handle (Self)), [Direction_Argument'Address], System.Null_Address);
    end Set_Gravity_Direction;
 
    Get_Gravity_Direction_Bind : Runtime.Method_Cache;
@@ -126,8 +127,8 @@ package body Godot.Area3D is
    function Get_Gravity_Direction (Self : Godot.Area3D.Area3D) return Godot.Vector3 is
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Gravity_Direction_Bind, "Area3D", "get_gravity_direction", 3360562783, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Gravity_Direction_Bind, "Area3D", "get_gravity_direction", 3360562783,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Gravity_Direction;
 
@@ -136,7 +137,7 @@ package body Godot.Area3D is
    procedure Set_Gravity (Self : Godot.Area3D.Area3D; Gravity : Float) is
       Gravity_Argument : aliased constant Long_Float := Long_Float (Gravity);
    begin
-      Runtime.Call (Set_Gravity_Bind, "Area3D", "set_gravity", 373806689, Godot.Handle (Self),
+      Runtime.Call (Set_Gravity_Bind, "Area3D", "set_gravity", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
          [Gravity_Argument'Address], System.Null_Address);
    end Set_Gravity;
 
@@ -145,8 +146,8 @@ package body Godot.Area3D is
    function Get_Gravity (Self : Godot.Area3D.Area3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Gravity_Bind, "Area3D", "get_gravity", 1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Gravity_Bind, "Area3D", "get_gravity", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Gravity;
 
@@ -159,7 +160,8 @@ package body Godot.Area3D is
         Godot.Area3D.SpaceOverride'Enum_Rep (Space_Override_Mode);
    begin
       Runtime.Call (Set_Linear_Damp_Space_Override_Mode_Bind, "Area3D", "set_linear_damp_space_override_mode",
-         2311433571, Godot.Handle (Self), [Space_Override_Mode_Argument'Address], System.Null_Address);
+         2311433571, Runtime.Not_Null (Godot.Handle (Self)), [Space_Override_Mode_Argument'Address],
+         System.Null_Address);
    end Set_Linear_Damp_Space_Override_Mode;
 
    Get_Linear_Damp_Space_Override_Mode_Bind : Runtime.Method_Cache;
@@ -168,7 +170,7 @@ package body Godot.Area3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Linear_Damp_Space_Override_Mode_Bind, "Area3D", "get_linear_damp_space_override_mode",
-         958191869, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         958191869, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Area3D.SpaceOverride'Enum_Val (Result);
    end Get_Linear_Damp_Space_Override_Mode;
 
@@ -181,7 +183,8 @@ package body Godot.Area3D is
         Godot.Area3D.SpaceOverride'Enum_Rep (Space_Override_Mode);
    begin
       Runtime.Call (Set_Angular_Damp_Space_Override_Mode_Bind, "Area3D", "set_angular_damp_space_override_mode",
-         2311433571, Godot.Handle (Self), [Space_Override_Mode_Argument'Address], System.Null_Address);
+         2311433571, Runtime.Not_Null (Godot.Handle (Self)), [Space_Override_Mode_Argument'Address],
+         System.Null_Address);
    end Set_Angular_Damp_Space_Override_Mode;
 
    Get_Angular_Damp_Space_Override_Mode_Bind : Runtime.Method_Cache;
@@ -190,7 +193,7 @@ package body Godot.Area3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Angular_Damp_Space_Override_Mode_Bind, "Area3D", "get_angular_damp_space_override_mode",
-         958191869, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         958191869, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Area3D.SpaceOverride'Enum_Val (Result);
    end Get_Angular_Damp_Space_Override_Mode;
 
@@ -199,8 +202,8 @@ package body Godot.Area3D is
    procedure Set_Angular_Damp (Self : Godot.Area3D.Area3D; Angular_Damp : Float) is
       Angular_Damp_Argument : aliased constant Long_Float := Long_Float (Angular_Damp);
    begin
-      Runtime.Call (Set_Angular_Damp_Bind, "Area3D", "set_angular_damp", 373806689, Godot.Handle (Self),
-         [Angular_Damp_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Angular_Damp_Bind, "Area3D", "set_angular_damp", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Angular_Damp_Argument'Address], System.Null_Address);
    end Set_Angular_Damp;
 
    Get_Angular_Damp_Bind : Runtime.Method_Cache;
@@ -208,8 +211,8 @@ package body Godot.Area3D is
    function Get_Angular_Damp (Self : Godot.Area3D.Area3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Angular_Damp_Bind, "Area3D", "get_angular_damp", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Angular_Damp_Bind, "Area3D", "get_angular_damp", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Angular_Damp;
 
@@ -218,8 +221,8 @@ package body Godot.Area3D is
    procedure Set_Linear_Damp (Self : Godot.Area3D.Area3D; Linear_Damp : Float) is
       Linear_Damp_Argument : aliased constant Long_Float := Long_Float (Linear_Damp);
    begin
-      Runtime.Call (Set_Linear_Damp_Bind, "Area3D", "set_linear_damp", 373806689, Godot.Handle (Self),
-         [Linear_Damp_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Linear_Damp_Bind, "Area3D", "set_linear_damp", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Linear_Damp_Argument'Address], System.Null_Address);
    end Set_Linear_Damp;
 
    Get_Linear_Damp_Bind : Runtime.Method_Cache;
@@ -227,8 +230,8 @@ package body Godot.Area3D is
    function Get_Linear_Damp (Self : Godot.Area3D.Area3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Linear_Damp_Bind, "Area3D", "get_linear_damp", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Linear_Damp_Bind, "Area3D", "get_linear_damp", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Linear_Damp;
 
@@ -237,7 +240,7 @@ package body Godot.Area3D is
    procedure Set_Priority (Self : Godot.Area3D.Area3D; Priority : Integer) is
       Priority_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Priority);
    begin
-      Runtime.Call (Set_Priority_Bind, "Area3D", "set_priority", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Set_Priority_Bind, "Area3D", "set_priority", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Priority_Argument'Address], System.Null_Address);
    end Set_Priority;
 
@@ -246,7 +249,7 @@ package body Godot.Area3D is
    function Get_Priority (Self : Godot.Area3D.Area3D) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Priority_Bind, "Area3D", "get_priority", 3905245786, Godot.Handle (Self),
+      Runtime.Call (Get_Priority_Bind, "Area3D", "get_priority", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Priority;
@@ -257,7 +260,7 @@ package body Godot.Area3D is
       Wind_Force_Magnitude_Argument : aliased constant Long_Float := Long_Float (Wind_Force_Magnitude);
    begin
       Runtime.Call (Set_Wind_Force_Magnitude_Bind, "Area3D", "set_wind_force_magnitude", 373806689,
-         Godot.Handle (Self), [Wind_Force_Magnitude_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Wind_Force_Magnitude_Argument'Address], System.Null_Address);
    end Set_Wind_Force_Magnitude;
 
    Get_Wind_Force_Magnitude_Bind : Runtime.Method_Cache;
@@ -266,7 +269,7 @@ package body Godot.Area3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Wind_Force_Magnitude_Bind, "Area3D", "get_wind_force_magnitude", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Wind_Force_Magnitude;
 
@@ -276,7 +279,7 @@ package body Godot.Area3D is
       Wind_Attenuation_Factor_Argument : aliased constant Long_Float := Long_Float (Wind_Attenuation_Factor);
    begin
       Runtime.Call (Set_Wind_Attenuation_Factor_Bind, "Area3D", "set_wind_attenuation_factor", 373806689,
-         Godot.Handle (Self), [Wind_Attenuation_Factor_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Wind_Attenuation_Factor_Argument'Address], System.Null_Address);
    end Set_Wind_Attenuation_Factor;
 
    Get_Wind_Attenuation_Factor_Bind : Runtime.Method_Cache;
@@ -285,7 +288,7 @@ package body Godot.Area3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Wind_Attenuation_Factor_Bind, "Area3D", "get_wind_attenuation_factor", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Wind_Attenuation_Factor;
 
@@ -293,8 +296,8 @@ package body Godot.Area3D is
 
    procedure Set_Wind_Source_Path (Self : Godot.Area3D.Area3D; Wind_Source_Path : Godot.NodePath) is
    begin
-      Runtime.Call (Set_Wind_Source_Path_Bind, "Area3D", "set_wind_source_path", 1348162250, Godot.Handle (Self),
-         [Wind_Source_Path.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Wind_Source_Path_Bind, "Area3D", "set_wind_source_path", 1348162250,
+         Runtime.Not_Null (Godot.Handle (Self)), [Wind_Source_Path.Value.Native'Address], System.Null_Address);
    end Set_Wind_Source_Path;
 
    Get_Wind_Source_Path_Bind : Runtime.Method_Cache;
@@ -302,8 +305,8 @@ package body Godot.Area3D is
    function Get_Wind_Source_Path (Self : Godot.Area3D.Area3D) return Godot.NodePath is
       Result : aliased Godot.NodePath;
    begin
-      Runtime.Call (Get_Wind_Source_Path_Bind, "Area3D", "get_wind_source_path", 4075236667, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Wind_Source_Path_Bind, "Area3D", "get_wind_source_path", 4075236667,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Wind_Source_Path;
 
@@ -312,8 +315,8 @@ package body Godot.Area3D is
    procedure Set_Monitorable (Self : Godot.Area3D.Area3D; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Monitorable_Bind, "Area3D", "set_monitorable", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Monitorable_Bind, "Area3D", "set_monitorable", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Monitorable;
 
    Is_Monitorable_Bind : Runtime.Method_Cache;
@@ -321,7 +324,7 @@ package body Godot.Area3D is
    function Is_Monitorable (Self : Godot.Area3D.Area3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Monitorable_Bind, "Area3D", "is_monitorable", 36873697, Godot.Handle (Self),
+      Runtime.Call (Is_Monitorable_Bind, "Area3D", "is_monitorable", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Monitorable;
@@ -331,8 +334,8 @@ package body Godot.Area3D is
    procedure Set_Monitoring (Self : Godot.Area3D.Area3D; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Monitoring_Bind, "Area3D", "set_monitoring", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Monitoring_Bind, "Area3D", "set_monitoring", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Monitoring;
 
    Is_Monitoring_Bind : Runtime.Method_Cache;
@@ -340,7 +343,7 @@ package body Godot.Area3D is
    function Is_Monitoring (Self : Godot.Area3D.Area3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Monitoring_Bind, "Area3D", "is_monitoring", 36873697, Godot.Handle (Self),
+      Runtime.Call (Is_Monitoring_Bind, "Area3D", "is_monitoring", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Monitoring;
@@ -350,8 +353,8 @@ package body Godot.Area3D is
    function Get_Overlapping_Bodies (Self : Godot.Area3D.Area3D) return Godot.GArray is
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Overlapping_Bodies_Bind, "Area3D", "get_overlapping_bodies", 3995934104, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Overlapping_Bodies_Bind, "Area3D", "get_overlapping_bodies", 3995934104,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Overlapping_Bodies;
 
@@ -360,8 +363,8 @@ package body Godot.Area3D is
    function Get_Overlapping_Areas (Self : Godot.Area3D.Area3D) return Godot.GArray is
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Overlapping_Areas_Bind, "Area3D", "get_overlapping_areas", 3995934104, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Overlapping_Areas_Bind, "Area3D", "get_overlapping_areas", 3995934104,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Overlapping_Areas;
 
@@ -370,8 +373,8 @@ package body Godot.Area3D is
    function Has_Overlapping_Bodies (Self : Godot.Area3D.Area3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Overlapping_Bodies_Bind, "Area3D", "has_overlapping_bodies", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Has_Overlapping_Bodies_Bind, "Area3D", "has_overlapping_bodies", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Has_Overlapping_Bodies;
 
@@ -380,8 +383,8 @@ package body Godot.Area3D is
    function Has_Overlapping_Areas (Self : Godot.Area3D.Area3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Overlapping_Areas_Bind, "Area3D", "has_overlapping_areas", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Has_Overlapping_Areas_Bind, "Area3D", "has_overlapping_areas", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Has_Overlapping_Areas;
 
@@ -391,7 +394,7 @@ package body Godot.Area3D is
       Body_Value_Argument : aliased constant System.Address := Godot.Handle (Body_Value);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Overlaps_Body_Bind, "Area3D", "overlaps_body", 3093956946, Godot.Handle (Self),
+      Runtime.Call (Overlaps_Body_Bind, "Area3D", "overlaps_body", 3093956946, Runtime.Not_Null (Godot.Handle (Self)),
          [Body_Value_Argument'Address], Result'Address);
       return Result /= 0;
    end Overlaps_Body;
@@ -402,7 +405,7 @@ package body Godot.Area3D is
       Area_Argument : aliased constant System.Address := Godot.Handle (Area);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Overlaps_Area_Bind, "Area3D", "overlaps_area", 3093956946, Godot.Handle (Self),
+      Runtime.Call (Overlaps_Area_Bind, "Area3D", "overlaps_area", 3093956946, Runtime.Not_Null (Godot.Handle (Self)),
          [Area_Argument'Address], Result'Address);
       return Result /= 0;
    end Overlaps_Area;
@@ -412,8 +415,8 @@ package body Godot.Area3D is
    procedure Set_Audio_Bus_Override (Self : Godot.Area3D.Area3D; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Audio_Bus_Override_Bind, "Area3D", "set_audio_bus_override", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Audio_Bus_Override_Bind, "Area3D", "set_audio_bus_override", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Audio_Bus_Override;
 
    Is_Overriding_Audio_Bus_Bind : Runtime.Method_Cache;
@@ -421,8 +424,8 @@ package body Godot.Area3D is
    function Is_Overriding_Audio_Bus (Self : Godot.Area3D.Area3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Overriding_Audio_Bus_Bind, "Area3D", "is_overriding_audio_bus", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Overriding_Audio_Bus_Bind, "Area3D", "is_overriding_audio_bus", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Overriding_Audio_Bus;
 
@@ -430,8 +433,8 @@ package body Godot.Area3D is
 
    procedure Set_Audio_Bus_Name (Self : Godot.Area3D.Area3D; Name : Godot.StringName) is
    begin
-      Runtime.Call (Set_Audio_Bus_Name_Bind, "Area3D", "set_audio_bus_name", 3304788590, Godot.Handle (Self),
-         [Name.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Audio_Bus_Name_Bind, "Area3D", "set_audio_bus_name", 3304788590,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], System.Null_Address);
    end Set_Audio_Bus_Name;
 
    Get_Audio_Bus_Name_Bind : Runtime.Method_Cache;
@@ -439,8 +442,8 @@ package body Godot.Area3D is
    function Get_Audio_Bus_Name (Self : Godot.Area3D.Area3D) return Godot.StringName is
       Result : aliased Godot.StringName;
    begin
-      Runtime.Call (Get_Audio_Bus_Name_Bind, "Area3D", "get_audio_bus_name", 2002593661, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Audio_Bus_Name_Bind, "Area3D", "get_audio_bus_name", 2002593661,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Audio_Bus_Name;
 
@@ -449,8 +452,8 @@ package body Godot.Area3D is
    procedure Set_Use_Reverb_Bus (Self : Godot.Area3D.Area3D; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Use_Reverb_Bus_Bind, "Area3D", "set_use_reverb_bus", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Use_Reverb_Bus_Bind, "Area3D", "set_use_reverb_bus", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Use_Reverb_Bus;
 
    Is_Using_Reverb_Bus_Bind : Runtime.Method_Cache;
@@ -458,8 +461,8 @@ package body Godot.Area3D is
    function Is_Using_Reverb_Bus (Self : Godot.Area3D.Area3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Using_Reverb_Bus_Bind, "Area3D", "is_using_reverb_bus", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Using_Reverb_Bus_Bind, "Area3D", "is_using_reverb_bus", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Using_Reverb_Bus;
 
@@ -467,8 +470,8 @@ package body Godot.Area3D is
 
    procedure Set_Reverb_Bus_Name (Self : Godot.Area3D.Area3D; Name : Godot.StringName) is
    begin
-      Runtime.Call (Set_Reverb_Bus_Name_Bind, "Area3D", "set_reverb_bus_name", 3304788590, Godot.Handle (Self),
-         [Name.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Reverb_Bus_Name_Bind, "Area3D", "set_reverb_bus_name", 3304788590,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], System.Null_Address);
    end Set_Reverb_Bus_Name;
 
    Get_Reverb_Bus_Name_Bind : Runtime.Method_Cache;
@@ -476,8 +479,8 @@ package body Godot.Area3D is
    function Get_Reverb_Bus_Name (Self : Godot.Area3D.Area3D) return Godot.StringName is
       Result : aliased Godot.StringName;
    begin
-      Runtime.Call (Get_Reverb_Bus_Name_Bind, "Area3D", "get_reverb_bus_name", 2002593661, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Reverb_Bus_Name_Bind, "Area3D", "get_reverb_bus_name", 2002593661,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Reverb_Bus_Name;
 
@@ -486,8 +489,8 @@ package body Godot.Area3D is
    procedure Set_Reverb_Amount (Self : Godot.Area3D.Area3D; Amount : Float) is
       Amount_Argument : aliased constant Long_Float := Long_Float (Amount);
    begin
-      Runtime.Call (Set_Reverb_Amount_Bind, "Area3D", "set_reverb_amount", 373806689, Godot.Handle (Self),
-         [Amount_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Reverb_Amount_Bind, "Area3D", "set_reverb_amount", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Amount_Argument'Address], System.Null_Address);
    end Set_Reverb_Amount;
 
    Get_Reverb_Amount_Bind : Runtime.Method_Cache;
@@ -495,8 +498,8 @@ package body Godot.Area3D is
    function Get_Reverb_Amount (Self : Godot.Area3D.Area3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Reverb_Amount_Bind, "Area3D", "get_reverb_amount", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Reverb_Amount_Bind, "Area3D", "get_reverb_amount", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Reverb_Amount;
 
@@ -505,8 +508,8 @@ package body Godot.Area3D is
    procedure Set_Reverb_Uniformity (Self : Godot.Area3D.Area3D; Amount : Float) is
       Amount_Argument : aliased constant Long_Float := Long_Float (Amount);
    begin
-      Runtime.Call (Set_Reverb_Uniformity_Bind, "Area3D", "set_reverb_uniformity", 373806689, Godot.Handle (Self),
-         [Amount_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Reverb_Uniformity_Bind, "Area3D", "set_reverb_uniformity", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Amount_Argument'Address], System.Null_Address);
    end Set_Reverb_Uniformity;
 
    Get_Reverb_Uniformity_Bind : Runtime.Method_Cache;
@@ -514,8 +517,8 @@ package body Godot.Area3D is
    function Get_Reverb_Uniformity (Self : Godot.Area3D.Area3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Reverb_Uniformity_Bind, "Area3D", "get_reverb_uniformity", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Reverb_Uniformity_Bind, "Area3D", "get_reverb_uniformity", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Reverb_Uniformity;
 
@@ -532,6 +535,15 @@ package body Godot.Area3D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -699,8 +711,167 @@ package body Godot.Area3D is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -709,7 +880,7 @@ package body Godot.Area3D is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("Area3D", Godot.Area3D.Area3D'Tag, Make'Access);
+      Runtime.Register_Class ("Area3D", Godot.Area3D.Area3D'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

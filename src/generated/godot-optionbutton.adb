@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.PopupMenu;
 with Godot.Runtime;
@@ -33,7 +34,7 @@ package body Godot.OptionButton is
 
    function Create return OptionButton'Class is
    begin
-      return OptionButton'Class (Runtime.Construct_Object ("OptionButton", OptionButton'Tag, Counted => False));
+      return OptionButton'Class (Runtime.Construct_Object ("OptionButton", OptionButton'Tag));
    end Create;
 
    Add_Item_Bind : Runtime.Method_Cache;
@@ -44,7 +45,7 @@ package body Godot.OptionButton is
       Id    : Integer := -1) is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
    begin
-      Runtime.Call (Add_Item_Bind, "OptionButton", "add_item", 2697778442, Godot.Handle (Self),
+      Runtime.Call (Add_Item_Bind, "OptionButton", "add_item", 2697778442, Runtime.Not_Null (Godot.Handle (Self)),
          [Label.Value.Native'Address, Id_Argument'Address], System.Null_Address);
    end Add_Item;
 
@@ -58,8 +59,9 @@ package body Godot.OptionButton is
       Texture_Argument : aliased constant System.Address := Godot.Handle (Texture);
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
    begin
-      Runtime.Call (Add_Icon_Item_Bind, "OptionButton", "add_icon_item", 3781678508, Godot.Handle (Self),
-         [Texture_Argument'Address, Label.Value.Native'Address, Id_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Icon_Item_Bind, "OptionButton", "add_icon_item", 3781678508,
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address, Label.Value.Native'Address,
+         Id_Argument'Address], System.Null_Address);
    end Add_Icon_Item;
 
    Set_Item_Text_Bind : Runtime.Method_Cache;
@@ -70,8 +72,9 @@ package body Godot.OptionButton is
       Text : Godot.GString) is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
    begin
-      Runtime.Call (Set_Item_Text_Bind, "OptionButton", "set_item_text", 501894301, Godot.Handle (Self),
-         [Idx_Argument'Address, Text.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Item_Text_Bind, "OptionButton", "set_item_text", 501894301,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address, Text.Value.Native'Address],
+         System.Null_Address);
    end Set_Item_Text;
 
    Set_Item_Icon_Bind : Runtime.Method_Cache;
@@ -83,8 +86,8 @@ package body Godot.OptionButton is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Texture_Argument : aliased constant System.Address := Godot.Handle (Texture);
    begin
-      Runtime.Call (Set_Item_Icon_Bind, "OptionButton", "set_item_icon", 666127730, Godot.Handle (Self),
-         [Idx_Argument'Address, Texture_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Item_Icon_Bind, "OptionButton", "set_item_icon", 666127730,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address, Texture_Argument'Address], System.Null_Address);
    end Set_Item_Icon;
 
    Set_Item_Disabled_Bind : Runtime.Method_Cache;
@@ -96,8 +99,9 @@ package body Godot.OptionButton is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Disabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Disabled);
    begin
-      Runtime.Call (Set_Item_Disabled_Bind, "OptionButton", "set_item_disabled", 300928843, Godot.Handle (Self),
-         [Idx_Argument'Address, Disabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Item_Disabled_Bind, "OptionButton", "set_item_disabled", 300928843,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address, Disabled_Argument'Address],
+         System.Null_Address);
    end Set_Item_Disabled;
 
    Set_Item_Id_Bind : Runtime.Method_Cache;
@@ -109,8 +113,8 @@ package body Godot.OptionButton is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
    begin
-      Runtime.Call (Set_Item_Id_Bind, "OptionButton", "set_item_id", 3937882851, Godot.Handle (Self),
-         [Idx_Argument'Address, Id_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Item_Id_Bind, "OptionButton", "set_item_id", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address, Id_Argument'Address], System.Null_Address);
    end Set_Item_Id;
 
    Set_Item_Metadata_Bind : Runtime.Method_Cache;
@@ -121,8 +125,9 @@ package body Godot.OptionButton is
       Metadata : Godot.Variant) is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
    begin
-      Runtime.Call (Set_Item_Metadata_Bind, "OptionButton", "set_item_metadata", 2152698145, Godot.Handle (Self),
-         [Idx_Argument'Address, Metadata.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Item_Metadata_Bind, "OptionButton", "set_item_metadata", 2152698145,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address, Metadata.Value.Native'Address],
+         System.Null_Address);
    end Set_Item_Metadata;
 
    Set_Item_Tooltip_Bind : Runtime.Method_Cache;
@@ -133,8 +138,9 @@ package body Godot.OptionButton is
       Tooltip : Godot.GString) is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
    begin
-      Runtime.Call (Set_Item_Tooltip_Bind, "OptionButton", "set_item_tooltip", 501894301, Godot.Handle (Self),
-         [Idx_Argument'Address, Tooltip.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Item_Tooltip_Bind, "OptionButton", "set_item_tooltip", 501894301,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address, Tooltip.Value.Native'Address],
+         System.Null_Address);
    end Set_Item_Tooltip;
 
    Set_Item_Auto_Translate_Mode_Bind : Runtime.Method_Cache;
@@ -147,7 +153,7 @@ package body Godot.OptionButton is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.Node.AutoTranslateMode'Enum_Rep (Mode);
    begin
       Runtime.Call (Set_Item_Auto_Translate_Mode_Bind, "OptionButton", "set_item_auto_translate_mode", 287402019,
-         Godot.Handle (Self), [Idx_Argument'Address, Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address, Mode_Argument'Address], System.Null_Address);
    end Set_Item_Auto_Translate_Mode;
 
    Set_Search_Bar_Enabled_Bind : Runtime.Method_Cache;
@@ -156,7 +162,7 @@ package body Godot.OptionButton is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Search_Bar_Enabled_Bind, "OptionButton", "set_search_bar_enabled", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Search_Bar_Enabled;
 
    Set_Search_Bar_Min_Item_Count_Bind : Runtime.Method_Cache;
@@ -165,7 +171,7 @@ package body Godot.OptionButton is
       Count_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Count);
    begin
       Runtime.Call (Set_Search_Bar_Min_Item_Count_Bind, "OptionButton", "set_search_bar_min_item_count", 1286410249,
-         Godot.Handle (Self), [Count_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Count_Argument'Address], System.Null_Address);
    end Set_Search_Bar_Min_Item_Count;
 
    Get_Search_Bar_Min_Item_Count_Bind : Runtime.Method_Cache;
@@ -174,7 +180,7 @@ package body Godot.OptionButton is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Search_Bar_Min_Item_Count_Bind, "OptionButton", "get_search_bar_min_item_count", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Search_Bar_Min_Item_Count;
 
@@ -184,7 +190,7 @@ package body Godot.OptionButton is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Search_Bar_Fuzzy_Search_Enabled_Bind, "OptionButton", "set_search_bar_fuzzy_search_enabled",
-         2586408642, Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Search_Bar_Fuzzy_Search_Enabled;
 
    Is_Search_Bar_Fuzzy_Search_Enabled_Bind : Runtime.Method_Cache;
@@ -193,7 +199,7 @@ package body Godot.OptionButton is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Search_Bar_Fuzzy_Search_Enabled_Bind, "OptionButton", "is_search_bar_fuzzy_search_enabled",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Search_Bar_Fuzzy_Search_Enabled;
 
@@ -203,8 +209,8 @@ package body Godot.OptionButton is
       Max_Misses_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Max_Misses);
    begin
       Runtime.Call (Set_Search_Bar_Fuzzy_Search_Max_Misses_Bind, "OptionButton",
-         "set_search_bar_fuzzy_search_max_misses", 1286410249, Godot.Handle (Self), [Max_Misses_Argument'Address],
-         System.Null_Address);
+         "set_search_bar_fuzzy_search_max_misses", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
+         [Max_Misses_Argument'Address], System.Null_Address);
    end Set_Search_Bar_Fuzzy_Search_Max_Misses;
 
    Get_Search_Bar_Fuzzy_Search_Max_Misses_Bind : Runtime.Method_Cache;
@@ -213,8 +219,8 @@ package body Godot.OptionButton is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Search_Bar_Fuzzy_Search_Max_Misses_Bind, "OptionButton",
-         "get_search_bar_fuzzy_search_max_misses", 3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+         "get_search_bar_fuzzy_search_max_misses", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Search_Bar_Fuzzy_Search_Max_Misses;
 
@@ -224,8 +230,8 @@ package body Godot.OptionButton is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Item_Text_Bind, "OptionButton", "get_item_text", 844755477, Godot.Handle (Self),
-         [Idx_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Item_Text_Bind, "OptionButton", "get_item_text", 844755477,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Item_Text;
 
@@ -237,10 +243,9 @@ package body Godot.OptionButton is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Item_Icon_Bind, "OptionButton", "get_item_icon", 3536238170, Godot.Handle (Self),
-         [Idx_Argument'Address], Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Item_Icon_Bind, "OptionButton", "get_item_icon", 3536238170,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Item_Icon;
 
    Get_Item_Id_Bind : Runtime.Method_Cache;
@@ -249,8 +254,8 @@ package body Godot.OptionButton is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Item_Id_Bind, "OptionButton", "get_item_id", 923996154, Godot.Handle (Self),
-         [Idx_Argument'Address], Result'Address);
+      Runtime.Call (Get_Item_Id_Bind, "OptionButton", "get_item_id", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Item_Id;
 
@@ -260,8 +265,8 @@ package body Godot.OptionButton is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Item_Index_Bind, "OptionButton", "get_item_index", 923996154, Godot.Handle (Self),
-         [Id_Argument'Address], Result'Address);
+      Runtime.Call (Get_Item_Index_Bind, "OptionButton", "get_item_index", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Item_Index;
 
@@ -271,8 +276,8 @@ package body Godot.OptionButton is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Result : aliased Godot.Variant;
    begin
-      Runtime.Call (Get_Item_Metadata_Bind, "OptionButton", "get_item_metadata", 4227898402, Godot.Handle (Self),
-         [Idx_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Item_Metadata_Bind, "OptionButton", "get_item_metadata", 4227898402,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Item_Metadata;
 
@@ -282,8 +287,8 @@ package body Godot.OptionButton is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Item_Tooltip_Bind, "OptionButton", "get_item_tooltip", 844755477, Godot.Handle (Self),
-         [Idx_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Item_Tooltip_Bind, "OptionButton", "get_item_tooltip", 844755477,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Item_Tooltip;
 
@@ -296,7 +301,7 @@ package body Godot.OptionButton is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Item_Auto_Translate_Mode_Bind, "OptionButton", "get_item_auto_translate_mode", 906302372,
-         Godot.Handle (Self), [Idx_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result'Address);
       return Godot.Node.AutoTranslateMode'Enum_Val (Result);
    end Get_Item_Auto_Translate_Mode;
 
@@ -306,8 +311,8 @@ package body Godot.OptionButton is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Item_Disabled_Bind, "OptionButton", "is_item_disabled", 1116898809, Godot.Handle (Self),
-         [Idx_Argument'Address], Result'Address);
+      Runtime.Call (Is_Item_Disabled_Bind, "OptionButton", "is_item_disabled", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Item_Disabled;
 
@@ -317,8 +322,8 @@ package body Godot.OptionButton is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Item_Separator_Bind, "OptionButton", "is_item_separator", 1116898809, Godot.Handle (Self),
-         [Idx_Argument'Address], Result'Address);
+      Runtime.Call (Is_Item_Separator_Bind, "OptionButton", "is_item_separator", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Item_Separator;
 
@@ -328,24 +333,24 @@ package body Godot.OptionButton is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Search_Bar_Enabled_Bind, "OptionButton", "is_search_bar_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Search_Bar_Enabled;
 
    Add_Separator_Bind : Runtime.Method_Cache;
 
-   procedure Add_Separator (Self : Godot.OptionButton.OptionButton; Text : Godot.GString := +"") is
+   procedure Add_Separator (Self : Godot.OptionButton.OptionButton; Text : Godot.GString := "") is
    begin
-      Runtime.Call (Add_Separator_Bind, "OptionButton", "add_separator", 3005725572, Godot.Handle (Self),
-         [Text.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Add_Separator_Bind, "OptionButton", "add_separator", 3005725572,
+         Runtime.Not_Null (Godot.Handle (Self)), [Text.Value.Native'Address], System.Null_Address);
    end Add_Separator;
 
    Clear_Bind : Runtime.Method_Cache;
 
    procedure Clear (Self : Godot.OptionButton.OptionButton) is
    begin
-      Runtime.Call (Clear_Bind, "OptionButton", "clear", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Clear_Bind, "OptionButton", "clear", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear;
 
    Select_Value_Bind : Runtime.Method_Cache;
@@ -353,7 +358,7 @@ package body Godot.OptionButton is
    procedure Select_Value (Self : Godot.OptionButton.OptionButton; Idx : Integer) is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
    begin
-      Runtime.Call (Select_Value_Bind, "OptionButton", "select", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Select_Value_Bind, "OptionButton", "select", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Idx_Argument'Address], System.Null_Address);
    end Select_Value;
 
@@ -362,8 +367,8 @@ package body Godot.OptionButton is
    function Get_Selected (Self : Godot.OptionButton.OptionButton) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Selected_Bind, "OptionButton", "get_selected", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Selected_Bind, "OptionButton", "get_selected", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Selected;
 
@@ -372,8 +377,8 @@ package body Godot.OptionButton is
    function Get_Selected_Id (Self : Godot.OptionButton.OptionButton) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Selected_Id_Bind, "OptionButton", "get_selected_id", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Selected_Id_Bind, "OptionButton", "get_selected_id", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Selected_Id;
 
@@ -383,7 +388,7 @@ package body Godot.OptionButton is
       Result : aliased Godot.Variant;
    begin
       Runtime.Call (Get_Selected_Metadata_Bind, "OptionButton", "get_selected_metadata", 1214101251,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Selected_Metadata;
 
@@ -392,8 +397,8 @@ package body Godot.OptionButton is
    procedure Remove_Item (Self : Godot.OptionButton.OptionButton; Idx : Integer) is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
    begin
-      Runtime.Call (Remove_Item_Bind, "OptionButton", "remove_item", 1286410249, Godot.Handle (Self),
-         [Idx_Argument'Address], System.Null_Address);
+      Runtime.Call (Remove_Item_Bind, "OptionButton", "remove_item", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], System.Null_Address);
    end Remove_Item;
 
    Get_Popup_Bind : Runtime.Method_Cache;
@@ -401,17 +406,16 @@ package body Godot.OptionButton is
    function Get_Popup (Self : Godot.OptionButton.OptionButton) return Godot.PopupMenu.PopupMenu'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Popup_Bind, "OptionButton", "get_popup", 229722558, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
-      return Godot.PopupMenu.PopupMenu'Class (Runtime.Wrap (Result, Godot.PopupMenu.PopupMenu'Tag, Counted => False,
-         Owned => True));
+      Runtime.Call (Get_Popup_Bind, "OptionButton", "get_popup", 229722558, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.PopupMenu.PopupMenu'Class (Runtime.Wrap (Result, Godot.PopupMenu.PopupMenu'Tag, Owned => False));
    end Get_Popup;
 
    Show_Popup_Bind : Runtime.Method_Cache;
 
    procedure Show_Popup (Self : Godot.OptionButton.OptionButton) is
    begin
-      Runtime.Call (Show_Popup_Bind, "OptionButton", "show_popup", 3218959716, Godot.Handle (Self),
+      Runtime.Call (Show_Popup_Bind, "OptionButton", "show_popup", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, System.Null_Address);
    end Show_Popup;
 
@@ -420,8 +424,8 @@ package body Godot.OptionButton is
    procedure Set_Item_Count (Self : Godot.OptionButton.OptionButton; Count : Integer) is
       Count_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Count);
    begin
-      Runtime.Call (Set_Item_Count_Bind, "OptionButton", "set_item_count", 1286410249, Godot.Handle (Self),
-         [Count_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Item_Count_Bind, "OptionButton", "set_item_count", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Count_Argument'Address], System.Null_Address);
    end Set_Item_Count;
 
    Get_Item_Count_Bind : Runtime.Method_Cache;
@@ -429,8 +433,8 @@ package body Godot.OptionButton is
    function Get_Item_Count (Self : Godot.OptionButton.OptionButton) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Item_Count_Bind, "OptionButton", "get_item_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Item_Count_Bind, "OptionButton", "get_item_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Item_Count;
 
@@ -439,8 +443,8 @@ package body Godot.OptionButton is
    function Has_Selectable_Items (Self : Godot.OptionButton.OptionButton) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Selectable_Items_Bind, "OptionButton", "has_selectable_items", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Has_Selectable_Items_Bind, "OptionButton", "has_selectable_items", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Has_Selectable_Items;
 
@@ -450,8 +454,8 @@ package body Godot.OptionButton is
       From_Last_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (From_Last);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Selectable_Item_Bind, "OptionButton", "get_selectable_item", 894402480, Godot.Handle (Self),
-         [From_Last_Argument'Address], Result'Address);
+      Runtime.Call (Get_Selectable_Item_Bind, "OptionButton", "get_selectable_item", 894402480,
+         Runtime.Not_Null (Godot.Handle (Self)), [From_Last_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Selectable_Item;
 
@@ -461,7 +465,7 @@ package body Godot.OptionButton is
       Fit_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Fit);
    begin
       Runtime.Call (Set_Fit_To_Longest_Item_Bind, "OptionButton", "set_fit_to_longest_item", 2586408642,
-         Godot.Handle (Self), [Fit_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Fit_Argument'Address], System.Null_Address);
    end Set_Fit_To_Longest_Item;
 
    Is_Fit_To_Longest_Item_Bind : Runtime.Method_Cache;
@@ -470,7 +474,7 @@ package body Godot.OptionButton is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Fit_To_Longest_Item_Bind, "OptionButton", "is_fit_to_longest_item", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Fit_To_Longest_Item;
 
@@ -479,8 +483,8 @@ package body Godot.OptionButton is
    procedure Set_Allow_Reselect (Self : Godot.OptionButton.OptionButton; Allow : Boolean) is
       Allow_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Allow);
    begin
-      Runtime.Call (Set_Allow_Reselect_Bind, "OptionButton", "set_allow_reselect", 2586408642, Godot.Handle (Self),
-         [Allow_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Allow_Reselect_Bind, "OptionButton", "set_allow_reselect", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Allow_Argument'Address], System.Null_Address);
    end Set_Allow_Reselect;
 
    Get_Allow_Reselect_Bind : Runtime.Method_Cache;
@@ -488,8 +492,8 @@ package body Godot.OptionButton is
    function Get_Allow_Reselect (Self : Godot.OptionButton.OptionButton) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Allow_Reselect_Bind, "OptionButton", "get_allow_reselect", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Allow_Reselect_Bind, "OptionButton", "get_allow_reselect", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Allow_Reselect;
 
@@ -499,7 +503,7 @@ package body Godot.OptionButton is
       Disabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Disabled);
    begin
       Runtime.Call (Set_Disable_Shortcuts_Bind, "OptionButton", "set_disable_shortcuts", 2586408642,
-         Godot.Handle (Self), [Disabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Disabled_Argument'Address], System.Null_Address);
    end Set_Disable_Shortcuts;
 
    package body Extension is
@@ -515,6 +519,15 @@ package body Godot.OptionButton is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -833,8 +846,167 @@ package body Godot.OptionButton is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -843,7 +1015,7 @@ package body Godot.OptionButton is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("OptionButton", Godot.OptionButton.OptionButton'Tag, Make'Access);
+      Runtime.Register_Class ("OptionButton", Godot.OptionButton.OptionButton'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

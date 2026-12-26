@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Gradient;
 with Godot.Image;
 with Godot.Noise;
@@ -31,7 +32,7 @@ package body Godot.NoiseTexture2D is
 
    function Create return NoiseTexture2D'Class is
    begin
-      return NoiseTexture2D'Class (Runtime.Construct_Object ("NoiseTexture2D", NoiseTexture2D'Tag, Counted => True));
+      return NoiseTexture2D'Class (Runtime.Construct_Object ("NoiseTexture2D", NoiseTexture2D'Tag));
    end Create;
 
    Set_Width_Bind : Runtime.Method_Cache;
@@ -39,7 +40,7 @@ package body Godot.NoiseTexture2D is
    procedure Set_Width (Self : Godot.NoiseTexture2D.NoiseTexture2D; Width : Integer) is
       Width_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Width);
    begin
-      Runtime.Call (Set_Width_Bind, "NoiseTexture2D", "set_width", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Set_Width_Bind, "NoiseTexture2D", "set_width", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Width_Argument'Address], System.Null_Address);
    end Set_Width;
 
@@ -48,8 +49,8 @@ package body Godot.NoiseTexture2D is
    procedure Set_Height (Self : Godot.NoiseTexture2D.NoiseTexture2D; Height : Integer) is
       Height_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Height);
    begin
-      Runtime.Call (Set_Height_Bind, "NoiseTexture2D", "set_height", 1286410249, Godot.Handle (Self),
-         [Height_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Height_Bind, "NoiseTexture2D", "set_height", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Height_Argument'Address], System.Null_Address);
    end Set_Height;
 
    Set_Generate_Mipmaps_Bind : Runtime.Method_Cache;
@@ -58,7 +59,7 @@ package body Godot.NoiseTexture2D is
       Invert_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Invert);
    begin
       Runtime.Call (Set_Generate_Mipmaps_Bind, "NoiseTexture2D", "set_generate_mipmaps", 2586408642,
-         Godot.Handle (Self), [Invert_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Invert_Argument'Address], System.Null_Address);
    end Set_Generate_Mipmaps;
 
    Is_Generating_Mipmaps_Bind : Runtime.Method_Cache;
@@ -67,7 +68,7 @@ package body Godot.NoiseTexture2D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Generating_Mipmaps_Bind, "NoiseTexture2D", "is_generating_mipmaps", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Generating_Mipmaps;
 
@@ -76,7 +77,7 @@ package body Godot.NoiseTexture2D is
    procedure Set_Noise (Self : Godot.NoiseTexture2D.NoiseTexture2D; Noise_Value : Godot.Noise.Noise'Class) is
       Noise_Value_Argument : aliased constant System.Address := Godot.Handle (Noise_Value);
    begin
-      Runtime.Call (Set_Noise_Bind, "NoiseTexture2D", "set_noise", 4135492439, Godot.Handle (Self),
+      Runtime.Call (Set_Noise_Bind, "NoiseTexture2D", "set_noise", 4135492439, Runtime.Not_Null (Godot.Handle (Self)),
          [Noise_Value_Argument'Address], System.Null_Address);
    end Set_Noise;
 
@@ -85,9 +86,9 @@ package body Godot.NoiseTexture2D is
    function Get_Noise (Self : Godot.NoiseTexture2D.NoiseTexture2D) return Godot.Noise.Noise'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Noise_Bind, "NoiseTexture2D", "get_noise", 185851837, Godot.Handle (Self),
+      Runtime.Call (Get_Noise_Bind, "NoiseTexture2D", "get_noise", 185851837, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Noise.Noise'Class (Runtime.Wrap (Result, Godot.Noise.Noise'Tag, Counted => True, Owned => True));
+      return Godot.Noise.Noise'Class (Runtime.Wrap (Result, Godot.Noise.Noise'Tag, Owned => True));
    end Get_Noise;
 
    Set_Color_Ramp_Bind : Runtime.Method_Cache;
@@ -97,8 +98,8 @@ package body Godot.NoiseTexture2D is
       Gradient_Value : Godot.Gradient.Gradient'Class) is
       Gradient_Value_Argument : aliased constant System.Address := Godot.Handle (Gradient_Value);
    begin
-      Runtime.Call (Set_Color_Ramp_Bind, "NoiseTexture2D", "set_color_ramp", 2756054477, Godot.Handle (Self),
-         [Gradient_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Color_Ramp_Bind, "NoiseTexture2D", "set_color_ramp", 2756054477,
+         Runtime.Not_Null (Godot.Handle (Self)), [Gradient_Value_Argument'Address], System.Null_Address);
    end Set_Color_Ramp;
 
    Get_Color_Ramp_Bind : Runtime.Method_Cache;
@@ -106,10 +107,9 @@ package body Godot.NoiseTexture2D is
    function Get_Color_Ramp (Self : Godot.NoiseTexture2D.NoiseTexture2D) return Godot.Gradient.Gradient'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Color_Ramp_Bind, "NoiseTexture2D", "get_color_ramp", 132272999, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Gradient.Gradient'Class (Runtime.Wrap (Result, Godot.Gradient.Gradient'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Color_Ramp_Bind, "NoiseTexture2D", "get_color_ramp", 132272999,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Gradient.Gradient'Class (Runtime.Wrap (Result, Godot.Gradient.Gradient'Tag, Owned => True));
    end Get_Color_Ramp;
 
    Set_Seamless_Bind : Runtime.Method_Cache;
@@ -117,8 +117,8 @@ package body Godot.NoiseTexture2D is
    procedure Set_Seamless (Self : Godot.NoiseTexture2D.NoiseTexture2D; Seamless : Boolean) is
       Seamless_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Seamless);
    begin
-      Runtime.Call (Set_Seamless_Bind, "NoiseTexture2D", "set_seamless", 2586408642, Godot.Handle (Self),
-         [Seamless_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Seamless_Bind, "NoiseTexture2D", "set_seamless", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Seamless_Argument'Address], System.Null_Address);
    end Set_Seamless;
 
    Get_Seamless_Bind : Runtime.Method_Cache;
@@ -126,8 +126,8 @@ package body Godot.NoiseTexture2D is
    function Get_Seamless (Self : Godot.NoiseTexture2D.NoiseTexture2D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Seamless_Bind, "NoiseTexture2D", "get_seamless", 2240911060, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Seamless_Bind, "NoiseTexture2D", "get_seamless", 2240911060,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Seamless;
 
@@ -136,8 +136,8 @@ package body Godot.NoiseTexture2D is
    procedure Set_Invert (Self : Godot.NoiseTexture2D.NoiseTexture2D; Invert : Boolean) is
       Invert_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Invert);
    begin
-      Runtime.Call (Set_Invert_Bind, "NoiseTexture2D", "set_invert", 2586408642, Godot.Handle (Self),
-         [Invert_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Invert_Bind, "NoiseTexture2D", "set_invert", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Invert_Argument'Address], System.Null_Address);
    end Set_Invert;
 
    Get_Invert_Bind : Runtime.Method_Cache;
@@ -145,7 +145,7 @@ package body Godot.NoiseTexture2D is
    function Get_Invert (Self : Godot.NoiseTexture2D.NoiseTexture2D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Invert_Bind, "NoiseTexture2D", "get_invert", 36873697, Godot.Handle (Self),
+      Runtime.Call (Get_Invert_Bind, "NoiseTexture2D", "get_invert", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Invert;
@@ -155,8 +155,8 @@ package body Godot.NoiseTexture2D is
    procedure Set_In_3d_Space (Self : Godot.NoiseTexture2D.NoiseTexture2D; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_In_3d_Space_Bind, "NoiseTexture2D", "set_in_3d_space", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_In_3d_Space_Bind, "NoiseTexture2D", "set_in_3d_space", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_In_3d_Space;
 
    Is_In_3d_Space_Bind : Runtime.Method_Cache;
@@ -164,8 +164,8 @@ package body Godot.NoiseTexture2D is
    function Is_In_3d_Space (Self : Godot.NoiseTexture2D.NoiseTexture2D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_In_3d_Space_Bind, "NoiseTexture2D", "is_in_3d_space", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_In_3d_Space_Bind, "NoiseTexture2D", "is_in_3d_space", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_In_3d_Space;
 
@@ -174,8 +174,8 @@ package body Godot.NoiseTexture2D is
    procedure Set_As_Normal_Map (Self : Godot.NoiseTexture2D.NoiseTexture2D; As_Normal_Map : Boolean) is
       As_Normal_Map_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (As_Normal_Map);
    begin
-      Runtime.Call (Set_As_Normal_Map_Bind, "NoiseTexture2D", "set_as_normal_map", 2586408642, Godot.Handle (Self),
-         [As_Normal_Map_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_As_Normal_Map_Bind, "NoiseTexture2D", "set_as_normal_map", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [As_Normal_Map_Argument'Address], System.Null_Address);
    end Set_As_Normal_Map;
 
    Is_Normal_Map_Bind : Runtime.Method_Cache;
@@ -183,8 +183,8 @@ package body Godot.NoiseTexture2D is
    function Is_Normal_Map (Self : Godot.NoiseTexture2D.NoiseTexture2D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Normal_Map_Bind, "NoiseTexture2D", "is_normal_map", 2240911060, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Normal_Map_Bind, "NoiseTexture2D", "is_normal_map", 2240911060,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Normal_Map;
 
@@ -193,8 +193,8 @@ package body Godot.NoiseTexture2D is
    procedure Set_Normalize (Self : Godot.NoiseTexture2D.NoiseTexture2D; Normalize : Boolean) is
       Normalize_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Normalize);
    begin
-      Runtime.Call (Set_Normalize_Bind, "NoiseTexture2D", "set_normalize", 2586408642, Godot.Handle (Self),
-         [Normalize_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Normalize_Bind, "NoiseTexture2D", "set_normalize", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Normalize_Argument'Address], System.Null_Address);
    end Set_Normalize;
 
    Is_Normalized_Bind : Runtime.Method_Cache;
@@ -202,8 +202,8 @@ package body Godot.NoiseTexture2D is
    function Is_Normalized (Self : Godot.NoiseTexture2D.NoiseTexture2D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Normalized_Bind, "NoiseTexture2D", "is_normalized", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Normalized_Bind, "NoiseTexture2D", "is_normalized", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Normalized;
 
@@ -213,7 +213,7 @@ package body Godot.NoiseTexture2D is
       Seamless_Blend_Skirt_Argument : aliased constant Long_Float := Long_Float (Seamless_Blend_Skirt);
    begin
       Runtime.Call (Set_Seamless_Blend_Skirt_Bind, "NoiseTexture2D", "set_seamless_blend_skirt", 373806689,
-         Godot.Handle (Self), [Seamless_Blend_Skirt_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Seamless_Blend_Skirt_Argument'Address], System.Null_Address);
    end Set_Seamless_Blend_Skirt;
 
    Get_Seamless_Blend_Skirt_Bind : Runtime.Method_Cache;
@@ -222,7 +222,7 @@ package body Godot.NoiseTexture2D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Seamless_Blend_Skirt_Bind, "NoiseTexture2D", "get_seamless_blend_skirt", 191475506,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Seamless_Blend_Skirt;
 
@@ -231,8 +231,8 @@ package body Godot.NoiseTexture2D is
    procedure Set_Bump_Strength (Self : Godot.NoiseTexture2D.NoiseTexture2D; Bump_Strength : Float) is
       Bump_Strength_Argument : aliased constant Long_Float := Long_Float (Bump_Strength);
    begin
-      Runtime.Call (Set_Bump_Strength_Bind, "NoiseTexture2D", "set_bump_strength", 373806689, Godot.Handle (Self),
-         [Bump_Strength_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Bump_Strength_Bind, "NoiseTexture2D", "set_bump_strength", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bump_Strength_Argument'Address], System.Null_Address);
    end Set_Bump_Strength;
 
    Get_Bump_Strength_Bind : Runtime.Method_Cache;
@@ -240,8 +240,8 @@ package body Godot.NoiseTexture2D is
    function Get_Bump_Strength (Self : Godot.NoiseTexture2D.NoiseTexture2D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Bump_Strength_Bind, "NoiseTexture2D", "get_bump_strength", 191475506, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Bump_Strength_Bind, "NoiseTexture2D", "get_bump_strength", 191475506,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Bump_Strength;
 
@@ -258,6 +258,15 @@ package body Godot.NoiseTexture2D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -435,8 +444,167 @@ package body Godot.NoiseTexture2D is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -445,7 +613,7 @@ package body Godot.NoiseTexture2D is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("NoiseTexture2D", Godot.NoiseTexture2D.NoiseTexture2D'Tag, Make'Access);
+      Runtime.Register_Class ("NoiseTexture2D", Godot.NoiseTexture2D.NoiseTexture2D'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

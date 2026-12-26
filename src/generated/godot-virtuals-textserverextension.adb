@@ -1370,8 +1370,7 @@ package body Godot.Virtuals.TextServerExtension is
          return;
       end if;
       Callback (Self, Font_Rid_Value, Size_Value, Long_Long_Integer (Texture_Index_Value),
-        Godot.Image.Image'Class (Runtime.Wrap (Image_Value_Value, Godot.Image.Image'Tag, Counted => True,
-        Owned => False)));
+        Godot.Image.Image'Class (Runtime.Wrap (Image_Value_Value, Godot.Image.Image'Tag, Owned => False)));
    end Font_Set_Texture_Image;
 
    procedure Font_Get_Texture_Image (Instance, Arguments, Result : System.Address) is

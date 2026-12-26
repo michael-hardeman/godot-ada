@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Skeleton3D;
@@ -30,8 +31,7 @@ package body Godot.BoneSpaceAdjuster3D is
 
    function Create return BoneSpaceAdjuster3D'Class is
    begin
-      return BoneSpaceAdjuster3D'Class (Runtime.Construct_Object ("BoneSpaceAdjuster3D", BoneSpaceAdjuster3D'Tag,
-        Counted => False));
+      return BoneSpaceAdjuster3D'Class (Runtime.Construct_Object ("BoneSpaceAdjuster3D", BoneSpaceAdjuster3D'Tag));
    end Create;
 
    Set_Use_Bone_Skin_Scale_For_All_Bones_Bind : Runtime.Method_Cache;
@@ -42,8 +42,8 @@ package body Godot.BoneSpaceAdjuster3D is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Use_Bone_Skin_Scale_For_All_Bones_Bind, "BoneSpaceAdjuster3D",
-         "set_use_bone_skin_scale_for_all_bones", 2586408642, Godot.Handle (Self), [Enabled_Argument'Address],
-         System.Null_Address);
+         "set_use_bone_skin_scale_for_all_bones", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
+         [Enabled_Argument'Address], System.Null_Address);
    end Set_Use_Bone_Skin_Scale_For_All_Bones;
 
    Are_All_Bones_Using_Bone_Skin_Scale_Bind : Runtime.Method_Cache;
@@ -52,7 +52,8 @@ package body Godot.BoneSpaceAdjuster3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Are_All_Bones_Using_Bone_Skin_Scale_Bind, "BoneSpaceAdjuster3D",
-         "are_all_bones_using_bone_skin_scale", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         "are_all_bones_using_bone_skin_scale", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Are_All_Bones_Using_Bone_Skin_Scale;
 
@@ -64,8 +65,9 @@ package body Godot.BoneSpaceAdjuster3D is
       Bone_Name : Godot.StringName) is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
-      Runtime.Call (Set_Bone_Name_Bind, "BoneSpaceAdjuster3D", "set_bone_name", 3780747571, Godot.Handle (Self),
-         [Index_Argument'Address, Bone_Name.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Bone_Name_Bind, "BoneSpaceAdjuster3D", "set_bone_name", 3780747571,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Bone_Name.Value.Native'Address],
+         System.Null_Address);
    end Set_Bone_Name;
 
    Get_Bone_Name_Bind : Runtime.Method_Cache;
@@ -76,8 +78,8 @@ package body Godot.BoneSpaceAdjuster3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Godot.StringName;
    begin
-      Runtime.Call (Get_Bone_Name_Bind, "BoneSpaceAdjuster3D", "get_bone_name", 659327637, Godot.Handle (Self),
-         [Index_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Bone_Name_Bind, "BoneSpaceAdjuster3D", "get_bone_name", 659327637,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Bone_Name;
 
@@ -90,8 +92,8 @@ package body Godot.BoneSpaceAdjuster3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Bone_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone);
    begin
-      Runtime.Call (Set_Bone_Bind, "BoneSpaceAdjuster3D", "set_bone", 3937882851, Godot.Handle (Self),
-         [Index_Argument'Address, Bone_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Bone_Bind, "BoneSpaceAdjuster3D", "set_bone", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Bone_Argument'Address], System.Null_Address);
    end Set_Bone;
 
    Get_Bone_Bind : Runtime.Method_Cache;
@@ -100,8 +102,8 @@ package body Godot.BoneSpaceAdjuster3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Bone_Bind, "BoneSpaceAdjuster3D", "get_bone", 923996154, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Bone_Bind, "BoneSpaceAdjuster3D", "get_bone", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Bone;
 
@@ -115,7 +117,8 @@ package body Godot.BoneSpaceAdjuster3D is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Use_Bone_Skin_Scale_Bind, "BoneSpaceAdjuster3D", "set_use_bone_skin_scale", 300928843,
-         Godot.Handle (Self), [Index_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Enabled_Argument'Address],
+         System.Null_Address);
    end Set_Use_Bone_Skin_Scale;
 
    Is_Using_Bone_Skin_Scale_Bind : Runtime.Method_Cache;
@@ -127,7 +130,7 @@ package body Godot.BoneSpaceAdjuster3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Using_Bone_Skin_Scale_Bind, "BoneSpaceAdjuster3D", "is_using_bone_skin_scale", 1116898809,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Using_Bone_Skin_Scale;
 
@@ -140,8 +143,8 @@ package body Godot.BoneSpaceAdjuster3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Scale_Argument : aliased constant Godot.Vector3 := Scale;
    begin
-      Runtime.Call (Set_Bone_Scale_Bind, "BoneSpaceAdjuster3D", "set_bone_scale", 1530502735, Godot.Handle (Self),
-         [Index_Argument'Address, Scale_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Bone_Scale_Bind, "BoneSpaceAdjuster3D", "set_bone_scale", 1530502735,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Scale_Argument'Address], System.Null_Address);
    end Set_Bone_Scale;
 
    Get_Bone_Scale_Bind : Runtime.Method_Cache;
@@ -152,8 +155,8 @@ package body Godot.BoneSpaceAdjuster3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Bone_Scale_Bind, "BoneSpaceAdjuster3D", "get_bone_scale", 711720468, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Bone_Scale_Bind, "BoneSpaceAdjuster3D", "get_bone_scale", 711720468,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result;
    end Get_Bone_Scale;
 
@@ -162,8 +165,8 @@ package body Godot.BoneSpaceAdjuster3D is
    procedure Set_Setting_Size (Self : Godot.BoneSpaceAdjuster3D.BoneSpaceAdjuster3D; Size : Integer) is
       Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Size);
    begin
-      Runtime.Call (Set_Setting_Size_Bind, "BoneSpaceAdjuster3D", "set_setting_size", 1286410249, Godot.Handle (Self),
-         [Size_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Setting_Size_Bind, "BoneSpaceAdjuster3D", "set_setting_size", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Size_Argument'Address], System.Null_Address);
    end Set_Setting_Size;
 
    Get_Setting_Size_Bind : Runtime.Method_Cache;
@@ -171,8 +174,8 @@ package body Godot.BoneSpaceAdjuster3D is
    function Get_Setting_Size (Self : Godot.BoneSpaceAdjuster3D.BoneSpaceAdjuster3D) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Setting_Size_Bind, "BoneSpaceAdjuster3D", "get_setting_size", 2455072627, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Setting_Size_Bind, "BoneSpaceAdjuster3D", "get_setting_size", 2455072627,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Setting_Size;
 
@@ -180,8 +183,8 @@ package body Godot.BoneSpaceAdjuster3D is
 
    procedure Clear_Setting (Self : Godot.BoneSpaceAdjuster3D.BoneSpaceAdjuster3D) is
    begin
-      Runtime.Call (Clear_Setting_Bind, "BoneSpaceAdjuster3D", "clear_setting", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Clear_Setting_Bind, "BoneSpaceAdjuster3D", "clear_setting", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear_Setting;
 
    package body Extension is
@@ -197,6 +200,15 @@ package body Godot.BoneSpaceAdjuster3D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -372,8 +384,167 @@ package body Godot.BoneSpaceAdjuster3D is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -382,7 +553,8 @@ package body Godot.BoneSpaceAdjuster3D is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("BoneSpaceAdjuster3D", Godot.BoneSpaceAdjuster3D.BoneSpaceAdjuster3D'Tag, Make'Access);
+      Runtime.Register_Class ("BoneSpaceAdjuster3D", Godot.BoneSpaceAdjuster3D.BoneSpaceAdjuster3D'Tag, Make'Access,
+        Counted => False);
    end Register;
 
 begin

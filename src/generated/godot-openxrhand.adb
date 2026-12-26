@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Virtuals;
@@ -28,7 +29,7 @@ package body Godot.OpenXRHand is
 
    function Create return OpenXRHand'Class is
    begin
-      return OpenXRHand'Class (Runtime.Construct_Object ("OpenXRHand", OpenXRHand'Tag, Counted => False));
+      return OpenXRHand'Class (Runtime.Construct_Object ("OpenXRHand", OpenXRHand'Tag));
    end Create;
 
    Set_Hand_Bind : Runtime.Method_Cache;
@@ -36,8 +37,8 @@ package body Godot.OpenXRHand is
    procedure Set_Hand (Self : Godot.OpenXRHand.OpenXRHand; Hand : Godot.OpenXRHand.Hands) is
       Hand_Argument : aliased constant Interfaces.Integer_64 := Godot.OpenXRHand.Hands'Enum_Rep (Hand);
    begin
-      Runtime.Call (Set_Hand_Bind, "OpenXRHand", "set_hand", 1849328560, Godot.Handle (Self), [Hand_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Hand_Bind, "OpenXRHand", "set_hand", 1849328560, Runtime.Not_Null (Godot.Handle (Self)),
+         [Hand_Argument'Address], System.Null_Address);
    end Set_Hand;
 
    Get_Hand_Bind : Runtime.Method_Cache;
@@ -45,8 +46,8 @@ package body Godot.OpenXRHand is
    function Get_Hand (Self : Godot.OpenXRHand.OpenXRHand) return Godot.OpenXRHand.Hands is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Hand_Bind, "OpenXRHand", "get_hand", 2850644561, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Hand_Bind, "OpenXRHand", "get_hand", 2850644561, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.OpenXRHand.Hands'Enum_Val (Result);
    end Get_Hand;
 
@@ -54,8 +55,8 @@ package body Godot.OpenXRHand is
 
    procedure Set_Hand_Skeleton (Self : Godot.OpenXRHand.OpenXRHand; Hand_Skeleton : Godot.NodePath) is
    begin
-      Runtime.Call (Set_Hand_Skeleton_Bind, "OpenXRHand", "set_hand_skeleton", 1348162250, Godot.Handle (Self),
-         [Hand_Skeleton.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Hand_Skeleton_Bind, "OpenXRHand", "set_hand_skeleton", 1348162250,
+         Runtime.Not_Null (Godot.Handle (Self)), [Hand_Skeleton.Value.Native'Address], System.Null_Address);
    end Set_Hand_Skeleton;
 
    Get_Hand_Skeleton_Bind : Runtime.Method_Cache;
@@ -63,8 +64,8 @@ package body Godot.OpenXRHand is
    function Get_Hand_Skeleton (Self : Godot.OpenXRHand.OpenXRHand) return Godot.NodePath is
       Result : aliased Godot.NodePath;
    begin
-      Runtime.Call (Get_Hand_Skeleton_Bind, "OpenXRHand", "get_hand_skeleton", 4075236667, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Hand_Skeleton_Bind, "OpenXRHand", "get_hand_skeleton", 4075236667,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Hand_Skeleton;
 
@@ -74,8 +75,8 @@ package body Godot.OpenXRHand is
       Motion_Range_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.OpenXRHand.MotionRange'Enum_Rep (Motion_Range);
    begin
-      Runtime.Call (Set_Motion_Range_Bind, "OpenXRHand", "set_motion_range", 3326516003, Godot.Handle (Self),
-         [Motion_Range_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Motion_Range_Bind, "OpenXRHand", "set_motion_range", 3326516003,
+         Runtime.Not_Null (Godot.Handle (Self)), [Motion_Range_Argument'Address], System.Null_Address);
    end Set_Motion_Range;
 
    Get_Motion_Range_Bind : Runtime.Method_Cache;
@@ -83,8 +84,8 @@ package body Godot.OpenXRHand is
    function Get_Motion_Range (Self : Godot.OpenXRHand.OpenXRHand) return Godot.OpenXRHand.MotionRange is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Motion_Range_Bind, "OpenXRHand", "get_motion_range", 2191822314, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Motion_Range_Bind, "OpenXRHand", "get_motion_range", 2191822314,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.OpenXRHand.MotionRange'Enum_Val (Result);
    end Get_Motion_Range;
 
@@ -94,8 +95,8 @@ package body Godot.OpenXRHand is
       Skeleton_Rig_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.OpenXRHand.SkeletonRig'Enum_Rep (Skeleton_Rig);
    begin
-      Runtime.Call (Set_Skeleton_Rig_Bind, "OpenXRHand", "set_skeleton_rig", 1528072213, Godot.Handle (Self),
-         [Skeleton_Rig_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Skeleton_Rig_Bind, "OpenXRHand", "set_skeleton_rig", 1528072213,
+         Runtime.Not_Null (Godot.Handle (Self)), [Skeleton_Rig_Argument'Address], System.Null_Address);
    end Set_Skeleton_Rig;
 
    Get_Skeleton_Rig_Bind : Runtime.Method_Cache;
@@ -103,8 +104,8 @@ package body Godot.OpenXRHand is
    function Get_Skeleton_Rig (Self : Godot.OpenXRHand.OpenXRHand) return Godot.OpenXRHand.SkeletonRig is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Skeleton_Rig_Bind, "OpenXRHand", "get_skeleton_rig", 968409338, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Skeleton_Rig_Bind, "OpenXRHand", "get_skeleton_rig", 968409338,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.OpenXRHand.SkeletonRig'Enum_Val (Result);
    end Get_Skeleton_Rig;
 
@@ -114,8 +115,8 @@ package body Godot.OpenXRHand is
       Bone_Update_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.OpenXRHand.BoneUpdate'Enum_Rep (Bone_Update);
    begin
-      Runtime.Call (Set_Bone_Update_Bind, "OpenXRHand", "set_bone_update", 3144625444, Godot.Handle (Self),
-         [Bone_Update_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Bone_Update_Bind, "OpenXRHand", "set_bone_update", 3144625444,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Update_Argument'Address], System.Null_Address);
    end Set_Bone_Update;
 
    Get_Bone_Update_Bind : Runtime.Method_Cache;
@@ -123,8 +124,8 @@ package body Godot.OpenXRHand is
    function Get_Bone_Update (Self : Godot.OpenXRHand.OpenXRHand) return Godot.OpenXRHand.BoneUpdate is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Bone_Update_Bind, "OpenXRHand", "get_bone_update", 1310695248, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Bone_Update_Bind, "OpenXRHand", "get_bone_update", 1310695248,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.OpenXRHand.BoneUpdate'Enum_Val (Result);
    end Get_Bone_Update;
 
@@ -141,6 +142,15 @@ package body Godot.OpenXRHand is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -276,8 +286,167 @@ package body Godot.OpenXRHand is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -286,7 +455,7 @@ package body Godot.OpenXRHand is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("OpenXRHand", Godot.OpenXRHand.OpenXRHand'Tag, Make'Access);
+      Runtime.Register_Class ("OpenXRHand", Godot.OpenXRHand.OpenXRHand'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Mesh;
 with Godot.Runtime;
 with Godot.Virtuals;
@@ -27,7 +28,7 @@ package body Godot.NavigationMesh is
 
    function Create return NavigationMesh'Class is
    begin
-      return NavigationMesh'Class (Runtime.Construct_Object ("NavigationMesh", NavigationMesh'Tag, Counted => True));
+      return NavigationMesh'Class (Runtime.Construct_Object ("NavigationMesh", NavigationMesh'Tag));
    end Create;
 
    Set_Sample_Partition_Type_Bind : Runtime.Method_Cache;
@@ -39,7 +40,7 @@ package body Godot.NavigationMesh is
         Godot.NavigationMesh.SamplePartitionType'Enum_Rep (Sample_Partition_Type);
    begin
       Runtime.Call (Set_Sample_Partition_Type_Bind, "NavigationMesh", "set_sample_partition_type", 2472437533,
-         Godot.Handle (Self), [Sample_Partition_Type_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Sample_Partition_Type_Argument'Address], System.Null_Address);
    end Set_Sample_Partition_Type;
 
    Get_Sample_Partition_Type_Bind : Runtime.Method_Cache;
@@ -49,7 +50,7 @@ package body Godot.NavigationMesh is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Sample_Partition_Type_Bind, "NavigationMesh", "get_sample_partition_type", 833513918,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.NavigationMesh.SamplePartitionType'Enum_Val (Result);
    end Get_Sample_Partition_Type;
 
@@ -62,7 +63,7 @@ package body Godot.NavigationMesh is
         Godot.NavigationMesh.ParsedGeometryType'Enum_Rep (Geometry_Type);
    begin
       Runtime.Call (Set_Parsed_Geometry_Type_Bind, "NavigationMesh", "set_parsed_geometry_type", 3064713163,
-         Godot.Handle (Self), [Geometry_Type_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Geometry_Type_Argument'Address], System.Null_Address);
    end Set_Parsed_Geometry_Type;
 
    Get_Parsed_Geometry_Type_Bind : Runtime.Method_Cache;
@@ -72,7 +73,7 @@ package body Godot.NavigationMesh is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Parsed_Geometry_Type_Bind, "NavigationMesh", "get_parsed_geometry_type", 3928011953,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.NavigationMesh.ParsedGeometryType'Enum_Val (Result);
    end Get_Parsed_Geometry_Type;
 
@@ -81,8 +82,8 @@ package body Godot.NavigationMesh is
    procedure Set_Collision_Mask (Self : Godot.NavigationMesh.NavigationMesh; Mask : Interfaces.Unsigned_32) is
       Mask_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Mask);
    begin
-      Runtime.Call (Set_Collision_Mask_Bind, "NavigationMesh", "set_collision_mask", 1286410249, Godot.Handle (Self),
-         [Mask_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Collision_Mask_Bind, "NavigationMesh", "set_collision_mask", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mask_Argument'Address], System.Null_Address);
    end Set_Collision_Mask;
 
    Get_Collision_Mask_Bind : Runtime.Method_Cache;
@@ -90,8 +91,8 @@ package body Godot.NavigationMesh is
    function Get_Collision_Mask (Self : Godot.NavigationMesh.NavigationMesh) return Interfaces.Unsigned_32 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Collision_Mask_Bind, "NavigationMesh", "get_collision_mask", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Collision_Mask_Bind, "NavigationMesh", "get_collision_mask", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Collision_Mask;
 
@@ -105,7 +106,8 @@ package body Godot.NavigationMesh is
       Value_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Value);
    begin
       Runtime.Call (Set_Collision_Mask_Value_Bind, "NavigationMesh", "set_collision_mask_value", 300928843,
-         Godot.Handle (Self), [Layer_Number_Argument'Address, Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Number_Argument'Address, Value_Argument'Address],
+         System.Null_Address);
    end Set_Collision_Mask_Value;
 
    Get_Collision_Mask_Value_Bind : Runtime.Method_Cache;
@@ -117,7 +119,7 @@ package body Godot.NavigationMesh is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Collision_Mask_Value_Bind, "NavigationMesh", "get_collision_mask_value", 1116898809,
-         Godot.Handle (Self), [Layer_Number_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Number_Argument'Address], Result'Address);
       return Result /= 0;
    end Get_Collision_Mask_Value;
 
@@ -129,7 +131,7 @@ package body Godot.NavigationMesh is
       Mask_Argument : aliased constant Interfaces.Integer_64 := Godot.NavigationMesh.SourceGeometryMode'Enum_Rep (Mask);
    begin
       Runtime.Call (Set_Source_Geometry_Mode_Bind, "NavigationMesh", "set_source_geometry_mode", 2700825194,
-         Godot.Handle (Self), [Mask_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Mask_Argument'Address], System.Null_Address);
    end Set_Source_Geometry_Mode;
 
    Get_Source_Geometry_Mode_Bind : Runtime.Method_Cache;
@@ -139,7 +141,7 @@ package body Godot.NavigationMesh is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Source_Geometry_Mode_Bind, "NavigationMesh", "get_source_geometry_mode", 2770484141,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.NavigationMesh.SourceGeometryMode'Enum_Val (Result);
    end Get_Source_Geometry_Mode;
 
@@ -148,7 +150,7 @@ package body Godot.NavigationMesh is
    procedure Set_Source_Group_Name (Self : Godot.NavigationMesh.NavigationMesh; Mask : Godot.StringName) is
    begin
       Runtime.Call (Set_Source_Group_Name_Bind, "NavigationMesh", "set_source_group_name", 3304788590,
-         Godot.Handle (Self), [Mask.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Mask.Value.Native'Address], System.Null_Address);
    end Set_Source_Group_Name;
 
    Get_Source_Group_Name_Bind : Runtime.Method_Cache;
@@ -157,7 +159,7 @@ package body Godot.NavigationMesh is
       Result : aliased Godot.StringName;
    begin
       Runtime.Call (Get_Source_Group_Name_Bind, "NavigationMesh", "get_source_group_name", 2002593661,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Source_Group_Name;
 
@@ -166,8 +168,8 @@ package body Godot.NavigationMesh is
    procedure Set_Cell_Size (Self : Godot.NavigationMesh.NavigationMesh; Cell_Size : Float) is
       Cell_Size_Argument : aliased constant Long_Float := Long_Float (Cell_Size);
    begin
-      Runtime.Call (Set_Cell_Size_Bind, "NavigationMesh", "set_cell_size", 373806689, Godot.Handle (Self),
-         [Cell_Size_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Cell_Size_Bind, "NavigationMesh", "set_cell_size", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Cell_Size_Argument'Address], System.Null_Address);
    end Set_Cell_Size;
 
    Get_Cell_Size_Bind : Runtime.Method_Cache;
@@ -175,8 +177,8 @@ package body Godot.NavigationMesh is
    function Get_Cell_Size (Self : Godot.NavigationMesh.NavigationMesh) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Cell_Size_Bind, "NavigationMesh", "get_cell_size", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Cell_Size_Bind, "NavigationMesh", "get_cell_size", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Cell_Size;
 
@@ -185,8 +187,8 @@ package body Godot.NavigationMesh is
    procedure Set_Cell_Height (Self : Godot.NavigationMesh.NavigationMesh; Cell_Height : Float) is
       Cell_Height_Argument : aliased constant Long_Float := Long_Float (Cell_Height);
    begin
-      Runtime.Call (Set_Cell_Height_Bind, "NavigationMesh", "set_cell_height", 373806689, Godot.Handle (Self),
-         [Cell_Height_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Cell_Height_Bind, "NavigationMesh", "set_cell_height", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Cell_Height_Argument'Address], System.Null_Address);
    end Set_Cell_Height;
 
    Get_Cell_Height_Bind : Runtime.Method_Cache;
@@ -194,8 +196,8 @@ package body Godot.NavigationMesh is
    function Get_Cell_Height (Self : Godot.NavigationMesh.NavigationMesh) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Cell_Height_Bind, "NavigationMesh", "get_cell_height", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Cell_Height_Bind, "NavigationMesh", "get_cell_height", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Cell_Height;
 
@@ -204,8 +206,8 @@ package body Godot.NavigationMesh is
    procedure Set_Border_Size (Self : Godot.NavigationMesh.NavigationMesh; Border_Size : Float) is
       Border_Size_Argument : aliased constant Long_Float := Long_Float (Border_Size);
    begin
-      Runtime.Call (Set_Border_Size_Bind, "NavigationMesh", "set_border_size", 373806689, Godot.Handle (Self),
-         [Border_Size_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Border_Size_Bind, "NavigationMesh", "set_border_size", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Border_Size_Argument'Address], System.Null_Address);
    end Set_Border_Size;
 
    Get_Border_Size_Bind : Runtime.Method_Cache;
@@ -213,8 +215,8 @@ package body Godot.NavigationMesh is
    function Get_Border_Size (Self : Godot.NavigationMesh.NavigationMesh) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Border_Size_Bind, "NavigationMesh", "get_border_size", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Border_Size_Bind, "NavigationMesh", "get_border_size", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Border_Size;
 
@@ -223,8 +225,8 @@ package body Godot.NavigationMesh is
    procedure Set_Agent_Height (Self : Godot.NavigationMesh.NavigationMesh; Agent_Height : Float) is
       Agent_Height_Argument : aliased constant Long_Float := Long_Float (Agent_Height);
    begin
-      Runtime.Call (Set_Agent_Height_Bind, "NavigationMesh", "set_agent_height", 373806689, Godot.Handle (Self),
-         [Agent_Height_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Agent_Height_Bind, "NavigationMesh", "set_agent_height", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Agent_Height_Argument'Address], System.Null_Address);
    end Set_Agent_Height;
 
    Get_Agent_Height_Bind : Runtime.Method_Cache;
@@ -232,8 +234,8 @@ package body Godot.NavigationMesh is
    function Get_Agent_Height (Self : Godot.NavigationMesh.NavigationMesh) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Agent_Height_Bind, "NavigationMesh", "get_agent_height", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Agent_Height_Bind, "NavigationMesh", "get_agent_height", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Agent_Height;
 
@@ -242,8 +244,8 @@ package body Godot.NavigationMesh is
    procedure Set_Agent_Radius (Self : Godot.NavigationMesh.NavigationMesh; Agent_Radius : Float) is
       Agent_Radius_Argument : aliased constant Long_Float := Long_Float (Agent_Radius);
    begin
-      Runtime.Call (Set_Agent_Radius_Bind, "NavigationMesh", "set_agent_radius", 373806689, Godot.Handle (Self),
-         [Agent_Radius_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Agent_Radius_Bind, "NavigationMesh", "set_agent_radius", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Agent_Radius_Argument'Address], System.Null_Address);
    end Set_Agent_Radius;
 
    Get_Agent_Radius_Bind : Runtime.Method_Cache;
@@ -251,8 +253,8 @@ package body Godot.NavigationMesh is
    function Get_Agent_Radius (Self : Godot.NavigationMesh.NavigationMesh) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Agent_Radius_Bind, "NavigationMesh", "get_agent_radius", 191475506, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Agent_Radius_Bind, "NavigationMesh", "get_agent_radius", 191475506,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Agent_Radius;
 
@@ -261,8 +263,8 @@ package body Godot.NavigationMesh is
    procedure Set_Agent_Max_Climb (Self : Godot.NavigationMesh.NavigationMesh; Agent_Max_Climb : Float) is
       Agent_Max_Climb_Argument : aliased constant Long_Float := Long_Float (Agent_Max_Climb);
    begin
-      Runtime.Call (Set_Agent_Max_Climb_Bind, "NavigationMesh", "set_agent_max_climb", 373806689, Godot.Handle (Self),
-         [Agent_Max_Climb_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Agent_Max_Climb_Bind, "NavigationMesh", "set_agent_max_climb", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Agent_Max_Climb_Argument'Address], System.Null_Address);
    end Set_Agent_Max_Climb;
 
    Get_Agent_Max_Climb_Bind : Runtime.Method_Cache;
@@ -271,7 +273,7 @@ package body Godot.NavigationMesh is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Agent_Max_Climb_Bind, "NavigationMesh", "get_agent_max_climb", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Agent_Max_Climb;
 
@@ -280,8 +282,8 @@ package body Godot.NavigationMesh is
    procedure Set_Agent_Max_Slope (Self : Godot.NavigationMesh.NavigationMesh; Agent_Max_Slope : Float) is
       Agent_Max_Slope_Argument : aliased constant Long_Float := Long_Float (Agent_Max_Slope);
    begin
-      Runtime.Call (Set_Agent_Max_Slope_Bind, "NavigationMesh", "set_agent_max_slope", 373806689, Godot.Handle (Self),
-         [Agent_Max_Slope_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Agent_Max_Slope_Bind, "NavigationMesh", "set_agent_max_slope", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Agent_Max_Slope_Argument'Address], System.Null_Address);
    end Set_Agent_Max_Slope;
 
    Get_Agent_Max_Slope_Bind : Runtime.Method_Cache;
@@ -290,7 +292,7 @@ package body Godot.NavigationMesh is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Agent_Max_Slope_Bind, "NavigationMesh", "get_agent_max_slope", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Agent_Max_Slope;
 
@@ -299,8 +301,8 @@ package body Godot.NavigationMesh is
    procedure Set_Region_Min_Size (Self : Godot.NavigationMesh.NavigationMesh; Region_Min_Size : Float) is
       Region_Min_Size_Argument : aliased constant Long_Float := Long_Float (Region_Min_Size);
    begin
-      Runtime.Call (Set_Region_Min_Size_Bind, "NavigationMesh", "set_region_min_size", 373806689, Godot.Handle (Self),
-         [Region_Min_Size_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Region_Min_Size_Bind, "NavigationMesh", "set_region_min_size", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Region_Min_Size_Argument'Address], System.Null_Address);
    end Set_Region_Min_Size;
 
    Get_Region_Min_Size_Bind : Runtime.Method_Cache;
@@ -309,7 +311,7 @@ package body Godot.NavigationMesh is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Region_Min_Size_Bind, "NavigationMesh", "get_region_min_size", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Region_Min_Size;
 
@@ -319,7 +321,7 @@ package body Godot.NavigationMesh is
       Region_Merge_Size_Argument : aliased constant Long_Float := Long_Float (Region_Merge_Size);
    begin
       Runtime.Call (Set_Region_Merge_Size_Bind, "NavigationMesh", "set_region_merge_size", 373806689,
-         Godot.Handle (Self), [Region_Merge_Size_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Region_Merge_Size_Argument'Address], System.Null_Address);
    end Set_Region_Merge_Size;
 
    Get_Region_Merge_Size_Bind : Runtime.Method_Cache;
@@ -328,7 +330,7 @@ package body Godot.NavigationMesh is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Region_Merge_Size_Bind, "NavigationMesh", "get_region_merge_size", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Region_Merge_Size;
 
@@ -337,8 +339,8 @@ package body Godot.NavigationMesh is
    procedure Set_Edge_Max_Length (Self : Godot.NavigationMesh.NavigationMesh; Edge_Max_Length : Float) is
       Edge_Max_Length_Argument : aliased constant Long_Float := Long_Float (Edge_Max_Length);
    begin
-      Runtime.Call (Set_Edge_Max_Length_Bind, "NavigationMesh", "set_edge_max_length", 373806689, Godot.Handle (Self),
-         [Edge_Max_Length_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Edge_Max_Length_Bind, "NavigationMesh", "set_edge_max_length", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Edge_Max_Length_Argument'Address], System.Null_Address);
    end Set_Edge_Max_Length;
 
    Get_Edge_Max_Length_Bind : Runtime.Method_Cache;
@@ -347,7 +349,7 @@ package body Godot.NavigationMesh is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Edge_Max_Length_Bind, "NavigationMesh", "get_edge_max_length", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Edge_Max_Length;
 
@@ -356,8 +358,8 @@ package body Godot.NavigationMesh is
    procedure Set_Edge_Max_Error (Self : Godot.NavigationMesh.NavigationMesh; Edge_Max_Error : Float) is
       Edge_Max_Error_Argument : aliased constant Long_Float := Long_Float (Edge_Max_Error);
    begin
-      Runtime.Call (Set_Edge_Max_Error_Bind, "NavigationMesh", "set_edge_max_error", 373806689, Godot.Handle (Self),
-         [Edge_Max_Error_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Edge_Max_Error_Bind, "NavigationMesh", "set_edge_max_error", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Edge_Max_Error_Argument'Address], System.Null_Address);
    end Set_Edge_Max_Error;
 
    Get_Edge_Max_Error_Bind : Runtime.Method_Cache;
@@ -365,8 +367,8 @@ package body Godot.NavigationMesh is
    function Get_Edge_Max_Error (Self : Godot.NavigationMesh.NavigationMesh) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Edge_Max_Error_Bind, "NavigationMesh", "get_edge_max_error", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Edge_Max_Error_Bind, "NavigationMesh", "get_edge_max_error", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Edge_Max_Error;
 
@@ -376,7 +378,7 @@ package body Godot.NavigationMesh is
       Vertices_Per_Polygon_Argument : aliased constant Long_Float := Long_Float (Vertices_Per_Polygon);
    begin
       Runtime.Call (Set_Vertices_Per_Polygon_Bind, "NavigationMesh", "set_vertices_per_polygon", 373806689,
-         Godot.Handle (Self), [Vertices_Per_Polygon_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Vertices_Per_Polygon_Argument'Address], System.Null_Address);
    end Set_Vertices_Per_Polygon;
 
    Get_Vertices_Per_Polygon_Bind : Runtime.Method_Cache;
@@ -385,7 +387,7 @@ package body Godot.NavigationMesh is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Vertices_Per_Polygon_Bind, "NavigationMesh", "get_vertices_per_polygon", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Vertices_Per_Polygon;
 
@@ -395,7 +397,7 @@ package body Godot.NavigationMesh is
       Detail_Sample_Dist_Argument : aliased constant Long_Float := Long_Float (Detail_Sample_Dist);
    begin
       Runtime.Call (Set_Detail_Sample_Distance_Bind, "NavigationMesh", "set_detail_sample_distance", 373806689,
-         Godot.Handle (Self), [Detail_Sample_Dist_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Detail_Sample_Dist_Argument'Address], System.Null_Address);
    end Set_Detail_Sample_Distance;
 
    Get_Detail_Sample_Distance_Bind : Runtime.Method_Cache;
@@ -404,7 +406,7 @@ package body Godot.NavigationMesh is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Detail_Sample_Distance_Bind, "NavigationMesh", "get_detail_sample_distance", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Detail_Sample_Distance;
 
@@ -416,7 +418,7 @@ package body Godot.NavigationMesh is
       Detail_Sample_Max_Error_Argument : aliased constant Long_Float := Long_Float (Detail_Sample_Max_Error);
    begin
       Runtime.Call (Set_Detail_Sample_Max_Error_Bind, "NavigationMesh", "set_detail_sample_max_error", 373806689,
-         Godot.Handle (Self), [Detail_Sample_Max_Error_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Detail_Sample_Max_Error_Argument'Address], System.Null_Address);
    end Set_Detail_Sample_Max_Error;
 
    Get_Detail_Sample_Max_Error_Bind : Runtime.Method_Cache;
@@ -425,7 +427,7 @@ package body Godot.NavigationMesh is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Detail_Sample_Max_Error_Bind, "NavigationMesh", "get_detail_sample_max_error", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Detail_Sample_Max_Error;
 
@@ -438,7 +440,8 @@ package body Godot.NavigationMesh is
         Boolean'Pos (Filter_Low_Hanging_Obstacles);
    begin
       Runtime.Call (Set_Filter_Low_Hanging_Obstacles_Bind, "NavigationMesh", "set_filter_low_hanging_obstacles",
-         2586408642, Godot.Handle (Self), [Filter_Low_Hanging_Obstacles_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Filter_Low_Hanging_Obstacles_Argument'Address],
+         System.Null_Address);
    end Set_Filter_Low_Hanging_Obstacles;
 
    Get_Filter_Low_Hanging_Obstacles_Bind : Runtime.Method_Cache;
@@ -447,7 +450,7 @@ package body Godot.NavigationMesh is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Filter_Low_Hanging_Obstacles_Bind, "NavigationMesh", "get_filter_low_hanging_obstacles",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Filter_Low_Hanging_Obstacles;
 
@@ -457,7 +460,7 @@ package body Godot.NavigationMesh is
       Filter_Ledge_Spans_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Filter_Ledge_Spans);
    begin
       Runtime.Call (Set_Filter_Ledge_Spans_Bind, "NavigationMesh", "set_filter_ledge_spans", 2586408642,
-         Godot.Handle (Self), [Filter_Ledge_Spans_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Filter_Ledge_Spans_Argument'Address], System.Null_Address);
    end Set_Filter_Ledge_Spans;
 
    Get_Filter_Ledge_Spans_Bind : Runtime.Method_Cache;
@@ -466,7 +469,7 @@ package body Godot.NavigationMesh is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Filter_Ledge_Spans_Bind, "NavigationMesh", "get_filter_ledge_spans", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Filter_Ledge_Spans;
 
@@ -479,7 +482,7 @@ package body Godot.NavigationMesh is
         Boolean'Pos (Filter_Walkable_Low_Height_Spans);
    begin
       Runtime.Call (Set_Filter_Walkable_Low_Height_Spans_Bind, "NavigationMesh",
-         "set_filter_walkable_low_height_spans", 2586408642, Godot.Handle (Self),
+         "set_filter_walkable_low_height_spans", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
          [Filter_Walkable_Low_Height_Spans_Argument'Address], System.Null_Address);
    end Set_Filter_Walkable_Low_Height_Spans;
 
@@ -489,7 +492,8 @@ package body Godot.NavigationMesh is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Filter_Walkable_Low_Height_Spans_Bind, "NavigationMesh",
-         "get_filter_walkable_low_height_spans", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         "get_filter_walkable_low_height_spans", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Filter_Walkable_Low_Height_Spans;
 
@@ -499,7 +503,7 @@ package body Godot.NavigationMesh is
       Baking_Aabb_Argument : aliased constant Godot.AABB := Baking_Aabb;
    begin
       Runtime.Call (Set_Filter_Baking_Aabb_Bind, "NavigationMesh", "set_filter_baking_aabb", 259215842,
-         Godot.Handle (Self), [Baking_Aabb_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Baking_Aabb_Argument'Address], System.Null_Address);
    end Set_Filter_Baking_Aabb;
 
    Get_Filter_Baking_Aabb_Bind : Runtime.Method_Cache;
@@ -508,7 +512,7 @@ package body Godot.NavigationMesh is
       Result : aliased Godot.AABB;
    begin
       Runtime.Call (Get_Filter_Baking_Aabb_Bind, "NavigationMesh", "get_filter_baking_aabb", 1068685055,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Filter_Baking_Aabb;
 
@@ -520,7 +524,7 @@ package body Godot.NavigationMesh is
       Baking_Aabb_Offset_Argument : aliased constant Godot.Vector3 := Baking_Aabb_Offset;
    begin
       Runtime.Call (Set_Filter_Baking_Aabb_Offset_Bind, "NavigationMesh", "set_filter_baking_aabb_offset", 3460891852,
-         Godot.Handle (Self), [Baking_Aabb_Offset_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Baking_Aabb_Offset_Argument'Address], System.Null_Address);
    end Set_Filter_Baking_Aabb_Offset;
 
    Get_Filter_Baking_Aabb_Offset_Bind : Runtime.Method_Cache;
@@ -529,7 +533,7 @@ package body Godot.NavigationMesh is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Filter_Baking_Aabb_Offset_Bind, "NavigationMesh", "get_filter_baking_aabb_offset", 3360562783,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Filter_Baking_Aabb_Offset;
 
@@ -537,8 +541,8 @@ package body Godot.NavigationMesh is
 
    procedure Set_Vertices (Self : Godot.NavigationMesh.NavigationMesh; Vertices : Godot.PackedVector3Array) is
    begin
-      Runtime.Call (Set_Vertices_Bind, "NavigationMesh", "set_vertices", 334873810, Godot.Handle (Self),
-         [Vertices.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Vertices_Bind, "NavigationMesh", "set_vertices", 334873810,
+         Runtime.Not_Null (Godot.Handle (Self)), [Vertices.Value.Native'Address], System.Null_Address);
    end Set_Vertices;
 
    Get_Vertices_Bind : Runtime.Method_Cache;
@@ -546,8 +550,8 @@ package body Godot.NavigationMesh is
    function Get_Vertices (Self : Godot.NavigationMesh.NavigationMesh) return Godot.PackedVector3Array is
       Result : aliased Godot.PackedVector3Array;
    begin
-      Runtime.Call (Get_Vertices_Bind, "NavigationMesh", "get_vertices", 497664490, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Vertices_Bind, "NavigationMesh", "get_vertices", 497664490,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Vertices;
 
@@ -555,8 +559,8 @@ package body Godot.NavigationMesh is
 
    procedure Add_Polygon (Self : Godot.NavigationMesh.NavigationMesh; Polygon : Godot.PackedInt32Array) is
    begin
-      Runtime.Call (Add_Polygon_Bind, "NavigationMesh", "add_polygon", 3614634198, Godot.Handle (Self),
-         [Polygon.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Add_Polygon_Bind, "NavigationMesh", "add_polygon", 3614634198,
+         Runtime.Not_Null (Godot.Handle (Self)), [Polygon.Value.Native'Address], System.Null_Address);
    end Add_Polygon;
 
    Get_Polygon_Count_Bind : Runtime.Method_Cache;
@@ -564,8 +568,8 @@ package body Godot.NavigationMesh is
    function Get_Polygon_Count (Self : Godot.NavigationMesh.NavigationMesh) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Polygon_Count_Bind, "NavigationMesh", "get_polygon_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Polygon_Count_Bind, "NavigationMesh", "get_polygon_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Polygon_Count;
 
@@ -575,8 +579,8 @@ package body Godot.NavigationMesh is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Result : aliased Godot.PackedInt32Array;
    begin
-      Runtime.Call (Get_Polygon_Bind, "NavigationMesh", "get_polygon", 3668444399, Godot.Handle (Self),
-         [Idx_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Polygon_Bind, "NavigationMesh", "get_polygon", 3668444399,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Polygon;
 
@@ -584,8 +588,8 @@ package body Godot.NavigationMesh is
 
    procedure Clear_Polygons (Self : Godot.NavigationMesh.NavigationMesh) is
    begin
-      Runtime.Call (Clear_Polygons_Bind, "NavigationMesh", "clear_polygons", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Clear_Polygons_Bind, "NavigationMesh", "clear_polygons", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear_Polygons;
 
    Create_From_Mesh_Bind : Runtime.Method_Cache;
@@ -593,16 +597,16 @@ package body Godot.NavigationMesh is
    procedure Create_From_Mesh (Self : Godot.NavigationMesh.NavigationMesh; Mesh_Value : Godot.Mesh.Mesh'Class) is
       Mesh_Value_Argument : aliased constant System.Address := Godot.Handle (Mesh_Value);
    begin
-      Runtime.Call (Create_From_Mesh_Bind, "NavigationMesh", "create_from_mesh", 194775623, Godot.Handle (Self),
-         [Mesh_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Create_From_Mesh_Bind, "NavigationMesh", "create_from_mesh", 194775623,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mesh_Value_Argument'Address], System.Null_Address);
    end Create_From_Mesh;
 
    Clear_Bind : Runtime.Method_Cache;
 
    procedure Clear (Self : Godot.NavigationMesh.NavigationMesh) is
    begin
-      Runtime.Call (Clear_Bind, "NavigationMesh", "clear", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Clear_Bind, "NavigationMesh", "clear", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear;
 
    package body Extension is
@@ -618,6 +622,15 @@ package body Godot.NavigationMesh is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -671,8 +684,167 @@ package body Godot.NavigationMesh is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -681,7 +853,7 @@ package body Godot.NavigationMesh is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("NavigationMesh", Godot.NavigationMesh.NavigationMesh'Tag, Make'Access);
+      Runtime.Register_Class ("NavigationMesh", Godot.NavigationMesh.NavigationMesh'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

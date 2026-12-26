@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with Godot.TextServer;
 with Godot.Virtuals;
@@ -28,7 +29,7 @@ package body Godot.FontVariation is
 
    function Create return FontVariation'Class is
    begin
-      return FontVariation'Class (Runtime.Construct_Object ("FontVariation", FontVariation'Tag, Counted => True));
+      return FontVariation'Class (Runtime.Construct_Object ("FontVariation", FontVariation'Tag));
    end Create;
 
    Set_Base_Font_Bind : Runtime.Method_Cache;
@@ -36,8 +37,8 @@ package body Godot.FontVariation is
    procedure Set_Base_Font (Self : Godot.FontVariation.FontVariation; Font_Value : Godot.Font.Font'Class) is
       Font_Value_Argument : aliased constant System.Address := Godot.Handle (Font_Value);
    begin
-      Runtime.Call (Set_Base_Font_Bind, "FontVariation", "set_base_font", 1262170328, Godot.Handle (Self),
-         [Font_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Base_Font_Bind, "FontVariation", "set_base_font", 1262170328,
+         Runtime.Not_Null (Godot.Handle (Self)), [Font_Value_Argument'Address], System.Null_Address);
    end Set_Base_Font;
 
    Get_Base_Font_Bind : Runtime.Method_Cache;
@@ -45,9 +46,9 @@ package body Godot.FontVariation is
    function Get_Base_Font (Self : Godot.FontVariation.FontVariation) return Godot.Font.Font'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Base_Font_Bind, "FontVariation", "get_base_font", 3229501585, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Font.Font'Class (Runtime.Wrap (Result, Godot.Font.Font'Tag, Counted => True, Owned => True));
+      Runtime.Call (Get_Base_Font_Bind, "FontVariation", "get_base_font", 3229501585,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Font.Font'Class (Runtime.Wrap (Result, Godot.Font.Font'Tag, Owned => True));
    end Get_Base_Font;
 
    Set_Variation_Opentype_Bind : Runtime.Method_Cache;
@@ -55,7 +56,7 @@ package body Godot.FontVariation is
    procedure Set_Variation_Opentype (Self : Godot.FontVariation.FontVariation; Coords : Godot.Dictionary) is
    begin
       Runtime.Call (Set_Variation_Opentype_Bind, "FontVariation", "set_variation_opentype", 4155329257,
-         Godot.Handle (Self), [Coords.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Coords.Value.Native'Address], System.Null_Address);
    end Set_Variation_Opentype;
 
    Get_Variation_Opentype_Bind : Runtime.Method_Cache;
@@ -64,7 +65,7 @@ package body Godot.FontVariation is
       Result : aliased Godot.Dictionary;
    begin
       Runtime.Call (Get_Variation_Opentype_Bind, "FontVariation", "get_variation_opentype", 3102165223,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Variation_Opentype;
 
@@ -74,7 +75,7 @@ package body Godot.FontVariation is
       Strength_Argument : aliased constant Long_Float := Long_Float (Strength);
    begin
       Runtime.Call (Set_Variation_Embolden_Bind, "FontVariation", "set_variation_embolden", 373806689,
-         Godot.Handle (Self), [Strength_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Strength_Argument'Address], System.Null_Address);
    end Set_Variation_Embolden;
 
    Get_Variation_Embolden_Bind : Runtime.Method_Cache;
@@ -83,7 +84,7 @@ package body Godot.FontVariation is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Variation_Embolden_Bind, "FontVariation", "get_variation_embolden", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Variation_Embolden;
 
@@ -93,7 +94,7 @@ package body Godot.FontVariation is
       Face_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Face_Index);
    begin
       Runtime.Call (Set_Variation_Face_Index_Bind, "FontVariation", "set_variation_face_index", 1286410249,
-         Godot.Handle (Self), [Face_Index_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Face_Index_Argument'Address], System.Null_Address);
    end Set_Variation_Face_Index;
 
    Get_Variation_Face_Index_Bind : Runtime.Method_Cache;
@@ -102,7 +103,7 @@ package body Godot.FontVariation is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Variation_Face_Index_Bind, "FontVariation", "get_variation_face_index", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Variation_Face_Index;
 
@@ -112,7 +113,7 @@ package body Godot.FontVariation is
       Transform_Argument : aliased constant Godot.Transform2D := Transform;
    begin
       Runtime.Call (Set_Variation_Transform_Bind, "FontVariation", "set_variation_transform", 2761652528,
-         Godot.Handle (Self), [Transform_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Transform_Argument'Address], System.Null_Address);
    end Set_Variation_Transform;
 
    Get_Variation_Transform_Bind : Runtime.Method_Cache;
@@ -121,7 +122,7 @@ package body Godot.FontVariation is
       Result : aliased Godot.Transform2D;
    begin
       Runtime.Call (Get_Variation_Transform_Bind, "FontVariation", "get_variation_transform", 3814499831,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Variation_Transform;
 
@@ -130,7 +131,7 @@ package body Godot.FontVariation is
    procedure Set_Opentype_Features (Self : Godot.FontVariation.FontVariation; Features : Godot.Dictionary) is
    begin
       Runtime.Call (Set_Opentype_Features_Bind, "FontVariation", "set_opentype_features", 4155329257,
-         Godot.Handle (Self), [Features.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Features.Value.Native'Address], System.Null_Address);
    end Set_Opentype_Features;
 
    Set_Spacing_Bind : Runtime.Method_Cache;
@@ -142,8 +143,9 @@ package body Godot.FontVariation is
       Spacing_Argument : aliased constant Interfaces.Integer_64 := Godot.TextServer.SpacingType'Enum_Rep (Spacing);
       Value_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Value);
    begin
-      Runtime.Call (Set_Spacing_Bind, "FontVariation", "set_spacing", 3122339690, Godot.Handle (Self),
-         [Spacing_Argument'Address, Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Spacing_Bind, "FontVariation", "set_spacing", 3122339690,
+         Runtime.Not_Null (Godot.Handle (Self)), [Spacing_Argument'Address, Value_Argument'Address],
+         System.Null_Address);
    end Set_Spacing;
 
    Set_Baseline_Offset_Bind : Runtime.Method_Cache;
@@ -151,8 +153,8 @@ package body Godot.FontVariation is
    procedure Set_Baseline_Offset (Self : Godot.FontVariation.FontVariation; Baseline_Offset : Float) is
       Baseline_Offset_Argument : aliased constant Long_Float := Long_Float (Baseline_Offset);
    begin
-      Runtime.Call (Set_Baseline_Offset_Bind, "FontVariation", "set_baseline_offset", 373806689, Godot.Handle (Self),
-         [Baseline_Offset_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Baseline_Offset_Bind, "FontVariation", "set_baseline_offset", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Baseline_Offset_Argument'Address], System.Null_Address);
    end Set_Baseline_Offset;
 
    Get_Baseline_Offset_Bind : Runtime.Method_Cache;
@@ -160,8 +162,8 @@ package body Godot.FontVariation is
    function Get_Baseline_Offset (Self : Godot.FontVariation.FontVariation) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Baseline_Offset_Bind, "FontVariation", "get_baseline_offset", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Baseline_Offset_Bind, "FontVariation", "get_baseline_offset", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Baseline_Offset;
 
@@ -170,8 +172,8 @@ package body Godot.FontVariation is
    function Get_Palette_Index (Self : Godot.FontVariation.FontVariation) return Long_Long_Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Palette_Index_Bind, "FontVariation", "get_palette_index", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Palette_Index_Bind, "FontVariation", "get_palette_index", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Long_Long_Integer (Result);
    end Get_Palette_Index;
 
@@ -180,8 +182,8 @@ package body Godot.FontVariation is
    procedure Set_Palette_Index (Self : Godot.FontVariation.FontVariation; Palette_Index : Long_Long_Integer) is
       Palette_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Palette_Index);
    begin
-      Runtime.Call (Set_Palette_Index_Bind, "FontVariation", "set_palette_index", 1286410249, Godot.Handle (Self),
-         [Palette_Index_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Palette_Index_Bind, "FontVariation", "set_palette_index", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Palette_Index_Argument'Address], System.Null_Address);
    end Set_Palette_Index;
 
    Get_Palette_Custom_Colors_Bind : Runtime.Method_Cache;
@@ -190,7 +192,7 @@ package body Godot.FontVariation is
       Result : aliased Godot.PackedColorArray;
    begin
       Runtime.Call (Get_Palette_Custom_Colors_Bind, "FontVariation", "get_palette_custom_colors", 1392750486,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Palette_Custom_Colors;
 
@@ -199,7 +201,7 @@ package body Godot.FontVariation is
    procedure Set_Palette_Custom_Colors (Self : Godot.FontVariation.FontVariation; Colors : Godot.PackedColorArray) is
    begin
       Runtime.Call (Set_Palette_Custom_Colors_Bind, "FontVariation", "set_palette_custom_colors", 3546319833,
-         Godot.Handle (Self), [Colors.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Colors.Value.Native'Address], System.Null_Address);
    end Set_Palette_Custom_Colors;
 
    package body Extension is
@@ -215,6 +217,15 @@ package body Godot.FontVariation is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -268,8 +279,167 @@ package body Godot.FontVariation is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -278,7 +448,7 @@ package body Godot.FontVariation is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("FontVariation", Godot.FontVariation.FontVariation'Tag, Make'Access);
+      Runtime.Register_Class ("FontVariation", Godot.FontVariation.FontVariation'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

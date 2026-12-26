@@ -37,7 +37,7 @@ package body Godot.Virtuals.EditorResourceConversionPlugin is
          Stored : Interfaces.Unsigned_8 with Import, Address => Result;
          Value  : constant Boolean := Callback (Self,
            Godot.Resource.Resource'Class (Runtime.Wrap (Resource_Value_Value, Godot.Resource.Resource'Tag,
-           Counted => True, Owned => False)));
+           Owned => False)));
       begin
          Stored := Boolean'Pos (Value);
       end;
@@ -55,7 +55,7 @@ package body Godot.Virtuals.EditorResourceConversionPlugin is
          Stored : System.Address with Import, Address => Result;
          Value  : constant Godot.Resource.Resource'Class := Callback (Self,
            Godot.Resource.Resource'Class (Runtime.Wrap (Resource_Value_Value, Godot.Resource.Resource'Tag,
-           Counted => True, Owned => False)));
+           Owned => False)));
       begin
          Stored := Godot.Handle (Value);
          if Stored /= System.Null_Address then

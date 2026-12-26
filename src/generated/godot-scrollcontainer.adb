@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.HScrollBar;
 with Godot.InputEvent;
 with Godot.Runtime;
@@ -33,8 +34,7 @@ package body Godot.ScrollContainer is
 
    function Create return ScrollContainer'Class is
    begin
-      return ScrollContainer'Class (Runtime.Construct_Object ("ScrollContainer", ScrollContainer'Tag,
-        Counted => False));
+      return ScrollContainer'Class (Runtime.Construct_Object ("ScrollContainer", ScrollContainer'Tag));
    end Create;
 
    Set_H_Scroll_Bind : Runtime.Method_Cache;
@@ -42,8 +42,8 @@ package body Godot.ScrollContainer is
    procedure Set_H_Scroll (Self : Godot.ScrollContainer.ScrollContainer; Value : Integer) is
       Value_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Value);
    begin
-      Runtime.Call (Set_H_Scroll_Bind, "ScrollContainer", "set_h_scroll", 1286410249, Godot.Handle (Self),
-         [Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_H_Scroll_Bind, "ScrollContainer", "set_h_scroll", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Value_Argument'Address], System.Null_Address);
    end Set_H_Scroll;
 
    Get_H_Scroll_Bind : Runtime.Method_Cache;
@@ -51,8 +51,8 @@ package body Godot.ScrollContainer is
    function Get_H_Scroll (Self : Godot.ScrollContainer.ScrollContainer) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_H_Scroll_Bind, "ScrollContainer", "get_h_scroll", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_H_Scroll_Bind, "ScrollContainer", "get_h_scroll", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_H_Scroll;
 
@@ -61,8 +61,8 @@ package body Godot.ScrollContainer is
    procedure Set_V_Scroll (Self : Godot.ScrollContainer.ScrollContainer; Value : Integer) is
       Value_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Value);
    begin
-      Runtime.Call (Set_V_Scroll_Bind, "ScrollContainer", "set_v_scroll", 1286410249, Godot.Handle (Self),
-         [Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_V_Scroll_Bind, "ScrollContainer", "set_v_scroll", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Value_Argument'Address], System.Null_Address);
    end Set_V_Scroll;
 
    Get_V_Scroll_Bind : Runtime.Method_Cache;
@@ -70,8 +70,8 @@ package body Godot.ScrollContainer is
    function Get_V_Scroll (Self : Godot.ScrollContainer.ScrollContainer) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_V_Scroll_Bind, "ScrollContainer", "get_v_scroll", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_V_Scroll_Bind, "ScrollContainer", "get_v_scroll", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_V_Scroll;
 
@@ -81,7 +81,7 @@ package body Godot.ScrollContainer is
       Value_Argument : aliased constant Long_Float := Long_Float (Value);
    begin
       Runtime.Call (Set_Horizontal_Custom_Step_Bind, "ScrollContainer", "set_horizontal_custom_step", 373806689,
-         Godot.Handle (Self), [Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Value_Argument'Address], System.Null_Address);
    end Set_Horizontal_Custom_Step;
 
    Get_Horizontal_Custom_Step_Bind : Runtime.Method_Cache;
@@ -90,7 +90,7 @@ package body Godot.ScrollContainer is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Horizontal_Custom_Step_Bind, "ScrollContainer", "get_horizontal_custom_step", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Horizontal_Custom_Step;
 
@@ -100,7 +100,7 @@ package body Godot.ScrollContainer is
       Value_Argument : aliased constant Long_Float := Long_Float (Value);
    begin
       Runtime.Call (Set_Vertical_Custom_Step_Bind, "ScrollContainer", "set_vertical_custom_step", 373806689,
-         Godot.Handle (Self), [Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Value_Argument'Address], System.Null_Address);
    end Set_Vertical_Custom_Step;
 
    Get_Vertical_Custom_Step_Bind : Runtime.Method_Cache;
@@ -109,7 +109,7 @@ package body Godot.ScrollContainer is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Vertical_Custom_Step_Bind, "ScrollContainer", "get_vertical_custom_step", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Vertical_Custom_Step;
 
@@ -121,7 +121,7 @@ package body Godot.ScrollContainer is
       Enable_Argument : aliased constant Interfaces.Integer_64 := Godot.ScrollContainer.ScrollMode'Enum_Rep (Enable);
    begin
       Runtime.Call (Set_Horizontal_Scroll_Mode_Bind, "ScrollContainer", "set_horizontal_scroll_mode", 2750506364,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Horizontal_Scroll_Mode;
 
    Get_Horizontal_Scroll_Mode_Bind : Runtime.Method_Cache;
@@ -131,7 +131,7 @@ package body Godot.ScrollContainer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Horizontal_Scroll_Mode_Bind, "ScrollContainer", "get_horizontal_scroll_mode", 3987985145,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.ScrollContainer.ScrollMode'Enum_Val (Result);
    end Get_Horizontal_Scroll_Mode;
 
@@ -143,7 +143,7 @@ package body Godot.ScrollContainer is
       Enable_Argument : aliased constant Interfaces.Integer_64 := Godot.ScrollContainer.ScrollMode'Enum_Rep (Enable);
    begin
       Runtime.Call (Set_Vertical_Scroll_Mode_Bind, "ScrollContainer", "set_vertical_scroll_mode", 2750506364,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Vertical_Scroll_Mode;
 
    Get_Vertical_Scroll_Mode_Bind : Runtime.Method_Cache;
@@ -153,7 +153,7 @@ package body Godot.ScrollContainer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Vertical_Scroll_Mode_Bind, "ScrollContainer", "get_vertical_scroll_mode", 3987985145,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.ScrollContainer.ScrollMode'Enum_Val (Result);
    end Get_Vertical_Scroll_Mode;
 
@@ -163,7 +163,7 @@ package body Godot.ScrollContainer is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Scroll_Horizontal_By_Default_Bind, "ScrollContainer", "set_scroll_horizontal_by_default",
-         2586408642, Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Scroll_Horizontal_By_Default;
 
    Is_Scroll_Horizontal_By_Default_Bind : Runtime.Method_Cache;
@@ -172,7 +172,7 @@ package body Godot.ScrollContainer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Scroll_Horizontal_By_Default_Bind, "ScrollContainer", "is_scroll_horizontal_by_default",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Scroll_Horizontal_By_Default;
 
@@ -181,8 +181,8 @@ package body Godot.ScrollContainer is
    procedure Set_Deadzone (Self : Godot.ScrollContainer.ScrollContainer; Deadzone : Integer) is
       Deadzone_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Deadzone);
    begin
-      Runtime.Call (Set_Deadzone_Bind, "ScrollContainer", "set_deadzone", 1286410249, Godot.Handle (Self),
-         [Deadzone_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Deadzone_Bind, "ScrollContainer", "set_deadzone", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Deadzone_Argument'Address], System.Null_Address);
    end Set_Deadzone;
 
    Get_Deadzone_Bind : Runtime.Method_Cache;
@@ -190,8 +190,8 @@ package body Godot.ScrollContainer is
    function Get_Deadzone (Self : Godot.ScrollContainer.ScrollContainer) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Deadzone_Bind, "ScrollContainer", "get_deadzone", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Deadzone_Bind, "ScrollContainer", "get_deadzone", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Deadzone;
 
@@ -204,7 +204,7 @@ package body Godot.ScrollContainer is
         Godot.ScrollContainer.ScrollHintMode'Enum_Rep (Scroll_Hint_Mode);
    begin
       Runtime.Call (Set_Scroll_Hint_Mode_Bind, "ScrollContainer", "set_scroll_hint_mode", 578158943,
-         Godot.Handle (Self), [Scroll_Hint_Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Scroll_Hint_Mode_Argument'Address], System.Null_Address);
    end Set_Scroll_Hint_Mode;
 
    Get_Scroll_Hint_Mode_Bind : Runtime.Method_Cache;
@@ -214,7 +214,7 @@ package body Godot.ScrollContainer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Scroll_Hint_Mode_Bind, "ScrollContainer", "get_scroll_hint_mode", 246835423,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.ScrollContainer.ScrollHintMode'Enum_Val (Result);
    end Get_Scroll_Hint_Mode;
 
@@ -224,7 +224,7 @@ package body Godot.ScrollContainer is
       Tile_Scroll_Hint_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Tile_Scroll_Hint);
    begin
       Runtime.Call (Set_Tile_Scroll_Hint_Bind, "ScrollContainer", "set_tile_scroll_hint", 2586408642,
-         Godot.Handle (Self), [Tile_Scroll_Hint_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Tile_Scroll_Hint_Argument'Address], System.Null_Address);
    end Set_Tile_Scroll_Hint;
 
    Is_Scroll_Hint_Tiled_Bind : Runtime.Method_Cache;
@@ -233,7 +233,7 @@ package body Godot.ScrollContainer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Scroll_Hint_Tiled_Bind, "ScrollContainer", "is_scroll_hint_tiled", 2240911060,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Scroll_Hint_Tiled;
 
@@ -242,8 +242,8 @@ package body Godot.ScrollContainer is
    procedure Set_Follow_Focus (Self : Godot.ScrollContainer.ScrollContainer; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Follow_Focus_Bind, "ScrollContainer", "set_follow_focus", 2586408642, Godot.Handle (Self),
-         [Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Follow_Focus_Bind, "ScrollContainer", "set_follow_focus", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Follow_Focus;
 
    Is_Following_Focus_Bind : Runtime.Method_Cache;
@@ -251,8 +251,8 @@ package body Godot.ScrollContainer is
    function Is_Following_Focus (Self : Godot.ScrollContainer.ScrollContainer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Following_Focus_Bind, "ScrollContainer", "is_following_focus", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Following_Focus_Bind, "ScrollContainer", "is_following_focus", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Following_Focus;
 
@@ -261,10 +261,9 @@ package body Godot.ScrollContainer is
    function Get_H_Scroll_Bar (Self : Godot.ScrollContainer.ScrollContainer) return Godot.HScrollBar.HScrollBar'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_H_Scroll_Bar_Bind, "ScrollContainer", "get_h_scroll_bar", 4004517983, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.HScrollBar.HScrollBar'Class (Runtime.Wrap (Result, Godot.HScrollBar.HScrollBar'Tag,
-         Counted => False, Owned => True));
+      Runtime.Call (Get_H_Scroll_Bar_Bind, "ScrollContainer", "get_h_scroll_bar", 4004517983,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.HScrollBar.HScrollBar'Class (Runtime.Wrap (Result, Godot.HScrollBar.HScrollBar'Tag, Owned => False));
    end Get_H_Scroll_Bar;
 
    Get_V_Scroll_Bar_Bind : Runtime.Method_Cache;
@@ -272,10 +271,9 @@ package body Godot.ScrollContainer is
    function Get_V_Scroll_Bar (Self : Godot.ScrollContainer.ScrollContainer) return Godot.VScrollBar.VScrollBar'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_V_Scroll_Bar_Bind, "ScrollContainer", "get_v_scroll_bar", 2630340773, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.VScrollBar.VScrollBar'Class (Runtime.Wrap (Result, Godot.VScrollBar.VScrollBar'Tag,
-         Counted => False, Owned => True));
+      Runtime.Call (Get_V_Scroll_Bar_Bind, "ScrollContainer", "get_v_scroll_bar", 2630340773,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.VScrollBar.VScrollBar'Class (Runtime.Wrap (Result, Godot.VScrollBar.VScrollBar'Tag, Owned => False));
    end Get_V_Scroll_Bar;
 
    Ensure_Control_Visible_Bind : Runtime.Method_Cache;
@@ -286,7 +284,7 @@ package body Godot.ScrollContainer is
       Control_Value_Argument : aliased constant System.Address := Godot.Handle (Control_Value);
    begin
       Runtime.Call (Ensure_Control_Visible_Bind, "ScrollContainer", "ensure_control_visible", 1496901182,
-         Godot.Handle (Self), [Control_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Control_Value_Argument'Address], System.Null_Address);
    end Ensure_Control_Visible;
 
    Set_Draw_Focus_Border_Bind : Runtime.Method_Cache;
@@ -295,7 +293,7 @@ package body Godot.ScrollContainer is
       Draw_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Draw);
    begin
       Runtime.Call (Set_Draw_Focus_Border_Bind, "ScrollContainer", "set_draw_focus_border", 2586408642,
-         Godot.Handle (Self), [Draw_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Draw_Argument'Address], System.Null_Address);
    end Set_Draw_Focus_Border;
 
    Get_Draw_Focus_Border_Bind : Runtime.Method_Cache;
@@ -304,7 +302,7 @@ package body Godot.ScrollContainer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Draw_Focus_Border_Bind, "ScrollContainer", "get_draw_focus_border", 2240911060,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Draw_Focus_Border;
 
@@ -321,6 +319,15 @@ package body Godot.ScrollContainer is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -642,8 +649,167 @@ package body Godot.ScrollContainer is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -652,7 +818,8 @@ package body Godot.ScrollContainer is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("ScrollContainer", Godot.ScrollContainer.ScrollContainer'Tag, Make'Access);
+      Runtime.Register_Class ("ScrollContainer", Godot.ScrollContainer.ScrollContainer'Tag, Make'Access,
+        Counted => False);
    end Register;
 
 begin

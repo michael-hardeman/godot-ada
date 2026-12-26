@@ -90,8 +90,8 @@ package body Godot.Virtuals.EditorNode3DGizmo is
          return;
       end if;
       Callback (Self, Integer (Id_Value), Secondary_Value /= 0,
-        Godot.Camera3D.Camera3D'Class (Runtime.Wrap (Camera_Value, Godot.Camera3D.Camera3D'Tag, Counted => False,
-        Owned => False)), Point_Value);
+        Godot.Camera3D.Camera3D'Class (Runtime.Wrap (Camera_Value, Godot.Camera3D.Camera3D'Tag, Owned => False)),
+        Point_Value);
    end Set_Handle;
 
    procedure Commit_Handle (Instance, Arguments, Result : System.Address) is
@@ -120,7 +120,7 @@ package body Godot.Virtuals.EditorNode3DGizmo is
       declare
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Integer := Callback (Self, Godot.Camera3D.Camera3D'Class (Runtime.Wrap (Camera_Value,
-           Godot.Camera3D.Camera3D'Tag, Counted => False, Owned => False)), Point_Value);
+           Godot.Camera3D.Camera3D'Tag, Owned => False)), Point_Value);
       begin
          Stored := Interfaces.Integer_64 (Value);
       end;
@@ -135,8 +135,7 @@ package body Godot.Virtuals.EditorNode3DGizmo is
          return;
       end if;
       Godot.Store (Result, Callback (Self, Godot.Camera3D.Camera3D'Class (Runtime.Wrap (Camera_Value,
-        Godot.Camera3D.Camera3D'Tag, Counted => False, Owned => False)), Godot.GArray_At (Registry.Argument (Arguments,
-        2))));
+        Godot.Camera3D.Camera3D'Tag, Owned => False)), Godot.GArray_At (Registry.Argument (Arguments, 2))));
    end Subgizmos_Intersect_Frustum;
 
    procedure Set_Subgizmo_Transform (Instance, Arguments, Result : System.Address) is

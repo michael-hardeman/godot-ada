@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with Godot.Virtuals;
 with Interfaces;
@@ -30,7 +31,7 @@ package body Godot.InputEvent is
    procedure Set_Device (Self : Godot.InputEvent.InputEvent; Device : Integer) is
       Device_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Device);
    begin
-      Runtime.Call (Set_Device_Bind, "InputEvent", "set_device", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Set_Device_Bind, "InputEvent", "set_device", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Device_Argument'Address], System.Null_Address);
    end Set_Device;
 
@@ -39,7 +40,7 @@ package body Godot.InputEvent is
    function Get_Device (Self : Godot.InputEvent.InputEvent) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Device_Bind, "InputEvent", "get_device", 3905245786, Godot.Handle (Self),
+      Runtime.Call (Get_Device_Bind, "InputEvent", "get_device", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Device;
@@ -53,7 +54,7 @@ package body Godot.InputEvent is
       Exact_Match_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Exact_Match);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Action_Bind, "InputEvent", "is_action", 1558498928, Godot.Handle (Self),
+      Runtime.Call (Is_Action_Bind, "InputEvent", "is_action", 1558498928, Runtime.Not_Null (Godot.Handle (Self)),
          [Action.Value.Native'Address, Exact_Match_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Action;
@@ -69,8 +70,9 @@ package body Godot.InputEvent is
       Exact_Match_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Exact_Match);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Action_Pressed_Bind, "InputEvent", "is_action_pressed", 1631499404, Godot.Handle (Self),
-         [Action.Value.Native'Address, Allow_Echo_Argument'Address, Exact_Match_Argument'Address], Result'Address);
+      Runtime.Call (Is_Action_Pressed_Bind, "InputEvent", "is_action_pressed", 1631499404,
+         Runtime.Not_Null (Godot.Handle (Self)), [Action.Value.Native'Address, Allow_Echo_Argument'Address,
+         Exact_Match_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Action_Pressed;
 
@@ -83,8 +85,9 @@ package body Godot.InputEvent is
       Exact_Match_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Exact_Match);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Action_Released_Bind, "InputEvent", "is_action_released", 1558498928, Godot.Handle (Self),
-         [Action.Value.Native'Address, Exact_Match_Argument'Address], Result'Address);
+      Runtime.Call (Is_Action_Released_Bind, "InputEvent", "is_action_released", 1558498928,
+         Runtime.Not_Null (Godot.Handle (Self)), [Action.Value.Native'Address, Exact_Match_Argument'Address],
+         Result'Address);
       return Result /= 0;
    end Is_Action_Released;
 
@@ -97,8 +100,9 @@ package body Godot.InputEvent is
       Exact_Match_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Exact_Match);
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Action_Strength_Bind, "InputEvent", "get_action_strength", 801543509, Godot.Handle (Self),
-         [Action.Value.Native'Address, Exact_Match_Argument'Address], Result'Address);
+      Runtime.Call (Get_Action_Strength_Bind, "InputEvent", "get_action_strength", 801543509,
+         Runtime.Not_Null (Godot.Handle (Self)), [Action.Value.Native'Address, Exact_Match_Argument'Address],
+         Result'Address);
       return Float (Result);
    end Get_Action_Strength;
 
@@ -107,7 +111,7 @@ package body Godot.InputEvent is
    function Is_Canceled (Self : Godot.InputEvent.InputEvent) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Canceled_Bind, "InputEvent", "is_canceled", 36873697, Godot.Handle (Self),
+      Runtime.Call (Is_Canceled_Bind, "InputEvent", "is_canceled", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Canceled;
@@ -117,8 +121,8 @@ package body Godot.InputEvent is
    function Is_Pressed (Self : Godot.InputEvent.InputEvent) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Pressed_Bind, "InputEvent", "is_pressed", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Is_Pressed_Bind, "InputEvent", "is_pressed", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Pressed;
 
@@ -127,7 +131,7 @@ package body Godot.InputEvent is
    function Is_Released (Self : Godot.InputEvent.InputEvent) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Released_Bind, "InputEvent", "is_released", 36873697, Godot.Handle (Self),
+      Runtime.Call (Is_Released_Bind, "InputEvent", "is_released", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Released;
@@ -137,8 +141,8 @@ package body Godot.InputEvent is
    function Is_Echo (Self : Godot.InputEvent.InputEvent) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Echo_Bind, "InputEvent", "is_echo", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Is_Echo_Bind, "InputEvent", "is_echo", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Echo;
 
@@ -147,8 +151,8 @@ package body Godot.InputEvent is
    function As_Text (Self : Godot.InputEvent.InputEvent) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (As_Text_Bind, "InputEvent", "as_text", 201670096, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (As_Text_Bind, "InputEvent", "as_text", 201670096, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end As_Text;
 
@@ -162,8 +166,8 @@ package body Godot.InputEvent is
       Exact_Match_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Exact_Match);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Match_Bind, "InputEvent", "is_match", 1754951977, Godot.Handle (Self), [Event_Argument'Address,
-         Exact_Match_Argument'Address], Result'Address);
+      Runtime.Call (Is_Match_Bind, "InputEvent", "is_match", 1754951977, Runtime.Not_Null (Godot.Handle (Self)),
+         [Event_Argument'Address, Exact_Match_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Match;
 
@@ -172,8 +176,8 @@ package body Godot.InputEvent is
    function Is_Action_Type (Self : Godot.InputEvent.InputEvent) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Action_Type_Bind, "InputEvent", "is_action_type", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Action_Type_Bind, "InputEvent", "is_action_type", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Action_Type;
 
@@ -185,7 +189,7 @@ package body Godot.InputEvent is
       With_Event_Argument : aliased constant System.Address := Godot.Handle (With_Event);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Accumulate_Bind, "InputEvent", "accumulate", 1062211774, Godot.Handle (Self),
+      Runtime.Call (Accumulate_Bind, "InputEvent", "accumulate", 1062211774, Runtime.Not_Null (Godot.Handle (Self)),
          [With_Event_Argument'Address], Result'Address);
       return Result /= 0;
    end Accumulate;
@@ -200,10 +204,9 @@ package body Godot.InputEvent is
       Local_Ofs_Argument : aliased constant Godot.Vector2 := Local_Ofs;
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Xformed_By_Bind, "InputEvent", "xformed_by", 1282766827, Godot.Handle (Self),
+      Runtime.Call (Xformed_By_Bind, "InputEvent", "xformed_by", 1282766827, Runtime.Not_Null (Godot.Handle (Self)),
          [Xform_Argument'Address, Local_Ofs_Argument'Address], Result'Address);
-      return Godot.InputEvent.InputEvent'Class (Runtime.Wrap (Result, Godot.InputEvent.InputEvent'Tag,
-         Counted => True, Owned => True));
+      return Godot.InputEvent.InputEvent'Class (Runtime.Wrap (Result, Godot.InputEvent.InputEvent'Tag, Owned => True));
    end Xformed_By;
 
    package body Extension is
@@ -219,6 +222,15 @@ package body Godot.InputEvent is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -272,8 +284,167 @@ package body Godot.InputEvent is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -282,7 +453,7 @@ package body Godot.InputEvent is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("InputEvent", Godot.InputEvent.InputEvent'Tag, Make'Access);
+      Runtime.Register_Class ("InputEvent", Godot.InputEvent.InputEvent'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

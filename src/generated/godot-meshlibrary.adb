@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Mesh;
 with Godot.NavigationMesh;
 with Godot.RenderingServer;
@@ -30,7 +31,7 @@ package body Godot.MeshLibrary is
 
    function Create return MeshLibrary'Class is
    begin
-      return MeshLibrary'Class (Runtime.Construct_Object ("MeshLibrary", MeshLibrary'Tag, Counted => True));
+      return MeshLibrary'Class (Runtime.Construct_Object ("MeshLibrary", MeshLibrary'Tag));
    end Create;
 
    Create_Item_Bind : Runtime.Method_Cache;
@@ -38,8 +39,8 @@ package body Godot.MeshLibrary is
    procedure Create_Item (Self : Godot.MeshLibrary.MeshLibrary; Id : Integer) is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
    begin
-      Runtime.Call (Create_Item_Bind, "MeshLibrary", "create_item", 1286410249, Godot.Handle (Self),
-         [Id_Argument'Address], System.Null_Address);
+      Runtime.Call (Create_Item_Bind, "MeshLibrary", "create_item", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address], System.Null_Address);
    end Create_Item;
 
    Set_Item_Name_Bind : Runtime.Method_Cache;
@@ -50,8 +51,8 @@ package body Godot.MeshLibrary is
       Name : Godot.GString) is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
    begin
-      Runtime.Call (Set_Item_Name_Bind, "MeshLibrary", "set_item_name", 501894301, Godot.Handle (Self),
-         [Id_Argument'Address, Name.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Item_Name_Bind, "MeshLibrary", "set_item_name", 501894301,
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Name.Value.Native'Address], System.Null_Address);
    end Set_Item_Name;
 
    Set_Item_Category_Bind : Runtime.Method_Cache;
@@ -62,8 +63,9 @@ package body Godot.MeshLibrary is
       Category : Godot.StringName) is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
    begin
-      Runtime.Call (Set_Item_Category_Bind, "MeshLibrary", "set_item_category", 3780747571, Godot.Handle (Self),
-         [Id_Argument'Address, Category.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Item_Category_Bind, "MeshLibrary", "set_item_category", 3780747571,
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Category.Value.Native'Address],
+         System.Null_Address);
    end Set_Item_Category;
 
    Set_Item_Mesh_Bind : Runtime.Method_Cache;
@@ -75,8 +77,9 @@ package body Godot.MeshLibrary is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Mesh_Value_Argument : aliased constant System.Address := Godot.Handle (Mesh_Value);
    begin
-      Runtime.Call (Set_Item_Mesh_Bind, "MeshLibrary", "set_item_mesh", 969122797, Godot.Handle (Self),
-         [Id_Argument'Address, Mesh_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Item_Mesh_Bind, "MeshLibrary", "set_item_mesh", 969122797,
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Mesh_Value_Argument'Address],
+         System.Null_Address);
    end Set_Item_Mesh;
 
    Set_Item_Mesh_Transform_Bind : Runtime.Method_Cache;
@@ -89,7 +92,8 @@ package body Godot.MeshLibrary is
       Mesh_Transform_Argument : aliased constant Godot.Transform3D := Mesh_Transform;
    begin
       Runtime.Call (Set_Item_Mesh_Transform_Bind, "MeshLibrary", "set_item_mesh_transform", 3616898986,
-         Godot.Handle (Self), [Id_Argument'Address, Mesh_Transform_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Mesh_Transform_Argument'Address],
+         System.Null_Address);
    end Set_Item_Mesh_Transform;
 
    Set_Item_Mesh_Cast_Shadow_Bind : Runtime.Method_Cache;
@@ -103,7 +107,8 @@ package body Godot.MeshLibrary is
         Godot.RenderingServer.ShadowCastingSetting'Enum_Rep (Shadow_Casting_Setting);
    begin
       Runtime.Call (Set_Item_Mesh_Cast_Shadow_Bind, "MeshLibrary", "set_item_mesh_cast_shadow", 3923400443,
-         Godot.Handle (Self), [Id_Argument'Address, Shadow_Casting_Setting_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Shadow_Casting_Setting_Argument'Address],
+         System.Null_Address);
    end Set_Item_Mesh_Cast_Shadow;
 
    Set_Item_Navigation_Mesh_Bind : Runtime.Method_Cache;
@@ -116,7 +121,8 @@ package body Godot.MeshLibrary is
       Navigation_Mesh_Argument : aliased constant System.Address := Godot.Handle (Navigation_Mesh);
    begin
       Runtime.Call (Set_Item_Navigation_Mesh_Bind, "MeshLibrary", "set_item_navigation_mesh", 3483353960,
-         Godot.Handle (Self), [Id_Argument'Address, Navigation_Mesh_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Navigation_Mesh_Argument'Address],
+         System.Null_Address);
    end Set_Item_Navigation_Mesh;
 
    Set_Item_Navigation_Mesh_Transform_Bind : Runtime.Method_Cache;
@@ -129,7 +135,8 @@ package body Godot.MeshLibrary is
       Navigation_Mesh_Argument : aliased constant Godot.Transform3D := Navigation_Mesh;
    begin
       Runtime.Call (Set_Item_Navigation_Mesh_Transform_Bind, "MeshLibrary", "set_item_navigation_mesh_transform",
-         3616898986, Godot.Handle (Self), [Id_Argument'Address, Navigation_Mesh_Argument'Address], System.Null_Address);
+         3616898986, Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Navigation_Mesh_Argument'Address],
+         System.Null_Address);
    end Set_Item_Navigation_Mesh_Transform;
 
    Set_Item_Navigation_Layers_Bind : Runtime.Method_Cache;
@@ -142,7 +149,8 @@ package body Godot.MeshLibrary is
       Navigation_Layers_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Navigation_Layers);
    begin
       Runtime.Call (Set_Item_Navigation_Layers_Bind, "MeshLibrary", "set_item_navigation_layers", 3937882851,
-         Godot.Handle (Self), [Id_Argument'Address, Navigation_Layers_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Navigation_Layers_Argument'Address],
+         System.Null_Address);
    end Set_Item_Navigation_Layers;
 
    Set_Item_Shapes_Bind : Runtime.Method_Cache;
@@ -153,8 +161,9 @@ package body Godot.MeshLibrary is
       Shapes : Godot.GArray) is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
    begin
-      Runtime.Call (Set_Item_Shapes_Bind, "MeshLibrary", "set_item_shapes", 537221740, Godot.Handle (Self),
-         [Id_Argument'Address, Shapes.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Item_Shapes_Bind, "MeshLibrary", "set_item_shapes", 537221740,
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Shapes.Value.Native'Address],
+         System.Null_Address);
    end Set_Item_Shapes;
 
    Set_Item_Preview_Bind : Runtime.Method_Cache;
@@ -166,8 +175,8 @@ package body Godot.MeshLibrary is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Texture_Argument : aliased constant System.Address := Godot.Handle (Texture);
    begin
-      Runtime.Call (Set_Item_Preview_Bind, "MeshLibrary", "set_item_preview", 666127730, Godot.Handle (Self),
-         [Id_Argument'Address, Texture_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Item_Preview_Bind, "MeshLibrary", "set_item_preview", 666127730,
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Texture_Argument'Address], System.Null_Address);
    end Set_Item_Preview;
 
    Get_Item_Name_Bind : Runtime.Method_Cache;
@@ -176,8 +185,8 @@ package body Godot.MeshLibrary is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Item_Name_Bind, "MeshLibrary", "get_item_name", 844755477, Godot.Handle (Self),
-         [Id_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Item_Name_Bind, "MeshLibrary", "get_item_name", 844755477,
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Item_Name;
 
@@ -187,8 +196,8 @@ package body Godot.MeshLibrary is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Result : aliased Godot.StringName;
    begin
-      Runtime.Call (Get_Item_Category_Bind, "MeshLibrary", "get_item_category", 659327637, Godot.Handle (Self),
-         [Id_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Item_Category_Bind, "MeshLibrary", "get_item_category", 659327637,
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Item_Category;
 
@@ -198,9 +207,9 @@ package body Godot.MeshLibrary is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Item_Mesh_Bind, "MeshLibrary", "get_item_mesh", 1576363275, Godot.Handle (Self),
-         [Id_Argument'Address], Result'Address);
-      return Godot.Mesh.Mesh'Class (Runtime.Wrap (Result, Godot.Mesh.Mesh'Tag, Counted => True, Owned => True));
+      Runtime.Call (Get_Item_Mesh_Bind, "MeshLibrary", "get_item_mesh", 1576363275,
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address], Result'Address);
+      return Godot.Mesh.Mesh'Class (Runtime.Wrap (Result, Godot.Mesh.Mesh'Tag, Owned => True));
    end Get_Item_Mesh;
 
    Get_Item_Mesh_Transform_Bind : Runtime.Method_Cache;
@@ -210,7 +219,7 @@ package body Godot.MeshLibrary is
       Result : aliased Godot.Transform3D;
    begin
       Runtime.Call (Get_Item_Mesh_Transform_Bind, "MeshLibrary", "get_item_mesh_transform", 1965739696,
-         Godot.Handle (Self), [Id_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address], Result'Address);
       return Result;
    end Get_Item_Mesh_Transform;
 
@@ -223,7 +232,7 @@ package body Godot.MeshLibrary is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Item_Mesh_Cast_Shadow_Bind, "MeshLibrary", "get_item_mesh_cast_shadow", 1841766007,
-         Godot.Handle (Self), [Id_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address], Result'Address);
       return Godot.RenderingServer.ShadowCastingSetting'Enum_Val (Result);
    end Get_Item_Mesh_Cast_Shadow;
 
@@ -236,9 +245,9 @@ package body Godot.MeshLibrary is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Item_Navigation_Mesh_Bind, "MeshLibrary", "get_item_navigation_mesh", 2729647406,
-         Godot.Handle (Self), [Id_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address], Result'Address);
       return Godot.NavigationMesh.NavigationMesh'Class (Runtime.Wrap (Result, Godot.NavigationMesh.NavigationMesh'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end Get_Item_Navigation_Mesh;
 
    Get_Item_Navigation_Mesh_Transform_Bind : Runtime.Method_Cache;
@@ -250,7 +259,7 @@ package body Godot.MeshLibrary is
       Result : aliased Godot.Transform3D;
    begin
       Runtime.Call (Get_Item_Navigation_Mesh_Transform_Bind, "MeshLibrary", "get_item_navigation_mesh_transform",
-         1965739696, Godot.Handle (Self), [Id_Argument'Address], Result'Address);
+         1965739696, Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address], Result'Address);
       return Result;
    end Get_Item_Navigation_Mesh_Transform;
 
@@ -263,7 +272,7 @@ package body Godot.MeshLibrary is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Item_Navigation_Layers_Bind, "MeshLibrary", "get_item_navigation_layers", 923996154,
-         Godot.Handle (Self), [Id_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address], Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Item_Navigation_Layers;
 
@@ -273,8 +282,8 @@ package body Godot.MeshLibrary is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Item_Shapes_Bind, "MeshLibrary", "get_item_shapes", 663333327, Godot.Handle (Self),
-         [Id_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Item_Shapes_Bind, "MeshLibrary", "get_item_shapes", 663333327,
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Item_Shapes;
 
@@ -286,10 +295,9 @@ package body Godot.MeshLibrary is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Item_Preview_Bind, "MeshLibrary", "get_item_preview", 3536238170, Godot.Handle (Self),
-         [Id_Argument'Address], Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Item_Preview_Bind, "MeshLibrary", "get_item_preview", 3536238170,
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address], Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Item_Preview;
 
    Remove_Item_Bind : Runtime.Method_Cache;
@@ -297,8 +305,8 @@ package body Godot.MeshLibrary is
    procedure Remove_Item (Self : Godot.MeshLibrary.MeshLibrary; Id : Integer) is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
    begin
-      Runtime.Call (Remove_Item_Bind, "MeshLibrary", "remove_item", 1286410249, Godot.Handle (Self),
-         [Id_Argument'Address], System.Null_Address);
+      Runtime.Call (Remove_Item_Bind, "MeshLibrary", "remove_item", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address], System.Null_Address);
    end Remove_Item;
 
    Find_Item_By_Name_Bind : Runtime.Method_Cache;
@@ -306,8 +314,8 @@ package body Godot.MeshLibrary is
    function Find_Item_By_Name (Self : Godot.MeshLibrary.MeshLibrary; Name : Godot.GString) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Find_Item_By_Name_Bind, "MeshLibrary", "find_item_by_name", 1321353865, Godot.Handle (Self),
-         [Name.Value.Native'Address], Result'Address);
+      Runtime.Call (Find_Item_By_Name_Bind, "MeshLibrary", "find_item_by_name", 1321353865,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], Result'Address);
       return Integer (Result);
    end Find_Item_By_Name;
 
@@ -315,8 +323,8 @@ package body Godot.MeshLibrary is
 
    procedure Clear (Self : Godot.MeshLibrary.MeshLibrary) is
    begin
-      Runtime.Call (Clear_Bind, "MeshLibrary", "clear", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Clear_Bind, "MeshLibrary", "clear", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear;
 
    Get_Item_List_Bind : Runtime.Method_Cache;
@@ -324,8 +332,8 @@ package body Godot.MeshLibrary is
    function Get_Item_List (Self : Godot.MeshLibrary.MeshLibrary) return Godot.PackedInt32Array is
       Result : aliased Godot.PackedInt32Array;
    begin
-      Runtime.Call (Get_Item_List_Bind, "MeshLibrary", "get_item_list", 1930428628, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Item_List_Bind, "MeshLibrary", "get_item_list", 1930428628,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Item_List;
 
@@ -334,8 +342,8 @@ package body Godot.MeshLibrary is
    function Get_Item_Count (Self : Godot.MeshLibrary.MeshLibrary) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Item_Count_Bind, "MeshLibrary", "get_item_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Item_Count_Bind, "MeshLibrary", "get_item_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Item_Count;
 
@@ -345,7 +353,7 @@ package body Godot.MeshLibrary is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Last_Unused_Item_Id_Bind, "MeshLibrary", "get_last_unused_item_id", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Last_Unused_Item_Id;
 
@@ -362,6 +370,15 @@ package body Godot.MeshLibrary is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -415,8 +432,167 @@ package body Godot.MeshLibrary is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -425,7 +601,7 @@ package body Godot.MeshLibrary is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("MeshLibrary", Godot.MeshLibrary.MeshLibrary'Tag, Make'Access);
+      Runtime.Register_Class ("MeshLibrary", Godot.MeshLibrary.MeshLibrary'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

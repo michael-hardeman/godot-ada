@@ -3,6 +3,7 @@
 
 with Godot.Animation;
 with Godot.AnimationLibrary;
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Tween;
@@ -39,8 +40,20 @@ package body Godot.AnimationMixer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Add_Animation_Library_Bind, "AnimationMixer", "add_animation_library", 618909818,
-         Godot.Handle (Self), [Name.Value.Native'Address, Library_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Library_Argument'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Add_Animation_Library;
+
+   procedure Add_Animation_Library
+     (Self    : Godot.AnimationMixer.AnimationMixer;
+      Name    : Godot.StringName;
+      Library : Godot.AnimationLibrary.AnimationLibrary'Class) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Add_Animation_Library (Self => Self, Name => Name,
+        Library => Library);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "AnimationMixer.add_animation_library: " & Status_Of_Call'Image;
+      end if;
    end Add_Animation_Library;
 
    Remove_Animation_Library_Bind : Runtime.Method_Cache;
@@ -48,7 +61,7 @@ package body Godot.AnimationMixer is
    procedure Remove_Animation_Library (Self : Godot.AnimationMixer.AnimationMixer; Name : Godot.StringName) is
    begin
       Runtime.Call (Remove_Animation_Library_Bind, "AnimationMixer", "remove_animation_library", 3304788590,
-         Godot.Handle (Self), [Name.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], System.Null_Address);
    end Remove_Animation_Library;
 
    Rename_Animation_Library_Bind : Runtime.Method_Cache;
@@ -59,7 +72,8 @@ package body Godot.AnimationMixer is
       Newname : Godot.StringName) is
    begin
       Runtime.Call (Rename_Animation_Library_Bind, "AnimationMixer", "rename_animation_library", 3740211285,
-         Godot.Handle (Self), [Name.Value.Native'Address, Newname.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Newname.Value.Native'Address],
+         System.Null_Address);
    end Rename_Animation_Library;
 
    Has_Animation_Library_Bind : Runtime.Method_Cache;
@@ -70,7 +84,7 @@ package body Godot.AnimationMixer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Has_Animation_Library_Bind, "AnimationMixer", "has_animation_library", 2619796661,
-         Godot.Handle (Self), [Name.Value.Native'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Animation_Library;
 
@@ -82,9 +96,9 @@ package body Godot.AnimationMixer is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Animation_Library_Bind, "AnimationMixer", "get_animation_library", 147342321,
-         Godot.Handle (Self), [Name.Value.Native'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], Result'Address);
       return Godot.AnimationLibrary.AnimationLibrary'Class (Runtime.Wrap (Result,
-         Godot.AnimationLibrary.AnimationLibrary'Tag, Counted => True, Owned => True));
+         Godot.AnimationLibrary.AnimationLibrary'Tag, Owned => True));
    end Get_Animation_Library;
 
    Get_Animation_Library_List_Bind : Runtime.Method_Cache;
@@ -93,7 +107,7 @@ package body Godot.AnimationMixer is
       Result : aliased Godot.GArray;
    begin
       Runtime.Call (Get_Animation_Library_List_Bind, "AnimationMixer", "get_animation_library_list", 3995934104,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Animation_Library_List;
 
@@ -102,8 +116,8 @@ package body Godot.AnimationMixer is
    function Has_Animation (Self : Godot.AnimationMixer.AnimationMixer; Name : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Animation_Bind, "AnimationMixer", "has_animation", 2619796661, Godot.Handle (Self),
-         [Name.Value.Native'Address], Result'Address);
+      Runtime.Call (Has_Animation_Bind, "AnimationMixer", "has_animation", 2619796661,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Animation;
 
@@ -114,10 +128,9 @@ package body Godot.AnimationMixer is
       Name : Godot.StringName) return Godot.Animation.Animation'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Animation_Bind, "AnimationMixer", "get_animation", 2933122410, Godot.Handle (Self),
-         [Name.Value.Native'Address], Result'Address);
-      return Godot.Animation.Animation'Class (Runtime.Wrap (Result, Godot.Animation.Animation'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Animation_Bind, "AnimationMixer", "get_animation", 2933122410,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], Result'Address);
+      return Godot.Animation.Animation'Class (Runtime.Wrap (Result, Godot.Animation.Animation'Tag, Owned => True));
    end Get_Animation;
 
    Get_Animation_List_Bind : Runtime.Method_Cache;
@@ -125,8 +138,8 @@ package body Godot.AnimationMixer is
    function Get_Animation_List (Self : Godot.AnimationMixer.AnimationMixer) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Animation_List_Bind, "AnimationMixer", "get_animation_list", 1139954409, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Animation_List_Bind, "AnimationMixer", "get_animation_list", 1139954409,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Animation_List;
 
@@ -135,8 +148,8 @@ package body Godot.AnimationMixer is
    procedure Set_Active (Self : Godot.AnimationMixer.AnimationMixer; Active : Boolean) is
       Active_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Active);
    begin
-      Runtime.Call (Set_Active_Bind, "AnimationMixer", "set_active", 2586408642, Godot.Handle (Self),
-         [Active_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Active_Bind, "AnimationMixer", "set_active", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Active_Argument'Address], System.Null_Address);
    end Set_Active;
 
    Is_Active_Bind : Runtime.Method_Cache;
@@ -144,7 +157,7 @@ package body Godot.AnimationMixer is
    function Is_Active (Self : Godot.AnimationMixer.AnimationMixer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Active_Bind, "AnimationMixer", "is_active", 36873697, Godot.Handle (Self),
+      Runtime.Call (Is_Active_Bind, "AnimationMixer", "is_active", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Active;
@@ -154,8 +167,8 @@ package body Godot.AnimationMixer is
    procedure Set_Deterministic (Self : Godot.AnimationMixer.AnimationMixer; Deterministic : Boolean) is
       Deterministic_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Deterministic);
    begin
-      Runtime.Call (Set_Deterministic_Bind, "AnimationMixer", "set_deterministic", 2586408642, Godot.Handle (Self),
-         [Deterministic_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Deterministic_Bind, "AnimationMixer", "set_deterministic", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Deterministic_Argument'Address], System.Null_Address);
    end Set_Deterministic;
 
    Is_Deterministic_Bind : Runtime.Method_Cache;
@@ -163,8 +176,8 @@ package body Godot.AnimationMixer is
    function Is_Deterministic (Self : Godot.AnimationMixer.AnimationMixer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Deterministic_Bind, "AnimationMixer", "is_deterministic", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Deterministic_Bind, "AnimationMixer", "is_deterministic", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Deterministic;
 
@@ -172,8 +185,8 @@ package body Godot.AnimationMixer is
 
    procedure Set_Root_Node (Self : Godot.AnimationMixer.AnimationMixer; Path : Godot.NodePath) is
    begin
-      Runtime.Call (Set_Root_Node_Bind, "AnimationMixer", "set_root_node", 1348162250, Godot.Handle (Self),
-         [Path.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Root_Node_Bind, "AnimationMixer", "set_root_node", 1348162250,
+         Runtime.Not_Null (Godot.Handle (Self)), [Path.Value.Native'Address], System.Null_Address);
    end Set_Root_Node;
 
    Get_Root_Node_Bind : Runtime.Method_Cache;
@@ -181,8 +194,8 @@ package body Godot.AnimationMixer is
    function Get_Root_Node (Self : Godot.AnimationMixer.AnimationMixer) return Godot.NodePath is
       Result : aliased Godot.NodePath;
    begin
-      Runtime.Call (Get_Root_Node_Bind, "AnimationMixer", "get_root_node", 4075236667, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Root_Node_Bind, "AnimationMixer", "get_root_node", 4075236667,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Root_Node;
 
@@ -195,7 +208,7 @@ package body Godot.AnimationMixer is
         Godot.AnimationMixer.AnimationCallbackModeProcess'Enum_Rep (Mode);
    begin
       Runtime.Call (Set_Callback_Mode_Process_Bind, "AnimationMixer", "set_callback_mode_process", 2153733086,
-         Godot.Handle (Self), [Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Callback_Mode_Process;
 
    Get_Callback_Mode_Process_Bind : Runtime.Method_Cache;
@@ -205,7 +218,7 @@ package body Godot.AnimationMixer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Callback_Mode_Process_Bind, "AnimationMixer", "get_callback_mode_process", 1394468472,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.AnimationMixer.AnimationCallbackModeProcess'Enum_Val (Result);
    end Get_Callback_Mode_Process;
 
@@ -218,7 +231,7 @@ package body Godot.AnimationMixer is
         Godot.AnimationMixer.AnimationCallbackModeMethod'Enum_Rep (Mode);
    begin
       Runtime.Call (Set_Callback_Mode_Method_Bind, "AnimationMixer", "set_callback_mode_method", 742218271,
-         Godot.Handle (Self), [Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Callback_Mode_Method;
 
    Get_Callback_Mode_Method_Bind : Runtime.Method_Cache;
@@ -228,7 +241,7 @@ package body Godot.AnimationMixer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Callback_Mode_Method_Bind, "AnimationMixer", "get_callback_mode_method", 489449656,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.AnimationMixer.AnimationCallbackModeMethod'Enum_Val (Result);
    end Get_Callback_Mode_Method;
 
@@ -241,7 +254,7 @@ package body Godot.AnimationMixer is
         Godot.AnimationMixer.AnimationCallbackModeDiscrete'Enum_Rep (Mode);
    begin
       Runtime.Call (Set_Callback_Mode_Discrete_Bind, "AnimationMixer", "set_callback_mode_discrete", 1998944670,
-         Godot.Handle (Self), [Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Callback_Mode_Discrete;
 
    Get_Callback_Mode_Discrete_Bind : Runtime.Method_Cache;
@@ -251,7 +264,7 @@ package body Godot.AnimationMixer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Callback_Mode_Discrete_Bind, "AnimationMixer", "get_callback_mode_discrete", 3493168860,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.AnimationMixer.AnimationCallbackModeDiscrete'Enum_Val (Result);
    end Get_Callback_Mode_Discrete;
 
@@ -261,7 +274,7 @@ package body Godot.AnimationMixer is
       Max_Polyphony_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Max_Polyphony);
    begin
       Runtime.Call (Set_Audio_Max_Polyphony_Bind, "AnimationMixer", "set_audio_max_polyphony", 1286410249,
-         Godot.Handle (Self), [Max_Polyphony_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Max_Polyphony_Argument'Address], System.Null_Address);
    end Set_Audio_Max_Polyphony;
 
    Get_Audio_Max_Polyphony_Bind : Runtime.Method_Cache;
@@ -270,7 +283,7 @@ package body Godot.AnimationMixer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Audio_Max_Polyphony_Bind, "AnimationMixer", "get_audio_max_polyphony", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Audio_Max_Polyphony;
 
@@ -279,7 +292,7 @@ package body Godot.AnimationMixer is
    procedure Set_Root_Motion_Track (Self : Godot.AnimationMixer.AnimationMixer; Path : Godot.NodePath) is
    begin
       Runtime.Call (Set_Root_Motion_Track_Bind, "AnimationMixer", "set_root_motion_track", 1348162250,
-         Godot.Handle (Self), [Path.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Path.Value.Native'Address], System.Null_Address);
    end Set_Root_Motion_Track;
 
    Get_Root_Motion_Track_Bind : Runtime.Method_Cache;
@@ -288,7 +301,7 @@ package body Godot.AnimationMixer is
       Result : aliased Godot.NodePath;
    begin
       Runtime.Call (Get_Root_Motion_Track_Bind, "AnimationMixer", "get_root_motion_track", 4075236667,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Root_Motion_Track;
 
@@ -298,7 +311,7 @@ package body Godot.AnimationMixer is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Root_Motion_Local_Bind, "AnimationMixer", "set_root_motion_local", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Root_Motion_Local;
 
    Is_Root_Motion_Local_Bind : Runtime.Method_Cache;
@@ -307,7 +320,7 @@ package body Godot.AnimationMixer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Root_Motion_Local_Bind, "AnimationMixer", "is_root_motion_local", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Root_Motion_Local;
 
@@ -317,7 +330,7 @@ package body Godot.AnimationMixer is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Root_Motion_Position_Bind, "AnimationMixer", "get_root_motion_position", 3360562783,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Root_Motion_Position;
 
@@ -327,7 +340,7 @@ package body Godot.AnimationMixer is
       Result : aliased Godot.Quaternion;
    begin
       Runtime.Call (Get_Root_Motion_Rotation_Bind, "AnimationMixer", "get_root_motion_rotation", 1222331677,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Root_Motion_Rotation;
 
@@ -337,7 +350,7 @@ package body Godot.AnimationMixer is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Root_Motion_Scale_Bind, "AnimationMixer", "get_root_motion_scale", 3360562783,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Root_Motion_Scale;
 
@@ -347,7 +360,8 @@ package body Godot.AnimationMixer is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Root_Motion_Position_Accumulator_Bind, "AnimationMixer",
-         "get_root_motion_position_accumulator", 3360562783, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         "get_root_motion_position_accumulator", 3360562783, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Root_Motion_Position_Accumulator;
 
@@ -357,7 +371,8 @@ package body Godot.AnimationMixer is
       Result : aliased Godot.Quaternion;
    begin
       Runtime.Call (Get_Root_Motion_Rotation_Accumulator_Bind, "AnimationMixer",
-         "get_root_motion_rotation_accumulator", 1222331677, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         "get_root_motion_rotation_accumulator", 1222331677, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Root_Motion_Rotation_Accumulator;
 
@@ -367,7 +382,7 @@ package body Godot.AnimationMixer is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Root_Motion_Scale_Accumulator_Bind, "AnimationMixer", "get_root_motion_scale_accumulator",
-         3360562783, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         3360562783, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Root_Motion_Scale_Accumulator;
 
@@ -375,8 +390,8 @@ package body Godot.AnimationMixer is
 
    procedure Clear_Caches (Self : Godot.AnimationMixer.AnimationMixer) is
    begin
-      Runtime.Call (Clear_Caches_Bind, "AnimationMixer", "clear_caches", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Clear_Caches_Bind, "AnimationMixer", "clear_caches", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear_Caches;
 
    Advance_Bind : Runtime.Method_Cache;
@@ -384,7 +399,7 @@ package body Godot.AnimationMixer is
    procedure Advance (Self : Godot.AnimationMixer.AnimationMixer; Delta_Value : Long_Float) is
       Delta_Value_Argument : aliased constant Long_Float := Delta_Value;
    begin
-      Runtime.Call (Advance_Bind, "AnimationMixer", "advance", 373806689, Godot.Handle (Self),
+      Runtime.Call (Advance_Bind, "AnimationMixer", "advance", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
          [Delta_Value_Argument'Address], System.Null_Address);
    end Advance;
 
@@ -400,7 +415,20 @@ package body Godot.AnimationMixer is
       Trans_Type_Argument : aliased constant Interfaces.Integer_64 := Godot.Tween.TransitionType'Enum_Rep (Trans_Type);
       Ease_Type_Argument : aliased constant Interfaces.Integer_64 := Godot.Tween.EaseType'Enum_Rep (Ease_Type);
    begin
-      Runtime.Call (Capture_Bind, "AnimationMixer", "capture", 1333632127, Godot.Handle (Self),
+      Runtime.Call (Capture_Bind, "AnimationMixer", "capture", 1333632127, Runtime.Not_Null (Godot.Handle (Self)),
+         [Name.Value.Native'Address, Duration_Argument'Address, Trans_Type_Argument'Address,
+         Ease_Type_Argument'Address], System.Null_Address);
+   end Capture;
+
+   procedure Capture
+     (Self     : Godot.AnimationMixer.AnimationMixer;
+      Name     : Godot.StringName;
+      Duration : Long_Float) is
+      Duration_Argument : aliased constant Long_Float := Duration;
+      Trans_Type_Argument : aliased constant Interfaces.Integer_64 := 0;
+      Ease_Type_Argument : aliased constant Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Capture_Bind, "AnimationMixer", "capture", 1333632127, Runtime.Not_Null (Godot.Handle (Self)),
          [Name.Value.Native'Address, Duration_Argument'Address, Trans_Type_Argument'Address,
          Ease_Type_Argument'Address], System.Null_Address);
    end Capture;
@@ -411,7 +439,7 @@ package body Godot.AnimationMixer is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Reset_On_Save_Enabled_Bind, "AnimationMixer", "set_reset_on_save_enabled", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Reset_On_Save_Enabled;
 
    Is_Reset_On_Save_Enabled_Bind : Runtime.Method_Cache;
@@ -420,7 +448,7 @@ package body Godot.AnimationMixer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Reset_On_Save_Enabled_Bind, "AnimationMixer", "is_reset_on_save_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Reset_On_Save_Enabled;
 
@@ -432,8 +460,8 @@ package body Godot.AnimationMixer is
       Animation_Value_Argument : aliased constant System.Address := Godot.Handle (Animation_Value);
       Result : aliased Godot.StringName;
    begin
-      Runtime.Call (Find_Animation_Bind, "AnimationMixer", "find_animation", 1559484580, Godot.Handle (Self),
-         [Animation_Value_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Find_Animation_Bind, "AnimationMixer", "find_animation", 1559484580,
+         Runtime.Not_Null (Godot.Handle (Self)), [Animation_Value_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Find_Animation;
 
@@ -446,7 +474,7 @@ package body Godot.AnimationMixer is
       Result : aliased Godot.StringName;
    begin
       Runtime.Call (Find_Animation_Library_Bind, "AnimationMixer", "find_animation_library", 1559484580,
-         Godot.Handle (Self), [Animation_Value_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Animation_Value_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Find_Animation_Library;
 
@@ -463,6 +491,15 @@ package body Godot.AnimationMixer is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -613,8 +650,167 @@ package body Godot.AnimationMixer is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -623,7 +819,7 @@ package body Godot.AnimationMixer is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("AnimationMixer", Godot.AnimationMixer.AnimationMixer'Tag, Make'Access);
+      Runtime.Register_Class ("AnimationMixer", Godot.AnimationMixer.AnimationMixer'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.MeshLibrary;
 with Godot.PhysicsMaterial;
@@ -30,7 +31,7 @@ package body Godot.GridMap is
 
    function Create return GridMap'Class is
    begin
-      return GridMap'Class (Runtime.Construct_Object ("GridMap", GridMap'Tag, Counted => False));
+      return GridMap'Class (Runtime.Construct_Object ("GridMap", GridMap'Tag));
    end Create;
 
    Set_Collision_Layer_Bind : Runtime.Method_Cache;
@@ -38,8 +39,8 @@ package body Godot.GridMap is
    procedure Set_Collision_Layer (Self : Godot.GridMap.GridMap; Layer : Interfaces.Unsigned_32) is
       Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer);
    begin
-      Runtime.Call (Set_Collision_Layer_Bind, "GridMap", "set_collision_layer", 1286410249, Godot.Handle (Self),
-         [Layer_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Collision_Layer_Bind, "GridMap", "set_collision_layer", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address], System.Null_Address);
    end Set_Collision_Layer;
 
    Get_Collision_Layer_Bind : Runtime.Method_Cache;
@@ -47,8 +48,8 @@ package body Godot.GridMap is
    function Get_Collision_Layer (Self : Godot.GridMap.GridMap) return Interfaces.Unsigned_32 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Collision_Layer_Bind, "GridMap", "get_collision_layer", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Collision_Layer_Bind, "GridMap", "get_collision_layer", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Collision_Layer;
 
@@ -57,8 +58,8 @@ package body Godot.GridMap is
    procedure Set_Collision_Mask (Self : Godot.GridMap.GridMap; Mask : Interfaces.Unsigned_32) is
       Mask_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Mask);
    begin
-      Runtime.Call (Set_Collision_Mask_Bind, "GridMap", "set_collision_mask", 1286410249, Godot.Handle (Self),
-         [Mask_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Collision_Mask_Bind, "GridMap", "set_collision_mask", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mask_Argument'Address], System.Null_Address);
    end Set_Collision_Mask;
 
    Get_Collision_Mask_Bind : Runtime.Method_Cache;
@@ -66,8 +67,8 @@ package body Godot.GridMap is
    function Get_Collision_Mask (Self : Godot.GridMap.GridMap) return Interfaces.Unsigned_32 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Collision_Mask_Bind, "GridMap", "get_collision_mask", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Collision_Mask_Bind, "GridMap", "get_collision_mask", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Collision_Mask;
 
@@ -81,7 +82,8 @@ package body Godot.GridMap is
       Value_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Value);
    begin
       Runtime.Call (Set_Collision_Mask_Value_Bind, "GridMap", "set_collision_mask_value", 300928843,
-         Godot.Handle (Self), [Layer_Number_Argument'Address, Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Number_Argument'Address, Value_Argument'Address],
+         System.Null_Address);
    end Set_Collision_Mask_Value;
 
    Get_Collision_Mask_Value_Bind : Runtime.Method_Cache;
@@ -91,7 +93,7 @@ package body Godot.GridMap is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Collision_Mask_Value_Bind, "GridMap", "get_collision_mask_value", 1116898809,
-         Godot.Handle (Self), [Layer_Number_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Number_Argument'Address], Result'Address);
       return Result /= 0;
    end Get_Collision_Mask_Value;
 
@@ -105,7 +107,8 @@ package body Godot.GridMap is
       Value_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Value);
    begin
       Runtime.Call (Set_Collision_Layer_Value_Bind, "GridMap", "set_collision_layer_value", 300928843,
-         Godot.Handle (Self), [Layer_Number_Argument'Address, Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Number_Argument'Address, Value_Argument'Address],
+         System.Null_Address);
    end Set_Collision_Layer_Value;
 
    Get_Collision_Layer_Value_Bind : Runtime.Method_Cache;
@@ -115,7 +118,7 @@ package body Godot.GridMap is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Collision_Layer_Value_Bind, "GridMap", "get_collision_layer_value", 1116898809,
-         Godot.Handle (Self), [Layer_Number_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Number_Argument'Address], Result'Address);
       return Result /= 0;
    end Get_Collision_Layer_Value;
 
@@ -124,8 +127,8 @@ package body Godot.GridMap is
    procedure Set_Collision_Priority (Self : Godot.GridMap.GridMap; Priority : Float) is
       Priority_Argument : aliased constant Long_Float := Long_Float (Priority);
    begin
-      Runtime.Call (Set_Collision_Priority_Bind, "GridMap", "set_collision_priority", 373806689, Godot.Handle (Self),
-         [Priority_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Collision_Priority_Bind, "GridMap", "set_collision_priority", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Priority_Argument'Address], System.Null_Address);
    end Set_Collision_Priority;
 
    Get_Collision_Priority_Bind : Runtime.Method_Cache;
@@ -133,8 +136,8 @@ package body Godot.GridMap is
    function Get_Collision_Priority (Self : Godot.GridMap.GridMap) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Collision_Priority_Bind, "GridMap", "get_collision_priority", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Collision_Priority_Bind, "GridMap", "get_collision_priority", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Collision_Priority;
 
@@ -147,7 +150,7 @@ package body Godot.GridMap is
         Godot.GridMap.DebugVisibilityMode'Enum_Rep (Visibility_Mode);
    begin
       Runtime.Call (Set_Collision_Visibility_Mode_Bind, "GridMap", "set_collision_visibility_mode", 4160694578,
-         Godot.Handle (Self), [Visibility_Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Visibility_Mode_Argument'Address], System.Null_Address);
    end Set_Collision_Visibility_Mode;
 
    Get_Collision_Visibility_Mode_Bind : Runtime.Method_Cache;
@@ -156,7 +159,7 @@ package body Godot.GridMap is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Collision_Visibility_Mode_Bind, "GridMap", "get_collision_visibility_mode", 3729798365,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.GridMap.DebugVisibilityMode'Enum_Val (Result);
    end Get_Collision_Visibility_Mode;
 
@@ -167,8 +170,8 @@ package body Godot.GridMap is
       Material : Godot.PhysicsMaterial.PhysicsMaterial'Class) is
       Material_Argument : aliased constant System.Address := Godot.Handle (Material);
    begin
-      Runtime.Call (Set_Physics_Material_Bind, "GridMap", "set_physics_material", 1784508650, Godot.Handle (Self),
-         [Material_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Physics_Material_Bind, "GridMap", "set_physics_material", 1784508650,
+         Runtime.Not_Null (Godot.Handle (Self)), [Material_Argument'Address], System.Null_Address);
    end Set_Physics_Material;
 
    Get_Physics_Material_Bind : Runtime.Method_Cache;
@@ -176,10 +179,10 @@ package body Godot.GridMap is
    function Get_Physics_Material (Self : Godot.GridMap.GridMap) return Godot.PhysicsMaterial.PhysicsMaterial'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Physics_Material_Bind, "GridMap", "get_physics_material", 2521850424, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Physics_Material_Bind, "GridMap", "get_physics_material", 2521850424,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.PhysicsMaterial.PhysicsMaterial'Class (Runtime.Wrap (Result,
-         Godot.PhysicsMaterial.PhysicsMaterial'Tag, Counted => True, Owned => True));
+         Godot.PhysicsMaterial.PhysicsMaterial'Tag, Owned => True));
    end Get_Physics_Material;
 
    Set_Bake_Navigation_Bind : Runtime.Method_Cache;
@@ -187,8 +190,8 @@ package body Godot.GridMap is
    procedure Set_Bake_Navigation (Self : Godot.GridMap.GridMap; Bake_Navigation : Boolean) is
       Bake_Navigation_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Bake_Navigation);
    begin
-      Runtime.Call (Set_Bake_Navigation_Bind, "GridMap", "set_bake_navigation", 2586408642, Godot.Handle (Self),
-         [Bake_Navigation_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Bake_Navigation_Bind, "GridMap", "set_bake_navigation", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bake_Navigation_Argument'Address], System.Null_Address);
    end Set_Bake_Navigation;
 
    Is_Baking_Navigation_Bind : Runtime.Method_Cache;
@@ -196,8 +199,8 @@ package body Godot.GridMap is
    function Is_Baking_Navigation (Self : Godot.GridMap.GridMap) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Baking_Navigation_Bind, "GridMap", "is_baking_navigation", 2240911060, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Baking_Navigation_Bind, "GridMap", "is_baking_navigation", 2240911060,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Baking_Navigation;
 
@@ -206,8 +209,8 @@ package body Godot.GridMap is
    procedure Set_Navigation_Map (Self : Godot.GridMap.GridMap; Navigation_Map : Godot.RID) is
       Navigation_Map_Argument : aliased constant Godot.RID := Navigation_Map;
    begin
-      Runtime.Call (Set_Navigation_Map_Bind, "GridMap", "set_navigation_map", 2722037293, Godot.Handle (Self),
-         [Navigation_Map_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Navigation_Map_Bind, "GridMap", "set_navigation_map", 2722037293,
+         Runtime.Not_Null (Godot.Handle (Self)), [Navigation_Map_Argument'Address], System.Null_Address);
    end Set_Navigation_Map;
 
    Get_Navigation_Map_Bind : Runtime.Method_Cache;
@@ -215,8 +218,8 @@ package body Godot.GridMap is
    function Get_Navigation_Map (Self : Godot.GridMap.GridMap) return Godot.RID is
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Get_Navigation_Map_Bind, "GridMap", "get_navigation_map", 2944877500, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Navigation_Map_Bind, "GridMap", "get_navigation_map", 2944877500,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Navigation_Map;
 
@@ -225,8 +228,8 @@ package body Godot.GridMap is
    procedure Set_Mesh_Library (Self : Godot.GridMap.GridMap; Mesh_Library : Godot.MeshLibrary.MeshLibrary'Class) is
       Mesh_Library_Argument : aliased constant System.Address := Godot.Handle (Mesh_Library);
    begin
-      Runtime.Call (Set_Mesh_Library_Bind, "GridMap", "set_mesh_library", 1488083439, Godot.Handle (Self),
-         [Mesh_Library_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Mesh_Library_Bind, "GridMap", "set_mesh_library", 1488083439,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mesh_Library_Argument'Address], System.Null_Address);
    end Set_Mesh_Library;
 
    Get_Mesh_Library_Bind : Runtime.Method_Cache;
@@ -234,10 +237,10 @@ package body Godot.GridMap is
    function Get_Mesh_Library (Self : Godot.GridMap.GridMap) return Godot.MeshLibrary.MeshLibrary'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Mesh_Library_Bind, "GridMap", "get_mesh_library", 3350993772, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Mesh_Library_Bind, "GridMap", "get_mesh_library", 3350993772,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.MeshLibrary.MeshLibrary'Class (Runtime.Wrap (Result, Godot.MeshLibrary.MeshLibrary'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end Get_Mesh_Library;
 
    Set_Cell_Size_Bind : Runtime.Method_Cache;
@@ -245,8 +248,8 @@ package body Godot.GridMap is
    procedure Set_Cell_Size (Self : Godot.GridMap.GridMap; Size : Godot.Vector3) is
       Size_Argument : aliased constant Godot.Vector3 := Size;
    begin
-      Runtime.Call (Set_Cell_Size_Bind, "GridMap", "set_cell_size", 3460891852, Godot.Handle (Self),
-         [Size_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Cell_Size_Bind, "GridMap", "set_cell_size", 3460891852,
+         Runtime.Not_Null (Godot.Handle (Self)), [Size_Argument'Address], System.Null_Address);
    end Set_Cell_Size;
 
    Get_Cell_Size_Bind : Runtime.Method_Cache;
@@ -254,8 +257,8 @@ package body Godot.GridMap is
    function Get_Cell_Size (Self : Godot.GridMap.GridMap) return Godot.Vector3 is
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Cell_Size_Bind, "GridMap", "get_cell_size", 3360562783, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Cell_Size_Bind, "GridMap", "get_cell_size", 3360562783,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Cell_Size;
 
@@ -264,8 +267,8 @@ package body Godot.GridMap is
    procedure Set_Cell_Scale (Self : Godot.GridMap.GridMap; Scale : Float) is
       Scale_Argument : aliased constant Long_Float := Long_Float (Scale);
    begin
-      Runtime.Call (Set_Cell_Scale_Bind, "GridMap", "set_cell_scale", 373806689, Godot.Handle (Self),
-         [Scale_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Cell_Scale_Bind, "GridMap", "set_cell_scale", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Scale_Argument'Address], System.Null_Address);
    end Set_Cell_Scale;
 
    Get_Cell_Scale_Bind : Runtime.Method_Cache;
@@ -273,8 +276,8 @@ package body Godot.GridMap is
    function Get_Cell_Scale (Self : Godot.GridMap.GridMap) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Cell_Scale_Bind, "GridMap", "get_cell_scale", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Cell_Scale_Bind, "GridMap", "get_cell_scale", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Cell_Scale;
 
@@ -283,8 +286,8 @@ package body Godot.GridMap is
    procedure Set_Octant_Size (Self : Godot.GridMap.GridMap; Size : Integer) is
       Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Size);
    begin
-      Runtime.Call (Set_Octant_Size_Bind, "GridMap", "set_octant_size", 1286410249, Godot.Handle (Self),
-         [Size_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Octant_Size_Bind, "GridMap", "set_octant_size", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Size_Argument'Address], System.Null_Address);
    end Set_Octant_Size;
 
    Get_Octant_Size_Bind : Runtime.Method_Cache;
@@ -292,8 +295,8 @@ package body Godot.GridMap is
    function Get_Octant_Size (Self : Godot.GridMap.GridMap) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Octant_Size_Bind, "GridMap", "get_octant_size", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Octant_Size_Bind, "GridMap", "get_octant_size", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Octant_Size;
 
@@ -308,8 +311,9 @@ package body Godot.GridMap is
       Item_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Item);
       Orientation_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Orientation);
    begin
-      Runtime.Call (Set_Cell_Item_Bind, "GridMap", "set_cell_item", 3449088946, Godot.Handle (Self),
-         [Position_Argument'Address, Item_Argument'Address, Orientation_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Cell_Item_Bind, "GridMap", "set_cell_item", 3449088946,
+         Runtime.Not_Null (Godot.Handle (Self)), [Position_Argument'Address, Item_Argument'Address,
+         Orientation_Argument'Address], System.Null_Address);
    end Set_Cell_Item;
 
    Get_Cell_Item_Bind : Runtime.Method_Cache;
@@ -318,8 +322,8 @@ package body Godot.GridMap is
       Position_Argument : aliased constant Godot.Vector3i := Position;
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Cell_Item_Bind, "GridMap", "get_cell_item", 3724960147, Godot.Handle (Self),
-         [Position_Argument'Address], Result'Address);
+      Runtime.Call (Get_Cell_Item_Bind, "GridMap", "get_cell_item", 3724960147,
+         Runtime.Not_Null (Godot.Handle (Self)), [Position_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Cell_Item;
 
@@ -330,7 +334,7 @@ package body Godot.GridMap is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Cell_Item_Orientation_Bind, "GridMap", "get_cell_item_orientation", 3724960147,
-         Godot.Handle (Self), [Position_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Position_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Cell_Item_Orientation;
 
@@ -340,8 +344,8 @@ package body Godot.GridMap is
       Position_Argument : aliased constant Godot.Vector3i := Position;
       Result : aliased Godot.Basis;
    begin
-      Runtime.Call (Get_Cell_Item_Basis_Bind, "GridMap", "get_cell_item_basis", 3493604918, Godot.Handle (Self),
-         [Position_Argument'Address], Result'Address);
+      Runtime.Call (Get_Cell_Item_Basis_Bind, "GridMap", "get_cell_item_basis", 3493604918,
+         Runtime.Not_Null (Godot.Handle (Self)), [Position_Argument'Address], Result'Address);
       return Result;
    end Get_Cell_Item_Basis;
 
@@ -352,7 +356,7 @@ package body Godot.GridMap is
       Result : aliased Godot.Basis;
    begin
       Runtime.Call (Get_Basis_With_Orthogonal_Index_Bind, "GridMap", "get_basis_with_orthogonal_index", 2816196998,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result;
    end Get_Basis_With_Orthogonal_Index;
 
@@ -363,7 +367,7 @@ package body Godot.GridMap is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Orthogonal_Index_From_Basis_Bind, "GridMap", "get_orthogonal_index_from_basis", 4210359952,
-         Godot.Handle (Self), [Basis_Value_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Basis_Value_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Orthogonal_Index_From_Basis;
 
@@ -373,7 +377,7 @@ package body Godot.GridMap is
       Local_Position_Argument : aliased constant Godot.Vector3 := Local_Position;
       Result : aliased Godot.Vector3i;
    begin
-      Runtime.Call (Local_To_Map_Bind, "GridMap", "local_to_map", 1257687843, Godot.Handle (Self),
+      Runtime.Call (Local_To_Map_Bind, "GridMap", "local_to_map", 1257687843, Runtime.Not_Null (Godot.Handle (Self)),
          [Local_Position_Argument'Address], Result'Address);
       return Result;
    end Local_To_Map;
@@ -384,7 +388,7 @@ package body Godot.GridMap is
       Map_Position_Argument : aliased constant Godot.Vector3i := Map_Position;
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Map_To_Local_Bind, "GridMap", "map_to_local", 1088329196, Godot.Handle (Self),
+      Runtime.Call (Map_To_Local_Bind, "GridMap", "map_to_local", 1088329196, Runtime.Not_Null (Godot.Handle (Self)),
          [Map_Position_Argument'Address], Result'Address);
       return Result;
    end Map_To_Local;
@@ -394,8 +398,8 @@ package body Godot.GridMap is
    procedure Resource_Changed (Self : Godot.GridMap.GridMap; Resource_Value : Godot.Resource.Resource'Class) is
       Resource_Value_Argument : aliased constant System.Address := Godot.Handle (Resource_Value);
    begin
-      Runtime.Call (Resource_Changed_Bind, "GridMap", "resource_changed", 968641751, Godot.Handle (Self),
-         [Resource_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Resource_Changed_Bind, "GridMap", "resource_changed", 968641751,
+         Runtime.Not_Null (Godot.Handle (Self)), [Resource_Value_Argument'Address], System.Null_Address);
    end Resource_Changed;
 
    Set_Center_X_Bind : Runtime.Method_Cache;
@@ -403,7 +407,7 @@ package body Godot.GridMap is
    procedure Set_Center_X (Self : Godot.GridMap.GridMap; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Center_X_Bind, "GridMap", "set_center_x", 2586408642, Godot.Handle (Self),
+      Runtime.Call (Set_Center_X_Bind, "GridMap", "set_center_x", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
          [Enable_Argument'Address], System.Null_Address);
    end Set_Center_X;
 
@@ -412,8 +416,8 @@ package body Godot.GridMap is
    function Get_Center_X (Self : Godot.GridMap.GridMap) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Center_X_Bind, "GridMap", "get_center_x", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Center_X_Bind, "GridMap", "get_center_x", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Center_X;
 
@@ -422,7 +426,7 @@ package body Godot.GridMap is
    procedure Set_Center_Y (Self : Godot.GridMap.GridMap; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Center_Y_Bind, "GridMap", "set_center_y", 2586408642, Godot.Handle (Self),
+      Runtime.Call (Set_Center_Y_Bind, "GridMap", "set_center_y", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
          [Enable_Argument'Address], System.Null_Address);
    end Set_Center_Y;
 
@@ -431,8 +435,8 @@ package body Godot.GridMap is
    function Get_Center_Y (Self : Godot.GridMap.GridMap) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Center_Y_Bind, "GridMap", "get_center_y", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Center_Y_Bind, "GridMap", "get_center_y", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Center_Y;
 
@@ -441,7 +445,7 @@ package body Godot.GridMap is
    procedure Set_Center_Z (Self : Godot.GridMap.GridMap; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Center_Z_Bind, "GridMap", "set_center_z", 2586408642, Godot.Handle (Self),
+      Runtime.Call (Set_Center_Z_Bind, "GridMap", "set_center_z", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
          [Enable_Argument'Address], System.Null_Address);
    end Set_Center_Z;
 
@@ -450,8 +454,8 @@ package body Godot.GridMap is
    function Get_Center_Z (Self : Godot.GridMap.GridMap) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Center_Z_Bind, "GridMap", "get_center_z", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Center_Z_Bind, "GridMap", "get_center_z", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Center_Z;
 
@@ -459,8 +463,8 @@ package body Godot.GridMap is
 
    procedure Clear (Self : Godot.GridMap.GridMap) is
    begin
-      Runtime.Call (Clear_Bind, "GridMap", "clear", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Clear_Bind, "GridMap", "clear", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear;
 
    Get_Used_Cells_Bind : Runtime.Method_Cache;
@@ -468,8 +472,8 @@ package body Godot.GridMap is
    function Get_Used_Cells (Self : Godot.GridMap.GridMap) return Godot.GArray is
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Used_Cells_Bind, "GridMap", "get_used_cells", 3995934104, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Used_Cells_Bind, "GridMap", "get_used_cells", 3995934104,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Used_Cells;
 
@@ -479,8 +483,8 @@ package body Godot.GridMap is
       Item_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Item);
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Used_Cells_By_Item_Bind, "GridMap", "get_used_cells_by_item", 663333327, Godot.Handle (Self),
-         [Item_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Used_Cells_By_Item_Bind, "GridMap", "get_used_cells_by_item", 663333327,
+         Runtime.Not_Null (Godot.Handle (Self)), [Item_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Used_Cells_By_Item;
 
@@ -489,8 +493,8 @@ package body Godot.GridMap is
    function Get_Used_Octants (Self : Godot.GridMap.GridMap) return Godot.GArray is
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Used_Octants_Bind, "GridMap", "get_used_octants", 3995934104, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Used_Octants_Bind, "GridMap", "get_used_octants", 3995934104,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Used_Octants;
 
@@ -501,7 +505,7 @@ package body Godot.GridMap is
       Result : aliased Godot.GArray;
    begin
       Runtime.Call (Get_Used_Octants_By_Item_Bind, "GridMap", "get_used_octants_by_item", 663333327,
-         Godot.Handle (Self), [Item_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Item_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Used_Octants_By_Item;
 
@@ -514,7 +518,7 @@ package body Godot.GridMap is
       Result : aliased Godot.GArray;
    begin
       Runtime.Call (Get_Used_Cells_In_Octant_Bind, "GridMap", "get_used_cells_in_octant", 2658725580,
-         Godot.Handle (Self), [Octant_Coords_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Octant_Coords_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Used_Cells_In_Octant;
 
@@ -529,7 +533,8 @@ package body Godot.GridMap is
       Result : aliased Godot.GArray;
    begin
       Runtime.Call (Get_Used_Cells_In_Octant_By_Item_Bind, "GridMap", "get_used_cells_in_octant_by_item", 2384667821,
-         Godot.Handle (Self), [Octant_Coords_Argument'Address, Item_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Octant_Coords_Argument'Address, Item_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Get_Used_Cells_In_Octant_By_Item;
 
@@ -539,8 +544,8 @@ package body Godot.GridMap is
       Bounds_Argument : aliased constant Godot.AABB := Bounds;
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Octants_In_Bounds_Bind, "GridMap", "get_octants_in_bounds", 2489849902, Godot.Handle (Self),
-         [Bounds_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Octants_In_Bounds_Bind, "GridMap", "get_octants_in_bounds", 2489849902,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bounds_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Octants_In_Bounds;
 
@@ -551,7 +556,7 @@ package body Godot.GridMap is
       Result : aliased Godot.GArray;
    begin
       Runtime.Call (Get_Used_Octants_In_Bounds_Bind, "GridMap", "get_used_octants_in_bounds", 2489849902,
-         Godot.Handle (Self), [Bounds_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Bounds_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Used_Octants_In_Bounds;
 
@@ -564,7 +569,7 @@ package body Godot.GridMap is
       Result : aliased Godot.Vector3i;
    begin
       Runtime.Call (Get_Octant_Coords_From_Cell_Coords_Bind, "GridMap", "get_octant_coords_from_cell_coords",
-         2075501597, Godot.Handle (Self), [Cell_Coords_Argument'Address], Result'Address);
+         2075501597, Runtime.Not_Null (Godot.Handle (Self)), [Cell_Coords_Argument'Address], Result'Address);
       return Result;
    end Get_Octant_Coords_From_Cell_Coords;
 
@@ -573,8 +578,8 @@ package body Godot.GridMap is
    function Get_Meshes (Self : Godot.GridMap.GridMap) return Godot.GArray is
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Meshes_Bind, "GridMap", "get_meshes", 3995934104, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Meshes_Bind, "GridMap", "get_meshes", 3995934104, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Meshes;
 
@@ -583,8 +588,8 @@ package body Godot.GridMap is
    function Get_Bake_Meshes (Self : Godot.GridMap.GridMap) return Godot.GArray is
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Bake_Meshes_Bind, "GridMap", "get_bake_meshes", 2915620761, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Bake_Meshes_Bind, "GridMap", "get_bake_meshes", 2915620761,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Bake_Meshes;
 
@@ -594,8 +599,8 @@ package body Godot.GridMap is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Get_Bake_Mesh_Instance_Bind, "GridMap", "get_bake_mesh_instance", 937000113, Godot.Handle (Self),
-         [Idx_Argument'Address], Result'Address);
+      Runtime.Call (Get_Bake_Mesh_Instance_Bind, "GridMap", "get_bake_mesh_instance", 937000113,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result'Address);
       return Result;
    end Get_Bake_Mesh_Instance;
 
@@ -603,8 +608,8 @@ package body Godot.GridMap is
 
    procedure Clear_Baked_Meshes (Self : Godot.GridMap.GridMap) is
    begin
-      Runtime.Call (Clear_Baked_Meshes_Bind, "GridMap", "clear_baked_meshes", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Clear_Baked_Meshes_Bind, "GridMap", "clear_baked_meshes", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear_Baked_Meshes;
 
    Make_Baked_Meshes_Bind : Runtime.Method_Cache;
@@ -616,8 +621,9 @@ package body Godot.GridMap is
       Gen_Lightmap_Uv_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Gen_Lightmap_Uv);
       Lightmap_Uv_Texel_Size_Argument : aliased constant Long_Float := Long_Float (Lightmap_Uv_Texel_Size);
    begin
-      Runtime.Call (Make_Baked_Meshes_Bind, "GridMap", "make_baked_meshes", 3609286057, Godot.Handle (Self),
-         [Gen_Lightmap_Uv_Argument'Address, Lightmap_Uv_Texel_Size_Argument'Address], System.Null_Address);
+      Runtime.Call (Make_Baked_Meshes_Bind, "GridMap", "make_baked_meshes", 3609286057,
+         Runtime.Not_Null (Godot.Handle (Self)), [Gen_Lightmap_Uv_Argument'Address,
+         Lightmap_Uv_Texel_Size_Argument'Address], System.Null_Address);
    end Make_Baked_Meshes;
 
    Set_Debug_Show_Octants_Bind : Runtime.Method_Cache;
@@ -625,8 +631,8 @@ package body Godot.GridMap is
    procedure Set_Debug_Show_Octants (Self : Godot.GridMap.GridMap; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Debug_Show_Octants_Bind, "GridMap", "set_debug_show_octants", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Debug_Show_Octants_Bind, "GridMap", "set_debug_show_octants", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Debug_Show_Octants;
 
    Get_Debug_Show_Octants_Bind : Runtime.Method_Cache;
@@ -634,8 +640,8 @@ package body Godot.GridMap is
    function Get_Debug_Show_Octants (Self : Godot.GridMap.GridMap) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Debug_Show_Octants_Bind, "GridMap", "get_debug_show_octants", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Debug_Show_Octants_Bind, "GridMap", "get_debug_show_octants", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Debug_Show_Octants;
 
@@ -644,8 +650,8 @@ package body Godot.GridMap is
    procedure Set_Debug_Octant_Color (Self : Godot.GridMap.GridMap; Color_Value : Godot.Color) is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
-      Runtime.Call (Set_Debug_Octant_Color_Bind, "GridMap", "set_debug_octant_color", 2920490490, Godot.Handle (Self),
-         [Color_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Debug_Octant_Color_Bind, "GridMap", "set_debug_octant_color", 2920490490,
+         Runtime.Not_Null (Godot.Handle (Self)), [Color_Value_Argument'Address], System.Null_Address);
    end Set_Debug_Octant_Color;
 
    Get_Debug_Octant_Color_Bind : Runtime.Method_Cache;
@@ -653,8 +659,8 @@ package body Godot.GridMap is
    function Get_Debug_Octant_Color (Self : Godot.GridMap.GridMap) return Godot.Color is
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Debug_Octant_Color_Bind, "GridMap", "get_debug_octant_color", 3444240500, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Debug_Octant_Color_Bind, "GridMap", "get_debug_octant_color", 3444240500,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Debug_Octant_Color;
 
@@ -671,6 +677,15 @@ package body Godot.GridMap is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -806,8 +821,167 @@ package body Godot.GridMap is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -816,7 +990,7 @@ package body Godot.GridMap is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("GridMap", Godot.GridMap.GridMap'Tag, Make'Access);
+      Runtime.Register_Class ("GridMap", Godot.GridMap.GridMap'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

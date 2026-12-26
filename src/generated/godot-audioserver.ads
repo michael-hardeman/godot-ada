@@ -3,6 +3,7 @@
 
 with Godot.Global_Scope;
 with Godot.Object;
+with Godot.Signals;
 limited with Godot.AudioBusLayout;
 limited with Godot.AudioEffect;
 limited with Godot.AudioEffectInstance;
@@ -197,6 +198,9 @@ package Godot.AudioServer is
      (Self   : Godot.AudioServer.AudioServer;
       Active : Boolean) return Godot.Global_Scope.Error;
 
+   --  Set_Input_Device_Active, raising Godot_Error unless the result is OK.
+   procedure Set_Input_Device_Active (Self : Godot.AudioServer.AudioServer; Active : Boolean);
+
    function Get_Input_Frames_Available (Self : Godot.AudioServer.AudioServer) return Integer;
 
    function Get_Input_Buffer_Length_Frames (Self : Godot.AudioServer.AudioServer) return Integer;
@@ -220,19 +224,142 @@ package Godot.AudioServer is
      (Self   : Godot.AudioServer.AudioServer;
       Stream : Godot.AudioStream.AudioStream'Class);
 
+   --  The methods above, called on the Singleton.
+   procedure Set_Bus_Count (Amount : Integer);
+   function Get_Bus_Count return Integer;
+   procedure Remove_Bus (Index : Integer);
+   procedure Add_Bus (At_Position : Integer := -1);
+   procedure Move_Bus (Index : Integer; To_Index : Integer);
+   procedure Set_Bus_Name (Bus_Idx : Integer; Name : Godot.GString);
+   function Get_Bus_Name (Bus_Idx : Integer) return Godot.GString;
+   function Get_Bus_Index (Bus_Name : Godot.StringName) return Integer;
+   function Get_Bus_Channels (Bus_Idx : Integer) return Integer;
+   procedure Set_Bus_Volume_Db (Bus_Idx : Integer; Volume_Db : Float);
+   function Get_Bus_Volume_Db (Bus_Idx : Integer) return Float;
+   procedure Set_Bus_Volume_Linear (Bus_Idx : Integer; Volume_Linear : Float);
+   function Get_Bus_Volume_Linear (Bus_Idx : Integer) return Float;
+   procedure Set_Bus_Send (Bus_Idx : Integer; Send : Godot.StringName);
+   function Get_Bus_Send (Bus_Idx : Integer) return Godot.StringName;
+   procedure Set_Bus_Solo (Bus_Idx : Integer; Enable : Boolean);
+   function Is_Bus_Solo (Bus_Idx : Integer) return Boolean;
+   procedure Set_Bus_Mute (Bus_Idx : Integer; Enable : Boolean);
+   function Is_Bus_Mute (Bus_Idx : Integer) return Boolean;
+   procedure Set_Bus_Bypass_Effects (Bus_Idx : Integer; Enable : Boolean);
+   function Is_Bus_Bypassing_Effects (Bus_Idx : Integer) return Boolean;
+   procedure Add_Bus_Effect
+     (Bus_Idx     : Integer;
+      Effect      : Godot.AudioEffect.AudioEffect'Class;
+      At_Position : Integer := -1);
+   procedure Remove_Bus_Effect (Bus_Idx : Integer; Effect_Idx : Integer);
+   function Get_Bus_Effect_Count (Bus_Idx : Integer) return Integer;
+   function Get_Bus_Effect (Bus_Idx : Integer; Effect_Idx : Integer) return Godot.AudioEffect.AudioEffect'Class;
+   function Get_Bus_Effect_Instance
+     (Bus_Idx    : Integer;
+      Effect_Idx : Integer;
+      Channel    : Integer := 0) return Godot.AudioEffectInstance.AudioEffectInstance'Class;
+   procedure Swap_Bus_Effects
+     (Bus_Idx       : Integer;
+      Effect_Idx    : Integer;
+      By_Effect_Idx : Integer);
+   procedure Set_Bus_Effect_Enabled
+     (Bus_Idx    : Integer;
+      Effect_Idx : Integer;
+      Enabled    : Boolean);
+   function Is_Bus_Effect_Enabled (Bus_Idx : Integer; Effect_Idx : Integer) return Boolean;
+   function Get_Bus_Peak_Volume_Left_Db (Bus_Idx : Integer; Channel : Integer) return Float;
+   function Get_Bus_Peak_Volume_Right_Db (Bus_Idx : Integer; Channel : Integer) return Float;
+   procedure Set_Playback_Speed_Scale (Scale : Float);
+   function Get_Playback_Speed_Scale return Float;
+   procedure Lock;
+   procedure Unlock;
+   function Get_Speaker_Mode return Godot.AudioServer.SpeakerMode;
+   function Get_Mix_Rate return Float;
+   function Get_Input_Mix_Rate return Float;
+   function Get_Driver_Name return Godot.GString;
+   function Get_Output_Device_List return Godot.PackedStringArray;
+   function Get_Output_Device return Godot.GString;
+   procedure Set_Output_Device (Name : Godot.GString);
+   function Get_Time_To_Next_Mix return Long_Float;
+   function Get_Time_Since_Last_Mix return Long_Float;
+   function Get_Output_Latency return Long_Float;
+   function Get_Input_Device_List return Godot.PackedStringArray;
+   function Get_Input_Device return Godot.GString;
+   procedure Set_Input_Device (Name : Godot.GString);
+   function Set_Input_Device_Active (Active : Boolean) return Godot.Global_Scope.Error;
+   procedure Set_Input_Device_Active (Active : Boolean);
+   function Get_Input_Frames_Available return Integer;
+   function Get_Input_Buffer_Length_Frames return Integer;
+   function Get_Input_Frames (Frames : Integer) return Godot.PackedVector2Array;
+   procedure Set_Bus_Layout (Bus_Layout : Godot.AudioBusLayout.AudioBusLayout'Class);
+   function Generate_Bus_Layout return Godot.AudioBusLayout.AudioBusLayout'Class;
+   procedure Set_Enable_Tagging_Used_Audio_Streams (Enable : Boolean);
+   function Is_Stream_Registered_As_Sample (Stream : Godot.AudioStream.AudioStream'Class) return Boolean;
+   procedure Register_Stream_As_Sample (Stream : Godot.AudioStream.AudioStream'Class);
+
    --  Make Extended, an Ada type derived from AudioServer, a new Godot class named Name. Give the procedures
    --  that override Godot's virtual methods (Ready => My_Ready'Access...); leave out the others. Instantiate at
-   --  library level, and call Register when your library initializes at the Scene level.
+   --  library level, and call Register when your library initializes at the Scene level (on the main thread).
    --  Runs_In_Editor: run the class's code in the editor too, as GDScript's @tool does.
    generic
       type Extended is new Godot.AudioServer.AudioServer with private;
       Name : Standard.String;
       Runs_In_Editor : Boolean := False;
+      --  Every notification the object receives, as _notification in GDScript: What is one of the
+      --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
+      Notification : access procedure (Self : in out Extended; What : Integer) := null;
    package Extension is
 
       procedure Register;
 
-      --  The Ada object of Item, or null if Item is not an instance of this class.
+      --  Add a signal to the class, as the signal keyword in GDScript. Call after Register.
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS);
+
+      type Method is access procedure (Self : in out Extended; Arguments : Godot.Variant_Array);
+
+      --  A Callable running Call on Self, for Connect and anything else taking a Callable. It is tied to
+      --  Self: when Self's engine object is freed, Godot disconnects it from every signal.
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable;
+
+      --  Add Call as the method Method_Name of the class, for GDScript, Object.Call, signals connected in the
+      --  editor and AnimationPlayer method tracks. Arguments name and type its arguments (TYPE_NIL: any
+      --  Variant); Godot refuses a call with another number of arguments, or with one it cannot convert to
+      --  the declared type. Call after Register.
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS);
+
+      type Function_Method is access procedure
+        (Self : in out Extended; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      --  The same for a method giving a value of type Result (TYPE_NIL: any Variant), which Call sets.
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL);
+
+      type Getter is access function (Self : Extended) return Godot.Variant;
+      type Setter is access procedure (Self : in out Extended; Value : Godot.Variant);
+
+      --  Add the property Property of type Kind, read by Get and written by Set (null: read-only), as
+      --  @export does in GDScript. It is registered with the methods get_<Property> and set_<Property>. The
+      --  inspector shows it and scenes save it, as Usage says; Hint and Hint_String refine how the editor
+      --  edits it (PROPERTY_HINT_RANGE with "0,100,1" for @export_range (0, 100, 1)). Call after Register.
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT);
+
+      --  The Ada object of Item, or null if Item is not an instance of this class. It lives as long as the
+      --  engine object: use it only while a wrapper such as Item keeps that alive, and not once another
+      --  thread may have freed the object.
       function Get (Item : Godot.Wrapper'Class) return access Extended;
 
    end Extension;

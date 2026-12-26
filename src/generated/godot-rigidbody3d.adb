@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Camera3D;
 with Godot.InputEvent;
 with Godot.PhysicsDirectBodyState3D;
@@ -33,7 +34,7 @@ package body Godot.RigidBody3D is
 
    function Create return RigidBody3D'Class is
    begin
-      return RigidBody3D'Class (Runtime.Construct_Object ("RigidBody3D", RigidBody3D'Tag, Counted => False));
+      return RigidBody3D'Class (Runtime.Construct_Object ("RigidBody3D", RigidBody3D'Tag));
    end Create;
 
    Set_Mass_Bind : Runtime.Method_Cache;
@@ -41,8 +42,8 @@ package body Godot.RigidBody3D is
    procedure Set_Mass (Self : Godot.RigidBody3D.RigidBody3D; Mass : Float) is
       Mass_Argument : aliased constant Long_Float := Long_Float (Mass);
    begin
-      Runtime.Call (Set_Mass_Bind, "RigidBody3D", "set_mass", 373806689, Godot.Handle (Self), [Mass_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Mass_Bind, "RigidBody3D", "set_mass", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
+         [Mass_Argument'Address], System.Null_Address);
    end Set_Mass;
 
    Get_Mass_Bind : Runtime.Method_Cache;
@@ -50,8 +51,8 @@ package body Godot.RigidBody3D is
    function Get_Mass (Self : Godot.RigidBody3D.RigidBody3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Mass_Bind, "RigidBody3D", "get_mass", 1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Mass_Bind, "RigidBody3D", "get_mass", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Mass;
 
@@ -60,8 +61,8 @@ package body Godot.RigidBody3D is
    procedure Set_Inertia (Self : Godot.RigidBody3D.RigidBody3D; Inertia : Godot.Vector3) is
       Inertia_Argument : aliased constant Godot.Vector3 := Inertia;
    begin
-      Runtime.Call (Set_Inertia_Bind, "RigidBody3D", "set_inertia", 3460891852, Godot.Handle (Self),
-         [Inertia_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Inertia_Bind, "RigidBody3D", "set_inertia", 3460891852,
+         Runtime.Not_Null (Godot.Handle (Self)), [Inertia_Argument'Address], System.Null_Address);
    end Set_Inertia;
 
    Get_Inertia_Bind : Runtime.Method_Cache;
@@ -69,8 +70,8 @@ package body Godot.RigidBody3D is
    function Get_Inertia (Self : Godot.RigidBody3D.RigidBody3D) return Godot.Vector3 is
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Inertia_Bind, "RigidBody3D", "get_inertia", 3360562783, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Inertia_Bind, "RigidBody3D", "get_inertia", 3360562783,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Inertia;
 
@@ -82,7 +83,7 @@ package body Godot.RigidBody3D is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.RigidBody3D.CenterOfMassMode'Enum_Rep (Mode);
    begin
       Runtime.Call (Set_Center_Of_Mass_Mode_Bind, "RigidBody3D", "set_center_of_mass_mode", 3625866032,
-         Godot.Handle (Self), [Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Center_Of_Mass_Mode;
 
    Get_Center_Of_Mass_Mode_Bind : Runtime.Method_Cache;
@@ -91,7 +92,7 @@ package body Godot.RigidBody3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Center_Of_Mass_Mode_Bind, "RigidBody3D", "get_center_of_mass_mode", 237405040,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.RigidBody3D.CenterOfMassMode'Enum_Val (Result);
    end Get_Center_Of_Mass_Mode;
 
@@ -100,8 +101,8 @@ package body Godot.RigidBody3D is
    procedure Set_Center_Of_Mass (Self : Godot.RigidBody3D.RigidBody3D; Center_Of_Mass : Godot.Vector3) is
       Center_Of_Mass_Argument : aliased constant Godot.Vector3 := Center_Of_Mass;
    begin
-      Runtime.Call (Set_Center_Of_Mass_Bind, "RigidBody3D", "set_center_of_mass", 3460891852, Godot.Handle (Self),
-         [Center_Of_Mass_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Center_Of_Mass_Bind, "RigidBody3D", "set_center_of_mass", 3460891852,
+         Runtime.Not_Null (Godot.Handle (Self)), [Center_Of_Mass_Argument'Address], System.Null_Address);
    end Set_Center_Of_Mass;
 
    Get_Center_Of_Mass_Bind : Runtime.Method_Cache;
@@ -109,8 +110,8 @@ package body Godot.RigidBody3D is
    function Get_Center_Of_Mass (Self : Godot.RigidBody3D.RigidBody3D) return Godot.Vector3 is
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Center_Of_Mass_Bind, "RigidBody3D", "get_center_of_mass", 3360562783, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Center_Of_Mass_Bind, "RigidBody3D", "get_center_of_mass", 3360562783,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Center_Of_Mass;
 
@@ -122,7 +123,7 @@ package body Godot.RigidBody3D is
       Physics_Material_Override_Argument : aliased constant System.Address := Godot.Handle (Physics_Material_Override);
    begin
       Runtime.Call (Set_Physics_Material_Override_Bind, "RigidBody3D", "set_physics_material_override", 1784508650,
-         Godot.Handle (Self), [Physics_Material_Override_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Physics_Material_Override_Argument'Address], System.Null_Address);
    end Set_Physics_Material_Override;
 
    Get_Physics_Material_Override_Bind : Runtime.Method_Cache;
@@ -132,9 +133,9 @@ package body Godot.RigidBody3D is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Physics_Material_Override_Bind, "RigidBody3D", "get_physics_material_override", 2521850424,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.PhysicsMaterial.PhysicsMaterial'Class (Runtime.Wrap (Result,
-         Godot.PhysicsMaterial.PhysicsMaterial'Tag, Counted => True, Owned => True));
+         Godot.PhysicsMaterial.PhysicsMaterial'Tag, Owned => True));
    end Get_Physics_Material_Override;
 
    Set_Linear_Velocity_Bind : Runtime.Method_Cache;
@@ -142,8 +143,8 @@ package body Godot.RigidBody3D is
    procedure Set_Linear_Velocity (Self : Godot.RigidBody3D.RigidBody3D; Linear_Velocity : Godot.Vector3) is
       Linear_Velocity_Argument : aliased constant Godot.Vector3 := Linear_Velocity;
    begin
-      Runtime.Call (Set_Linear_Velocity_Bind, "RigidBody3D", "set_linear_velocity", 3460891852, Godot.Handle (Self),
-         [Linear_Velocity_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Linear_Velocity_Bind, "RigidBody3D", "set_linear_velocity", 3460891852,
+         Runtime.Not_Null (Godot.Handle (Self)), [Linear_Velocity_Argument'Address], System.Null_Address);
    end Set_Linear_Velocity;
 
    Get_Linear_Velocity_Bind : Runtime.Method_Cache;
@@ -151,8 +152,8 @@ package body Godot.RigidBody3D is
    function Get_Linear_Velocity (Self : Godot.RigidBody3D.RigidBody3D) return Godot.Vector3 is
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Linear_Velocity_Bind, "RigidBody3D", "get_linear_velocity", 3360562783, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Linear_Velocity_Bind, "RigidBody3D", "get_linear_velocity", 3360562783,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Linear_Velocity;
 
@@ -161,8 +162,8 @@ package body Godot.RigidBody3D is
    procedure Set_Angular_Velocity (Self : Godot.RigidBody3D.RigidBody3D; Angular_Velocity : Godot.Vector3) is
       Angular_Velocity_Argument : aliased constant Godot.Vector3 := Angular_Velocity;
    begin
-      Runtime.Call (Set_Angular_Velocity_Bind, "RigidBody3D", "set_angular_velocity", 3460891852, Godot.Handle (Self),
-         [Angular_Velocity_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Angular_Velocity_Bind, "RigidBody3D", "set_angular_velocity", 3460891852,
+         Runtime.Not_Null (Godot.Handle (Self)), [Angular_Velocity_Argument'Address], System.Null_Address);
    end Set_Angular_Velocity;
 
    Get_Angular_Velocity_Bind : Runtime.Method_Cache;
@@ -170,8 +171,8 @@ package body Godot.RigidBody3D is
    function Get_Angular_Velocity (Self : Godot.RigidBody3D.RigidBody3D) return Godot.Vector3 is
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Angular_Velocity_Bind, "RigidBody3D", "get_angular_velocity", 3360562783, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Angular_Velocity_Bind, "RigidBody3D", "get_angular_velocity", 3360562783,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Angular_Velocity;
 
@@ -181,7 +182,7 @@ package body Godot.RigidBody3D is
       Result : aliased Godot.Basis;
    begin
       Runtime.Call (Get_Inverse_Inertia_Tensor_Bind, "RigidBody3D", "get_inverse_inertia_tensor", 2716978435,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Inverse_Inertia_Tensor;
 
@@ -190,8 +191,8 @@ package body Godot.RigidBody3D is
    procedure Set_Gravity_Scale (Self : Godot.RigidBody3D.RigidBody3D; Gravity_Scale : Float) is
       Gravity_Scale_Argument : aliased constant Long_Float := Long_Float (Gravity_Scale);
    begin
-      Runtime.Call (Set_Gravity_Scale_Bind, "RigidBody3D", "set_gravity_scale", 373806689, Godot.Handle (Self),
-         [Gravity_Scale_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Gravity_Scale_Bind, "RigidBody3D", "set_gravity_scale", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Gravity_Scale_Argument'Address], System.Null_Address);
    end Set_Gravity_Scale;
 
    Get_Gravity_Scale_Bind : Runtime.Method_Cache;
@@ -199,8 +200,8 @@ package body Godot.RigidBody3D is
    function Get_Gravity_Scale (Self : Godot.RigidBody3D.RigidBody3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Gravity_Scale_Bind, "RigidBody3D", "get_gravity_scale", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Gravity_Scale_Bind, "RigidBody3D", "get_gravity_scale", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Gravity_Scale;
 
@@ -212,8 +213,8 @@ package body Godot.RigidBody3D is
       Linear_Damp_Mode_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.RigidBody3D.DampMode'Enum_Rep (Linear_Damp_Mode);
    begin
-      Runtime.Call (Set_Linear_Damp_Mode_Bind, "RigidBody3D", "set_linear_damp_mode", 1802035050, Godot.Handle (Self),
-         [Linear_Damp_Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Linear_Damp_Mode_Bind, "RigidBody3D", "set_linear_damp_mode", 1802035050,
+         Runtime.Not_Null (Godot.Handle (Self)), [Linear_Damp_Mode_Argument'Address], System.Null_Address);
    end Set_Linear_Damp_Mode;
 
    Get_Linear_Damp_Mode_Bind : Runtime.Method_Cache;
@@ -221,8 +222,8 @@ package body Godot.RigidBody3D is
    function Get_Linear_Damp_Mode (Self : Godot.RigidBody3D.RigidBody3D) return Godot.RigidBody3D.DampMode is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Linear_Damp_Mode_Bind, "RigidBody3D", "get_linear_damp_mode", 1366206940, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Linear_Damp_Mode_Bind, "RigidBody3D", "get_linear_damp_mode", 1366206940,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.RigidBody3D.DampMode'Enum_Val (Result);
    end Get_Linear_Damp_Mode;
 
@@ -235,7 +236,7 @@ package body Godot.RigidBody3D is
         Godot.RigidBody3D.DampMode'Enum_Rep (Angular_Damp_Mode);
    begin
       Runtime.Call (Set_Angular_Damp_Mode_Bind, "RigidBody3D", "set_angular_damp_mode", 1802035050,
-         Godot.Handle (Self), [Angular_Damp_Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Angular_Damp_Mode_Argument'Address], System.Null_Address);
    end Set_Angular_Damp_Mode;
 
    Get_Angular_Damp_Mode_Bind : Runtime.Method_Cache;
@@ -244,7 +245,7 @@ package body Godot.RigidBody3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Angular_Damp_Mode_Bind, "RigidBody3D", "get_angular_damp_mode", 1366206940,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.RigidBody3D.DampMode'Enum_Val (Result);
    end Get_Angular_Damp_Mode;
 
@@ -253,8 +254,8 @@ package body Godot.RigidBody3D is
    procedure Set_Linear_Damp (Self : Godot.RigidBody3D.RigidBody3D; Linear_Damp : Float) is
       Linear_Damp_Argument : aliased constant Long_Float := Long_Float (Linear_Damp);
    begin
-      Runtime.Call (Set_Linear_Damp_Bind, "RigidBody3D", "set_linear_damp", 373806689, Godot.Handle (Self),
-         [Linear_Damp_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Linear_Damp_Bind, "RigidBody3D", "set_linear_damp", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Linear_Damp_Argument'Address], System.Null_Address);
    end Set_Linear_Damp;
 
    Get_Linear_Damp_Bind : Runtime.Method_Cache;
@@ -262,8 +263,8 @@ package body Godot.RigidBody3D is
    function Get_Linear_Damp (Self : Godot.RigidBody3D.RigidBody3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Linear_Damp_Bind, "RigidBody3D", "get_linear_damp", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Linear_Damp_Bind, "RigidBody3D", "get_linear_damp", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Linear_Damp;
 
@@ -272,8 +273,8 @@ package body Godot.RigidBody3D is
    procedure Set_Angular_Damp (Self : Godot.RigidBody3D.RigidBody3D; Angular_Damp : Float) is
       Angular_Damp_Argument : aliased constant Long_Float := Long_Float (Angular_Damp);
    begin
-      Runtime.Call (Set_Angular_Damp_Bind, "RigidBody3D", "set_angular_damp", 373806689, Godot.Handle (Self),
-         [Angular_Damp_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Angular_Damp_Bind, "RigidBody3D", "set_angular_damp", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Angular_Damp_Argument'Address], System.Null_Address);
    end Set_Angular_Damp;
 
    Get_Angular_Damp_Bind : Runtime.Method_Cache;
@@ -281,8 +282,8 @@ package body Godot.RigidBody3D is
    function Get_Angular_Damp (Self : Godot.RigidBody3D.RigidBody3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Angular_Damp_Bind, "RigidBody3D", "get_angular_damp", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Angular_Damp_Bind, "RigidBody3D", "get_angular_damp", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Angular_Damp;
 
@@ -292,7 +293,7 @@ package body Godot.RigidBody3D is
       Amount_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Amount);
    begin
       Runtime.Call (Set_Max_Contacts_Reported_Bind, "RigidBody3D", "set_max_contacts_reported", 1286410249,
-         Godot.Handle (Self), [Amount_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Amount_Argument'Address], System.Null_Address);
    end Set_Max_Contacts_Reported;
 
    Get_Max_Contacts_Reported_Bind : Runtime.Method_Cache;
@@ -301,7 +302,7 @@ package body Godot.RigidBody3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Max_Contacts_Reported_Bind, "RigidBody3D", "get_max_contacts_reported", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Max_Contacts_Reported;
 
@@ -310,8 +311,8 @@ package body Godot.RigidBody3D is
    function Get_Contact_Count (Self : Godot.RigidBody3D.RigidBody3D) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Contact_Count_Bind, "RigidBody3D", "get_contact_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Contact_Count_Bind, "RigidBody3D", "get_contact_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Contact_Count;
 
@@ -321,7 +322,7 @@ package body Godot.RigidBody3D is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Use_Custom_Integrator_Bind, "RigidBody3D", "set_use_custom_integrator", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Use_Custom_Integrator;
 
    Is_Using_Custom_Integrator_Bind : Runtime.Method_Cache;
@@ -330,7 +331,7 @@ package body Godot.RigidBody3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Using_Custom_Integrator_Bind, "RigidBody3D", "is_using_custom_integrator", 2240911060,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Using_Custom_Integrator;
 
@@ -339,8 +340,8 @@ package body Godot.RigidBody3D is
    procedure Set_Contact_Monitor (Self : Godot.RigidBody3D.RigidBody3D; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Contact_Monitor_Bind, "RigidBody3D", "set_contact_monitor", 2586408642, Godot.Handle (Self),
-         [Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Contact_Monitor_Bind, "RigidBody3D", "set_contact_monitor", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Contact_Monitor;
 
    Is_Contact_Monitor_Enabled_Bind : Runtime.Method_Cache;
@@ -349,7 +350,7 @@ package body Godot.RigidBody3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Contact_Monitor_Enabled_Bind, "RigidBody3D", "is_contact_monitor_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Contact_Monitor_Enabled;
 
@@ -359,8 +360,8 @@ package body Godot.RigidBody3D is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Use_Continuous_Collision_Detection_Bind, "RigidBody3D",
-         "set_use_continuous_collision_detection", 2586408642, Godot.Handle (Self), [Enable_Argument'Address],
-         System.Null_Address);
+         "set_use_continuous_collision_detection", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
+         [Enable_Argument'Address], System.Null_Address);
    end Set_Use_Continuous_Collision_Detection;
 
    Is_Using_Continuous_Collision_Detection_Bind : Runtime.Method_Cache;
@@ -369,8 +370,8 @@ package body Godot.RigidBody3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Using_Continuous_Collision_Detection_Bind, "RigidBody3D",
-         "is_using_continuous_collision_detection", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+         "is_using_continuous_collision_detection", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Using_Continuous_Collision_Detection;
 
@@ -383,7 +384,7 @@ package body Godot.RigidBody3D is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Velocity_At_Local_Position_Bind, "RigidBody3D", "get_velocity_at_local_position", 192990374,
-         Godot.Handle (Self), [Local_Position_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Local_Position_Argument'Address], Result'Address);
       return Result;
    end Get_Velocity_At_Local_Position;
 
@@ -396,7 +397,7 @@ package body Godot.RigidBody3D is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Velocity_At_Position_Bind, "RigidBody3D", "get_velocity_at_position", 192990374,
-         Godot.Handle (Self), [Global_Point_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Global_Point_Argument'Address], Result'Address);
       return Result;
    end Get_Velocity_At_Position;
 
@@ -405,8 +406,8 @@ package body Godot.RigidBody3D is
    procedure Set_Axis_Velocity (Self : Godot.RigidBody3D.RigidBody3D; Axis_Velocity : Godot.Vector3) is
       Axis_Velocity_Argument : aliased constant Godot.Vector3 := Axis_Velocity;
    begin
-      Runtime.Call (Set_Axis_Velocity_Bind, "RigidBody3D", "set_axis_velocity", 3460891852, Godot.Handle (Self),
-         [Axis_Velocity_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Axis_Velocity_Bind, "RigidBody3D", "set_axis_velocity", 3460891852,
+         Runtime.Not_Null (Godot.Handle (Self)), [Axis_Velocity_Argument'Address], System.Null_Address);
    end Set_Axis_Velocity;
 
    Apply_Central_Impulse_Bind : Runtime.Method_Cache;
@@ -415,7 +416,7 @@ package body Godot.RigidBody3D is
       Impulse_Argument : aliased constant Godot.Vector3 := Impulse;
    begin
       Runtime.Call (Apply_Central_Impulse_Bind, "RigidBody3D", "apply_central_impulse", 3460891852,
-         Godot.Handle (Self), [Impulse_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Impulse_Argument'Address], System.Null_Address);
    end Apply_Central_Impulse;
 
    Apply_Impulse_Bind : Runtime.Method_Cache;
@@ -427,8 +428,9 @@ package body Godot.RigidBody3D is
       Impulse_Argument : aliased constant Godot.Vector3 := Impulse;
       Position_Argument : aliased constant Godot.Vector3 := Position;
    begin
-      Runtime.Call (Apply_Impulse_Bind, "RigidBody3D", "apply_impulse", 2754756483, Godot.Handle (Self),
-         [Impulse_Argument'Address, Position_Argument'Address], System.Null_Address);
+      Runtime.Call (Apply_Impulse_Bind, "RigidBody3D", "apply_impulse", 2754756483,
+         Runtime.Not_Null (Godot.Handle (Self)), [Impulse_Argument'Address, Position_Argument'Address],
+         System.Null_Address);
    end Apply_Impulse;
 
    Apply_Torque_Impulse_Bind : Runtime.Method_Cache;
@@ -436,8 +438,8 @@ package body Godot.RigidBody3D is
    procedure Apply_Torque_Impulse (Self : Godot.RigidBody3D.RigidBody3D; Impulse : Godot.Vector3) is
       Impulse_Argument : aliased constant Godot.Vector3 := Impulse;
    begin
-      Runtime.Call (Apply_Torque_Impulse_Bind, "RigidBody3D", "apply_torque_impulse", 3460891852, Godot.Handle (Self),
-         [Impulse_Argument'Address], System.Null_Address);
+      Runtime.Call (Apply_Torque_Impulse_Bind, "RigidBody3D", "apply_torque_impulse", 3460891852,
+         Runtime.Not_Null (Godot.Handle (Self)), [Impulse_Argument'Address], System.Null_Address);
    end Apply_Torque_Impulse;
 
    Apply_Central_Force_Bind : Runtime.Method_Cache;
@@ -445,8 +447,8 @@ package body Godot.RigidBody3D is
    procedure Apply_Central_Force (Self : Godot.RigidBody3D.RigidBody3D; Force : Godot.Vector3) is
       Force_Argument : aliased constant Godot.Vector3 := Force;
    begin
-      Runtime.Call (Apply_Central_Force_Bind, "RigidBody3D", "apply_central_force", 3460891852, Godot.Handle (Self),
-         [Force_Argument'Address], System.Null_Address);
+      Runtime.Call (Apply_Central_Force_Bind, "RigidBody3D", "apply_central_force", 3460891852,
+         Runtime.Not_Null (Godot.Handle (Self)), [Force_Argument'Address], System.Null_Address);
    end Apply_Central_Force;
 
    Apply_Force_Bind : Runtime.Method_Cache;
@@ -458,8 +460,9 @@ package body Godot.RigidBody3D is
       Force_Argument : aliased constant Godot.Vector3 := Force;
       Position_Argument : aliased constant Godot.Vector3 := Position;
    begin
-      Runtime.Call (Apply_Force_Bind, "RigidBody3D", "apply_force", 2754756483, Godot.Handle (Self),
-         [Force_Argument'Address, Position_Argument'Address], System.Null_Address);
+      Runtime.Call (Apply_Force_Bind, "RigidBody3D", "apply_force", 2754756483,
+         Runtime.Not_Null (Godot.Handle (Self)), [Force_Argument'Address, Position_Argument'Address],
+         System.Null_Address);
    end Apply_Force;
 
    Apply_Torque_Bind : Runtime.Method_Cache;
@@ -467,8 +470,8 @@ package body Godot.RigidBody3D is
    procedure Apply_Torque (Self : Godot.RigidBody3D.RigidBody3D; Torque : Godot.Vector3) is
       Torque_Argument : aliased constant Godot.Vector3 := Torque;
    begin
-      Runtime.Call (Apply_Torque_Bind, "RigidBody3D", "apply_torque", 3460891852, Godot.Handle (Self),
-         [Torque_Argument'Address], System.Null_Address);
+      Runtime.Call (Apply_Torque_Bind, "RigidBody3D", "apply_torque", 3460891852,
+         Runtime.Not_Null (Godot.Handle (Self)), [Torque_Argument'Address], System.Null_Address);
    end Apply_Torque;
 
    Add_Constant_Central_Force_Bind : Runtime.Method_Cache;
@@ -477,7 +480,7 @@ package body Godot.RigidBody3D is
       Force_Argument : aliased constant Godot.Vector3 := Force;
    begin
       Runtime.Call (Add_Constant_Central_Force_Bind, "RigidBody3D", "add_constant_central_force", 3460891852,
-         Godot.Handle (Self), [Force_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Force_Argument'Address], System.Null_Address);
    end Add_Constant_Central_Force;
 
    Add_Constant_Force_Bind : Runtime.Method_Cache;
@@ -489,8 +492,9 @@ package body Godot.RigidBody3D is
       Force_Argument : aliased constant Godot.Vector3 := Force;
       Position_Argument : aliased constant Godot.Vector3 := Position;
    begin
-      Runtime.Call (Add_Constant_Force_Bind, "RigidBody3D", "add_constant_force", 2754756483, Godot.Handle (Self),
-         [Force_Argument'Address, Position_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Constant_Force_Bind, "RigidBody3D", "add_constant_force", 2754756483,
+         Runtime.Not_Null (Godot.Handle (Self)), [Force_Argument'Address, Position_Argument'Address],
+         System.Null_Address);
    end Add_Constant_Force;
 
    Add_Constant_Torque_Bind : Runtime.Method_Cache;
@@ -498,8 +502,8 @@ package body Godot.RigidBody3D is
    procedure Add_Constant_Torque (Self : Godot.RigidBody3D.RigidBody3D; Torque : Godot.Vector3) is
       Torque_Argument : aliased constant Godot.Vector3 := Torque;
    begin
-      Runtime.Call (Add_Constant_Torque_Bind, "RigidBody3D", "add_constant_torque", 3460891852, Godot.Handle (Self),
-         [Torque_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Constant_Torque_Bind, "RigidBody3D", "add_constant_torque", 3460891852,
+         Runtime.Not_Null (Godot.Handle (Self)), [Torque_Argument'Address], System.Null_Address);
    end Add_Constant_Torque;
 
    Set_Constant_Force_Bind : Runtime.Method_Cache;
@@ -507,8 +511,8 @@ package body Godot.RigidBody3D is
    procedure Set_Constant_Force (Self : Godot.RigidBody3D.RigidBody3D; Force : Godot.Vector3) is
       Force_Argument : aliased constant Godot.Vector3 := Force;
    begin
-      Runtime.Call (Set_Constant_Force_Bind, "RigidBody3D", "set_constant_force", 3460891852, Godot.Handle (Self),
-         [Force_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Constant_Force_Bind, "RigidBody3D", "set_constant_force", 3460891852,
+         Runtime.Not_Null (Godot.Handle (Self)), [Force_Argument'Address], System.Null_Address);
    end Set_Constant_Force;
 
    Get_Constant_Force_Bind : Runtime.Method_Cache;
@@ -516,8 +520,8 @@ package body Godot.RigidBody3D is
    function Get_Constant_Force (Self : Godot.RigidBody3D.RigidBody3D) return Godot.Vector3 is
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Constant_Force_Bind, "RigidBody3D", "get_constant_force", 3360562783, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Constant_Force_Bind, "RigidBody3D", "get_constant_force", 3360562783,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Constant_Force;
 
@@ -526,8 +530,8 @@ package body Godot.RigidBody3D is
    procedure Set_Constant_Torque (Self : Godot.RigidBody3D.RigidBody3D; Torque : Godot.Vector3) is
       Torque_Argument : aliased constant Godot.Vector3 := Torque;
    begin
-      Runtime.Call (Set_Constant_Torque_Bind, "RigidBody3D", "set_constant_torque", 3460891852, Godot.Handle (Self),
-         [Torque_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Constant_Torque_Bind, "RigidBody3D", "set_constant_torque", 3460891852,
+         Runtime.Not_Null (Godot.Handle (Self)), [Torque_Argument'Address], System.Null_Address);
    end Set_Constant_Torque;
 
    Get_Constant_Torque_Bind : Runtime.Method_Cache;
@@ -535,8 +539,8 @@ package body Godot.RigidBody3D is
    function Get_Constant_Torque (Self : Godot.RigidBody3D.RigidBody3D) return Godot.Vector3 is
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Constant_Torque_Bind, "RigidBody3D", "get_constant_torque", 3360562783, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Constant_Torque_Bind, "RigidBody3D", "get_constant_torque", 3360562783,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Constant_Torque;
 
@@ -545,8 +549,8 @@ package body Godot.RigidBody3D is
    procedure Set_Sleeping (Self : Godot.RigidBody3D.RigidBody3D; Sleeping : Boolean) is
       Sleeping_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Sleeping);
    begin
-      Runtime.Call (Set_Sleeping_Bind, "RigidBody3D", "set_sleeping", 2586408642, Godot.Handle (Self),
-         [Sleeping_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Sleeping_Bind, "RigidBody3D", "set_sleeping", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Sleeping_Argument'Address], System.Null_Address);
    end Set_Sleeping;
 
    Is_Sleeping_Bind : Runtime.Method_Cache;
@@ -554,7 +558,7 @@ package body Godot.RigidBody3D is
    function Is_Sleeping (Self : Godot.RigidBody3D.RigidBody3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Sleeping_Bind, "RigidBody3D", "is_sleeping", 36873697, Godot.Handle (Self),
+      Runtime.Call (Is_Sleeping_Bind, "RigidBody3D", "is_sleeping", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Sleeping;
@@ -564,8 +568,8 @@ package body Godot.RigidBody3D is
    procedure Set_Can_Sleep (Self : Godot.RigidBody3D.RigidBody3D; Able_To_Sleep : Boolean) is
       Able_To_Sleep_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Able_To_Sleep);
    begin
-      Runtime.Call (Set_Can_Sleep_Bind, "RigidBody3D", "set_can_sleep", 2586408642, Godot.Handle (Self),
-         [Able_To_Sleep_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Can_Sleep_Bind, "RigidBody3D", "set_can_sleep", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Able_To_Sleep_Argument'Address], System.Null_Address);
    end Set_Can_Sleep;
 
    Is_Able_To_Sleep_Bind : Runtime.Method_Cache;
@@ -573,8 +577,8 @@ package body Godot.RigidBody3D is
    function Is_Able_To_Sleep (Self : Godot.RigidBody3D.RigidBody3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Able_To_Sleep_Bind, "RigidBody3D", "is_able_to_sleep", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Able_To_Sleep_Bind, "RigidBody3D", "is_able_to_sleep", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Able_To_Sleep;
 
@@ -584,7 +588,7 @@ package body Godot.RigidBody3D is
       Lock_Rotation_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Lock_Rotation);
    begin
       Runtime.Call (Set_Lock_Rotation_Enabled_Bind, "RigidBody3D", "set_lock_rotation_enabled", 2586408642,
-         Godot.Handle (Self), [Lock_Rotation_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Lock_Rotation_Argument'Address], System.Null_Address);
    end Set_Lock_Rotation_Enabled;
 
    Is_Lock_Rotation_Enabled_Bind : Runtime.Method_Cache;
@@ -593,7 +597,7 @@ package body Godot.RigidBody3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Lock_Rotation_Enabled_Bind, "RigidBody3D", "is_lock_rotation_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Lock_Rotation_Enabled;
 
@@ -602,8 +606,8 @@ package body Godot.RigidBody3D is
    procedure Set_Freeze_Enabled (Self : Godot.RigidBody3D.RigidBody3D; Freeze_Mode : Boolean) is
       Freeze_Mode_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Freeze_Mode);
    begin
-      Runtime.Call (Set_Freeze_Enabled_Bind, "RigidBody3D", "set_freeze_enabled", 2586408642, Godot.Handle (Self),
-         [Freeze_Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Freeze_Enabled_Bind, "RigidBody3D", "set_freeze_enabled", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Freeze_Mode_Argument'Address], System.Null_Address);
    end Set_Freeze_Enabled;
 
    Is_Freeze_Enabled_Bind : Runtime.Method_Cache;
@@ -611,8 +615,8 @@ package body Godot.RigidBody3D is
    function Is_Freeze_Enabled (Self : Godot.RigidBody3D.RigidBody3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Freeze_Enabled_Bind, "RigidBody3D", "is_freeze_enabled", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Freeze_Enabled_Bind, "RigidBody3D", "is_freeze_enabled", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Freeze_Enabled;
 
@@ -622,8 +626,8 @@ package body Godot.RigidBody3D is
       Freeze_Mode_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.RigidBody3D.FreezeMode'Enum_Rep (Freeze_Mode);
    begin
-      Runtime.Call (Set_Freeze_Mode_Bind, "RigidBody3D", "set_freeze_mode", 1319914653, Godot.Handle (Self),
-         [Freeze_Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Freeze_Mode_Bind, "RigidBody3D", "set_freeze_mode", 1319914653,
+         Runtime.Not_Null (Godot.Handle (Self)), [Freeze_Mode_Argument'Address], System.Null_Address);
    end Set_Freeze_Mode;
 
    Get_Freeze_Mode_Bind : Runtime.Method_Cache;
@@ -631,8 +635,8 @@ package body Godot.RigidBody3D is
    function Get_Freeze_Mode (Self : Godot.RigidBody3D.RigidBody3D) return Godot.RigidBody3D.FreezeMode is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Freeze_Mode_Bind, "RigidBody3D", "get_freeze_mode", 2008423905, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Freeze_Mode_Bind, "RigidBody3D", "get_freeze_mode", 2008423905,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.RigidBody3D.FreezeMode'Enum_Val (Result);
    end Get_Freeze_Mode;
 
@@ -641,8 +645,8 @@ package body Godot.RigidBody3D is
    function Get_Colliding_Bodies (Self : Godot.RigidBody3D.RigidBody3D) return Godot.GArray is
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Colliding_Bodies_Bind, "RigidBody3D", "get_colliding_bodies", 3995934104, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Colliding_Bodies_Bind, "RigidBody3D", "get_colliding_bodies", 3995934104,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Colliding_Bodies;
 
@@ -659,6 +663,15 @@ package body Godot.RigidBody3D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -836,8 +849,167 @@ package body Godot.RigidBody3D is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -846,7 +1018,7 @@ package body Godot.RigidBody3D is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("RigidBody3D", Godot.RigidBody3D.RigidBody3D'Tag, Make'Access);
+      Runtime.Register_Class ("RigidBody3D", Godot.RigidBody3D.RigidBody3D'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

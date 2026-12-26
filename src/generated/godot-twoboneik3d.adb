@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Skeleton3D;
@@ -30,7 +31,7 @@ package body Godot.TwoBoneIK3D is
 
    function Create return TwoBoneIK3D'Class is
    begin
-      return TwoBoneIK3D'Class (Runtime.Construct_Object ("TwoBoneIK3D", TwoBoneIK3D'Tag, Counted => False));
+      return TwoBoneIK3D'Class (Runtime.Construct_Object ("TwoBoneIK3D", TwoBoneIK3D'Tag));
    end Create;
 
    Set_Target_Node_Bind : Runtime.Method_Cache;
@@ -41,8 +42,9 @@ package body Godot.TwoBoneIK3D is
       Target_Node : Godot.NodePath) is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
-      Runtime.Call (Set_Target_Node_Bind, "TwoBoneIK3D", "set_target_node", 2761262315, Godot.Handle (Self),
-         [Index_Argument'Address, Target_Node.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Target_Node_Bind, "TwoBoneIK3D", "set_target_node", 2761262315,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Target_Node.Value.Native'Address],
+         System.Null_Address);
    end Set_Target_Node;
 
    Get_Target_Node_Bind : Runtime.Method_Cache;
@@ -51,8 +53,8 @@ package body Godot.TwoBoneIK3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Godot.NodePath;
    begin
-      Runtime.Call (Get_Target_Node_Bind, "TwoBoneIK3D", "get_target_node", 408788394, Godot.Handle (Self),
-         [Index_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Target_Node_Bind, "TwoBoneIK3D", "get_target_node", 408788394,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Target_Node;
 
@@ -64,8 +66,9 @@ package body Godot.TwoBoneIK3D is
       Pole_Node : Godot.NodePath) is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
-      Runtime.Call (Set_Pole_Node_Bind, "TwoBoneIK3D", "set_pole_node", 2761262315, Godot.Handle (Self),
-         [Index_Argument'Address, Pole_Node.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Pole_Node_Bind, "TwoBoneIK3D", "set_pole_node", 2761262315,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Pole_Node.Value.Native'Address],
+         System.Null_Address);
    end Set_Pole_Node;
 
    Get_Pole_Node_Bind : Runtime.Method_Cache;
@@ -74,8 +77,8 @@ package body Godot.TwoBoneIK3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Godot.NodePath;
    begin
-      Runtime.Call (Get_Pole_Node_Bind, "TwoBoneIK3D", "get_pole_node", 408788394, Godot.Handle (Self),
-         [Index_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Pole_Node_Bind, "TwoBoneIK3D", "get_pole_node", 408788394,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Pole_Node;
 
@@ -87,8 +90,9 @@ package body Godot.TwoBoneIK3D is
       Bone_Name : Godot.GString) is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
-      Runtime.Call (Set_Root_Bone_Name_Bind, "TwoBoneIK3D", "set_root_bone_name", 501894301, Godot.Handle (Self),
-         [Index_Argument'Address, Bone_Name.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Root_Bone_Name_Bind, "TwoBoneIK3D", "set_root_bone_name", 501894301,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Bone_Name.Value.Native'Address],
+         System.Null_Address);
    end Set_Root_Bone_Name;
 
    Get_Root_Bone_Name_Bind : Runtime.Method_Cache;
@@ -97,8 +101,8 @@ package body Godot.TwoBoneIK3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Root_Bone_Name_Bind, "TwoBoneIK3D", "get_root_bone_name", 844755477, Godot.Handle (Self),
-         [Index_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Root_Bone_Name_Bind, "TwoBoneIK3D", "get_root_bone_name", 844755477,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Root_Bone_Name;
 
@@ -111,8 +115,8 @@ package body Godot.TwoBoneIK3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Bone_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone);
    begin
-      Runtime.Call (Set_Root_Bone_Bind, "TwoBoneIK3D", "set_root_bone", 3937882851, Godot.Handle (Self),
-         [Index_Argument'Address, Bone_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Root_Bone_Bind, "TwoBoneIK3D", "set_root_bone", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Bone_Argument'Address], System.Null_Address);
    end Set_Root_Bone;
 
    Get_Root_Bone_Bind : Runtime.Method_Cache;
@@ -121,8 +125,8 @@ package body Godot.TwoBoneIK3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Root_Bone_Bind, "TwoBoneIK3D", "get_root_bone", 923996154, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Root_Bone_Bind, "TwoBoneIK3D", "get_root_bone", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Root_Bone;
 
@@ -134,8 +138,9 @@ package body Godot.TwoBoneIK3D is
       Bone_Name : Godot.GString) is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
-      Runtime.Call (Set_Middle_Bone_Name_Bind, "TwoBoneIK3D", "set_middle_bone_name", 501894301, Godot.Handle (Self),
-         [Index_Argument'Address, Bone_Name.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Middle_Bone_Name_Bind, "TwoBoneIK3D", "set_middle_bone_name", 501894301,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Bone_Name.Value.Native'Address],
+         System.Null_Address);
    end Set_Middle_Bone_Name;
 
    Get_Middle_Bone_Name_Bind : Runtime.Method_Cache;
@@ -144,8 +149,8 @@ package body Godot.TwoBoneIK3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Middle_Bone_Name_Bind, "TwoBoneIK3D", "get_middle_bone_name", 844755477, Godot.Handle (Self),
-         [Index_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Middle_Bone_Name_Bind, "TwoBoneIK3D", "get_middle_bone_name", 844755477,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Middle_Bone_Name;
 
@@ -158,8 +163,8 @@ package body Godot.TwoBoneIK3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Bone_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone);
    begin
-      Runtime.Call (Set_Middle_Bone_Bind, "TwoBoneIK3D", "set_middle_bone", 3937882851, Godot.Handle (Self),
-         [Index_Argument'Address, Bone_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Middle_Bone_Bind, "TwoBoneIK3D", "set_middle_bone", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Bone_Argument'Address], System.Null_Address);
    end Set_Middle_Bone;
 
    Get_Middle_Bone_Bind : Runtime.Method_Cache;
@@ -168,8 +173,8 @@ package body Godot.TwoBoneIK3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Middle_Bone_Bind, "TwoBoneIK3D", "get_middle_bone", 923996154, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Middle_Bone_Bind, "TwoBoneIK3D", "get_middle_bone", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Middle_Bone;
 
@@ -183,8 +188,9 @@ package body Godot.TwoBoneIK3D is
       Direction_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.SkeletonModifier3D.SecondaryDirection'Enum_Rep (Direction);
    begin
-      Runtime.Call (Set_Pole_Direction_Bind, "TwoBoneIK3D", "set_pole_direction", 258741388, Godot.Handle (Self),
-         [Index_Argument'Address, Direction_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Pole_Direction_Bind, "TwoBoneIK3D", "set_pole_direction", 258741388,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Direction_Argument'Address],
+         System.Null_Address);
    end Set_Pole_Direction;
 
    Get_Pole_Direction_Bind : Runtime.Method_Cache;
@@ -195,8 +201,8 @@ package body Godot.TwoBoneIK3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Pole_Direction_Bind, "TwoBoneIK3D", "get_pole_direction", 377522128, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Pole_Direction_Bind, "TwoBoneIK3D", "get_pole_direction", 377522128,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Godot.SkeletonModifier3D.SecondaryDirection'Enum_Val (Result);
    end Get_Pole_Direction;
 
@@ -210,7 +216,8 @@ package body Godot.TwoBoneIK3D is
       Vector_Argument : aliased constant Godot.Vector3 := Vector;
    begin
       Runtime.Call (Set_Pole_Direction_Vector_Bind, "TwoBoneIK3D", "set_pole_direction_vector", 1530502735,
-         Godot.Handle (Self), [Index_Argument'Address, Vector_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Vector_Argument'Address],
+         System.Null_Address);
    end Set_Pole_Direction_Vector;
 
    Get_Pole_Direction_Vector_Bind : Runtime.Method_Cache;
@@ -220,7 +227,7 @@ package body Godot.TwoBoneIK3D is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Pole_Direction_Vector_Bind, "TwoBoneIK3D", "get_pole_direction_vector", 711720468,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result;
    end Get_Pole_Direction_Vector;
 
@@ -232,8 +239,9 @@ package body Godot.TwoBoneIK3D is
       Bone_Name : Godot.GString) is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
-      Runtime.Call (Set_End_Bone_Name_Bind, "TwoBoneIK3D", "set_end_bone_name", 501894301, Godot.Handle (Self),
-         [Index_Argument'Address, Bone_Name.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_End_Bone_Name_Bind, "TwoBoneIK3D", "set_end_bone_name", 501894301,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Bone_Name.Value.Native'Address],
+         System.Null_Address);
    end Set_End_Bone_Name;
 
    Get_End_Bone_Name_Bind : Runtime.Method_Cache;
@@ -242,8 +250,8 @@ package body Godot.TwoBoneIK3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_End_Bone_Name_Bind, "TwoBoneIK3D", "get_end_bone_name", 844755477, Godot.Handle (Self),
-         [Index_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_End_Bone_Name_Bind, "TwoBoneIK3D", "get_end_bone_name", 844755477,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_End_Bone_Name;
 
@@ -256,8 +264,8 @@ package body Godot.TwoBoneIK3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Bone_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone);
    begin
-      Runtime.Call (Set_End_Bone_Bind, "TwoBoneIK3D", "set_end_bone", 3937882851, Godot.Handle (Self),
-         [Index_Argument'Address, Bone_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_End_Bone_Bind, "TwoBoneIK3D", "set_end_bone", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Bone_Argument'Address], System.Null_Address);
    end Set_End_Bone;
 
    Get_End_Bone_Bind : Runtime.Method_Cache;
@@ -266,8 +274,8 @@ package body Godot.TwoBoneIK3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_End_Bone_Bind, "TwoBoneIK3D", "get_end_bone", 923996154, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_End_Bone_Bind, "TwoBoneIK3D", "get_end_bone", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_End_Bone;
 
@@ -280,8 +288,9 @@ package body Godot.TwoBoneIK3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Use_Virtual_End_Bind, "TwoBoneIK3D", "set_use_virtual_end", 300928843, Godot.Handle (Self),
-         [Index_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Use_Virtual_End_Bind, "TwoBoneIK3D", "set_use_virtual_end", 300928843,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Enabled_Argument'Address],
+         System.Null_Address);
    end Set_Use_Virtual_End;
 
    Is_Using_Virtual_End_Bind : Runtime.Method_Cache;
@@ -290,8 +299,8 @@ package body Godot.TwoBoneIK3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Using_Virtual_End_Bind, "TwoBoneIK3D", "is_using_virtual_end", 1116898809, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Is_Using_Virtual_End_Bind, "TwoBoneIK3D", "is_using_virtual_end", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Using_Virtual_End;
 
@@ -304,8 +313,9 @@ package body Godot.TwoBoneIK3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Extend_End_Bone_Bind, "TwoBoneIK3D", "set_extend_end_bone", 300928843, Godot.Handle (Self),
-         [Index_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Extend_End_Bone_Bind, "TwoBoneIK3D", "set_extend_end_bone", 300928843,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Enabled_Argument'Address],
+         System.Null_Address);
    end Set_Extend_End_Bone;
 
    Is_End_Bone_Extended_Bind : Runtime.Method_Cache;
@@ -314,8 +324,8 @@ package body Godot.TwoBoneIK3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_End_Bone_Extended_Bind, "TwoBoneIK3D", "is_end_bone_extended", 1116898809, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Is_End_Bone_Extended_Bind, "TwoBoneIK3D", "is_end_bone_extended", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_End_Bone_Extended;
 
@@ -330,7 +340,8 @@ package body Godot.TwoBoneIK3D is
         Godot.SkeletonModifier3D.BoneDirection'Enum_Rep (Bone_Direction);
    begin
       Runtime.Call (Set_End_Bone_Direction_Bind, "TwoBoneIK3D", "set_end_bone_direction", 2838484201,
-         Godot.Handle (Self), [Index_Argument'Address, Bone_Direction_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Bone_Direction_Argument'Address],
+         System.Null_Address);
    end Set_End_Bone_Direction;
 
    Get_End_Bone_Direction_Bind : Runtime.Method_Cache;
@@ -342,7 +353,7 @@ package body Godot.TwoBoneIK3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_End_Bone_Direction_Bind, "TwoBoneIK3D", "get_end_bone_direction", 1843036459,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Godot.SkeletonModifier3D.BoneDirection'Enum_Val (Result);
    end Get_End_Bone_Direction;
 
@@ -355,8 +366,9 @@ package body Godot.TwoBoneIK3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Length_Argument : aliased constant Long_Float := Long_Float (Length);
    begin
-      Runtime.Call (Set_End_Bone_Length_Bind, "TwoBoneIK3D", "set_end_bone_length", 1602489585, Godot.Handle (Self),
-         [Index_Argument'Address, Length_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_End_Bone_Length_Bind, "TwoBoneIK3D", "set_end_bone_length", 1602489585,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Length_Argument'Address],
+         System.Null_Address);
    end Set_End_Bone_Length;
 
    Get_End_Bone_Length_Bind : Runtime.Method_Cache;
@@ -365,8 +377,8 @@ package body Godot.TwoBoneIK3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_End_Bone_Length_Bind, "TwoBoneIK3D", "get_end_bone_length", 2339986948, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_End_Bone_Length_Bind, "TwoBoneIK3D", "get_end_bone_length", 2339986948,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Float (Result);
    end Get_End_Bone_Length;
 
@@ -383,6 +395,15 @@ package body Godot.TwoBoneIK3D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -558,8 +579,167 @@ package body Godot.TwoBoneIK3D is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -568,7 +748,7 @@ package body Godot.TwoBoneIK3D is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("TwoBoneIK3D", Godot.TwoBoneIK3D.TwoBoneIK3D'Tag, Make'Access);
+      Runtime.Register_Class ("TwoBoneIK3D", Godot.TwoBoneIK3D.TwoBoneIK3D'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

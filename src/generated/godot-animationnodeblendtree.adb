@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with Godot.Virtuals;
 with Interfaces;
@@ -29,7 +30,7 @@ package body Godot.AnimationNodeBlendTree is
    function Create return AnimationNodeBlendTree'Class is
    begin
       return AnimationNodeBlendTree'Class (Runtime.Construct_Object ("AnimationNodeBlendTree",
-        AnimationNodeBlendTree'Tag, Counted => True));
+        AnimationNodeBlendTree'Tag));
    end Create;
 
    Add_Node_Bind : Runtime.Method_Cache;
@@ -42,8 +43,9 @@ package body Godot.AnimationNodeBlendTree is
       Node_Argument : aliased constant System.Address := Godot.Handle (Node);
       Position_Argument : aliased constant Godot.Vector2 := Position;
    begin
-      Runtime.Call (Add_Node_Bind, "AnimationNodeBlendTree", "add_node", 1980270704, Godot.Handle (Self),
-         [Name.Value.Native'Address, Node_Argument'Address, Position_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Node_Bind, "AnimationNodeBlendTree", "add_node", 1980270704,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Node_Argument'Address,
+         Position_Argument'Address], System.Null_Address);
    end Add_Node;
 
    Get_Node_Bind : Runtime.Method_Cache;
@@ -53,18 +55,18 @@ package body Godot.AnimationNodeBlendTree is
       Name : Godot.StringName) return Godot.AnimationNode.AnimationNode'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Node_Bind, "AnimationNodeBlendTree", "get_node", 625644256, Godot.Handle (Self),
-         [Name.Value.Native'Address], Result'Address);
+      Runtime.Call (Get_Node_Bind, "AnimationNodeBlendTree", "get_node", 625644256,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], Result'Address);
       return Godot.AnimationNode.AnimationNode'Class (Runtime.Wrap (Result, Godot.AnimationNode.AnimationNode'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end Get_Node;
 
    Remove_Node_Bind : Runtime.Method_Cache;
 
    procedure Remove_Node (Self : Godot.AnimationNodeBlendTree.AnimationNodeBlendTree; Name : Godot.StringName) is
    begin
-      Runtime.Call (Remove_Node_Bind, "AnimationNodeBlendTree", "remove_node", 3304788590, Godot.Handle (Self),
-         [Name.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Remove_Node_Bind, "AnimationNodeBlendTree", "remove_node", 3304788590,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], System.Null_Address);
    end Remove_Node;
 
    Rename_Node_Bind : Runtime.Method_Cache;
@@ -74,8 +76,9 @@ package body Godot.AnimationNodeBlendTree is
       Name     : Godot.StringName;
       New_Name : Godot.StringName) is
    begin
-      Runtime.Call (Rename_Node_Bind, "AnimationNodeBlendTree", "rename_node", 3740211285, Godot.Handle (Self),
-         [Name.Value.Native'Address, New_Name.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Rename_Node_Bind, "AnimationNodeBlendTree", "rename_node", 3740211285,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, New_Name.Value.Native'Address],
+         System.Null_Address);
    end Rename_Node;
 
    Has_Node_Bind : Runtime.Method_Cache;
@@ -85,8 +88,8 @@ package body Godot.AnimationNodeBlendTree is
       Name : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Node_Bind, "AnimationNodeBlendTree", "has_node", 2619796661, Godot.Handle (Self),
-         [Name.Value.Native'Address], Result'Address);
+      Runtime.Call (Has_Node_Bind, "AnimationNodeBlendTree", "has_node", 2619796661,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Node;
 
@@ -99,9 +102,9 @@ package body Godot.AnimationNodeBlendTree is
       Output_Node : Godot.StringName) is
       Input_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Input_Index);
    begin
-      Runtime.Call (Connect_Node_Bind, "AnimationNodeBlendTree", "connect_node", 2168001410, Godot.Handle (Self),
-         [Input_Node.Value.Native'Address, Input_Index_Argument'Address, Output_Node.Value.Native'Address],
-         System.Null_Address);
+      Runtime.Call (Connect_Node_Bind, "AnimationNodeBlendTree", "connect_node", 2168001410,
+         Runtime.Not_Null (Godot.Handle (Self)), [Input_Node.Value.Native'Address, Input_Index_Argument'Address,
+         Output_Node.Value.Native'Address], System.Null_Address);
    end Connect_Node;
 
    Disconnect_Node_Bind : Runtime.Method_Cache;
@@ -113,7 +116,8 @@ package body Godot.AnimationNodeBlendTree is
       Input_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Input_Index);
    begin
       Runtime.Call (Disconnect_Node_Bind, "AnimationNodeBlendTree", "disconnect_node", 2415702435,
-         Godot.Handle (Self), [Input_Node.Value.Native'Address, Input_Index_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Input_Node.Value.Native'Address, Input_Index_Argument'Address],
+         System.Null_Address);
    end Disconnect_Node;
 
    Get_Node_List_Bind : Runtime.Method_Cache;
@@ -121,8 +125,8 @@ package body Godot.AnimationNodeBlendTree is
    function Get_Node_List (Self : Godot.AnimationNodeBlendTree.AnimationNodeBlendTree) return Godot.GArray is
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Node_List_Bind, "AnimationNodeBlendTree", "get_node_list", 3995934104, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Node_List_Bind, "AnimationNodeBlendTree", "get_node_list", 3995934104,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Node_List;
 
@@ -135,7 +139,8 @@ package body Godot.AnimationNodeBlendTree is
       Position_Argument : aliased constant Godot.Vector2 := Position;
    begin
       Runtime.Call (Set_Node_Position_Bind, "AnimationNodeBlendTree", "set_node_position", 1999414630,
-         Godot.Handle (Self), [Name.Value.Native'Address, Position_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Position_Argument'Address],
+         System.Null_Address);
    end Set_Node_Position;
 
    Get_Node_Position_Bind : Runtime.Method_Cache;
@@ -146,7 +151,7 @@ package body Godot.AnimationNodeBlendTree is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Node_Position_Bind, "AnimationNodeBlendTree", "get_node_position", 3100822709,
-         Godot.Handle (Self), [Name.Value.Native'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], Result'Address);
       return Result;
    end Get_Node_Position;
 
@@ -156,7 +161,7 @@ package body Godot.AnimationNodeBlendTree is
       Offset_Argument : aliased constant Godot.Vector2 := Offset;
    begin
       Runtime.Call (Set_Graph_Offset_Bind, "AnimationNodeBlendTree", "set_graph_offset", 743155724,
-         Godot.Handle (Self), [Offset_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Offset_Argument'Address], System.Null_Address);
    end Set_Graph_Offset;
 
    Get_Graph_Offset_Bind : Runtime.Method_Cache;
@@ -165,7 +170,7 @@ package body Godot.AnimationNodeBlendTree is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Graph_Offset_Bind, "AnimationNodeBlendTree", "get_graph_offset", 3341600327,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Graph_Offset;
 
@@ -182,6 +187,15 @@ package body Godot.AnimationNodeBlendTree is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -323,8 +337,167 @@ package body Godot.AnimationNodeBlendTree is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -334,7 +507,7 @@ package body Godot.AnimationNodeBlendTree is
    procedure Register is
    begin
       Runtime.Register_Class ("AnimationNodeBlendTree", Godot.AnimationNodeBlendTree.AnimationNodeBlendTree'Tag,
-        Make'Access);
+        Make'Access, Counted => True);
    end Register;
 
 begin

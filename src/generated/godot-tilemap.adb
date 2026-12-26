@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.TileData;
@@ -33,7 +34,7 @@ package body Godot.TileMap is
 
    function Create return TileMap'Class is
    begin
-      return TileMap'Class (Runtime.Construct_Object ("TileMap", TileMap'Tag, Counted => False));
+      return TileMap'Class (Runtime.Construct_Object ("TileMap", TileMap'Tag));
    end Create;
 
    Set_Navigation_Map_Bind : Runtime.Method_Cache;
@@ -45,8 +46,8 @@ package body Godot.TileMap is
       Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer);
       Map_Argument : aliased constant Godot.RID := Map;
    begin
-      Runtime.Call (Set_Navigation_Map_Bind, "TileMap", "set_navigation_map", 4040184819, Godot.Handle (Self),
-         [Layer_Argument'Address, Map_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Navigation_Map_Bind, "TileMap", "set_navigation_map", 4040184819,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address, Map_Argument'Address], System.Null_Address);
    end Set_Navigation_Map;
 
    Get_Navigation_Map_Bind : Runtime.Method_Cache;
@@ -55,8 +56,8 @@ package body Godot.TileMap is
       Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer);
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Get_Navigation_Map_Bind, "TileMap", "get_navigation_map", 495598643, Godot.Handle (Self),
-         [Layer_Argument'Address], Result'Address);
+      Runtime.Call (Get_Navigation_Map_Bind, "TileMap", "get_navigation_map", 495598643,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address], Result'Address);
       return Result;
    end Get_Navigation_Map;
 
@@ -65,7 +66,7 @@ package body Godot.TileMap is
    procedure Force_Update (Self : Godot.TileMap.TileMap; Layer : Integer := -1) is
       Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer);
    begin
-      Runtime.Call (Force_Update_Bind, "TileMap", "force_update", 1025054187, Godot.Handle (Self),
+      Runtime.Call (Force_Update_Bind, "TileMap", "force_update", 1025054187, Runtime.Not_Null (Godot.Handle (Self)),
          [Layer_Argument'Address], System.Null_Address);
    end Force_Update;
 
@@ -74,7 +75,7 @@ package body Godot.TileMap is
    procedure Set_Tileset (Self : Godot.TileMap.TileMap; Tileset_Value : Godot.TileSet.TileSet'Class) is
       Tileset_Value_Argument : aliased constant System.Address := Godot.Handle (Tileset_Value);
    begin
-      Runtime.Call (Set_Tileset_Bind, "TileMap", "set_tileset", 774531446, Godot.Handle (Self),
+      Runtime.Call (Set_Tileset_Bind, "TileMap", "set_tileset", 774531446, Runtime.Not_Null (Godot.Handle (Self)),
          [Tileset_Value_Argument'Address], System.Null_Address);
    end Set_Tileset;
 
@@ -83,10 +84,9 @@ package body Godot.TileMap is
    function Get_Tileset (Self : Godot.TileMap.TileMap) return Godot.TileSet.TileSet'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Tileset_Bind, "TileMap", "get_tileset", 2678226422, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
-      return Godot.TileSet.TileSet'Class (Runtime.Wrap (Result, Godot.TileSet.TileSet'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Tileset_Bind, "TileMap", "get_tileset", 2678226422, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.TileSet.TileSet'Class (Runtime.Wrap (Result, Godot.TileSet.TileSet'Tag, Owned => True));
    end Get_Tileset;
 
    Set_Rendering_Quadrant_Size_Bind : Runtime.Method_Cache;
@@ -95,7 +95,7 @@ package body Godot.TileMap is
       Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Size);
    begin
       Runtime.Call (Set_Rendering_Quadrant_Size_Bind, "TileMap", "set_rendering_quadrant_size", 1286410249,
-         Godot.Handle (Self), [Size_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Size_Argument'Address], System.Null_Address);
    end Set_Rendering_Quadrant_Size;
 
    Get_Rendering_Quadrant_Size_Bind : Runtime.Method_Cache;
@@ -104,7 +104,7 @@ package body Godot.TileMap is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Rendering_Quadrant_Size_Bind, "TileMap", "get_rendering_quadrant_size", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Rendering_Quadrant_Size;
 
@@ -113,8 +113,8 @@ package body Godot.TileMap is
    function Get_Layers_Count (Self : Godot.TileMap.TileMap) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Layers_Count_Bind, "TileMap", "get_layers_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Layers_Count_Bind, "TileMap", "get_layers_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Layers_Count;
 
@@ -123,7 +123,7 @@ package body Godot.TileMap is
    procedure Add_Layer (Self : Godot.TileMap.TileMap; To_Position : Integer) is
       To_Position_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Position);
    begin
-      Runtime.Call (Add_Layer_Bind, "TileMap", "add_layer", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Add_Layer_Bind, "TileMap", "add_layer", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [To_Position_Argument'Address], System.Null_Address);
    end Add_Layer;
 
@@ -136,7 +136,7 @@ package body Godot.TileMap is
       Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer);
       To_Position_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Position);
    begin
-      Runtime.Call (Move_Layer_Bind, "TileMap", "move_layer", 3937882851, Godot.Handle (Self),
+      Runtime.Call (Move_Layer_Bind, "TileMap", "move_layer", 3937882851, Runtime.Not_Null (Godot.Handle (Self)),
          [Layer_Argument'Address, To_Position_Argument'Address], System.Null_Address);
    end Move_Layer;
 
@@ -145,7 +145,7 @@ package body Godot.TileMap is
    procedure Remove_Layer (Self : Godot.TileMap.TileMap; Layer : Integer) is
       Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer);
    begin
-      Runtime.Call (Remove_Layer_Bind, "TileMap", "remove_layer", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Remove_Layer_Bind, "TileMap", "remove_layer", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Layer_Argument'Address], System.Null_Address);
    end Remove_Layer;
 
@@ -157,8 +157,9 @@ package body Godot.TileMap is
       Name  : Godot.GString) is
       Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer);
    begin
-      Runtime.Call (Set_Layer_Name_Bind, "TileMap", "set_layer_name", 501894301, Godot.Handle (Self),
-         [Layer_Argument'Address, Name.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Layer_Name_Bind, "TileMap", "set_layer_name", 501894301,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address, Name.Value.Native'Address],
+         System.Null_Address);
    end Set_Layer_Name;
 
    Get_Layer_Name_Bind : Runtime.Method_Cache;
@@ -167,8 +168,8 @@ package body Godot.TileMap is
       Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Layer_Name_Bind, "TileMap", "get_layer_name", 844755477, Godot.Handle (Self),
-         [Layer_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Layer_Name_Bind, "TileMap", "get_layer_name", 844755477,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Layer_Name;
 
@@ -181,8 +182,9 @@ package body Godot.TileMap is
       Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer);
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Layer_Enabled_Bind, "TileMap", "set_layer_enabled", 300928843, Godot.Handle (Self),
-         [Layer_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Layer_Enabled_Bind, "TileMap", "set_layer_enabled", 300928843,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address, Enabled_Argument'Address],
+         System.Null_Address);
    end Set_Layer_Enabled;
 
    Is_Layer_Enabled_Bind : Runtime.Method_Cache;
@@ -191,8 +193,8 @@ package body Godot.TileMap is
       Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Layer_Enabled_Bind, "TileMap", "is_layer_enabled", 1116898809, Godot.Handle (Self),
-         [Layer_Argument'Address], Result'Address);
+      Runtime.Call (Is_Layer_Enabled_Bind, "TileMap", "is_layer_enabled", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Layer_Enabled;
 
@@ -205,8 +207,9 @@ package body Godot.TileMap is
       Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer);
       Modulate_Argument : aliased constant Godot.Color := Modulate;
    begin
-      Runtime.Call (Set_Layer_Modulate_Bind, "TileMap", "set_layer_modulate", 2878471219, Godot.Handle (Self),
-         [Layer_Argument'Address, Modulate_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Layer_Modulate_Bind, "TileMap", "set_layer_modulate", 2878471219,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address, Modulate_Argument'Address],
+         System.Null_Address);
    end Set_Layer_Modulate;
 
    Get_Layer_Modulate_Bind : Runtime.Method_Cache;
@@ -215,8 +218,8 @@ package body Godot.TileMap is
       Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer);
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Layer_Modulate_Bind, "TileMap", "get_layer_modulate", 3457211756, Godot.Handle (Self),
-         [Layer_Argument'Address], Result'Address);
+      Runtime.Call (Get_Layer_Modulate_Bind, "TileMap", "get_layer_modulate", 3457211756,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address], Result'Address);
       return Result;
    end Get_Layer_Modulate;
 
@@ -230,7 +233,8 @@ package body Godot.TileMap is
       Y_Sort_Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Y_Sort_Enabled);
    begin
       Runtime.Call (Set_Layer_Y_Sort_Enabled_Bind, "TileMap", "set_layer_y_sort_enabled", 300928843,
-         Godot.Handle (Self), [Layer_Argument'Address, Y_Sort_Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address, Y_Sort_Enabled_Argument'Address],
+         System.Null_Address);
    end Set_Layer_Y_Sort_Enabled;
 
    Is_Layer_Y_Sort_Enabled_Bind : Runtime.Method_Cache;
@@ -240,7 +244,7 @@ package body Godot.TileMap is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Layer_Y_Sort_Enabled_Bind, "TileMap", "is_layer_y_sort_enabled", 1116898809,
-         Godot.Handle (Self), [Layer_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Layer_Y_Sort_Enabled;
 
@@ -254,7 +258,8 @@ package body Godot.TileMap is
       Y_Sort_Origin_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Y_Sort_Origin);
    begin
       Runtime.Call (Set_Layer_Y_Sort_Origin_Bind, "TileMap", "set_layer_y_sort_origin", 3937882851,
-         Godot.Handle (Self), [Layer_Argument'Address, Y_Sort_Origin_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address, Y_Sort_Origin_Argument'Address],
+         System.Null_Address);
    end Set_Layer_Y_Sort_Origin;
 
    Get_Layer_Y_Sort_Origin_Bind : Runtime.Method_Cache;
@@ -264,7 +269,7 @@ package body Godot.TileMap is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Layer_Y_Sort_Origin_Bind, "TileMap", "get_layer_y_sort_origin", 923996154,
-         Godot.Handle (Self), [Layer_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Layer_Y_Sort_Origin;
 
@@ -277,8 +282,9 @@ package body Godot.TileMap is
       Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer);
       Z_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Z_Index);
    begin
-      Runtime.Call (Set_Layer_Z_Index_Bind, "TileMap", "set_layer_z_index", 3937882851, Godot.Handle (Self),
-         [Layer_Argument'Address, Z_Index_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Layer_Z_Index_Bind, "TileMap", "set_layer_z_index", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address, Z_Index_Argument'Address],
+         System.Null_Address);
    end Set_Layer_Z_Index;
 
    Get_Layer_Z_Index_Bind : Runtime.Method_Cache;
@@ -287,8 +293,8 @@ package body Godot.TileMap is
       Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Layer_Z_Index_Bind, "TileMap", "get_layer_z_index", 923996154, Godot.Handle (Self),
-         [Layer_Argument'Address], Result'Address);
+      Runtime.Call (Get_Layer_Z_Index_Bind, "TileMap", "get_layer_z_index", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Layer_Z_Index;
 
@@ -302,7 +308,8 @@ package body Godot.TileMap is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Layer_Navigation_Enabled_Bind, "TileMap", "set_layer_navigation_enabled", 300928843,
-         Godot.Handle (Self), [Layer_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address, Enabled_Argument'Address],
+         System.Null_Address);
    end Set_Layer_Navigation_Enabled;
 
    Is_Layer_Navigation_Enabled_Bind : Runtime.Method_Cache;
@@ -312,7 +319,7 @@ package body Godot.TileMap is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Layer_Navigation_Enabled_Bind, "TileMap", "is_layer_navigation_enabled", 1116898809,
-         Godot.Handle (Self), [Layer_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Layer_Navigation_Enabled;
 
@@ -326,7 +333,7 @@ package body Godot.TileMap is
       Map_Argument : aliased constant Godot.RID := Map;
    begin
       Runtime.Call (Set_Layer_Navigation_Map_Bind, "TileMap", "set_layer_navigation_map", 4040184819,
-         Godot.Handle (Self), [Layer_Argument'Address, Map_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address, Map_Argument'Address], System.Null_Address);
    end Set_Layer_Navigation_Map;
 
    Get_Layer_Navigation_Map_Bind : Runtime.Method_Cache;
@@ -336,7 +343,7 @@ package body Godot.TileMap is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Get_Layer_Navigation_Map_Bind, "TileMap", "get_layer_navigation_map", 495598643,
-         Godot.Handle (Self), [Layer_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address], Result'Address);
       return Result;
    end Get_Layer_Navigation_Map;
 
@@ -346,7 +353,7 @@ package body Godot.TileMap is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Collision_Animatable_Bind, "TileMap", "set_collision_animatable", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Collision_Animatable;
 
    Is_Collision_Animatable_Bind : Runtime.Method_Cache;
@@ -354,8 +361,8 @@ package body Godot.TileMap is
    function Is_Collision_Animatable (Self : Godot.TileMap.TileMap) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Collision_Animatable_Bind, "TileMap", "is_collision_animatable", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Collision_Animatable_Bind, "TileMap", "is_collision_animatable", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Collision_Animatable;
 
@@ -368,7 +375,7 @@ package body Godot.TileMap is
         Godot.TileMap.VisibilityMode'Enum_Rep (Collision_Visibility_Mode);
    begin
       Runtime.Call (Set_Collision_Visibility_Mode_Bind, "TileMap", "set_collision_visibility_mode", 3193440636,
-         Godot.Handle (Self), [Collision_Visibility_Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Collision_Visibility_Mode_Argument'Address], System.Null_Address);
    end Set_Collision_Visibility_Mode;
 
    Get_Collision_Visibility_Mode_Bind : Runtime.Method_Cache;
@@ -377,7 +384,7 @@ package body Godot.TileMap is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Collision_Visibility_Mode_Bind, "TileMap", "get_collision_visibility_mode", 1697018252,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TileMap.VisibilityMode'Enum_Val (Result);
    end Get_Collision_Visibility_Mode;
 
@@ -390,7 +397,7 @@ package body Godot.TileMap is
         Godot.TileMap.VisibilityMode'Enum_Rep (Navigation_Visibility_Mode);
    begin
       Runtime.Call (Set_Navigation_Visibility_Mode_Bind, "TileMap", "set_navigation_visibility_mode", 3193440636,
-         Godot.Handle (Self), [Navigation_Visibility_Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Navigation_Visibility_Mode_Argument'Address], System.Null_Address);
    end Set_Navigation_Visibility_Mode;
 
    Get_Navigation_Visibility_Mode_Bind : Runtime.Method_Cache;
@@ -399,7 +406,7 @@ package body Godot.TileMap is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Navigation_Visibility_Mode_Bind, "TileMap", "get_navigation_visibility_mode", 1697018252,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TileMap.VisibilityMode'Enum_Val (Result);
    end Get_Navigation_Visibility_Mode;
 
@@ -418,8 +425,8 @@ package body Godot.TileMap is
       Atlas_Coords_Argument : aliased constant Godot.Vector2i := Atlas_Coords;
       Alternative_Tile_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Alternative_Tile);
    begin
-      Runtime.Call (Set_Cell_Bind, "TileMap", "set_cell", 966713560, Godot.Handle (Self), [Layer_Argument'Address,
-         Coords_Argument'Address, Source_Id_Argument'Address, Atlas_Coords_Argument'Address,
+      Runtime.Call (Set_Cell_Bind, "TileMap", "set_cell", 966713560, Runtime.Not_Null (Godot.Handle (Self)),
+         [Layer_Argument'Address, Coords_Argument'Address, Source_Id_Argument'Address, Atlas_Coords_Argument'Address,
          Alternative_Tile_Argument'Address], System.Null_Address);
    end Set_Cell;
 
@@ -432,7 +439,7 @@ package body Godot.TileMap is
       Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer);
       Coords_Argument : aliased constant Godot.Vector2i := Coords;
    begin
-      Runtime.Call (Erase_Cell_Bind, "TileMap", "erase_cell", 2311374912, Godot.Handle (Self),
+      Runtime.Call (Erase_Cell_Bind, "TileMap", "erase_cell", 2311374912, Runtime.Not_Null (Godot.Handle (Self)),
          [Layer_Argument'Address, Coords_Argument'Address], System.Null_Address);
    end Erase_Cell;
 
@@ -448,8 +455,9 @@ package body Godot.TileMap is
       Use_Proxies_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Use_Proxies);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Cell_Source_Id_Bind, "TileMap", "get_cell_source_id", 551761942, Godot.Handle (Self),
-         [Layer_Argument'Address, Coords_Argument'Address, Use_Proxies_Argument'Address], Result'Address);
+      Runtime.Call (Get_Cell_Source_Id_Bind, "TileMap", "get_cell_source_id", 551761942,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address, Coords_Argument'Address,
+         Use_Proxies_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Cell_Source_Id;
 
@@ -465,8 +473,9 @@ package body Godot.TileMap is
       Use_Proxies_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Use_Proxies);
       Result : aliased Godot.Vector2i;
    begin
-      Runtime.Call (Get_Cell_Atlas_Coords_Bind, "TileMap", "get_cell_atlas_coords", 1869815066, Godot.Handle (Self),
-         [Layer_Argument'Address, Coords_Argument'Address, Use_Proxies_Argument'Address], Result'Address);
+      Runtime.Call (Get_Cell_Atlas_Coords_Bind, "TileMap", "get_cell_atlas_coords", 1869815066,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address, Coords_Argument'Address,
+         Use_Proxies_Argument'Address], Result'Address);
       return Result;
    end Get_Cell_Atlas_Coords;
 
@@ -483,8 +492,8 @@ package body Godot.TileMap is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Cell_Alternative_Tile_Bind, "TileMap", "get_cell_alternative_tile", 551761942,
-         Godot.Handle (Self), [Layer_Argument'Address, Coords_Argument'Address, Use_Proxies_Argument'Address],
-         Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address, Coords_Argument'Address,
+         Use_Proxies_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Cell_Alternative_Tile;
 
@@ -500,10 +509,10 @@ package body Godot.TileMap is
       Use_Proxies_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Use_Proxies);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Cell_Tile_Data_Bind, "TileMap", "get_cell_tile_data", 2849631287, Godot.Handle (Self),
-         [Layer_Argument'Address, Coords_Argument'Address, Use_Proxies_Argument'Address], Result'Address);
-      return Godot.TileData.TileData'Class (Runtime.Wrap (Result, Godot.TileData.TileData'Tag, Counted => False,
-         Owned => True));
+      Runtime.Call (Get_Cell_Tile_Data_Bind, "TileMap", "get_cell_tile_data", 2849631287,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address, Coords_Argument'Address,
+         Use_Proxies_Argument'Address], Result'Address);
+      return Godot.TileData.TileData'Class (Runtime.Wrap (Result, Godot.TileData.TileData'Tag, Owned => False));
    end Get_Cell_Tile_Data;
 
    Is_Cell_Flipped_H_Bind : Runtime.Method_Cache;
@@ -518,8 +527,9 @@ package body Godot.TileMap is
       Use_Proxies_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Use_Proxies);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Cell_Flipped_H_Bind, "TileMap", "is_cell_flipped_h", 2908343862, Godot.Handle (Self),
-         [Layer_Argument'Address, Coords_Argument'Address, Use_Proxies_Argument'Address], Result'Address);
+      Runtime.Call (Is_Cell_Flipped_H_Bind, "TileMap", "is_cell_flipped_h", 2908343862,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address, Coords_Argument'Address,
+         Use_Proxies_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Cell_Flipped_H;
 
@@ -535,8 +545,9 @@ package body Godot.TileMap is
       Use_Proxies_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Use_Proxies);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Cell_Flipped_V_Bind, "TileMap", "is_cell_flipped_v", 2908343862, Godot.Handle (Self),
-         [Layer_Argument'Address, Coords_Argument'Address, Use_Proxies_Argument'Address], Result'Address);
+      Runtime.Call (Is_Cell_Flipped_V_Bind, "TileMap", "is_cell_flipped_v", 2908343862,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address, Coords_Argument'Address,
+         Use_Proxies_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Cell_Flipped_V;
 
@@ -552,8 +563,9 @@ package body Godot.TileMap is
       Use_Proxies_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Use_Proxies);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Cell_Transposed_Bind, "TileMap", "is_cell_transposed", 2908343862, Godot.Handle (Self),
-         [Layer_Argument'Address, Coords_Argument'Address, Use_Proxies_Argument'Address], Result'Address);
+      Runtime.Call (Is_Cell_Transposed_Bind, "TileMap", "is_cell_transposed", 2908343862,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address, Coords_Argument'Address,
+         Use_Proxies_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Cell_Transposed;
 
@@ -564,7 +576,7 @@ package body Godot.TileMap is
       Result : aliased Godot.Vector2i;
    begin
       Runtime.Call (Get_Coords_For_Body_Rid_Bind, "TileMap", "get_coords_for_body_rid", 291584212,
-         Godot.Handle (Self), [Body_Value_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Body_Value_Argument'Address], Result'Address);
       return Result;
    end Get_Coords_For_Body_Rid;
 
@@ -574,8 +586,8 @@ package body Godot.TileMap is
       Body_Value_Argument : aliased constant Godot.RID := Body_Value;
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Layer_For_Body_Rid_Bind, "TileMap", "get_layer_for_body_rid", 3917799429, Godot.Handle (Self),
-         [Body_Value_Argument'Address], Result'Address);
+      Runtime.Call (Get_Layer_For_Body_Rid_Bind, "TileMap", "get_layer_for_body_rid", 3917799429,
+         Runtime.Not_Null (Godot.Handle (Self)), [Body_Value_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Layer_For_Body_Rid;
 
@@ -588,10 +600,10 @@ package body Godot.TileMap is
       Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Pattern_Bind, "TileMap", "get_pattern", 2833570986, Godot.Handle (Self),
+      Runtime.Call (Get_Pattern_Bind, "TileMap", "get_pattern", 2833570986, Runtime.Not_Null (Godot.Handle (Self)),
          [Layer_Argument'Address, Coords_Array.Value.Native'Address], Result'Address);
       return Godot.TileMapPattern.TileMapPattern'Class (Runtime.Wrap (Result, Godot.TileMapPattern.TileMapPattern'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end Get_Pattern;
 
    Map_Pattern_Bind : Runtime.Method_Cache;
@@ -606,7 +618,7 @@ package body Godot.TileMap is
       Pattern_Argument : aliased constant System.Address := Godot.Handle (Pattern);
       Result : aliased Godot.Vector2i;
    begin
-      Runtime.Call (Map_Pattern_Bind, "TileMap", "map_pattern", 1864516957, Godot.Handle (Self),
+      Runtime.Call (Map_Pattern_Bind, "TileMap", "map_pattern", 1864516957, Runtime.Not_Null (Godot.Handle (Self)),
          [Position_In_Tilemap_Argument'Address, Coords_In_Pattern_Argument'Address, Pattern_Argument'Address],
          Result'Address);
       return Result;
@@ -623,7 +635,7 @@ package body Godot.TileMap is
       Position_Argument : aliased constant Godot.Vector2i := Position;
       Pattern_Argument : aliased constant System.Address := Godot.Handle (Pattern);
    begin
-      Runtime.Call (Set_Pattern_Bind, "TileMap", "set_pattern", 1195853946, Godot.Handle (Self),
+      Runtime.Call (Set_Pattern_Bind, "TileMap", "set_pattern", 1195853946, Runtime.Not_Null (Godot.Handle (Self)),
          [Layer_Argument'Address, Position_Argument'Address, Pattern_Argument'Address], System.Null_Address);
    end Set_Pattern;
 
@@ -642,8 +654,9 @@ package body Godot.TileMap is
       Ignore_Empty_Terrains_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Ignore_Empty_Terrains);
    begin
       Runtime.Call (Set_Cells_Terrain_Connect_Bind, "TileMap", "set_cells_terrain_connect", 3578627656,
-         Godot.Handle (Self), [Layer_Argument'Address, Cells.Value.Native'Address, Terrain_Set_Argument'Address,
-         Terrain_Argument'Address, Ignore_Empty_Terrains_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address, Cells.Value.Native'Address,
+         Terrain_Set_Argument'Address, Terrain_Argument'Address, Ignore_Empty_Terrains_Argument'Address],
+         System.Null_Address);
    end Set_Cells_Terrain_Connect;
 
    Set_Cells_Terrain_Path_Bind : Runtime.Method_Cache;
@@ -660,17 +673,18 @@ package body Godot.TileMap is
       Terrain_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Terrain);
       Ignore_Empty_Terrains_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Ignore_Empty_Terrains);
    begin
-      Runtime.Call (Set_Cells_Terrain_Path_Bind, "TileMap", "set_cells_terrain_path", 3578627656, Godot.Handle (Self),
-         [Layer_Argument'Address, Path.Value.Native'Address, Terrain_Set_Argument'Address, Terrain_Argument'Address,
-         Ignore_Empty_Terrains_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Cells_Terrain_Path_Bind, "TileMap", "set_cells_terrain_path", 3578627656,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address, Path.Value.Native'Address,
+         Terrain_Set_Argument'Address, Terrain_Argument'Address, Ignore_Empty_Terrains_Argument'Address],
+         System.Null_Address);
    end Set_Cells_Terrain_Path;
 
    Fix_Invalid_Tiles_Bind : Runtime.Method_Cache;
 
    procedure Fix_Invalid_Tiles (Self : Godot.TileMap.TileMap) is
    begin
-      Runtime.Call (Fix_Invalid_Tiles_Bind, "TileMap", "fix_invalid_tiles", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Fix_Invalid_Tiles_Bind, "TileMap", "fix_invalid_tiles", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Fix_Invalid_Tiles;
 
    Clear_Layer_Bind : Runtime.Method_Cache;
@@ -678,7 +692,7 @@ package body Godot.TileMap is
    procedure Clear_Layer (Self : Godot.TileMap.TileMap; Layer : Integer) is
       Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer);
    begin
-      Runtime.Call (Clear_Layer_Bind, "TileMap", "clear_layer", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Clear_Layer_Bind, "TileMap", "clear_layer", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Layer_Argument'Address], System.Null_Address);
    end Clear_Layer;
 
@@ -686,16 +700,16 @@ package body Godot.TileMap is
 
    procedure Clear (Self : Godot.TileMap.TileMap) is
    begin
-      Runtime.Call (Clear_Bind, "TileMap", "clear", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Clear_Bind, "TileMap", "clear", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear;
 
    Update_Internals_Bind : Runtime.Method_Cache;
 
    procedure Update_Internals (Self : Godot.TileMap.TileMap) is
    begin
-      Runtime.Call (Update_Internals_Bind, "TileMap", "update_internals", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Update_Internals_Bind, "TileMap", "update_internals", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Update_Internals;
 
    Notify_Runtime_Tile_Data_Update_Bind : Runtime.Method_Cache;
@@ -704,7 +718,7 @@ package body Godot.TileMap is
       Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer);
    begin
       Runtime.Call (Notify_Runtime_Tile_Data_Update_Bind, "TileMap", "notify_runtime_tile_data_update", 1025054187,
-         Godot.Handle (Self), [Layer_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address], System.Null_Address);
    end Notify_Runtime_Tile_Data_Update;
 
    Get_Surrounding_Cells_Bind : Runtime.Method_Cache;
@@ -713,8 +727,8 @@ package body Godot.TileMap is
       Coords_Argument : aliased constant Godot.Vector2i := Coords;
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Surrounding_Cells_Bind, "TileMap", "get_surrounding_cells", 2673526557, Godot.Handle (Self),
-         [Coords_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Surrounding_Cells_Bind, "TileMap", "get_surrounding_cells", 2673526557,
+         Runtime.Not_Null (Godot.Handle (Self)), [Coords_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Surrounding_Cells;
 
@@ -724,8 +738,8 @@ package body Godot.TileMap is
       Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer);
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Used_Cells_Bind, "TileMap", "get_used_cells", 663333327, Godot.Handle (Self),
-         [Layer_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Used_Cells_Bind, "TileMap", "get_used_cells", 663333327,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Used_Cells;
 
@@ -743,9 +757,9 @@ package body Godot.TileMap is
       Alternative_Tile_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Alternative_Tile);
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Used_Cells_By_Id_Bind, "TileMap", "get_used_cells_by_id", 2931012785, Godot.Handle (Self),
-         [Layer_Argument'Address, Source_Id_Argument'Address, Atlas_Coords_Argument'Address,
-         Alternative_Tile_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Used_Cells_By_Id_Bind, "TileMap", "get_used_cells_by_id", 2931012785,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address, Source_Id_Argument'Address,
+         Atlas_Coords_Argument'Address, Alternative_Tile_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Used_Cells_By_Id;
 
@@ -754,7 +768,7 @@ package body Godot.TileMap is
    function Get_Used_Rect (Self : Godot.TileMap.TileMap) return Godot.Rect2i is
       Result : aliased Godot.Rect2i;
    begin
-      Runtime.Call (Get_Used_Rect_Bind, "TileMap", "get_used_rect", 410525958, Godot.Handle (Self),
+      Runtime.Call (Get_Used_Rect_Bind, "TileMap", "get_used_rect", 410525958, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Used_Rect;
@@ -765,7 +779,7 @@ package body Godot.TileMap is
       Map_Position_Argument : aliased constant Godot.Vector2i := Map_Position;
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Map_To_Local_Bind, "TileMap", "map_to_local", 108438297, Godot.Handle (Self),
+      Runtime.Call (Map_To_Local_Bind, "TileMap", "map_to_local", 108438297, Runtime.Not_Null (Godot.Handle (Self)),
          [Map_Position_Argument'Address], Result'Address);
       return Result;
    end Map_To_Local;
@@ -776,7 +790,7 @@ package body Godot.TileMap is
       Local_Position_Argument : aliased constant Godot.Vector2 := Local_Position;
       Result : aliased Godot.Vector2i;
    begin
-      Runtime.Call (Local_To_Map_Bind, "TileMap", "local_to_map", 837806996, Godot.Handle (Self),
+      Runtime.Call (Local_To_Map_Bind, "TileMap", "local_to_map", 837806996, Runtime.Not_Null (Godot.Handle (Self)),
          [Local_Position_Argument'Address], Result'Address);
       return Result;
    end Local_To_Map;
@@ -791,8 +805,8 @@ package body Godot.TileMap is
       Neighbor_Argument : aliased constant Interfaces.Integer_64 := Godot.TileSet.CellNeighbor'Enum_Rep (Neighbor);
       Result : aliased Godot.Vector2i;
    begin
-      Runtime.Call (Get_Neighbor_Cell_Bind, "TileMap", "get_neighbor_cell", 986575103, Godot.Handle (Self),
-         [Coords_Argument'Address, Neighbor_Argument'Address], Result'Address);
+      Runtime.Call (Get_Neighbor_Cell_Bind, "TileMap", "get_neighbor_cell", 986575103,
+         Runtime.Not_Null (Godot.Handle (Self)), [Coords_Argument'Address, Neighbor_Argument'Address], Result'Address);
       return Result;
    end Get_Neighbor_Cell;
 
@@ -809,6 +823,15 @@ package body Godot.TileMap is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -979,8 +1002,167 @@ package body Godot.TileMap is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -989,7 +1171,7 @@ package body Godot.TileMap is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("TileMap", Godot.TileMap.TileMap'Tag, Make'Access);
+      Runtime.Register_Class ("TileMap", Godot.TileMap.TileMap'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

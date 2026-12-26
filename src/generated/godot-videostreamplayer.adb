@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Texture2D;
@@ -32,8 +33,7 @@ package body Godot.VideoStreamPlayer is
 
    function Create return VideoStreamPlayer'Class is
    begin
-      return VideoStreamPlayer'Class (Runtime.Construct_Object ("VideoStreamPlayer", VideoStreamPlayer'Tag,
-        Counted => False));
+      return VideoStreamPlayer'Class (Runtime.Construct_Object ("VideoStreamPlayer", VideoStreamPlayer'Tag));
    end Create;
 
    Set_Stream_Bind : Runtime.Method_Cache;
@@ -43,8 +43,8 @@ package body Godot.VideoStreamPlayer is
       Stream : Godot.VideoStream.VideoStream'Class) is
       Stream_Argument : aliased constant System.Address := Godot.Handle (Stream);
    begin
-      Runtime.Call (Set_Stream_Bind, "VideoStreamPlayer", "set_stream", 2317102564, Godot.Handle (Self),
-         [Stream_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Stream_Bind, "VideoStreamPlayer", "set_stream", 2317102564,
+         Runtime.Not_Null (Godot.Handle (Self)), [Stream_Argument'Address], System.Null_Address);
    end Set_Stream;
 
    Get_Stream_Bind : Runtime.Method_Cache;
@@ -52,26 +52,26 @@ package body Godot.VideoStreamPlayer is
    function Get_Stream (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Godot.VideoStream.VideoStream'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Stream_Bind, "VideoStreamPlayer", "get_stream", 438621487, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Stream_Bind, "VideoStreamPlayer", "get_stream", 438621487,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.VideoStream.VideoStream'Class (Runtime.Wrap (Result, Godot.VideoStream.VideoStream'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end Get_Stream;
 
    Play_Bind : Runtime.Method_Cache;
 
    procedure Play (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) is
    begin
-      Runtime.Call (Play_Bind, "VideoStreamPlayer", "play", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Play_Bind, "VideoStreamPlayer", "play", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Play;
 
    Stop_Bind : Runtime.Method_Cache;
 
    procedure Stop (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) is
    begin
-      Runtime.Call (Stop_Bind, "VideoStreamPlayer", "stop", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Stop_Bind, "VideoStreamPlayer", "stop", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Stop;
 
    Is_Playing_Bind : Runtime.Method_Cache;
@@ -79,8 +79,8 @@ package body Godot.VideoStreamPlayer is
    function Is_Playing (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Playing_Bind, "VideoStreamPlayer", "is_playing", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Playing_Bind, "VideoStreamPlayer", "is_playing", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Playing;
 
@@ -89,8 +89,8 @@ package body Godot.VideoStreamPlayer is
    procedure Set_Paused (Self : Godot.VideoStreamPlayer.VideoStreamPlayer; Paused : Boolean) is
       Paused_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Paused);
    begin
-      Runtime.Call (Set_Paused_Bind, "VideoStreamPlayer", "set_paused", 2586408642, Godot.Handle (Self),
-         [Paused_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Paused_Bind, "VideoStreamPlayer", "set_paused", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Paused_Argument'Address], System.Null_Address);
    end Set_Paused;
 
    Is_Paused_Bind : Runtime.Method_Cache;
@@ -98,8 +98,8 @@ package body Godot.VideoStreamPlayer is
    function Is_Paused (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Paused_Bind, "VideoStreamPlayer", "is_paused", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Paused_Bind, "VideoStreamPlayer", "is_paused", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Paused;
 
@@ -108,8 +108,8 @@ package body Godot.VideoStreamPlayer is
    procedure Set_Loop (Self : Godot.VideoStreamPlayer.VideoStreamPlayer; Loop_Value : Boolean) is
       Loop_Value_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Loop_Value);
    begin
-      Runtime.Call (Set_Loop_Bind, "VideoStreamPlayer", "set_loop", 2586408642, Godot.Handle (Self),
-         [Loop_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Loop_Bind, "VideoStreamPlayer", "set_loop", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Loop_Value_Argument'Address], System.Null_Address);
    end Set_Loop;
 
    Has_Loop_Bind : Runtime.Method_Cache;
@@ -117,7 +117,7 @@ package body Godot.VideoStreamPlayer is
    function Has_Loop (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Loop_Bind, "VideoStreamPlayer", "has_loop", 36873697, Godot.Handle (Self),
+      Runtime.Call (Has_Loop_Bind, "VideoStreamPlayer", "has_loop", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Has_Loop;
@@ -127,8 +127,8 @@ package body Godot.VideoStreamPlayer is
    procedure Set_Volume (Self : Godot.VideoStreamPlayer.VideoStreamPlayer; Volume : Float) is
       Volume_Argument : aliased constant Long_Float := Long_Float (Volume);
    begin
-      Runtime.Call (Set_Volume_Bind, "VideoStreamPlayer", "set_volume", 373806689, Godot.Handle (Self),
-         [Volume_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Volume_Bind, "VideoStreamPlayer", "set_volume", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Volume_Argument'Address], System.Null_Address);
    end Set_Volume;
 
    Get_Volume_Bind : Runtime.Method_Cache;
@@ -136,8 +136,8 @@ package body Godot.VideoStreamPlayer is
    function Get_Volume (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Volume_Bind, "VideoStreamPlayer", "get_volume", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Volume_Bind, "VideoStreamPlayer", "get_volume", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Volume;
 
@@ -146,8 +146,8 @@ package body Godot.VideoStreamPlayer is
    procedure Set_Volume_Db (Self : Godot.VideoStreamPlayer.VideoStreamPlayer; Db : Float) is
       Db_Argument : aliased constant Long_Float := Long_Float (Db);
    begin
-      Runtime.Call (Set_Volume_Db_Bind, "VideoStreamPlayer", "set_volume_db", 373806689, Godot.Handle (Self),
-         [Db_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Volume_Db_Bind, "VideoStreamPlayer", "set_volume_db", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Db_Argument'Address], System.Null_Address);
    end Set_Volume_Db;
 
    Get_Volume_Db_Bind : Runtime.Method_Cache;
@@ -155,8 +155,8 @@ package body Godot.VideoStreamPlayer is
    function Get_Volume_Db (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Volume_Db_Bind, "VideoStreamPlayer", "get_volume_db", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Volume_Db_Bind, "VideoStreamPlayer", "get_volume_db", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Volume_Db;
 
@@ -165,8 +165,8 @@ package body Godot.VideoStreamPlayer is
    procedure Set_Speed_Scale (Self : Godot.VideoStreamPlayer.VideoStreamPlayer; Speed_Scale : Float) is
       Speed_Scale_Argument : aliased constant Long_Float := Long_Float (Speed_Scale);
    begin
-      Runtime.Call (Set_Speed_Scale_Bind, "VideoStreamPlayer", "set_speed_scale", 373806689, Godot.Handle (Self),
-         [Speed_Scale_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Speed_Scale_Bind, "VideoStreamPlayer", "set_speed_scale", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Speed_Scale_Argument'Address], System.Null_Address);
    end Set_Speed_Scale;
 
    Get_Speed_Scale_Bind : Runtime.Method_Cache;
@@ -174,8 +174,8 @@ package body Godot.VideoStreamPlayer is
    function Get_Speed_Scale (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Speed_Scale_Bind, "VideoStreamPlayer", "get_speed_scale", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Speed_Scale_Bind, "VideoStreamPlayer", "get_speed_scale", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Speed_Scale;
 
@@ -184,8 +184,8 @@ package body Godot.VideoStreamPlayer is
    procedure Set_Audio_Track (Self : Godot.VideoStreamPlayer.VideoStreamPlayer; Track : Integer) is
       Track_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Track);
    begin
-      Runtime.Call (Set_Audio_Track_Bind, "VideoStreamPlayer", "set_audio_track", 1286410249, Godot.Handle (Self),
-         [Track_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Audio_Track_Bind, "VideoStreamPlayer", "set_audio_track", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Track_Argument'Address], System.Null_Address);
    end Set_Audio_Track;
 
    Get_Audio_Track_Bind : Runtime.Method_Cache;
@@ -193,8 +193,8 @@ package body Godot.VideoStreamPlayer is
    function Get_Audio_Track (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Audio_Track_Bind, "VideoStreamPlayer", "get_audio_track", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Audio_Track_Bind, "VideoStreamPlayer", "get_audio_track", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Audio_Track;
 
@@ -203,8 +203,8 @@ package body Godot.VideoStreamPlayer is
    function Get_Stream_Name (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Stream_Name_Bind, "VideoStreamPlayer", "get_stream_name", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Stream_Name_Bind, "VideoStreamPlayer", "get_stream_name", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Stream_Name;
 
@@ -213,8 +213,8 @@ package body Godot.VideoStreamPlayer is
    function Get_Stream_Length (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Long_Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Stream_Length_Bind, "VideoStreamPlayer", "get_stream_length", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Stream_Length_Bind, "VideoStreamPlayer", "get_stream_length", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Stream_Length;
 
@@ -224,7 +224,7 @@ package body Godot.VideoStreamPlayer is
       Position_Argument : aliased constant Long_Float := Position;
    begin
       Runtime.Call (Set_Stream_Position_Bind, "VideoStreamPlayer", "set_stream_position", 373806689,
-         Godot.Handle (Self), [Position_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Position_Argument'Address], System.Null_Address);
    end Set_Stream_Position;
 
    Get_Stream_Position_Bind : Runtime.Method_Cache;
@@ -233,7 +233,7 @@ package body Godot.VideoStreamPlayer is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Stream_Position_Bind, "VideoStreamPlayer", "get_stream_position", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Stream_Position;
 
@@ -242,8 +242,8 @@ package body Godot.VideoStreamPlayer is
    procedure Set_Autoplay (Self : Godot.VideoStreamPlayer.VideoStreamPlayer; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Autoplay_Bind, "VideoStreamPlayer", "set_autoplay", 2586408642, Godot.Handle (Self),
-         [Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Autoplay_Bind, "VideoStreamPlayer", "set_autoplay", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Autoplay;
 
    Has_Autoplay_Bind : Runtime.Method_Cache;
@@ -251,8 +251,8 @@ package body Godot.VideoStreamPlayer is
    function Has_Autoplay (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Autoplay_Bind, "VideoStreamPlayer", "has_autoplay", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Has_Autoplay_Bind, "VideoStreamPlayer", "has_autoplay", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Has_Autoplay;
 
@@ -261,8 +261,8 @@ package body Godot.VideoStreamPlayer is
    procedure Set_Expand (Self : Godot.VideoStreamPlayer.VideoStreamPlayer; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Expand_Bind, "VideoStreamPlayer", "set_expand", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Expand_Bind, "VideoStreamPlayer", "set_expand", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Expand;
 
    Has_Expand_Bind : Runtime.Method_Cache;
@@ -270,8 +270,8 @@ package body Godot.VideoStreamPlayer is
    function Has_Expand (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Expand_Bind, "VideoStreamPlayer", "has_expand", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Has_Expand_Bind, "VideoStreamPlayer", "has_expand", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Has_Expand;
 
@@ -281,7 +281,7 @@ package body Godot.VideoStreamPlayer is
       Msec_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Msec);
    begin
       Runtime.Call (Set_Buffering_Msec_Bind, "VideoStreamPlayer", "set_buffering_msec", 1286410249,
-         Godot.Handle (Self), [Msec_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Msec_Argument'Address], System.Null_Address);
    end Set_Buffering_Msec;
 
    Get_Buffering_Msec_Bind : Runtime.Method_Cache;
@@ -290,7 +290,7 @@ package body Godot.VideoStreamPlayer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Buffering_Msec_Bind, "VideoStreamPlayer", "get_buffering_msec", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Buffering_Msec;
 
@@ -298,7 +298,7 @@ package body Godot.VideoStreamPlayer is
 
    procedure Set_Bus (Self : Godot.VideoStreamPlayer.VideoStreamPlayer; Bus : Godot.StringName) is
    begin
-      Runtime.Call (Set_Bus_Bind, "VideoStreamPlayer", "set_bus", 3304788590, Godot.Handle (Self),
+      Runtime.Call (Set_Bus_Bind, "VideoStreamPlayer", "set_bus", 3304788590, Runtime.Not_Null (Godot.Handle (Self)),
          [Bus.Value.Native'Address], System.Null_Address);
    end Set_Bus;
 
@@ -307,7 +307,7 @@ package body Godot.VideoStreamPlayer is
    function Get_Bus (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Godot.StringName is
       Result : aliased Godot.StringName;
    begin
-      Runtime.Call (Get_Bus_Bind, "VideoStreamPlayer", "get_bus", 2002593661, Godot.Handle (Self),
+      Runtime.Call (Get_Bus_Bind, "VideoStreamPlayer", "get_bus", 2002593661, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Bus;
@@ -318,10 +318,9 @@ package body Godot.VideoStreamPlayer is
      (Self : Godot.VideoStreamPlayer.VideoStreamPlayer) return Godot.Texture2D.Texture2D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Video_Texture_Bind, "VideoStreamPlayer", "get_video_texture", 3635182373, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Video_Texture_Bind, "VideoStreamPlayer", "get_video_texture", 3635182373,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Video_Texture;
 
    package body Extension is
@@ -337,6 +336,15 @@ package body Godot.VideoStreamPlayer is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -636,8 +644,167 @@ package body Godot.VideoStreamPlayer is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -646,7 +813,8 @@ package body Godot.VideoStreamPlayer is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("VideoStreamPlayer", Godot.VideoStreamPlayer.VideoStreamPlayer'Tag, Make'Access);
+      Runtime.Register_Class ("VideoStreamPlayer", Godot.VideoStreamPlayer.VideoStreamPlayer'Tag, Make'Access,
+        Counted => False);
    end Register;
 
 begin

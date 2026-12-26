@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with System;
 with Ada.Unchecked_Deallocation;
@@ -27,8 +28,8 @@ package body Godot.RenderSceneData is
    function Get_Cam_Transform (Self : Godot.RenderSceneData.RenderSceneData) return Godot.Transform3D is
       Result : aliased Godot.Transform3D;
    begin
-      Runtime.Call (Get_Cam_Transform_Bind, "RenderSceneData", "get_cam_transform", 3229777777, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Cam_Transform_Bind, "RenderSceneData", "get_cam_transform", 3229777777,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Cam_Transform;
 
@@ -37,8 +38,8 @@ package body Godot.RenderSceneData is
    function Get_Cam_Projection (Self : Godot.RenderSceneData.RenderSceneData) return Godot.Projection is
       Result : aliased Godot.Projection;
    begin
-      Runtime.Call (Get_Cam_Projection_Bind, "RenderSceneData", "get_cam_projection", 2910717950, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Cam_Projection_Bind, "RenderSceneData", "get_cam_projection", 2910717950,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Cam_Projection;
 
@@ -47,8 +48,8 @@ package body Godot.RenderSceneData is
    function Get_View_Count (Self : Godot.RenderSceneData.RenderSceneData) return Interfaces.Unsigned_32 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_View_Count_Bind, "RenderSceneData", "get_view_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_View_Count_Bind, "RenderSceneData", "get_view_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_View_Count;
 
@@ -61,7 +62,7 @@ package body Godot.RenderSceneData is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_View_Eye_Offset_Bind, "RenderSceneData", "get_view_eye_offset", 711720468,
-         Godot.Handle (Self), [View_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [View_Argument'Address], Result'Address);
       return Result;
    end Get_View_Eye_Offset;
 
@@ -74,7 +75,7 @@ package body Godot.RenderSceneData is
       Result : aliased Godot.Projection;
    begin
       Runtime.Call (Get_View_Projection_Bind, "RenderSceneData", "get_view_projection", 3179846605,
-         Godot.Handle (Self), [View_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [View_Argument'Address], Result'Address);
       return Result;
    end Get_View_Projection;
 
@@ -83,8 +84,8 @@ package body Godot.RenderSceneData is
    function Get_Uniform_Buffer (Self : Godot.RenderSceneData.RenderSceneData) return Godot.RID is
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Get_Uniform_Buffer_Bind, "RenderSceneData", "get_uniform_buffer", 2944877500, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Uniform_Buffer_Bind, "RenderSceneData", "get_uniform_buffer", 2944877500,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Uniform_Buffer;
 
@@ -102,6 +103,15 @@ package body Godot.RenderSceneData is
          return Conversions.To_Address (Instance);
       end New_Instance;
 
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
+
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
       begin
@@ -114,8 +124,167 @@ package body Godot.RenderSceneData is
       begin
          Class := Registry.New_Class (Name, "RenderSceneData", New_Instance'Unrestricted_Access,
            Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -124,7 +293,8 @@ package body Godot.RenderSceneData is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("RenderSceneData", Godot.RenderSceneData.RenderSceneData'Tag, Make'Access);
+      Runtime.Register_Class ("RenderSceneData", Godot.RenderSceneData.RenderSceneData'Tag, Make'Access,
+        Counted => False);
    end Register;
 
 begin

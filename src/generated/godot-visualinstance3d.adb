@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Virtuals;
@@ -28,8 +29,7 @@ package body Godot.VisualInstance3D is
 
    function Create return VisualInstance3D'Class is
    begin
-      return VisualInstance3D'Class (Runtime.Construct_Object ("VisualInstance3D", VisualInstance3D'Tag,
-        Counted => False));
+      return VisualInstance3D'Class (Runtime.Construct_Object ("VisualInstance3D", VisualInstance3D'Tag));
    end Create;
 
    Set_Base_Bind : Runtime.Method_Cache;
@@ -37,7 +37,7 @@ package body Godot.VisualInstance3D is
    procedure Set_Base (Self : Godot.VisualInstance3D.VisualInstance3D; Base : Godot.RID) is
       Base_Argument : aliased constant Godot.RID := Base;
    begin
-      Runtime.Call (Set_Base_Bind, "VisualInstance3D", "set_base", 2722037293, Godot.Handle (Self),
+      Runtime.Call (Set_Base_Bind, "VisualInstance3D", "set_base", 2722037293, Runtime.Not_Null (Godot.Handle (Self)),
          [Base_Argument'Address], System.Null_Address);
    end Set_Base;
 
@@ -46,7 +46,7 @@ package body Godot.VisualInstance3D is
    function Get_Base (Self : Godot.VisualInstance3D.VisualInstance3D) return Godot.RID is
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Get_Base_Bind, "VisualInstance3D", "get_base", 2944877500, Godot.Handle (Self),
+      Runtime.Call (Get_Base_Bind, "VisualInstance3D", "get_base", 2944877500, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Base;
@@ -56,8 +56,8 @@ package body Godot.VisualInstance3D is
    function Get_Instance (Self : Godot.VisualInstance3D.VisualInstance3D) return Godot.RID is
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Get_Instance_Bind, "VisualInstance3D", "get_instance", 2944877500, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Instance_Bind, "VisualInstance3D", "get_instance", 2944877500,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Instance;
 
@@ -66,8 +66,8 @@ package body Godot.VisualInstance3D is
    procedure Set_Layer_Mask (Self : Godot.VisualInstance3D.VisualInstance3D; Mask : Interfaces.Unsigned_32) is
       Mask_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Mask);
    begin
-      Runtime.Call (Set_Layer_Mask_Bind, "VisualInstance3D", "set_layer_mask", 1286410249, Godot.Handle (Self),
-         [Mask_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Layer_Mask_Bind, "VisualInstance3D", "set_layer_mask", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mask_Argument'Address], System.Null_Address);
    end Set_Layer_Mask;
 
    Get_Layer_Mask_Bind : Runtime.Method_Cache;
@@ -75,8 +75,8 @@ package body Godot.VisualInstance3D is
    function Get_Layer_Mask (Self : Godot.VisualInstance3D.VisualInstance3D) return Interfaces.Unsigned_32 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Layer_Mask_Bind, "VisualInstance3D", "get_layer_mask", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Layer_Mask_Bind, "VisualInstance3D", "get_layer_mask", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Layer_Mask;
 
@@ -90,7 +90,8 @@ package body Godot.VisualInstance3D is
       Value_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Value);
    begin
       Runtime.Call (Set_Layer_Mask_Value_Bind, "VisualInstance3D", "set_layer_mask_value", 300928843,
-         Godot.Handle (Self), [Layer_Number_Argument'Address, Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Number_Argument'Address, Value_Argument'Address],
+         System.Null_Address);
    end Set_Layer_Mask_Value;
 
    Get_Layer_Mask_Value_Bind : Runtime.Method_Cache;
@@ -102,7 +103,7 @@ package body Godot.VisualInstance3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Layer_Mask_Value_Bind, "VisualInstance3D", "get_layer_mask_value", 1116898809,
-         Godot.Handle (Self), [Layer_Number_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Number_Argument'Address], Result'Address);
       return Result /= 0;
    end Get_Layer_Mask_Value;
 
@@ -111,8 +112,8 @@ package body Godot.VisualInstance3D is
    procedure Set_Sorting_Offset (Self : Godot.VisualInstance3D.VisualInstance3D; Offset : Float) is
       Offset_Argument : aliased constant Long_Float := Long_Float (Offset);
    begin
-      Runtime.Call (Set_Sorting_Offset_Bind, "VisualInstance3D", "set_sorting_offset", 373806689, Godot.Handle (Self),
-         [Offset_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Sorting_Offset_Bind, "VisualInstance3D", "set_sorting_offset", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Offset_Argument'Address], System.Null_Address);
    end Set_Sorting_Offset;
 
    Get_Sorting_Offset_Bind : Runtime.Method_Cache;
@@ -121,7 +122,7 @@ package body Godot.VisualInstance3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Sorting_Offset_Bind, "VisualInstance3D", "get_sorting_offset", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Sorting_Offset;
 
@@ -131,7 +132,7 @@ package body Godot.VisualInstance3D is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Sorting_Use_Aabb_Center_Bind, "VisualInstance3D", "set_sorting_use_aabb_center", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Sorting_Use_Aabb_Center;
 
    Is_Sorting_Use_Aabb_Center_Bind : Runtime.Method_Cache;
@@ -140,7 +141,7 @@ package body Godot.VisualInstance3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Sorting_Use_Aabb_Center_Bind, "VisualInstance3D", "is_sorting_use_aabb_center", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Sorting_Use_Aabb_Center;
 
@@ -149,7 +150,7 @@ package body Godot.VisualInstance3D is
    function Get_Aabb (Self : Godot.VisualInstance3D.VisualInstance3D) return Godot.AABB is
       Result : aliased Godot.AABB;
    begin
-      Runtime.Call (Get_Aabb_Bind, "VisualInstance3D", "get_aabb", 1068685055, Godot.Handle (Self),
+      Runtime.Call (Get_Aabb_Bind, "VisualInstance3D", "get_aabb", 1068685055, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Aabb;
@@ -167,6 +168,15 @@ package body Godot.VisualInstance3D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -312,8 +322,167 @@ package body Godot.VisualInstance3D is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -322,7 +491,8 @@ package body Godot.VisualInstance3D is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("VisualInstance3D", Godot.VisualInstance3D.VisualInstance3D'Tag, Make'Access);
+      Runtime.Register_Class ("VisualInstance3D", Godot.VisualInstance3D.VisualInstance3D'Tag, Make'Access,
+        Counted => False);
    end Register;
 
 begin

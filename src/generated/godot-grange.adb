@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Virtuals;
@@ -31,7 +32,7 @@ package body Godot.GRange is
 
    function Create return GRange'Class is
    begin
-      return GRange'Class (Runtime.Construct_Object ("Range", GRange'Tag, Counted => False));
+      return GRange'Class (Runtime.Construct_Object ("Range", GRange'Tag));
    end Create;
 
    Get_Value_Bind : Runtime.Method_Cache;
@@ -39,8 +40,8 @@ package body Godot.GRange is
    function Get_Value (Self : Godot.GRange.GRange) return Long_Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Value_Bind, "Range", "get_value", 1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Value_Bind, "Range", "get_value", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Value;
 
@@ -49,8 +50,8 @@ package body Godot.GRange is
    function Get_Min (Self : Godot.GRange.GRange) return Long_Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Min_Bind, "Range", "get_min", 1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Min_Bind, "Range", "get_min", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Min;
 
@@ -59,8 +60,8 @@ package body Godot.GRange is
    function Get_Max (Self : Godot.GRange.GRange) return Long_Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Max_Bind, "Range", "get_max", 1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Max_Bind, "Range", "get_max", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Max;
 
@@ -69,8 +70,8 @@ package body Godot.GRange is
    function Get_Step (Self : Godot.GRange.GRange) return Long_Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Step_Bind, "Range", "get_step", 1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Step_Bind, "Range", "get_step", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Step;
 
@@ -79,8 +80,8 @@ package body Godot.GRange is
    function Get_Page (Self : Godot.GRange.GRange) return Long_Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Page_Bind, "Range", "get_page", 1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Page_Bind, "Range", "get_page", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Page;
 
@@ -89,8 +90,8 @@ package body Godot.GRange is
    function Get_As_Ratio (Self : Godot.GRange.GRange) return Long_Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_As_Ratio_Bind, "Range", "get_as_ratio", 1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_As_Ratio_Bind, "Range", "get_as_ratio", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_As_Ratio;
 
@@ -99,8 +100,8 @@ package body Godot.GRange is
    procedure Set_Value (Self : Godot.GRange.GRange; Value : Long_Float) is
       Value_Argument : aliased constant Long_Float := Value;
    begin
-      Runtime.Call (Set_Value_Bind, "Range", "set_value", 373806689, Godot.Handle (Self), [Value_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Value_Bind, "Range", "set_value", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
+         [Value_Argument'Address], System.Null_Address);
    end Set_Value;
 
    Set_Value_No_Signal_Bind : Runtime.Method_Cache;
@@ -108,8 +109,8 @@ package body Godot.GRange is
    procedure Set_Value_No_Signal (Self : Godot.GRange.GRange; Value : Long_Float) is
       Value_Argument : aliased constant Long_Float := Value;
    begin
-      Runtime.Call (Set_Value_No_Signal_Bind, "Range", "set_value_no_signal", 373806689, Godot.Handle (Self),
-         [Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Value_No_Signal_Bind, "Range", "set_value_no_signal", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Value_Argument'Address], System.Null_Address);
    end Set_Value_No_Signal;
 
    Set_Min_Bind : Runtime.Method_Cache;
@@ -117,8 +118,8 @@ package body Godot.GRange is
    procedure Set_Min (Self : Godot.GRange.GRange; Minimum : Long_Float) is
       Minimum_Argument : aliased constant Long_Float := Minimum;
    begin
-      Runtime.Call (Set_Min_Bind, "Range", "set_min", 373806689, Godot.Handle (Self), [Minimum_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Min_Bind, "Range", "set_min", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
+         [Minimum_Argument'Address], System.Null_Address);
    end Set_Min;
 
    Set_Max_Bind : Runtime.Method_Cache;
@@ -126,8 +127,8 @@ package body Godot.GRange is
    procedure Set_Max (Self : Godot.GRange.GRange; Maximum : Long_Float) is
       Maximum_Argument : aliased constant Long_Float := Maximum;
    begin
-      Runtime.Call (Set_Max_Bind, "Range", "set_max", 373806689, Godot.Handle (Self), [Maximum_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Max_Bind, "Range", "set_max", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
+         [Maximum_Argument'Address], System.Null_Address);
    end Set_Max;
 
    Set_Step_Bind : Runtime.Method_Cache;
@@ -135,8 +136,8 @@ package body Godot.GRange is
    procedure Set_Step (Self : Godot.GRange.GRange; Step : Long_Float) is
       Step_Argument : aliased constant Long_Float := Step;
    begin
-      Runtime.Call (Set_Step_Bind, "Range", "set_step", 373806689, Godot.Handle (Self), [Step_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Step_Bind, "Range", "set_step", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
+         [Step_Argument'Address], System.Null_Address);
    end Set_Step;
 
    Set_Page_Bind : Runtime.Method_Cache;
@@ -144,8 +145,8 @@ package body Godot.GRange is
    procedure Set_Page (Self : Godot.GRange.GRange; Pagesize : Long_Float) is
       Pagesize_Argument : aliased constant Long_Float := Pagesize;
    begin
-      Runtime.Call (Set_Page_Bind, "Range", "set_page", 373806689, Godot.Handle (Self), [Pagesize_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Page_Bind, "Range", "set_page", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
+         [Pagesize_Argument'Address], System.Null_Address);
    end Set_Page;
 
    Set_As_Ratio_Bind : Runtime.Method_Cache;
@@ -153,7 +154,7 @@ package body Godot.GRange is
    procedure Set_As_Ratio (Self : Godot.GRange.GRange; Value : Long_Float) is
       Value_Argument : aliased constant Long_Float := Value;
    begin
-      Runtime.Call (Set_As_Ratio_Bind, "Range", "set_as_ratio", 373806689, Godot.Handle (Self),
+      Runtime.Call (Set_As_Ratio_Bind, "Range", "set_as_ratio", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
          [Value_Argument'Address], System.Null_Address);
    end Set_As_Ratio;
 
@@ -162,8 +163,8 @@ package body Godot.GRange is
    procedure Set_Use_Rounded_Values (Self : Godot.GRange.GRange; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Use_Rounded_Values_Bind, "Range", "set_use_rounded_values", 2586408642, Godot.Handle (Self),
-         [Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Use_Rounded_Values_Bind, "Range", "set_use_rounded_values", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Use_Rounded_Values;
 
    Is_Using_Rounded_Values_Bind : Runtime.Method_Cache;
@@ -171,8 +172,8 @@ package body Godot.GRange is
    function Is_Using_Rounded_Values (Self : Godot.GRange.GRange) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Using_Rounded_Values_Bind, "Range", "is_using_rounded_values", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Using_Rounded_Values_Bind, "Range", "is_using_rounded_values", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Using_Rounded_Values;
 
@@ -181,7 +182,7 @@ package body Godot.GRange is
    procedure Set_Exp_Ratio (Self : Godot.GRange.GRange; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Exp_Ratio_Bind, "Range", "set_exp_ratio", 2586408642, Godot.Handle (Self),
+      Runtime.Call (Set_Exp_Ratio_Bind, "Range", "set_exp_ratio", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
          [Enabled_Argument'Address], System.Null_Address);
    end Set_Exp_Ratio;
 
@@ -190,8 +191,8 @@ package body Godot.GRange is
    function Is_Ratio_Exp (Self : Godot.GRange.GRange) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Ratio_Exp_Bind, "Range", "is_ratio_exp", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Is_Ratio_Exp_Bind, "Range", "is_ratio_exp", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Ratio_Exp;
 
@@ -200,8 +201,8 @@ package body Godot.GRange is
    procedure Set_Allow_Greater (Self : Godot.GRange.GRange; Allow : Boolean) is
       Allow_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Allow);
    begin
-      Runtime.Call (Set_Allow_Greater_Bind, "Range", "set_allow_greater", 2586408642, Godot.Handle (Self),
-         [Allow_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Allow_Greater_Bind, "Range", "set_allow_greater", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Allow_Argument'Address], System.Null_Address);
    end Set_Allow_Greater;
 
    Is_Greater_Allowed_Bind : Runtime.Method_Cache;
@@ -209,8 +210,8 @@ package body Godot.GRange is
    function Is_Greater_Allowed (Self : Godot.GRange.GRange) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Greater_Allowed_Bind, "Range", "is_greater_allowed", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Greater_Allowed_Bind, "Range", "is_greater_allowed", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Greater_Allowed;
 
@@ -219,8 +220,8 @@ package body Godot.GRange is
    procedure Set_Allow_Lesser (Self : Godot.GRange.GRange; Allow : Boolean) is
       Allow_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Allow);
    begin
-      Runtime.Call (Set_Allow_Lesser_Bind, "Range", "set_allow_lesser", 2586408642, Godot.Handle (Self),
-         [Allow_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Allow_Lesser_Bind, "Range", "set_allow_lesser", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Allow_Argument'Address], System.Null_Address);
    end Set_Allow_Lesser;
 
    Is_Lesser_Allowed_Bind : Runtime.Method_Cache;
@@ -228,8 +229,8 @@ package body Godot.GRange is
    function Is_Lesser_Allowed (Self : Godot.GRange.GRange) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Lesser_Allowed_Bind, "Range", "is_lesser_allowed", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Lesser_Allowed_Bind, "Range", "is_lesser_allowed", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Lesser_Allowed;
 
@@ -238,16 +239,16 @@ package body Godot.GRange is
    procedure Share (Self : Godot.GRange.GRange; With_Value : Godot.Node.Node'Class) is
       With_Value_Argument : aliased constant System.Address := Godot.Handle (With_Value);
    begin
-      Runtime.Call (Share_Bind, "Range", "share", 1078189570, Godot.Handle (Self), [With_Value_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Share_Bind, "Range", "share", 1078189570, Runtime.Not_Null (Godot.Handle (Self)),
+         [With_Value_Argument'Address], System.Null_Address);
    end Share;
 
    Unshare_Bind : Runtime.Method_Cache;
 
    procedure Unshare (Self : Godot.GRange.GRange) is
    begin
-      Runtime.Call (Unshare_Bind, "Range", "unshare", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Unshare_Bind, "Range", "unshare", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Unshare;
 
    package body Extension is
@@ -263,6 +264,15 @@ package body Godot.GRange is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -572,8 +582,167 @@ package body Godot.GRange is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -582,7 +751,7 @@ package body Godot.GRange is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("Range", Godot.GRange.GRange'Tag, Make'Access);
+      Runtime.Register_Class ("Range", Godot.GRange.GRange'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

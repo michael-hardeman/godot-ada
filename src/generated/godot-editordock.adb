@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.ConfigFile;
 with Godot.InputEvent;
 with Godot.Runtime;
@@ -34,38 +35,38 @@ package body Godot.EditorDock is
 
    function Create return EditorDock'Class is
    begin
-      return EditorDock'Class (Runtime.Construct_Object ("EditorDock", EditorDock'Tag, Counted => False));
+      return EditorDock'Class (Runtime.Construct_Object ("EditorDock", EditorDock'Tag));
    end Create;
 
    Open_Bind : Runtime.Method_Cache;
 
    procedure Open (Self : Godot.EditorDock.EditorDock) is
    begin
-      Runtime.Call (Open_Bind, "EditorDock", "open", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Open_Bind, "EditorDock", "open", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Open;
 
    Make_Visible_Bind : Runtime.Method_Cache;
 
    procedure Make_Visible (Self : Godot.EditorDock.EditorDock) is
    begin
-      Runtime.Call (Make_Visible_Bind, "EditorDock", "make_visible", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Make_Visible_Bind, "EditorDock", "make_visible", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Make_Visible;
 
    Close_Bind : Runtime.Method_Cache;
 
    procedure Close (Self : Godot.EditorDock.EditorDock) is
    begin
-      Runtime.Call (Close_Bind, "EditorDock", "close", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Close_Bind, "EditorDock", "close", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Close;
 
    Set_Title_Bind : Runtime.Method_Cache;
 
    procedure Set_Title (Self : Godot.EditorDock.EditorDock; Title : Godot.GString) is
    begin
-      Runtime.Call (Set_Title_Bind, "EditorDock", "set_title", 83702148, Godot.Handle (Self),
+      Runtime.Call (Set_Title_Bind, "EditorDock", "set_title", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
          [Title.Value.Native'Address], System.Null_Address);
    end Set_Title;
 
@@ -74,8 +75,8 @@ package body Godot.EditorDock is
    function Get_Title (Self : Godot.EditorDock.EditorDock) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Title_Bind, "EditorDock", "get_title", 201670096, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Title_Bind, "EditorDock", "get_title", 201670096, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Title;
 
@@ -83,8 +84,8 @@ package body Godot.EditorDock is
 
    procedure Set_Layout_Key (Self : Godot.EditorDock.EditorDock; Layout_Key : Godot.GString) is
    begin
-      Runtime.Call (Set_Layout_Key_Bind, "EditorDock", "set_layout_key", 83702148, Godot.Handle (Self),
-         [Layout_Key.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Layout_Key_Bind, "EditorDock", "set_layout_key", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layout_Key.Value.Native'Address], System.Null_Address);
    end Set_Layout_Key;
 
    Get_Layout_Key_Bind : Runtime.Method_Cache;
@@ -92,8 +93,8 @@ package body Godot.EditorDock is
    function Get_Layout_Key (Self : Godot.EditorDock.EditorDock) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Layout_Key_Bind, "EditorDock", "get_layout_key", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Layout_Key_Bind, "EditorDock", "get_layout_key", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Layout_Key;
 
@@ -102,7 +103,7 @@ package body Godot.EditorDock is
    procedure Set_Global (Self : Godot.EditorDock.EditorDock; Global : Boolean) is
       Global_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Global);
    begin
-      Runtime.Call (Set_Global_Bind, "EditorDock", "set_global", 2586408642, Godot.Handle (Self),
+      Runtime.Call (Set_Global_Bind, "EditorDock", "set_global", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
          [Global_Argument'Address], System.Null_Address);
    end Set_Global;
 
@@ -111,8 +112,8 @@ package body Godot.EditorDock is
    function Is_Global (Self : Godot.EditorDock.EditorDock) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Global_Bind, "EditorDock", "is_global", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Is_Global_Bind, "EditorDock", "is_global", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Global;
 
@@ -121,8 +122,8 @@ package body Godot.EditorDock is
    procedure Set_Transient (Self : Godot.EditorDock.EditorDock; Transient : Boolean) is
       Transient_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Transient);
    begin
-      Runtime.Call (Set_Transient_Bind, "EditorDock", "set_transient", 2586408642, Godot.Handle (Self),
-         [Transient_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Transient_Bind, "EditorDock", "set_transient", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Transient_Argument'Address], System.Null_Address);
    end Set_Transient;
 
    Is_Transient_Bind : Runtime.Method_Cache;
@@ -130,7 +131,7 @@ package body Godot.EditorDock is
    function Is_Transient (Self : Godot.EditorDock.EditorDock) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Transient_Bind, "EditorDock", "is_transient", 36873697, Godot.Handle (Self),
+      Runtime.Call (Is_Transient_Bind, "EditorDock", "is_transient", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Transient;
@@ -140,8 +141,8 @@ package body Godot.EditorDock is
    procedure Set_Closable (Self : Godot.EditorDock.EditorDock; Closable : Boolean) is
       Closable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Closable);
    begin
-      Runtime.Call (Set_Closable_Bind, "EditorDock", "set_closable", 2586408642, Godot.Handle (Self),
-         [Closable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Closable_Bind, "EditorDock", "set_closable", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Closable_Argument'Address], System.Null_Address);
    end Set_Closable;
 
    Is_Closable_Bind : Runtime.Method_Cache;
@@ -149,7 +150,7 @@ package body Godot.EditorDock is
    function Is_Closable (Self : Godot.EditorDock.EditorDock) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Closable_Bind, "EditorDock", "is_closable", 36873697, Godot.Handle (Self),
+      Runtime.Call (Is_Closable_Bind, "EditorDock", "is_closable", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Closable;
@@ -160,7 +161,7 @@ package body Godot.EditorDock is
       Allow_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Allow);
    begin
       Runtime.Call (Set_Allow_Switch_Screen_Bind, "EditorDock", "set_allow_switch_screen", 2586408642,
-         Godot.Handle (Self), [Allow_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Allow_Argument'Address], System.Null_Address);
    end Set_Allow_Switch_Screen;
 
    Is_Allow_Switch_Screen_Bind : Runtime.Method_Cache;
@@ -169,7 +170,7 @@ package body Godot.EditorDock is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Allow_Switch_Screen_Bind, "EditorDock", "is_allow_switch_screen", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Allow_Switch_Screen;
 
@@ -177,8 +178,8 @@ package body Godot.EditorDock is
 
    procedure Set_Icon_Name (Self : Godot.EditorDock.EditorDock; Icon_Name : Godot.StringName) is
    begin
-      Runtime.Call (Set_Icon_Name_Bind, "EditorDock", "set_icon_name", 3304788590, Godot.Handle (Self),
-         [Icon_Name.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Icon_Name_Bind, "EditorDock", "set_icon_name", 3304788590,
+         Runtime.Not_Null (Godot.Handle (Self)), [Icon_Name.Value.Native'Address], System.Null_Address);
    end Set_Icon_Name;
 
    Get_Icon_Name_Bind : Runtime.Method_Cache;
@@ -186,8 +187,8 @@ package body Godot.EditorDock is
    function Get_Icon_Name (Self : Godot.EditorDock.EditorDock) return Godot.StringName is
       Result : aliased Godot.StringName;
    begin
-      Runtime.Call (Get_Icon_Name_Bind, "EditorDock", "get_icon_name", 2002593661, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Icon_Name_Bind, "EditorDock", "get_icon_name", 2002593661,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Icon_Name;
 
@@ -196,8 +197,8 @@ package body Godot.EditorDock is
    procedure Set_Dock_Icon (Self : Godot.EditorDock.EditorDock; Icon : Godot.Texture2D.Texture2D'Class) is
       Icon_Argument : aliased constant System.Address := Godot.Handle (Icon);
    begin
-      Runtime.Call (Set_Dock_Icon_Bind, "EditorDock", "set_dock_icon", 4051416890, Godot.Handle (Self),
-         [Icon_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Dock_Icon_Bind, "EditorDock", "set_dock_icon", 4051416890,
+         Runtime.Not_Null (Godot.Handle (Self)), [Icon_Argument'Address], System.Null_Address);
    end Set_Dock_Icon;
 
    Get_Dock_Icon_Bind : Runtime.Method_Cache;
@@ -205,10 +206,9 @@ package body Godot.EditorDock is
    function Get_Dock_Icon (Self : Godot.EditorDock.EditorDock) return Godot.Texture2D.Texture2D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Dock_Icon_Bind, "EditorDock", "get_dock_icon", 3635182373, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Dock_Icon_Bind, "EditorDock", "get_dock_icon", 3635182373,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Dock_Icon;
 
    Set_Force_Show_Icon_Bind : Runtime.Method_Cache;
@@ -216,8 +216,8 @@ package body Godot.EditorDock is
    procedure Set_Force_Show_Icon (Self : Godot.EditorDock.EditorDock; Force : Boolean) is
       Force_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Force);
    begin
-      Runtime.Call (Set_Force_Show_Icon_Bind, "EditorDock", "set_force_show_icon", 2586408642, Godot.Handle (Self),
-         [Force_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Force_Show_Icon_Bind, "EditorDock", "set_force_show_icon", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Force_Argument'Address], System.Null_Address);
    end Set_Force_Show_Icon;
 
    Get_Force_Show_Icon_Bind : Runtime.Method_Cache;
@@ -225,8 +225,8 @@ package body Godot.EditorDock is
    function Get_Force_Show_Icon (Self : Godot.EditorDock.EditorDock) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Force_Show_Icon_Bind, "EditorDock", "get_force_show_icon", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Force_Show_Icon_Bind, "EditorDock", "get_force_show_icon", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Force_Show_Icon;
 
@@ -235,8 +235,8 @@ package body Godot.EditorDock is
    procedure Set_Title_Color (Self : Godot.EditorDock.EditorDock; Color_Value : Godot.Color) is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
-      Runtime.Call (Set_Title_Color_Bind, "EditorDock", "set_title_color", 2920490490, Godot.Handle (Self),
-         [Color_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Title_Color_Bind, "EditorDock", "set_title_color", 2920490490,
+         Runtime.Not_Null (Godot.Handle (Self)), [Color_Value_Argument'Address], System.Null_Address);
    end Set_Title_Color;
 
    Get_Title_Color_Bind : Runtime.Method_Cache;
@@ -244,8 +244,8 @@ package body Godot.EditorDock is
    function Get_Title_Color (Self : Godot.EditorDock.EditorDock) return Godot.Color is
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Title_Color_Bind, "EditorDock", "get_title_color", 3444240500, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Title_Color_Bind, "EditorDock", "get_title_color", 3444240500,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Title_Color;
 
@@ -254,8 +254,8 @@ package body Godot.EditorDock is
    procedure Set_Dock_Shortcut (Self : Godot.EditorDock.EditorDock; Shortcut_Value : Godot.Shortcut.Shortcut'Class) is
       Shortcut_Value_Argument : aliased constant System.Address := Godot.Handle (Shortcut_Value);
    begin
-      Runtime.Call (Set_Dock_Shortcut_Bind, "EditorDock", "set_dock_shortcut", 857163497, Godot.Handle (Self),
-         [Shortcut_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Dock_Shortcut_Bind, "EditorDock", "set_dock_shortcut", 857163497,
+         Runtime.Not_Null (Godot.Handle (Self)), [Shortcut_Value_Argument'Address], System.Null_Address);
    end Set_Dock_Shortcut;
 
    Get_Dock_Shortcut_Bind : Runtime.Method_Cache;
@@ -263,10 +263,9 @@ package body Godot.EditorDock is
    function Get_Dock_Shortcut (Self : Godot.EditorDock.EditorDock) return Godot.Shortcut.Shortcut'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Dock_Shortcut_Bind, "EditorDock", "get_dock_shortcut", 3415666916, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Shortcut.Shortcut'Class (Runtime.Wrap (Result, Godot.Shortcut.Shortcut'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Dock_Shortcut_Bind, "EditorDock", "get_dock_shortcut", 3415666916,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Shortcut.Shortcut'Class (Runtime.Wrap (Result, Godot.Shortcut.Shortcut'Tag, Owned => True));
    end Get_Dock_Shortcut;
 
    Set_Default_Slot_Bind : Runtime.Method_Cache;
@@ -274,8 +273,8 @@ package body Godot.EditorDock is
    procedure Set_Default_Slot (Self : Godot.EditorDock.EditorDock; Slot : Godot.EditorDock.DockSlot) is
       Slot_Argument : aliased constant Interfaces.Integer_64 := Godot.EditorDock.DockSlot'Enum_Rep (Slot);
    begin
-      Runtime.Call (Set_Default_Slot_Bind, "EditorDock", "set_default_slot", 4142995464, Godot.Handle (Self),
-         [Slot_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Default_Slot_Bind, "EditorDock", "set_default_slot", 4142995464,
+         Runtime.Not_Null (Godot.Handle (Self)), [Slot_Argument'Address], System.Null_Address);
    end Set_Default_Slot;
 
    Get_Default_Slot_Bind : Runtime.Method_Cache;
@@ -283,8 +282,8 @@ package body Godot.EditorDock is
    function Get_Default_Slot (Self : Godot.EditorDock.EditorDock) return Godot.EditorDock.DockSlot is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Default_Slot_Bind, "EditorDock", "get_default_slot", 3298961740, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Default_Slot_Bind, "EditorDock", "get_default_slot", 3298961740,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.EditorDock.DockSlot'Enum_Val (Result);
    end Get_Default_Slot;
 
@@ -295,7 +294,7 @@ package body Godot.EditorDock is
         Runtime.To_Integer_64 (Interfaces.Unsigned_64 (Layouts));
    begin
       Runtime.Call (Set_Available_Layouts_Bind, "EditorDock", "set_available_layouts", 3440531249,
-         Godot.Handle (Self), [Layouts_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layouts_Argument'Address], System.Null_Address);
    end Set_Available_Layouts;
 
    Get_Available_Layouts_Bind : Runtime.Method_Cache;
@@ -303,8 +302,8 @@ package body Godot.EditorDock is
    function Get_Available_Layouts (Self : Godot.EditorDock.EditorDock) return Godot.EditorDock.DockLayout is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Available_Layouts_Bind, "EditorDock", "get_available_layouts", 495015512, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Available_Layouts_Bind, "EditorDock", "get_available_layouts", 495015512,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.EditorDock.DockLayout (Runtime.To_Unsigned_64 (Result));
    end Get_Available_Layouts;
 
@@ -321,6 +320,15 @@ package body Godot.EditorDock is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -685,8 +693,167 @@ package body Godot.EditorDock is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -695,7 +862,7 @@ package body Godot.EditorDock is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("EditorDock", Godot.EditorDock.EditorDock'Tag, Make'Access);
+      Runtime.Register_Class ("EditorDock", Godot.EditorDock.EditorDock'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

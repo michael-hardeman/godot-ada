@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.CollisionShape3D;
 with Godot.ImporterMesh;
 with Godot.Runtime;
@@ -30,8 +31,7 @@ package body Godot.GLTFPhysicsShape is
 
    function Create return GLTFPhysicsShape'Class is
    begin
-      return GLTFPhysicsShape'Class (Runtime.Construct_Object ("GLTFPhysicsShape", GLTFPhysicsShape'Tag,
-        Counted => True));
+      return GLTFPhysicsShape'Class (Runtime.Construct_Object ("GLTFPhysicsShape", GLTFPhysicsShape'Tag));
    end Create;
 
    From_Node_Bind : Runtime.Method_Cache;
@@ -45,7 +45,7 @@ package body Godot.GLTFPhysicsShape is
       Runtime.Call (From_Node_Bind, "GLTFPhysicsShape", "from_node", 3613751275, System.Null_Address,
          [Shape_Node_Argument'Address], Result'Address);
       return Godot.GLTFPhysicsShape.GLTFPhysicsShape'Class (Runtime.Wrap (Result,
-         Godot.GLTFPhysicsShape.GLTFPhysicsShape'Tag, Counted => True, Owned => True));
+         Godot.GLTFPhysicsShape.GLTFPhysicsShape'Tag, Owned => True));
    end From_Node;
 
    To_Node_Bind : Runtime.Method_Cache;
@@ -56,10 +56,10 @@ package body Godot.GLTFPhysicsShape is
       Cache_Shapes_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Cache_Shapes);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (To_Node_Bind, "GLTFPhysicsShape", "to_node", 563689933, Godot.Handle (Self),
+      Runtime.Call (To_Node_Bind, "GLTFPhysicsShape", "to_node", 563689933, Runtime.Not_Null (Godot.Handle (Self)),
          [Cache_Shapes_Argument'Address], Result'Address);
       return Godot.CollisionShape3D.CollisionShape3D'Class (Runtime.Wrap (Result,
-         Godot.CollisionShape3D.CollisionShape3D'Tag, Counted => False, Owned => True));
+         Godot.CollisionShape3D.CollisionShape3D'Tag, Owned => False));
    end To_Node;
 
    From_Resource_Bind : Runtime.Method_Cache;
@@ -72,7 +72,7 @@ package body Godot.GLTFPhysicsShape is
       Runtime.Call (From_Resource_Bind, "GLTFPhysicsShape", "from_resource", 3845569786, System.Null_Address,
          [Shape_Resource_Argument'Address], Result'Address);
       return Godot.GLTFPhysicsShape.GLTFPhysicsShape'Class (Runtime.Wrap (Result,
-         Godot.GLTFPhysicsShape.GLTFPhysicsShape'Tag, Counted => True, Owned => True));
+         Godot.GLTFPhysicsShape.GLTFPhysicsShape'Tag, Owned => True));
    end From_Resource;
 
    To_Resource_Bind : Runtime.Method_Cache;
@@ -83,10 +83,9 @@ package body Godot.GLTFPhysicsShape is
       Cache_Shapes_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Cache_Shapes);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (To_Resource_Bind, "GLTFPhysicsShape", "to_resource", 1913542110, Godot.Handle (Self),
-         [Cache_Shapes_Argument'Address], Result'Address);
-      return Godot.Shape3D.Shape3D'Class (Runtime.Wrap (Result, Godot.Shape3D.Shape3D'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (To_Resource_Bind, "GLTFPhysicsShape", "to_resource", 1913542110,
+         Runtime.Not_Null (Godot.Handle (Self)), [Cache_Shapes_Argument'Address], Result'Address);
+      return Godot.Shape3D.Shape3D'Class (Runtime.Wrap (Result, Godot.Shape3D.Shape3D'Tag, Owned => True));
    end To_Resource;
 
    From_Dictionary_Bind : Runtime.Method_Cache;
@@ -98,7 +97,7 @@ package body Godot.GLTFPhysicsShape is
       Runtime.Call (From_Dictionary_Bind, "GLTFPhysicsShape", "from_dictionary", 2390691823, System.Null_Address,
          [Dictionary_Value.Value.Native'Address], Result'Address);
       return Godot.GLTFPhysicsShape.GLTFPhysicsShape'Class (Runtime.Wrap (Result,
-         Godot.GLTFPhysicsShape.GLTFPhysicsShape'Tag, Counted => True, Owned => True));
+         Godot.GLTFPhysicsShape.GLTFPhysicsShape'Tag, Owned => True));
    end From_Dictionary;
 
    To_Dictionary_Bind : Runtime.Method_Cache;
@@ -106,8 +105,8 @@ package body Godot.GLTFPhysicsShape is
    function To_Dictionary (Self : Godot.GLTFPhysicsShape.GLTFPhysicsShape) return Godot.Dictionary is
       Result : aliased Godot.Dictionary;
    begin
-      Runtime.Call (To_Dictionary_Bind, "GLTFPhysicsShape", "to_dictionary", 3102165223, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (To_Dictionary_Bind, "GLTFPhysicsShape", "to_dictionary", 3102165223,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end To_Dictionary;
 
@@ -116,8 +115,8 @@ package body Godot.GLTFPhysicsShape is
    function Get_Shape_Type (Self : Godot.GLTFPhysicsShape.GLTFPhysicsShape) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Shape_Type_Bind, "GLTFPhysicsShape", "get_shape_type", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Shape_Type_Bind, "GLTFPhysicsShape", "get_shape_type", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Shape_Type;
 
@@ -125,8 +124,8 @@ package body Godot.GLTFPhysicsShape is
 
    procedure Set_Shape_Type (Self : Godot.GLTFPhysicsShape.GLTFPhysicsShape; Shape_Type : Godot.GString) is
    begin
-      Runtime.Call (Set_Shape_Type_Bind, "GLTFPhysicsShape", "set_shape_type", 83702148, Godot.Handle (Self),
-         [Shape_Type.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Shape_Type_Bind, "GLTFPhysicsShape", "set_shape_type", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Shape_Type.Value.Native'Address], System.Null_Address);
    end Set_Shape_Type;
 
    Get_Size_Bind : Runtime.Method_Cache;
@@ -134,7 +133,7 @@ package body Godot.GLTFPhysicsShape is
    function Get_Size (Self : Godot.GLTFPhysicsShape.GLTFPhysicsShape) return Godot.Vector3 is
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Size_Bind, "GLTFPhysicsShape", "get_size", 3360562783, Godot.Handle (Self),
+      Runtime.Call (Get_Size_Bind, "GLTFPhysicsShape", "get_size", 3360562783, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Size;
@@ -144,7 +143,7 @@ package body Godot.GLTFPhysicsShape is
    procedure Set_Size (Self : Godot.GLTFPhysicsShape.GLTFPhysicsShape; Size : Godot.Vector3) is
       Size_Argument : aliased constant Godot.Vector3 := Size;
    begin
-      Runtime.Call (Set_Size_Bind, "GLTFPhysicsShape", "set_size", 3460891852, Godot.Handle (Self),
+      Runtime.Call (Set_Size_Bind, "GLTFPhysicsShape", "set_size", 3460891852, Runtime.Not_Null (Godot.Handle (Self)),
          [Size_Argument'Address], System.Null_Address);
    end Set_Size;
 
@@ -153,8 +152,8 @@ package body Godot.GLTFPhysicsShape is
    function Get_Radius (Self : Godot.GLTFPhysicsShape.GLTFPhysicsShape) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Radius_Bind, "GLTFPhysicsShape", "get_radius", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Radius_Bind, "GLTFPhysicsShape", "get_radius", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Radius;
 
@@ -163,8 +162,8 @@ package body Godot.GLTFPhysicsShape is
    procedure Set_Radius (Self : Godot.GLTFPhysicsShape.GLTFPhysicsShape; Radius : Float) is
       Radius_Argument : aliased constant Long_Float := Long_Float (Radius);
    begin
-      Runtime.Call (Set_Radius_Bind, "GLTFPhysicsShape", "set_radius", 373806689, Godot.Handle (Self),
-         [Radius_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Radius_Bind, "GLTFPhysicsShape", "set_radius", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Radius_Argument'Address], System.Null_Address);
    end Set_Radius;
 
    Get_Height_Bind : Runtime.Method_Cache;
@@ -172,8 +171,8 @@ package body Godot.GLTFPhysicsShape is
    function Get_Height (Self : Godot.GLTFPhysicsShape.GLTFPhysicsShape) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Height_Bind, "GLTFPhysicsShape", "get_height", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Height_Bind, "GLTFPhysicsShape", "get_height", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Height;
 
@@ -182,8 +181,8 @@ package body Godot.GLTFPhysicsShape is
    procedure Set_Height (Self : Godot.GLTFPhysicsShape.GLTFPhysicsShape; Height : Float) is
       Height_Argument : aliased constant Long_Float := Long_Float (Height);
    begin
-      Runtime.Call (Set_Height_Bind, "GLTFPhysicsShape", "set_height", 373806689, Godot.Handle (Self),
-         [Height_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Height_Bind, "GLTFPhysicsShape", "set_height", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Height_Argument'Address], System.Null_Address);
    end Set_Height;
 
    Get_Is_Trigger_Bind : Runtime.Method_Cache;
@@ -191,8 +190,8 @@ package body Godot.GLTFPhysicsShape is
    function Get_Is_Trigger (Self : Godot.GLTFPhysicsShape.GLTFPhysicsShape) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Is_Trigger_Bind, "GLTFPhysicsShape", "get_is_trigger", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Is_Trigger_Bind, "GLTFPhysicsShape", "get_is_trigger", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Is_Trigger;
 
@@ -201,8 +200,8 @@ package body Godot.GLTFPhysicsShape is
    procedure Set_Is_Trigger (Self : Godot.GLTFPhysicsShape.GLTFPhysicsShape; Is_Trigger : Boolean) is
       Is_Trigger_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Is_Trigger);
    begin
-      Runtime.Call (Set_Is_Trigger_Bind, "GLTFPhysicsShape", "set_is_trigger", 2586408642, Godot.Handle (Self),
-         [Is_Trigger_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Is_Trigger_Bind, "GLTFPhysicsShape", "set_is_trigger", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Is_Trigger_Argument'Address], System.Null_Address);
    end Set_Is_Trigger;
 
    Get_Mesh_Index_Bind : Runtime.Method_Cache;
@@ -210,8 +209,8 @@ package body Godot.GLTFPhysicsShape is
    function Get_Mesh_Index (Self : Godot.GLTFPhysicsShape.GLTFPhysicsShape) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Mesh_Index_Bind, "GLTFPhysicsShape", "get_mesh_index", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Mesh_Index_Bind, "GLTFPhysicsShape", "get_mesh_index", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Mesh_Index;
 
@@ -220,8 +219,8 @@ package body Godot.GLTFPhysicsShape is
    procedure Set_Mesh_Index (Self : Godot.GLTFPhysicsShape.GLTFPhysicsShape; Mesh_Index : Integer) is
       Mesh_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Mesh_Index);
    begin
-      Runtime.Call (Set_Mesh_Index_Bind, "GLTFPhysicsShape", "set_mesh_index", 1286410249, Godot.Handle (Self),
-         [Mesh_Index_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Mesh_Index_Bind, "GLTFPhysicsShape", "set_mesh_index", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mesh_Index_Argument'Address], System.Null_Address);
    end Set_Mesh_Index;
 
    Get_Importer_Mesh_Bind : Runtime.Method_Cache;
@@ -230,10 +229,10 @@ package body Godot.GLTFPhysicsShape is
      (Self : Godot.GLTFPhysicsShape.GLTFPhysicsShape) return Godot.ImporterMesh.ImporterMesh'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Importer_Mesh_Bind, "GLTFPhysicsShape", "get_importer_mesh", 3161779525, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Importer_Mesh_Bind, "GLTFPhysicsShape", "get_importer_mesh", 3161779525,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.ImporterMesh.ImporterMesh'Class (Runtime.Wrap (Result, Godot.ImporterMesh.ImporterMesh'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end Get_Importer_Mesh;
 
    Set_Importer_Mesh_Bind : Runtime.Method_Cache;
@@ -243,8 +242,8 @@ package body Godot.GLTFPhysicsShape is
       Importer_Mesh : Godot.ImporterMesh.ImporterMesh'Class) is
       Importer_Mesh_Argument : aliased constant System.Address := Godot.Handle (Importer_Mesh);
    begin
-      Runtime.Call (Set_Importer_Mesh_Bind, "GLTFPhysicsShape", "set_importer_mesh", 2255166972, Godot.Handle (Self),
-         [Importer_Mesh_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Importer_Mesh_Bind, "GLTFPhysicsShape", "set_importer_mesh", 2255166972,
+         Runtime.Not_Null (Godot.Handle (Self)), [Importer_Mesh_Argument'Address], System.Null_Address);
    end Set_Importer_Mesh;
 
    package body Extension is
@@ -260,6 +259,15 @@ package body Godot.GLTFPhysicsShape is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -313,8 +321,167 @@ package body Godot.GLTFPhysicsShape is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -323,7 +490,8 @@ package body Godot.GLTFPhysicsShape is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("GLTFPhysicsShape", Godot.GLTFPhysicsShape.GLTFPhysicsShape'Tag, Make'Access);
+      Runtime.Register_Class ("GLTFPhysicsShape", Godot.GLTFPhysicsShape.GLTFPhysicsShape'Tag, Make'Access,
+        Counted => True);
    end Register;
 
 begin

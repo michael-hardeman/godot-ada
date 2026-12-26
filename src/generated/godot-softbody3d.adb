@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Virtuals;
@@ -28,7 +29,7 @@ package body Godot.SoftBody3D is
 
    function Create return SoftBody3D'Class is
    begin
-      return SoftBody3D'Class (Runtime.Construct_Object ("SoftBody3D", SoftBody3D'Tag, Counted => False));
+      return SoftBody3D'Class (Runtime.Construct_Object ("SoftBody3D", SoftBody3D'Tag));
    end Create;
 
    Get_Physics_Rid_Bind : Runtime.Method_Cache;
@@ -36,8 +37,8 @@ package body Godot.SoftBody3D is
    function Get_Physics_Rid (Self : Godot.SoftBody3D.SoftBody3D) return Godot.RID is
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Get_Physics_Rid_Bind, "SoftBody3D", "get_physics_rid", 2944877500, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Physics_Rid_Bind, "SoftBody3D", "get_physics_rid", 2944877500,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Physics_Rid;
 
@@ -46,8 +47,8 @@ package body Godot.SoftBody3D is
    procedure Set_Collision_Mask (Self : Godot.SoftBody3D.SoftBody3D; Collision_Mask : Interfaces.Unsigned_32) is
       Collision_Mask_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Collision_Mask);
    begin
-      Runtime.Call (Set_Collision_Mask_Bind, "SoftBody3D", "set_collision_mask", 1286410249, Godot.Handle (Self),
-         [Collision_Mask_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Collision_Mask_Bind, "SoftBody3D", "set_collision_mask", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Collision_Mask_Argument'Address], System.Null_Address);
    end Set_Collision_Mask;
 
    Get_Collision_Mask_Bind : Runtime.Method_Cache;
@@ -55,8 +56,8 @@ package body Godot.SoftBody3D is
    function Get_Collision_Mask (Self : Godot.SoftBody3D.SoftBody3D) return Interfaces.Unsigned_32 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Collision_Mask_Bind, "SoftBody3D", "get_collision_mask", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Collision_Mask_Bind, "SoftBody3D", "get_collision_mask", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Collision_Mask;
 
@@ -65,8 +66,8 @@ package body Godot.SoftBody3D is
    procedure Set_Collision_Layer (Self : Godot.SoftBody3D.SoftBody3D; Collision_Layer : Interfaces.Unsigned_32) is
       Collision_Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Collision_Layer);
    begin
-      Runtime.Call (Set_Collision_Layer_Bind, "SoftBody3D", "set_collision_layer", 1286410249, Godot.Handle (Self),
-         [Collision_Layer_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Collision_Layer_Bind, "SoftBody3D", "set_collision_layer", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Collision_Layer_Argument'Address], System.Null_Address);
    end Set_Collision_Layer;
 
    Get_Collision_Layer_Bind : Runtime.Method_Cache;
@@ -74,8 +75,8 @@ package body Godot.SoftBody3D is
    function Get_Collision_Layer (Self : Godot.SoftBody3D.SoftBody3D) return Interfaces.Unsigned_32 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Collision_Layer_Bind, "SoftBody3D", "get_collision_layer", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Collision_Layer_Bind, "SoftBody3D", "get_collision_layer", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Collision_Layer;
 
@@ -89,7 +90,8 @@ package body Godot.SoftBody3D is
       Value_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Value);
    begin
       Runtime.Call (Set_Collision_Mask_Value_Bind, "SoftBody3D", "set_collision_mask_value", 300928843,
-         Godot.Handle (Self), [Layer_Number_Argument'Address, Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Number_Argument'Address, Value_Argument'Address],
+         System.Null_Address);
    end Set_Collision_Mask_Value;
 
    Get_Collision_Mask_Value_Bind : Runtime.Method_Cache;
@@ -99,7 +101,7 @@ package body Godot.SoftBody3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Collision_Mask_Value_Bind, "SoftBody3D", "get_collision_mask_value", 1116898809,
-         Godot.Handle (Self), [Layer_Number_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Number_Argument'Address], Result'Address);
       return Result /= 0;
    end Get_Collision_Mask_Value;
 
@@ -113,7 +115,8 @@ package body Godot.SoftBody3D is
       Value_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Value);
    begin
       Runtime.Call (Set_Collision_Layer_Value_Bind, "SoftBody3D", "set_collision_layer_value", 300928843,
-         Godot.Handle (Self), [Layer_Number_Argument'Address, Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Number_Argument'Address, Value_Argument'Address],
+         System.Null_Address);
    end Set_Collision_Layer_Value;
 
    Get_Collision_Layer_Value_Bind : Runtime.Method_Cache;
@@ -123,7 +126,7 @@ package body Godot.SoftBody3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Collision_Layer_Value_Bind, "SoftBody3D", "get_collision_layer_value", 1116898809,
-         Godot.Handle (Self), [Layer_Number_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Number_Argument'Address], Result'Address);
       return Result /= 0;
    end Get_Collision_Layer_Value;
 
@@ -134,7 +137,7 @@ package body Godot.SoftBody3D is
       Parent_Collision_Ignore : Godot.NodePath) is
    begin
       Runtime.Call (Set_Parent_Collision_Ignore_Bind, "SoftBody3D", "set_parent_collision_ignore", 1348162250,
-         Godot.Handle (Self), [Parent_Collision_Ignore.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Parent_Collision_Ignore.Value.Native'Address], System.Null_Address);
    end Set_Parent_Collision_Ignore;
 
    Get_Parent_Collision_Ignore_Bind : Runtime.Method_Cache;
@@ -143,7 +146,7 @@ package body Godot.SoftBody3D is
       Result : aliased Godot.NodePath;
    begin
       Runtime.Call (Get_Parent_Collision_Ignore_Bind, "SoftBody3D", "get_parent_collision_ignore", 4075236667,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Parent_Collision_Ignore;
 
@@ -152,8 +155,8 @@ package body Godot.SoftBody3D is
    procedure Set_Disable_Mode (Self : Godot.SoftBody3D.SoftBody3D; Mode : Godot.SoftBody3D.DisableMode) is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.SoftBody3D.DisableMode'Enum_Rep (Mode);
    begin
-      Runtime.Call (Set_Disable_Mode_Bind, "SoftBody3D", "set_disable_mode", 1104158384, Godot.Handle (Self),
-         [Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Disable_Mode_Bind, "SoftBody3D", "set_disable_mode", 1104158384,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Disable_Mode;
 
    Get_Disable_Mode_Bind : Runtime.Method_Cache;
@@ -161,8 +164,8 @@ package body Godot.SoftBody3D is
    function Get_Disable_Mode (Self : Godot.SoftBody3D.SoftBody3D) return Godot.SoftBody3D.DisableMode is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Disable_Mode_Bind, "SoftBody3D", "get_disable_mode", 4135042476, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Disable_Mode_Bind, "SoftBody3D", "get_disable_mode", 4135042476,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.SoftBody3D.DisableMode'Enum_Val (Result);
    end Get_Disable_Mode;
 
@@ -172,7 +175,7 @@ package body Godot.SoftBody3D is
       Result : aliased Godot.GArray;
    begin
       Runtime.Call (Get_Collision_Exceptions_Bind, "SoftBody3D", "get_collision_exceptions", 2915620761,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Collision_Exceptions;
 
@@ -182,7 +185,7 @@ package body Godot.SoftBody3D is
       Body_Value_Argument : aliased constant System.Address := Godot.Handle (Body_Value);
    begin
       Runtime.Call (Add_Collision_Exception_With_Bind, "SoftBody3D", "add_collision_exception_with", 1078189570,
-         Godot.Handle (Self), [Body_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Body_Value_Argument'Address], System.Null_Address);
    end Add_Collision_Exception_With;
 
    Remove_Collision_Exception_With_Bind : Runtime.Method_Cache;
@@ -191,7 +194,7 @@ package body Godot.SoftBody3D is
       Body_Value_Argument : aliased constant System.Address := Godot.Handle (Body_Value);
    begin
       Runtime.Call (Remove_Collision_Exception_With_Bind, "SoftBody3D", "remove_collision_exception_with", 1078189570,
-         Godot.Handle (Self), [Body_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Body_Value_Argument'Address], System.Null_Address);
    end Remove_Collision_Exception_With;
 
    Set_Simulation_Precision_Bind : Runtime.Method_Cache;
@@ -201,7 +204,7 @@ package body Godot.SoftBody3D is
         Interfaces.Integer_64 (Simulation_Precision);
    begin
       Runtime.Call (Set_Simulation_Precision_Bind, "SoftBody3D", "set_simulation_precision", 1286410249,
-         Godot.Handle (Self), [Simulation_Precision_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Simulation_Precision_Argument'Address], System.Null_Address);
    end Set_Simulation_Precision;
 
    Get_Simulation_Precision_Bind : Runtime.Method_Cache;
@@ -210,7 +213,7 @@ package body Godot.SoftBody3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Simulation_Precision_Bind, "SoftBody3D", "get_simulation_precision", 2455072627,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Simulation_Precision;
 
@@ -219,8 +222,8 @@ package body Godot.SoftBody3D is
    procedure Set_Total_Mass (Self : Godot.SoftBody3D.SoftBody3D; Mass : Float) is
       Mass_Argument : aliased constant Long_Float := Long_Float (Mass);
    begin
-      Runtime.Call (Set_Total_Mass_Bind, "SoftBody3D", "set_total_mass", 373806689, Godot.Handle (Self),
-         [Mass_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Total_Mass_Bind, "SoftBody3D", "set_total_mass", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mass_Argument'Address], System.Null_Address);
    end Set_Total_Mass;
 
    Get_Total_Mass_Bind : Runtime.Method_Cache;
@@ -228,8 +231,8 @@ package body Godot.SoftBody3D is
    function Get_Total_Mass (Self : Godot.SoftBody3D.SoftBody3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Total_Mass_Bind, "SoftBody3D", "get_total_mass", 191475506, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Total_Mass_Bind, "SoftBody3D", "get_total_mass", 191475506,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Total_Mass;
 
@@ -238,8 +241,8 @@ package body Godot.SoftBody3D is
    procedure Set_Linear_Stiffness (Self : Godot.SoftBody3D.SoftBody3D; Linear_Stiffness : Float) is
       Linear_Stiffness_Argument : aliased constant Long_Float := Long_Float (Linear_Stiffness);
    begin
-      Runtime.Call (Set_Linear_Stiffness_Bind, "SoftBody3D", "set_linear_stiffness", 373806689, Godot.Handle (Self),
-         [Linear_Stiffness_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Linear_Stiffness_Bind, "SoftBody3D", "set_linear_stiffness", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Linear_Stiffness_Argument'Address], System.Null_Address);
    end Set_Linear_Stiffness;
 
    Get_Linear_Stiffness_Bind : Runtime.Method_Cache;
@@ -247,8 +250,8 @@ package body Godot.SoftBody3D is
    function Get_Linear_Stiffness (Self : Godot.SoftBody3D.SoftBody3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Linear_Stiffness_Bind, "SoftBody3D", "get_linear_stiffness", 191475506, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Linear_Stiffness_Bind, "SoftBody3D", "get_linear_stiffness", 191475506,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Linear_Stiffness;
 
@@ -257,8 +260,8 @@ package body Godot.SoftBody3D is
    procedure Set_Shrinking_Factor (Self : Godot.SoftBody3D.SoftBody3D; Shrinking_Factor : Float) is
       Shrinking_Factor_Argument : aliased constant Long_Float := Long_Float (Shrinking_Factor);
    begin
-      Runtime.Call (Set_Shrinking_Factor_Bind, "SoftBody3D", "set_shrinking_factor", 373806689, Godot.Handle (Self),
-         [Shrinking_Factor_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Shrinking_Factor_Bind, "SoftBody3D", "set_shrinking_factor", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Shrinking_Factor_Argument'Address], System.Null_Address);
    end Set_Shrinking_Factor;
 
    Get_Shrinking_Factor_Bind : Runtime.Method_Cache;
@@ -266,8 +269,8 @@ package body Godot.SoftBody3D is
    function Get_Shrinking_Factor (Self : Godot.SoftBody3D.SoftBody3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Shrinking_Factor_Bind, "SoftBody3D", "get_shrinking_factor", 191475506, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Shrinking_Factor_Bind, "SoftBody3D", "get_shrinking_factor", 191475506,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Shrinking_Factor;
 
@@ -277,7 +280,7 @@ package body Godot.SoftBody3D is
       Pressure_Coefficient_Argument : aliased constant Long_Float := Long_Float (Pressure_Coefficient);
    begin
       Runtime.Call (Set_Pressure_Coefficient_Bind, "SoftBody3D", "set_pressure_coefficient", 373806689,
-         Godot.Handle (Self), [Pressure_Coefficient_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Pressure_Coefficient_Argument'Address], System.Null_Address);
    end Set_Pressure_Coefficient;
 
    Get_Pressure_Coefficient_Bind : Runtime.Method_Cache;
@@ -286,7 +289,7 @@ package body Godot.SoftBody3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Pressure_Coefficient_Bind, "SoftBody3D", "get_pressure_coefficient", 191475506,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Pressure_Coefficient;
 
@@ -296,7 +299,7 @@ package body Godot.SoftBody3D is
       Damping_Coefficient_Argument : aliased constant Long_Float := Long_Float (Damping_Coefficient);
    begin
       Runtime.Call (Set_Damping_Coefficient_Bind, "SoftBody3D", "set_damping_coefficient", 373806689,
-         Godot.Handle (Self), [Damping_Coefficient_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Damping_Coefficient_Argument'Address], System.Null_Address);
    end Set_Damping_Coefficient;
 
    Get_Damping_Coefficient_Bind : Runtime.Method_Cache;
@@ -305,7 +308,7 @@ package body Godot.SoftBody3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Damping_Coefficient_Bind, "SoftBody3D", "get_damping_coefficient", 191475506,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Damping_Coefficient;
 
@@ -314,8 +317,8 @@ package body Godot.SoftBody3D is
    procedure Set_Drag_Coefficient (Self : Godot.SoftBody3D.SoftBody3D; Drag_Coefficient : Float) is
       Drag_Coefficient_Argument : aliased constant Long_Float := Long_Float (Drag_Coefficient);
    begin
-      Runtime.Call (Set_Drag_Coefficient_Bind, "SoftBody3D", "set_drag_coefficient", 373806689, Godot.Handle (Self),
-         [Drag_Coefficient_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Drag_Coefficient_Bind, "SoftBody3D", "set_drag_coefficient", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Drag_Coefficient_Argument'Address], System.Null_Address);
    end Set_Drag_Coefficient;
 
    Get_Drag_Coefficient_Bind : Runtime.Method_Cache;
@@ -323,8 +326,8 @@ package body Godot.SoftBody3D is
    function Get_Drag_Coefficient (Self : Godot.SoftBody3D.SoftBody3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Drag_Coefficient_Bind, "SoftBody3D", "get_drag_coefficient", 191475506, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Drag_Coefficient_Bind, "SoftBody3D", "get_drag_coefficient", 191475506,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Drag_Coefficient;
 
@@ -334,8 +337,8 @@ package body Godot.SoftBody3D is
       Point_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Point_Index);
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Point_Transform_Bind, "SoftBody3D", "get_point_transform", 871989493, Godot.Handle (Self),
-         [Point_Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Point_Transform_Bind, "SoftBody3D", "get_point_transform", 871989493,
+         Runtime.Not_Null (Godot.Handle (Self)), [Point_Index_Argument'Address], Result'Address);
       return Result;
    end Get_Point_Transform;
 
@@ -348,8 +351,9 @@ package body Godot.SoftBody3D is
       Point_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Point_Index);
       Impulse_Argument : aliased constant Godot.Vector3 := Impulse;
    begin
-      Runtime.Call (Apply_Impulse_Bind, "SoftBody3D", "apply_impulse", 1530502735, Godot.Handle (Self),
-         [Point_Index_Argument'Address, Impulse_Argument'Address], System.Null_Address);
+      Runtime.Call (Apply_Impulse_Bind, "SoftBody3D", "apply_impulse", 1530502735,
+         Runtime.Not_Null (Godot.Handle (Self)), [Point_Index_Argument'Address, Impulse_Argument'Address],
+         System.Null_Address);
    end Apply_Impulse;
 
    Apply_Force_Bind : Runtime.Method_Cache;
@@ -361,7 +365,7 @@ package body Godot.SoftBody3D is
       Point_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Point_Index);
       Force_Argument : aliased constant Godot.Vector3 := Force;
    begin
-      Runtime.Call (Apply_Force_Bind, "SoftBody3D", "apply_force", 1530502735, Godot.Handle (Self),
+      Runtime.Call (Apply_Force_Bind, "SoftBody3D", "apply_force", 1530502735, Runtime.Not_Null (Godot.Handle (Self)),
          [Point_Index_Argument'Address, Force_Argument'Address], System.Null_Address);
    end Apply_Force;
 
@@ -371,7 +375,7 @@ package body Godot.SoftBody3D is
       Impulse_Argument : aliased constant Godot.Vector3 := Impulse;
    begin
       Runtime.Call (Apply_Central_Impulse_Bind, "SoftBody3D", "apply_central_impulse", 3460891852,
-         Godot.Handle (Self), [Impulse_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Impulse_Argument'Address], System.Null_Address);
    end Apply_Central_Impulse;
 
    Apply_Central_Force_Bind : Runtime.Method_Cache;
@@ -379,8 +383,8 @@ package body Godot.SoftBody3D is
    procedure Apply_Central_Force (Self : Godot.SoftBody3D.SoftBody3D; Force : Godot.Vector3) is
       Force_Argument : aliased constant Godot.Vector3 := Force;
    begin
-      Runtime.Call (Apply_Central_Force_Bind, "SoftBody3D", "apply_central_force", 3460891852, Godot.Handle (Self),
-         [Force_Argument'Address], System.Null_Address);
+      Runtime.Call (Apply_Central_Force_Bind, "SoftBody3D", "apply_central_force", 3460891852,
+         Runtime.Not_Null (Godot.Handle (Self)), [Force_Argument'Address], System.Null_Address);
    end Apply_Central_Force;
 
    Set_Point_Pinned_Bind : Runtime.Method_Cache;
@@ -389,15 +393,15 @@ package body Godot.SoftBody3D is
      (Self            : Godot.SoftBody3D.SoftBody3D;
       Point_Index     : Integer;
       Pinned          : Boolean;
-      Attachment_Path : Godot.NodePath := +"";
+      Attachment_Path : Godot.NodePath := "";
       Insert_At       : Integer := -1) is
       Point_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Point_Index);
       Pinned_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Pinned);
       Insert_At_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Insert_At);
    begin
-      Runtime.Call (Set_Point_Pinned_Bind, "SoftBody3D", "set_point_pinned", 528784402, Godot.Handle (Self),
-         [Point_Index_Argument'Address, Pinned_Argument'Address, Attachment_Path.Value.Native'Address,
-         Insert_At_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Point_Pinned_Bind, "SoftBody3D", "set_point_pinned", 528784402,
+         Runtime.Not_Null (Godot.Handle (Self)), [Point_Index_Argument'Address, Pinned_Argument'Address,
+         Attachment_Path.Value.Native'Address, Insert_At_Argument'Address], System.Null_Address);
    end Set_Point_Pinned;
 
    Is_Point_Pinned_Bind : Runtime.Method_Cache;
@@ -406,8 +410,8 @@ package body Godot.SoftBody3D is
       Point_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Point_Index);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Point_Pinned_Bind, "SoftBody3D", "is_point_pinned", 1116898809, Godot.Handle (Self),
-         [Point_Index_Argument'Address], Result'Address);
+      Runtime.Call (Is_Point_Pinned_Bind, "SoftBody3D", "is_point_pinned", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Point_Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Point_Pinned;
 
@@ -416,8 +420,8 @@ package body Godot.SoftBody3D is
    function Get_Point_Count (Self : Godot.SoftBody3D.SoftBody3D) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Point_Count_Bind, "SoftBody3D", "get_point_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Point_Count_Bind, "SoftBody3D", "get_point_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Point_Count;
 
@@ -426,8 +430,8 @@ package body Godot.SoftBody3D is
    procedure Set_Ray_Pickable (Self : Godot.SoftBody3D.SoftBody3D; Ray_Pickable : Boolean) is
       Ray_Pickable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Ray_Pickable);
    begin
-      Runtime.Call (Set_Ray_Pickable_Bind, "SoftBody3D", "set_ray_pickable", 2586408642, Godot.Handle (Self),
-         [Ray_Pickable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Ray_Pickable_Bind, "SoftBody3D", "set_ray_pickable", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Ray_Pickable_Argument'Address], System.Null_Address);
    end Set_Ray_Pickable;
 
    Is_Ray_Pickable_Bind : Runtime.Method_Cache;
@@ -435,8 +439,8 @@ package body Godot.SoftBody3D is
    function Is_Ray_Pickable (Self : Godot.SoftBody3D.SoftBody3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Ray_Pickable_Bind, "SoftBody3D", "is_ray_pickable", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Ray_Pickable_Bind, "SoftBody3D", "is_ray_pickable", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Ray_Pickable;
 
@@ -453,6 +457,15 @@ package body Godot.SoftBody3D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -598,8 +611,167 @@ package body Godot.SoftBody3D is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -608,7 +780,7 @@ package body Godot.SoftBody3D is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("SoftBody3D", Godot.SoftBody3D.SoftBody3D'Tag, Make'Access);
+      Runtime.Register_Class ("SoftBody3D", Godot.SoftBody3D.SoftBody3D'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

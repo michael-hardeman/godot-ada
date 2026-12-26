@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with Godot.XRPose;
 with Interfaces;
@@ -26,8 +27,7 @@ package body Godot.XRPositionalTracker is
 
    function Create return XRPositionalTracker'Class is
    begin
-      return XRPositionalTracker'Class (Runtime.Construct_Object ("XRPositionalTracker", XRPositionalTracker'Tag,
-        Counted => True));
+      return XRPositionalTracker'Class (Runtime.Construct_Object ("XRPositionalTracker", XRPositionalTracker'Tag));
    end Create;
 
    Get_Tracker_Profile_Bind : Runtime.Method_Cache;
@@ -36,7 +36,7 @@ package body Godot.XRPositionalTracker is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Get_Tracker_Profile_Bind, "XRPositionalTracker", "get_tracker_profile", 201670096,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Tracker_Profile;
 
@@ -45,7 +45,7 @@ package body Godot.XRPositionalTracker is
    procedure Set_Tracker_Profile (Self : Godot.XRPositionalTracker.XRPositionalTracker; Profile : Godot.GString) is
    begin
       Runtime.Call (Set_Tracker_Profile_Bind, "XRPositionalTracker", "set_tracker_profile", 83702148,
-         Godot.Handle (Self), [Profile.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Profile.Value.Native'Address], System.Null_Address);
    end Set_Tracker_Profile;
 
    Get_Tracker_Hand_Bind : Runtime.Method_Cache;
@@ -54,8 +54,8 @@ package body Godot.XRPositionalTracker is
      (Self : Godot.XRPositionalTracker.XRPositionalTracker) return Godot.XRPositionalTracker.TrackerHand is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Tracker_Hand_Bind, "XRPositionalTracker", "get_tracker_hand", 4181770860, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Tracker_Hand_Bind, "XRPositionalTracker", "get_tracker_hand", 4181770860,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.XRPositionalTracker.TrackerHand'Enum_Val (Result);
    end Get_Tracker_Hand;
 
@@ -66,8 +66,8 @@ package body Godot.XRPositionalTracker is
       Hand : Godot.XRPositionalTracker.TrackerHand) is
       Hand_Argument : aliased constant Interfaces.Integer_64 := Godot.XRPositionalTracker.TrackerHand'Enum_Rep (Hand);
    begin
-      Runtime.Call (Set_Tracker_Hand_Bind, "XRPositionalTracker", "set_tracker_hand", 3904108980, Godot.Handle (Self),
-         [Hand_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Tracker_Hand_Bind, "XRPositionalTracker", "set_tracker_hand", 3904108980,
+         Runtime.Not_Null (Godot.Handle (Self)), [Hand_Argument'Address], System.Null_Address);
    end Set_Tracker_Hand;
 
    Has_Pose_Bind : Runtime.Method_Cache;
@@ -75,8 +75,8 @@ package body Godot.XRPositionalTracker is
    function Has_Pose (Self : Godot.XRPositionalTracker.XRPositionalTracker; Name : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Pose_Bind, "XRPositionalTracker", "has_pose", 2619796661, Godot.Handle (Self),
-         [Name.Value.Native'Address], Result'Address);
+      Runtime.Call (Has_Pose_Bind, "XRPositionalTracker", "has_pose", 2619796661,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Pose;
 
@@ -87,17 +87,17 @@ package body Godot.XRPositionalTracker is
       Name : Godot.StringName) return Godot.XRPose.XRPose'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Pose_Bind, "XRPositionalTracker", "get_pose", 4099720006, Godot.Handle (Self),
-         [Name.Value.Native'Address], Result'Address);
-      return Godot.XRPose.XRPose'Class (Runtime.Wrap (Result, Godot.XRPose.XRPose'Tag, Counted => True, Owned => True));
+      Runtime.Call (Get_Pose_Bind, "XRPositionalTracker", "get_pose", 4099720006,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], Result'Address);
+      return Godot.XRPose.XRPose'Class (Runtime.Wrap (Result, Godot.XRPose.XRPose'Tag, Owned => True));
    end Get_Pose;
 
    Invalidate_Pose_Bind : Runtime.Method_Cache;
 
    procedure Invalidate_Pose (Self : Godot.XRPositionalTracker.XRPositionalTracker; Name : Godot.StringName) is
    begin
-      Runtime.Call (Invalidate_Pose_Bind, "XRPositionalTracker", "invalidate_pose", 3304788590, Godot.Handle (Self),
-         [Name.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Invalidate_Pose_Bind, "XRPositionalTracker", "invalidate_pose", 3304788590,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], System.Null_Address);
    end Invalidate_Pose;
 
    Set_Pose_Bind : Runtime.Method_Cache;
@@ -115,9 +115,10 @@ package body Godot.XRPositionalTracker is
       Tracking_Confidence_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.XRPose.TrackingConfidence'Enum_Rep (Tracking_Confidence);
    begin
-      Runtime.Call (Set_Pose_Bind, "XRPositionalTracker", "set_pose", 3451230163, Godot.Handle (Self),
-         [Name.Value.Native'Address, Transform_Argument'Address, Linear_Velocity_Argument'Address,
-         Angular_Velocity_Argument'Address, Tracking_Confidence_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Pose_Bind, "XRPositionalTracker", "set_pose", 3451230163,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Transform_Argument'Address,
+         Linear_Velocity_Argument'Address, Angular_Velocity_Argument'Address, Tracking_Confidence_Argument'Address],
+         System.Null_Address);
    end Set_Pose;
 
    Get_Input_Bind : Runtime.Method_Cache;
@@ -127,8 +128,8 @@ package body Godot.XRPositionalTracker is
       Name : Godot.StringName) return Godot.Variant is
       Result : aliased Godot.Variant;
    begin
-      Runtime.Call (Get_Input_Bind, "XRPositionalTracker", "get_input", 2760726917, Godot.Handle (Self),
-         [Name.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Input_Bind, "XRPositionalTracker", "get_input", 2760726917,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Input;
 
@@ -139,8 +140,9 @@ package body Godot.XRPositionalTracker is
       Name  : Godot.StringName;
       Value : Godot.Variant) is
    begin
-      Runtime.Call (Set_Input_Bind, "XRPositionalTracker", "set_input", 3776071444, Godot.Handle (Self),
-         [Name.Value.Native'Address, Value.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Input_Bind, "XRPositionalTracker", "set_input", 3776071444,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Value.Value.Native'Address],
+         System.Null_Address);
    end Set_Input;
 
    package body Extension is
@@ -157,6 +159,15 @@ package body Godot.XRPositionalTracker is
          return Conversions.To_Address (Instance);
       end New_Instance;
 
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
+
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
       begin
@@ -169,8 +180,167 @@ package body Godot.XRPositionalTracker is
       begin
          Class := Registry.New_Class (Name, "XRPositionalTracker", New_Instance'Unrestricted_Access,
            Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -179,7 +349,8 @@ package body Godot.XRPositionalTracker is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("XRPositionalTracker", Godot.XRPositionalTracker.XRPositionalTracker'Tag, Make'Access);
+      Runtime.Register_Class ("XRPositionalTracker", Godot.XRPositionalTracker.XRPositionalTracker'Tag, Make'Access,
+        Counted => True);
    end Register;
 
 begin

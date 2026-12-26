@@ -3,6 +3,7 @@
 
 with Godot.Global_Scope;
 with Godot.Object;
+with Godot.Signals;
 with Interfaces;
 limited with Godot.RDPipelineColorBlendState;
 limited with Godot.RDPipelineDepthStencilState;
@@ -1222,6 +1223,7 @@ package Godot.RenderingDevice is
    DRAW_IGNORE_STENCIL    : constant DrawFlags := 524288;
    DRAW_IGNORE_ALL        : constant DrawFlags := 720640;
 
+   --  Godot types: Data is Array[PackedByteArray].
    function Texture_Create
      (Self   : Godot.RenderingDevice.RenderingDevice;
       Format : Godot.RDTextureFormat.RDTextureFormat'Class;
@@ -1262,6 +1264,13 @@ package Godot.RenderingDevice is
       Layer   : Interfaces.Unsigned_32;
       Data    : Godot.PackedByteArray) return Godot.Global_Scope.Error;
 
+   --  Texture_Update, raising Godot_Error unless the result is OK.
+   procedure Texture_Update
+     (Self    : Godot.RenderingDevice.RenderingDevice;
+      Texture : Godot.RID;
+      Layer   : Interfaces.Unsigned_32;
+      Data    : Godot.PackedByteArray);
+
    function Texture_Get_Data
      (Self    : Godot.RenderingDevice.RenderingDevice;
       Texture : Godot.RID;
@@ -1272,6 +1281,13 @@ package Godot.RenderingDevice is
       Texture  : Godot.RID;
       Layer    : Interfaces.Unsigned_32;
       Callback : Godot.Callable) return Godot.Global_Scope.Error;
+
+   --  Texture_Get_Data_Async, raising Godot_Error unless the result is OK.
+   procedure Texture_Get_Data_Async
+     (Self     : Godot.RenderingDevice.RenderingDevice;
+      Texture  : Godot.RID;
+      Layer    : Interfaces.Unsigned_32;
+      Callback : Godot.Callable);
 
    function Texture_Is_Format_Supported_For_Usage
      (Self        : Godot.RenderingDevice.RenderingDevice;
@@ -1301,6 +1317,19 @@ package Godot.RenderingDevice is
       Src_Layer    : Interfaces.Unsigned_32;
       Dst_Layer    : Interfaces.Unsigned_32) return Godot.Global_Scope.Error;
 
+   --  Texture_Copy, raising Godot_Error unless the result is OK.
+   procedure Texture_Copy
+     (Self         : Godot.RenderingDevice.RenderingDevice;
+      From_Texture : Godot.RID;
+      To_Texture   : Godot.RID;
+      From_Pos     : Godot.Vector3;
+      To_Pos       : Godot.Vector3;
+      Size         : Godot.Vector3;
+      Src_Mipmap   : Interfaces.Unsigned_32;
+      Dst_Mipmap   : Interfaces.Unsigned_32;
+      Src_Layer    : Interfaces.Unsigned_32;
+      Dst_Layer    : Interfaces.Unsigned_32);
+
    function Texture_Clear
      (Self         : Godot.RenderingDevice.RenderingDevice;
       Texture      : Godot.RID;
@@ -1310,10 +1339,26 @@ package Godot.RenderingDevice is
       Base_Layer   : Interfaces.Unsigned_32;
       Layer_Count  : Interfaces.Unsigned_32) return Godot.Global_Scope.Error;
 
+   --  Texture_Clear, raising Godot_Error unless the result is OK.
+   procedure Texture_Clear
+     (Self         : Godot.RenderingDevice.RenderingDevice;
+      Texture      : Godot.RID;
+      Color_Value  : Godot.Color;
+      Base_Mipmap  : Interfaces.Unsigned_32;
+      Mipmap_Count : Interfaces.Unsigned_32;
+      Base_Layer   : Interfaces.Unsigned_32;
+      Layer_Count  : Interfaces.Unsigned_32);
+
    function Texture_Resolve_Multisample
      (Self         : Godot.RenderingDevice.RenderingDevice;
       From_Texture : Godot.RID;
       To_Texture   : Godot.RID) return Godot.Global_Scope.Error;
+
+   --  Texture_Resolve_Multisample, raising Godot_Error unless the result is OK.
+   procedure Texture_Resolve_Multisample
+     (Self         : Godot.RenderingDevice.RenderingDevice;
+      From_Texture : Godot.RID;
+      To_Texture   : Godot.RID);
 
    function Texture_Get_Format
      (Self    : Godot.RenderingDevice.RenderingDevice;
@@ -1327,11 +1372,13 @@ package Godot.RenderingDevice is
      (Self    : Godot.RenderingDevice.RenderingDevice;
       Texture : Godot.RID) return Interfaces.Unsigned_64;
 
+   --  Godot types: Attachments is Array[RDAttachmentFormat].
    function Framebuffer_Format_Create
      (Self        : Godot.RenderingDevice.RenderingDevice;
       Attachments : Godot.GArray;
       View_Count  : Interfaces.Unsigned_32 := 1) return Long_Long_Integer;
 
+   --  Godot types: Attachments is Array[RDAttachmentFormat]; Passes is Array[RDFramebufferPass].
    function Framebuffer_Format_Create_Multipass
      (Self        : Godot.RenderingDevice.RenderingDevice;
       Attachments : Godot.GArray;
@@ -1348,12 +1395,14 @@ package Godot.RenderingDevice is
       Format      : Long_Long_Integer;
       Render_Pass : Interfaces.Unsigned_32 := 0) return Godot.RenderingDevice.TextureSamples;
 
+   --  Godot types: Textures is Array[RID].
    function Framebuffer_Create
      (Self                 : Godot.RenderingDevice.RenderingDevice;
       Textures             : Godot.GArray;
       Validate_With_Format : Long_Long_Integer := -1;
       View_Count           : Interfaces.Unsigned_32 := 1) return Godot.RID;
 
+   --  Godot types: Textures is Array[RID]; Passes is Array[RDFramebufferPass].
    function Framebuffer_Create_Multipass
      (Self                 : Godot.RenderingDevice.RenderingDevice;
       Textures             : Godot.GArray;
@@ -1391,10 +1440,12 @@ package Godot.RenderingDevice is
       Creation_Bits : Godot.RenderingDevice.BufferCreationBits := Godot.RenderingDevice.BufferCreationBits (0))
      return Godot.RID;
 
+   --  Godot types: Vertex_Descriptions is Array[RDVertexAttribute].
    function Vertex_Format_Create
      (Self                : Godot.RenderingDevice.RenderingDevice;
       Vertex_Descriptions : Godot.GArray) return Long_Long_Integer;
 
+   --  Godot types: Src_Buffers is Array[RID].
    function Vertex_Array_Create
      (Self          : Godot.RenderingDevice.RenderingDevice;
       Vertex_Count  : Interfaces.Unsigned_32;
@@ -1425,17 +1476,17 @@ package Godot.RenderingDevice is
    function Shader_Compile_Binary_From_Spirv
      (Self       : Godot.RenderingDevice.RenderingDevice;
       Spirv_Data : Godot.RDShaderSPIRV.RDShaderSPIRV'Class;
-      Name       : Godot.GString := +"") return Godot.PackedByteArray;
+      Name       : Godot.GString := "") return Godot.PackedByteArray;
 
    function Shader_Create_From_Spirv
      (Self       : Godot.RenderingDevice.RenderingDevice;
       Spirv_Data : Godot.RDShaderSPIRV.RDShaderSPIRV'Class;
-      Name       : Godot.GString := +"") return Godot.RID;
+      Name       : Godot.GString := "") return Godot.RID;
 
    function Shader_Create_From_Bytecode
      (Self            : Godot.RenderingDevice.RenderingDevice;
       Binary_Data     : Godot.PackedByteArray;
-      Placeholder_Rid : Godot.RID) return Godot.RID;
+      Placeholder_Rid : Godot.RID := Godot.Empty) return Godot.RID;
 
    function Shader_Create_Placeholder (Self : Godot.RenderingDevice.RenderingDevice) return Godot.RID;
 
@@ -1464,6 +1515,7 @@ package Godot.RenderingDevice is
       Format     : Godot.RenderingDevice.DataFormat;
       Data       : Godot.PackedByteArray := Godot.Empty) return Godot.RID;
 
+   --  Godot types: Uniforms is Array[RDUniform].
    function Uniform_Set_Create
      (Self       : Godot.RenderingDevice.RenderingDevice;
       Uniforms   : Godot.GArray;
@@ -1482,6 +1534,15 @@ package Godot.RenderingDevice is
       Dst_Offset : Interfaces.Unsigned_32;
       Size       : Interfaces.Unsigned_32) return Godot.Global_Scope.Error;
 
+   --  Buffer_Copy, raising Godot_Error unless the result is OK.
+   procedure Buffer_Copy
+     (Self       : Godot.RenderingDevice.RenderingDevice;
+      Src_Buffer : Godot.RID;
+      Dst_Buffer : Godot.RID;
+      Src_Offset : Interfaces.Unsigned_32;
+      Dst_Offset : Interfaces.Unsigned_32;
+      Size       : Interfaces.Unsigned_32);
+
    function Buffer_Update
      (Self       : Godot.RenderingDevice.RenderingDevice;
       Buffer     : Godot.RID;
@@ -1489,11 +1550,26 @@ package Godot.RenderingDevice is
       Size_Bytes : Interfaces.Unsigned_32;
       Data       : Godot.PackedByteArray) return Godot.Global_Scope.Error;
 
+   --  Buffer_Update, raising Godot_Error unless the result is OK.
+   procedure Buffer_Update
+     (Self       : Godot.RenderingDevice.RenderingDevice;
+      Buffer     : Godot.RID;
+      Offset     : Interfaces.Unsigned_32;
+      Size_Bytes : Interfaces.Unsigned_32;
+      Data       : Godot.PackedByteArray);
+
    function Buffer_Clear
      (Self       : Godot.RenderingDevice.RenderingDevice;
       Buffer     : Godot.RID;
       Offset     : Interfaces.Unsigned_32;
       Size_Bytes : Interfaces.Unsigned_32) return Godot.Global_Scope.Error;
+
+   --  Buffer_Clear, raising Godot_Error unless the result is OK.
+   procedure Buffer_Clear
+     (Self       : Godot.RenderingDevice.RenderingDevice;
+      Buffer     : Godot.RID;
+      Offset     : Interfaces.Unsigned_32;
+      Size_Bytes : Interfaces.Unsigned_32);
 
    function Buffer_Get_Data
      (Self         : Godot.RenderingDevice.RenderingDevice;
@@ -1508,10 +1584,19 @@ package Godot.RenderingDevice is
       Offset_Bytes : Interfaces.Unsigned_32 := 0;
       Size_Bytes   : Interfaces.Unsigned_32 := 0) return Godot.Global_Scope.Error;
 
+   --  Buffer_Get_Data_Async, raising Godot_Error unless the result is OK.
+   procedure Buffer_Get_Data_Async
+     (Self         : Godot.RenderingDevice.RenderingDevice;
+      Buffer       : Godot.RID;
+      Callback     : Godot.Callable;
+      Offset_Bytes : Interfaces.Unsigned_32 := 0;
+      Size_Bytes   : Interfaces.Unsigned_32 := 0);
+
    function Buffer_Get_Device_Address
      (Self   : Godot.RenderingDevice.RenderingDevice;
       Buffer : Godot.RID) return Interfaces.Unsigned_64;
 
+   --  Godot types: Specialization_Constants is Array[RDPipelineSpecializationConstant].
    function Render_Pipeline_Create
      (Self                     : Godot.RenderingDevice.RenderingDevice;
       Shader                   : Godot.RID;
@@ -1525,21 +1610,24 @@ package Godot.RenderingDevice is
       Dynamic_State_Flags      : Godot.RenderingDevice.PipelineDynamicStateFlags :=
         Godot.RenderingDevice.PipelineDynamicStateFlags (0);
       For_Render_Pass          : Interfaces.Unsigned_32 := 0;
-      Specialization_Constants : Godot.GArray) return Godot.RID;
+      Specialization_Constants : Godot.GArray := Godot.Empty) return Godot.RID;
 
    function Render_Pipeline_Is_Valid
      (Self            : Godot.RenderingDevice.RenderingDevice;
       Render_Pipeline : Godot.RID) return Boolean;
 
+   --  Godot types: Specialization_Constants is Array[RDPipelineSpecializationConstant].
    function Compute_Pipeline_Create
      (Self                     : Godot.RenderingDevice.RenderingDevice;
       Shader                   : Godot.RID;
-      Specialization_Constants : Godot.GArray) return Godot.RID;
+      Specialization_Constants : Godot.GArray := Godot.Empty) return Godot.RID;
 
    function Compute_Pipeline_Is_Valid
      (Self             : Godot.RenderingDevice.RenderingDevice;
       Compute_Pipeline : Godot.RID) return Boolean;
 
+   --  Godot types: Raygen_Shaders is Array[RDPipelineShader]; Miss_Shaders is Array[RDPipelineShader];
+   --  Hit_Groups is Array[RDHitGroup].
    function Raytracing_Pipeline_Create
      (Self                      : Godot.RenderingDevice.RenderingDevice;
       Raygen_Shaders            : Godot.GArray;
@@ -1551,6 +1639,7 @@ package Godot.RenderingDevice is
      (Self                : Godot.RenderingDevice.RenderingDevice;
       Raytracing_Pipeline : Godot.RID) return Boolean;
 
+   --  Godot types: Geometries is Array[RDAccelerationStructureGeometry].
    function Blas_Create
      (Self       : Godot.RenderingDevice.RenderingDevice;
       Geometries : Godot.GArray;
@@ -1565,10 +1654,20 @@ package Godot.RenderingDevice is
      (Self : Godot.RenderingDevice.RenderingDevice;
       Blas : Godot.RID) return Godot.Global_Scope.Error;
 
+   --  Blas_Build, raising Godot_Error unless the result is OK.
+   procedure Blas_Build (Self : Godot.RenderingDevice.RenderingDevice; Blas : Godot.RID);
+
+   --  Godot types: Instances is Array[RDAccelerationStructureInstance].
    function Tlas_Build
      (Self      : Godot.RenderingDevice.RenderingDevice;
       Tlas      : Godot.RID;
       Instances : Godot.GArray) return Godot.Global_Scope.Error;
+
+   --  Tlas_Build, raising Godot_Error unless the result is OK.
+   procedure Tlas_Build
+     (Self      : Godot.RenderingDevice.RenderingDevice;
+      Tlas      : Godot.RID;
+      Instances : Godot.GArray);
 
    function Hit_Sbt_Create
      (Self                       : Godot.RenderingDevice.RenderingDevice;
@@ -1580,6 +1679,12 @@ package Godot.RenderingDevice is
       Hit_Sbt             : Godot.RID;
       Raytracing_Pipeline : Godot.RID) return Godot.Global_Scope.Error;
 
+   --  Hit_Sbt_Set_Pipeline, raising Godot_Error unless the result is OK.
+   procedure Hit_Sbt_Set_Pipeline
+     (Self                : Godot.RenderingDevice.RenderingDevice;
+      Hit_Sbt             : Godot.RID;
+      Raytracing_Pipeline : Godot.RID);
+
    function Hit_Sbt_Range_Alloc
      (Self            : Godot.RenderingDevice.RenderingDevice;
       Hit_Sbt         : Godot.RID;
@@ -1590,12 +1695,26 @@ package Godot.RenderingDevice is
       Hit_Sbt     : Godot.RID;
       Range_Value : Long_Long_Integer) return Godot.Global_Scope.Error;
 
+   --  Hit_Sbt_Range_Free, raising Godot_Error unless the result is OK.
+   procedure Hit_Sbt_Range_Free
+     (Self        : Godot.RenderingDevice.RenderingDevice;
+      Hit_Sbt     : Godot.RID;
+      Range_Value : Long_Long_Integer);
+
    function Hit_Sbt_Range_Update
      (Self              : Godot.RenderingDevice.RenderingDevice;
       Hit_Sbt           : Godot.RID;
       Range_Value       : Long_Long_Integer;
       Offset            : Interfaces.Unsigned_32;
       Hit_Group_Indices : Godot.PackedInt32Array) return Godot.Global_Scope.Error;
+
+   --  Hit_Sbt_Range_Update, raising Godot_Error unless the result is OK.
+   procedure Hit_Sbt_Range_Update
+     (Self              : Godot.RenderingDevice.RenderingDevice;
+      Hit_Sbt           : Godot.RID;
+      Range_Value       : Long_Long_Integer;
+      Offset            : Interfaces.Unsigned_32;
+      Hit_Group_Indices : Godot.PackedInt32Array);
 
    function Screen_Get_Width (Self : Godot.RenderingDevice.RenderingDevice; Screen : Integer := 0) return Integer;
 
@@ -1620,6 +1739,7 @@ package Godot.RenderingDevice is
       Region              : Godot.Rect2 := Godot.Rect2'((0.0, 0.0), (0.0, 0.0));
       Breadcrumb          : Interfaces.Unsigned_32 := 0) return Long_Long_Integer;
 
+   --  Godot types: Storage_Textures is Array[RID].
    function Draw_List_Begin_Split
      (Self                 : Godot.RenderingDevice.RenderingDevice;
       Framebuffer          : Godot.RID;
@@ -1632,7 +1752,7 @@ package Godot.RenderingDevice is
       Clear_Depth          : Float := 1.0;
       Clear_Stencil        : Interfaces.Unsigned_32 := 0;
       Region               : Godot.Rect2 := Godot.Rect2'((0.0, 0.0), (0.0, 0.0));
-      Storage_Textures     : Godot.GArray) return Godot.PackedInt64Array;
+      Storage_Textures     : Godot.GArray := Godot.Empty) return Godot.PackedInt64Array;
 
    procedure Draw_List_Set_Blend_Constants
      (Self        : Godot.RenderingDevice.RenderingDevice;
@@ -1655,6 +1775,7 @@ package Godot.RenderingDevice is
       Draw_List    : Long_Long_Integer;
       Vertex_Array : Godot.RID);
 
+   --  Godot types: Vertex_Buffers is Array[RID].
    procedure Draw_List_Bind_Vertex_Buffers_Format
      (Self           : Godot.RenderingDevice.RenderingDevice;
       Draw_List      : Long_Long_Integer;
@@ -1889,17 +2010,68 @@ package Godot.RenderingDevice is
 
    --  Make Extended, an Ada type derived from RenderingDevice, a new Godot class named Name. Give the procedures
    --  that override Godot's virtual methods (Ready => My_Ready'Access...); leave out the others. Instantiate at
-   --  library level, and call Register when your library initializes at the Scene level.
+   --  library level, and call Register when your library initializes at the Scene level (on the main thread).
    --  Runs_In_Editor: run the class's code in the editor too, as GDScript's @tool does.
    generic
       type Extended is new Godot.RenderingDevice.RenderingDevice with private;
       Name : Standard.String;
       Runs_In_Editor : Boolean := False;
+      --  Every notification the object receives, as _notification in GDScript: What is one of the
+      --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
+      Notification : access procedure (Self : in out Extended; What : Integer) := null;
    package Extension is
 
       procedure Register;
 
-      --  The Ada object of Item, or null if Item is not an instance of this class.
+      --  Add a signal to the class, as the signal keyword in GDScript. Call after Register.
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS);
+
+      type Method is access procedure (Self : in out Extended; Arguments : Godot.Variant_Array);
+
+      --  A Callable running Call on Self, for Connect and anything else taking a Callable. It is tied to
+      --  Self: when Self's engine object is freed, Godot disconnects it from every signal.
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable;
+
+      --  Add Call as the method Method_Name of the class, for GDScript, Object.Call, signals connected in the
+      --  editor and AnimationPlayer method tracks. Arguments name and type its arguments (TYPE_NIL: any
+      --  Variant); Godot refuses a call with another number of arguments, or with one it cannot convert to
+      --  the declared type. Call after Register.
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS);
+
+      type Function_Method is access procedure
+        (Self : in out Extended; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      --  The same for a method giving a value of type Result (TYPE_NIL: any Variant), which Call sets.
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL);
+
+      type Getter is access function (Self : Extended) return Godot.Variant;
+      type Setter is access procedure (Self : in out Extended; Value : Godot.Variant);
+
+      --  Add the property Property of type Kind, read by Get and written by Set (null: read-only), as
+      --  @export does in GDScript. It is registered with the methods get_<Property> and set_<Property>. The
+      --  inspector shows it and scenes save it, as Usage says; Hint and Hint_String refine how the editor
+      --  edits it (PROPERTY_HINT_RANGE with "0,100,1" for @export_range (0, 100, 1)). Call after Register.
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT);
+
+      --  The Ada object of Item, or null if Item is not an instance of this class. It lives as long as the
+      --  engine object: use it only while a wrapper such as Item keeps that alive, and not once another
+      --  thread may have freed the object.
       function Get (Item : Godot.Wrapper'Class) return access Extended;
 
    end Extension;

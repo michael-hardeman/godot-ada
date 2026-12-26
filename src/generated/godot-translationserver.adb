@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with Godot.Translation;
 with Godot.TranslationDomain;
@@ -30,21 +31,20 @@ package body Godot.TranslationServer is
    function Singleton return TranslationServer is
    begin
       return TranslationServer (Runtime.Wrap (Runtime.Singleton (Singleton_Object, "TranslationServer"),
-        TranslationServer'Tag, Counted => False, Owned => False));
+        TranslationServer'Tag, Owned => False));
    end Singleton;
 
    function Create return TranslationServer'Class is
    begin
-      return TranslationServer'Class (Runtime.Construct_Object ("TranslationServer", TranslationServer'Tag,
-        Counted => False));
+      return TranslationServer'Class (Runtime.Construct_Object ("TranslationServer", TranslationServer'Tag));
    end Create;
 
    Set_Locale_Bind : Runtime.Method_Cache;
 
    procedure Set_Locale (Self : Godot.TranslationServer.TranslationServer; Locale : Godot.GString) is
    begin
-      Runtime.Call (Set_Locale_Bind, "TranslationServer", "set_locale", 83702148, Godot.Handle (Self),
-         [Locale.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Locale_Bind, "TranslationServer", "set_locale", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Locale.Value.Native'Address], System.Null_Address);
    end Set_Locale;
 
    Get_Locale_Bind : Runtime.Method_Cache;
@@ -52,8 +52,8 @@ package body Godot.TranslationServer is
    function Get_Locale (Self : Godot.TranslationServer.TranslationServer) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Locale_Bind, "TranslationServer", "get_locale", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Locale_Bind, "TranslationServer", "get_locale", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Locale;
 
@@ -62,8 +62,8 @@ package body Godot.TranslationServer is
    function Get_Tool_Locale (Self : Godot.TranslationServer.TranslationServer) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Tool_Locale_Bind, "TranslationServer", "get_tool_locale", 2841200299, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Tool_Locale_Bind, "TranslationServer", "get_tool_locale", 2841200299,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Tool_Locale;
 
@@ -75,8 +75,9 @@ package body Godot.TranslationServer is
       Locale_B : Godot.GString) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Compare_Locales_Bind, "TranslationServer", "compare_locales", 2878152881, Godot.Handle (Self),
-         [Locale_A.Value.Native'Address, Locale_B.Value.Native'Address], Result'Address);
+      Runtime.Call (Compare_Locales_Bind, "TranslationServer", "compare_locales", 2878152881,
+         Runtime.Not_Null (Godot.Handle (Self)), [Locale_A.Value.Native'Address, Locale_B.Value.Native'Address],
+         Result'Address);
       return Integer (Result);
    end Compare_Locales;
 
@@ -90,7 +91,7 @@ package body Godot.TranslationServer is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Standardize_Locale_Bind, "TranslationServer", "standardize_locale", 4216441673,
-         Godot.Handle (Self), [Locale.Value.Native'Address, Add_Defaults_Argument'Address],
+         Runtime.Not_Null (Godot.Handle (Self)), [Locale.Value.Native'Address, Add_Defaults_Argument'Address],
          Result.Value.Native'Address);
       return Result;
    end Standardize_Locale;
@@ -100,8 +101,8 @@ package body Godot.TranslationServer is
    function Get_All_Languages (Self : Godot.TranslationServer.TranslationServer) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_All_Languages_Bind, "TranslationServer", "get_all_languages", 1139954409, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_All_Languages_Bind, "TranslationServer", "get_all_languages", 1139954409,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_All_Languages;
 
@@ -112,8 +113,8 @@ package body Godot.TranslationServer is
       Language : Godot.GString) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Language_Name_Bind, "TranslationServer", "get_language_name", 3135753539, Godot.Handle (Self),
-         [Language.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Language_Name_Bind, "TranslationServer", "get_language_name", 3135753539,
+         Runtime.Not_Null (Godot.Handle (Self)), [Language.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Language_Name;
 
@@ -122,8 +123,8 @@ package body Godot.TranslationServer is
    function Get_All_Scripts (Self : Godot.TranslationServer.TranslationServer) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_All_Scripts_Bind, "TranslationServer", "get_all_scripts", 1139954409, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_All_Scripts_Bind, "TranslationServer", "get_all_scripts", 1139954409,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_All_Scripts;
 
@@ -134,8 +135,8 @@ package body Godot.TranslationServer is
       Script : Godot.GString) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Script_Name_Bind, "TranslationServer", "get_script_name", 3135753539, Godot.Handle (Self),
-         [Script.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Script_Name_Bind, "TranslationServer", "get_script_name", 3135753539,
+         Runtime.Not_Null (Godot.Handle (Self)), [Script.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Script_Name;
 
@@ -144,8 +145,8 @@ package body Godot.TranslationServer is
    function Get_All_Countries (Self : Godot.TranslationServer.TranslationServer) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_All_Countries_Bind, "TranslationServer", "get_all_countries", 1139954409, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_All_Countries_Bind, "TranslationServer", "get_all_countries", 1139954409,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_All_Countries;
 
@@ -156,8 +157,8 @@ package body Godot.TranslationServer is
       Country : Godot.GString) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Country_Name_Bind, "TranslationServer", "get_country_name", 3135753539, Godot.Handle (Self),
-         [Country.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Country_Name_Bind, "TranslationServer", "get_country_name", 3135753539,
+         Runtime.Not_Null (Godot.Handle (Self)), [Country.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Country_Name;
 
@@ -168,8 +169,8 @@ package body Godot.TranslationServer is
       Locale : Godot.GString) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Locale_Name_Bind, "TranslationServer", "get_locale_name", 3135753539, Godot.Handle (Self),
-         [Locale.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Locale_Name_Bind, "TranslationServer", "get_locale_name", 3135753539,
+         Runtime.Not_Null (Godot.Handle (Self)), [Locale.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Locale_Name;
 
@@ -180,8 +181,8 @@ package body Godot.TranslationServer is
       Locale : Godot.GString) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Plural_Rules_Bind, "TranslationServer", "get_plural_rules", 3135753539, Godot.Handle (Self),
-         [Locale.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Plural_Rules_Bind, "TranslationServer", "get_plural_rules", 3135753539,
+         Runtime.Not_Null (Godot.Handle (Self)), [Locale.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Plural_Rules;
 
@@ -190,11 +191,12 @@ package body Godot.TranslationServer is
    function Translate
      (Self    : Godot.TranslationServer.TranslationServer;
       Message : Godot.StringName;
-      Context : Godot.StringName := +"") return Godot.StringName is
+      Context : Godot.StringName := "") return Godot.StringName is
       Result : aliased Godot.StringName;
    begin
-      Runtime.Call (Translate_Bind, "TranslationServer", "translate", 1829228469, Godot.Handle (Self),
-         [Message.Value.Native'Address, Context.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Translate_Bind, "TranslationServer", "translate", 1829228469,
+         Runtime.Not_Null (Godot.Handle (Self)), [Message.Value.Native'Address, Context.Value.Native'Address],
+         Result.Value.Native'Address);
       return Result;
    end Translate;
 
@@ -205,13 +207,13 @@ package body Godot.TranslationServer is
       Message        : Godot.StringName;
       Plural_Message : Godot.StringName;
       N              : Integer;
-      Context        : Godot.StringName := +"") return Godot.StringName is
+      Context        : Godot.StringName := "") return Godot.StringName is
       N_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (N);
       Result : aliased Godot.StringName;
    begin
-      Runtime.Call (Translate_Plural_Bind, "TranslationServer", "translate_plural", 229954002, Godot.Handle (Self),
-         [Message.Value.Native'Address, Plural_Message.Value.Native'Address, N_Argument'Address,
-         Context.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Translate_Plural_Bind, "TranslationServer", "translate_plural", 229954002,
+         Runtime.Not_Null (Godot.Handle (Self)), [Message.Value.Native'Address, Plural_Message.Value.Native'Address,
+         N_Argument'Address, Context.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Translate_Plural;
 
@@ -222,8 +224,8 @@ package body Godot.TranslationServer is
       Translation_Value : Godot.Translation.Translation'Class) is
       Translation_Value_Argument : aliased constant System.Address := Godot.Handle (Translation_Value);
    begin
-      Runtime.Call (Add_Translation_Bind, "TranslationServer", "add_translation", 1466479800, Godot.Handle (Self),
-         [Translation_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Translation_Bind, "TranslationServer", "add_translation", 1466479800,
+         Runtime.Not_Null (Godot.Handle (Self)), [Translation_Value_Argument'Address], System.Null_Address);
    end Add_Translation;
 
    Remove_Translation_Bind : Runtime.Method_Cache;
@@ -234,7 +236,7 @@ package body Godot.TranslationServer is
       Translation_Value_Argument : aliased constant System.Address := Godot.Handle (Translation_Value);
    begin
       Runtime.Call (Remove_Translation_Bind, "TranslationServer", "remove_translation", 1466479800,
-         Godot.Handle (Self), [Translation_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Translation_Value_Argument'Address], System.Null_Address);
    end Remove_Translation;
 
    Get_Translation_Object_Bind : Runtime.Method_Cache;
@@ -245,9 +247,9 @@ package body Godot.TranslationServer is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Translation_Object_Bind, "TranslationServer", "get_translation_object", 2065240175,
-         Godot.Handle (Self), [Locale.Value.Native'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Locale.Value.Native'Address], Result'Address);
       return Godot.Translation.Translation'Class (Runtime.Wrap (Result, Godot.Translation.Translation'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end Get_Translation_Object;
 
    Get_Translations_Bind : Runtime.Method_Cache;
@@ -255,8 +257,8 @@ package body Godot.TranslationServer is
    function Get_Translations (Self : Godot.TranslationServer.TranslationServer) return Godot.GArray is
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Translations_Bind, "TranslationServer", "get_translations", 3995934104, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Translations_Bind, "TranslationServer", "get_translations", 3995934104,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Translations;
 
@@ -269,8 +271,9 @@ package body Godot.TranslationServer is
       Exact_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Exact);
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Find_Translations_Bind, "TranslationServer", "find_translations", 2109650934, Godot.Handle (Self),
-         [Locale.Value.Native'Address, Exact_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Find_Translations_Bind, "TranslationServer", "find_translations", 2109650934,
+         Runtime.Not_Null (Godot.Handle (Self)), [Locale.Value.Native'Address, Exact_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Find_Translations;
 
@@ -284,7 +287,7 @@ package body Godot.TranslationServer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Has_Translation_For_Locale_Bind, "TranslationServer", "has_translation_for_locale", 2034713381,
-         Godot.Handle (Self), [Locale.Value.Native'Address, Exact_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Locale.Value.Native'Address, Exact_Argument'Address], Result'Address);
       return Result /= 0;
    end Has_Translation_For_Locale;
 
@@ -296,8 +299,8 @@ package body Godot.TranslationServer is
       Translation_Value_Argument : aliased constant System.Address := Godot.Handle (Translation_Value);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Translation_Bind, "TranslationServer", "has_translation", 2696976312, Godot.Handle (Self),
-         [Translation_Value_Argument'Address], Result'Address);
+      Runtime.Call (Has_Translation_Bind, "TranslationServer", "has_translation", 2696976312,
+         Runtime.Not_Null (Godot.Handle (Self)), [Translation_Value_Argument'Address], Result'Address);
       return Result /= 0;
    end Has_Translation;
 
@@ -306,8 +309,8 @@ package body Godot.TranslationServer is
    function Has_Domain (Self : Godot.TranslationServer.TranslationServer; Domain : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Domain_Bind, "TranslationServer", "has_domain", 2619796661, Godot.Handle (Self),
-         [Domain.Value.Native'Address], Result'Address);
+      Runtime.Call (Has_Domain_Bind, "TranslationServer", "has_domain", 2619796661,
+         Runtime.Not_Null (Godot.Handle (Self)), [Domain.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Domain;
 
@@ -318,26 +321,26 @@ package body Godot.TranslationServer is
       Domain : Godot.StringName) return Godot.TranslationDomain.TranslationDomain'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Or_Add_Domain_Bind, "TranslationServer", "get_or_add_domain", 397200075, Godot.Handle (Self),
-         [Domain.Value.Native'Address], Result'Address);
+      Runtime.Call (Get_Or_Add_Domain_Bind, "TranslationServer", "get_or_add_domain", 397200075,
+         Runtime.Not_Null (Godot.Handle (Self)), [Domain.Value.Native'Address], Result'Address);
       return Godot.TranslationDomain.TranslationDomain'Class (Runtime.Wrap (Result,
-         Godot.TranslationDomain.TranslationDomain'Tag, Counted => True, Owned => True));
+         Godot.TranslationDomain.TranslationDomain'Tag, Owned => True));
    end Get_Or_Add_Domain;
 
    Remove_Domain_Bind : Runtime.Method_Cache;
 
    procedure Remove_Domain (Self : Godot.TranslationServer.TranslationServer; Domain : Godot.StringName) is
    begin
-      Runtime.Call (Remove_Domain_Bind, "TranslationServer", "remove_domain", 3304788590, Godot.Handle (Self),
-         [Domain.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Remove_Domain_Bind, "TranslationServer", "remove_domain", 3304788590,
+         Runtime.Not_Null (Godot.Handle (Self)), [Domain.Value.Native'Address], System.Null_Address);
    end Remove_Domain;
 
    Clear_Bind : Runtime.Method_Cache;
 
    procedure Clear (Self : Godot.TranslationServer.TranslationServer) is
    begin
-      Runtime.Call (Clear_Bind, "TranslationServer", "clear", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Clear_Bind, "TranslationServer", "clear", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear;
 
    Get_Loaded_Locales_Bind : Runtime.Method_Cache;
@@ -346,7 +349,7 @@ package body Godot.TranslationServer is
       Result : aliased Godot.PackedStringArray;
    begin
       Runtime.Call (Get_Loaded_Locales_Bind, "TranslationServer", "get_loaded_locales", 1139954409,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Loaded_Locales;
 
@@ -358,8 +361,9 @@ package body Godot.TranslationServer is
       Locale : Godot.GString) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Format_Number_Bind, "TranslationServer", "format_number", 315676799, Godot.Handle (Self),
-         [Number.Value.Native'Address, Locale.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Format_Number_Bind, "TranslationServer", "format_number", 315676799,
+         Runtime.Not_Null (Godot.Handle (Self)), [Number.Value.Native'Address, Locale.Value.Native'Address],
+         Result.Value.Native'Address);
       return Result;
    end Format_Number;
 
@@ -370,8 +374,8 @@ package body Godot.TranslationServer is
       Locale : Godot.GString) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Percent_Sign_Bind, "TranslationServer", "get_percent_sign", 3135753539, Godot.Handle (Self),
-         [Locale.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Percent_Sign_Bind, "TranslationServer", "get_percent_sign", 3135753539,
+         Runtime.Not_Null (Godot.Handle (Self)), [Locale.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Percent_Sign;
 
@@ -383,8 +387,9 @@ package body Godot.TranslationServer is
       Locale : Godot.GString) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Parse_Number_Bind, "TranslationServer", "parse_number", 315676799, Godot.Handle (Self),
-         [Number.Value.Native'Address, Locale.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Parse_Number_Bind, "TranslationServer", "parse_number", 315676799,
+         Runtime.Not_Null (Godot.Handle (Self)), [Number.Value.Native'Address, Locale.Value.Native'Address],
+         Result.Value.Native'Address);
       return Result;
    end Parse_Number;
 
@@ -394,7 +399,7 @@ package body Godot.TranslationServer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Pseudolocalization_Enabled_Bind, "TranslationServer", "is_pseudolocalization_enabled",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Pseudolocalization_Enabled;
 
@@ -404,7 +409,7 @@ package body Godot.TranslationServer is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Pseudolocalization_Enabled_Bind, "TranslationServer", "set_pseudolocalization_enabled",
-         2586408642, Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Pseudolocalization_Enabled;
 
    Reload_Pseudolocalization_Bind : Runtime.Method_Cache;
@@ -412,7 +417,7 @@ package body Godot.TranslationServer is
    procedure Reload_Pseudolocalization (Self : Godot.TranslationServer.TranslationServer) is
    begin
       Runtime.Call (Reload_Pseudolocalization_Bind, "TranslationServer", "reload_pseudolocalization", 3218959716,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Reload_Pseudolocalization;
 
    Pseudolocalize_Bind : Runtime.Method_Cache;
@@ -422,9 +427,184 @@ package body Godot.TranslationServer is
       Message : Godot.StringName) return Godot.StringName is
       Result : aliased Godot.StringName;
    begin
-      Runtime.Call (Pseudolocalize_Bind, "TranslationServer", "pseudolocalize", 1965194235, Godot.Handle (Self),
-         [Message.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Pseudolocalize_Bind, "TranslationServer", "pseudolocalize", 1965194235,
+         Runtime.Not_Null (Godot.Handle (Self)), [Message.Value.Native'Address], Result.Value.Native'Address);
       return Result;
+   end Pseudolocalize;
+
+   procedure Set_Locale (Locale : Godot.GString) is
+   begin
+      Set_Locale (Singleton, Locale => Locale);
+   end Set_Locale;
+
+   function Get_Locale return Godot.GString is
+   begin
+      return Get_Locale (Singleton);
+   end Get_Locale;
+
+   function Get_Tool_Locale return Godot.GString is
+   begin
+      return Get_Tool_Locale (Singleton);
+   end Get_Tool_Locale;
+
+   function Compare_Locales (Locale_A : Godot.GString; Locale_B : Godot.GString) return Integer is
+   begin
+      return Compare_Locales (Singleton, Locale_A => Locale_A, Locale_B => Locale_B);
+   end Compare_Locales;
+
+   function Standardize_Locale (Locale : Godot.GString; Add_Defaults : Boolean := False) return Godot.GString is
+   begin
+      return Standardize_Locale (Singleton, Locale => Locale, Add_Defaults => Add_Defaults);
+   end Standardize_Locale;
+
+   function Get_All_Languages return Godot.PackedStringArray is
+   begin
+      return Get_All_Languages (Singleton);
+   end Get_All_Languages;
+
+   function Get_Language_Name (Language : Godot.GString) return Godot.GString is
+   begin
+      return Get_Language_Name (Singleton, Language => Language);
+   end Get_Language_Name;
+
+   function Get_All_Scripts return Godot.PackedStringArray is
+   begin
+      return Get_All_Scripts (Singleton);
+   end Get_All_Scripts;
+
+   function Get_Script_Name (Script : Godot.GString) return Godot.GString is
+   begin
+      return Get_Script_Name (Singleton, Script => Script);
+   end Get_Script_Name;
+
+   function Get_All_Countries return Godot.PackedStringArray is
+   begin
+      return Get_All_Countries (Singleton);
+   end Get_All_Countries;
+
+   function Get_Country_Name (Country : Godot.GString) return Godot.GString is
+   begin
+      return Get_Country_Name (Singleton, Country => Country);
+   end Get_Country_Name;
+
+   function Get_Locale_Name (Locale : Godot.GString) return Godot.GString is
+   begin
+      return Get_Locale_Name (Singleton, Locale => Locale);
+   end Get_Locale_Name;
+
+   function Get_Plural_Rules (Locale : Godot.GString) return Godot.GString is
+   begin
+      return Get_Plural_Rules (Singleton, Locale => Locale);
+   end Get_Plural_Rules;
+
+   function Translate (Message : Godot.StringName; Context : Godot.StringName := "") return Godot.StringName is
+   begin
+      return Translate (Singleton, Message => Message, Context => Context);
+   end Translate;
+
+   function Translate_Plural
+     (Message        : Godot.StringName;
+      Plural_Message : Godot.StringName;
+      N              : Integer;
+      Context        : Godot.StringName := "") return Godot.StringName is
+   begin
+      return Translate_Plural (Singleton, Message => Message, Plural_Message => Plural_Message, N => N,
+        Context => Context);
+   end Translate_Plural;
+
+   procedure Add_Translation (Translation_Value : Godot.Translation.Translation'Class) is
+   begin
+      Add_Translation (Singleton, Translation_Value => Translation_Value);
+   end Add_Translation;
+
+   procedure Remove_Translation (Translation_Value : Godot.Translation.Translation'Class) is
+   begin
+      Remove_Translation (Singleton, Translation_Value => Translation_Value);
+   end Remove_Translation;
+
+   function Get_Translation_Object (Locale : Godot.GString) return Godot.Translation.Translation'Class is
+   begin
+      return Get_Translation_Object (Singleton, Locale => Locale);
+   end Get_Translation_Object;
+
+   function Get_Translations return Godot.GArray is
+   begin
+      return Get_Translations (Singleton);
+   end Get_Translations;
+
+   function Find_Translations (Locale : Godot.GString; Exact : Boolean) return Godot.GArray is
+   begin
+      return Find_Translations (Singleton, Locale => Locale, Exact => Exact);
+   end Find_Translations;
+
+   function Has_Translation_For_Locale (Locale : Godot.GString; Exact : Boolean) return Boolean is
+   begin
+      return Has_Translation_For_Locale (Singleton, Locale => Locale, Exact => Exact);
+   end Has_Translation_For_Locale;
+
+   function Has_Translation (Translation_Value : Godot.Translation.Translation'Class) return Boolean is
+   begin
+      return Has_Translation (Singleton, Translation_Value => Translation_Value);
+   end Has_Translation;
+
+   function Has_Domain (Domain : Godot.StringName) return Boolean is
+   begin
+      return Has_Domain (Singleton, Domain => Domain);
+   end Has_Domain;
+
+   function Get_Or_Add_Domain (Domain : Godot.StringName) return Godot.TranslationDomain.TranslationDomain'Class is
+   begin
+      return Get_Or_Add_Domain (Singleton, Domain => Domain);
+   end Get_Or_Add_Domain;
+
+   procedure Remove_Domain (Domain : Godot.StringName) is
+   begin
+      Remove_Domain (Singleton, Domain => Domain);
+   end Remove_Domain;
+
+   procedure Clear is
+   begin
+      Clear (Singleton);
+   end Clear;
+
+   function Get_Loaded_Locales return Godot.PackedStringArray is
+   begin
+      return Get_Loaded_Locales (Singleton);
+   end Get_Loaded_Locales;
+
+   function Format_Number (Number : Godot.GString; Locale : Godot.GString) return Godot.GString is
+   begin
+      return Format_Number (Singleton, Number => Number, Locale => Locale);
+   end Format_Number;
+
+   function Get_Percent_Sign (Locale : Godot.GString) return Godot.GString is
+   begin
+      return Get_Percent_Sign (Singleton, Locale => Locale);
+   end Get_Percent_Sign;
+
+   function Parse_Number (Number : Godot.GString; Locale : Godot.GString) return Godot.GString is
+   begin
+      return Parse_Number (Singleton, Number => Number, Locale => Locale);
+   end Parse_Number;
+
+   function Is_Pseudolocalization_Enabled return Boolean is
+   begin
+      return Is_Pseudolocalization_Enabled (Singleton);
+   end Is_Pseudolocalization_Enabled;
+
+   procedure Set_Pseudolocalization_Enabled (Enabled : Boolean) is
+   begin
+      Set_Pseudolocalization_Enabled (Singleton, Enabled => Enabled);
+   end Set_Pseudolocalization_Enabled;
+
+   procedure Reload_Pseudolocalization is
+   begin
+      Reload_Pseudolocalization (Singleton);
+   end Reload_Pseudolocalization;
+
+   function Pseudolocalize (Message : Godot.StringName) return Godot.StringName is
+   begin
+      return Pseudolocalize (Singleton, Message => Message);
    end Pseudolocalize;
 
    package body Extension is
@@ -441,6 +621,15 @@ package body Godot.TranslationServer is
          return Conversions.To_Address (Instance);
       end New_Instance;
 
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
+
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
       begin
@@ -453,8 +642,167 @@ package body Godot.TranslationServer is
       begin
          Class := Registry.New_Class (Name, "TranslationServer", New_Instance'Unrestricted_Access,
            Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -463,7 +811,8 @@ package body Godot.TranslationServer is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("TranslationServer", Godot.TranslationServer.TranslationServer'Tag, Make'Access);
+      Runtime.Register_Class ("TranslationServer", Godot.TranslationServer.TranslationServer'Tag, Make'Access,
+        Counted => False);
    end Register;
 
 begin

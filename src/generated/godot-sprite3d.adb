@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Texture2D;
@@ -30,7 +31,7 @@ package body Godot.Sprite3D is
 
    function Create return Sprite3D'Class is
    begin
-      return Sprite3D'Class (Runtime.Construct_Object ("Sprite3D", Sprite3D'Tag, Counted => False));
+      return Sprite3D'Class (Runtime.Construct_Object ("Sprite3D", Sprite3D'Tag));
    end Create;
 
    Set_Texture_Bind : Runtime.Method_Cache;
@@ -38,7 +39,7 @@ package body Godot.Sprite3D is
    procedure Set_Texture (Self : Godot.Sprite3D.Sprite3D; Texture : Godot.Texture2D.Texture2D'Class) is
       Texture_Argument : aliased constant System.Address := Godot.Handle (Texture);
    begin
-      Runtime.Call (Set_Texture_Bind, "Sprite3D", "set_texture", 4051416890, Godot.Handle (Self),
+      Runtime.Call (Set_Texture_Bind, "Sprite3D", "set_texture", 4051416890, Runtime.Not_Null (Godot.Handle (Self)),
          [Texture_Argument'Address], System.Null_Address);
    end Set_Texture;
 
@@ -47,10 +48,9 @@ package body Godot.Sprite3D is
    function Get_Texture (Self : Godot.Sprite3D.Sprite3D) return Godot.Texture2D.Texture2D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Texture_Bind, "Sprite3D", "get_texture", 3635182373, Godot.Handle (Self),
+      Runtime.Call (Get_Texture_Bind, "Sprite3D", "get_texture", 3635182373, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Texture;
 
    Set_Region_Enabled_Bind : Runtime.Method_Cache;
@@ -58,8 +58,8 @@ package body Godot.Sprite3D is
    procedure Set_Region_Enabled (Self : Godot.Sprite3D.Sprite3D; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Region_Enabled_Bind, "Sprite3D", "set_region_enabled", 2586408642, Godot.Handle (Self),
-         [Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Region_Enabled_Bind, "Sprite3D", "set_region_enabled", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Region_Enabled;
 
    Is_Region_Enabled_Bind : Runtime.Method_Cache;
@@ -67,8 +67,8 @@ package body Godot.Sprite3D is
    function Is_Region_Enabled (Self : Godot.Sprite3D.Sprite3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Region_Enabled_Bind, "Sprite3D", "is_region_enabled", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Region_Enabled_Bind, "Sprite3D", "is_region_enabled", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Region_Enabled;
 
@@ -77,8 +77,8 @@ package body Godot.Sprite3D is
    procedure Set_Region_Rect (Self : Godot.Sprite3D.Sprite3D; Rect : Godot.Rect2) is
       Rect_Argument : aliased constant Godot.Rect2 := Rect;
    begin
-      Runtime.Call (Set_Region_Rect_Bind, "Sprite3D", "set_region_rect", 2046264180, Godot.Handle (Self),
-         [Rect_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Region_Rect_Bind, "Sprite3D", "set_region_rect", 2046264180,
+         Runtime.Not_Null (Godot.Handle (Self)), [Rect_Argument'Address], System.Null_Address);
    end Set_Region_Rect;
 
    Get_Region_Rect_Bind : Runtime.Method_Cache;
@@ -86,8 +86,8 @@ package body Godot.Sprite3D is
    function Get_Region_Rect (Self : Godot.Sprite3D.Sprite3D) return Godot.Rect2 is
       Result : aliased Godot.Rect2;
    begin
-      Runtime.Call (Get_Region_Rect_Bind, "Sprite3D", "get_region_rect", 1639390495, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Region_Rect_Bind, "Sprite3D", "get_region_rect", 1639390495,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Region_Rect;
 
@@ -96,7 +96,7 @@ package body Godot.Sprite3D is
    procedure Set_Frame (Self : Godot.Sprite3D.Sprite3D; Frame : Integer) is
       Frame_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Frame);
    begin
-      Runtime.Call (Set_Frame_Bind, "Sprite3D", "set_frame", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Set_Frame_Bind, "Sprite3D", "set_frame", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Frame_Argument'Address], System.Null_Address);
    end Set_Frame;
 
@@ -105,8 +105,8 @@ package body Godot.Sprite3D is
    function Get_Frame (Self : Godot.Sprite3D.Sprite3D) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Frame_Bind, "Sprite3D", "get_frame", 3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Frame_Bind, "Sprite3D", "get_frame", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Frame;
 
@@ -115,8 +115,8 @@ package body Godot.Sprite3D is
    procedure Set_Frame_Coords (Self : Godot.Sprite3D.Sprite3D; Coords : Godot.Vector2i) is
       Coords_Argument : aliased constant Godot.Vector2i := Coords;
    begin
-      Runtime.Call (Set_Frame_Coords_Bind, "Sprite3D", "set_frame_coords", 1130785943, Godot.Handle (Self),
-         [Coords_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Frame_Coords_Bind, "Sprite3D", "set_frame_coords", 1130785943,
+         Runtime.Not_Null (Godot.Handle (Self)), [Coords_Argument'Address], System.Null_Address);
    end Set_Frame_Coords;
 
    Get_Frame_Coords_Bind : Runtime.Method_Cache;
@@ -124,8 +124,8 @@ package body Godot.Sprite3D is
    function Get_Frame_Coords (Self : Godot.Sprite3D.Sprite3D) return Godot.Vector2i is
       Result : aliased Godot.Vector2i;
    begin
-      Runtime.Call (Get_Frame_Coords_Bind, "Sprite3D", "get_frame_coords", 3690982128, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Frame_Coords_Bind, "Sprite3D", "get_frame_coords", 3690982128,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Frame_Coords;
 
@@ -134,7 +134,7 @@ package body Godot.Sprite3D is
    procedure Set_Vframes (Self : Godot.Sprite3D.Sprite3D; Vframes : Integer) is
       Vframes_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Vframes);
    begin
-      Runtime.Call (Set_Vframes_Bind, "Sprite3D", "set_vframes", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Set_Vframes_Bind, "Sprite3D", "set_vframes", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Vframes_Argument'Address], System.Null_Address);
    end Set_Vframes;
 
@@ -143,7 +143,7 @@ package body Godot.Sprite3D is
    function Get_Vframes (Self : Godot.Sprite3D.Sprite3D) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Vframes_Bind, "Sprite3D", "get_vframes", 3905245786, Godot.Handle (Self),
+      Runtime.Call (Get_Vframes_Bind, "Sprite3D", "get_vframes", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Vframes;
@@ -153,7 +153,7 @@ package body Godot.Sprite3D is
    procedure Set_Hframes (Self : Godot.Sprite3D.Sprite3D; Hframes : Integer) is
       Hframes_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Hframes);
    begin
-      Runtime.Call (Set_Hframes_Bind, "Sprite3D", "set_hframes", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Set_Hframes_Bind, "Sprite3D", "set_hframes", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Hframes_Argument'Address], System.Null_Address);
    end Set_Hframes;
 
@@ -162,7 +162,7 @@ package body Godot.Sprite3D is
    function Get_Hframes (Self : Godot.Sprite3D.Sprite3D) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Hframes_Bind, "Sprite3D", "get_hframes", 3905245786, Godot.Handle (Self),
+      Runtime.Call (Get_Hframes_Bind, "Sprite3D", "get_hframes", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Hframes;
@@ -180,6 +180,15 @@ package body Godot.Sprite3D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -325,8 +334,167 @@ package body Godot.Sprite3D is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -335,7 +503,7 @@ package body Godot.Sprite3D is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("Sprite3D", Godot.Sprite3D.Sprite3D'Tag, Make'Access);
+      Runtime.Register_Class ("Sprite3D", Godot.Sprite3D.Sprite3D'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

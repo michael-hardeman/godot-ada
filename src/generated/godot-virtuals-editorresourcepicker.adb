@@ -24,7 +24,7 @@ package body Godot.Virtuals.EditorResourcePicker is
          return;
       end if;
       Callback (Self, Godot.Object.Object'Class (Runtime.Wrap (Menu_Node_Value, Godot.Object.Object'Tag,
-        Counted => False, Owned => False)));
+        Owned => False)));
    end Set_Create_Options;
 
    procedure Handle_Menu_Selected (Instance, Arguments, Result : System.Address) is

@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Image;
 with Godot.Runtime;
 with Godot.Virtuals;
@@ -28,7 +29,7 @@ package body Godot.BitMap is
 
    function Create return BitMap'Class is
    begin
-      return BitMap'Class (Runtime.Construct_Object ("BitMap", BitMap'Tag, Counted => True));
+      return BitMap'Class (Runtime.Construct_Object ("BitMap", BitMap'Tag));
    end Create;
 
    Create_Bind : Runtime.Method_Cache;
@@ -36,8 +37,8 @@ package body Godot.BitMap is
    procedure Create (Self : Godot.BitMap.BitMap; Size : Godot.Vector2i) is
       Size_Argument : aliased constant Godot.Vector2i := Size;
    begin
-      Runtime.Call (Create_Bind, "BitMap", "create", 1130785943, Godot.Handle (Self), [Size_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Create_Bind, "BitMap", "create", 1130785943, Runtime.Not_Null (Godot.Handle (Self)),
+         [Size_Argument'Address], System.Null_Address);
    end Create;
 
    Create_From_Image_Alpha_Bind : Runtime.Method_Cache;
@@ -49,8 +50,9 @@ package body Godot.BitMap is
       Image_Value_Argument : aliased constant System.Address := Godot.Handle (Image_Value);
       Threshold_Argument : aliased constant Long_Float := Long_Float (Threshold);
    begin
-      Runtime.Call (Create_From_Image_Alpha_Bind, "BitMap", "create_from_image_alpha", 106271684, Godot.Handle (Self),
-         [Image_Value_Argument'Address, Threshold_Argument'Address], System.Null_Address);
+      Runtime.Call (Create_From_Image_Alpha_Bind, "BitMap", "create_from_image_alpha", 106271684,
+         Runtime.Not_Null (Godot.Handle (Self)), [Image_Value_Argument'Address, Threshold_Argument'Address],
+         System.Null_Address);
    end Create_From_Image_Alpha;
 
    Set_Bitv_Bind : Runtime.Method_Cache;
@@ -62,8 +64,8 @@ package body Godot.BitMap is
       Position_Argument : aliased constant Godot.Vector2i := Position;
       Bit_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Bit);
    begin
-      Runtime.Call (Set_Bitv_Bind, "BitMap", "set_bitv", 4153096796, Godot.Handle (Self), [Position_Argument'Address,
-         Bit_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Bitv_Bind, "BitMap", "set_bitv", 4153096796, Runtime.Not_Null (Godot.Handle (Self)),
+         [Position_Argument'Address, Bit_Argument'Address], System.Null_Address);
    end Set_Bitv;
 
    Set_Bit_Bind : Runtime.Method_Cache;
@@ -77,8 +79,8 @@ package body Godot.BitMap is
       Y_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Y);
       Bit_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Bit);
    begin
-      Runtime.Call (Set_Bit_Bind, "BitMap", "set_bit", 1383440665, Godot.Handle (Self), [X_Argument'Address,
-         Y_Argument'Address, Bit_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Bit_Bind, "BitMap", "set_bit", 1383440665, Runtime.Not_Null (Godot.Handle (Self)),
+         [X_Argument'Address, Y_Argument'Address, Bit_Argument'Address], System.Null_Address);
    end Set_Bit;
 
    Get_Bitv_Bind : Runtime.Method_Cache;
@@ -87,8 +89,8 @@ package body Godot.BitMap is
       Position_Argument : aliased constant Godot.Vector2i := Position;
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Bitv_Bind, "BitMap", "get_bitv", 3900751641, Godot.Handle (Self), [Position_Argument'Address],
-         Result'Address);
+      Runtime.Call (Get_Bitv_Bind, "BitMap", "get_bitv", 3900751641, Runtime.Not_Null (Godot.Handle (Self)),
+         [Position_Argument'Address], Result'Address);
       return Result /= 0;
    end Get_Bitv;
 
@@ -102,8 +104,8 @@ package body Godot.BitMap is
       Y_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Y);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Bit_Bind, "BitMap", "get_bit", 2522259332, Godot.Handle (Self), [X_Argument'Address,
-         Y_Argument'Address], Result'Address);
+      Runtime.Call (Get_Bit_Bind, "BitMap", "get_bit", 2522259332, Runtime.Not_Null (Godot.Handle (Self)),
+         [X_Argument'Address, Y_Argument'Address], Result'Address);
       return Result /= 0;
    end Get_Bit;
 
@@ -116,7 +118,7 @@ package body Godot.BitMap is
       Rect_Argument : aliased constant Godot.Rect2i := Rect;
       Bit_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Bit);
    begin
-      Runtime.Call (Set_Bit_Rect_Bind, "BitMap", "set_bit_rect", 472162941, Godot.Handle (Self),
+      Runtime.Call (Set_Bit_Rect_Bind, "BitMap", "set_bit_rect", 472162941, Runtime.Not_Null (Godot.Handle (Self)),
          [Rect_Argument'Address, Bit_Argument'Address], System.Null_Address);
    end Set_Bit_Rect;
 
@@ -125,8 +127,8 @@ package body Godot.BitMap is
    function Get_True_Bit_Count (Self : Godot.BitMap.BitMap) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_True_Bit_Count_Bind, "BitMap", "get_true_bit_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_True_Bit_Count_Bind, "BitMap", "get_true_bit_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_True_Bit_Count;
 
@@ -135,8 +137,8 @@ package body Godot.BitMap is
    function Get_Size (Self : Godot.BitMap.BitMap) return Godot.Vector2i is
       Result : aliased Godot.Vector2i;
    begin
-      Runtime.Call (Get_Size_Bind, "BitMap", "get_size", 3690982128, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Size_Bind, "BitMap", "get_size", 3690982128, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Size;
 
@@ -145,8 +147,8 @@ package body Godot.BitMap is
    procedure Resize (Self : Godot.BitMap.BitMap; New_Size : Godot.Vector2i) is
       New_Size_Argument : aliased constant Godot.Vector2i := New_Size;
    begin
-      Runtime.Call (Resize_Bind, "BitMap", "resize", 1130785943, Godot.Handle (Self), [New_Size_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Resize_Bind, "BitMap", "resize", 1130785943, Runtime.Not_Null (Godot.Handle (Self)),
+         [New_Size_Argument'Address], System.Null_Address);
    end Resize;
 
    Grow_Mask_Bind : Runtime.Method_Cache;
@@ -158,8 +160,8 @@ package body Godot.BitMap is
       Pixels_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Pixels);
       Rect_Argument : aliased constant Godot.Rect2i := Rect;
    begin
-      Runtime.Call (Grow_Mask_Bind, "BitMap", "grow_mask", 3317281434, Godot.Handle (Self), [Pixels_Argument'Address,
-         Rect_Argument'Address], System.Null_Address);
+      Runtime.Call (Grow_Mask_Bind, "BitMap", "grow_mask", 3317281434, Runtime.Not_Null (Godot.Handle (Self)),
+         [Pixels_Argument'Address, Rect_Argument'Address], System.Null_Address);
    end Grow_Mask;
 
    Convert_To_Image_Bind : Runtime.Method_Cache;
@@ -167,9 +169,9 @@ package body Godot.BitMap is
    function Convert_To_Image (Self : Godot.BitMap.BitMap) return Godot.Image.Image'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Convert_To_Image_Bind, "BitMap", "convert_to_image", 4190603485, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Image.Image'Class (Runtime.Wrap (Result, Godot.Image.Image'Tag, Counted => True, Owned => True));
+      Runtime.Call (Convert_To_Image_Bind, "BitMap", "convert_to_image", 4190603485,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Image.Image'Class (Runtime.Wrap (Result, Godot.Image.Image'Tag, Owned => True));
    end Convert_To_Image;
 
    Opaque_To_Polygons_Bind : Runtime.Method_Cache;
@@ -182,8 +184,9 @@ package body Godot.BitMap is
       Epsilon_Argument : aliased constant Long_Float := Long_Float (Epsilon);
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Opaque_To_Polygons_Bind, "BitMap", "opaque_to_polygons", 48478126, Godot.Handle (Self),
-         [Rect_Argument'Address, Epsilon_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Opaque_To_Polygons_Bind, "BitMap", "opaque_to_polygons", 48478126,
+         Runtime.Not_Null (Godot.Handle (Self)), [Rect_Argument'Address, Epsilon_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Opaque_To_Polygons;
 
@@ -200,6 +203,15 @@ package body Godot.BitMap is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -253,8 +265,167 @@ package body Godot.BitMap is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -263,7 +434,7 @@ package body Godot.BitMap is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("BitMap", Godot.BitMap.BitMap'Tag, Make'Access);
+      Runtime.Register_Class ("BitMap", Godot.BitMap.BitMap'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

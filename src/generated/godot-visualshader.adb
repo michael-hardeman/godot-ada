@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with Godot.Virtuals;
 with Godot.VisualShaderNode;
@@ -28,7 +29,7 @@ package body Godot.VisualShader is
 
    function Create return VisualShader'Class is
    begin
-      return VisualShader'Class (Runtime.Construct_Object ("VisualShader", VisualShader'Tag, Counted => True));
+      return VisualShader'Class (Runtime.Construct_Object ("VisualShader", VisualShader'Tag));
    end Create;
 
    Set_Mode_Bind : Runtime.Method_Cache;
@@ -36,7 +37,7 @@ package body Godot.VisualShader is
    procedure Set_Mode (Self : Godot.VisualShader.VisualShader; Mode_Value : Godot.Shader.Mode) is
       Mode_Value_Argument : aliased constant Interfaces.Integer_64 := Godot.Shader.Mode'Enum_Rep (Mode_Value);
    begin
-      Runtime.Call (Set_Mode_Bind, "VisualShader", "set_mode", 3978014962, Godot.Handle (Self),
+      Runtime.Call (Set_Mode_Bind, "VisualShader", "set_mode", 3978014962, Runtime.Not_Null (Godot.Handle (Self)),
          [Mode_Value_Argument'Address], System.Null_Address);
    end Set_Mode;
 
@@ -54,7 +55,7 @@ package body Godot.VisualShader is
       Position_Argument : aliased constant Godot.Vector2 := Position;
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
    begin
-      Runtime.Call (Add_Node_Bind, "VisualShader", "add_node", 1560769431, Godot.Handle (Self),
+      Runtime.Call (Add_Node_Bind, "VisualShader", "add_node", 1560769431, Runtime.Not_Null (Godot.Handle (Self)),
          [Type_Value_Argument'Address, Node_Argument'Address, Position_Argument'Address, Id_Argument'Address],
          System.Null_Address);
    end Add_Node;
@@ -70,10 +71,10 @@ package body Godot.VisualShader is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Node_Bind, "VisualShader", "get_node", 3784670312, Godot.Handle (Self),
+      Runtime.Call (Get_Node_Bind, "VisualShader", "get_node", 3784670312, Runtime.Not_Null (Godot.Handle (Self)),
          [Type_Value_Argument'Address, Id_Argument'Address], Result'Address);
       return Godot.VisualShaderNode.VisualShaderNode'Class (Runtime.Wrap (Result,
-         Godot.VisualShaderNode.VisualShaderNode'Tag, Counted => True, Owned => True));
+         Godot.VisualShaderNode.VisualShaderNode'Tag, Owned => True));
    end Get_Node;
 
    Set_Node_Position_Bind : Runtime.Method_Cache;
@@ -88,8 +89,9 @@ package body Godot.VisualShader is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Position_Argument : aliased constant Godot.Vector2 := Position;
    begin
-      Runtime.Call (Set_Node_Position_Bind, "VisualShader", "set_node_position", 2726660721, Godot.Handle (Self),
-         [Type_Value_Argument'Address, Id_Argument'Address, Position_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Node_Position_Bind, "VisualShader", "set_node_position", 2726660721,
+         Runtime.Not_Null (Godot.Handle (Self)), [Type_Value_Argument'Address, Id_Argument'Address,
+         Position_Argument'Address], System.Null_Address);
    end Set_Node_Position;
 
    Get_Node_Position_Bind : Runtime.Method_Cache;
@@ -103,8 +105,8 @@ package body Godot.VisualShader is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Node_Position_Bind, "VisualShader", "get_node_position", 2175036082, Godot.Handle (Self),
-         [Type_Value_Argument'Address, Id_Argument'Address], Result'Address);
+      Runtime.Call (Get_Node_Position_Bind, "VisualShader", "get_node_position", 2175036082,
+         Runtime.Not_Null (Godot.Handle (Self)), [Type_Value_Argument'Address, Id_Argument'Address], Result'Address);
       return Result;
    end Get_Node_Position;
 
@@ -117,8 +119,8 @@ package body Godot.VisualShader is
         Godot.VisualShader.Type_Kind'Enum_Rep (Type_Value);
       Result : aliased Godot.PackedInt32Array;
    begin
-      Runtime.Call (Get_Node_List_Bind, "VisualShader", "get_node_list", 2370592410, Godot.Handle (Self),
-         [Type_Value_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Node_List_Bind, "VisualShader", "get_node_list", 2370592410,
+         Runtime.Not_Null (Godot.Handle (Self)), [Type_Value_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Node_List;
 
@@ -131,8 +133,8 @@ package body Godot.VisualShader is
         Godot.VisualShader.Type_Kind'Enum_Rep (Type_Value);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Valid_Node_Id_Bind, "VisualShader", "get_valid_node_id", 629467342, Godot.Handle (Self),
-         [Type_Value_Argument'Address], Result'Address);
+      Runtime.Call (Get_Valid_Node_Id_Bind, "VisualShader", "get_valid_node_id", 629467342,
+         Runtime.Not_Null (Godot.Handle (Self)), [Type_Value_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Valid_Node_Id;
 
@@ -146,8 +148,9 @@ package body Godot.VisualShader is
         Godot.VisualShader.Type_Kind'Enum_Rep (Type_Value);
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
    begin
-      Runtime.Call (Remove_Node_Bind, "VisualShader", "remove_node", 844050912, Godot.Handle (Self),
-         [Type_Value_Argument'Address, Id_Argument'Address], System.Null_Address);
+      Runtime.Call (Remove_Node_Bind, "VisualShader", "remove_node", 844050912,
+         Runtime.Not_Null (Godot.Handle (Self)), [Type_Value_Argument'Address, Id_Argument'Address],
+         System.Null_Address);
    end Remove_Node;
 
    Replace_Node_Bind : Runtime.Method_Cache;
@@ -161,8 +164,9 @@ package body Godot.VisualShader is
         Godot.VisualShader.Type_Kind'Enum_Rep (Type_Value);
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
    begin
-      Runtime.Call (Replace_Node_Bind, "VisualShader", "replace_node", 3144735253, Godot.Handle (Self),
-         [Type_Value_Argument'Address, Id_Argument'Address, New_Class.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Replace_Node_Bind, "VisualShader", "replace_node", 3144735253,
+         Runtime.Not_Null (Godot.Handle (Self)), [Type_Value_Argument'Address, Id_Argument'Address,
+         New_Class.Value.Native'Address], System.Null_Address);
    end Replace_Node;
 
    Is_Node_Connection_Bind : Runtime.Method_Cache;
@@ -182,9 +186,9 @@ package body Godot.VisualShader is
       To_Port_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Port);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Node_Connection_Bind, "VisualShader", "is_node_connection", 3922381898, Godot.Handle (Self),
-         [Type_Value_Argument'Address, From_Node_Argument'Address, From_Port_Argument'Address,
-         To_Node_Argument'Address, To_Port_Argument'Address], Result'Address);
+      Runtime.Call (Is_Node_Connection_Bind, "VisualShader", "is_node_connection", 3922381898,
+         Runtime.Not_Null (Godot.Handle (Self)), [Type_Value_Argument'Address, From_Node_Argument'Address,
+         From_Port_Argument'Address, To_Node_Argument'Address, To_Port_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Node_Connection;
 
@@ -205,9 +209,9 @@ package body Godot.VisualShader is
       To_Port_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Port);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Can_Connect_Nodes_Bind, "VisualShader", "can_connect_nodes", 3922381898, Godot.Handle (Self),
-         [Type_Value_Argument'Address, From_Node_Argument'Address, From_Port_Argument'Address,
-         To_Node_Argument'Address, To_Port_Argument'Address], Result'Address);
+      Runtime.Call (Can_Connect_Nodes_Bind, "VisualShader", "can_connect_nodes", 3922381898,
+         Runtime.Not_Null (Godot.Handle (Self)), [Type_Value_Argument'Address, From_Node_Argument'Address,
+         From_Port_Argument'Address, To_Node_Argument'Address, To_Port_Argument'Address], Result'Address);
       return Result /= 0;
    end Can_Connect_Nodes;
 
@@ -228,10 +232,25 @@ package body Godot.VisualShader is
       To_Port_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Port);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Connect_Nodes_Bind, "VisualShader", "connect_nodes", 3081049573, Godot.Handle (Self),
-         [Type_Value_Argument'Address, From_Node_Argument'Address, From_Port_Argument'Address,
-         To_Node_Argument'Address, To_Port_Argument'Address], Result'Address);
+      Runtime.Call (Connect_Nodes_Bind, "VisualShader", "connect_nodes", 3081049573,
+         Runtime.Not_Null (Godot.Handle (Self)), [Type_Value_Argument'Address, From_Node_Argument'Address,
+         From_Port_Argument'Address, To_Node_Argument'Address, To_Port_Argument'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Connect_Nodes;
+
+   procedure Connect_Nodes
+     (Self       : Godot.VisualShader.VisualShader;
+      Type_Value : Godot.VisualShader.Type_Kind;
+      From_Node  : Integer;
+      From_Port  : Integer;
+      To_Node    : Integer;
+      To_Port    : Integer) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Connect_Nodes (Self => Self, Type_Value => Type_Value,
+        From_Node => From_Node, From_Port => From_Port, To_Node => To_Node, To_Port => To_Port);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "VisualShader.connect_nodes: " & Status_Of_Call'Image;
+      end if;
    end Connect_Nodes;
 
    Disconnect_Nodes_Bind : Runtime.Method_Cache;
@@ -250,9 +269,9 @@ package body Godot.VisualShader is
       To_Node_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Node);
       To_Port_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Port);
    begin
-      Runtime.Call (Disconnect_Nodes_Bind, "VisualShader", "disconnect_nodes", 2268060358, Godot.Handle (Self),
-         [Type_Value_Argument'Address, From_Node_Argument'Address, From_Port_Argument'Address,
-         To_Node_Argument'Address, To_Port_Argument'Address], System.Null_Address);
+      Runtime.Call (Disconnect_Nodes_Bind, "VisualShader", "disconnect_nodes", 2268060358,
+         Runtime.Not_Null (Godot.Handle (Self)), [Type_Value_Argument'Address, From_Node_Argument'Address,
+         From_Port_Argument'Address, To_Node_Argument'Address, To_Port_Argument'Address], System.Null_Address);
    end Disconnect_Nodes;
 
    Connect_Nodes_Forced_Bind : Runtime.Method_Cache;
@@ -272,8 +291,8 @@ package body Godot.VisualShader is
       To_Port_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Port);
    begin
       Runtime.Call (Connect_Nodes_Forced_Bind, "VisualShader", "connect_nodes_forced", 2268060358,
-         Godot.Handle (Self), [Type_Value_Argument'Address, From_Node_Argument'Address, From_Port_Argument'Address,
-         To_Node_Argument'Address, To_Port_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Type_Value_Argument'Address, From_Node_Argument'Address,
+         From_Port_Argument'Address, To_Node_Argument'Address, To_Port_Argument'Address], System.Null_Address);
    end Connect_Nodes_Forced;
 
    Get_Node_Connections_Bind : Runtime.Method_Cache;
@@ -286,7 +305,7 @@ package body Godot.VisualShader is
       Result : aliased Godot.GArray;
    begin
       Runtime.Call (Get_Node_Connections_Bind, "VisualShader", "get_node_connections", 1441964831,
-         Godot.Handle (Self), [Type_Value_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Type_Value_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Node_Connections;
 
@@ -303,8 +322,8 @@ package body Godot.VisualShader is
       Frame_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Frame);
    begin
       Runtime.Call (Attach_Node_To_Frame_Bind, "VisualShader", "attach_node_to_frame", 2479945279,
-         Godot.Handle (Self), [Type_Value_Argument'Address, Id_Argument'Address, Frame_Argument'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Type_Value_Argument'Address, Id_Argument'Address,
+         Frame_Argument'Address], System.Null_Address);
    end Attach_Node_To_Frame;
 
    Detach_Node_From_Frame_Bind : Runtime.Method_Cache;
@@ -318,7 +337,8 @@ package body Godot.VisualShader is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
    begin
       Runtime.Call (Detach_Node_From_Frame_Bind, "VisualShader", "detach_node_from_frame", 844050912,
-         Godot.Handle (Self), [Type_Value_Argument'Address, Id_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Type_Value_Argument'Address, Id_Argument'Address],
+         System.Null_Address);
    end Detach_Node_From_Frame;
 
    Add_Varying_Bind : Runtime.Method_Cache;
@@ -332,16 +352,17 @@ package body Godot.VisualShader is
       Type_Value_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.VisualShader.VaryingType'Enum_Rep (Type_Value);
    begin
-      Runtime.Call (Add_Varying_Bind, "VisualShader", "add_varying", 2084110726, Godot.Handle (Self),
-         [Name.Value.Native'Address, Mode_Argument'Address, Type_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Varying_Bind, "VisualShader", "add_varying", 2084110726,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Mode_Argument'Address,
+         Type_Value_Argument'Address], System.Null_Address);
    end Add_Varying;
 
    Remove_Varying_Bind : Runtime.Method_Cache;
 
    procedure Remove_Varying (Self : Godot.VisualShader.VisualShader; Name : Godot.GString) is
    begin
-      Runtime.Call (Remove_Varying_Bind, "VisualShader", "remove_varying", 83702148, Godot.Handle (Self),
-         [Name.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Remove_Varying_Bind, "VisualShader", "remove_varying", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], System.Null_Address);
    end Remove_Varying;
 
    Has_Varying_Bind : Runtime.Method_Cache;
@@ -349,8 +370,8 @@ package body Godot.VisualShader is
    function Has_Varying (Self : Godot.VisualShader.VisualShader; Name : Godot.GString) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Varying_Bind, "VisualShader", "has_varying", 3927539163, Godot.Handle (Self),
-         [Name.Value.Native'Address], Result'Address);
+      Runtime.Call (Has_Varying_Bind, "VisualShader", "has_varying", 3927539163,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Varying;
 
@@ -359,8 +380,8 @@ package body Godot.VisualShader is
    procedure Set_Graph_Offset (Self : Godot.VisualShader.VisualShader; Offset : Godot.Vector2) is
       Offset_Argument : aliased constant Godot.Vector2 := Offset;
    begin
-      Runtime.Call (Set_Graph_Offset_Bind, "VisualShader", "set_graph_offset", 743155724, Godot.Handle (Self),
-         [Offset_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Graph_Offset_Bind, "VisualShader", "set_graph_offset", 743155724,
+         Runtime.Not_Null (Godot.Handle (Self)), [Offset_Argument'Address], System.Null_Address);
    end Set_Graph_Offset;
 
    Get_Graph_Offset_Bind : Runtime.Method_Cache;
@@ -368,8 +389,8 @@ package body Godot.VisualShader is
    function Get_Graph_Offset (Self : Godot.VisualShader.VisualShader) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Graph_Offset_Bind, "VisualShader", "get_graph_offset", 3341600327, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Graph_Offset_Bind, "VisualShader", "get_graph_offset", 3341600327,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Graph_Offset;
 
@@ -386,6 +407,15 @@ package body Godot.VisualShader is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -439,8 +469,167 @@ package body Godot.VisualShader is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -449,7 +638,7 @@ package body Godot.VisualShader is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("VisualShader", Godot.VisualShader.VisualShader'Tag, Make'Access);
+      Runtime.Register_Class ("VisualShader", Godot.VisualShader.VisualShader'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

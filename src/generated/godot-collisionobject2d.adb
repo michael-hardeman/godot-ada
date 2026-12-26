@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Shape2D;
@@ -34,7 +35,7 @@ package body Godot.CollisionObject2D is
    function Get_Rid (Self : Godot.CollisionObject2D.CollisionObject2D) return Godot.RID is
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Get_Rid_Bind, "CollisionObject2D", "get_rid", 2944877500, Godot.Handle (Self),
+      Runtime.Call (Get_Rid_Bind, "CollisionObject2D", "get_rid", 2944877500, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Rid;
@@ -45,7 +46,7 @@ package body Godot.CollisionObject2D is
       Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer);
    begin
       Runtime.Call (Set_Collision_Layer_Bind, "CollisionObject2D", "set_collision_layer", 1286410249,
-         Godot.Handle (Self), [Layer_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address], System.Null_Address);
    end Set_Collision_Layer;
 
    Get_Collision_Layer_Bind : Runtime.Method_Cache;
@@ -54,7 +55,7 @@ package body Godot.CollisionObject2D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Collision_Layer_Bind, "CollisionObject2D", "get_collision_layer", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Collision_Layer;
 
@@ -64,7 +65,7 @@ package body Godot.CollisionObject2D is
       Mask_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Mask);
    begin
       Runtime.Call (Set_Collision_Mask_Bind, "CollisionObject2D", "set_collision_mask", 1286410249,
-         Godot.Handle (Self), [Mask_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Mask_Argument'Address], System.Null_Address);
    end Set_Collision_Mask;
 
    Get_Collision_Mask_Bind : Runtime.Method_Cache;
@@ -73,7 +74,7 @@ package body Godot.CollisionObject2D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Collision_Mask_Bind, "CollisionObject2D", "get_collision_mask", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Collision_Mask;
 
@@ -87,7 +88,8 @@ package body Godot.CollisionObject2D is
       Value_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Value);
    begin
       Runtime.Call (Set_Collision_Layer_Value_Bind, "CollisionObject2D", "set_collision_layer_value", 300928843,
-         Godot.Handle (Self), [Layer_Number_Argument'Address, Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Number_Argument'Address, Value_Argument'Address],
+         System.Null_Address);
    end Set_Collision_Layer_Value;
 
    Get_Collision_Layer_Value_Bind : Runtime.Method_Cache;
@@ -99,7 +101,7 @@ package body Godot.CollisionObject2D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Collision_Layer_Value_Bind, "CollisionObject2D", "get_collision_layer_value", 1116898809,
-         Godot.Handle (Self), [Layer_Number_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Number_Argument'Address], Result'Address);
       return Result /= 0;
    end Get_Collision_Layer_Value;
 
@@ -113,7 +115,8 @@ package body Godot.CollisionObject2D is
       Value_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Value);
    begin
       Runtime.Call (Set_Collision_Mask_Value_Bind, "CollisionObject2D", "set_collision_mask_value", 300928843,
-         Godot.Handle (Self), [Layer_Number_Argument'Address, Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Number_Argument'Address, Value_Argument'Address],
+         System.Null_Address);
    end Set_Collision_Mask_Value;
 
    Get_Collision_Mask_Value_Bind : Runtime.Method_Cache;
@@ -125,7 +128,7 @@ package body Godot.CollisionObject2D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Collision_Mask_Value_Bind, "CollisionObject2D", "get_collision_mask_value", 1116898809,
-         Godot.Handle (Self), [Layer_Number_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Number_Argument'Address], Result'Address);
       return Result /= 0;
    end Get_Collision_Mask_Value;
 
@@ -135,7 +138,7 @@ package body Godot.CollisionObject2D is
       Priority_Argument : aliased constant Long_Float := Long_Float (Priority);
    begin
       Runtime.Call (Set_Collision_Priority_Bind, "CollisionObject2D", "set_collision_priority", 373806689,
-         Godot.Handle (Self), [Priority_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Priority_Argument'Address], System.Null_Address);
    end Set_Collision_Priority;
 
    Get_Collision_Priority_Bind : Runtime.Method_Cache;
@@ -144,7 +147,7 @@ package body Godot.CollisionObject2D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Collision_Priority_Bind, "CollisionObject2D", "get_collision_priority", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Collision_Priority;
 
@@ -155,8 +158,8 @@ package body Godot.CollisionObject2D is
       Mode : Godot.CollisionObject2D.DisableMode) is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.CollisionObject2D.DisableMode'Enum_Rep (Mode);
    begin
-      Runtime.Call (Set_Disable_Mode_Bind, "CollisionObject2D", "set_disable_mode", 1919204045, Godot.Handle (Self),
-         [Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Disable_Mode_Bind, "CollisionObject2D", "set_disable_mode", 1919204045,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Disable_Mode;
 
    Get_Disable_Mode_Bind : Runtime.Method_Cache;
@@ -165,8 +168,8 @@ package body Godot.CollisionObject2D is
      (Self : Godot.CollisionObject2D.CollisionObject2D) return Godot.CollisionObject2D.DisableMode is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Disable_Mode_Bind, "CollisionObject2D", "get_disable_mode", 3172846349, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Disable_Mode_Bind, "CollisionObject2D", "get_disable_mode", 3172846349,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.CollisionObject2D.DisableMode'Enum_Val (Result);
    end Get_Disable_Mode;
 
@@ -175,8 +178,8 @@ package body Godot.CollisionObject2D is
    procedure Set_Pickable (Self : Godot.CollisionObject2D.CollisionObject2D; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Pickable_Bind, "CollisionObject2D", "set_pickable", 2586408642, Godot.Handle (Self),
-         [Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Pickable_Bind, "CollisionObject2D", "set_pickable", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Pickable;
 
    Is_Pickable_Bind : Runtime.Method_Cache;
@@ -184,8 +187,8 @@ package body Godot.CollisionObject2D is
    function Is_Pickable (Self : Godot.CollisionObject2D.CollisionObject2D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Pickable_Bind, "CollisionObject2D", "is_pickable", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Pickable_Bind, "CollisionObject2D", "is_pickable", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Pickable;
 
@@ -198,7 +201,7 @@ package body Godot.CollisionObject2D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Create_Shape_Owner_Bind, "CollisionObject2D", "create_shape_owner", 3429307534,
-         Godot.Handle (Self), [Owner_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Owner_Argument'Address], Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Create_Shape_Owner;
 
@@ -208,7 +211,7 @@ package body Godot.CollisionObject2D is
       Owner_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Owner_Id);
    begin
       Runtime.Call (Remove_Shape_Owner_Bind, "CollisionObject2D", "remove_shape_owner", 1286410249,
-         Godot.Handle (Self), [Owner_Id_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Owner_Id_Argument'Address], System.Null_Address);
    end Remove_Shape_Owner;
 
    Get_Shape_Owners_Bind : Runtime.Method_Cache;
@@ -216,8 +219,8 @@ package body Godot.CollisionObject2D is
    function Get_Shape_Owners (Self : Godot.CollisionObject2D.CollisionObject2D) return Godot.PackedInt32Array is
       Result : aliased Godot.PackedInt32Array;
    begin
-      Runtime.Call (Get_Shape_Owners_Bind, "CollisionObject2D", "get_shape_owners", 969006518, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Shape_Owners_Bind, "CollisionObject2D", "get_shape_owners", 969006518,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Shape_Owners;
 
@@ -231,7 +234,8 @@ package body Godot.CollisionObject2D is
       Transform_Argument : aliased constant Godot.Transform2D := Transform;
    begin
       Runtime.Call (Shape_Owner_Set_Transform_Bind, "CollisionObject2D", "shape_owner_set_transform", 30160968,
-         Godot.Handle (Self), [Owner_Id_Argument'Address, Transform_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Owner_Id_Argument'Address, Transform_Argument'Address],
+         System.Null_Address);
    end Shape_Owner_Set_Transform;
 
    Shape_Owner_Get_Transform_Bind : Runtime.Method_Cache;
@@ -243,7 +247,7 @@ package body Godot.CollisionObject2D is
       Result : aliased Godot.Transform2D;
    begin
       Runtime.Call (Shape_Owner_Get_Transform_Bind, "CollisionObject2D", "shape_owner_get_transform", 3836996910,
-         Godot.Handle (Self), [Owner_Id_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Owner_Id_Argument'Address], Result'Address);
       return Result;
    end Shape_Owner_Get_Transform;
 
@@ -256,9 +260,8 @@ package body Godot.CollisionObject2D is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Shape_Owner_Get_Owner_Bind, "CollisionObject2D", "shape_owner_get_owner", 3332903315,
-         Godot.Handle (Self), [Owner_Id_Argument'Address], Result'Address);
-      return Godot.Object.Object'Class (Runtime.Wrap (Result, Godot.Object.Object'Tag, Counted => False,
-         Owned => True));
+         Runtime.Not_Null (Godot.Handle (Self)), [Owner_Id_Argument'Address], Result'Address);
+      return Godot.Object.Object'Class (Runtime.Wrap (Result, Godot.Object.Object'Tag, Owned => False));
    end Shape_Owner_Get_Owner;
 
    Shape_Owner_Set_Disabled_Bind : Runtime.Method_Cache;
@@ -271,7 +274,8 @@ package body Godot.CollisionObject2D is
       Disabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Disabled);
    begin
       Runtime.Call (Shape_Owner_Set_Disabled_Bind, "CollisionObject2D", "shape_owner_set_disabled", 300928843,
-         Godot.Handle (Self), [Owner_Id_Argument'Address, Disabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Owner_Id_Argument'Address, Disabled_Argument'Address],
+         System.Null_Address);
    end Shape_Owner_Set_Disabled;
 
    Is_Shape_Owner_Disabled_Bind : Runtime.Method_Cache;
@@ -283,7 +287,7 @@ package body Godot.CollisionObject2D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Shape_Owner_Disabled_Bind, "CollisionObject2D", "is_shape_owner_disabled", 1116898809,
-         Godot.Handle (Self), [Owner_Id_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Owner_Id_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Shape_Owner_Disabled;
 
@@ -297,7 +301,8 @@ package body Godot.CollisionObject2D is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Shape_Owner_Set_One_Way_Collision_Bind, "CollisionObject2D", "shape_owner_set_one_way_collision",
-         300928843, Godot.Handle (Self), [Owner_Id_Argument'Address, Enable_Argument'Address], System.Null_Address);
+         300928843, Runtime.Not_Null (Godot.Handle (Self)), [Owner_Id_Argument'Address, Enable_Argument'Address],
+         System.Null_Address);
    end Shape_Owner_Set_One_Way_Collision;
 
    Is_Shape_Owner_One_Way_Collision_Enabled_Bind : Runtime.Method_Cache;
@@ -309,8 +314,8 @@ package body Godot.CollisionObject2D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Shape_Owner_One_Way_Collision_Enabled_Bind, "CollisionObject2D",
-         "is_shape_owner_one_way_collision_enabled", 1116898809, Godot.Handle (Self), [Owner_Id_Argument'Address],
-         Result'Address);
+         "is_shape_owner_one_way_collision_enabled", 1116898809, Runtime.Not_Null (Godot.Handle (Self)),
+         [Owner_Id_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Shape_Owner_One_Way_Collision_Enabled;
 
@@ -324,8 +329,8 @@ package body Godot.CollisionObject2D is
       Margin_Argument : aliased constant Long_Float := Long_Float (Margin);
    begin
       Runtime.Call (Shape_Owner_Set_One_Way_Collision_Margin_Bind, "CollisionObject2D",
-         "shape_owner_set_one_way_collision_margin", 1602489585, Godot.Handle (Self), [Owner_Id_Argument'Address,
-         Margin_Argument'Address], System.Null_Address);
+         "shape_owner_set_one_way_collision_margin", 1602489585, Runtime.Not_Null (Godot.Handle (Self)),
+         [Owner_Id_Argument'Address, Margin_Argument'Address], System.Null_Address);
    end Shape_Owner_Set_One_Way_Collision_Margin;
 
    Get_Shape_Owner_One_Way_Collision_Margin_Bind : Runtime.Method_Cache;
@@ -337,8 +342,8 @@ package body Godot.CollisionObject2D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Shape_Owner_One_Way_Collision_Margin_Bind, "CollisionObject2D",
-         "get_shape_owner_one_way_collision_margin", 2339986948, Godot.Handle (Self), [Owner_Id_Argument'Address],
-         Result'Address);
+         "get_shape_owner_one_way_collision_margin", 2339986948, Runtime.Not_Null (Godot.Handle (Self)),
+         [Owner_Id_Argument'Address], Result'Address);
       return Float (Result);
    end Get_Shape_Owner_One_Way_Collision_Margin;
 
@@ -351,8 +356,8 @@ package body Godot.CollisionObject2D is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Shape_Owner_One_Way_Collision_Direction_Bind, "CollisionObject2D",
-         "get_shape_owner_one_way_collision_direction", 2299179447, Godot.Handle (Self), [Owner_Id_Argument'Address],
-         Result'Address);
+         "get_shape_owner_one_way_collision_direction", 2299179447, Runtime.Not_Null (Godot.Handle (Self)),
+         [Owner_Id_Argument'Address], Result'Address);
       return Result;
    end Get_Shape_Owner_One_Way_Collision_Direction;
 
@@ -366,8 +371,8 @@ package body Godot.CollisionObject2D is
       Direction_Argument : aliased constant Godot.Vector2 := Direction;
    begin
       Runtime.Call (Shape_Owner_Set_One_Way_Collision_Direction_Bind, "CollisionObject2D",
-         "shape_owner_set_one_way_collision_direction", 163021252, Godot.Handle (Self), [Owner_Id_Argument'Address,
-         Direction_Argument'Address], System.Null_Address);
+         "shape_owner_set_one_way_collision_direction", 163021252, Runtime.Not_Null (Godot.Handle (Self)),
+         [Owner_Id_Argument'Address, Direction_Argument'Address], System.Null_Address);
    end Shape_Owner_Set_One_Way_Collision_Direction;
 
    Shape_Owner_Add_Shape_Bind : Runtime.Method_Cache;
@@ -380,7 +385,8 @@ package body Godot.CollisionObject2D is
       Shape_Argument : aliased constant System.Address := Godot.Handle (Shape);
    begin
       Runtime.Call (Shape_Owner_Add_Shape_Bind, "CollisionObject2D", "shape_owner_add_shape", 2077425081,
-         Godot.Handle (Self), [Owner_Id_Argument'Address, Shape_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Owner_Id_Argument'Address, Shape_Argument'Address],
+         System.Null_Address);
    end Shape_Owner_Add_Shape;
 
    Shape_Owner_Get_Shape_Count_Bind : Runtime.Method_Cache;
@@ -392,7 +398,7 @@ package body Godot.CollisionObject2D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Shape_Owner_Get_Shape_Count_Bind, "CollisionObject2D", "shape_owner_get_shape_count", 923996154,
-         Godot.Handle (Self), [Owner_Id_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Owner_Id_Argument'Address], Result'Address);
       return Integer (Result);
    end Shape_Owner_Get_Shape_Count;
 
@@ -407,9 +413,9 @@ package body Godot.CollisionObject2D is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Shape_Owner_Get_Shape_Bind, "CollisionObject2D", "shape_owner_get_shape", 3106725749,
-         Godot.Handle (Self), [Owner_Id_Argument'Address, Shape_Id_Argument'Address], Result'Address);
-      return Godot.Shape2D.Shape2D'Class (Runtime.Wrap (Result, Godot.Shape2D.Shape2D'Tag, Counted => True,
-         Owned => True));
+         Runtime.Not_Null (Godot.Handle (Self)), [Owner_Id_Argument'Address, Shape_Id_Argument'Address],
+         Result'Address);
+      return Godot.Shape2D.Shape2D'Class (Runtime.Wrap (Result, Godot.Shape2D.Shape2D'Tag, Owned => True));
    end Shape_Owner_Get_Shape;
 
    Shape_Owner_Get_Shape_Index_Bind : Runtime.Method_Cache;
@@ -423,7 +429,8 @@ package body Godot.CollisionObject2D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Shape_Owner_Get_Shape_Index_Bind, "CollisionObject2D", "shape_owner_get_shape_index", 3175239445,
-         Godot.Handle (Self), [Owner_Id_Argument'Address, Shape_Id_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Owner_Id_Argument'Address, Shape_Id_Argument'Address],
+         Result'Address);
       return Integer (Result);
    end Shape_Owner_Get_Shape_Index;
 
@@ -437,7 +444,8 @@ package body Godot.CollisionObject2D is
       Shape_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Shape_Id);
    begin
       Runtime.Call (Shape_Owner_Remove_Shape_Bind, "CollisionObject2D", "shape_owner_remove_shape", 3937882851,
-         Godot.Handle (Self), [Owner_Id_Argument'Address, Shape_Id_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Owner_Id_Argument'Address, Shape_Id_Argument'Address],
+         System.Null_Address);
    end Shape_Owner_Remove_Shape;
 
    Shape_Owner_Clear_Shapes_Bind : Runtime.Method_Cache;
@@ -448,7 +456,7 @@ package body Godot.CollisionObject2D is
       Owner_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Owner_Id);
    begin
       Runtime.Call (Shape_Owner_Clear_Shapes_Bind, "CollisionObject2D", "shape_owner_clear_shapes", 1286410249,
-         Godot.Handle (Self), [Owner_Id_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Owner_Id_Argument'Address], System.Null_Address);
    end Shape_Owner_Clear_Shapes;
 
    Shape_Find_Owner_Bind : Runtime.Method_Cache;
@@ -459,8 +467,8 @@ package body Godot.CollisionObject2D is
       Shape_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Shape_Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Shape_Find_Owner_Bind, "CollisionObject2D", "shape_find_owner", 923996154, Godot.Handle (Self),
-         [Shape_Index_Argument'Address], Result'Address);
+      Runtime.Call (Shape_Find_Owner_Bind, "CollisionObject2D", "shape_find_owner", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Shape_Index_Argument'Address], Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Shape_Find_Owner;
 
@@ -477,6 +485,15 @@ package body Godot.CollisionObject2D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -671,8 +688,167 @@ package body Godot.CollisionObject2D is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -681,7 +857,8 @@ package body Godot.CollisionObject2D is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("CollisionObject2D", Godot.CollisionObject2D.CollisionObject2D'Tag, Make'Access);
+      Runtime.Register_Class ("CollisionObject2D", Godot.CollisionObject2D.CollisionObject2D'Tag, Make'Access,
+        Counted => False);
    end Register;
 
 begin

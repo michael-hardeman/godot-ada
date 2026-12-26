@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Camera3D;
 with Godot.EditorNode3DGizmoPlugin;
 with Godot.Material;
@@ -35,8 +36,7 @@ package body Godot.EditorNode3DGizmo is
 
    function Create return EditorNode3DGizmo'Class is
    begin
-      return EditorNode3DGizmo'Class (Runtime.Construct_Object ("EditorNode3DGizmo", EditorNode3DGizmo'Tag,
-        Counted => True));
+      return EditorNode3DGizmo'Class (Runtime.Construct_Object ("EditorNode3DGizmo", EditorNode3DGizmo'Tag));
    end Create;
 
    Add_Lines_Bind : Runtime.Method_Cache;
@@ -51,9 +51,9 @@ package body Godot.EditorNode3DGizmo is
       Billboard_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Billboard);
       Modulate_Argument : aliased constant Godot.Color := Modulate;
    begin
-      Runtime.Call (Add_Lines_Bind, "EditorNode3DGizmo", "add_lines", 2910971437, Godot.Handle (Self),
-         [Lines.Value.Native'Address, Material_Value_Argument'Address, Billboard_Argument'Address,
-         Modulate_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Lines_Bind, "EditorNode3DGizmo", "add_lines", 2910971437,
+         Runtime.Not_Null (Godot.Handle (Self)), [Lines.Value.Native'Address, Material_Value_Argument'Address,
+         Billboard_Argument'Address, Modulate_Argument'Address], System.Null_Address);
    end Add_Lines;
 
    Add_Mesh_Bind : Runtime.Method_Cache;
@@ -70,9 +70,24 @@ package body Godot.EditorNode3DGizmo is
       Transform_Argument : aliased constant Godot.Transform3D := Transform;
       Skeleton_Argument : aliased constant System.Address := Godot.Handle (Skeleton);
    begin
-      Runtime.Call (Add_Mesh_Bind, "EditorNode3DGizmo", "add_mesh", 1579955111, Godot.Handle (Self),
-         [Mesh_Value_Argument'Address, Material_Value_Argument'Address, Transform_Argument'Address,
-         Skeleton_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Mesh_Bind, "EditorNode3DGizmo", "add_mesh", 1579955111,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mesh_Value_Argument'Address, Material_Value_Argument'Address,
+         Transform_Argument'Address, Skeleton_Argument'Address], System.Null_Address);
+   end Add_Mesh;
+
+   procedure Add_Mesh
+     (Self       : Godot.EditorNode3DGizmo.EditorNode3DGizmo;
+      Mesh_Value : Godot.Mesh.Mesh'Class;
+      Transform  : Godot.Transform3D := Godot.Transform3D'(((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)), (0.0,
+        0.0, 0.0))) is
+      Mesh_Value_Argument : aliased constant System.Address := Godot.Handle (Mesh_Value);
+      Material_Value_Argument : aliased constant System.Address := System.Null_Address;
+      Transform_Argument : aliased constant Godot.Transform3D := Transform;
+      Skeleton_Argument : aliased constant System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Add_Mesh_Bind, "EditorNode3DGizmo", "add_mesh", 1579955111,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mesh_Value_Argument'Address, Material_Value_Argument'Address,
+         Transform_Argument'Address, Skeleton_Argument'Address], System.Null_Address);
    end Add_Mesh;
 
    Add_Collision_Segments_Bind : Runtime.Method_Cache;
@@ -82,7 +97,7 @@ package body Godot.EditorNode3DGizmo is
       Segments : Godot.PackedVector3Array) is
    begin
       Runtime.Call (Add_Collision_Segments_Bind, "EditorNode3DGizmo", "add_collision_segments", 334873810,
-         Godot.Handle (Self), [Segments.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Segments.Value.Native'Address], System.Null_Address);
    end Add_Collision_Segments;
 
    Add_Collision_Triangles_Bind : Runtime.Method_Cache;
@@ -93,7 +108,7 @@ package body Godot.EditorNode3DGizmo is
       Triangles_Argument : aliased constant System.Address := Godot.Handle (Triangles);
    begin
       Runtime.Call (Add_Collision_Triangles_Bind, "EditorNode3DGizmo", "add_collision_triangles", 54901064,
-         Godot.Handle (Self), [Triangles_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Triangles_Argument'Address], System.Null_Address);
    end Add_Collision_Triangles;
 
    Add_Unscaled_Billboard_Bind : Runtime.Method_Cache;
@@ -108,7 +123,7 @@ package body Godot.EditorNode3DGizmo is
       Modulate_Argument : aliased constant Godot.Color := Modulate;
    begin
       Runtime.Call (Add_Unscaled_Billboard_Bind, "EditorNode3DGizmo", "add_unscaled_billboard", 520007164,
-         Godot.Handle (Self), [Material_Value_Argument'Address, Default_Scale_Argument'Address,
+         Runtime.Not_Null (Godot.Handle (Self)), [Material_Value_Argument'Address, Default_Scale_Argument'Address,
          Modulate_Argument'Address], System.Null_Address);
    end Add_Unscaled_Billboard;
 
@@ -125,9 +140,9 @@ package body Godot.EditorNode3DGizmo is
       Billboard_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Billboard);
       Secondary_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Secondary);
    begin
-      Runtime.Call (Add_Handles_Bind, "EditorNode3DGizmo", "add_handles", 2254560097, Godot.Handle (Self),
-         [Handles.Value.Native'Address, Material_Value_Argument'Address, Ids.Value.Native'Address,
-         Billboard_Argument'Address, Secondary_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Handles_Bind, "EditorNode3DGizmo", "add_handles", 2254560097,
+         Runtime.Not_Null (Godot.Handle (Self)), [Handles.Value.Native'Address, Material_Value_Argument'Address,
+         Ids.Value.Native'Address, Billboard_Argument'Address, Secondary_Argument'Address], System.Null_Address);
    end Add_Handles;
 
    Set_Node_3d_Bind : Runtime.Method_Cache;
@@ -135,8 +150,8 @@ package body Godot.EditorNode3DGizmo is
    procedure Set_Node_3d (Self : Godot.EditorNode3DGizmo.EditorNode3DGizmo; Node_Value : Godot.Node.Node'Class) is
       Node_Value_Argument : aliased constant System.Address := Godot.Handle (Node_Value);
    begin
-      Runtime.Call (Set_Node_3d_Bind, "EditorNode3DGizmo", "set_node_3d", 1078189570, Godot.Handle (Self),
-         [Node_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Node_3d_Bind, "EditorNode3DGizmo", "set_node_3d", 1078189570,
+         Runtime.Not_Null (Godot.Handle (Self)), [Node_Value_Argument'Address], System.Null_Address);
    end Set_Node_3d;
 
    Get_Node_3d_Bind : Runtime.Method_Cache;
@@ -144,10 +159,9 @@ package body Godot.EditorNode3DGizmo is
    function Get_Node_3d (Self : Godot.EditorNode3DGizmo.EditorNode3DGizmo) return Godot.Node3D.Node3D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Node_3d_Bind, "EditorNode3DGizmo", "get_node_3d", 151077316, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Node3D.Node3D'Class (Runtime.Wrap (Result, Godot.Node3D.Node3D'Tag, Counted => False,
-         Owned => True));
+      Runtime.Call (Get_Node_3d_Bind, "EditorNode3DGizmo", "get_node_3d", 151077316,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Node3D.Node3D'Class (Runtime.Wrap (Result, Godot.Node3D.Node3D'Tag, Owned => False));
    end Get_Node_3d;
 
    Get_Plugin_Bind : Runtime.Method_Cache;
@@ -157,18 +171,18 @@ package body Godot.EditorNode3DGizmo is
      return Godot.EditorNode3DGizmoPlugin.EditorNode3DGizmoPlugin'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Plugin_Bind, "EditorNode3DGizmo", "get_plugin", 4250544552, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Plugin_Bind, "EditorNode3DGizmo", "get_plugin", 4250544552,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.EditorNode3DGizmoPlugin.EditorNode3DGizmoPlugin'Class (Runtime.Wrap (Result,
-         Godot.EditorNode3DGizmoPlugin.EditorNode3DGizmoPlugin'Tag, Counted => True, Owned => True));
+         Godot.EditorNode3DGizmoPlugin.EditorNode3DGizmoPlugin'Tag, Owned => True));
    end Get_Plugin;
 
    Clear_Bind : Runtime.Method_Cache;
 
    procedure Clear (Self : Godot.EditorNode3DGizmo.EditorNode3DGizmo) is
    begin
-      Runtime.Call (Clear_Bind, "EditorNode3DGizmo", "clear", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Clear_Bind, "EditorNode3DGizmo", "clear", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear;
 
    Set_Hidden_Bind : Runtime.Method_Cache;
@@ -176,8 +190,8 @@ package body Godot.EditorNode3DGizmo is
    procedure Set_Hidden (Self : Godot.EditorNode3DGizmo.EditorNode3DGizmo; Hidden : Boolean) is
       Hidden_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Hidden);
    begin
-      Runtime.Call (Set_Hidden_Bind, "EditorNode3DGizmo", "set_hidden", 2586408642, Godot.Handle (Self),
-         [Hidden_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Hidden_Bind, "EditorNode3DGizmo", "set_hidden", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Hidden_Argument'Address], System.Null_Address);
    end Set_Hidden;
 
    Is_Subgizmo_Selected_Bind : Runtime.Method_Cache;
@@ -187,7 +201,7 @@ package body Godot.EditorNode3DGizmo is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Subgizmo_Selected_Bind, "EditorNode3DGizmo", "is_subgizmo_selected", 1116898809,
-         Godot.Handle (Self), [Id_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Subgizmo_Selected;
 
@@ -197,7 +211,7 @@ package body Godot.EditorNode3DGizmo is
       Result : aliased Godot.PackedInt32Array;
    begin
       Runtime.Call (Get_Subgizmo_Selection_Bind, "EditorNode3DGizmo", "get_subgizmo_selection", 1930428628,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Subgizmo_Selection;
 
@@ -206,8 +220,8 @@ package body Godot.EditorNode3DGizmo is
    function Is_Selected (Self : Godot.EditorNode3DGizmo.EditorNode3DGizmo) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Selected_Bind, "EditorNode3DGizmo", "is_selected", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Selected_Bind, "EditorNode3DGizmo", "is_selected", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Selected;
 
@@ -224,6 +238,15 @@ package body Godot.EditorNode3DGizmo is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -380,8 +403,167 @@ package body Godot.EditorNode3DGizmo is
          if Commit_Subgizmos /= null then
             Registry.Add_Virtual (Class, "_commit_subgizmos", Commit_Subgizmos_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -390,7 +572,8 @@ package body Godot.EditorNode3DGizmo is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("EditorNode3DGizmo", Godot.EditorNode3DGizmo.EditorNode3DGizmo'Tag, Make'Access);
+      Runtime.Register_Class ("EditorNode3DGizmo", Godot.EditorNode3DGizmo.EditorNode3DGizmo'Tag, Make'Access,
+        Counted => True);
    end Register;
 
 begin

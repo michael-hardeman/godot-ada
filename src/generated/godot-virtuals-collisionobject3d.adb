@@ -28,8 +28,8 @@ package body Godot.Virtuals.CollisionObject3D is
          return;
       end if;
       Callback (Self, Godot.Camera3D.Camera3D'Class (Runtime.Wrap (Camera_Value, Godot.Camera3D.Camera3D'Tag,
-        Counted => False, Owned => False)), Godot.InputEvent.InputEvent'Class (Runtime.Wrap (Event_Value,
-        Godot.InputEvent.InputEvent'Tag, Counted => True, Owned => False)), Event_Position_Value, Normal_Value,
+        Owned => False)), Godot.InputEvent.InputEvent'Class (Runtime.Wrap (Event_Value,
+        Godot.InputEvent.InputEvent'Tag, Owned => False)), Event_Position_Value, Normal_Value,
         Integer (Shape_Idx_Value));
    end Input_Event;
 

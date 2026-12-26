@@ -39,10 +39,10 @@ package body Godot.Virtuals.ImageFormatLoaderExtension is
       declare
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Godot.Global_Scope.Error := Callback (Self,
-           Godot.Image.Image'Class (Runtime.Wrap (Image_Value_Value, Godot.Image.Image'Tag, Counted => True,
-           Owned => False)), Godot.FileAccess.FileAccess'Class (Runtime.Wrap (Fileaccess_Value_Value,
-           Godot.FileAccess.FileAccess'Tag, Counted => True, Owned => False)),
-           Godot.ImageFormatLoader.LoaderFlags (Runtime.To_Unsigned_64 (Flags_Value)), Float (Scale_Value));
+           Godot.Image.Image'Class (Runtime.Wrap (Image_Value_Value, Godot.Image.Image'Tag, Owned => False)),
+           Godot.FileAccess.FileAccess'Class (Runtime.Wrap (Fileaccess_Value_Value, Godot.FileAccess.FileAccess'Tag,
+           Owned => False)), Godot.ImageFormatLoader.LoaderFlags (Runtime.To_Unsigned_64 (Flags_Value)),
+           Float (Scale_Value));
       begin
          Stored := Godot.Global_Scope.Error'Enum_Rep (Value);
       end;

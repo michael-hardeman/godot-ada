@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.RenderingDevice;
 with Godot.Runtime;
 with System;
@@ -26,7 +27,7 @@ package body Godot.RDPipelineDepthStencilState is
    function Create return RDPipelineDepthStencilState'Class is
    begin
       return RDPipelineDepthStencilState'Class (Runtime.Construct_Object ("RDPipelineDepthStencilState",
-        RDPipelineDepthStencilState'Tag, Counted => True));
+        RDPipelineDepthStencilState'Tag));
    end Create;
 
    Set_Enable_Depth_Test_Bind : Runtime.Method_Cache;
@@ -37,7 +38,7 @@ package body Godot.RDPipelineDepthStencilState is
       P_Member_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (P_Member);
    begin
       Runtime.Call (Set_Enable_Depth_Test_Bind, "RDPipelineDepthStencilState", "set_enable_depth_test", 2586408642,
-         Godot.Handle (Self), [P_Member_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [P_Member_Argument'Address], System.Null_Address);
    end Set_Enable_Depth_Test;
 
    Get_Enable_Depth_Test_Bind : Runtime.Method_Cache;
@@ -47,7 +48,7 @@ package body Godot.RDPipelineDepthStencilState is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Enable_Depth_Test_Bind, "RDPipelineDepthStencilState", "get_enable_depth_test", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Enable_Depth_Test;
 
@@ -59,7 +60,7 @@ package body Godot.RDPipelineDepthStencilState is
       P_Member_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (P_Member);
    begin
       Runtime.Call (Set_Enable_Depth_Write_Bind, "RDPipelineDepthStencilState", "set_enable_depth_write", 2586408642,
-         Godot.Handle (Self), [P_Member_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [P_Member_Argument'Address], System.Null_Address);
    end Set_Enable_Depth_Write;
 
    Get_Enable_Depth_Write_Bind : Runtime.Method_Cache;
@@ -69,7 +70,7 @@ package body Godot.RDPipelineDepthStencilState is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Enable_Depth_Write_Bind, "RDPipelineDepthStencilState", "get_enable_depth_write", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Enable_Depth_Write;
 
@@ -82,7 +83,7 @@ package body Godot.RDPipelineDepthStencilState is
         Godot.RenderingDevice.CompareOperator'Enum_Rep (P_Member);
    begin
       Runtime.Call (Set_Depth_Compare_Operator_Bind, "RDPipelineDepthStencilState", "set_depth_compare_operator",
-         2573711505, Godot.Handle (Self), [P_Member_Argument'Address], System.Null_Address);
+         2573711505, Runtime.Not_Null (Godot.Handle (Self)), [P_Member_Argument'Address], System.Null_Address);
    end Set_Depth_Compare_Operator;
 
    Get_Depth_Compare_Operator_Bind : Runtime.Method_Cache;
@@ -93,7 +94,7 @@ package body Godot.RDPipelineDepthStencilState is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Depth_Compare_Operator_Bind, "RDPipelineDepthStencilState", "get_depth_compare_operator",
-         269730778, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         269730778, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.RenderingDevice.CompareOperator'Enum_Val (Result);
    end Get_Depth_Compare_Operator;
 
@@ -105,7 +106,7 @@ package body Godot.RDPipelineDepthStencilState is
       P_Member_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (P_Member);
    begin
       Runtime.Call (Set_Enable_Depth_Range_Bind, "RDPipelineDepthStencilState", "set_enable_depth_range", 2586408642,
-         Godot.Handle (Self), [P_Member_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [P_Member_Argument'Address], System.Null_Address);
    end Set_Enable_Depth_Range;
 
    Get_Enable_Depth_Range_Bind : Runtime.Method_Cache;
@@ -115,7 +116,7 @@ package body Godot.RDPipelineDepthStencilState is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Enable_Depth_Range_Bind, "RDPipelineDepthStencilState", "get_enable_depth_range", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Enable_Depth_Range;
 
@@ -127,7 +128,7 @@ package body Godot.RDPipelineDepthStencilState is
       P_Member_Argument : aliased constant Long_Float := Long_Float (P_Member);
    begin
       Runtime.Call (Set_Depth_Range_Min_Bind, "RDPipelineDepthStencilState", "set_depth_range_min", 373806689,
-         Godot.Handle (Self), [P_Member_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [P_Member_Argument'Address], System.Null_Address);
    end Set_Depth_Range_Min;
 
    Get_Depth_Range_Min_Bind : Runtime.Method_Cache;
@@ -136,7 +137,7 @@ package body Godot.RDPipelineDepthStencilState is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Depth_Range_Min_Bind, "RDPipelineDepthStencilState", "get_depth_range_min", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Depth_Range_Min;
 
@@ -148,7 +149,7 @@ package body Godot.RDPipelineDepthStencilState is
       P_Member_Argument : aliased constant Long_Float := Long_Float (P_Member);
    begin
       Runtime.Call (Set_Depth_Range_Max_Bind, "RDPipelineDepthStencilState", "set_depth_range_max", 373806689,
-         Godot.Handle (Self), [P_Member_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [P_Member_Argument'Address], System.Null_Address);
    end Set_Depth_Range_Max;
 
    Get_Depth_Range_Max_Bind : Runtime.Method_Cache;
@@ -157,7 +158,7 @@ package body Godot.RDPipelineDepthStencilState is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Depth_Range_Max_Bind, "RDPipelineDepthStencilState", "get_depth_range_max", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Depth_Range_Max;
 
@@ -169,7 +170,7 @@ package body Godot.RDPipelineDepthStencilState is
       P_Member_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (P_Member);
    begin
       Runtime.Call (Set_Enable_Stencil_Bind, "RDPipelineDepthStencilState", "set_enable_stencil", 2586408642,
-         Godot.Handle (Self), [P_Member_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [P_Member_Argument'Address], System.Null_Address);
    end Set_Enable_Stencil;
 
    Get_Enable_Stencil_Bind : Runtime.Method_Cache;
@@ -178,7 +179,7 @@ package body Godot.RDPipelineDepthStencilState is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Enable_Stencil_Bind, "RDPipelineDepthStencilState", "get_enable_stencil", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Enable_Stencil;
 
@@ -191,7 +192,7 @@ package body Godot.RDPipelineDepthStencilState is
         Godot.RenderingDevice.StencilOperation'Enum_Rep (P_Member);
    begin
       Runtime.Call (Set_Front_Op_Fail_Bind, "RDPipelineDepthStencilState", "set_front_op_fail", 2092799566,
-         Godot.Handle (Self), [P_Member_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [P_Member_Argument'Address], System.Null_Address);
    end Set_Front_Op_Fail;
 
    Get_Front_Op_Fail_Bind : Runtime.Method_Cache;
@@ -202,7 +203,7 @@ package body Godot.RDPipelineDepthStencilState is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Front_Op_Fail_Bind, "RDPipelineDepthStencilState", "get_front_op_fail", 1714732389,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.RenderingDevice.StencilOperation'Enum_Val (Result);
    end Get_Front_Op_Fail;
 
@@ -215,7 +216,7 @@ package body Godot.RDPipelineDepthStencilState is
         Godot.RenderingDevice.StencilOperation'Enum_Rep (P_Member);
    begin
       Runtime.Call (Set_Front_Op_Pass_Bind, "RDPipelineDepthStencilState", "set_front_op_pass", 2092799566,
-         Godot.Handle (Self), [P_Member_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [P_Member_Argument'Address], System.Null_Address);
    end Set_Front_Op_Pass;
 
    Get_Front_Op_Pass_Bind : Runtime.Method_Cache;
@@ -226,7 +227,7 @@ package body Godot.RDPipelineDepthStencilState is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Front_Op_Pass_Bind, "RDPipelineDepthStencilState", "get_front_op_pass", 1714732389,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.RenderingDevice.StencilOperation'Enum_Val (Result);
    end Get_Front_Op_Pass;
 
@@ -239,7 +240,7 @@ package body Godot.RDPipelineDepthStencilState is
         Godot.RenderingDevice.StencilOperation'Enum_Rep (P_Member);
    begin
       Runtime.Call (Set_Front_Op_Depth_Fail_Bind, "RDPipelineDepthStencilState", "set_front_op_depth_fail",
-         2092799566, Godot.Handle (Self), [P_Member_Argument'Address], System.Null_Address);
+         2092799566, Runtime.Not_Null (Godot.Handle (Self)), [P_Member_Argument'Address], System.Null_Address);
    end Set_Front_Op_Depth_Fail;
 
    Get_Front_Op_Depth_Fail_Bind : Runtime.Method_Cache;
@@ -250,7 +251,7 @@ package body Godot.RDPipelineDepthStencilState is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Front_Op_Depth_Fail_Bind, "RDPipelineDepthStencilState", "get_front_op_depth_fail",
-         1714732389, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         1714732389, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.RenderingDevice.StencilOperation'Enum_Val (Result);
    end Get_Front_Op_Depth_Fail;
 
@@ -263,7 +264,7 @@ package body Godot.RDPipelineDepthStencilState is
         Godot.RenderingDevice.CompareOperator'Enum_Rep (P_Member);
    begin
       Runtime.Call (Set_Front_Op_Compare_Bind, "RDPipelineDepthStencilState", "set_front_op_compare", 2573711505,
-         Godot.Handle (Self), [P_Member_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [P_Member_Argument'Address], System.Null_Address);
    end Set_Front_Op_Compare;
 
    Get_Front_Op_Compare_Bind : Runtime.Method_Cache;
@@ -274,7 +275,7 @@ package body Godot.RDPipelineDepthStencilState is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Front_Op_Compare_Bind, "RDPipelineDepthStencilState", "get_front_op_compare", 269730778,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.RenderingDevice.CompareOperator'Enum_Val (Result);
    end Get_Front_Op_Compare;
 
@@ -286,7 +287,7 @@ package body Godot.RDPipelineDepthStencilState is
       P_Member_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (P_Member);
    begin
       Runtime.Call (Set_Front_Op_Compare_Mask_Bind, "RDPipelineDepthStencilState", "set_front_op_compare_mask",
-         1286410249, Godot.Handle (Self), [P_Member_Argument'Address], System.Null_Address);
+         1286410249, Runtime.Not_Null (Godot.Handle (Self)), [P_Member_Argument'Address], System.Null_Address);
    end Set_Front_Op_Compare_Mask;
 
    Get_Front_Op_Compare_Mask_Bind : Runtime.Method_Cache;
@@ -296,7 +297,7 @@ package body Godot.RDPipelineDepthStencilState is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Front_Op_Compare_Mask_Bind, "RDPipelineDepthStencilState", "get_front_op_compare_mask",
-         3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         3905245786, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Front_Op_Compare_Mask;
 
@@ -308,7 +309,7 @@ package body Godot.RDPipelineDepthStencilState is
       P_Member_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (P_Member);
    begin
       Runtime.Call (Set_Front_Op_Write_Mask_Bind, "RDPipelineDepthStencilState", "set_front_op_write_mask",
-         1286410249, Godot.Handle (Self), [P_Member_Argument'Address], System.Null_Address);
+         1286410249, Runtime.Not_Null (Godot.Handle (Self)), [P_Member_Argument'Address], System.Null_Address);
    end Set_Front_Op_Write_Mask;
 
    Get_Front_Op_Write_Mask_Bind : Runtime.Method_Cache;
@@ -318,7 +319,7 @@ package body Godot.RDPipelineDepthStencilState is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Front_Op_Write_Mask_Bind, "RDPipelineDepthStencilState", "get_front_op_write_mask",
-         3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         3905245786, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Front_Op_Write_Mask;
 
@@ -330,7 +331,7 @@ package body Godot.RDPipelineDepthStencilState is
       P_Member_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (P_Member);
    begin
       Runtime.Call (Set_Front_Op_Reference_Bind, "RDPipelineDepthStencilState", "set_front_op_reference", 1286410249,
-         Godot.Handle (Self), [P_Member_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [P_Member_Argument'Address], System.Null_Address);
    end Set_Front_Op_Reference;
 
    Get_Front_Op_Reference_Bind : Runtime.Method_Cache;
@@ -340,7 +341,7 @@ package body Godot.RDPipelineDepthStencilState is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Front_Op_Reference_Bind, "RDPipelineDepthStencilState", "get_front_op_reference", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Front_Op_Reference;
 
@@ -353,7 +354,7 @@ package body Godot.RDPipelineDepthStencilState is
         Godot.RenderingDevice.StencilOperation'Enum_Rep (P_Member);
    begin
       Runtime.Call (Set_Back_Op_Fail_Bind, "RDPipelineDepthStencilState", "set_back_op_fail", 2092799566,
-         Godot.Handle (Self), [P_Member_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [P_Member_Argument'Address], System.Null_Address);
    end Set_Back_Op_Fail;
 
    Get_Back_Op_Fail_Bind : Runtime.Method_Cache;
@@ -364,7 +365,7 @@ package body Godot.RDPipelineDepthStencilState is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Back_Op_Fail_Bind, "RDPipelineDepthStencilState", "get_back_op_fail", 1714732389,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.RenderingDevice.StencilOperation'Enum_Val (Result);
    end Get_Back_Op_Fail;
 
@@ -377,7 +378,7 @@ package body Godot.RDPipelineDepthStencilState is
         Godot.RenderingDevice.StencilOperation'Enum_Rep (P_Member);
    begin
       Runtime.Call (Set_Back_Op_Pass_Bind, "RDPipelineDepthStencilState", "set_back_op_pass", 2092799566,
-         Godot.Handle (Self), [P_Member_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [P_Member_Argument'Address], System.Null_Address);
    end Set_Back_Op_Pass;
 
    Get_Back_Op_Pass_Bind : Runtime.Method_Cache;
@@ -388,7 +389,7 @@ package body Godot.RDPipelineDepthStencilState is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Back_Op_Pass_Bind, "RDPipelineDepthStencilState", "get_back_op_pass", 1714732389,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.RenderingDevice.StencilOperation'Enum_Val (Result);
    end Get_Back_Op_Pass;
 
@@ -401,7 +402,7 @@ package body Godot.RDPipelineDepthStencilState is
         Godot.RenderingDevice.StencilOperation'Enum_Rep (P_Member);
    begin
       Runtime.Call (Set_Back_Op_Depth_Fail_Bind, "RDPipelineDepthStencilState", "set_back_op_depth_fail", 2092799566,
-         Godot.Handle (Self), [P_Member_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [P_Member_Argument'Address], System.Null_Address);
    end Set_Back_Op_Depth_Fail;
 
    Get_Back_Op_Depth_Fail_Bind : Runtime.Method_Cache;
@@ -412,7 +413,7 @@ package body Godot.RDPipelineDepthStencilState is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Back_Op_Depth_Fail_Bind, "RDPipelineDepthStencilState", "get_back_op_depth_fail", 1714732389,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.RenderingDevice.StencilOperation'Enum_Val (Result);
    end Get_Back_Op_Depth_Fail;
 
@@ -425,7 +426,7 @@ package body Godot.RDPipelineDepthStencilState is
         Godot.RenderingDevice.CompareOperator'Enum_Rep (P_Member);
    begin
       Runtime.Call (Set_Back_Op_Compare_Bind, "RDPipelineDepthStencilState", "set_back_op_compare", 2573711505,
-         Godot.Handle (Self), [P_Member_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [P_Member_Argument'Address], System.Null_Address);
    end Set_Back_Op_Compare;
 
    Get_Back_Op_Compare_Bind : Runtime.Method_Cache;
@@ -436,7 +437,7 @@ package body Godot.RDPipelineDepthStencilState is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Back_Op_Compare_Bind, "RDPipelineDepthStencilState", "get_back_op_compare", 269730778,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.RenderingDevice.CompareOperator'Enum_Val (Result);
    end Get_Back_Op_Compare;
 
@@ -448,7 +449,7 @@ package body Godot.RDPipelineDepthStencilState is
       P_Member_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (P_Member);
    begin
       Runtime.Call (Set_Back_Op_Compare_Mask_Bind, "RDPipelineDepthStencilState", "set_back_op_compare_mask",
-         1286410249, Godot.Handle (Self), [P_Member_Argument'Address], System.Null_Address);
+         1286410249, Runtime.Not_Null (Godot.Handle (Self)), [P_Member_Argument'Address], System.Null_Address);
    end Set_Back_Op_Compare_Mask;
 
    Get_Back_Op_Compare_Mask_Bind : Runtime.Method_Cache;
@@ -458,7 +459,7 @@ package body Godot.RDPipelineDepthStencilState is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Back_Op_Compare_Mask_Bind, "RDPipelineDepthStencilState", "get_back_op_compare_mask",
-         3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         3905245786, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Back_Op_Compare_Mask;
 
@@ -470,7 +471,7 @@ package body Godot.RDPipelineDepthStencilState is
       P_Member_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (P_Member);
    begin
       Runtime.Call (Set_Back_Op_Write_Mask_Bind, "RDPipelineDepthStencilState", "set_back_op_write_mask", 1286410249,
-         Godot.Handle (Self), [P_Member_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [P_Member_Argument'Address], System.Null_Address);
    end Set_Back_Op_Write_Mask;
 
    Get_Back_Op_Write_Mask_Bind : Runtime.Method_Cache;
@@ -480,7 +481,7 @@ package body Godot.RDPipelineDepthStencilState is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Back_Op_Write_Mask_Bind, "RDPipelineDepthStencilState", "get_back_op_write_mask", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Back_Op_Write_Mask;
 
@@ -492,7 +493,7 @@ package body Godot.RDPipelineDepthStencilState is
       P_Member_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (P_Member);
    begin
       Runtime.Call (Set_Back_Op_Reference_Bind, "RDPipelineDepthStencilState", "set_back_op_reference", 1286410249,
-         Godot.Handle (Self), [P_Member_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [P_Member_Argument'Address], System.Null_Address);
    end Set_Back_Op_Reference;
 
    Get_Back_Op_Reference_Bind : Runtime.Method_Cache;
@@ -502,7 +503,7 @@ package body Godot.RDPipelineDepthStencilState is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Back_Op_Reference_Bind, "RDPipelineDepthStencilState", "get_back_op_reference", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Back_Op_Reference;
 
@@ -520,6 +521,15 @@ package body Godot.RDPipelineDepthStencilState is
          return Conversions.To_Address (Instance);
       end New_Instance;
 
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
+
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
       begin
@@ -532,8 +542,167 @@ package body Godot.RDPipelineDepthStencilState is
       begin
          Class := Registry.New_Class (Name, "RDPipelineDepthStencilState", New_Instance'Unrestricted_Access,
            Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -543,7 +712,7 @@ package body Godot.RDPipelineDepthStencilState is
    procedure Register is
    begin
       Runtime.Register_Class ("RDPipelineDepthStencilState",
-        Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState'Tag, Make'Access);
+        Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

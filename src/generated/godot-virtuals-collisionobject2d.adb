@@ -26,8 +26,8 @@ package body Godot.Virtuals.CollisionObject2D is
          return;
       end if;
       Callback (Self, Godot.Viewport.Viewport'Class (Runtime.Wrap (Viewport_Value_Value, Godot.Viewport.Viewport'Tag,
-        Counted => False, Owned => False)), Godot.InputEvent.InputEvent'Class (Runtime.Wrap (Event_Value,
-        Godot.InputEvent.InputEvent'Tag, Counted => True, Owned => False)), Integer (Shape_Idx_Value));
+        Owned => False)), Godot.InputEvent.InputEvent'Class (Runtime.Wrap (Event_Value,
+        Godot.InputEvent.InputEvent'Tag, Owned => False)), Integer (Shape_Idx_Value));
    end Input_Event;
 
    procedure Mouse_Enter (Instance, Arguments, Result : System.Address) is

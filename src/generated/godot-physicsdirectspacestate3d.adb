@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.PhysicsCastMotionResult3D;
 with Godot.PhysicsCollideShapeResult3D;
 with Godot.PhysicsGetRestInfoResult3D;
@@ -40,8 +41,8 @@ package body Godot.PhysicsDirectSpaceState3D is
       Parameters_Argument : aliased constant System.Address := Godot.Handle (Parameters);
       Result : aliased Godot.Dictionary;
    begin
-      Runtime.Call (Intersect_Ray_Bind, "PhysicsDirectSpaceState3D", "intersect_ray", 3957970750, Godot.Handle (Self),
-         [Parameters_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Intersect_Ray_Bind, "PhysicsDirectSpaceState3D", "intersect_ray", 3957970750,
+         Runtime.Not_Null (Godot.Handle (Self)), [Parameters_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Intersect_Ray;
 
@@ -56,7 +57,8 @@ package body Godot.PhysicsDirectSpaceState3D is
       Result : aliased Godot.GArray;
    begin
       Runtime.Call (Intersect_Point_Bind, "PhysicsDirectSpaceState3D", "intersect_point", 975173756,
-         Godot.Handle (Self), [Parameters_Argument'Address, Max_Results_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Parameters_Argument'Address, Max_Results_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Intersect_Point;
 
@@ -71,7 +73,8 @@ package body Godot.PhysicsDirectSpaceState3D is
       Result : aliased Godot.GArray;
    begin
       Runtime.Call (Intersect_Shape_Bind, "PhysicsDirectSpaceState3D", "intersect_shape", 3762137681,
-         Godot.Handle (Self), [Parameters_Argument'Address, Max_Results_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Parameters_Argument'Address, Max_Results_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Intersect_Shape;
 
@@ -84,8 +87,8 @@ package body Godot.PhysicsDirectSpaceState3D is
       Parameters_Argument : aliased constant System.Address := Godot.Handle (Parameters);
       Result : aliased Godot.PackedFloat32Array;
    begin
-      Runtime.Call (Cast_Motion_Bind, "PhysicsDirectSpaceState3D", "cast_motion", 1778757334, Godot.Handle (Self),
-         [Parameters_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Cast_Motion_Bind, "PhysicsDirectSpaceState3D", "cast_motion", 1778757334,
+         Runtime.Not_Null (Godot.Handle (Self)), [Parameters_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Cast_Motion;
 
@@ -99,8 +102,9 @@ package body Godot.PhysicsDirectSpaceState3D is
       Max_Results_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Max_Results);
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Collide_Shape_Bind, "PhysicsDirectSpaceState3D", "collide_shape", 3762137681, Godot.Handle (Self),
-         [Parameters_Argument'Address, Max_Results_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Collide_Shape_Bind, "PhysicsDirectSpaceState3D", "collide_shape", 3762137681,
+         Runtime.Not_Null (Godot.Handle (Self)), [Parameters_Argument'Address, Max_Results_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Collide_Shape;
 
@@ -112,8 +116,8 @@ package body Godot.PhysicsDirectSpaceState3D is
       Parameters_Argument : aliased constant System.Address := Godot.Handle (Parameters);
       Result : aliased Godot.Dictionary;
    begin
-      Runtime.Call (Get_Rest_Info_Bind, "PhysicsDirectSpaceState3D", "get_rest_info", 1376751592, Godot.Handle (Self),
-         [Parameters_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Rest_Info_Bind, "PhysicsDirectSpaceState3D", "get_rest_info", 1376751592,
+         Runtime.Not_Null (Godot.Handle (Self)), [Parameters_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Rest_Info;
 
@@ -128,7 +132,8 @@ package body Godot.PhysicsDirectSpaceState3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Intersect_Ray_Into_Bind, "PhysicsDirectSpaceState3D", "intersect_ray_into", 1101524092,
-         Godot.Handle (Self), [Parameters_Argument'Address, Result_Value_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Parameters_Argument'Address, Result_Value_Argument'Address],
+         Result'Address);
       return Result /= 0;
    end Intersect_Ray_Into;
 
@@ -143,7 +148,8 @@ package body Godot.PhysicsDirectSpaceState3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Intersect_Point_Into_Bind, "PhysicsDirectSpaceState3D", "intersect_point_into", 4224456912,
-         Godot.Handle (Self), [Parameters_Argument'Address, Result_Value_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Parameters_Argument'Address, Result_Value_Argument'Address],
+         Result'Address);
       return Result /= 0;
    end Intersect_Point_Into;
 
@@ -158,7 +164,8 @@ package body Godot.PhysicsDirectSpaceState3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Intersect_Shape_Into_Bind, "PhysicsDirectSpaceState3D", "intersect_shape_into", 2386936143,
-         Godot.Handle (Self), [Parameters_Argument'Address, Result_Value_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Parameters_Argument'Address, Result_Value_Argument'Address],
+         Result'Address);
       return Result /= 0;
    end Intersect_Shape_Into;
 
@@ -173,7 +180,8 @@ package body Godot.PhysicsDirectSpaceState3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Cast_Motion_Into_Bind, "PhysicsDirectSpaceState3D", "cast_motion_into", 1750186052,
-         Godot.Handle (Self), [Parameters_Argument'Address, Result_Value_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Parameters_Argument'Address, Result_Value_Argument'Address],
+         Result'Address);
       return Result /= 0;
    end Cast_Motion_Into;
 
@@ -188,7 +196,8 @@ package body Godot.PhysicsDirectSpaceState3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Collide_Shape_Into_Bind, "PhysicsDirectSpaceState3D", "collide_shape_into", 117908487,
-         Godot.Handle (Self), [Parameters_Argument'Address, Result_Value_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Parameters_Argument'Address, Result_Value_Argument'Address],
+         Result'Address);
       return Result /= 0;
    end Collide_Shape_Into;
 
@@ -203,7 +212,8 @@ package body Godot.PhysicsDirectSpaceState3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Rest_Info_Into_Bind, "PhysicsDirectSpaceState3D", "get_rest_info_into", 383425697,
-         Godot.Handle (Self), [Parameters_Argument'Address, Result_Value_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Parameters_Argument'Address, Result_Value_Argument'Address],
+         Result'Address);
       return Result /= 0;
    end Get_Rest_Info_Into;
 
@@ -221,6 +231,15 @@ package body Godot.PhysicsDirectSpaceState3D is
          return Conversions.To_Address (Instance);
       end New_Instance;
 
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
+
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
       begin
@@ -233,8 +252,167 @@ package body Godot.PhysicsDirectSpaceState3D is
       begin
          Class := Registry.New_Class (Name, "PhysicsDirectSpaceState3D", New_Instance'Unrestricted_Access,
            Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -244,7 +422,7 @@ package body Godot.PhysicsDirectSpaceState3D is
    procedure Register is
    begin
       Runtime.Register_Class ("PhysicsDirectSpaceState3D",
-        Godot.PhysicsDirectSpaceState3D.PhysicsDirectSpaceState3D'Tag, Make'Access);
+        Godot.PhysicsDirectSpaceState3D.PhysicsDirectSpaceState3D'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.RenderData;
 with Godot.Runtime;
 with Godot.Virtuals;
@@ -29,8 +30,7 @@ package body Godot.CompositorEffect is
 
    function Create return CompositorEffect'Class is
    begin
-      return CompositorEffect'Class (Runtime.Construct_Object ("CompositorEffect", CompositorEffect'Tag,
-        Counted => True));
+      return CompositorEffect'Class (Runtime.Construct_Object ("CompositorEffect", CompositorEffect'Tag));
    end Create;
 
    Set_Enabled_Bind : Runtime.Method_Cache;
@@ -38,8 +38,8 @@ package body Godot.CompositorEffect is
    procedure Set_Enabled (Self : Godot.CompositorEffect.CompositorEffect; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Enabled_Bind, "CompositorEffect", "set_enabled", 2586408642, Godot.Handle (Self),
-         [Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Enabled_Bind, "CompositorEffect", "set_enabled", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Enabled;
 
    Get_Enabled_Bind : Runtime.Method_Cache;
@@ -47,8 +47,8 @@ package body Godot.CompositorEffect is
    function Get_Enabled (Self : Godot.CompositorEffect.CompositorEffect) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Enabled_Bind, "CompositorEffect", "get_enabled", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Enabled_Bind, "CompositorEffect", "get_enabled", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Enabled;
 
@@ -61,7 +61,7 @@ package body Godot.CompositorEffect is
         Godot.CompositorEffect.EffectCallbackType'Enum_Rep (Effect_Callback_Type);
    begin
       Runtime.Call (Set_Effect_Callback_Type_Bind, "CompositorEffect", "set_effect_callback_type", 1390728419,
-         Godot.Handle (Self), [Effect_Callback_Type_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Effect_Callback_Type_Argument'Address], System.Null_Address);
    end Set_Effect_Callback_Type;
 
    Get_Effect_Callback_Type_Bind : Runtime.Method_Cache;
@@ -71,7 +71,7 @@ package body Godot.CompositorEffect is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Effect_Callback_Type_Bind, "CompositorEffect", "get_effect_callback_type", 1221912590,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.CompositorEffect.EffectCallbackType'Enum_Val (Result);
    end Get_Effect_Callback_Type;
 
@@ -81,7 +81,7 @@ package body Godot.CompositorEffect is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Access_Resolved_Color_Bind, "CompositorEffect", "set_access_resolved_color", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Access_Resolved_Color;
 
    Get_Access_Resolved_Color_Bind : Runtime.Method_Cache;
@@ -90,7 +90,7 @@ package body Godot.CompositorEffect is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Access_Resolved_Color_Bind, "CompositorEffect", "get_access_resolved_color", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Access_Resolved_Color;
 
@@ -100,7 +100,7 @@ package body Godot.CompositorEffect is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Access_Resolved_Depth_Bind, "CompositorEffect", "set_access_resolved_depth", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Access_Resolved_Depth;
 
    Get_Access_Resolved_Depth_Bind : Runtime.Method_Cache;
@@ -109,7 +109,7 @@ package body Godot.CompositorEffect is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Access_Resolved_Depth_Bind, "CompositorEffect", "get_access_resolved_depth", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Access_Resolved_Depth;
 
@@ -119,7 +119,7 @@ package body Godot.CompositorEffect is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Needs_Motion_Vectors_Bind, "CompositorEffect", "set_needs_motion_vectors", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Needs_Motion_Vectors;
 
    Get_Needs_Motion_Vectors_Bind : Runtime.Method_Cache;
@@ -128,7 +128,7 @@ package body Godot.CompositorEffect is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Needs_Motion_Vectors_Bind, "CompositorEffect", "get_needs_motion_vectors", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Needs_Motion_Vectors;
 
@@ -138,7 +138,7 @@ package body Godot.CompositorEffect is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Needs_Normal_Roughness_Bind, "CompositorEffect", "set_needs_normal_roughness", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Needs_Normal_Roughness;
 
    Get_Needs_Normal_Roughness_Bind : Runtime.Method_Cache;
@@ -147,7 +147,7 @@ package body Godot.CompositorEffect is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Needs_Normal_Roughness_Bind, "CompositorEffect", "get_needs_normal_roughness", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Needs_Normal_Roughness;
 
@@ -157,7 +157,7 @@ package body Godot.CompositorEffect is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Needs_Separate_Specular_Bind, "CompositorEffect", "set_needs_separate_specular", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Needs_Separate_Specular;
 
    Get_Needs_Separate_Specular_Bind : Runtime.Method_Cache;
@@ -166,7 +166,7 @@ package body Godot.CompositorEffect is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Needs_Separate_Specular_Bind, "CompositorEffect", "get_needs_separate_specular", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Needs_Separate_Specular;
 
@@ -183,6 +183,15 @@ package body Godot.CompositorEffect is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -247,8 +256,167 @@ package body Godot.CompositorEffect is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -257,7 +425,8 @@ package body Godot.CompositorEffect is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("CompositorEffect", Godot.CompositorEffect.CompositorEffect'Tag, Make'Access);
+      Runtime.Register_Class ("CompositorEffect", Godot.CompositorEffect.CompositorEffect'Tag, Make'Access,
+        Counted => True);
    end Register;
 
 begin

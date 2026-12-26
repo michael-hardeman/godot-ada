@@ -1,7 +1,9 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Global_Scope;
 with Godot.Resource;
+with Godot.Signals;
 limited with Godot.AnimationPlayer;
 limited with Godot.GLTFNode;
 limited with Godot.Node;
@@ -70,24 +72,34 @@ package Godot.GLTFState is
 
    procedure Set_Use_Named_Skin_Binds (Self : Godot.GLTFState.GLTFState; Use_Named_Skin_Binds : Boolean);
 
+   --  Godot types: the result is Array[GLTFNode].
    function Get_Nodes (Self : Godot.GLTFState.GLTFState) return Godot.GArray;
 
+   --  Godot types: Nodes is Array[GLTFNode].
    procedure Set_Nodes (Self : Godot.GLTFState.GLTFState; Nodes : Godot.GArray);
 
+   --  Godot types: the result is Array[PackedByteArray].
    function Get_Buffers (Self : Godot.GLTFState.GLTFState) return Godot.GArray;
 
+   --  Godot types: Buffers is Array[PackedByteArray].
    procedure Set_Buffers (Self : Godot.GLTFState.GLTFState; Buffers : Godot.GArray);
 
+   --  Godot types: the result is Array[GLTFBufferView].
    function Get_Buffer_Views (Self : Godot.GLTFState.GLTFState) return Godot.GArray;
 
+   --  Godot types: Buffer_Views is Array[GLTFBufferView].
    procedure Set_Buffer_Views (Self : Godot.GLTFState.GLTFState; Buffer_Views : Godot.GArray);
 
+   --  Godot types: the result is Array[GLTFAccessor].
    function Get_Accessors (Self : Godot.GLTFState.GLTFState) return Godot.GArray;
 
+   --  Godot types: Accessors is Array[GLTFAccessor].
    procedure Set_Accessors (Self : Godot.GLTFState.GLTFState; Accessors : Godot.GArray);
 
+   --  Godot types: the result is Array[GLTFMesh].
    function Get_Meshes (Self : Godot.GLTFState.GLTFState) return Godot.GArray;
 
+   --  Godot types: Meshes is Array[GLTFMesh].
    procedure Set_Meshes (Self : Godot.GLTFState.GLTFState; Meshes : Godot.GArray);
 
    function Get_Animation_Players_Count
@@ -98,8 +110,10 @@ package Godot.GLTFState is
      (Self              : Godot.GLTFState.GLTFState;
       Anim_Player_Index : Integer) return Godot.AnimationPlayer.AnimationPlayer'Class;
 
+   --  Godot types: the result is Array[Material].
    function Get_Materials (Self : Godot.GLTFState.GLTFState) return Godot.GArray;
 
+   --  Godot types: Materials is Array[Material].
    procedure Set_Materials (Self : Godot.GLTFState.GLTFState; Materials : Godot.GArray);
 
    function Get_Scene_Name (Self : Godot.GLTFState.GLTFState) return Godot.GString;
@@ -118,40 +132,58 @@ package Godot.GLTFState is
 
    procedure Set_Root_Nodes (Self : Godot.GLTFState.GLTFState; Root_Nodes : Godot.PackedInt32Array);
 
+   --  Godot types: the result is Array[GLTFTexture].
    function Get_Textures (Self : Godot.GLTFState.GLTFState) return Godot.GArray;
 
+   --  Godot types: Textures is Array[GLTFTexture].
    procedure Set_Textures (Self : Godot.GLTFState.GLTFState; Textures : Godot.GArray);
 
+   --  Godot types: the result is Array[GLTFTextureSampler].
    function Get_Texture_Samplers (Self : Godot.GLTFState.GLTFState) return Godot.GArray;
 
+   --  Godot types: Texture_Samplers is Array[GLTFTextureSampler].
    procedure Set_Texture_Samplers (Self : Godot.GLTFState.GLTFState; Texture_Samplers : Godot.GArray);
 
+   --  Godot types: the result is Array[Texture2D].
    function Get_Images (Self : Godot.GLTFState.GLTFState) return Godot.GArray;
 
+   --  Godot types: Images is Array[Texture2D].
    procedure Set_Images (Self : Godot.GLTFState.GLTFState; Images : Godot.GArray);
 
+   --  Godot types: the result is Array[GLTFSkin].
    function Get_Skins (Self : Godot.GLTFState.GLTFState) return Godot.GArray;
 
+   --  Godot types: Skins is Array[GLTFSkin].
    procedure Set_Skins (Self : Godot.GLTFState.GLTFState; Skins : Godot.GArray);
 
+   --  Godot types: the result is Array[GLTFCamera].
    function Get_Cameras (Self : Godot.GLTFState.GLTFState) return Godot.GArray;
 
+   --  Godot types: Cameras is Array[GLTFCamera].
    procedure Set_Cameras (Self : Godot.GLTFState.GLTFState; Cameras : Godot.GArray);
 
+   --  Godot types: the result is Array[GLTFLight].
    function Get_Lights (Self : Godot.GLTFState.GLTFState) return Godot.GArray;
 
+   --  Godot types: Lights is Array[GLTFLight].
    procedure Set_Lights (Self : Godot.GLTFState.GLTFState; Lights : Godot.GArray);
 
+   --  Godot types: the result is Array[String].
    function Get_Unique_Names (Self : Godot.GLTFState.GLTFState) return Godot.GArray;
 
+   --  Godot types: Unique_Names is Array[String].
    procedure Set_Unique_Names (Self : Godot.GLTFState.GLTFState; Unique_Names : Godot.GArray);
 
+   --  Godot types: the result is Array[String].
    function Get_Unique_Animation_Names (Self : Godot.GLTFState.GLTFState) return Godot.GArray;
 
+   --  Godot types: Unique_Animation_Names is Array[String].
    procedure Set_Unique_Animation_Names (Self : Godot.GLTFState.GLTFState; Unique_Animation_Names : Godot.GArray);
 
+   --  Godot types: the result is Array[GLTFSkeleton].
    function Get_Skeletons (Self : Godot.GLTFState.GLTFState) return Godot.GArray;
 
+   --  Godot types: Skeletons is Array[GLTFSkeleton].
    procedure Set_Skeletons (Self : Godot.GLTFState.GLTFState; Skeletons : Godot.GArray);
 
    function Get_Create_Animations (Self : Godot.GLTFState.GLTFState) return Boolean;
@@ -162,8 +194,10 @@ package Godot.GLTFState is
 
    procedure Set_Import_As_Skeleton_Bones (Self : Godot.GLTFState.GLTFState; Import_As_Skeleton_Bones : Boolean);
 
+   --  Godot types: the result is Array[GLTFAnimation].
    function Get_Animations (Self : Godot.GLTFState.GLTFState) return Godot.GArray;
 
+   --  Godot types: Animations is Array[GLTFAnimation].
    procedure Set_Animations (Self : Godot.GLTFState.GLTFState; Animations : Godot.GArray);
 
    function Get_Scene_Node (Self : Godot.GLTFState.GLTFState; Gltf_Node_Index : Integer) return Godot.Node.Node'Class;
@@ -196,12 +230,15 @@ package Godot.GLTFState is
 
    --  Make Extended, an Ada type derived from GLTFState, a new Godot class named Name. Give the procedures that
    --  override Godot's virtual methods (Ready => My_Ready'Access...); leave out the others. Instantiate at
-   --  library level, and call Register when your library initializes at the Scene level.
+   --  library level, and call Register when your library initializes at the Scene level (on the main thread).
    --  Runs_In_Editor: run the class's code in the editor too, as GDScript's @tool does.
    generic
       type Extended is new Godot.GLTFState.GLTFState with private;
       Name : Standard.String;
       Runs_In_Editor : Boolean := False;
+      --  Every notification the object receives, as _notification in GDScript: What is one of the
+      --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
+      Notification : access procedure (Self : in out Extended; What : Integer) := null;
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
@@ -220,7 +257,55 @@ package Godot.GLTFState is
 
       procedure Register;
 
-      --  The Ada object of Item, or null if Item is not an instance of this class.
+      --  Add a signal to the class, as the signal keyword in GDScript. Call after Register.
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS);
+
+      type Method is access procedure (Self : in out Extended; Arguments : Godot.Variant_Array);
+
+      --  A Callable running Call on Self, for Connect and anything else taking a Callable. It is tied to
+      --  Self: when Self's engine object is freed, Godot disconnects it from every signal.
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable;
+
+      --  Add Call as the method Method_Name of the class, for GDScript, Object.Call, signals connected in the
+      --  editor and AnimationPlayer method tracks. Arguments name and type its arguments (TYPE_NIL: any
+      --  Variant); Godot refuses a call with another number of arguments, or with one it cannot convert to
+      --  the declared type. Call after Register.
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS);
+
+      type Function_Method is access procedure
+        (Self : in out Extended; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      --  The same for a method giving a value of type Result (TYPE_NIL: any Variant), which Call sets.
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL);
+
+      type Getter is access function (Self : Extended) return Godot.Variant;
+      type Setter is access procedure (Self : in out Extended; Value : Godot.Variant);
+
+      --  Add the property Property of type Kind, read by Get and written by Set (null: read-only), as
+      --  @export does in GDScript. It is registered with the methods get_<Property> and set_<Property>. The
+      --  inspector shows it and scenes save it, as Usage says; Hint and Hint_String refine how the editor
+      --  edits it (PROPERTY_HINT_RANGE with "0,100,1" for @export_range (0, 100, 1)). Call after Register.
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT);
+
+      --  The Ada object of Item, or null if Item is not an instance of this class. It lives as long as the
+      --  engine object: use it only while a wrapper such as Item keeps that alive, and not once another
+      --  thread may have freed the object.
       function Get (Item : Godot.Wrapper'Class) return access Extended;
 
    end Extension;

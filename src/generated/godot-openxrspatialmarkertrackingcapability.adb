@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.OpenXRFutureResult;
 with Godot.OpenXRInteractionProfileMetadata;
 with Godot.OpenXRSpatialEntityExtension;
@@ -30,7 +31,7 @@ package body Godot.OpenXRSpatialMarkerTrackingCapability is
    function Create return OpenXRSpatialMarkerTrackingCapability'Class is
    begin
       return OpenXRSpatialMarkerTrackingCapability'Class (Runtime.Construct_Object
-        ("OpenXRSpatialMarkerTrackingCapability", OpenXRSpatialMarkerTrackingCapability'Tag, Counted => False));
+        ("OpenXRSpatialMarkerTrackingCapability", OpenXRSpatialMarkerTrackingCapability'Tag));
    end Create;
 
    Is_Qrcode_Supported_Bind : Runtime.Method_Cache;
@@ -40,7 +41,7 @@ package body Godot.OpenXRSpatialMarkerTrackingCapability is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Qrcode_Supported_Bind, "OpenXRSpatialMarkerTrackingCapability", "is_qrcode_supported",
-         2240911060, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         2240911060, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Qrcode_Supported;
 
@@ -51,7 +52,8 @@ package body Godot.OpenXRSpatialMarkerTrackingCapability is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Micro_Qrcode_Supported_Bind, "OpenXRSpatialMarkerTrackingCapability",
-         "is_micro_qrcode_supported", 2240911060, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         "is_micro_qrcode_supported", 2240911060, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS,
+         Result'Address);
       return Result /= 0;
    end Is_Micro_Qrcode_Supported;
 
@@ -62,7 +64,7 @@ package body Godot.OpenXRSpatialMarkerTrackingCapability is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Aruco_Supported_Bind, "OpenXRSpatialMarkerTrackingCapability", "is_aruco_supported",
-         2240911060, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         2240911060, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Aruco_Supported;
 
@@ -73,7 +75,7 @@ package body Godot.OpenXRSpatialMarkerTrackingCapability is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_April_Tag_Supported_Bind, "OpenXRSpatialMarkerTrackingCapability", "is_april_tag_supported",
-         2240911060, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         2240911060, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_April_Tag_Supported;
 
@@ -92,11 +94,29 @@ package body Godot.OpenXRSpatialMarkerTrackingCapability is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Start_Entity_Discovery_Bind, "OpenXRSpatialMarkerTrackingCapability", "start_entity_discovery",
-         3452714169, Godot.Handle (Self), [Spatial_Context_Argument'Address, Component_Data.Value.Native'Address,
-         Next_Snapshot_Create_Argument'Address, Next_Snapshot_Query_Argument'Address,
-         User_Callback.Value.Native'Address], Result'Address);
+         3452714169, Runtime.Not_Null (Godot.Handle (Self)), [Spatial_Context_Argument'Address,
+         Component_Data.Value.Native'Address, Next_Snapshot_Create_Argument'Address,
+         Next_Snapshot_Query_Argument'Address, User_Callback.Value.Native'Address], Result'Address);
       return Godot.OpenXRFutureResult.OpenXRFutureResult'Class (Runtime.Wrap (Result,
-         Godot.OpenXRFutureResult.OpenXRFutureResult'Tag, Counted => True, Owned => True));
+         Godot.OpenXRFutureResult.OpenXRFutureResult'Tag, Owned => True));
+   end Start_Entity_Discovery;
+
+   function Start_Entity_Discovery
+     (Self            : Godot.OpenXRSpatialMarkerTrackingCapability.OpenXRSpatialMarkerTrackingCapability;
+      Spatial_Context : Godot.RID;
+      Component_Data  : Godot.GArray;
+      User_Callback   : Godot.Callable := Godot.Empty) return Godot.OpenXRFutureResult.OpenXRFutureResult'Class is
+      Spatial_Context_Argument : aliased constant Godot.RID := Spatial_Context;
+      Next_Snapshot_Create_Argument : aliased constant System.Address := System.Null_Address;
+      Next_Snapshot_Query_Argument : aliased constant System.Address := System.Null_Address;
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Start_Entity_Discovery_Bind, "OpenXRSpatialMarkerTrackingCapability", "start_entity_discovery",
+         3452714169, Runtime.Not_Null (Godot.Handle (Self)), [Spatial_Context_Argument'Address,
+         Component_Data.Value.Native'Address, Next_Snapshot_Create_Argument'Address,
+         Next_Snapshot_Query_Argument'Address, User_Callback.Value.Native'Address], Result'Address);
+      return Godot.OpenXRFutureResult.OpenXRFutureResult'Class (Runtime.Wrap (Result,
+         Godot.OpenXRFutureResult.OpenXRFutureResult'Tag, Owned => True));
    end Start_Entity_Discovery;
 
    Do_Entity_Update_Bind : Runtime.Method_Cache;
@@ -112,8 +132,23 @@ package body Godot.OpenXRSpatialMarkerTrackingCapability is
       Next_Snapshot_Query_Argument : aliased constant System.Address := Godot.Handle (Next_Snapshot_Query);
    begin
       Runtime.Call (Do_Entity_Update_Bind, "OpenXRSpatialMarkerTrackingCapability", "do_entity_update", 3138044275,
-         Godot.Handle (Self), [Spatial_Context_Argument'Address, Component_Data.Value.Native'Address,
-         Next_Snapshot_Create_Argument'Address, Next_Snapshot_Query_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Spatial_Context_Argument'Address,
+         Component_Data.Value.Native'Address, Next_Snapshot_Create_Argument'Address,
+         Next_Snapshot_Query_Argument'Address], System.Null_Address);
+   end Do_Entity_Update;
+
+   procedure Do_Entity_Update
+     (Self            : Godot.OpenXRSpatialMarkerTrackingCapability.OpenXRSpatialMarkerTrackingCapability;
+      Spatial_Context : Godot.RID;
+      Component_Data  : Godot.GArray) is
+      Spatial_Context_Argument : aliased constant Godot.RID := Spatial_Context;
+      Next_Snapshot_Create_Argument : aliased constant System.Address := System.Null_Address;
+      Next_Snapshot_Query_Argument : aliased constant System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Do_Entity_Update_Bind, "OpenXRSpatialMarkerTrackingCapability", "do_entity_update", 3138044275,
+         Runtime.Not_Null (Godot.Handle (Self)), [Spatial_Context_Argument'Address,
+         Component_Data.Value.Native'Address, Next_Snapshot_Create_Argument'Address,
+         Next_Snapshot_Query_Argument'Address], System.Null_Address);
    end Do_Entity_Update;
 
    Get_Built_In_Tracking_State_Bind : Runtime.Method_Cache;
@@ -124,7 +159,8 @@ package body Godot.OpenXRSpatialMarkerTrackingCapability is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Built_In_Tracking_State_Bind, "OpenXRSpatialMarkerTrackingCapability",
-         "get_built_in_tracking_state", 434811308, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         "get_built_in_tracking_state", 434811308, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS,
+         Result'Address);
       return Godot.OpenXRSpatialEntityExtension.TrackingState'Enum_Val (Result);
    end Get_Built_In_Tracking_State;
 
@@ -138,7 +174,7 @@ package body Godot.OpenXRSpatialMarkerTrackingCapability is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Start_Built_In_Tracking_Bind, "OpenXRSpatialMarkerTrackingCapability", "start_built_in_tracking",
-         4090240782, Godot.Handle (Self), [Marker_Types_Argument'Address], Result'Address);
+         4090240782, Runtime.Not_Null (Godot.Handle (Self)), [Marker_Types_Argument'Address], Result'Address);
       return Result /= 0;
    end Start_Built_In_Tracking;
 
@@ -150,7 +186,7 @@ package body Godot.OpenXRSpatialMarkerTrackingCapability is
       Clear_Trackers_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Clear_Trackers);
    begin
       Runtime.Call (Stop_Built_In_Tracking_Bind, "OpenXRSpatialMarkerTrackingCapability", "stop_built_in_tracking",
-         3216645846, Godot.Handle (Self), [Clear_Trackers_Argument'Address], System.Null_Address);
+         3216645846, Runtime.Not_Null (Godot.Handle (Self)), [Clear_Trackers_Argument'Address], System.Null_Address);
    end Stop_Built_In_Tracking;
 
    package body Extension is
@@ -166,6 +202,15 @@ package body Godot.OpenXRSpatialMarkerTrackingCapability is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -719,8 +764,167 @@ package body Godot.OpenXRSpatialMarkerTrackingCapability is
          if Get_Camera_Offsets /= null then
             Registry.Add_Virtual (Class, "_get_camera_offsets", Get_Camera_Offsets_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -730,7 +934,8 @@ package body Godot.OpenXRSpatialMarkerTrackingCapability is
    procedure Register is
    begin
       Runtime.Register_Class ("OpenXRSpatialMarkerTrackingCapability",
-        Godot.OpenXRSpatialMarkerTrackingCapability.OpenXRSpatialMarkerTrackingCapability'Tag, Make'Access);
+        Godot.OpenXRSpatialMarkerTrackingCapability.OpenXRSpatialMarkerTrackingCapability'Tag, Make'Access,
+        Counted => False);
    end Register;
 
 begin

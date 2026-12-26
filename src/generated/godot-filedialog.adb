@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.LineEdit;
 with Godot.Runtime;
@@ -31,15 +32,15 @@ package body Godot.FileDialog is
 
    function Create return FileDialog'Class is
    begin
-      return FileDialog'Class (Runtime.Construct_Object ("FileDialog", FileDialog'Tag, Counted => False));
+      return FileDialog'Class (Runtime.Construct_Object ("FileDialog", FileDialog'Tag));
    end Create;
 
    Clear_Filters_Bind : Runtime.Method_Cache;
 
    procedure Clear_Filters (Self : Godot.FileDialog.FileDialog) is
    begin
-      Runtime.Call (Clear_Filters_Bind, "FileDialog", "clear_filters", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Clear_Filters_Bind, "FileDialog", "clear_filters", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear_Filters;
 
    Add_Filter_Bind : Runtime.Method_Cache;
@@ -47,10 +48,10 @@ package body Godot.FileDialog is
    procedure Add_Filter
      (Self        : Godot.FileDialog.FileDialog;
       Filter      : Godot.GString;
-      Description : Godot.GString := +"";
-      Mime_Type   : Godot.GString := +"") is
+      Description : Godot.GString := "";
+      Mime_Type   : Godot.GString := "") is
    begin
-      Runtime.Call (Add_Filter_Bind, "FileDialog", "add_filter", 914921954, Godot.Handle (Self),
+      Runtime.Call (Add_Filter_Bind, "FileDialog", "add_filter", 914921954, Runtime.Not_Null (Godot.Handle (Self)),
          [Filter.Value.Native'Address, Description.Value.Native'Address, Mime_Type.Value.Native'Address],
          System.Null_Address);
    end Add_Filter;
@@ -59,7 +60,7 @@ package body Godot.FileDialog is
 
    procedure Set_Filters (Self : Godot.FileDialog.FileDialog; Filters : Godot.PackedStringArray) is
    begin
-      Runtime.Call (Set_Filters_Bind, "FileDialog", "set_filters", 4015028928, Godot.Handle (Self),
+      Runtime.Call (Set_Filters_Bind, "FileDialog", "set_filters", 4015028928, Runtime.Not_Null (Godot.Handle (Self)),
          [Filters.Value.Native'Address], System.Null_Address);
    end Set_Filters;
 
@@ -68,7 +69,7 @@ package body Godot.FileDialog is
    function Get_Filters (Self : Godot.FileDialog.FileDialog) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Filters_Bind, "FileDialog", "get_filters", 1139954409, Godot.Handle (Self),
+      Runtime.Call (Get_Filters_Bind, "FileDialog", "get_filters", 1139954409, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Filters;
@@ -78,15 +79,15 @@ package body Godot.FileDialog is
    procedure Clear_Filename_Filter (Self : Godot.FileDialog.FileDialog) is
    begin
       Runtime.Call (Clear_Filename_Filter_Bind, "FileDialog", "clear_filename_filter", 3218959716,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear_Filename_Filter;
 
    Set_Filename_Filter_Bind : Runtime.Method_Cache;
 
    procedure Set_Filename_Filter (Self : Godot.FileDialog.FileDialog; Filter : Godot.GString) is
    begin
-      Runtime.Call (Set_Filename_Filter_Bind, "FileDialog", "set_filename_filter", 83702148, Godot.Handle (Self),
-         [Filter.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Filename_Filter_Bind, "FileDialog", "set_filename_filter", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Filter.Value.Native'Address], System.Null_Address);
    end Set_Filename_Filter;
 
    Get_Filename_Filter_Bind : Runtime.Method_Cache;
@@ -94,8 +95,8 @@ package body Godot.FileDialog is
    function Get_Filename_Filter (Self : Godot.FileDialog.FileDialog) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Filename_Filter_Bind, "FileDialog", "get_filename_filter", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Filename_Filter_Bind, "FileDialog", "get_filename_filter", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Filename_Filter;
 
@@ -105,8 +106,8 @@ package body Godot.FileDialog is
       Option_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Option);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Option_Name_Bind, "FileDialog", "get_option_name", 844755477, Godot.Handle (Self),
-         [Option_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Option_Name_Bind, "FileDialog", "get_option_name", 844755477,
+         Runtime.Not_Null (Godot.Handle (Self)), [Option_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Option_Name;
 
@@ -116,8 +117,8 @@ package body Godot.FileDialog is
       Option_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Option);
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Option_Values_Bind, "FileDialog", "get_option_values", 647634434, Godot.Handle (Self),
-         [Option_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Option_Values_Bind, "FileDialog", "get_option_values", 647634434,
+         Runtime.Not_Null (Godot.Handle (Self)), [Option_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Option_Values;
 
@@ -127,8 +128,8 @@ package body Godot.FileDialog is
       Option_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Option);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Option_Default_Bind, "FileDialog", "get_option_default", 923996154, Godot.Handle (Self),
-         [Option_Argument'Address], Result'Address);
+      Runtime.Call (Get_Option_Default_Bind, "FileDialog", "get_option_default", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Option_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Option_Default;
 
@@ -140,8 +141,9 @@ package body Godot.FileDialog is
       Name   : Godot.GString) is
       Option_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Option);
    begin
-      Runtime.Call (Set_Option_Name_Bind, "FileDialog", "set_option_name", 501894301, Godot.Handle (Self),
-         [Option_Argument'Address, Name.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Option_Name_Bind, "FileDialog", "set_option_name", 501894301,
+         Runtime.Not_Null (Godot.Handle (Self)), [Option_Argument'Address, Name.Value.Native'Address],
+         System.Null_Address);
    end Set_Option_Name;
 
    Set_Option_Values_Bind : Runtime.Method_Cache;
@@ -152,8 +154,9 @@ package body Godot.FileDialog is
       Values : Godot.PackedStringArray) is
       Option_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Option);
    begin
-      Runtime.Call (Set_Option_Values_Bind, "FileDialog", "set_option_values", 3353661094, Godot.Handle (Self),
-         [Option_Argument'Address, Values.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Option_Values_Bind, "FileDialog", "set_option_values", 3353661094,
+         Runtime.Not_Null (Godot.Handle (Self)), [Option_Argument'Address, Values.Value.Native'Address],
+         System.Null_Address);
    end Set_Option_Values;
 
    Set_Option_Default_Bind : Runtime.Method_Cache;
@@ -166,8 +169,9 @@ package body Godot.FileDialog is
       Default_Value_Index_Argument : aliased constant Interfaces.Integer_64 :=
         Interfaces.Integer_64 (Default_Value_Index);
    begin
-      Runtime.Call (Set_Option_Default_Bind, "FileDialog", "set_option_default", 3937882851, Godot.Handle (Self),
-         [Option_Argument'Address, Default_Value_Index_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Option_Default_Bind, "FileDialog", "set_option_default", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [Option_Argument'Address, Default_Value_Index_Argument'Address],
+         System.Null_Address);
    end Set_Option_Default;
 
    Set_Option_Count_Bind : Runtime.Method_Cache;
@@ -175,8 +179,8 @@ package body Godot.FileDialog is
    procedure Set_Option_Count (Self : Godot.FileDialog.FileDialog; Count : Integer) is
       Count_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Count);
    begin
-      Runtime.Call (Set_Option_Count_Bind, "FileDialog", "set_option_count", 1286410249, Godot.Handle (Self),
-         [Count_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Option_Count_Bind, "FileDialog", "set_option_count", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Count_Argument'Address], System.Null_Address);
    end Set_Option_Count;
 
    Get_Option_Count_Bind : Runtime.Method_Cache;
@@ -184,8 +188,8 @@ package body Godot.FileDialog is
    function Get_Option_Count (Self : Godot.FileDialog.FileDialog) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Option_Count_Bind, "FileDialog", "get_option_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Option_Count_Bind, "FileDialog", "get_option_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Option_Count;
 
@@ -199,7 +203,7 @@ package body Godot.FileDialog is
       Default_Value_Index_Argument : aliased constant Interfaces.Integer_64 :=
         Interfaces.Integer_64 (Default_Value_Index);
    begin
-      Runtime.Call (Add_Option_Bind, "FileDialog", "add_option", 149592325, Godot.Handle (Self),
+      Runtime.Call (Add_Option_Bind, "FileDialog", "add_option", 149592325, Runtime.Not_Null (Godot.Handle (Self)),
          [Name.Value.Native'Address, Values.Value.Native'Address, Default_Value_Index_Argument'Address],
          System.Null_Address);
    end Add_Option;
@@ -209,8 +213,8 @@ package body Godot.FileDialog is
    function Get_Selected_Options (Self : Godot.FileDialog.FileDialog) return Godot.Dictionary is
       Result : aliased Godot.Dictionary;
    begin
-      Runtime.Call (Get_Selected_Options_Bind, "FileDialog", "get_selected_options", 3102165223, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Selected_Options_Bind, "FileDialog", "get_selected_options", 3102165223,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Selected_Options;
 
@@ -219,8 +223,8 @@ package body Godot.FileDialog is
    function Get_Current_Dir (Self : Godot.FileDialog.FileDialog) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Current_Dir_Bind, "FileDialog", "get_current_dir", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Current_Dir_Bind, "FileDialog", "get_current_dir", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Current_Dir;
 
@@ -229,8 +233,8 @@ package body Godot.FileDialog is
    function Get_Current_File (Self : Godot.FileDialog.FileDialog) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Current_File_Bind, "FileDialog", "get_current_file", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Current_File_Bind, "FileDialog", "get_current_file", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Current_File;
 
@@ -239,8 +243,8 @@ package body Godot.FileDialog is
    function Get_Current_Path (Self : Godot.FileDialog.FileDialog) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Current_Path_Bind, "FileDialog", "get_current_path", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Current_Path_Bind, "FileDialog", "get_current_path", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Current_Path;
 
@@ -248,24 +252,24 @@ package body Godot.FileDialog is
 
    procedure Set_Current_Dir (Self : Godot.FileDialog.FileDialog; Dir : Godot.GString) is
    begin
-      Runtime.Call (Set_Current_Dir_Bind, "FileDialog", "set_current_dir", 83702148, Godot.Handle (Self),
-         [Dir.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Current_Dir_Bind, "FileDialog", "set_current_dir", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Dir.Value.Native'Address], System.Null_Address);
    end Set_Current_Dir;
 
    Set_Current_File_Bind : Runtime.Method_Cache;
 
    procedure Set_Current_File (Self : Godot.FileDialog.FileDialog; File : Godot.GString) is
    begin
-      Runtime.Call (Set_Current_File_Bind, "FileDialog", "set_current_file", 83702148, Godot.Handle (Self),
-         [File.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Current_File_Bind, "FileDialog", "set_current_file", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [File.Value.Native'Address], System.Null_Address);
    end Set_Current_File;
 
    Set_Current_Path_Bind : Runtime.Method_Cache;
 
    procedure Set_Current_Path (Self : Godot.FileDialog.FileDialog; Path : Godot.GString) is
    begin
-      Runtime.Call (Set_Current_Path_Bind, "FileDialog", "set_current_path", 83702148, Godot.Handle (Self),
-         [Path.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Current_Path_Bind, "FileDialog", "set_current_path", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Path.Value.Native'Address], System.Null_Address);
    end Set_Current_Path;
 
    Set_File_Mode_Bind : Runtime.Method_Cache;
@@ -273,8 +277,8 @@ package body Godot.FileDialog is
    procedure Set_File_Mode (Self : Godot.FileDialog.FileDialog; Mode : Godot.FileDialog.FileMode) is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.FileDialog.FileMode'Enum_Rep (Mode);
    begin
-      Runtime.Call (Set_File_Mode_Bind, "FileDialog", "set_file_mode", 3654936397, Godot.Handle (Self),
-         [Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_File_Mode_Bind, "FileDialog", "set_file_mode", 3654936397,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_File_Mode;
 
    Get_File_Mode_Bind : Runtime.Method_Cache;
@@ -282,8 +286,8 @@ package body Godot.FileDialog is
    function Get_File_Mode (Self : Godot.FileDialog.FileDialog) return Godot.FileDialog.FileMode is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_File_Mode_Bind, "FileDialog", "get_file_mode", 4074825319, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_File_Mode_Bind, "FileDialog", "get_file_mode", 4074825319,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.FileDialog.FileMode'Enum_Val (Result);
    end Get_File_Mode;
 
@@ -292,8 +296,8 @@ package body Godot.FileDialog is
    procedure Set_Display_Mode (Self : Godot.FileDialog.FileDialog; Mode : Godot.FileDialog.DisplayMode) is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.FileDialog.DisplayMode'Enum_Rep (Mode);
    begin
-      Runtime.Call (Set_Display_Mode_Bind, "FileDialog", "set_display_mode", 2692197101, Godot.Handle (Self),
-         [Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Display_Mode_Bind, "FileDialog", "set_display_mode", 2692197101,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Display_Mode;
 
    Get_Display_Mode_Bind : Runtime.Method_Cache;
@@ -301,8 +305,8 @@ package body Godot.FileDialog is
    function Get_Display_Mode (Self : Godot.FileDialog.FileDialog) return Godot.FileDialog.DisplayMode is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Display_Mode_Bind, "FileDialog", "get_display_mode", 1092104624, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Display_Mode_Bind, "FileDialog", "get_display_mode", 1092104624,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.FileDialog.DisplayMode'Enum_Val (Result);
    end Get_Display_Mode;
 
@@ -311,10 +315,10 @@ package body Godot.FileDialog is
    function Get_Vbox (Self : Godot.FileDialog.FileDialog) return Godot.VBoxContainer.VBoxContainer'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Vbox_Bind, "FileDialog", "get_vbox", 915758477, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Vbox_Bind, "FileDialog", "get_vbox", 915758477, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.VBoxContainer.VBoxContainer'Class (Runtime.Wrap (Result, Godot.VBoxContainer.VBoxContainer'Tag,
-         Counted => False, Owned => True));
+         Owned => False));
    end Get_Vbox;
 
    Get_Line_Edit_Bind : Runtime.Method_Cache;
@@ -322,10 +326,9 @@ package body Godot.FileDialog is
    function Get_Line_Edit (Self : Godot.FileDialog.FileDialog) return Godot.LineEdit.LineEdit'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Line_Edit_Bind, "FileDialog", "get_line_edit", 4071694264, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.LineEdit.LineEdit'Class (Runtime.Wrap (Result, Godot.LineEdit.LineEdit'Tag, Counted => False,
-         Owned => True));
+      Runtime.Call (Get_Line_Edit_Bind, "FileDialog", "get_line_edit", 4071694264,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.LineEdit.LineEdit'Class (Runtime.Wrap (Result, Godot.LineEdit.LineEdit'Tag, Owned => False));
    end Get_Line_Edit;
 
    Set_Access_Bind : Runtime.Method_Cache;
@@ -334,7 +337,7 @@ package body Godot.FileDialog is
       Access_Value_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.FileDialog.Access_Kind'Enum_Rep (Access_Value);
    begin
-      Runtime.Call (Set_Access_Bind, "FileDialog", "set_access", 4104413466, Godot.Handle (Self),
+      Runtime.Call (Set_Access_Bind, "FileDialog", "set_access", 4104413466, Runtime.Not_Null (Godot.Handle (Self)),
          [Access_Value_Argument'Address], System.Null_Address);
    end Set_Access;
 
@@ -343,7 +346,7 @@ package body Godot.FileDialog is
    function Get_Access (Self : Godot.FileDialog.FileDialog) return Godot.FileDialog.Access_Kind is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Access_Bind, "FileDialog", "get_access", 3344081076, Godot.Handle (Self),
+      Runtime.Call (Get_Access_Bind, "FileDialog", "get_access", 3344081076, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.FileDialog.Access_Kind'Enum_Val (Result);
    end Get_Access;
@@ -352,8 +355,8 @@ package body Godot.FileDialog is
 
    procedure Set_Root_Subfolder (Self : Godot.FileDialog.FileDialog; Dir : Godot.GString) is
    begin
-      Runtime.Call (Set_Root_Subfolder_Bind, "FileDialog", "set_root_subfolder", 83702148, Godot.Handle (Self),
-         [Dir.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Root_Subfolder_Bind, "FileDialog", "set_root_subfolder", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Dir.Value.Native'Address], System.Null_Address);
    end Set_Root_Subfolder;
 
    Get_Root_Subfolder_Bind : Runtime.Method_Cache;
@@ -361,8 +364,8 @@ package body Godot.FileDialog is
    function Get_Root_Subfolder (Self : Godot.FileDialog.FileDialog) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Root_Subfolder_Bind, "FileDialog", "get_root_subfolder", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Root_Subfolder_Bind, "FileDialog", "get_root_subfolder", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Root_Subfolder;
 
@@ -372,7 +375,7 @@ package body Godot.FileDialog is
       Show_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Show);
    begin
       Runtime.Call (Set_Show_Hidden_Files_Bind, "FileDialog", "set_show_hidden_files", 2586408642,
-         Godot.Handle (Self), [Show_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Show_Argument'Address], System.Null_Address);
    end Set_Show_Hidden_Files;
 
    Is_Showing_Hidden_Files_Bind : Runtime.Method_Cache;
@@ -381,7 +384,7 @@ package body Godot.FileDialog is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Showing_Hidden_Files_Bind, "FileDialog", "is_showing_hidden_files", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Showing_Hidden_Files;
 
@@ -391,7 +394,7 @@ package body Godot.FileDialog is
       Native_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Native);
    begin
       Runtime.Call (Set_Use_Native_Dialog_Bind, "FileDialog", "set_use_native_dialog", 2586408642,
-         Godot.Handle (Self), [Native_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Native_Argument'Address], System.Null_Address);
    end Set_Use_Native_Dialog;
 
    Get_Use_Native_Dialog_Bind : Runtime.Method_Cache;
@@ -399,8 +402,8 @@ package body Godot.FileDialog is
    function Get_Use_Native_Dialog (Self : Godot.FileDialog.FileDialog) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Use_Native_Dialog_Bind, "FileDialog", "get_use_native_dialog", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Use_Native_Dialog_Bind, "FileDialog", "get_use_native_dialog", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Use_Native_Dialog;
 
@@ -414,7 +417,8 @@ package body Godot.FileDialog is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Customization_Flag_Enabled_Bind, "FileDialog", "set_customization_flag_enabled", 3849177100,
-         Godot.Handle (Self), [Flag_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Flag_Argument'Address, Enabled_Argument'Address],
+         System.Null_Address);
    end Set_Customization_Flag_Enabled;
 
    Is_Customization_Flag_Enabled_Bind : Runtime.Method_Cache;
@@ -426,7 +430,7 @@ package body Godot.FileDialog is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Customization_Flag_Enabled_Bind, "FileDialog", "is_customization_flag_enabled", 3722277863,
-         Godot.Handle (Self), [Flag_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Flag_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Customization_Flag_Enabled;
 
@@ -434,8 +438,8 @@ package body Godot.FileDialog is
 
    procedure Deselect_All (Self : Godot.FileDialog.FileDialog) is
    begin
-      Runtime.Call (Deselect_All_Bind, "FileDialog", "deselect_all", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Deselect_All_Bind, "FileDialog", "deselect_all", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Deselect_All;
 
    Set_Favorite_List_Bind : Runtime.Method_Cache;
@@ -494,15 +498,15 @@ package body Godot.FileDialog is
 
    procedure Popup_File_Dialog (Self : Godot.FileDialog.FileDialog) is
    begin
-      Runtime.Call (Popup_File_Dialog_Bind, "FileDialog", "popup_file_dialog", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Popup_File_Dialog_Bind, "FileDialog", "popup_file_dialog", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Popup_File_Dialog;
 
    Invalidate_Bind : Runtime.Method_Cache;
 
    procedure Invalidate (Self : Godot.FileDialog.FileDialog) is
    begin
-      Runtime.Call (Invalidate_Bind, "FileDialog", "invalidate", 3218959716, Godot.Handle (Self),
+      Runtime.Call (Invalidate_Bind, "FileDialog", "invalidate", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, System.Null_Address);
    end Invalidate;
 
@@ -512,7 +516,7 @@ package body Godot.FileDialog is
       Override_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Override);
    begin
       Runtime.Call (Set_Mode_Overrides_Title_Bind, "FileDialog", "set_mode_overrides_title", 2586408642,
-         Godot.Handle (Self), [Override_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Override_Argument'Address], System.Null_Address);
    end Set_Mode_Overrides_Title;
 
    Is_Mode_Overriding_Title_Bind : Runtime.Method_Cache;
@@ -521,7 +525,7 @@ package body Godot.FileDialog is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Mode_Overriding_Title_Bind, "FileDialog", "is_mode_overriding_title", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Mode_Overriding_Title;
 
@@ -538,6 +542,15 @@ package body Godot.FileDialog is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -684,8 +697,167 @@ package body Godot.FileDialog is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -694,7 +866,7 @@ package body Godot.FileDialog is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("FileDialog", Godot.FileDialog.FileDialog'Tag, Make'Access);
+      Runtime.Register_Class ("FileDialog", Godot.FileDialog.FileDialog'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

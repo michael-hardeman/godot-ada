@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Light3D;
 with Godot.Runtime;
 with Godot.Virtuals;
@@ -28,7 +29,7 @@ package body Godot.GLTFLight is
 
    function Create return GLTFLight'Class is
    begin
-      return GLTFLight'Class (Runtime.Construct_Object ("GLTFLight", GLTFLight'Tag, Counted => True));
+      return GLTFLight'Class (Runtime.Construct_Object ("GLTFLight", GLTFLight'Tag));
    end Create;
 
    From_Node_Bind : Runtime.Method_Cache;
@@ -39,8 +40,7 @@ package body Godot.GLTFLight is
    begin
       Runtime.Call (From_Node_Bind, "GLTFLight", "from_node", 3907677874, System.Null_Address,
          [Light_Node_Argument'Address], Result'Address);
-      return Godot.GLTFLight.GLTFLight'Class (Runtime.Wrap (Result, Godot.GLTFLight.GLTFLight'Tag, Counted => True,
-         Owned => True));
+      return Godot.GLTFLight.GLTFLight'Class (Runtime.Wrap (Result, Godot.GLTFLight.GLTFLight'Tag, Owned => True));
    end From_Node;
 
    To_Node_Bind : Runtime.Method_Cache;
@@ -48,10 +48,9 @@ package body Godot.GLTFLight is
    function To_Node (Self : Godot.GLTFLight.GLTFLight) return Godot.Light3D.Light3D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (To_Node_Bind, "GLTFLight", "to_node", 2040811672, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
-      return Godot.Light3D.Light3D'Class (Runtime.Wrap (Result, Godot.Light3D.Light3D'Tag, Counted => False,
-         Owned => True));
+      Runtime.Call (To_Node_Bind, "GLTFLight", "to_node", 2040811672, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Light3D.Light3D'Class (Runtime.Wrap (Result, Godot.Light3D.Light3D'Tag, Owned => False));
    end To_Node;
 
    From_Dictionary_Bind : Runtime.Method_Cache;
@@ -61,8 +60,7 @@ package body Godot.GLTFLight is
    begin
       Runtime.Call (From_Dictionary_Bind, "GLTFLight", "from_dictionary", 4057087208, System.Null_Address,
          [Dictionary_Value.Value.Native'Address], Result'Address);
-      return Godot.GLTFLight.GLTFLight'Class (Runtime.Wrap (Result, Godot.GLTFLight.GLTFLight'Tag, Counted => True,
-         Owned => True));
+      return Godot.GLTFLight.GLTFLight'Class (Runtime.Wrap (Result, Godot.GLTFLight.GLTFLight'Tag, Owned => True));
    end From_Dictionary;
 
    To_Dictionary_Bind : Runtime.Method_Cache;
@@ -70,8 +68,8 @@ package body Godot.GLTFLight is
    function To_Dictionary (Self : Godot.GLTFLight.GLTFLight) return Godot.Dictionary is
       Result : aliased Godot.Dictionary;
    begin
-      Runtime.Call (To_Dictionary_Bind, "GLTFLight", "to_dictionary", 3102165223, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (To_Dictionary_Bind, "GLTFLight", "to_dictionary", 3102165223,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end To_Dictionary;
 
@@ -80,8 +78,8 @@ package body Godot.GLTFLight is
    function Get_Color (Self : Godot.GLTFLight.GLTFLight) return Godot.Color is
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Color_Bind, "GLTFLight", "get_color", 3200896285, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Color_Bind, "GLTFLight", "get_color", 3200896285, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Color;
 
@@ -90,7 +88,7 @@ package body Godot.GLTFLight is
    procedure Set_Color (Self : Godot.GLTFLight.GLTFLight; Color_Value : Godot.Color) is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
-      Runtime.Call (Set_Color_Bind, "GLTFLight", "set_color", 2920490490, Godot.Handle (Self),
+      Runtime.Call (Set_Color_Bind, "GLTFLight", "set_color", 2920490490, Runtime.Not_Null (Godot.Handle (Self)),
          [Color_Value_Argument'Address], System.Null_Address);
    end Set_Color;
 
@@ -99,8 +97,8 @@ package body Godot.GLTFLight is
    function Get_Intensity (Self : Godot.GLTFLight.GLTFLight) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Intensity_Bind, "GLTFLight", "get_intensity", 191475506, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Intensity_Bind, "GLTFLight", "get_intensity", 191475506,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Intensity;
 
@@ -109,8 +107,8 @@ package body Godot.GLTFLight is
    procedure Set_Intensity (Self : Godot.GLTFLight.GLTFLight; Intensity : Float) is
       Intensity_Argument : aliased constant Long_Float := Long_Float (Intensity);
    begin
-      Runtime.Call (Set_Intensity_Bind, "GLTFLight", "set_intensity", 373806689, Godot.Handle (Self),
-         [Intensity_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Intensity_Bind, "GLTFLight", "set_intensity", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Intensity_Argument'Address], System.Null_Address);
    end Set_Intensity;
 
    Get_Light_Type_Bind : Runtime.Method_Cache;
@@ -118,8 +116,8 @@ package body Godot.GLTFLight is
    function Get_Light_Type (Self : Godot.GLTFLight.GLTFLight) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Light_Type_Bind, "GLTFLight", "get_light_type", 2841200299, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Light_Type_Bind, "GLTFLight", "get_light_type", 2841200299,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Light_Type;
 
@@ -127,8 +125,8 @@ package body Godot.GLTFLight is
 
    procedure Set_Light_Type (Self : Godot.GLTFLight.GLTFLight; Light_Type : Godot.GString) is
    begin
-      Runtime.Call (Set_Light_Type_Bind, "GLTFLight", "set_light_type", 83702148, Godot.Handle (Self),
-         [Light_Type.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Light_Type_Bind, "GLTFLight", "set_light_type", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Light_Type.Value.Native'Address], System.Null_Address);
    end Set_Light_Type;
 
    Get_Range_Bind : Runtime.Method_Cache;
@@ -136,8 +134,8 @@ package body Godot.GLTFLight is
    function Get_Range (Self : Godot.GLTFLight.GLTFLight) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Range_Bind, "GLTFLight", "get_range", 191475506, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Range_Bind, "GLTFLight", "get_range", 191475506, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Range;
 
@@ -146,7 +144,7 @@ package body Godot.GLTFLight is
    procedure Set_Range (Self : Godot.GLTFLight.GLTFLight; Range_Value : Float) is
       Range_Value_Argument : aliased constant Long_Float := Long_Float (Range_Value);
    begin
-      Runtime.Call (Set_Range_Bind, "GLTFLight", "set_range", 373806689, Godot.Handle (Self),
+      Runtime.Call (Set_Range_Bind, "GLTFLight", "set_range", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
          [Range_Value_Argument'Address], System.Null_Address);
    end Set_Range;
 
@@ -155,8 +153,8 @@ package body Godot.GLTFLight is
    function Get_Inner_Cone_Angle (Self : Godot.GLTFLight.GLTFLight) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Inner_Cone_Angle_Bind, "GLTFLight", "get_inner_cone_angle", 191475506, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Inner_Cone_Angle_Bind, "GLTFLight", "get_inner_cone_angle", 191475506,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Inner_Cone_Angle;
 
@@ -165,8 +163,8 @@ package body Godot.GLTFLight is
    procedure Set_Inner_Cone_Angle (Self : Godot.GLTFLight.GLTFLight; Inner_Cone_Angle : Float) is
       Inner_Cone_Angle_Argument : aliased constant Long_Float := Long_Float (Inner_Cone_Angle);
    begin
-      Runtime.Call (Set_Inner_Cone_Angle_Bind, "GLTFLight", "set_inner_cone_angle", 373806689, Godot.Handle (Self),
-         [Inner_Cone_Angle_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Inner_Cone_Angle_Bind, "GLTFLight", "set_inner_cone_angle", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Inner_Cone_Angle_Argument'Address], System.Null_Address);
    end Set_Inner_Cone_Angle;
 
    Get_Outer_Cone_Angle_Bind : Runtime.Method_Cache;
@@ -174,8 +172,8 @@ package body Godot.GLTFLight is
    function Get_Outer_Cone_Angle (Self : Godot.GLTFLight.GLTFLight) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Outer_Cone_Angle_Bind, "GLTFLight", "get_outer_cone_angle", 191475506, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Outer_Cone_Angle_Bind, "GLTFLight", "get_outer_cone_angle", 191475506,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Outer_Cone_Angle;
 
@@ -184,8 +182,8 @@ package body Godot.GLTFLight is
    procedure Set_Outer_Cone_Angle (Self : Godot.GLTFLight.GLTFLight; Outer_Cone_Angle : Float) is
       Outer_Cone_Angle_Argument : aliased constant Long_Float := Long_Float (Outer_Cone_Angle);
    begin
-      Runtime.Call (Set_Outer_Cone_Angle_Bind, "GLTFLight", "set_outer_cone_angle", 373806689, Godot.Handle (Self),
-         [Outer_Cone_Angle_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Outer_Cone_Angle_Bind, "GLTFLight", "set_outer_cone_angle", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Outer_Cone_Angle_Argument'Address], System.Null_Address);
    end Set_Outer_Cone_Angle;
 
    Get_Additional_Data_Bind : Runtime.Method_Cache;
@@ -195,8 +193,8 @@ package body Godot.GLTFLight is
       Extension_Name : Godot.StringName) return Godot.Variant is
       Result : aliased Godot.Variant;
    begin
-      Runtime.Call (Get_Additional_Data_Bind, "GLTFLight", "get_additional_data", 2138907829, Godot.Handle (Self),
-         [Extension_Name.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Additional_Data_Bind, "GLTFLight", "get_additional_data", 2138907829,
+         Runtime.Not_Null (Godot.Handle (Self)), [Extension_Name.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Additional_Data;
 
@@ -207,8 +205,9 @@ package body Godot.GLTFLight is
       Extension_Name  : Godot.StringName;
       Additional_Data : Godot.Variant) is
    begin
-      Runtime.Call (Set_Additional_Data_Bind, "GLTFLight", "set_additional_data", 3776071444, Godot.Handle (Self),
-         [Extension_Name.Value.Native'Address, Additional_Data.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Additional_Data_Bind, "GLTFLight", "set_additional_data", 3776071444,
+         Runtime.Not_Null (Godot.Handle (Self)), [Extension_Name.Value.Native'Address,
+         Additional_Data.Value.Native'Address], System.Null_Address);
    end Set_Additional_Data;
 
    package body Extension is
@@ -224,6 +223,15 @@ package body Godot.GLTFLight is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -277,8 +285,167 @@ package body Godot.GLTFLight is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -287,7 +454,7 @@ package body Godot.GLTFLight is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("GLTFLight", Godot.GLTFLight.GLTFLight'Tag, Make'Access);
+      Runtime.Register_Class ("GLTFLight", Godot.GLTFLight.GLTFLight'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

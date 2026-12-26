@@ -33,7 +33,7 @@ package body Godot.Virtuals.SkeletonModification2D is
       end if;
       Callback (Self,
         Godot.SkeletonModificationStack2D.SkeletonModificationStack2D'Class (Runtime.Wrap (Modification_Stack_Value,
-        Godot.SkeletonModificationStack2D.SkeletonModificationStack2D'Tag, Counted => True, Owned => False)));
+        Godot.SkeletonModificationStack2D.SkeletonModificationStack2D'Tag, Owned => False)));
    end Setup_Modification;
 
    procedure Draw_Editor_Gizmo (Instance, Arguments, Result : System.Address) is

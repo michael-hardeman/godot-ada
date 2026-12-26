@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with System;
 with Ada.Unchecked_Deallocation;
@@ -29,9 +30,17 @@ package body Godot.StreamPeer is
       Data : Godot.PackedByteArray) return Godot.Global_Scope.Error is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Put_Data_Bind, "StreamPeer", "put_data", 680677267, Godot.Handle (Self),
+      Runtime.Call (Put_Data_Bind, "StreamPeer", "put_data", 680677267, Runtime.Not_Null (Godot.Handle (Self)),
          [Data.Value.Native'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Put_Data;
+
+   procedure Put_Data (Self : Godot.StreamPeer.StreamPeer; Data : Godot.PackedByteArray) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Put_Data (Self => Self, Data => Data);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "StreamPeer.put_data: " & Status_Of_Call'Image;
+      end if;
    end Put_Data;
 
    Put_Partial_Data_Bind : Runtime.Method_Cache;
@@ -39,8 +48,8 @@ package body Godot.StreamPeer is
    function Put_Partial_Data (Self : Godot.StreamPeer.StreamPeer; Data : Godot.PackedByteArray) return Godot.GArray is
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Put_Partial_Data_Bind, "StreamPeer", "put_partial_data", 2934048347, Godot.Handle (Self),
-         [Data.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Put_Partial_Data_Bind, "StreamPeer", "put_partial_data", 2934048347,
+         Runtime.Not_Null (Godot.Handle (Self)), [Data.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Put_Partial_Data;
 
@@ -50,7 +59,7 @@ package body Godot.StreamPeer is
       Bytes_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bytes);
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Data_Bind, "StreamPeer", "get_data", 1171824711, Godot.Handle (Self),
+      Runtime.Call (Get_Data_Bind, "StreamPeer", "get_data", 1171824711, Runtime.Not_Null (Godot.Handle (Self)),
          [Bytes_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Data;
@@ -61,8 +70,8 @@ package body Godot.StreamPeer is
       Bytes_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bytes);
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Partial_Data_Bind, "StreamPeer", "get_partial_data", 1171824711, Godot.Handle (Self),
-         [Bytes_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Partial_Data_Bind, "StreamPeer", "get_partial_data", 1171824711,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bytes_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Partial_Data;
 
@@ -71,8 +80,8 @@ package body Godot.StreamPeer is
    function Get_Available_Bytes (Self : Godot.StreamPeer.StreamPeer) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Available_Bytes_Bind, "StreamPeer", "get_available_bytes", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Available_Bytes_Bind, "StreamPeer", "get_available_bytes", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Available_Bytes;
 
@@ -81,8 +90,8 @@ package body Godot.StreamPeer is
    procedure Set_Big_Endian (Self : Godot.StreamPeer.StreamPeer; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Big_Endian_Bind, "StreamPeer", "set_big_endian", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Big_Endian_Bind, "StreamPeer", "set_big_endian", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Big_Endian;
 
    Is_Big_Endian_Enabled_Bind : Runtime.Method_Cache;
@@ -90,8 +99,8 @@ package body Godot.StreamPeer is
    function Is_Big_Endian_Enabled (Self : Godot.StreamPeer.StreamPeer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Big_Endian_Enabled_Bind, "StreamPeer", "is_big_endian_enabled", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Big_Endian_Enabled_Bind, "StreamPeer", "is_big_endian_enabled", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Big_Endian_Enabled;
 
@@ -100,8 +109,8 @@ package body Godot.StreamPeer is
    procedure Put_8 (Self : Godot.StreamPeer.StreamPeer; Value : Interfaces.Integer_8) is
       Value_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Value);
    begin
-      Runtime.Call (Put_8_Bind, "StreamPeer", "put_8", 1286410249, Godot.Handle (Self), [Value_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Put_8_Bind, "StreamPeer", "put_8", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
+         [Value_Argument'Address], System.Null_Address);
    end Put_8;
 
    Put_U_8_Bind : Runtime.Method_Cache;
@@ -109,8 +118,8 @@ package body Godot.StreamPeer is
    procedure Put_U_8 (Self : Godot.StreamPeer.StreamPeer; Value : Interfaces.Unsigned_8) is
       Value_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Value);
    begin
-      Runtime.Call (Put_U_8_Bind, "StreamPeer", "put_u8", 1286410249, Godot.Handle (Self), [Value_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Put_U_8_Bind, "StreamPeer", "put_u8", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
+         [Value_Argument'Address], System.Null_Address);
    end Put_U_8;
 
    Put_16_Bind : Runtime.Method_Cache;
@@ -118,8 +127,8 @@ package body Godot.StreamPeer is
    procedure Put_16 (Self : Godot.StreamPeer.StreamPeer; Value : Interfaces.Integer_16) is
       Value_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Value);
    begin
-      Runtime.Call (Put_16_Bind, "StreamPeer", "put_16", 1286410249, Godot.Handle (Self), [Value_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Put_16_Bind, "StreamPeer", "put_16", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
+         [Value_Argument'Address], System.Null_Address);
    end Put_16;
 
    Put_U_16_Bind : Runtime.Method_Cache;
@@ -127,8 +136,8 @@ package body Godot.StreamPeer is
    procedure Put_U_16 (Self : Godot.StreamPeer.StreamPeer; Value : Interfaces.Unsigned_16) is
       Value_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Value);
    begin
-      Runtime.Call (Put_U_16_Bind, "StreamPeer", "put_u16", 1286410249, Godot.Handle (Self), [Value_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Put_U_16_Bind, "StreamPeer", "put_u16", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
+         [Value_Argument'Address], System.Null_Address);
    end Put_U_16;
 
    Put_32_Bind : Runtime.Method_Cache;
@@ -136,8 +145,8 @@ package body Godot.StreamPeer is
    procedure Put_32 (Self : Godot.StreamPeer.StreamPeer; Value : Integer) is
       Value_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Value);
    begin
-      Runtime.Call (Put_32_Bind, "StreamPeer", "put_32", 1286410249, Godot.Handle (Self), [Value_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Put_32_Bind, "StreamPeer", "put_32", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
+         [Value_Argument'Address], System.Null_Address);
    end Put_32;
 
    Put_U_32_Bind : Runtime.Method_Cache;
@@ -145,8 +154,8 @@ package body Godot.StreamPeer is
    procedure Put_U_32 (Self : Godot.StreamPeer.StreamPeer; Value : Interfaces.Unsigned_32) is
       Value_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Value);
    begin
-      Runtime.Call (Put_U_32_Bind, "StreamPeer", "put_u32", 1286410249, Godot.Handle (Self), [Value_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Put_U_32_Bind, "StreamPeer", "put_u32", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
+         [Value_Argument'Address], System.Null_Address);
    end Put_U_32;
 
    Put_64_Bind : Runtime.Method_Cache;
@@ -154,8 +163,8 @@ package body Godot.StreamPeer is
    procedure Put_64 (Self : Godot.StreamPeer.StreamPeer; Value : Long_Long_Integer) is
       Value_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Value);
    begin
-      Runtime.Call (Put_64_Bind, "StreamPeer", "put_64", 1286410249, Godot.Handle (Self), [Value_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Put_64_Bind, "StreamPeer", "put_64", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
+         [Value_Argument'Address], System.Null_Address);
    end Put_64;
 
    Put_U_64_Bind : Runtime.Method_Cache;
@@ -163,8 +172,8 @@ package body Godot.StreamPeer is
    procedure Put_U_64 (Self : Godot.StreamPeer.StreamPeer; Value : Interfaces.Unsigned_64) is
       Value_Argument : aliased constant Interfaces.Integer_64 := Runtime.To_Integer_64 (Value);
    begin
-      Runtime.Call (Put_U_64_Bind, "StreamPeer", "put_u64", 1286410249, Godot.Handle (Self), [Value_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Put_U_64_Bind, "StreamPeer", "put_u64", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
+         [Value_Argument'Address], System.Null_Address);
    end Put_U_64;
 
    Put_Half_Bind : Runtime.Method_Cache;
@@ -172,8 +181,8 @@ package body Godot.StreamPeer is
    procedure Put_Half (Self : Godot.StreamPeer.StreamPeer; Value : Float) is
       Value_Argument : aliased constant Long_Float := Long_Float (Value);
    begin
-      Runtime.Call (Put_Half_Bind, "StreamPeer", "put_half", 373806689, Godot.Handle (Self), [Value_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Put_Half_Bind, "StreamPeer", "put_half", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
+         [Value_Argument'Address], System.Null_Address);
    end Put_Half;
 
    Put_Float_Bind : Runtime.Method_Cache;
@@ -181,7 +190,7 @@ package body Godot.StreamPeer is
    procedure Put_Float (Self : Godot.StreamPeer.StreamPeer; Value : Float) is
       Value_Argument : aliased constant Long_Float := Long_Float (Value);
    begin
-      Runtime.Call (Put_Float_Bind, "StreamPeer", "put_float", 373806689, Godot.Handle (Self),
+      Runtime.Call (Put_Float_Bind, "StreamPeer", "put_float", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
          [Value_Argument'Address], System.Null_Address);
    end Put_Float;
 
@@ -190,7 +199,7 @@ package body Godot.StreamPeer is
    procedure Put_Double (Self : Godot.StreamPeer.StreamPeer; Value : Long_Float) is
       Value_Argument : aliased constant Long_Float := Value;
    begin
-      Runtime.Call (Put_Double_Bind, "StreamPeer", "put_double", 373806689, Godot.Handle (Self),
+      Runtime.Call (Put_Double_Bind, "StreamPeer", "put_double", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
          [Value_Argument'Address], System.Null_Address);
    end Put_Double;
 
@@ -198,7 +207,7 @@ package body Godot.StreamPeer is
 
    procedure Put_String (Self : Godot.StreamPeer.StreamPeer; Value : Godot.GString) is
    begin
-      Runtime.Call (Put_String_Bind, "StreamPeer", "put_string", 83702148, Godot.Handle (Self),
+      Runtime.Call (Put_String_Bind, "StreamPeer", "put_string", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
          [Value.Value.Native'Address], System.Null_Address);
    end Put_String;
 
@@ -206,8 +215,8 @@ package body Godot.StreamPeer is
 
    procedure Put_Utf_8_String (Self : Godot.StreamPeer.StreamPeer; Value : Godot.GString) is
    begin
-      Runtime.Call (Put_Utf_8_String_Bind, "StreamPeer", "put_utf8_string", 83702148, Godot.Handle (Self),
-         [Value.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Put_Utf_8_String_Bind, "StreamPeer", "put_utf8_string", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Value.Value.Native'Address], System.Null_Address);
    end Put_Utf_8_String;
 
    Put_Var_Bind : Runtime.Method_Cache;
@@ -218,7 +227,7 @@ package body Godot.StreamPeer is
       Full_Objects : Boolean := False) is
       Full_Objects_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Full_Objects);
    begin
-      Runtime.Call (Put_Var_Bind, "StreamPeer", "put_var", 738511890, Godot.Handle (Self),
+      Runtime.Call (Put_Var_Bind, "StreamPeer", "put_var", 738511890, Runtime.Not_Null (Godot.Handle (Self)),
          [Value.Value.Native'Address, Full_Objects_Argument'Address], System.Null_Address);
    end Put_Var;
 
@@ -227,8 +236,8 @@ package body Godot.StreamPeer is
    function Get_8 (Self : Godot.StreamPeer.StreamPeer) return Interfaces.Integer_8 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_8_Bind, "StreamPeer", "get_8", 2455072627, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_8_Bind, "StreamPeer", "get_8", 2455072627, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Integer_8 (Result);
    end Get_8;
 
@@ -237,8 +246,8 @@ package body Godot.StreamPeer is
    function Get_U_8 (Self : Godot.StreamPeer.StreamPeer) return Interfaces.Unsigned_8 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_U_8_Bind, "StreamPeer", "get_u8", 2455072627, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_U_8_Bind, "StreamPeer", "get_u8", 2455072627, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_8 (Result);
    end Get_U_8;
 
@@ -247,8 +256,8 @@ package body Godot.StreamPeer is
    function Get_16 (Self : Godot.StreamPeer.StreamPeer) return Interfaces.Integer_16 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_16_Bind, "StreamPeer", "get_16", 2455072627, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_16_Bind, "StreamPeer", "get_16", 2455072627, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Integer_16 (Result);
    end Get_16;
 
@@ -257,8 +266,8 @@ package body Godot.StreamPeer is
    function Get_U_16 (Self : Godot.StreamPeer.StreamPeer) return Interfaces.Unsigned_16 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_U_16_Bind, "StreamPeer", "get_u16", 2455072627, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_U_16_Bind, "StreamPeer", "get_u16", 2455072627, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_16 (Result);
    end Get_U_16;
 
@@ -267,8 +276,8 @@ package body Godot.StreamPeer is
    function Get_32 (Self : Godot.StreamPeer.StreamPeer) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_32_Bind, "StreamPeer", "get_32", 2455072627, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_32_Bind, "StreamPeer", "get_32", 2455072627, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_32;
 
@@ -277,8 +286,8 @@ package body Godot.StreamPeer is
    function Get_U_32 (Self : Godot.StreamPeer.StreamPeer) return Interfaces.Unsigned_32 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_U_32_Bind, "StreamPeer", "get_u32", 2455072627, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_U_32_Bind, "StreamPeer", "get_u32", 2455072627, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_U_32;
 
@@ -287,8 +296,8 @@ package body Godot.StreamPeer is
    function Get_64 (Self : Godot.StreamPeer.StreamPeer) return Long_Long_Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_64_Bind, "StreamPeer", "get_64", 2455072627, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_64_Bind, "StreamPeer", "get_64", 2455072627, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Long_Long_Integer (Result);
    end Get_64;
 
@@ -297,8 +306,8 @@ package body Godot.StreamPeer is
    function Get_U_64 (Self : Godot.StreamPeer.StreamPeer) return Interfaces.Unsigned_64 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_U_64_Bind, "StreamPeer", "get_u64", 2455072627, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_U_64_Bind, "StreamPeer", "get_u64", 2455072627, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Get_U_64;
 
@@ -307,8 +316,8 @@ package body Godot.StreamPeer is
    function Get_Half (Self : Godot.StreamPeer.StreamPeer) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Half_Bind, "StreamPeer", "get_half", 191475506, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Half_Bind, "StreamPeer", "get_half", 191475506, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Half;
 
@@ -317,8 +326,8 @@ package body Godot.StreamPeer is
    function Get_Float (Self : Godot.StreamPeer.StreamPeer) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Float_Bind, "StreamPeer", "get_float", 191475506, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Float_Bind, "StreamPeer", "get_float", 191475506, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Float;
 
@@ -327,8 +336,8 @@ package body Godot.StreamPeer is
    function Get_Double (Self : Godot.StreamPeer.StreamPeer) return Long_Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Double_Bind, "StreamPeer", "get_double", 191475506, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Double_Bind, "StreamPeer", "get_double", 191475506, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Double;
 
@@ -338,7 +347,7 @@ package body Godot.StreamPeer is
       Bytes_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bytes);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_String_Bind, "StreamPeer", "get_string", 2309358862, Godot.Handle (Self),
+      Runtime.Call (Get_String_Bind, "StreamPeer", "get_string", 2309358862, Runtime.Not_Null (Godot.Handle (Self)),
          [Bytes_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_String;
@@ -349,8 +358,8 @@ package body Godot.StreamPeer is
       Bytes_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bytes);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Utf_8_String_Bind, "StreamPeer", "get_utf8_string", 2309358862, Godot.Handle (Self),
-         [Bytes_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Utf_8_String_Bind, "StreamPeer", "get_utf8_string", 2309358862,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bytes_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Utf_8_String;
 
@@ -360,7 +369,7 @@ package body Godot.StreamPeer is
       Allow_Objects_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Allow_Objects);
       Result : aliased Godot.Variant;
    begin
-      Runtime.Call (Get_Var_Bind, "StreamPeer", "get_var", 3442865206, Godot.Handle (Self),
+      Runtime.Call (Get_Var_Bind, "StreamPeer", "get_var", 3442865206, Runtime.Not_Null (Godot.Handle (Self)),
          [Allow_Objects_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Var;
@@ -379,6 +388,15 @@ package body Godot.StreamPeer is
          return Conversions.To_Address (Instance);
       end New_Instance;
 
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
+
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
       begin
@@ -391,8 +409,167 @@ package body Godot.StreamPeer is
       begin
          Class := Registry.New_Class (Name, "StreamPeer", New_Instance'Unrestricted_Access,
            Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -401,7 +578,7 @@ package body Godot.StreamPeer is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("StreamPeer", Godot.StreamPeer.StreamPeer'Tag, Make'Access);
+      Runtime.Register_Class ("StreamPeer", Godot.StreamPeer.StreamPeer'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

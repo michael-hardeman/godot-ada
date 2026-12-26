@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with Interfaces;
 with System;
@@ -28,7 +29,7 @@ package body Godot.EditorExportPreset is
    function Has (Self : Godot.EditorExportPreset.EditorExportPreset; Property : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Bind, "EditorExportPreset", "has", 2619796661, Godot.Handle (Self),
+      Runtime.Call (Has_Bind, "EditorExportPreset", "has", 2619796661, Runtime.Not_Null (Godot.Handle (Self)),
          [Property.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has;
@@ -39,7 +40,7 @@ package body Godot.EditorExportPreset is
       Result : aliased Godot.PackedStringArray;
    begin
       Runtime.Call (Get_Files_To_Export_Bind, "EditorExportPreset", "get_files_to_export", 1139954409,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Files_To_Export;
 
@@ -49,7 +50,7 @@ package body Godot.EditorExportPreset is
       Result : aliased Godot.Dictionary;
    begin
       Runtime.Call (Get_Customized_Files_Bind, "EditorExportPreset", "get_customized_files", 3102165223,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Customized_Files;
 
@@ -59,7 +60,7 @@ package body Godot.EditorExportPreset is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Customized_Files_Count_Bind, "EditorExportPreset", "get_customized_files_count", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Customized_Files_Count;
 
@@ -68,8 +69,8 @@ package body Godot.EditorExportPreset is
    function Has_Export_File (Self : Godot.EditorExportPreset.EditorExportPreset; Path : Godot.GString) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Export_File_Bind, "EditorExportPreset", "has_export_file", 2323990056, Godot.Handle (Self),
-         [Path.Value.Native'Address], Result'Address);
+      Runtime.Call (Has_Export_File_Bind, "EditorExportPreset", "has_export_file", 2323990056,
+         Runtime.Not_Null (Godot.Handle (Self)), [Path.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Export_File;
 
@@ -85,7 +86,7 @@ package body Godot.EditorExportPreset is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_File_Export_Mode_Bind, "EditorExportPreset", "get_file_export_mode", 407825436,
-         Godot.Handle (Self), [Path.Value.Native'Address, Default_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Path.Value.Native'Address, Default_Argument'Address], Result'Address);
       return Godot.EditorExportPreset.FileExportMode'Enum_Val (Result);
    end Get_File_Export_Mode;
 
@@ -97,7 +98,7 @@ package body Godot.EditorExportPreset is
       Result : aliased Godot.Variant;
    begin
       Runtime.Call (Get_Project_Setting_Bind, "EditorExportPreset", "get_project_setting", 2138907829,
-         Godot.Handle (Self), [Name.Value.Native'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Project_Setting;
 
@@ -106,8 +107,8 @@ package body Godot.EditorExportPreset is
    function Get_Preset_Name (Self : Godot.EditorExportPreset.EditorExportPreset) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Preset_Name_Bind, "EditorExportPreset", "get_preset_name", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Preset_Name_Bind, "EditorExportPreset", "get_preset_name", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Preset_Name;
 
@@ -116,8 +117,8 @@ package body Godot.EditorExportPreset is
    function Is_Runnable (Self : Godot.EditorExportPreset.EditorExportPreset) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Runnable_Bind, "EditorExportPreset", "is_runnable", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Runnable_Bind, "EditorExportPreset", "is_runnable", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Runnable;
 
@@ -127,7 +128,7 @@ package body Godot.EditorExportPreset is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Are_Advanced_Options_Enabled_Bind, "EditorExportPreset", "are_advanced_options_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Are_Advanced_Options_Enabled;
 
@@ -137,7 +138,7 @@ package body Godot.EditorExportPreset is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Dedicated_Server_Bind, "EditorExportPreset", "is_dedicated_server", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Dedicated_Server;
 
@@ -148,7 +149,7 @@ package body Godot.EditorExportPreset is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Export_Filter_Bind, "EditorExportPreset", "get_export_filter", 4227045696,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.EditorExportPreset.ExportFilter'Enum_Val (Result);
    end Get_Export_Filter;
 
@@ -158,7 +159,7 @@ package body Godot.EditorExportPreset is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Get_Include_Filter_Bind, "EditorExportPreset", "get_include_filter", 201670096,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Include_Filter;
 
@@ -168,7 +169,7 @@ package body Godot.EditorExportPreset is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Get_Exclude_Filter_Bind, "EditorExportPreset", "get_exclude_filter", 201670096,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Exclude_Filter;
 
@@ -178,7 +179,7 @@ package body Godot.EditorExportPreset is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Get_Custom_Features_Bind, "EditorExportPreset", "get_custom_features", 201670096,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Custom_Features;
 
@@ -187,8 +188,8 @@ package body Godot.EditorExportPreset is
    function Get_Patches (Self : Godot.EditorExportPreset.EditorExportPreset) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Patches_Bind, "EditorExportPreset", "get_patches", 1139954409, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Patches_Bind, "EditorExportPreset", "get_patches", 1139954409,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Patches;
 
@@ -197,8 +198,8 @@ package body Godot.EditorExportPreset is
    function Get_Export_Path (Self : Godot.EditorExportPreset.EditorExportPreset) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Export_Path_Bind, "EditorExportPreset", "get_export_path", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Export_Path_Bind, "EditorExportPreset", "get_export_path", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Export_Path;
 
@@ -208,7 +209,7 @@ package body Godot.EditorExportPreset is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Get_Encryption_In_Filter_Bind, "EditorExportPreset", "get_encryption_in_filter", 201670096,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Encryption_In_Filter;
 
@@ -218,7 +219,7 @@ package body Godot.EditorExportPreset is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Get_Encryption_Ex_Filter_Bind, "EditorExportPreset", "get_encryption_ex_filter", 201670096,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Encryption_Ex_Filter;
 
@@ -227,8 +228,8 @@ package body Godot.EditorExportPreset is
    function Get_Encrypt_Pck (Self : Godot.EditorExportPreset.EditorExportPreset) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Encrypt_Pck_Bind, "EditorExportPreset", "get_encrypt_pck", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Encrypt_Pck_Bind, "EditorExportPreset", "get_encrypt_pck", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Encrypt_Pck;
 
@@ -238,7 +239,7 @@ package body Godot.EditorExportPreset is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Encrypt_Directory_Bind, "EditorExportPreset", "get_encrypt_directory", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Encrypt_Directory;
 
@@ -248,7 +249,7 @@ package body Godot.EditorExportPreset is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Get_Encryption_Key_Bind, "EditorExportPreset", "get_encryption_key", 201670096,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Encryption_Key;
 
@@ -258,7 +259,7 @@ package body Godot.EditorExportPreset is
       Result : aliased Godot.PackedByteArray;
    begin
       Runtime.Call (Resolve_Encryption_Key_Bind, "EditorExportPreset", "resolve_encryption_key", 2115431945,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Resolve_Encryption_Key;
 
@@ -269,7 +270,7 @@ package body Godot.EditorExportPreset is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Script_Export_Mode_Bind, "EditorExportPreset", "get_script_export_mode", 2835358398,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.EditorExportPreset.ScriptExportMode'Enum_Val (Result);
    end Get_Script_Export_Mode;
 
@@ -281,8 +282,9 @@ package body Godot.EditorExportPreset is
       Env_Var : Godot.GString) return Godot.Variant is
       Result : aliased Godot.Variant;
    begin
-      Runtime.Call (Get_Or_Env_Bind, "EditorExportPreset", "get_or_env", 389838787, Godot.Handle (Self),
-         [Name.Value.Native'Address, Env_Var.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Or_Env_Bind, "EditorExportPreset", "get_or_env", 389838787,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Env_Var.Value.Native'Address],
+         Result.Value.Native'Address);
       return Result;
    end Get_Or_Env;
 
@@ -295,8 +297,9 @@ package body Godot.EditorExportPreset is
       Windows_Version_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Windows_Version);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Version_Bind, "EditorExportPreset", "get_version", 1132184663, Godot.Handle (Self),
-         [Name.Value.Native'Address, Windows_Version_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Version_Bind, "EditorExportPreset", "get_version", 1132184663,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Windows_Version_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Get_Version;
 
@@ -314,6 +317,15 @@ package body Godot.EditorExportPreset is
          return Conversions.To_Address (Instance);
       end New_Instance;
 
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
+
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
       begin
@@ -326,8 +338,167 @@ package body Godot.EditorExportPreset is
       begin
          Class := Registry.New_Class (Name, "EditorExportPreset", New_Instance'Unrestricted_Access,
            Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -336,7 +507,8 @@ package body Godot.EditorExportPreset is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("EditorExportPreset", Godot.EditorExportPreset.EditorExportPreset'Tag, Make'Access);
+      Runtime.Register_Class ("EditorExportPreset", Godot.EditorExportPreset.EditorExportPreset'Tag, Make'Access,
+        Counted => True);
    end Register;
 
 begin

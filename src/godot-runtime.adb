@@ -119,7 +119,7 @@ package body Godot.Runtime is
       return Result;
    end Make_Name;
 
-   String_Name_Destructor : Thin.GDExtensionPtrDestructor;
+   String_Name_Destructor : Thin.GDExtensionPtrDestructor with Atomic;
 
    procedure Free (Item : in out Name) is
    begin
@@ -500,25 +500,55 @@ package body Godot.Runtime is
       end if;
    end Unreference;
 
+   type Class_Entry is record
+      Make    : Factory;
+      Counted : Boolean;
+   end record;
+
    --  Ada packages for engine classes, by Godot class name and by Ada tag.
    package Factories_By_Name is new Ada.Containers.Indefinite_Hashed_Maps
-     (Key_Type => Standard.String, Element_Type => Factory, Hash => Ada.Strings.Hash, Equivalent_Keys => "=");
+     (Key_Type => Standard.String, Element_Type => Class_Entry, Hash => Ada.Strings.Hash, Equivalent_Keys => "=");
 
    function Hash (Key : Interfaces.Unsigned_64) return Ada.Containers.Hash_Type is
      (Ada.Containers.Hash_Type'Mod (Key xor Interfaces.Shift_Right (Key, 32)));
 
    --  Engine class (the bits of its interned StringName) to the factory to use for it.
    package Factories_By_Class is new Ada.Containers.Hashed_Maps
-     (Key_Type => Interfaces.Unsigned_64, Element_Type => Factory, Hash => Hash, Equivalent_Keys => "=");
+     (Key_Type => Interfaces.Unsigned_64, Element_Type => Class_Entry, Hash => Hash, Equivalent_Keys => "=");
 
+   --  Filled as the class packages elaborate, then only read.
    By_Name   : Factories_By_Name.Map;
    By_Tag    : Factories_By_Name.Map;
-   By_Class  : Factories_By_Class.Map;
 
-   procedure Register_Class (Name : Standard.String; Tag : Ada.Tags.Tag; Make : not null Factory) is
+   --  Filled as Wrap meets classes, from any thread.
+   protected By_Class is
+      procedure Find (Class : Interfaces.Unsigned_64; Found : out Boolean; Item : out Class_Entry);
+      procedure Include (Class : Interfaces.Unsigned_64; Item : Class_Entry);
+   private
+      Map : Factories_By_Class.Map;
+   end By_Class;
+
+   protected body By_Class is
+
+      procedure Find (Class : Interfaces.Unsigned_64; Found : out Boolean; Item : out Class_Entry) is
+         Cursor : constant Factories_By_Class.Cursor := Map.Find (Class);
+      begin
+         Found := Factories_By_Class.Has_Element (Cursor);
+         Item := (if Found then Factories_By_Class.Element (Cursor) else (null, False));
+      end Find;
+
+      procedure Include (Class : Interfaces.Unsigned_64; Item : Class_Entry) is
+      begin
+         Map.Include (Class, Item);
+      end Include;
+
+   end By_Class;
+
+   procedure Register_Class (Name : Standard.String; Tag : Ada.Tags.Tag; Make : not null Factory; Counted : Boolean)
+   is
    begin
-      By_Name.Include (Name, Make);
-      By_Tag.Include (Ada.Tags.External_Tag (Tag), Make);
+      By_Name.Include (Name, (Make, Counted));
+      By_Tag.Include (Ada.Tags.External_Tag (Tag), (Make, Counted));
    end Register_Class;
 
    Class_DB              : Singleton_Cache;
@@ -532,18 +562,23 @@ package body Godot.Runtime is
       return Result;
    end Parent_Class;
 
-   --  The factory for the engine class Class: its own Ada package, or its nearest ancestor's.
-   function Find (Class : Name; Declared : Ada.Tags.Tag) return Factory is
-      Cursor : constant Factories_By_Class.Cursor := By_Class.Find (Class.Bits);
+   --  The factory for the engine class Class: its own Ada package, or its nearest ancestor's. RefCounted always has
+   --  a package, so the nearest ancestor of a RefCounted class is RefCounted too.
+   function Find (Class : Name; Declared : Ada.Tags.Tag) return Class_Entry is
+      Known : Boolean;
+      Item  : Class_Entry;
    begin
-      if Factories_By_Class.Has_Element (Cursor) then
-         return Factories_By_Class.Element (Cursor);
+      By_Class.Find (Class.Bits, Known, Item);
+      if Known then
+         return Item;
       end if;
+      --  Outside the lock, which must not be held across calls into the engine. Two threads may both get here for
+      --  one class; they find the same entry.
       declare
          Current : Name := Class;
-         Make    : Factory := null;
+         Make    : Class_Entry := (null, False);
       begin
-         while Make = null and then Current.Bits /= 0 loop
+         while Make.Make = null and then Current.Bits /= 0 loop
             declare
                Found : constant Factories_By_Name.Cursor := By_Name.Find (To_UTF_8 (Current));
             begin
@@ -564,14 +599,22 @@ package body Godot.Runtime is
          if Current.Bits /= Class.Bits then
             Free (Current);
          end if;
-         if Make = null then
+         if Make.Make = null then
             Make := By_Tag.Element (Ada.Tags.External_Tag (Declared));
          end if;
          --  The class's StringName stays alive in the engine's ClassDB, so its bits stay a valid key.
-         By_Class.Insert (Class.Bits, Make);
+         By_Class.Include (Class.Bits, Make);
          return Make;
       end;
    end Find;
+
+   function Not_Null (Object : System.Address) return System.Address is
+   begin
+      if Object = System.Null_Address then
+         raise Godot_Error with "method call on a null object";
+      end if;
+      return Object;
+   end Not_Null;
 
    Notification_Bind : Method_Cache;
 
@@ -583,8 +626,7 @@ package body Godot.Runtime is
             [What'Address, Reversed'Address], System.Null_Address);
    end Post_Initialize;
 
-   function Construct_Object (Name : Standard.String; Declared : Ada.Tags.Tag; Counted : Boolean) return Wrapper'Class
-   is
+   function Construct_Object (Name : Standard.String; Declared : Ada.Tags.Tag) return Wrapper'Class is
       Class_Name : Runtime.Name := Make_Name (Name);
       Object     : constant System.Address := System.Address (Thin.classdb_construct_object3 (Pointer (Class_Name)));
    begin
@@ -594,19 +636,14 @@ package body Godot.Runtime is
       end if;
       Post_Initialize (Object);
       --  A new RefCounted object starts with one reference, which the wrapper takes.
-      return Wrap (Object, Declared, Counted => Counted, Owned => True);
+      return Wrap (Object, Declared, Owned => True);
    end Construct_Object;
 
-   function Wrap
-     (Object   : System.Address;
-      Declared : Ada.Tags.Tag;
-      Counted  : Boolean;
-      Owned    : Boolean) return Wrapper'Class
-   is
+   function Wrap (Object : System.Address; Declared : Ada.Tags.Tag; Owned : Boolean) return Wrapper'Class is
       Class : Name;
    begin
       if Object = System.Null_Address then
-         return By_Tag.Element (Ada.Tags.External_Tag (Declared)) (Object, Counted => False);
+         return By_Tag.Element (Ada.Tags.External_Tag (Declared)).Make (Object, Counted => False);
       end if;
       if Thin.object_get_class_name
         (Thin.GDExtensionConstObjectPtr (Object), Library, Thin.GDExtensionUninitializedStringNamePtr
@@ -615,13 +652,13 @@ package body Godot.Runtime is
          raise Program_Error with "engine object without a class name";
       end if;
       declare
-         Make : constant Factory := Find (Class, Declared);
+         Found : constant Class_Entry := Find (Class, Declared);
       begin
          Free (Class);
-         if Counted and then not Owned then
+         if Found.Counted and then not Owned then
             Reference (Object);
          end if;
-         return Make (Object, Counted);
+         return Found.Make (Object, Found.Counted);
       end;
    end Wrap;
 

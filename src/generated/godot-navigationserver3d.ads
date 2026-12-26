@@ -1,7 +1,9 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Global_Scope;
 with Godot.Object;
+with Godot.Signals;
 with Interfaces;
 limited with Godot.NavigationMesh;
 limited with Godot.NavigationMeshSourceGeometryData3D;
@@ -40,6 +42,7 @@ package Godot.NavigationServer3D is
    --  The engine's one instance of this class.
    function Singleton return NavigationServer3D;
 
+   --  Godot types: the result is Array[RID].
    function Get_Maps (Self : Godot.NavigationServer3D.NavigationServer3D) return Godot.GArray;
 
    function Map_Create (Self : Godot.NavigationServer3D.NavigationServer3D) return Godot.RID;
@@ -138,12 +141,16 @@ package Godot.NavigationServer3D is
       Map      : Godot.RID;
       To_Point : Godot.Vector3) return Godot.RID;
 
+   --  Godot types: the result is Array[RID].
    function Map_Get_Links (Self : Godot.NavigationServer3D.NavigationServer3D; Map : Godot.RID) return Godot.GArray;
 
+   --  Godot types: the result is Array[RID].
    function Map_Get_Regions (Self : Godot.NavigationServer3D.NavigationServer3D; Map : Godot.RID) return Godot.GArray;
 
+   --  Godot types: the result is Array[RID].
    function Map_Get_Agents (Self : Godot.NavigationServer3D.NavigationServer3D; Map : Godot.RID) return Godot.GArray;
 
+   --  Godot types: the result is Array[RID].
    function Map_Get_Obstacles
      (Self : Godot.NavigationServer3D.NavigationServer3D;
       Map  : Godot.RID) return Godot.GArray;
@@ -688,19 +695,263 @@ package Godot.NavigationServer3D is
      (Self         : Godot.NavigationServer3D.NavigationServer3D;
       Process_Info : Godot.NavigationServer3D.ProcessInfo) return Integer;
 
+   --  The methods above, called on the Singleton.
+   function Get_Maps return Godot.GArray;
+   function Map_Create return Godot.RID;
+   procedure Map_Set_Active (Map : Godot.RID; Active : Boolean);
+   function Map_Is_Active (Map : Godot.RID) return Boolean;
+   procedure Map_Set_Up (Map : Godot.RID; Up : Godot.Vector3);
+   function Map_Get_Up (Map : Godot.RID) return Godot.Vector3;
+   procedure Map_Set_Cell_Size (Map : Godot.RID; Cell_Size : Float);
+   function Map_Get_Cell_Size (Map : Godot.RID) return Float;
+   procedure Map_Set_Cell_Height (Map : Godot.RID; Cell_Height : Float);
+   function Map_Get_Cell_Height (Map : Godot.RID) return Float;
+   procedure Map_Set_Merge_Rasterizer_Cell_Scale (Map : Godot.RID; Scale : Float);
+   function Map_Get_Merge_Rasterizer_Cell_Scale (Map : Godot.RID) return Float;
+   procedure Map_Set_Use_Edge_Connections (Map : Godot.RID; Enabled : Boolean);
+   function Map_Get_Use_Edge_Connections (Map : Godot.RID) return Boolean;
+   procedure Map_Set_Edge_Connection_Margin (Map : Godot.RID; Margin : Float);
+   function Map_Get_Edge_Connection_Margin (Map : Godot.RID) return Float;
+   procedure Map_Set_Link_Connection_Radius (Map : Godot.RID; Radius : Float);
+   function Map_Get_Link_Connection_Radius (Map : Godot.RID) return Float;
+   function Map_Get_Path
+     (Map               : Godot.RID;
+      Origin            : Godot.Vector3;
+      Destination       : Godot.Vector3;
+      Optimize          : Boolean;
+      Navigation_Layers : Interfaces.Unsigned_32 := 1) return Godot.PackedVector3Array;
+   function Map_Get_Closest_Point_To_Segment
+     (Map           : Godot.RID;
+      Start         : Godot.Vector3;
+      End_Value     : Godot.Vector3;
+      Use_Collision : Boolean := False) return Godot.Vector3;
+   function Map_Get_Closest_Point (Map : Godot.RID; To_Point : Godot.Vector3) return Godot.Vector3;
+   function Map_Get_Closest_Point_Normal (Map : Godot.RID; To_Point : Godot.Vector3) return Godot.Vector3;
+   function Map_Get_Closest_Point_Owner (Map : Godot.RID; To_Point : Godot.Vector3) return Godot.RID;
+   function Map_Get_Links (Map : Godot.RID) return Godot.GArray;
+   function Map_Get_Regions (Map : Godot.RID) return Godot.GArray;
+   function Map_Get_Agents (Map : Godot.RID) return Godot.GArray;
+   function Map_Get_Obstacles (Map : Godot.RID) return Godot.GArray;
+   procedure Map_Force_Update (Map : Godot.RID);
+   function Map_Get_Iteration_Id (Map : Godot.RID) return Interfaces.Unsigned_32;
+   procedure Map_Set_Use_Async_Iterations (Map : Godot.RID; Enabled : Boolean);
+   function Map_Get_Use_Async_Iterations (Map : Godot.RID) return Boolean;
+   function Map_Get_Random_Point
+     (Map               : Godot.RID;
+      Navigation_Layers : Interfaces.Unsigned_32;
+      Uniformly         : Boolean) return Godot.Vector3;
+   procedure Query_Path
+     (Parameters   : Godot.NavigationPathQueryParameters3D.NavigationPathQueryParameters3D'Class;
+      Result_Value : Godot.NavigationPathQueryResult3D.NavigationPathQueryResult3D'Class;
+      Callback     : Godot.Callable := Godot.Empty);
+   function Region_Create return Godot.RID;
+   function Region_Get_Iteration_Id (Region : Godot.RID) return Interfaces.Unsigned_32;
+   procedure Region_Set_Use_Async_Iterations (Region : Godot.RID; Enabled : Boolean);
+   function Region_Get_Use_Async_Iterations (Region : Godot.RID) return Boolean;
+   procedure Region_Set_Enabled (Region : Godot.RID; Enabled : Boolean);
+   function Region_Get_Enabled (Region : Godot.RID) return Boolean;
+   procedure Region_Set_Use_Edge_Connections (Region : Godot.RID; Enabled : Boolean);
+   function Region_Get_Use_Edge_Connections (Region : Godot.RID) return Boolean;
+   procedure Region_Set_Enter_Cost (Region : Godot.RID; Enter_Cost : Float);
+   function Region_Get_Enter_Cost (Region : Godot.RID) return Float;
+   procedure Region_Set_Travel_Cost (Region : Godot.RID; Travel_Cost : Float);
+   function Region_Get_Travel_Cost (Region : Godot.RID) return Float;
+   procedure Region_Set_Owner_Id (Region : Godot.RID; Owner_Id : Interfaces.Unsigned_64);
+   function Region_Get_Owner_Id (Region : Godot.RID) return Interfaces.Unsigned_64;
+   function Region_Owns_Point (Region : Godot.RID; Point : Godot.Vector3) return Boolean;
+   procedure Region_Set_Map (Region : Godot.RID; Map : Godot.RID);
+   function Region_Get_Map (Region : Godot.RID) return Godot.RID;
+   procedure Region_Set_Navigation_Layers (Region : Godot.RID; Navigation_Layers : Interfaces.Unsigned_32);
+   function Region_Get_Navigation_Layers (Region : Godot.RID) return Interfaces.Unsigned_32;
+   procedure Region_Set_Transform (Region : Godot.RID; Transform : Godot.Transform3D);
+   function Region_Get_Transform (Region : Godot.RID) return Godot.Transform3D;
+   procedure Region_Set_Navigation_Mesh
+     (Region          : Godot.RID;
+      Navigation_Mesh : Godot.NavigationMesh.NavigationMesh'Class);
+   procedure Region_Bake_Navigation_Mesh
+     (Navigation_Mesh : Godot.NavigationMesh.NavigationMesh'Class;
+      Root_Node       : Godot.Node.Node'Class);
+   function Region_Get_Connections_Count (Region : Godot.RID) return Integer;
+   function Region_Get_Connection_Pathway_Start (Region : Godot.RID; Connection : Integer) return Godot.Vector3;
+   function Region_Get_Connection_Pathway_End (Region : Godot.RID; Connection : Integer) return Godot.Vector3;
+   function Region_Get_Closest_Point_To_Segment
+     (Region        : Godot.RID;
+      Start         : Godot.Vector3;
+      End_Value     : Godot.Vector3;
+      Use_Collision : Boolean := False) return Godot.Vector3;
+   function Region_Get_Closest_Point (Region : Godot.RID; To_Point : Godot.Vector3) return Godot.Vector3;
+   function Region_Get_Closest_Point_Normal (Region : Godot.RID; To_Point : Godot.Vector3) return Godot.Vector3;
+   function Region_Get_Random_Point
+     (Region            : Godot.RID;
+      Navigation_Layers : Interfaces.Unsigned_32;
+      Uniformly         : Boolean) return Godot.Vector3;
+   function Region_Get_Bounds (Region : Godot.RID) return Godot.AABB;
+   function Link_Create return Godot.RID;
+   function Link_Get_Iteration_Id (Link : Godot.RID) return Interfaces.Unsigned_32;
+   procedure Link_Set_Map (Link : Godot.RID; Map : Godot.RID);
+   function Link_Get_Map (Link : Godot.RID) return Godot.RID;
+   procedure Link_Set_Enabled (Link : Godot.RID; Enabled : Boolean);
+   function Link_Get_Enabled (Link : Godot.RID) return Boolean;
+   procedure Link_Set_Bidirectional (Link : Godot.RID; Bidirectional : Boolean);
+   function Link_Is_Bidirectional (Link : Godot.RID) return Boolean;
+   procedure Link_Set_Navigation_Layers (Link : Godot.RID; Navigation_Layers : Interfaces.Unsigned_32);
+   function Link_Get_Navigation_Layers (Link : Godot.RID) return Interfaces.Unsigned_32;
+   procedure Link_Set_Start_Position (Link : Godot.RID; Position : Godot.Vector3);
+   function Link_Get_Start_Position (Link : Godot.RID) return Godot.Vector3;
+   procedure Link_Set_End_Position (Link : Godot.RID; Position : Godot.Vector3);
+   function Link_Get_End_Position (Link : Godot.RID) return Godot.Vector3;
+   procedure Link_Set_Enter_Cost (Link : Godot.RID; Enter_Cost : Float);
+   function Link_Get_Enter_Cost (Link : Godot.RID) return Float;
+   procedure Link_Set_Travel_Cost (Link : Godot.RID; Travel_Cost : Float);
+   function Link_Get_Travel_Cost (Link : Godot.RID) return Float;
+   procedure Link_Set_Owner_Id (Link : Godot.RID; Owner_Id : Interfaces.Unsigned_64);
+   function Link_Get_Owner_Id (Link : Godot.RID) return Interfaces.Unsigned_64;
+   function Agent_Create return Godot.RID;
+   procedure Agent_Set_Avoidance_Enabled (Agent : Godot.RID; Enabled : Boolean);
+   function Agent_Get_Avoidance_Enabled (Agent : Godot.RID) return Boolean;
+   procedure Agent_Set_Use_3d_Avoidance (Agent : Godot.RID; Enabled : Boolean);
+   function Agent_Get_Use_3d_Avoidance (Agent : Godot.RID) return Boolean;
+   procedure Agent_Set_Map (Agent : Godot.RID; Map : Godot.RID);
+   function Agent_Get_Map (Agent : Godot.RID) return Godot.RID;
+   procedure Agent_Set_Paused (Agent : Godot.RID; Paused : Boolean);
+   function Agent_Get_Paused (Agent : Godot.RID) return Boolean;
+   procedure Agent_Set_Neighbor_Distance (Agent : Godot.RID; Distance : Float);
+   function Agent_Get_Neighbor_Distance (Agent : Godot.RID) return Float;
+   procedure Agent_Set_Max_Neighbors (Agent : Godot.RID; Count : Integer);
+   function Agent_Get_Max_Neighbors (Agent : Godot.RID) return Integer;
+   procedure Agent_Set_Time_Horizon_Agents (Agent : Godot.RID; Time_Horizon : Float);
+   function Agent_Get_Time_Horizon_Agents (Agent : Godot.RID) return Float;
+   procedure Agent_Set_Time_Horizon_Obstacles (Agent : Godot.RID; Time_Horizon : Float);
+   function Agent_Get_Time_Horizon_Obstacles (Agent : Godot.RID) return Float;
+   procedure Agent_Set_Radius (Agent : Godot.RID; Radius : Float);
+   function Agent_Get_Radius (Agent : Godot.RID) return Float;
+   procedure Agent_Set_Height (Agent : Godot.RID; Height : Float);
+   function Agent_Get_Height (Agent : Godot.RID) return Float;
+   procedure Agent_Set_Max_Speed (Agent : Godot.RID; Max_Speed : Float);
+   function Agent_Get_Max_Speed (Agent : Godot.RID) return Float;
+   procedure Agent_Set_Velocity_Forced (Agent : Godot.RID; Velocity : Godot.Vector3);
+   procedure Agent_Set_Velocity (Agent : Godot.RID; Velocity : Godot.Vector3);
+   function Agent_Get_Velocity (Agent : Godot.RID) return Godot.Vector3;
+   procedure Agent_Set_Position (Agent : Godot.RID; Position : Godot.Vector3);
+   function Agent_Get_Position (Agent : Godot.RID) return Godot.Vector3;
+   function Agent_Is_Map_Changed (Agent : Godot.RID) return Boolean;
+   procedure Agent_Set_Avoidance_Callback (Agent : Godot.RID; Callback : Godot.Callable);
+   function Agent_Has_Avoidance_Callback (Agent : Godot.RID) return Boolean;
+   procedure Agent_Set_Avoidance_Layers (Agent : Godot.RID; Layers : Interfaces.Unsigned_32);
+   function Agent_Get_Avoidance_Layers (Agent : Godot.RID) return Interfaces.Unsigned_32;
+   procedure Agent_Set_Avoidance_Mask (Agent : Godot.RID; Mask : Interfaces.Unsigned_32);
+   function Agent_Get_Avoidance_Mask (Agent : Godot.RID) return Interfaces.Unsigned_32;
+   procedure Agent_Set_Avoidance_Priority (Agent : Godot.RID; Priority : Float);
+   function Agent_Get_Avoidance_Priority (Agent : Godot.RID) return Float;
+   function Obstacle_Create return Godot.RID;
+   procedure Obstacle_Set_Avoidance_Enabled (Obstacle : Godot.RID; Enabled : Boolean);
+   function Obstacle_Get_Avoidance_Enabled (Obstacle : Godot.RID) return Boolean;
+   procedure Obstacle_Set_Use_3d_Avoidance (Obstacle : Godot.RID; Enabled : Boolean);
+   function Obstacle_Get_Use_3d_Avoidance (Obstacle : Godot.RID) return Boolean;
+   procedure Obstacle_Set_Map (Obstacle : Godot.RID; Map : Godot.RID);
+   function Obstacle_Get_Map (Obstacle : Godot.RID) return Godot.RID;
+   procedure Obstacle_Set_Paused (Obstacle : Godot.RID; Paused : Boolean);
+   function Obstacle_Get_Paused (Obstacle : Godot.RID) return Boolean;
+   procedure Obstacle_Set_Radius (Obstacle : Godot.RID; Radius : Float);
+   function Obstacle_Get_Radius (Obstacle : Godot.RID) return Float;
+   procedure Obstacle_Set_Height (Obstacle : Godot.RID; Height : Float);
+   function Obstacle_Get_Height (Obstacle : Godot.RID) return Float;
+   procedure Obstacle_Set_Velocity (Obstacle : Godot.RID; Velocity : Godot.Vector3);
+   function Obstacle_Get_Velocity (Obstacle : Godot.RID) return Godot.Vector3;
+   procedure Obstacle_Set_Position (Obstacle : Godot.RID; Position : Godot.Vector3);
+   function Obstacle_Get_Position (Obstacle : Godot.RID) return Godot.Vector3;
+   procedure Obstacle_Set_Vertices (Obstacle : Godot.RID; Vertices : Godot.PackedVector3Array);
+   function Obstacle_Get_Vertices (Obstacle : Godot.RID) return Godot.PackedVector3Array;
+   procedure Obstacle_Set_Avoidance_Layers (Obstacle : Godot.RID; Layers : Interfaces.Unsigned_32);
+   function Obstacle_Get_Avoidance_Layers (Obstacle : Godot.RID) return Interfaces.Unsigned_32;
+   procedure Parse_Source_Geometry_Data
+     (Navigation_Mesh      : Godot.NavigationMesh.NavigationMesh'Class;
+      Source_Geometry_Data : Godot.NavigationMeshSourceGeometryData3D.NavigationMeshSourceGeometryData3D'Class;
+      Root_Node            : Godot.Node.Node'Class;
+      Callback             : Godot.Callable := Godot.Empty);
+   procedure Bake_From_Source_Geometry_Data
+     (Navigation_Mesh      : Godot.NavigationMesh.NavigationMesh'Class;
+      Source_Geometry_Data : Godot.NavigationMeshSourceGeometryData3D.NavigationMeshSourceGeometryData3D'Class;
+      Callback             : Godot.Callable := Godot.Empty);
+   procedure Bake_From_Source_Geometry_Data_Async
+     (Navigation_Mesh      : Godot.NavigationMesh.NavigationMesh'Class;
+      Source_Geometry_Data : Godot.NavigationMeshSourceGeometryData3D.NavigationMeshSourceGeometryData3D'Class;
+      Callback             : Godot.Callable := Godot.Empty);
+   function Is_Baking_Navigation_Mesh (Navigation_Mesh : Godot.NavigationMesh.NavigationMesh'Class) return Boolean;
+   function Source_Geometry_Parser_Create return Godot.RID;
+   procedure Source_Geometry_Parser_Set_Callback (Parser : Godot.RID; Callback : Godot.Callable);
+   function Simplify_Path (Path : Godot.PackedVector3Array; Epsilon : Float) return Godot.PackedVector3Array;
+   procedure Free_Rid (Rid_Value : Godot.RID);
+   procedure Set_Active (Active : Boolean);
+   procedure Set_Debug_Enabled (Enabled : Boolean);
+   function Get_Debug_Enabled return Boolean;
+   function Get_Process_Info (Process_Info : Godot.NavigationServer3D.ProcessInfo) return Integer;
+
    --  Make Extended, an Ada type derived from NavigationServer3D, a new Godot class named Name. Give the
    --  procedures that override Godot's virtual methods (Ready => My_Ready'Access...); leave out the others.
-   --  Instantiate at library level, and call Register when your library initializes at the Scene level.
+   --  Instantiate at library level, and call Register when your library initializes at the Scene level (on the
+   --  main thread).
    --  Runs_In_Editor: run the class's code in the editor too, as GDScript's @tool does.
    generic
       type Extended is new Godot.NavigationServer3D.NavigationServer3D with private;
       Name : Standard.String;
       Runs_In_Editor : Boolean := False;
+      --  Every notification the object receives, as _notification in GDScript: What is one of the
+      --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
+      Notification : access procedure (Self : in out Extended; What : Integer) := null;
    package Extension is
 
       procedure Register;
 
-      --  The Ada object of Item, or null if Item is not an instance of this class.
+      --  Add a signal to the class, as the signal keyword in GDScript. Call after Register.
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS);
+
+      type Method is access procedure (Self : in out Extended; Arguments : Godot.Variant_Array);
+
+      --  A Callable running Call on Self, for Connect and anything else taking a Callable. It is tied to
+      --  Self: when Self's engine object is freed, Godot disconnects it from every signal.
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable;
+
+      --  Add Call as the method Method_Name of the class, for GDScript, Object.Call, signals connected in the
+      --  editor and AnimationPlayer method tracks. Arguments name and type its arguments (TYPE_NIL: any
+      --  Variant); Godot refuses a call with another number of arguments, or with one it cannot convert to
+      --  the declared type. Call after Register.
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS);
+
+      type Function_Method is access procedure
+        (Self : in out Extended; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      --  The same for a method giving a value of type Result (TYPE_NIL: any Variant), which Call sets.
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL);
+
+      type Getter is access function (Self : Extended) return Godot.Variant;
+      type Setter is access procedure (Self : in out Extended; Value : Godot.Variant);
+
+      --  Add the property Property of type Kind, read by Get and written by Set (null: read-only), as
+      --  @export does in GDScript. It is registered with the methods get_<Property> and set_<Property>. The
+      --  inspector shows it and scenes save it, as Usage says; Hint and Hint_String refine how the editor
+      --  edits it (PROPERTY_HINT_RANGE with "0,100,1" for @export_range (0, 100, 1)). Call after Register.
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT);
+
+      --  The Ada object of Item, or null if Item is not an instance of this class. It lives as long as the
+      --  engine object: use it only while a wrapper such as Item keeps that alive, and not once another
+      --  thread may have freed the object.
       function Get (Item : Godot.Wrapper'Class) return access Extended;
 
    end Extension;

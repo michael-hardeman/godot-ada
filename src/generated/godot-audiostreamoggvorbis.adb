@@ -2,6 +2,7 @@
 --  Regenerate with: make generate
 
 with Godot.AudioStreamPlayback;
+with Godot.Callables;
 with Godot.OggPacketSequence;
 with Godot.Runtime;
 with Godot.Virtuals;
@@ -30,8 +31,7 @@ package body Godot.AudioStreamOggVorbis is
 
    function Create return AudioStreamOggVorbis'Class is
    begin
-      return AudioStreamOggVorbis'Class (Runtime.Construct_Object ("AudioStreamOggVorbis", AudioStreamOggVorbis'Tag,
-        Counted => True));
+      return AudioStreamOggVorbis'Class (Runtime.Construct_Object ("AudioStreamOggVorbis", AudioStreamOggVorbis'Tag));
    end Create;
 
    Load_From_Buffer_Bind : Runtime.Method_Cache;
@@ -43,7 +43,7 @@ package body Godot.AudioStreamOggVorbis is
       Runtime.Call (Load_From_Buffer_Bind, "AudioStreamOggVorbis", "load_from_buffer", 354904730, System.Null_Address,
          [Stream_Data.Value.Native'Address], Result'Address);
       return Godot.AudioStreamOggVorbis.AudioStreamOggVorbis'Class (Runtime.Wrap (Result,
-         Godot.AudioStreamOggVorbis.AudioStreamOggVorbis'Tag, Counted => True, Owned => True));
+         Godot.AudioStreamOggVorbis.AudioStreamOggVorbis'Tag, Owned => True));
    end Load_From_Buffer;
 
    Load_From_File_Bind : Runtime.Method_Cache;
@@ -54,7 +54,7 @@ package body Godot.AudioStreamOggVorbis is
       Runtime.Call (Load_From_File_Bind, "AudioStreamOggVorbis", "load_from_file", 797568536, System.Null_Address,
          [Path.Value.Native'Address], Result'Address);
       return Godot.AudioStreamOggVorbis.AudioStreamOggVorbis'Class (Runtime.Wrap (Result,
-         Godot.AudioStreamOggVorbis.AudioStreamOggVorbis'Tag, Counted => True, Owned => True));
+         Godot.AudioStreamOggVorbis.AudioStreamOggVorbis'Tag, Owned => True));
    end Load_From_File;
 
    Set_Packet_Sequence_Bind : Runtime.Method_Cache;
@@ -65,7 +65,7 @@ package body Godot.AudioStreamOggVorbis is
       Packet_Sequence_Argument : aliased constant System.Address := Godot.Handle (Packet_Sequence);
    begin
       Runtime.Call (Set_Packet_Sequence_Bind, "AudioStreamOggVorbis", "set_packet_sequence", 438882457,
-         Godot.Handle (Self), [Packet_Sequence_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Packet_Sequence_Argument'Address], System.Null_Address);
    end Set_Packet_Sequence;
 
    Get_Packet_Sequence_Bind : Runtime.Method_Cache;
@@ -75,9 +75,9 @@ package body Godot.AudioStreamOggVorbis is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Packet_Sequence_Bind, "AudioStreamOggVorbis", "get_packet_sequence", 2801636033,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.OggPacketSequence.OggPacketSequence'Class (Runtime.Wrap (Result,
-         Godot.OggPacketSequence.OggPacketSequence'Tag, Counted => True, Owned => True));
+         Godot.OggPacketSequence.OggPacketSequence'Tag, Owned => True));
    end Get_Packet_Sequence;
 
    Set_Loop_Bind : Runtime.Method_Cache;
@@ -85,8 +85,8 @@ package body Godot.AudioStreamOggVorbis is
    procedure Set_Loop (Self : Godot.AudioStreamOggVorbis.AudioStreamOggVorbis; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Loop_Bind, "AudioStreamOggVorbis", "set_loop", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Loop_Bind, "AudioStreamOggVorbis", "set_loop", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Loop;
 
    Has_Loop_Bind : Runtime.Method_Cache;
@@ -94,8 +94,8 @@ package body Godot.AudioStreamOggVorbis is
    function Has_Loop (Self : Godot.AudioStreamOggVorbis.AudioStreamOggVorbis) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Loop_Bind, "AudioStreamOggVorbis", "has_loop", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Has_Loop_Bind, "AudioStreamOggVorbis", "has_loop", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Has_Loop;
 
@@ -104,8 +104,8 @@ package body Godot.AudioStreamOggVorbis is
    procedure Set_Loop_Offset (Self : Godot.AudioStreamOggVorbis.AudioStreamOggVorbis; Seconds : Long_Float) is
       Seconds_Argument : aliased constant Long_Float := Seconds;
    begin
-      Runtime.Call (Set_Loop_Offset_Bind, "AudioStreamOggVorbis", "set_loop_offset", 373806689, Godot.Handle (Self),
-         [Seconds_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Loop_Offset_Bind, "AudioStreamOggVorbis", "set_loop_offset", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Seconds_Argument'Address], System.Null_Address);
    end Set_Loop_Offset;
 
    Get_Loop_Offset_Bind : Runtime.Method_Cache;
@@ -113,8 +113,8 @@ package body Godot.AudioStreamOggVorbis is
    function Get_Loop_Offset (Self : Godot.AudioStreamOggVorbis.AudioStreamOggVorbis) return Long_Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Loop_Offset_Bind, "AudioStreamOggVorbis", "get_loop_offset", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Loop_Offset_Bind, "AudioStreamOggVorbis", "get_loop_offset", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Loop_Offset;
 
@@ -123,8 +123,8 @@ package body Godot.AudioStreamOggVorbis is
    procedure Set_Bpm (Self : Godot.AudioStreamOggVorbis.AudioStreamOggVorbis; Bpm : Long_Float) is
       Bpm_Argument : aliased constant Long_Float := Bpm;
    begin
-      Runtime.Call (Set_Bpm_Bind, "AudioStreamOggVorbis", "set_bpm", 373806689, Godot.Handle (Self),
-         [Bpm_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Bpm_Bind, "AudioStreamOggVorbis", "set_bpm", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bpm_Argument'Address], System.Null_Address);
    end Set_Bpm;
 
    Get_Bpm_Bind : Runtime.Method_Cache;
@@ -132,8 +132,8 @@ package body Godot.AudioStreamOggVorbis is
    function Get_Bpm (Self : Godot.AudioStreamOggVorbis.AudioStreamOggVorbis) return Long_Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Bpm_Bind, "AudioStreamOggVorbis", "get_bpm", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Bpm_Bind, "AudioStreamOggVorbis", "get_bpm", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Bpm;
 
@@ -142,8 +142,8 @@ package body Godot.AudioStreamOggVorbis is
    procedure Set_Beat_Count (Self : Godot.AudioStreamOggVorbis.AudioStreamOggVorbis; Count : Integer) is
       Count_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Count);
    begin
-      Runtime.Call (Set_Beat_Count_Bind, "AudioStreamOggVorbis", "set_beat_count", 1286410249, Godot.Handle (Self),
-         [Count_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Beat_Count_Bind, "AudioStreamOggVorbis", "set_beat_count", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Count_Argument'Address], System.Null_Address);
    end Set_Beat_Count;
 
    Get_Beat_Count_Bind : Runtime.Method_Cache;
@@ -151,8 +151,8 @@ package body Godot.AudioStreamOggVorbis is
    function Get_Beat_Count (Self : Godot.AudioStreamOggVorbis.AudioStreamOggVorbis) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Beat_Count_Bind, "AudioStreamOggVorbis", "get_beat_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Beat_Count_Bind, "AudioStreamOggVorbis", "get_beat_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Beat_Count;
 
@@ -161,8 +161,8 @@ package body Godot.AudioStreamOggVorbis is
    procedure Set_Bar_Beats (Self : Godot.AudioStreamOggVorbis.AudioStreamOggVorbis; Count : Integer) is
       Count_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Count);
    begin
-      Runtime.Call (Set_Bar_Beats_Bind, "AudioStreamOggVorbis", "set_bar_beats", 1286410249, Godot.Handle (Self),
-         [Count_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Bar_Beats_Bind, "AudioStreamOggVorbis", "set_bar_beats", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Count_Argument'Address], System.Null_Address);
    end Set_Bar_Beats;
 
    Get_Bar_Beats_Bind : Runtime.Method_Cache;
@@ -170,8 +170,8 @@ package body Godot.AudioStreamOggVorbis is
    function Get_Bar_Beats (Self : Godot.AudioStreamOggVorbis.AudioStreamOggVorbis) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Bar_Beats_Bind, "AudioStreamOggVorbis", "get_bar_beats", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Bar_Beats_Bind, "AudioStreamOggVorbis", "get_bar_beats", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Bar_Beats;
 
@@ -179,8 +179,8 @@ package body Godot.AudioStreamOggVorbis is
 
    procedure Set_Tags (Self : Godot.AudioStreamOggVorbis.AudioStreamOggVorbis; Tags : Godot.Dictionary) is
    begin
-      Runtime.Call (Set_Tags_Bind, "AudioStreamOggVorbis", "set_tags", 4155329257, Godot.Handle (Self),
-         [Tags.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Tags_Bind, "AudioStreamOggVorbis", "set_tags", 4155329257,
+         Runtime.Not_Null (Godot.Handle (Self)), [Tags.Value.Native'Address], System.Null_Address);
    end Set_Tags;
 
    Get_Tags_Bind : Runtime.Method_Cache;
@@ -188,8 +188,8 @@ package body Godot.AudioStreamOggVorbis is
    function Get_Tags (Self : Godot.AudioStreamOggVorbis.AudioStreamOggVorbis) return Godot.Dictionary is
       Result : aliased Godot.Dictionary;
    begin
-      Runtime.Call (Get_Tags_Bind, "AudioStreamOggVorbis", "get_tags", 3102165223, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Tags_Bind, "AudioStreamOggVorbis", "get_tags", 3102165223,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Tags;
 
@@ -206,6 +206,15 @@ package body Godot.AudioStreamOggVorbis is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -359,8 +368,167 @@ package body Godot.AudioStreamOggVorbis is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -369,7 +537,8 @@ package body Godot.AudioStreamOggVorbis is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("AudioStreamOggVorbis", Godot.AudioStreamOggVorbis.AudioStreamOggVorbis'Tag, Make'Access);
+      Runtime.Register_Class ("AudioStreamOggVorbis", Godot.AudioStreamOggVorbis.AudioStreamOggVorbis'Tag, Make'Access,
+        Counted => True);
    end Register;
 
 begin

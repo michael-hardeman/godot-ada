@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Texture3D;
@@ -30,7 +31,7 @@ package body Godot.GPUParticlesCollisionSDF3D is
    function Create return GPUParticlesCollisionSDF3D'Class is
    begin
       return GPUParticlesCollisionSDF3D'Class (Runtime.Construct_Object ("GPUParticlesCollisionSDF3D",
-        GPUParticlesCollisionSDF3D'Tag, Counted => False));
+        GPUParticlesCollisionSDF3D'Tag));
    end Create;
 
    Set_Size_Bind : Runtime.Method_Cache;
@@ -38,8 +39,8 @@ package body Godot.GPUParticlesCollisionSDF3D is
    procedure Set_Size (Self : Godot.GPUParticlesCollisionSDF3D.GPUParticlesCollisionSDF3D; Size : Godot.Vector3) is
       Size_Argument : aliased constant Godot.Vector3 := Size;
    begin
-      Runtime.Call (Set_Size_Bind, "GPUParticlesCollisionSDF3D", "set_size", 3460891852, Godot.Handle (Self),
-         [Size_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Size_Bind, "GPUParticlesCollisionSDF3D", "set_size", 3460891852,
+         Runtime.Not_Null (Godot.Handle (Self)), [Size_Argument'Address], System.Null_Address);
    end Set_Size;
 
    Get_Size_Bind : Runtime.Method_Cache;
@@ -47,8 +48,8 @@ package body Godot.GPUParticlesCollisionSDF3D is
    function Get_Size (Self : Godot.GPUParticlesCollisionSDF3D.GPUParticlesCollisionSDF3D) return Godot.Vector3 is
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Size_Bind, "GPUParticlesCollisionSDF3D", "get_size", 3360562783, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Size_Bind, "GPUParticlesCollisionSDF3D", "get_size", 3360562783,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Size;
 
@@ -61,7 +62,7 @@ package body Godot.GPUParticlesCollisionSDF3D is
         Godot.GPUParticlesCollisionSDF3D.Resolution'Enum_Rep (Resolution_Value);
    begin
       Runtime.Call (Set_Resolution_Bind, "GPUParticlesCollisionSDF3D", "set_resolution", 1155629297,
-         Godot.Handle (Self), [Resolution_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Resolution_Value_Argument'Address], System.Null_Address);
    end Set_Resolution;
 
    Get_Resolution_Bind : Runtime.Method_Cache;
@@ -72,7 +73,7 @@ package body Godot.GPUParticlesCollisionSDF3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Resolution_Bind, "GPUParticlesCollisionSDF3D", "get_resolution", 2919555867,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.GPUParticlesCollisionSDF3D.Resolution'Enum_Val (Result);
    end Get_Resolution;
 
@@ -83,8 +84,8 @@ package body Godot.GPUParticlesCollisionSDF3D is
       Texture : Godot.Texture3D.Texture3D'Class) is
       Texture_Argument : aliased constant System.Address := Godot.Handle (Texture);
    begin
-      Runtime.Call (Set_Texture_Bind, "GPUParticlesCollisionSDF3D", "set_texture", 1188404210, Godot.Handle (Self),
-         [Texture_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Texture_Bind, "GPUParticlesCollisionSDF3D", "set_texture", 1188404210,
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address], System.Null_Address);
    end Set_Texture;
 
    Get_Texture_Bind : Runtime.Method_Cache;
@@ -93,10 +94,9 @@ package body Godot.GPUParticlesCollisionSDF3D is
      (Self : Godot.GPUParticlesCollisionSDF3D.GPUParticlesCollisionSDF3D) return Godot.Texture3D.Texture3D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Texture_Bind, "GPUParticlesCollisionSDF3D", "get_texture", 373985333, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Texture3D.Texture3D'Class (Runtime.Wrap (Result, Godot.Texture3D.Texture3D'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Texture_Bind, "GPUParticlesCollisionSDF3D", "get_texture", 373985333,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Texture3D.Texture3D'Class (Runtime.Wrap (Result, Godot.Texture3D.Texture3D'Tag, Owned => True));
    end Get_Texture;
 
    Set_Thickness_Bind : Runtime.Method_Cache;
@@ -104,8 +104,8 @@ package body Godot.GPUParticlesCollisionSDF3D is
    procedure Set_Thickness (Self : Godot.GPUParticlesCollisionSDF3D.GPUParticlesCollisionSDF3D; Thickness : Float) is
       Thickness_Argument : aliased constant Long_Float := Long_Float (Thickness);
    begin
-      Runtime.Call (Set_Thickness_Bind, "GPUParticlesCollisionSDF3D", "set_thickness", 373806689, Godot.Handle (Self),
-         [Thickness_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Thickness_Bind, "GPUParticlesCollisionSDF3D", "set_thickness", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Thickness_Argument'Address], System.Null_Address);
    end Set_Thickness;
 
    Get_Thickness_Bind : Runtime.Method_Cache;
@@ -114,7 +114,7 @@ package body Godot.GPUParticlesCollisionSDF3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Thickness_Bind, "GPUParticlesCollisionSDF3D", "get_thickness", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Thickness;
 
@@ -126,7 +126,7 @@ package body Godot.GPUParticlesCollisionSDF3D is
       Mask_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Mask);
    begin
       Runtime.Call (Set_Bake_Mask_Bind, "GPUParticlesCollisionSDF3D", "set_bake_mask", 1286410249,
-         Godot.Handle (Self), [Mask_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Mask_Argument'Address], System.Null_Address);
    end Set_Bake_Mask;
 
    Get_Bake_Mask_Bind : Runtime.Method_Cache;
@@ -136,7 +136,7 @@ package body Godot.GPUParticlesCollisionSDF3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Bake_Mask_Bind, "GPUParticlesCollisionSDF3D", "get_bake_mask", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Bake_Mask;
 
@@ -150,7 +150,8 @@ package body Godot.GPUParticlesCollisionSDF3D is
       Value_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Value);
    begin
       Runtime.Call (Set_Bake_Mask_Value_Bind, "GPUParticlesCollisionSDF3D", "set_bake_mask_value", 300928843,
-         Godot.Handle (Self), [Layer_Number_Argument'Address, Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Number_Argument'Address, Value_Argument'Address],
+         System.Null_Address);
    end Set_Bake_Mask_Value;
 
    Get_Bake_Mask_Value_Bind : Runtime.Method_Cache;
@@ -162,7 +163,7 @@ package body Godot.GPUParticlesCollisionSDF3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Bake_Mask_Value_Bind, "GPUParticlesCollisionSDF3D", "get_bake_mask_value", 1116898809,
-         Godot.Handle (Self), [Layer_Number_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Number_Argument'Address], Result'Address);
       return Result /= 0;
    end Get_Bake_Mask_Value;
 
@@ -179,6 +180,15 @@ package body Godot.GPUParticlesCollisionSDF3D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -324,8 +334,167 @@ package body Godot.GPUParticlesCollisionSDF3D is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -335,7 +504,7 @@ package body Godot.GPUParticlesCollisionSDF3D is
    procedure Register is
    begin
       Runtime.Register_Class ("GPUParticlesCollisionSDF3D",
-        Godot.GPUParticlesCollisionSDF3D.GPUParticlesCollisionSDF3D'Tag, Make'Access);
+        Godot.GPUParticlesCollisionSDF3D.GPUParticlesCollisionSDF3D'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

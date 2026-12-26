@@ -43,8 +43,7 @@ package body Godot.Virtuals.TileMap is
          return;
       end if;
       Callback (Self, Integer (Layer_Value), Coords_Value,
-        Godot.TileData.TileData'Class (Runtime.Wrap (Tile_Data_Value, Godot.TileData.TileData'Tag, Counted => False,
-        Owned => False)));
+        Godot.TileData.TileData'Class (Runtime.Wrap (Tile_Data_Value, Godot.TileData.TileData'Tag, Owned => False)));
    end Tile_Data_Runtime_Update;
 
 end Godot.Virtuals.TileMap;

@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with Godot.Virtuals;
 with Interfaces;
@@ -27,7 +28,7 @@ package body Godot.Curve3D is
 
    function Create return Curve3D'Class is
    begin
-      return Curve3D'Class (Runtime.Construct_Object ("Curve3D", Curve3D'Tag, Counted => True));
+      return Curve3D'Class (Runtime.Construct_Object ("Curve3D", Curve3D'Tag));
    end Create;
 
    Get_Point_Count_Bind : Runtime.Method_Cache;
@@ -35,8 +36,8 @@ package body Godot.Curve3D is
    function Get_Point_Count (Self : Godot.Curve3D.Curve3D) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Point_Count_Bind, "Curve3D", "get_point_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Point_Count_Bind, "Curve3D", "get_point_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Point_Count;
 
@@ -45,8 +46,8 @@ package body Godot.Curve3D is
    procedure Set_Point_Count (Self : Godot.Curve3D.Curve3D; Count : Integer) is
       Count_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Count);
    begin
-      Runtime.Call (Set_Point_Count_Bind, "Curve3D", "set_point_count", 1286410249, Godot.Handle (Self),
-         [Count_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Point_Count_Bind, "Curve3D", "set_point_count", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Count_Argument'Address], System.Null_Address);
    end Set_Point_Count;
 
    Add_Point_Bind : Runtime.Method_Cache;
@@ -62,7 +63,7 @@ package body Godot.Curve3D is
       Out_Value_Argument : aliased constant Godot.Vector3 := Out_Value;
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
-      Runtime.Call (Add_Point_Bind, "Curve3D", "add_point", 2931053748, Godot.Handle (Self),
+      Runtime.Call (Add_Point_Bind, "Curve3D", "add_point", 2931053748, Runtime.Not_Null (Godot.Handle (Self)),
          [Position_Argument'Address, In_Value_Argument'Address, Out_Value_Argument'Address, Index_Argument'Address],
          System.Null_Address);
    end Add_Point;
@@ -76,8 +77,9 @@ package body Godot.Curve3D is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Position_Argument : aliased constant Godot.Vector3 := Position;
    begin
-      Runtime.Call (Set_Point_Position_Bind, "Curve3D", "set_point_position", 1530502735, Godot.Handle (Self),
-         [Idx_Argument'Address, Position_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Point_Position_Bind, "Curve3D", "set_point_position", 1530502735,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address, Position_Argument'Address],
+         System.Null_Address);
    end Set_Point_Position;
 
    Get_Point_Position_Bind : Runtime.Method_Cache;
@@ -86,8 +88,8 @@ package body Godot.Curve3D is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Point_Position_Bind, "Curve3D", "get_point_position", 711720468, Godot.Handle (Self),
-         [Idx_Argument'Address], Result'Address);
+      Runtime.Call (Get_Point_Position_Bind, "Curve3D", "get_point_position", 711720468,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result'Address);
       return Result;
    end Get_Point_Position;
 
@@ -100,8 +102,8 @@ package body Godot.Curve3D is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Tilt_Argument : aliased constant Long_Float := Long_Float (Tilt);
    begin
-      Runtime.Call (Set_Point_Tilt_Bind, "Curve3D", "set_point_tilt", 1602489585, Godot.Handle (Self),
-         [Idx_Argument'Address, Tilt_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Point_Tilt_Bind, "Curve3D", "set_point_tilt", 1602489585,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address, Tilt_Argument'Address], System.Null_Address);
    end Set_Point_Tilt;
 
    Get_Point_Tilt_Bind : Runtime.Method_Cache;
@@ -110,8 +112,8 @@ package body Godot.Curve3D is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Point_Tilt_Bind, "Curve3D", "get_point_tilt", 2339986948, Godot.Handle (Self),
-         [Idx_Argument'Address], Result'Address);
+      Runtime.Call (Get_Point_Tilt_Bind, "Curve3D", "get_point_tilt", 2339986948,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result'Address);
       return Float (Result);
    end Get_Point_Tilt;
 
@@ -124,7 +126,7 @@ package body Godot.Curve3D is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Position_Argument : aliased constant Godot.Vector3 := Position;
    begin
-      Runtime.Call (Set_Point_In_Bind, "Curve3D", "set_point_in", 1530502735, Godot.Handle (Self),
+      Runtime.Call (Set_Point_In_Bind, "Curve3D", "set_point_in", 1530502735, Runtime.Not_Null (Godot.Handle (Self)),
          [Idx_Argument'Address, Position_Argument'Address], System.Null_Address);
    end Set_Point_In;
 
@@ -134,7 +136,7 @@ package body Godot.Curve3D is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Point_In_Bind, "Curve3D", "get_point_in", 711720468, Godot.Handle (Self),
+      Runtime.Call (Get_Point_In_Bind, "Curve3D", "get_point_in", 711720468, Runtime.Not_Null (Godot.Handle (Self)),
          [Idx_Argument'Address], Result'Address);
       return Result;
    end Get_Point_In;
@@ -148,8 +150,9 @@ package body Godot.Curve3D is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Position_Argument : aliased constant Godot.Vector3 := Position;
    begin
-      Runtime.Call (Set_Point_Out_Bind, "Curve3D", "set_point_out", 1530502735, Godot.Handle (Self),
-         [Idx_Argument'Address, Position_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Point_Out_Bind, "Curve3D", "set_point_out", 1530502735,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address, Position_Argument'Address],
+         System.Null_Address);
    end Set_Point_Out;
 
    Get_Point_Out_Bind : Runtime.Method_Cache;
@@ -158,7 +161,7 @@ package body Godot.Curve3D is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Point_Out_Bind, "Curve3D", "get_point_out", 711720468, Godot.Handle (Self),
+      Runtime.Call (Get_Point_Out_Bind, "Curve3D", "get_point_out", 711720468, Runtime.Not_Null (Godot.Handle (Self)),
          [Idx_Argument'Address], Result'Address);
       return Result;
    end Get_Point_Out;
@@ -168,7 +171,7 @@ package body Godot.Curve3D is
    procedure Remove_Point (Self : Godot.Curve3D.Curve3D; Idx : Integer) is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
    begin
-      Runtime.Call (Remove_Point_Bind, "Curve3D", "remove_point", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Remove_Point_Bind, "Curve3D", "remove_point", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Idx_Argument'Address], System.Null_Address);
    end Remove_Point;
 
@@ -176,7 +179,7 @@ package body Godot.Curve3D is
 
    procedure Clear_Points (Self : Godot.Curve3D.Curve3D) is
    begin
-      Runtime.Call (Clear_Points_Bind, "Curve3D", "clear_points", 3218959716, Godot.Handle (Self),
+      Runtime.Call (Clear_Points_Bind, "Curve3D", "clear_points", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear_Points;
 
@@ -190,8 +193,8 @@ package body Godot.Curve3D is
       T_Argument : aliased constant Long_Float := Long_Float (T);
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Sample_Bind, "Curve3D", "sample", 3285246857, Godot.Handle (Self), [Idx_Argument'Address,
-         T_Argument'Address], Result'Address);
+      Runtime.Call (Sample_Bind, "Curve3D", "sample", 3285246857, Runtime.Not_Null (Godot.Handle (Self)),
+         [Idx_Argument'Address, T_Argument'Address], Result'Address);
       return Result;
    end Sample;
 
@@ -201,8 +204,8 @@ package body Godot.Curve3D is
       Fofs_Argument : aliased constant Long_Float := Long_Float (Fofs);
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Samplef_Bind, "Curve3D", "samplef", 2553580215, Godot.Handle (Self), [Fofs_Argument'Address],
-         Result'Address);
+      Runtime.Call (Samplef_Bind, "Curve3D", "samplef", 2553580215, Runtime.Not_Null (Godot.Handle (Self)),
+         [Fofs_Argument'Address], Result'Address);
       return Result;
    end Samplef;
 
@@ -211,7 +214,7 @@ package body Godot.Curve3D is
    procedure Set_Closed (Self : Godot.Curve3D.Curve3D; Closed : Boolean) is
       Closed_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Closed);
    begin
-      Runtime.Call (Set_Closed_Bind, "Curve3D", "set_closed", 2586408642, Godot.Handle (Self),
+      Runtime.Call (Set_Closed_Bind, "Curve3D", "set_closed", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
          [Closed_Argument'Address], System.Null_Address);
    end Set_Closed;
 
@@ -220,8 +223,8 @@ package body Godot.Curve3D is
    function Is_Closed (Self : Godot.Curve3D.Curve3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Closed_Bind, "Curve3D", "is_closed", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Is_Closed_Bind, "Curve3D", "is_closed", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Closed;
 
@@ -230,8 +233,8 @@ package body Godot.Curve3D is
    procedure Set_Bake_Interval (Self : Godot.Curve3D.Curve3D; Distance : Float) is
       Distance_Argument : aliased constant Long_Float := Long_Float (Distance);
    begin
-      Runtime.Call (Set_Bake_Interval_Bind, "Curve3D", "set_bake_interval", 373806689, Godot.Handle (Self),
-         [Distance_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Bake_Interval_Bind, "Curve3D", "set_bake_interval", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Distance_Argument'Address], System.Null_Address);
    end Set_Bake_Interval;
 
    Get_Bake_Interval_Bind : Runtime.Method_Cache;
@@ -239,8 +242,8 @@ package body Godot.Curve3D is
    function Get_Bake_Interval (Self : Godot.Curve3D.Curve3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Bake_Interval_Bind, "Curve3D", "get_bake_interval", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Bake_Interval_Bind, "Curve3D", "get_bake_interval", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Bake_Interval;
 
@@ -249,8 +252,8 @@ package body Godot.Curve3D is
    procedure Set_Up_Vector_Enabled (Self : Godot.Curve3D.Curve3D; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Up_Vector_Enabled_Bind, "Curve3D", "set_up_vector_enabled", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Up_Vector_Enabled_Bind, "Curve3D", "set_up_vector_enabled", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Up_Vector_Enabled;
 
    Is_Up_Vector_Enabled_Bind : Runtime.Method_Cache;
@@ -258,8 +261,8 @@ package body Godot.Curve3D is
    function Is_Up_Vector_Enabled (Self : Godot.Curve3D.Curve3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Up_Vector_Enabled_Bind, "Curve3D", "is_up_vector_enabled", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Up_Vector_Enabled_Bind, "Curve3D", "is_up_vector_enabled", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Up_Vector_Enabled;
 
@@ -268,8 +271,8 @@ package body Godot.Curve3D is
    function Get_Baked_Length (Self : Godot.Curve3D.Curve3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Baked_Length_Bind, "Curve3D", "get_baked_length", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Baked_Length_Bind, "Curve3D", "get_baked_length", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Baked_Length;
 
@@ -283,7 +286,7 @@ package body Godot.Curve3D is
       Cubic_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Cubic);
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Sample_Baked_Bind, "Curve3D", "sample_baked", 1350085894, Godot.Handle (Self),
+      Runtime.Call (Sample_Baked_Bind, "Curve3D", "sample_baked", 1350085894, Runtime.Not_Null (Godot.Handle (Self)),
          [Offset_Argument'Address, Cubic_Argument'Address], Result'Address);
       return Result;
    end Sample_Baked;
@@ -301,8 +304,8 @@ package body Godot.Curve3D is
       Result : aliased Godot.Transform3D;
    begin
       Runtime.Call (Sample_Baked_With_Rotation_Bind, "Curve3D", "sample_baked_with_rotation", 1939359131,
-         Godot.Handle (Self), [Offset_Argument'Address, Cubic_Argument'Address, Apply_Tilt_Argument'Address],
-         Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Offset_Argument'Address, Cubic_Argument'Address,
+         Apply_Tilt_Argument'Address], Result'Address);
       return Result;
    end Sample_Baked_With_Rotation;
 
@@ -316,8 +319,9 @@ package body Godot.Curve3D is
       Apply_Tilt_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Apply_Tilt);
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Sample_Baked_Up_Vector_Bind, "Curve3D", "sample_baked_up_vector", 1362627031, Godot.Handle (Self),
-         [Offset_Argument'Address, Apply_Tilt_Argument'Address], Result'Address);
+      Runtime.Call (Sample_Baked_Up_Vector_Bind, "Curve3D", "sample_baked_up_vector", 1362627031,
+         Runtime.Not_Null (Godot.Handle (Self)), [Offset_Argument'Address, Apply_Tilt_Argument'Address],
+         Result'Address);
       return Result;
    end Sample_Baked_Up_Vector;
 
@@ -326,8 +330,8 @@ package body Godot.Curve3D is
    function Get_Baked_Points (Self : Godot.Curve3D.Curve3D) return Godot.PackedVector3Array is
       Result : aliased Godot.PackedVector3Array;
    begin
-      Runtime.Call (Get_Baked_Points_Bind, "Curve3D", "get_baked_points", 497664490, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Baked_Points_Bind, "Curve3D", "get_baked_points", 497664490,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Baked_Points;
 
@@ -336,8 +340,8 @@ package body Godot.Curve3D is
    function Get_Baked_Tilts (Self : Godot.Curve3D.Curve3D) return Godot.PackedFloat32Array is
       Result : aliased Godot.PackedFloat32Array;
    begin
-      Runtime.Call (Get_Baked_Tilts_Bind, "Curve3D", "get_baked_tilts", 675695659, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Baked_Tilts_Bind, "Curve3D", "get_baked_tilts", 675695659,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Baked_Tilts;
 
@@ -346,8 +350,8 @@ package body Godot.Curve3D is
    function Get_Baked_Up_Vectors (Self : Godot.Curve3D.Curve3D) return Godot.PackedVector3Array is
       Result : aliased Godot.PackedVector3Array;
    begin
-      Runtime.Call (Get_Baked_Up_Vectors_Bind, "Curve3D", "get_baked_up_vectors", 497664490, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Baked_Up_Vectors_Bind, "Curve3D", "get_baked_up_vectors", 497664490,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Baked_Up_Vectors;
 
@@ -357,8 +361,8 @@ package body Godot.Curve3D is
       To_Point_Argument : aliased constant Godot.Vector3 := To_Point;
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Closest_Point_Bind, "Curve3D", "get_closest_point", 192990374, Godot.Handle (Self),
-         [To_Point_Argument'Address], Result'Address);
+      Runtime.Call (Get_Closest_Point_Bind, "Curve3D", "get_closest_point", 192990374,
+         Runtime.Not_Null (Godot.Handle (Self)), [To_Point_Argument'Address], Result'Address);
       return Result;
    end Get_Closest_Point;
 
@@ -368,8 +372,8 @@ package body Godot.Curve3D is
       To_Point_Argument : aliased constant Godot.Vector3 := To_Point;
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Closest_Offset_Bind, "Curve3D", "get_closest_offset", 1109078154, Godot.Handle (Self),
-         [To_Point_Argument'Address], Result'Address);
+      Runtime.Call (Get_Closest_Offset_Bind, "Curve3D", "get_closest_offset", 1109078154,
+         Runtime.Not_Null (Godot.Handle (Self)), [To_Point_Argument'Address], Result'Address);
       return Float (Result);
    end Get_Closest_Offset;
 
@@ -383,7 +387,7 @@ package body Godot.Curve3D is
       Tolerance_Degrees_Argument : aliased constant Long_Float := Long_Float (Tolerance_Degrees);
       Result : aliased Godot.PackedVector3Array;
    begin
-      Runtime.Call (Tessellate_Bind, "Curve3D", "tessellate", 1519759391, Godot.Handle (Self),
+      Runtime.Call (Tessellate_Bind, "Curve3D", "tessellate", 1519759391, Runtime.Not_Null (Godot.Handle (Self)),
          [Max_Stages_Argument'Address, Tolerance_Degrees_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Tessellate;
@@ -398,8 +402,9 @@ package body Godot.Curve3D is
       Tolerance_Length_Argument : aliased constant Long_Float := Long_Float (Tolerance_Length);
       Result : aliased Godot.PackedVector3Array;
    begin
-      Runtime.Call (Tessellate_Even_Length_Bind, "Curve3D", "tessellate_even_length", 133237049, Godot.Handle (Self),
-         [Max_Stages_Argument'Address, Tolerance_Length_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Tessellate_Even_Length_Bind, "Curve3D", "tessellate_even_length", 133237049,
+         Runtime.Not_Null (Godot.Handle (Self)), [Max_Stages_Argument'Address, Tolerance_Length_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Tessellate_Even_Length;
 
@@ -416,6 +421,15 @@ package body Godot.Curve3D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -469,8 +483,167 @@ package body Godot.Curve3D is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -479,7 +652,7 @@ package body Godot.Curve3D is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("Curve3D", Godot.Curve3D.Curve3D'Tag, Make'Access);
+      Runtime.Register_Class ("Curve3D", Godot.Curve3D.Curve3D'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

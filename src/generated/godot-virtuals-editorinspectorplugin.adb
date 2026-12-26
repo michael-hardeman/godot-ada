@@ -26,7 +26,7 @@ package body Godot.Virtuals.EditorInspectorPlugin is
       declare
          Stored : Interfaces.Unsigned_8 with Import, Address => Result;
          Value  : constant Boolean := Callback (Self, Godot.Object.Object'Class (Runtime.Wrap (Object_Value_Value,
-           Godot.Object.Object'Tag, Counted => False, Owned => False)));
+           Godot.Object.Object'Tag, Owned => False)));
       begin
          Stored := Boolean'Pos (Value);
       end;
@@ -41,7 +41,7 @@ package body Godot.Virtuals.EditorInspectorPlugin is
          return;
       end if;
       Callback (Self, Godot.Object.Object'Class (Runtime.Wrap (Object_Value_Value, Godot.Object.Object'Tag,
-        Counted => False, Owned => False)));
+        Owned => False)));
    end Parse_Begin;
 
    procedure Parse_Category (Instance, Arguments, Result : System.Address) is
@@ -53,7 +53,7 @@ package body Godot.Virtuals.EditorInspectorPlugin is
          return;
       end if;
       Callback (Self, Godot.Object.Object'Class (Runtime.Wrap (Object_Value_Value, Godot.Object.Object'Tag,
-        Counted => False, Owned => False)), Godot.GString_At (Registry.Argument (Arguments, 2)));
+        Owned => False)), Godot.GString_At (Registry.Argument (Arguments, 2)));
    end Parse_Category;
 
    procedure Parse_Group (Instance, Arguments, Result : System.Address) is
@@ -65,7 +65,7 @@ package body Godot.Virtuals.EditorInspectorPlugin is
          return;
       end if;
       Callback (Self, Godot.Object.Object'Class (Runtime.Wrap (Object_Value_Value, Godot.Object.Object'Tag,
-        Counted => False, Owned => False)), Godot.GString_At (Registry.Argument (Arguments, 2)));
+        Owned => False)), Godot.GString_At (Registry.Argument (Arguments, 2)));
    end Parse_Group;
 
    procedure Parse_Property (Instance, Arguments, Result : System.Address) is
@@ -83,7 +83,7 @@ package body Godot.Virtuals.EditorInspectorPlugin is
       declare
          Stored : Interfaces.Unsigned_8 with Import, Address => Result;
          Value  : constant Boolean := Callback (Self, Godot.Object.Object'Class (Runtime.Wrap (Object_Value_Value,
-           Godot.Object.Object'Tag, Counted => False, Owned => False)), Godot.Variant_Type'Enum_Val (Type_Value_Value),
+           Godot.Object.Object'Tag, Owned => False)), Godot.Variant_Type'Enum_Val (Type_Value_Value),
            Godot.GString_At (Registry.Argument (Arguments, 3)),
            Godot.Global_Scope.PropertyHint'Enum_Val (Hint_Type_Value), Godot.GString_At (Registry.Argument (Arguments,
            5)), Godot.Global_Scope.PropertyUsageFlags (Runtime.To_Unsigned_64 (Usage_Flags_Value)), Wide_Value /= 0);
@@ -101,7 +101,7 @@ package body Godot.Virtuals.EditorInspectorPlugin is
          return;
       end if;
       Callback (Self, Godot.Object.Object'Class (Runtime.Wrap (Object_Value_Value, Godot.Object.Object'Tag,
-        Counted => False, Owned => False)));
+        Owned => False)));
    end Parse_End;
 
 end Godot.Virtuals.EditorInspectorPlugin;

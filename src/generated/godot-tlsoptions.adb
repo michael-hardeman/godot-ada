@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.CryptoKey;
 with Godot.Runtime;
 with Godot.X509Certificate;
@@ -29,14 +30,22 @@ package body Godot.TLSOptions is
 
    function Client
      (Trusted_Chain        : Godot.X509Certificate.X509Certificate'Class;
-      Common_Name_Override : Godot.GString := +"") return Godot.TLSOptions.TLSOptions'Class is
+      Common_Name_Override : Godot.GString := "") return Godot.TLSOptions.TLSOptions'Class is
       Trusted_Chain_Argument : aliased constant System.Address := Godot.Handle (Trusted_Chain);
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Client_Bind, "TLSOptions", "client", 3565000357, System.Null_Address,
          [Trusted_Chain_Argument'Address, Common_Name_Override.Value.Native'Address], Result'Address);
-      return Godot.TLSOptions.TLSOptions'Class (Runtime.Wrap (Result, Godot.TLSOptions.TLSOptions'Tag,
-         Counted => True, Owned => True));
+      return Godot.TLSOptions.TLSOptions'Class (Runtime.Wrap (Result, Godot.TLSOptions.TLSOptions'Tag, Owned => True));
+   end Client;
+
+   function Client (Common_Name_Override : Godot.GString := "") return Godot.TLSOptions.TLSOptions'Class is
+      Trusted_Chain_Argument : aliased constant System.Address := System.Null_Address;
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Client_Bind, "TLSOptions", "client", 3565000357, System.Null_Address,
+         [Trusted_Chain_Argument'Address, Common_Name_Override.Value.Native'Address], Result'Address);
+      return Godot.TLSOptions.TLSOptions'Class (Runtime.Wrap (Result, Godot.TLSOptions.TLSOptions'Tag, Owned => True));
    end Client;
 
    Client_Unsafe_Bind : Runtime.Method_Cache;
@@ -48,8 +57,16 @@ package body Godot.TLSOptions is
    begin
       Runtime.Call (Client_Unsafe_Bind, "TLSOptions", "client_unsafe", 2090251749, System.Null_Address,
          [Trusted_Chain_Argument'Address], Result'Address);
-      return Godot.TLSOptions.TLSOptions'Class (Runtime.Wrap (Result, Godot.TLSOptions.TLSOptions'Tag,
-         Counted => True, Owned => True));
+      return Godot.TLSOptions.TLSOptions'Class (Runtime.Wrap (Result, Godot.TLSOptions.TLSOptions'Tag, Owned => True));
+   end Client_Unsafe;
+
+   function Client_Unsafe return Godot.TLSOptions.TLSOptions'Class is
+      Trusted_Chain_Argument : aliased constant System.Address := System.Null_Address;
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Client_Unsafe_Bind, "TLSOptions", "client_unsafe", 2090251749, System.Null_Address,
+         [Trusted_Chain_Argument'Address], Result'Address);
+      return Godot.TLSOptions.TLSOptions'Class (Runtime.Wrap (Result, Godot.TLSOptions.TLSOptions'Tag, Owned => True));
    end Client_Unsafe;
 
    Server_Bind : Runtime.Method_Cache;
@@ -63,8 +80,7 @@ package body Godot.TLSOptions is
    begin
       Runtime.Call (Server_Bind, "TLSOptions", "server", 36969539, System.Null_Address, [Key_Argument'Address,
          Certificate_Argument'Address], Result'Address);
-      return Godot.TLSOptions.TLSOptions'Class (Runtime.Wrap (Result, Godot.TLSOptions.TLSOptions'Tag,
-         Counted => True, Owned => True));
+      return Godot.TLSOptions.TLSOptions'Class (Runtime.Wrap (Result, Godot.TLSOptions.TLSOptions'Tag, Owned => True));
    end Server;
 
    Is_Server_Bind : Runtime.Method_Cache;
@@ -72,8 +88,8 @@ package body Godot.TLSOptions is
    function Is_Server (Self : Godot.TLSOptions.TLSOptions) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Server_Bind, "TLSOptions", "is_server", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Is_Server_Bind, "TLSOptions", "is_server", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Server;
 
@@ -82,8 +98,8 @@ package body Godot.TLSOptions is
    function Is_Unsafe_Client (Self : Godot.TLSOptions.TLSOptions) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Unsafe_Client_Bind, "TLSOptions", "is_unsafe_client", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Unsafe_Client_Bind, "TLSOptions", "is_unsafe_client", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Unsafe_Client;
 
@@ -93,7 +109,7 @@ package body Godot.TLSOptions is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Get_Common_Name_Override_Bind, "TLSOptions", "get_common_name_override", 201670096,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Common_Name_Override;
 
@@ -103,10 +119,10 @@ package body Godot.TLSOptions is
      (Self : Godot.TLSOptions.TLSOptions) return Godot.X509Certificate.X509Certificate'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Trusted_Ca_Chain_Bind, "TLSOptions", "get_trusted_ca_chain", 1120709175, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Trusted_Ca_Chain_Bind, "TLSOptions", "get_trusted_ca_chain", 1120709175,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.X509Certificate.X509Certificate'Class (Runtime.Wrap (Result,
-         Godot.X509Certificate.X509Certificate'Tag, Counted => True, Owned => True));
+         Godot.X509Certificate.X509Certificate'Tag, Owned => True));
    end Get_Trusted_Ca_Chain;
 
    Get_Private_Key_Bind : Runtime.Method_Cache;
@@ -114,10 +130,9 @@ package body Godot.TLSOptions is
    function Get_Private_Key (Self : Godot.TLSOptions.TLSOptions) return Godot.CryptoKey.CryptoKey'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Private_Key_Bind, "TLSOptions", "get_private_key", 2119971811, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.CryptoKey.CryptoKey'Class (Runtime.Wrap (Result, Godot.CryptoKey.CryptoKey'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Private_Key_Bind, "TLSOptions", "get_private_key", 2119971811,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.CryptoKey.CryptoKey'Class (Runtime.Wrap (Result, Godot.CryptoKey.CryptoKey'Tag, Owned => True));
    end Get_Private_Key;
 
    Get_Own_Certificate_Bind : Runtime.Method_Cache;
@@ -126,10 +141,10 @@ package body Godot.TLSOptions is
      (Self : Godot.TLSOptions.TLSOptions) return Godot.X509Certificate.X509Certificate'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Own_Certificate_Bind, "TLSOptions", "get_own_certificate", 1120709175, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Own_Certificate_Bind, "TLSOptions", "get_own_certificate", 1120709175,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.X509Certificate.X509Certificate'Class (Runtime.Wrap (Result,
-         Godot.X509Certificate.X509Certificate'Tag, Counted => True, Owned => True));
+         Godot.X509Certificate.X509Certificate'Tag, Owned => True));
    end Get_Own_Certificate;
 
    package body Extension is
@@ -146,6 +161,15 @@ package body Godot.TLSOptions is
          return Conversions.To_Address (Instance);
       end New_Instance;
 
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
+
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
       begin
@@ -158,8 +182,167 @@ package body Godot.TLSOptions is
       begin
          Class := Registry.New_Class (Name, "TLSOptions", New_Instance'Unrestricted_Access,
            Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -168,7 +351,7 @@ package body Godot.TLSOptions is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("TLSOptions", Godot.TLSOptions.TLSOptions'Tag, Make'Access);
+      Runtime.Register_Class ("TLSOptions", Godot.TLSOptions.TLSOptions'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.LabelSettings;
 with Godot.Runtime;
@@ -32,7 +33,7 @@ package body Godot.Label is
 
    function Create return Label'Class is
    begin
-      return Label'Class (Runtime.Construct_Object ("Label", Label'Tag, Counted => False));
+      return Label'Class (Runtime.Construct_Object ("Label", Label'Tag));
    end Create;
 
    Set_Horizontal_Alignment_Bind : Runtime.Method_Cache;
@@ -42,7 +43,7 @@ package body Godot.Label is
         Godot.Global_Scope.HorizontalAlignment'Enum_Rep (Alignment);
    begin
       Runtime.Call (Set_Horizontal_Alignment_Bind, "Label", "set_horizontal_alignment", 2312603777,
-         Godot.Handle (Self), [Alignment_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Alignment_Argument'Address], System.Null_Address);
    end Set_Horizontal_Alignment;
 
    Get_Horizontal_Alignment_Bind : Runtime.Method_Cache;
@@ -51,7 +52,7 @@ package body Godot.Label is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Horizontal_Alignment_Bind, "Label", "get_horizontal_alignment", 341400642,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Global_Scope.HorizontalAlignment'Enum_Val (Result);
    end Get_Horizontal_Alignment;
 
@@ -61,8 +62,8 @@ package body Godot.Label is
       Alignment_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.Global_Scope.VerticalAlignment'Enum_Rep (Alignment);
    begin
-      Runtime.Call (Set_Vertical_Alignment_Bind, "Label", "set_vertical_alignment", 1796458609, Godot.Handle (Self),
-         [Alignment_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Vertical_Alignment_Bind, "Label", "set_vertical_alignment", 1796458609,
+         Runtime.Not_Null (Godot.Handle (Self)), [Alignment_Argument'Address], System.Null_Address);
    end Set_Vertical_Alignment;
 
    Get_Vertical_Alignment_Bind : Runtime.Method_Cache;
@@ -70,8 +71,8 @@ package body Godot.Label is
    function Get_Vertical_Alignment (Self : Godot.Label.Label) return Godot.Global_Scope.VerticalAlignment is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Vertical_Alignment_Bind, "Label", "get_vertical_alignment", 3274884059, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Vertical_Alignment_Bind, "Label", "get_vertical_alignment", 3274884059,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Global_Scope.VerticalAlignment'Enum_Val (Result);
    end Get_Vertical_Alignment;
 
@@ -79,8 +80,8 @@ package body Godot.Label is
 
    procedure Set_Text (Self : Godot.Label.Label; Text : Godot.GString) is
    begin
-      Runtime.Call (Set_Text_Bind, "Label", "set_text", 83702148, Godot.Handle (Self), [Text.Value.Native'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Text_Bind, "Label", "set_text", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
+         [Text.Value.Native'Address], System.Null_Address);
    end Set_Text;
 
    Get_Text_Bind : Runtime.Method_Cache;
@@ -88,8 +89,8 @@ package body Godot.Label is
    function Get_Text (Self : Godot.Label.Label) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Text_Bind, "Label", "get_text", 201670096, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Text_Bind, "Label", "get_text", 201670096, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Text;
 
@@ -98,8 +99,8 @@ package body Godot.Label is
    procedure Set_Label_Settings (Self : Godot.Label.Label; Settings : Godot.LabelSettings.LabelSettings'Class) is
       Settings_Argument : aliased constant System.Address := Godot.Handle (Settings);
    begin
-      Runtime.Call (Set_Label_Settings_Bind, "Label", "set_label_settings", 1030653839, Godot.Handle (Self),
-         [Settings_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Label_Settings_Bind, "Label", "set_label_settings", 1030653839,
+         Runtime.Not_Null (Godot.Handle (Self)), [Settings_Argument'Address], System.Null_Address);
    end Set_Label_Settings;
 
    Get_Label_Settings_Bind : Runtime.Method_Cache;
@@ -107,10 +108,10 @@ package body Godot.Label is
    function Get_Label_Settings (Self : Godot.Label.Label) return Godot.LabelSettings.LabelSettings'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Label_Settings_Bind, "Label", "get_label_settings", 826676056, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Label_Settings_Bind, "Label", "get_label_settings", 826676056,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.LabelSettings.LabelSettings'Class (Runtime.Wrap (Result, Godot.LabelSettings.LabelSettings'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end Get_Label_Settings;
 
    Set_Text_Direction_Bind : Runtime.Method_Cache;
@@ -118,8 +119,8 @@ package body Godot.Label is
    procedure Set_Text_Direction (Self : Godot.Label.Label; Direction : Godot.Control.TextDirection) is
       Direction_Argument : aliased constant Interfaces.Integer_64 := Godot.Control.TextDirection'Enum_Rep (Direction);
    begin
-      Runtime.Call (Set_Text_Direction_Bind, "Label", "set_text_direction", 119160795, Godot.Handle (Self),
-         [Direction_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Text_Direction_Bind, "Label", "set_text_direction", 119160795,
+         Runtime.Not_Null (Godot.Handle (Self)), [Direction_Argument'Address], System.Null_Address);
    end Set_Text_Direction;
 
    Get_Text_Direction_Bind : Runtime.Method_Cache;
@@ -127,8 +128,8 @@ package body Godot.Label is
    function Get_Text_Direction (Self : Godot.Label.Label) return Godot.Control.TextDirection is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Text_Direction_Bind, "Label", "get_text_direction", 797257663, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Text_Direction_Bind, "Label", "get_text_direction", 797257663,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Control.TextDirection'Enum_Val (Result);
    end Get_Text_Direction;
 
@@ -136,7 +137,7 @@ package body Godot.Label is
 
    procedure Set_Language (Self : Godot.Label.Label; Language : Godot.GString) is
    begin
-      Runtime.Call (Set_Language_Bind, "Label", "set_language", 83702148, Godot.Handle (Self),
+      Runtime.Call (Set_Language_Bind, "Label", "set_language", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
          [Language.Value.Native'Address], System.Null_Address);
    end Set_Language;
 
@@ -145,8 +146,8 @@ package body Godot.Label is
    function Get_Language (Self : Godot.Label.Label) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Language_Bind, "Label", "get_language", 201670096, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Language_Bind, "Label", "get_language", 201670096, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Language;
 
@@ -154,8 +155,8 @@ package body Godot.Label is
 
    procedure Set_Paragraph_Separator (Self : Godot.Label.Label; Paragraph_Separator : Godot.GString) is
    begin
-      Runtime.Call (Set_Paragraph_Separator_Bind, "Label", "set_paragraph_separator", 83702148, Godot.Handle (Self),
-         [Paragraph_Separator.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Paragraph_Separator_Bind, "Label", "set_paragraph_separator", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Paragraph_Separator.Value.Native'Address], System.Null_Address);
    end Set_Paragraph_Separator;
 
    Get_Paragraph_Separator_Bind : Runtime.Method_Cache;
@@ -163,8 +164,8 @@ package body Godot.Label is
    function Get_Paragraph_Separator (Self : Godot.Label.Label) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Paragraph_Separator_Bind, "Label", "get_paragraph_separator", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Paragraph_Separator_Bind, "Label", "get_paragraph_separator", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Paragraph_Separator;
 
@@ -174,8 +175,8 @@ package body Godot.Label is
       Autowrap_Mode_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.TextServer.AutowrapMode'Enum_Rep (Autowrap_Mode);
    begin
-      Runtime.Call (Set_Autowrap_Mode_Bind, "Label", "set_autowrap_mode", 3289138044, Godot.Handle (Self),
-         [Autowrap_Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Autowrap_Mode_Bind, "Label", "set_autowrap_mode", 3289138044,
+         Runtime.Not_Null (Godot.Handle (Self)), [Autowrap_Mode_Argument'Address], System.Null_Address);
    end Set_Autowrap_Mode;
 
    Get_Autowrap_Mode_Bind : Runtime.Method_Cache;
@@ -183,8 +184,8 @@ package body Godot.Label is
    function Get_Autowrap_Mode (Self : Godot.Label.Label) return Godot.TextServer.AutowrapMode is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Autowrap_Mode_Bind, "Label", "get_autowrap_mode", 1549071663, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Autowrap_Mode_Bind, "Label", "get_autowrap_mode", 1549071663,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.AutowrapMode'Enum_Val (Result);
    end Get_Autowrap_Mode;
 
@@ -194,8 +195,8 @@ package body Godot.Label is
       Autowrap_Trim_Flags_Argument : aliased constant Interfaces.Integer_64 :=
         Runtime.To_Integer_64 (Interfaces.Unsigned_64 (Autowrap_Trim_Flags));
    begin
-      Runtime.Call (Set_Autowrap_Trim_Flags_Bind, "Label", "set_autowrap_trim_flags", 2809697122, Godot.Handle (Self),
-         [Autowrap_Trim_Flags_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Autowrap_Trim_Flags_Bind, "Label", "set_autowrap_trim_flags", 2809697122,
+         Runtime.Not_Null (Godot.Handle (Self)), [Autowrap_Trim_Flags_Argument'Address], System.Null_Address);
    end Set_Autowrap_Trim_Flags;
 
    Get_Autowrap_Trim_Flags_Bind : Runtime.Method_Cache;
@@ -203,8 +204,8 @@ package body Godot.Label is
    function Get_Autowrap_Trim_Flags (Self : Godot.Label.Label) return Godot.TextServer.LineBreakFlag is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Autowrap_Trim_Flags_Bind, "Label", "get_autowrap_trim_flags", 2340632602, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Autowrap_Trim_Flags_Bind, "Label", "get_autowrap_trim_flags", 2340632602,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.LineBreakFlag (Runtime.To_Unsigned_64 (Result));
    end Get_Autowrap_Trim_Flags;
 
@@ -216,8 +217,8 @@ package body Godot.Label is
       Justification_Flags_Argument : aliased constant Interfaces.Integer_64 :=
         Runtime.To_Integer_64 (Interfaces.Unsigned_64 (Justification_Flags));
    begin
-      Runtime.Call (Set_Justification_Flags_Bind, "Label", "set_justification_flags", 2877345813, Godot.Handle (Self),
-         [Justification_Flags_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Justification_Flags_Bind, "Label", "set_justification_flags", 2877345813,
+         Runtime.Not_Null (Godot.Handle (Self)), [Justification_Flags_Argument'Address], System.Null_Address);
    end Set_Justification_Flags;
 
    Get_Justification_Flags_Bind : Runtime.Method_Cache;
@@ -225,8 +226,8 @@ package body Godot.Label is
    function Get_Justification_Flags (Self : Godot.Label.Label) return Godot.TextServer.JustificationFlag is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Justification_Flags_Bind, "Label", "get_justification_flags", 1583363614, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Justification_Flags_Bind, "Label", "get_justification_flags", 1583363614,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.JustificationFlag (Runtime.To_Unsigned_64 (Result));
    end Get_Justification_Flags;
 
@@ -235,7 +236,7 @@ package body Godot.Label is
    procedure Set_Clip_Text (Self : Godot.Label.Label; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Clip_Text_Bind, "Label", "set_clip_text", 2586408642, Godot.Handle (Self),
+      Runtime.Call (Set_Clip_Text_Bind, "Label", "set_clip_text", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
          [Enable_Argument'Address], System.Null_Address);
    end Set_Clip_Text;
 
@@ -244,8 +245,8 @@ package body Godot.Label is
    function Is_Clipping_Text (Self : Godot.Label.Label) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Clipping_Text_Bind, "Label", "is_clipping_text", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Clipping_Text_Bind, "Label", "is_clipping_text", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Clipping_Text;
 
@@ -253,7 +254,7 @@ package body Godot.Label is
 
    procedure Set_Tab_Stops (Self : Godot.Label.Label; Tab_Stops : Godot.PackedFloat32Array) is
    begin
-      Runtime.Call (Set_Tab_Stops_Bind, "Label", "set_tab_stops", 2899603908, Godot.Handle (Self),
+      Runtime.Call (Set_Tab_Stops_Bind, "Label", "set_tab_stops", 2899603908, Runtime.Not_Null (Godot.Handle (Self)),
          [Tab_Stops.Value.Native'Address], System.Null_Address);
    end Set_Tab_Stops;
 
@@ -262,7 +263,7 @@ package body Godot.Label is
    function Get_Tab_Stops (Self : Godot.Label.Label) return Godot.PackedFloat32Array is
       Result : aliased Godot.PackedFloat32Array;
    begin
-      Runtime.Call (Get_Tab_Stops_Bind, "Label", "get_tab_stops", 675695659, Godot.Handle (Self),
+      Runtime.Call (Get_Tab_Stops_Bind, "Label", "get_tab_stops", 675695659, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Tab_Stops;
@@ -276,7 +277,7 @@ package body Godot.Label is
         Godot.TextServer.OverrunBehavior'Enum_Rep (Overrun_Behavior);
    begin
       Runtime.Call (Set_Text_Overrun_Behavior_Bind, "Label", "set_text_overrun_behavior", 1008890932,
-         Godot.Handle (Self), [Overrun_Behavior_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Overrun_Behavior_Argument'Address], System.Null_Address);
    end Set_Text_Overrun_Behavior;
 
    Get_Text_Overrun_Behavior_Bind : Runtime.Method_Cache;
@@ -285,7 +286,7 @@ package body Godot.Label is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Text_Overrun_Behavior_Bind, "Label", "get_text_overrun_behavior", 3779142101,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.OverrunBehavior'Enum_Val (Result);
    end Get_Text_Overrun_Behavior;
 
@@ -293,8 +294,8 @@ package body Godot.Label is
 
    procedure Set_Ellipsis_Char (Self : Godot.Label.Label; Char : Godot.GString) is
    begin
-      Runtime.Call (Set_Ellipsis_Char_Bind, "Label", "set_ellipsis_char", 83702148, Godot.Handle (Self),
-         [Char.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Ellipsis_Char_Bind, "Label", "set_ellipsis_char", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Char.Value.Native'Address], System.Null_Address);
    end Set_Ellipsis_Char;
 
    Get_Ellipsis_Char_Bind : Runtime.Method_Cache;
@@ -302,8 +303,8 @@ package body Godot.Label is
    function Get_Ellipsis_Char (Self : Godot.Label.Label) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Ellipsis_Char_Bind, "Label", "get_ellipsis_char", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Ellipsis_Char_Bind, "Label", "get_ellipsis_char", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Ellipsis_Char;
 
@@ -312,7 +313,7 @@ package body Godot.Label is
    procedure Set_Uppercase (Self : Godot.Label.Label; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Uppercase_Bind, "Label", "set_uppercase", 2586408642, Godot.Handle (Self),
+      Runtime.Call (Set_Uppercase_Bind, "Label", "set_uppercase", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
          [Enable_Argument'Address], System.Null_Address);
    end Set_Uppercase;
 
@@ -321,8 +322,8 @@ package body Godot.Label is
    function Is_Uppercase (Self : Godot.Label.Label) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Uppercase_Bind, "Label", "is_uppercase", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Is_Uppercase_Bind, "Label", "is_uppercase", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Uppercase;
 
@@ -332,8 +333,8 @@ package body Godot.Label is
       Line_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Line);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Line_Height_Bind, "Label", "get_line_height", 181039630, Godot.Handle (Self),
-         [Line_Argument'Address], Result'Address);
+      Runtime.Call (Get_Line_Height_Bind, "Label", "get_line_height", 181039630,
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Line_Height;
 
@@ -342,8 +343,8 @@ package body Godot.Label is
    function Get_Line_Count (Self : Godot.Label.Label) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Line_Count_Bind, "Label", "get_line_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Line_Count_Bind, "Label", "get_line_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Line_Count;
 
@@ -352,8 +353,8 @@ package body Godot.Label is
    function Get_Visible_Line_Count (Self : Godot.Label.Label) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Visible_Line_Count_Bind, "Label", "get_visible_line_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Visible_Line_Count_Bind, "Label", "get_visible_line_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Visible_Line_Count;
 
@@ -363,7 +364,7 @@ package body Godot.Label is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Total_Character_Count_Bind, "Label", "get_total_character_count", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Total_Character_Count;
 
@@ -372,8 +373,8 @@ package body Godot.Label is
    procedure Set_Visible_Characters (Self : Godot.Label.Label; Amount : Integer) is
       Amount_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Amount);
    begin
-      Runtime.Call (Set_Visible_Characters_Bind, "Label", "set_visible_characters", 1286410249, Godot.Handle (Self),
-         [Amount_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Visible_Characters_Bind, "Label", "set_visible_characters", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Amount_Argument'Address], System.Null_Address);
    end Set_Visible_Characters;
 
    Get_Visible_Characters_Bind : Runtime.Method_Cache;
@@ -381,8 +382,8 @@ package body Godot.Label is
    function Get_Visible_Characters (Self : Godot.Label.Label) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Visible_Characters_Bind, "Label", "get_visible_characters", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Visible_Characters_Bind, "Label", "get_visible_characters", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Visible_Characters;
 
@@ -393,7 +394,7 @@ package body Godot.Label is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Visible_Characters_Behavior_Bind, "Label", "get_visible_characters_behavior", 258789322,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.VisibleCharactersBehavior'Enum_Val (Result);
    end Get_Visible_Characters_Behavior;
 
@@ -406,7 +407,7 @@ package body Godot.Label is
         Godot.TextServer.VisibleCharactersBehavior'Enum_Rep (Behavior);
    begin
       Runtime.Call (Set_Visible_Characters_Behavior_Bind, "Label", "set_visible_characters_behavior", 3383839701,
-         Godot.Handle (Self), [Behavior_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Behavior_Argument'Address], System.Null_Address);
    end Set_Visible_Characters_Behavior;
 
    Set_Visible_Ratio_Bind : Runtime.Method_Cache;
@@ -414,8 +415,8 @@ package body Godot.Label is
    procedure Set_Visible_Ratio (Self : Godot.Label.Label; Ratio : Float) is
       Ratio_Argument : aliased constant Long_Float := Long_Float (Ratio);
    begin
-      Runtime.Call (Set_Visible_Ratio_Bind, "Label", "set_visible_ratio", 373806689, Godot.Handle (Self),
-         [Ratio_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Visible_Ratio_Bind, "Label", "set_visible_ratio", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Ratio_Argument'Address], System.Null_Address);
    end Set_Visible_Ratio;
 
    Get_Visible_Ratio_Bind : Runtime.Method_Cache;
@@ -423,8 +424,8 @@ package body Godot.Label is
    function Get_Visible_Ratio (Self : Godot.Label.Label) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Visible_Ratio_Bind, "Label", "get_visible_ratio", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Visible_Ratio_Bind, "Label", "get_visible_ratio", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Visible_Ratio;
 
@@ -433,8 +434,8 @@ package body Godot.Label is
    procedure Set_Lines_Skipped (Self : Godot.Label.Label; Lines_Skipped : Integer) is
       Lines_Skipped_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Lines_Skipped);
    begin
-      Runtime.Call (Set_Lines_Skipped_Bind, "Label", "set_lines_skipped", 1286410249, Godot.Handle (Self),
-         [Lines_Skipped_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Lines_Skipped_Bind, "Label", "set_lines_skipped", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Lines_Skipped_Argument'Address], System.Null_Address);
    end Set_Lines_Skipped;
 
    Get_Lines_Skipped_Bind : Runtime.Method_Cache;
@@ -442,8 +443,8 @@ package body Godot.Label is
    function Get_Lines_Skipped (Self : Godot.Label.Label) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Lines_Skipped_Bind, "Label", "get_lines_skipped", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Lines_Skipped_Bind, "Label", "get_lines_skipped", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Lines_Skipped;
 
@@ -452,8 +453,8 @@ package body Godot.Label is
    procedure Set_Max_Lines_Visible (Self : Godot.Label.Label; Lines_Visible : Integer) is
       Lines_Visible_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Lines_Visible);
    begin
-      Runtime.Call (Set_Max_Lines_Visible_Bind, "Label", "set_max_lines_visible", 1286410249, Godot.Handle (Self),
-         [Lines_Visible_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Max_Lines_Visible_Bind, "Label", "set_max_lines_visible", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Lines_Visible_Argument'Address], System.Null_Address);
    end Set_Max_Lines_Visible;
 
    Get_Max_Lines_Visible_Bind : Runtime.Method_Cache;
@@ -461,8 +462,8 @@ package body Godot.Label is
    function Get_Max_Lines_Visible (Self : Godot.Label.Label) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Max_Lines_Visible_Bind, "Label", "get_max_lines_visible", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Max_Lines_Visible_Bind, "Label", "get_max_lines_visible", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Max_Lines_Visible;
 
@@ -475,7 +476,7 @@ package body Godot.Label is
         Godot.TextServer.StructuredTextParser'Enum_Rep (Parser);
    begin
       Runtime.Call (Set_Structured_Text_Bidi_Override_Bind, "Label", "set_structured_text_bidi_override", 55961453,
-         Godot.Handle (Self), [Parser_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Parser_Argument'Address], System.Null_Address);
    end Set_Structured_Text_Bidi_Override;
 
    Get_Structured_Text_Bidi_Override_Bind : Runtime.Method_Cache;
@@ -484,7 +485,7 @@ package body Godot.Label is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Structured_Text_Bidi_Override_Bind, "Label", "get_structured_text_bidi_override", 3385126229,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.StructuredTextParser'Enum_Val (Result);
    end Get_Structured_Text_Bidi_Override;
 
@@ -493,8 +494,8 @@ package body Godot.Label is
    procedure Set_Structured_Text_Bidi_Override_Options (Self : Godot.Label.Label; Args : Godot.GArray) is
    begin
       Runtime.Call (Set_Structured_Text_Bidi_Override_Options_Bind, "Label",
-         "set_structured_text_bidi_override_options", 381264803, Godot.Handle (Self), [Args.Value.Native'Address],
-         System.Null_Address);
+         "set_structured_text_bidi_override_options", 381264803, Runtime.Not_Null (Godot.Handle (Self)),
+         [Args.Value.Native'Address], System.Null_Address);
    end Set_Structured_Text_Bidi_Override_Options;
 
    Get_Structured_Text_Bidi_Override_Options_Bind : Runtime.Method_Cache;
@@ -503,8 +504,8 @@ package body Godot.Label is
       Result : aliased Godot.GArray;
    begin
       Runtime.Call (Get_Structured_Text_Bidi_Override_Options_Bind, "Label",
-         "get_structured_text_bidi_override_options", 3995934104, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+         "get_structured_text_bidi_override_options", 3995934104, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Structured_Text_Bidi_Override_Options;
 
@@ -513,8 +514,8 @@ package body Godot.Label is
    procedure Set_Resize_Font_To_Fit (Self : Godot.Label.Label; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Resize_Font_To_Fit_Bind, "Label", "set_resize_font_to_fit", 2586408642, Godot.Handle (Self),
-         [Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Resize_Font_To_Fit_Bind, "Label", "set_resize_font_to_fit", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Resize_Font_To_Fit;
 
    Is_Resize_Font_To_Fit_Enabled_Bind : Runtime.Method_Cache;
@@ -523,7 +524,7 @@ package body Godot.Label is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Resize_Font_To_Fit_Enabled_Bind, "Label", "is_resize_font_to_fit_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Resize_Font_To_Fit_Enabled;
 
@@ -532,8 +533,8 @@ package body Godot.Label is
    procedure Set_Minimum_Font_Size (Self : Godot.Label.Label; Size : Integer) is
       Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Size);
    begin
-      Runtime.Call (Set_Minimum_Font_Size_Bind, "Label", "set_minimum_font_size", 1286410249, Godot.Handle (Self),
-         [Size_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Minimum_Font_Size_Bind, "Label", "set_minimum_font_size", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Size_Argument'Address], System.Null_Address);
    end Set_Minimum_Font_Size;
 
    Get_Minimum_Font_Size_Bind : Runtime.Method_Cache;
@@ -541,8 +542,8 @@ package body Godot.Label is
    function Get_Minimum_Font_Size (Self : Godot.Label.Label) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Minimum_Font_Size_Bind, "Label", "get_minimum_font_size", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Minimum_Font_Size_Bind, "Label", "get_minimum_font_size", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Minimum_Font_Size;
 
@@ -551,8 +552,8 @@ package body Godot.Label is
    procedure Set_Maximum_Font_Size (Self : Godot.Label.Label; Size : Integer) is
       Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Size);
    begin
-      Runtime.Call (Set_Maximum_Font_Size_Bind, "Label", "set_maximum_font_size", 1286410249, Godot.Handle (Self),
-         [Size_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Maximum_Font_Size_Bind, "Label", "set_maximum_font_size", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Size_Argument'Address], System.Null_Address);
    end Set_Maximum_Font_Size;
 
    Get_Maximum_Font_Size_Bind : Runtime.Method_Cache;
@@ -560,8 +561,8 @@ package body Godot.Label is
    function Get_Maximum_Font_Size (Self : Godot.Label.Label) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Maximum_Font_Size_Bind, "Label", "get_maximum_font_size", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Maximum_Font_Size_Bind, "Label", "get_maximum_font_size", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Maximum_Font_Size;
 
@@ -570,8 +571,8 @@ package body Godot.Label is
    function Get_Rendered_Font_Size (Self : Godot.Label.Label) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Rendered_Font_Size_Bind, "Label", "get_rendered_font_size", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Rendered_Font_Size_Bind, "Label", "get_rendered_font_size", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Rendered_Font_Size;
 
@@ -581,8 +582,8 @@ package body Godot.Label is
       Pos_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Pos);
       Result : aliased Godot.Rect2;
    begin
-      Runtime.Call (Get_Character_Bounds_Bind, "Label", "get_character_bounds", 3327874267, Godot.Handle (Self),
-         [Pos_Argument'Address], Result'Address);
+      Runtime.Call (Get_Character_Bounds_Bind, "Label", "get_character_bounds", 3327874267,
+         Runtime.Not_Null (Godot.Handle (Self)), [Pos_Argument'Address], Result'Address);
       return Result;
    end Get_Character_Bounds;
 
@@ -599,6 +600,15 @@ package body Godot.Label is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -898,8 +908,167 @@ package body Godot.Label is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -908,7 +1077,7 @@ package body Godot.Label is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("Label", Godot.Label.Label'Tag, Make'Access);
+      Runtime.Register_Class ("Label", Godot.Label.Label'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

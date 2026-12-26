@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Resource;
 with Godot.Runtime;
@@ -33,16 +34,15 @@ package body Godot.EditorResourcePicker is
 
    function Create return EditorResourcePicker'Class is
    begin
-      return EditorResourcePicker'Class (Runtime.Construct_Object ("EditorResourcePicker", EditorResourcePicker'Tag,
-        Counted => False));
+      return EditorResourcePicker'Class (Runtime.Construct_Object ("EditorResourcePicker", EditorResourcePicker'Tag));
    end Create;
 
    Set_Base_Type_Bind : Runtime.Method_Cache;
 
    procedure Set_Base_Type (Self : Godot.EditorResourcePicker.EditorResourcePicker; Base_Type : Godot.GString) is
    begin
-      Runtime.Call (Set_Base_Type_Bind, "EditorResourcePicker", "set_base_type", 83702148, Godot.Handle (Self),
-         [Base_Type.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Base_Type_Bind, "EditorResourcePicker", "set_base_type", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Base_Type.Value.Native'Address], System.Null_Address);
    end Set_Base_Type;
 
    Get_Base_Type_Bind : Runtime.Method_Cache;
@@ -50,8 +50,8 @@ package body Godot.EditorResourcePicker is
    function Get_Base_Type (Self : Godot.EditorResourcePicker.EditorResourcePicker) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Base_Type_Bind, "EditorResourcePicker", "get_base_type", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Base_Type_Bind, "EditorResourcePicker", "get_base_type", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Base_Type;
 
@@ -61,7 +61,7 @@ package body Godot.EditorResourcePicker is
       Result : aliased Godot.PackedStringArray;
    begin
       Runtime.Call (Get_Allowed_Types_Bind, "EditorResourcePicker", "get_allowed_types", 1139954409,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Allowed_Types;
 
@@ -73,7 +73,7 @@ package body Godot.EditorResourcePicker is
       Resource_Value_Argument : aliased constant System.Address := Godot.Handle (Resource_Value);
    begin
       Runtime.Call (Set_Edited_Resource_Bind, "EditorResourcePicker", "set_edited_resource", 968641751,
-         Godot.Handle (Self), [Resource_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Resource_Value_Argument'Address], System.Null_Address);
    end Set_Edited_Resource;
 
    Get_Edited_Resource_Bind : Runtime.Method_Cache;
@@ -83,9 +83,8 @@ package body Godot.EditorResourcePicker is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Edited_Resource_Bind, "EditorResourcePicker", "get_edited_resource", 2674603643,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Resource.Resource'Class (Runtime.Wrap (Result, Godot.Resource.Resource'Tag, Counted => True,
-         Owned => True));
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Resource.Resource'Class (Runtime.Wrap (Result, Godot.Resource.Resource'Tag, Owned => True));
    end Get_Edited_Resource;
 
    Set_Toggle_Mode_Bind : Runtime.Method_Cache;
@@ -93,8 +92,8 @@ package body Godot.EditorResourcePicker is
    procedure Set_Toggle_Mode (Self : Godot.EditorResourcePicker.EditorResourcePicker; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Toggle_Mode_Bind, "EditorResourcePicker", "set_toggle_mode", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Toggle_Mode_Bind, "EditorResourcePicker", "set_toggle_mode", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Toggle_Mode;
 
    Is_Toggle_Mode_Bind : Runtime.Method_Cache;
@@ -102,8 +101,8 @@ package body Godot.EditorResourcePicker is
    function Is_Toggle_Mode (Self : Godot.EditorResourcePicker.EditorResourcePicker) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Toggle_Mode_Bind, "EditorResourcePicker", "is_toggle_mode", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Toggle_Mode_Bind, "EditorResourcePicker", "is_toggle_mode", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Toggle_Mode;
 
@@ -113,7 +112,7 @@ package body Godot.EditorResourcePicker is
       Pressed_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Pressed);
    begin
       Runtime.Call (Set_Toggle_Pressed_Bind, "EditorResourcePicker", "set_toggle_pressed", 2586408642,
-         Godot.Handle (Self), [Pressed_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Pressed_Argument'Address], System.Null_Address);
    end Set_Toggle_Pressed;
 
    Set_Editable_Bind : Runtime.Method_Cache;
@@ -121,8 +120,8 @@ package body Godot.EditorResourcePicker is
    procedure Set_Editable (Self : Godot.EditorResourcePicker.EditorResourcePicker; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Editable_Bind, "EditorResourcePicker", "set_editable", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Editable_Bind, "EditorResourcePicker", "set_editable", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Editable;
 
    Is_Editable_Bind : Runtime.Method_Cache;
@@ -130,8 +129,8 @@ package body Godot.EditorResourcePicker is
    function Is_Editable (Self : Godot.EditorResourcePicker.EditorResourcePicker) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Editable_Bind, "EditorResourcePicker", "is_editable", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Editable_Bind, "EditorResourcePicker", "is_editable", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Editable;
 
@@ -148,6 +147,15 @@ package body Godot.EditorResourcePicker is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -490,8 +498,167 @@ package body Godot.EditorResourcePicker is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -500,7 +667,8 @@ package body Godot.EditorResourcePicker is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("EditorResourcePicker", Godot.EditorResourcePicker.EditorResourcePicker'Tag, Make'Access);
+      Runtime.Register_Class ("EditorResourcePicker", Godot.EditorResourcePicker.EditorResourcePicker'Tag, Make'Access,
+        Counted => False);
    end Register;
 
 begin

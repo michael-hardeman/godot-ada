@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.GLTFState;
 with Godot.Runtime;
 with Godot.Virtuals;
@@ -28,7 +29,7 @@ package body Godot.GLTFNode is
 
    function Create return GLTFNode'Class is
    begin
-      return GLTFNode'Class (Runtime.Construct_Object ("GLTFNode", GLTFNode'Tag, Counted => True));
+      return GLTFNode'Class (Runtime.Construct_Object ("GLTFNode", GLTFNode'Tag));
    end Create;
 
    Get_Original_Name_Bind : Runtime.Method_Cache;
@@ -36,8 +37,8 @@ package body Godot.GLTFNode is
    function Get_Original_Name (Self : Godot.GLTFNode.GLTFNode) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Original_Name_Bind, "GLTFNode", "get_original_name", 2841200299, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Original_Name_Bind, "GLTFNode", "get_original_name", 2841200299,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Original_Name;
 
@@ -45,8 +46,8 @@ package body Godot.GLTFNode is
 
    procedure Set_Original_Name (Self : Godot.GLTFNode.GLTFNode; Original_Name : Godot.GString) is
    begin
-      Runtime.Call (Set_Original_Name_Bind, "GLTFNode", "set_original_name", 83702148, Godot.Handle (Self),
-         [Original_Name.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Original_Name_Bind, "GLTFNode", "set_original_name", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Original_Name.Value.Native'Address], System.Null_Address);
    end Set_Original_Name;
 
    Get_Parent_Bind : Runtime.Method_Cache;
@@ -54,8 +55,8 @@ package body Godot.GLTFNode is
    function Get_Parent (Self : Godot.GLTFNode.GLTFNode) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Parent_Bind, "GLTFNode", "get_parent", 2455072627, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Parent_Bind, "GLTFNode", "get_parent", 2455072627, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Parent;
 
@@ -64,7 +65,7 @@ package body Godot.GLTFNode is
    procedure Set_Parent (Self : Godot.GLTFNode.GLTFNode; Parent : Integer) is
       Parent_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Parent);
    begin
-      Runtime.Call (Set_Parent_Bind, "GLTFNode", "set_parent", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Set_Parent_Bind, "GLTFNode", "set_parent", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Parent_Argument'Address], System.Null_Address);
    end Set_Parent;
 
@@ -73,8 +74,8 @@ package body Godot.GLTFNode is
    function Get_Height (Self : Godot.GLTFNode.GLTFNode) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Height_Bind, "GLTFNode", "get_height", 2455072627, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Height_Bind, "GLTFNode", "get_height", 2455072627, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Height;
 
@@ -83,7 +84,7 @@ package body Godot.GLTFNode is
    procedure Set_Height (Self : Godot.GLTFNode.GLTFNode; Height : Integer) is
       Height_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Height);
    begin
-      Runtime.Call (Set_Height_Bind, "GLTFNode", "set_height", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Set_Height_Bind, "GLTFNode", "set_height", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Height_Argument'Address], System.Null_Address);
    end Set_Height;
 
@@ -92,8 +93,8 @@ package body Godot.GLTFNode is
    function Get_Xform (Self : Godot.GLTFNode.GLTFNode) return Godot.Transform3D is
       Result : aliased Godot.Transform3D;
    begin
-      Runtime.Call (Get_Xform_Bind, "GLTFNode", "get_xform", 4183770049, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Xform_Bind, "GLTFNode", "get_xform", 4183770049, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Xform;
 
@@ -102,7 +103,7 @@ package body Godot.GLTFNode is
    procedure Set_Xform (Self : Godot.GLTFNode.GLTFNode; Xform : Godot.Transform3D) is
       Xform_Argument : aliased constant Godot.Transform3D := Xform;
    begin
-      Runtime.Call (Set_Xform_Bind, "GLTFNode", "set_xform", 2952846383, Godot.Handle (Self),
+      Runtime.Call (Set_Xform_Bind, "GLTFNode", "set_xform", 2952846383, Runtime.Not_Null (Godot.Handle (Self)),
          [Xform_Argument'Address], System.Null_Address);
    end Set_Xform;
 
@@ -111,8 +112,8 @@ package body Godot.GLTFNode is
    function Get_Mesh (Self : Godot.GLTFNode.GLTFNode) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Mesh_Bind, "GLTFNode", "get_mesh", 2455072627, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Mesh_Bind, "GLTFNode", "get_mesh", 2455072627, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Mesh;
 
@@ -121,8 +122,8 @@ package body Godot.GLTFNode is
    procedure Set_Mesh (Self : Godot.GLTFNode.GLTFNode; Mesh : Integer) is
       Mesh_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Mesh);
    begin
-      Runtime.Call (Set_Mesh_Bind, "GLTFNode", "set_mesh", 1286410249, Godot.Handle (Self), [Mesh_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Mesh_Bind, "GLTFNode", "set_mesh", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
+         [Mesh_Argument'Address], System.Null_Address);
    end Set_Mesh;
 
    Get_Camera_Bind : Runtime.Method_Cache;
@@ -130,8 +131,8 @@ package body Godot.GLTFNode is
    function Get_Camera (Self : Godot.GLTFNode.GLTFNode) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Camera_Bind, "GLTFNode", "get_camera", 2455072627, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Camera_Bind, "GLTFNode", "get_camera", 2455072627, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Camera;
 
@@ -140,7 +141,7 @@ package body Godot.GLTFNode is
    procedure Set_Camera (Self : Godot.GLTFNode.GLTFNode; Camera : Integer) is
       Camera_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Camera);
    begin
-      Runtime.Call (Set_Camera_Bind, "GLTFNode", "set_camera", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Set_Camera_Bind, "GLTFNode", "set_camera", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Camera_Argument'Address], System.Null_Address);
    end Set_Camera;
 
@@ -149,8 +150,8 @@ package body Godot.GLTFNode is
    function Get_Skin (Self : Godot.GLTFNode.GLTFNode) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Skin_Bind, "GLTFNode", "get_skin", 2455072627, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Skin_Bind, "GLTFNode", "get_skin", 2455072627, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Skin;
 
@@ -159,8 +160,8 @@ package body Godot.GLTFNode is
    procedure Set_Skin (Self : Godot.GLTFNode.GLTFNode; Skin : Integer) is
       Skin_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Skin);
    begin
-      Runtime.Call (Set_Skin_Bind, "GLTFNode", "set_skin", 1286410249, Godot.Handle (Self), [Skin_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Skin_Bind, "GLTFNode", "set_skin", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
+         [Skin_Argument'Address], System.Null_Address);
    end Set_Skin;
 
    Get_Skeleton_Bind : Runtime.Method_Cache;
@@ -168,7 +169,7 @@ package body Godot.GLTFNode is
    function Get_Skeleton (Self : Godot.GLTFNode.GLTFNode) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Skeleton_Bind, "GLTFNode", "get_skeleton", 2455072627, Godot.Handle (Self),
+      Runtime.Call (Get_Skeleton_Bind, "GLTFNode", "get_skeleton", 2455072627, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Skeleton;
@@ -178,7 +179,7 @@ package body Godot.GLTFNode is
    procedure Set_Skeleton (Self : Godot.GLTFNode.GLTFNode; Skeleton : Integer) is
       Skeleton_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Skeleton);
    begin
-      Runtime.Call (Set_Skeleton_Bind, "GLTFNode", "set_skeleton", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Set_Skeleton_Bind, "GLTFNode", "set_skeleton", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Skeleton_Argument'Address], System.Null_Address);
    end Set_Skeleton;
 
@@ -187,7 +188,7 @@ package body Godot.GLTFNode is
    function Get_Position (Self : Godot.GLTFNode.GLTFNode) return Godot.Vector3 is
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Position_Bind, "GLTFNode", "get_position", 3783033775, Godot.Handle (Self),
+      Runtime.Call (Get_Position_Bind, "GLTFNode", "get_position", 3783033775, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Position;
@@ -197,7 +198,7 @@ package body Godot.GLTFNode is
    procedure Set_Position (Self : Godot.GLTFNode.GLTFNode; Position : Godot.Vector3) is
       Position_Argument : aliased constant Godot.Vector3 := Position;
    begin
-      Runtime.Call (Set_Position_Bind, "GLTFNode", "set_position", 3460891852, Godot.Handle (Self),
+      Runtime.Call (Set_Position_Bind, "GLTFNode", "set_position", 3460891852, Runtime.Not_Null (Godot.Handle (Self)),
          [Position_Argument'Address], System.Null_Address);
    end Set_Position;
 
@@ -206,7 +207,7 @@ package body Godot.GLTFNode is
    function Get_Rotation (Self : Godot.GLTFNode.GLTFNode) return Godot.Quaternion is
       Result : aliased Godot.Quaternion;
    begin
-      Runtime.Call (Get_Rotation_Bind, "GLTFNode", "get_rotation", 2916281908, Godot.Handle (Self),
+      Runtime.Call (Get_Rotation_Bind, "GLTFNode", "get_rotation", 2916281908, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Rotation;
@@ -216,7 +217,7 @@ package body Godot.GLTFNode is
    procedure Set_Rotation (Self : Godot.GLTFNode.GLTFNode; Rotation : Godot.Quaternion) is
       Rotation_Argument : aliased constant Godot.Quaternion := Rotation;
    begin
-      Runtime.Call (Set_Rotation_Bind, "GLTFNode", "set_rotation", 1727505552, Godot.Handle (Self),
+      Runtime.Call (Set_Rotation_Bind, "GLTFNode", "set_rotation", 1727505552, Runtime.Not_Null (Godot.Handle (Self)),
          [Rotation_Argument'Address], System.Null_Address);
    end Set_Rotation;
 
@@ -225,8 +226,8 @@ package body Godot.GLTFNode is
    function Get_Scale (Self : Godot.GLTFNode.GLTFNode) return Godot.Vector3 is
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Scale_Bind, "GLTFNode", "get_scale", 3783033775, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Scale_Bind, "GLTFNode", "get_scale", 3783033775, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Scale;
 
@@ -235,7 +236,7 @@ package body Godot.GLTFNode is
    procedure Set_Scale (Self : Godot.GLTFNode.GLTFNode; Scale : Godot.Vector3) is
       Scale_Argument : aliased constant Godot.Vector3 := Scale;
    begin
-      Runtime.Call (Set_Scale_Bind, "GLTFNode", "set_scale", 3460891852, Godot.Handle (Self),
+      Runtime.Call (Set_Scale_Bind, "GLTFNode", "set_scale", 3460891852, Runtime.Not_Null (Godot.Handle (Self)),
          [Scale_Argument'Address], System.Null_Address);
    end Set_Scale;
 
@@ -244,7 +245,7 @@ package body Godot.GLTFNode is
    function Get_Children (Self : Godot.GLTFNode.GLTFNode) return Godot.PackedInt32Array is
       Result : aliased Godot.PackedInt32Array;
    begin
-      Runtime.Call (Get_Children_Bind, "GLTFNode", "get_children", 969006518, Godot.Handle (Self),
+      Runtime.Call (Get_Children_Bind, "GLTFNode", "get_children", 969006518, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Children;
@@ -253,7 +254,7 @@ package body Godot.GLTFNode is
 
    procedure Set_Children (Self : Godot.GLTFNode.GLTFNode; Children : Godot.PackedInt32Array) is
    begin
-      Runtime.Call (Set_Children_Bind, "GLTFNode", "set_children", 3614634198, Godot.Handle (Self),
+      Runtime.Call (Set_Children_Bind, "GLTFNode", "set_children", 3614634198, Runtime.Not_Null (Godot.Handle (Self)),
          [Children.Value.Native'Address], System.Null_Address);
    end Set_Children;
 
@@ -262,8 +263,8 @@ package body Godot.GLTFNode is
    procedure Append_Child_Index (Self : Godot.GLTFNode.GLTFNode; Child_Index : Integer) is
       Child_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Child_Index);
    begin
-      Runtime.Call (Append_Child_Index_Bind, "GLTFNode", "append_child_index", 1286410249, Godot.Handle (Self),
-         [Child_Index_Argument'Address], System.Null_Address);
+      Runtime.Call (Append_Child_Index_Bind, "GLTFNode", "append_child_index", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Child_Index_Argument'Address], System.Null_Address);
    end Append_Child_Index;
 
    Get_Light_Bind : Runtime.Method_Cache;
@@ -271,8 +272,8 @@ package body Godot.GLTFNode is
    function Get_Light (Self : Godot.GLTFNode.GLTFNode) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Light_Bind, "GLTFNode", "get_light", 2455072627, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Light_Bind, "GLTFNode", "get_light", 2455072627, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Light;
 
@@ -281,7 +282,7 @@ package body Godot.GLTFNode is
    procedure Set_Light (Self : Godot.GLTFNode.GLTFNode; Light : Integer) is
       Light_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Light);
    begin
-      Runtime.Call (Set_Light_Bind, "GLTFNode", "set_light", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Set_Light_Bind, "GLTFNode", "set_light", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Light_Argument'Address], System.Null_Address);
    end Set_Light;
 
@@ -290,7 +291,7 @@ package body Godot.GLTFNode is
    function Get_Visible (Self : Godot.GLTFNode.GLTFNode) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Visible_Bind, "GLTFNode", "get_visible", 2240911060, Godot.Handle (Self),
+      Runtime.Call (Get_Visible_Bind, "GLTFNode", "get_visible", 2240911060, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Visible;
@@ -300,7 +301,7 @@ package body Godot.GLTFNode is
    procedure Set_Visible (Self : Godot.GLTFNode.GLTFNode; Visible : Boolean) is
       Visible_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Visible);
    begin
-      Runtime.Call (Set_Visible_Bind, "GLTFNode", "set_visible", 2586408642, Godot.Handle (Self),
+      Runtime.Call (Set_Visible_Bind, "GLTFNode", "set_visible", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
          [Visible_Argument'Address], System.Null_Address);
    end Set_Visible;
 
@@ -311,8 +312,8 @@ package body Godot.GLTFNode is
       Extension_Name : Godot.StringName) return Godot.Variant is
       Result : aliased Godot.Variant;
    begin
-      Runtime.Call (Get_Additional_Data_Bind, "GLTFNode", "get_additional_data", 2138907829, Godot.Handle (Self),
-         [Extension_Name.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Additional_Data_Bind, "GLTFNode", "get_additional_data", 2138907829,
+         Runtime.Not_Null (Godot.Handle (Self)), [Extension_Name.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Additional_Data;
 
@@ -323,8 +324,9 @@ package body Godot.GLTFNode is
       Extension_Name  : Godot.StringName;
       Additional_Data : Godot.Variant) is
    begin
-      Runtime.Call (Set_Additional_Data_Bind, "GLTFNode", "set_additional_data", 3776071444, Godot.Handle (Self),
-         [Extension_Name.Value.Native'Address, Additional_Data.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Additional_Data_Bind, "GLTFNode", "set_additional_data", 3776071444,
+         Runtime.Not_Null (Godot.Handle (Self)), [Extension_Name.Value.Native'Address,
+         Additional_Data.Value.Native'Address], System.Null_Address);
    end Set_Additional_Data;
 
    Get_Scene_Node_Path_Bind : Runtime.Method_Cache;
@@ -337,8 +339,9 @@ package body Godot.GLTFNode is
       Handle_Skeletons_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Handle_Skeletons);
       Result : aliased Godot.NodePath;
    begin
-      Runtime.Call (Get_Scene_Node_Path_Bind, "GLTFNode", "get_scene_node_path", 573359477, Godot.Handle (Self),
-         [Gltf_State_Argument'Address, Handle_Skeletons_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Scene_Node_Path_Bind, "GLTFNode", "get_scene_node_path", 573359477,
+         Runtime.Not_Null (Godot.Handle (Self)), [Gltf_State_Argument'Address, Handle_Skeletons_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Get_Scene_Node_Path;
 
@@ -355,6 +358,15 @@ package body Godot.GLTFNode is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -408,8 +420,167 @@ package body Godot.GLTFNode is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -418,7 +589,7 @@ package body Godot.GLTFNode is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("GLTFNode", Godot.GLTFNode.GLTFNode'Tag, Make'Access);
+      Runtime.Register_Class ("GLTFNode", Godot.GLTFNode.GLTFNode'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

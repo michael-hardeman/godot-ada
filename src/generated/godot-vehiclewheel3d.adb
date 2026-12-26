@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Virtuals;
@@ -28,7 +29,7 @@ package body Godot.VehicleWheel3D is
 
    function Create return VehicleWheel3D'Class is
    begin
-      return VehicleWheel3D'Class (Runtime.Construct_Object ("VehicleWheel3D", VehicleWheel3D'Tag, Counted => False));
+      return VehicleWheel3D'Class (Runtime.Construct_Object ("VehicleWheel3D", VehicleWheel3D'Tag));
    end Create;
 
    Set_Radius_Bind : Runtime.Method_Cache;
@@ -36,8 +37,8 @@ package body Godot.VehicleWheel3D is
    procedure Set_Radius (Self : Godot.VehicleWheel3D.VehicleWheel3D; Length : Float) is
       Length_Argument : aliased constant Long_Float := Long_Float (Length);
    begin
-      Runtime.Call (Set_Radius_Bind, "VehicleWheel3D", "set_radius", 373806689, Godot.Handle (Self),
-         [Length_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Radius_Bind, "VehicleWheel3D", "set_radius", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Length_Argument'Address], System.Null_Address);
    end Set_Radius;
 
    Get_Radius_Bind : Runtime.Method_Cache;
@@ -45,8 +46,8 @@ package body Godot.VehicleWheel3D is
    function Get_Radius (Self : Godot.VehicleWheel3D.VehicleWheel3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Radius_Bind, "VehicleWheel3D", "get_radius", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Radius_Bind, "VehicleWheel3D", "get_radius", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Radius;
 
@@ -56,7 +57,7 @@ package body Godot.VehicleWheel3D is
       Length_Argument : aliased constant Long_Float := Long_Float (Length);
    begin
       Runtime.Call (Set_Suspension_Rest_Length_Bind, "VehicleWheel3D", "set_suspension_rest_length", 373806689,
-         Godot.Handle (Self), [Length_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Length_Argument'Address], System.Null_Address);
    end Set_Suspension_Rest_Length;
 
    Get_Suspension_Rest_Length_Bind : Runtime.Method_Cache;
@@ -65,7 +66,7 @@ package body Godot.VehicleWheel3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Suspension_Rest_Length_Bind, "VehicleWheel3D", "get_suspension_rest_length", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Suspension_Rest_Length;
 
@@ -75,7 +76,7 @@ package body Godot.VehicleWheel3D is
       Length_Argument : aliased constant Long_Float := Long_Float (Length);
    begin
       Runtime.Call (Set_Suspension_Travel_Bind, "VehicleWheel3D", "set_suspension_travel", 373806689,
-         Godot.Handle (Self), [Length_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Length_Argument'Address], System.Null_Address);
    end Set_Suspension_Travel;
 
    Get_Suspension_Travel_Bind : Runtime.Method_Cache;
@@ -84,7 +85,7 @@ package body Godot.VehicleWheel3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Suspension_Travel_Bind, "VehicleWheel3D", "get_suspension_travel", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Suspension_Travel;
 
@@ -94,7 +95,7 @@ package body Godot.VehicleWheel3D is
       Length_Argument : aliased constant Long_Float := Long_Float (Length);
    begin
       Runtime.Call (Set_Suspension_Stiffness_Bind, "VehicleWheel3D", "set_suspension_stiffness", 373806689,
-         Godot.Handle (Self), [Length_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Length_Argument'Address], System.Null_Address);
    end Set_Suspension_Stiffness;
 
    Get_Suspension_Stiffness_Bind : Runtime.Method_Cache;
@@ -103,7 +104,7 @@ package body Godot.VehicleWheel3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Suspension_Stiffness_Bind, "VehicleWheel3D", "get_suspension_stiffness", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Suspension_Stiffness;
 
@@ -113,7 +114,7 @@ package body Godot.VehicleWheel3D is
       Length_Argument : aliased constant Long_Float := Long_Float (Length);
    begin
       Runtime.Call (Set_Suspension_Max_Force_Bind, "VehicleWheel3D", "set_suspension_max_force", 373806689,
-         Godot.Handle (Self), [Length_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Length_Argument'Address], System.Null_Address);
    end Set_Suspension_Max_Force;
 
    Get_Suspension_Max_Force_Bind : Runtime.Method_Cache;
@@ -122,7 +123,7 @@ package body Godot.VehicleWheel3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Suspension_Max_Force_Bind, "VehicleWheel3D", "get_suspension_max_force", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Suspension_Max_Force;
 
@@ -132,7 +133,7 @@ package body Godot.VehicleWheel3D is
       Length_Argument : aliased constant Long_Float := Long_Float (Length);
    begin
       Runtime.Call (Set_Damping_Compression_Bind, "VehicleWheel3D", "set_damping_compression", 373806689,
-         Godot.Handle (Self), [Length_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Length_Argument'Address], System.Null_Address);
    end Set_Damping_Compression;
 
    Get_Damping_Compression_Bind : Runtime.Method_Cache;
@@ -141,7 +142,7 @@ package body Godot.VehicleWheel3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Damping_Compression_Bind, "VehicleWheel3D", "get_damping_compression", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Damping_Compression;
 
@@ -151,7 +152,7 @@ package body Godot.VehicleWheel3D is
       Length_Argument : aliased constant Long_Float := Long_Float (Length);
    begin
       Runtime.Call (Set_Damping_Relaxation_Bind, "VehicleWheel3D", "set_damping_relaxation", 373806689,
-         Godot.Handle (Self), [Length_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Length_Argument'Address], System.Null_Address);
    end Set_Damping_Relaxation;
 
    Get_Damping_Relaxation_Bind : Runtime.Method_Cache;
@@ -160,7 +161,7 @@ package body Godot.VehicleWheel3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Damping_Relaxation_Bind, "VehicleWheel3D", "get_damping_relaxation", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Damping_Relaxation;
 
@@ -170,7 +171,7 @@ package body Godot.VehicleWheel3D is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Use_As_Traction_Bind, "VehicleWheel3D", "set_use_as_traction", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Use_As_Traction;
 
    Is_Used_As_Traction_Bind : Runtime.Method_Cache;
@@ -178,8 +179,8 @@ package body Godot.VehicleWheel3D is
    function Is_Used_As_Traction (Self : Godot.VehicleWheel3D.VehicleWheel3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Used_As_Traction_Bind, "VehicleWheel3D", "is_used_as_traction", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Used_As_Traction_Bind, "VehicleWheel3D", "is_used_as_traction", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Used_As_Traction;
 
@@ -189,7 +190,7 @@ package body Godot.VehicleWheel3D is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Use_As_Steering_Bind, "VehicleWheel3D", "set_use_as_steering", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Use_As_Steering;
 
    Is_Used_As_Steering_Bind : Runtime.Method_Cache;
@@ -197,8 +198,8 @@ package body Godot.VehicleWheel3D is
    function Is_Used_As_Steering (Self : Godot.VehicleWheel3D.VehicleWheel3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Used_As_Steering_Bind, "VehicleWheel3D", "is_used_as_steering", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Used_As_Steering_Bind, "VehicleWheel3D", "is_used_as_steering", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Used_As_Steering;
 
@@ -207,8 +208,8 @@ package body Godot.VehicleWheel3D is
    procedure Set_Friction_Slip (Self : Godot.VehicleWheel3D.VehicleWheel3D; Length : Float) is
       Length_Argument : aliased constant Long_Float := Long_Float (Length);
    begin
-      Runtime.Call (Set_Friction_Slip_Bind, "VehicleWheel3D", "set_friction_slip", 373806689, Godot.Handle (Self),
-         [Length_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Friction_Slip_Bind, "VehicleWheel3D", "set_friction_slip", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Length_Argument'Address], System.Null_Address);
    end Set_Friction_Slip;
 
    Get_Friction_Slip_Bind : Runtime.Method_Cache;
@@ -216,8 +217,8 @@ package body Godot.VehicleWheel3D is
    function Get_Friction_Slip (Self : Godot.VehicleWheel3D.VehicleWheel3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Friction_Slip_Bind, "VehicleWheel3D", "get_friction_slip", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Friction_Slip_Bind, "VehicleWheel3D", "get_friction_slip", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Friction_Slip;
 
@@ -226,8 +227,8 @@ package body Godot.VehicleWheel3D is
    function Is_In_Contact (Self : Godot.VehicleWheel3D.VehicleWheel3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_In_Contact_Bind, "VehicleWheel3D", "is_in_contact", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_In_Contact_Bind, "VehicleWheel3D", "is_in_contact", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_In_Contact;
 
@@ -236,10 +237,9 @@ package body Godot.VehicleWheel3D is
    function Get_Contact_Body (Self : Godot.VehicleWheel3D.VehicleWheel3D) return Godot.Node3D.Node3D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Contact_Body_Bind, "VehicleWheel3D", "get_contact_body", 151077316, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Node3D.Node3D'Class (Runtime.Wrap (Result, Godot.Node3D.Node3D'Tag, Counted => False,
-         Owned => True));
+      Runtime.Call (Get_Contact_Body_Bind, "VehicleWheel3D", "get_contact_body", 151077316,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Node3D.Node3D'Class (Runtime.Wrap (Result, Godot.Node3D.Node3D'Tag, Owned => False));
    end Get_Contact_Body;
 
    Get_Contact_Point_Bind : Runtime.Method_Cache;
@@ -247,8 +247,8 @@ package body Godot.VehicleWheel3D is
    function Get_Contact_Point (Self : Godot.VehicleWheel3D.VehicleWheel3D) return Godot.Vector3 is
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Contact_Point_Bind, "VehicleWheel3D", "get_contact_point", 3360562783, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Contact_Point_Bind, "VehicleWheel3D", "get_contact_point", 3360562783,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Contact_Point;
 
@@ -257,8 +257,8 @@ package body Godot.VehicleWheel3D is
    function Get_Contact_Normal (Self : Godot.VehicleWheel3D.VehicleWheel3D) return Godot.Vector3 is
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Contact_Normal_Bind, "VehicleWheel3D", "get_contact_normal", 3360562783, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Contact_Normal_Bind, "VehicleWheel3D", "get_contact_normal", 3360562783,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Contact_Normal;
 
@@ -267,8 +267,8 @@ package body Godot.VehicleWheel3D is
    procedure Set_Roll_Influence (Self : Godot.VehicleWheel3D.VehicleWheel3D; Roll_Influence : Float) is
       Roll_Influence_Argument : aliased constant Long_Float := Long_Float (Roll_Influence);
    begin
-      Runtime.Call (Set_Roll_Influence_Bind, "VehicleWheel3D", "set_roll_influence", 373806689, Godot.Handle (Self),
-         [Roll_Influence_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Roll_Influence_Bind, "VehicleWheel3D", "set_roll_influence", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Roll_Influence_Argument'Address], System.Null_Address);
    end Set_Roll_Influence;
 
    Get_Roll_Influence_Bind : Runtime.Method_Cache;
@@ -276,8 +276,8 @@ package body Godot.VehicleWheel3D is
    function Get_Roll_Influence (Self : Godot.VehicleWheel3D.VehicleWheel3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Roll_Influence_Bind, "VehicleWheel3D", "get_roll_influence", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Roll_Influence_Bind, "VehicleWheel3D", "get_roll_influence", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Roll_Influence;
 
@@ -286,8 +286,8 @@ package body Godot.VehicleWheel3D is
    function Get_Skidinfo (Self : Godot.VehicleWheel3D.VehicleWheel3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Skidinfo_Bind, "VehicleWheel3D", "get_skidinfo", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Skidinfo_Bind, "VehicleWheel3D", "get_skidinfo", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Skidinfo;
 
@@ -296,8 +296,8 @@ package body Godot.VehicleWheel3D is
    function Get_Rpm (Self : Godot.VehicleWheel3D.VehicleWheel3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Rpm_Bind, "VehicleWheel3D", "get_rpm", 1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Rpm_Bind, "VehicleWheel3D", "get_rpm", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Rpm;
 
@@ -306,8 +306,8 @@ package body Godot.VehicleWheel3D is
    procedure Set_Engine_Force (Self : Godot.VehicleWheel3D.VehicleWheel3D; Engine_Force : Float) is
       Engine_Force_Argument : aliased constant Long_Float := Long_Float (Engine_Force);
    begin
-      Runtime.Call (Set_Engine_Force_Bind, "VehicleWheel3D", "set_engine_force", 373806689, Godot.Handle (Self),
-         [Engine_Force_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Engine_Force_Bind, "VehicleWheel3D", "set_engine_force", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Engine_Force_Argument'Address], System.Null_Address);
    end Set_Engine_Force;
 
    Get_Engine_Force_Bind : Runtime.Method_Cache;
@@ -315,8 +315,8 @@ package body Godot.VehicleWheel3D is
    function Get_Engine_Force (Self : Godot.VehicleWheel3D.VehicleWheel3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Engine_Force_Bind, "VehicleWheel3D", "get_engine_force", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Engine_Force_Bind, "VehicleWheel3D", "get_engine_force", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Engine_Force;
 
@@ -325,7 +325,7 @@ package body Godot.VehicleWheel3D is
    procedure Set_Brake (Self : Godot.VehicleWheel3D.VehicleWheel3D; Brake : Float) is
       Brake_Argument : aliased constant Long_Float := Long_Float (Brake);
    begin
-      Runtime.Call (Set_Brake_Bind, "VehicleWheel3D", "set_brake", 373806689, Godot.Handle (Self),
+      Runtime.Call (Set_Brake_Bind, "VehicleWheel3D", "set_brake", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
          [Brake_Argument'Address], System.Null_Address);
    end Set_Brake;
 
@@ -334,7 +334,7 @@ package body Godot.VehicleWheel3D is
    function Get_Brake (Self : Godot.VehicleWheel3D.VehicleWheel3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Brake_Bind, "VehicleWheel3D", "get_brake", 1740695150, Godot.Handle (Self),
+      Runtime.Call (Get_Brake_Bind, "VehicleWheel3D", "get_brake", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Brake;
@@ -344,8 +344,8 @@ package body Godot.VehicleWheel3D is
    procedure Set_Steering (Self : Godot.VehicleWheel3D.VehicleWheel3D; Steering : Float) is
       Steering_Argument : aliased constant Long_Float := Long_Float (Steering);
    begin
-      Runtime.Call (Set_Steering_Bind, "VehicleWheel3D", "set_steering", 373806689, Godot.Handle (Self),
-         [Steering_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Steering_Bind, "VehicleWheel3D", "set_steering", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Steering_Argument'Address], System.Null_Address);
    end Set_Steering;
 
    Get_Steering_Bind : Runtime.Method_Cache;
@@ -353,8 +353,8 @@ package body Godot.VehicleWheel3D is
    function Get_Steering (Self : Godot.VehicleWheel3D.VehicleWheel3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Steering_Bind, "VehicleWheel3D", "get_steering", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Steering_Bind, "VehicleWheel3D", "get_steering", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Steering;
 
@@ -371,6 +371,15 @@ package body Godot.VehicleWheel3D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -506,8 +515,167 @@ package body Godot.VehicleWheel3D is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -516,7 +684,7 @@ package body Godot.VehicleWheel3D is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("VehicleWheel3D", Godot.VehicleWheel3D.VehicleWheel3D'Tag, Make'Access);
+      Runtime.Register_Class ("VehicleWheel3D", Godot.VehicleWheel3D.VehicleWheel3D'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

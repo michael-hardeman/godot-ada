@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Camera3D;
 with Godot.InputEvent;
 with Godot.PhysicsDirectBodyState3D;
@@ -32,7 +33,7 @@ package body Godot.PhysicalBone3D is
 
    function Create return PhysicalBone3D'Class is
    begin
-      return PhysicalBone3D'Class (Runtime.Construct_Object ("PhysicalBone3D", PhysicalBone3D'Tag, Counted => False));
+      return PhysicalBone3D'Class (Runtime.Construct_Object ("PhysicalBone3D", PhysicalBone3D'Tag));
    end Create;
 
    Apply_Central_Impulse_Bind : Runtime.Method_Cache;
@@ -41,7 +42,7 @@ package body Godot.PhysicalBone3D is
       Impulse_Argument : aliased constant Godot.Vector3 := Impulse;
    begin
       Runtime.Call (Apply_Central_Impulse_Bind, "PhysicalBone3D", "apply_central_impulse", 3460891852,
-         Godot.Handle (Self), [Impulse_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Impulse_Argument'Address], System.Null_Address);
    end Apply_Central_Impulse;
 
    Apply_Impulse_Bind : Runtime.Method_Cache;
@@ -53,8 +54,9 @@ package body Godot.PhysicalBone3D is
       Impulse_Argument : aliased constant Godot.Vector3 := Impulse;
       Position_Argument : aliased constant Godot.Vector3 := Position;
    begin
-      Runtime.Call (Apply_Impulse_Bind, "PhysicalBone3D", "apply_impulse", 2754756483, Godot.Handle (Self),
-         [Impulse_Argument'Address, Position_Argument'Address], System.Null_Address);
+      Runtime.Call (Apply_Impulse_Bind, "PhysicalBone3D", "apply_impulse", 2754756483,
+         Runtime.Not_Null (Godot.Handle (Self)), [Impulse_Argument'Address, Position_Argument'Address],
+         System.Null_Address);
    end Apply_Impulse;
 
    Set_Joint_Type_Bind : Runtime.Method_Cache;
@@ -63,8 +65,8 @@ package body Godot.PhysicalBone3D is
       Joint_Type_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.PhysicalBone3D.JointType'Enum_Rep (Joint_Type);
    begin
-      Runtime.Call (Set_Joint_Type_Bind, "PhysicalBone3D", "set_joint_type", 2289552604, Godot.Handle (Self),
-         [Joint_Type_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Joint_Type_Bind, "PhysicalBone3D", "set_joint_type", 2289552604,
+         Runtime.Not_Null (Godot.Handle (Self)), [Joint_Type_Argument'Address], System.Null_Address);
    end Set_Joint_Type;
 
    Get_Joint_Type_Bind : Runtime.Method_Cache;
@@ -72,8 +74,8 @@ package body Godot.PhysicalBone3D is
    function Get_Joint_Type (Self : Godot.PhysicalBone3D.PhysicalBone3D) return Godot.PhysicalBone3D.JointType is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Joint_Type_Bind, "PhysicalBone3D", "get_joint_type", 931347320, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Joint_Type_Bind, "PhysicalBone3D", "get_joint_type", 931347320,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.PhysicalBone3D.JointType'Enum_Val (Result);
    end Get_Joint_Type;
 
@@ -82,8 +84,8 @@ package body Godot.PhysicalBone3D is
    function Get_Joint_Rid (Self : Godot.PhysicalBone3D.PhysicalBone3D) return Godot.RID is
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Get_Joint_Rid_Bind, "PhysicalBone3D", "get_joint_rid", 2944877500, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Joint_Rid_Bind, "PhysicalBone3D", "get_joint_rid", 2944877500,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Joint_Rid;
 
@@ -92,8 +94,8 @@ package body Godot.PhysicalBone3D is
    procedure Set_Joint_Offset (Self : Godot.PhysicalBone3D.PhysicalBone3D; Offset : Godot.Transform3D) is
       Offset_Argument : aliased constant Godot.Transform3D := Offset;
    begin
-      Runtime.Call (Set_Joint_Offset_Bind, "PhysicalBone3D", "set_joint_offset", 2952846383, Godot.Handle (Self),
-         [Offset_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Joint_Offset_Bind, "PhysicalBone3D", "set_joint_offset", 2952846383,
+         Runtime.Not_Null (Godot.Handle (Self)), [Offset_Argument'Address], System.Null_Address);
    end Set_Joint_Offset;
 
    Get_Joint_Offset_Bind : Runtime.Method_Cache;
@@ -101,8 +103,8 @@ package body Godot.PhysicalBone3D is
    function Get_Joint_Offset (Self : Godot.PhysicalBone3D.PhysicalBone3D) return Godot.Transform3D is
       Result : aliased Godot.Transform3D;
    begin
-      Runtime.Call (Get_Joint_Offset_Bind, "PhysicalBone3D", "get_joint_offset", 3229777777, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Joint_Offset_Bind, "PhysicalBone3D", "get_joint_offset", 3229777777,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Joint_Offset;
 
@@ -111,8 +113,8 @@ package body Godot.PhysicalBone3D is
    procedure Set_Joint_Rotation (Self : Godot.PhysicalBone3D.PhysicalBone3D; Euler : Godot.Vector3) is
       Euler_Argument : aliased constant Godot.Vector3 := Euler;
    begin
-      Runtime.Call (Set_Joint_Rotation_Bind, "PhysicalBone3D", "set_joint_rotation", 3460891852, Godot.Handle (Self),
-         [Euler_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Joint_Rotation_Bind, "PhysicalBone3D", "set_joint_rotation", 3460891852,
+         Runtime.Not_Null (Godot.Handle (Self)), [Euler_Argument'Address], System.Null_Address);
    end Set_Joint_Rotation;
 
    Get_Joint_Rotation_Bind : Runtime.Method_Cache;
@@ -120,8 +122,8 @@ package body Godot.PhysicalBone3D is
    function Get_Joint_Rotation (Self : Godot.PhysicalBone3D.PhysicalBone3D) return Godot.Vector3 is
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Joint_Rotation_Bind, "PhysicalBone3D", "get_joint_rotation", 3360562783, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Joint_Rotation_Bind, "PhysicalBone3D", "get_joint_rotation", 3360562783,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Joint_Rotation;
 
@@ -130,8 +132,8 @@ package body Godot.PhysicalBone3D is
    procedure Set_Body_Offset (Self : Godot.PhysicalBone3D.PhysicalBone3D; Offset : Godot.Transform3D) is
       Offset_Argument : aliased constant Godot.Transform3D := Offset;
    begin
-      Runtime.Call (Set_Body_Offset_Bind, "PhysicalBone3D", "set_body_offset", 2952846383, Godot.Handle (Self),
-         [Offset_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Body_Offset_Bind, "PhysicalBone3D", "set_body_offset", 2952846383,
+         Runtime.Not_Null (Godot.Handle (Self)), [Offset_Argument'Address], System.Null_Address);
    end Set_Body_Offset;
 
    Get_Body_Offset_Bind : Runtime.Method_Cache;
@@ -139,8 +141,8 @@ package body Godot.PhysicalBone3D is
    function Get_Body_Offset (Self : Godot.PhysicalBone3D.PhysicalBone3D) return Godot.Transform3D is
       Result : aliased Godot.Transform3D;
    begin
-      Runtime.Call (Get_Body_Offset_Bind, "PhysicalBone3D", "get_body_offset", 3229777777, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Body_Offset_Bind, "PhysicalBone3D", "get_body_offset", 3229777777,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Body_Offset;
 
@@ -150,7 +152,7 @@ package body Godot.PhysicalBone3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Simulate_Physics_Bind, "PhysicalBone3D", "get_simulate_physics", 2240911060,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Simulate_Physics;
 
@@ -160,7 +162,7 @@ package body Godot.PhysicalBone3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Simulating_Physics_Bind, "PhysicalBone3D", "is_simulating_physics", 2240911060,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Simulating_Physics;
 
@@ -169,8 +171,8 @@ package body Godot.PhysicalBone3D is
    function Get_Bone_Id (Self : Godot.PhysicalBone3D.PhysicalBone3D) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Bone_Id_Bind, "PhysicalBone3D", "get_bone_id", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Bone_Id_Bind, "PhysicalBone3D", "get_bone_id", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Bone_Id;
 
@@ -179,7 +181,7 @@ package body Godot.PhysicalBone3D is
    procedure Set_Mass (Self : Godot.PhysicalBone3D.PhysicalBone3D; Mass : Float) is
       Mass_Argument : aliased constant Long_Float := Long_Float (Mass);
    begin
-      Runtime.Call (Set_Mass_Bind, "PhysicalBone3D", "set_mass", 373806689, Godot.Handle (Self),
+      Runtime.Call (Set_Mass_Bind, "PhysicalBone3D", "set_mass", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
          [Mass_Argument'Address], System.Null_Address);
    end Set_Mass;
 
@@ -188,7 +190,7 @@ package body Godot.PhysicalBone3D is
    function Get_Mass (Self : Godot.PhysicalBone3D.PhysicalBone3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Mass_Bind, "PhysicalBone3D", "get_mass", 1740695150, Godot.Handle (Self),
+      Runtime.Call (Get_Mass_Bind, "PhysicalBone3D", "get_mass", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Mass;
@@ -198,8 +200,8 @@ package body Godot.PhysicalBone3D is
    procedure Set_Friction (Self : Godot.PhysicalBone3D.PhysicalBone3D; Friction : Float) is
       Friction_Argument : aliased constant Long_Float := Long_Float (Friction);
    begin
-      Runtime.Call (Set_Friction_Bind, "PhysicalBone3D", "set_friction", 373806689, Godot.Handle (Self),
-         [Friction_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Friction_Bind, "PhysicalBone3D", "set_friction", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Friction_Argument'Address], System.Null_Address);
    end Set_Friction;
 
    Get_Friction_Bind : Runtime.Method_Cache;
@@ -207,8 +209,8 @@ package body Godot.PhysicalBone3D is
    function Get_Friction (Self : Godot.PhysicalBone3D.PhysicalBone3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Friction_Bind, "PhysicalBone3D", "get_friction", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Friction_Bind, "PhysicalBone3D", "get_friction", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Friction;
 
@@ -217,8 +219,8 @@ package body Godot.PhysicalBone3D is
    procedure Set_Bounce (Self : Godot.PhysicalBone3D.PhysicalBone3D; Bounce : Float) is
       Bounce_Argument : aliased constant Long_Float := Long_Float (Bounce);
    begin
-      Runtime.Call (Set_Bounce_Bind, "PhysicalBone3D", "set_bounce", 373806689, Godot.Handle (Self),
-         [Bounce_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Bounce_Bind, "PhysicalBone3D", "set_bounce", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bounce_Argument'Address], System.Null_Address);
    end Set_Bounce;
 
    Get_Bounce_Bind : Runtime.Method_Cache;
@@ -226,8 +228,8 @@ package body Godot.PhysicalBone3D is
    function Get_Bounce (Self : Godot.PhysicalBone3D.PhysicalBone3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Bounce_Bind, "PhysicalBone3D", "get_bounce", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Bounce_Bind, "PhysicalBone3D", "get_bounce", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Bounce;
 
@@ -236,8 +238,8 @@ package body Godot.PhysicalBone3D is
    procedure Set_Gravity_Scale (Self : Godot.PhysicalBone3D.PhysicalBone3D; Gravity_Scale : Float) is
       Gravity_Scale_Argument : aliased constant Long_Float := Long_Float (Gravity_Scale);
    begin
-      Runtime.Call (Set_Gravity_Scale_Bind, "PhysicalBone3D", "set_gravity_scale", 373806689, Godot.Handle (Self),
-         [Gravity_Scale_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Gravity_Scale_Bind, "PhysicalBone3D", "set_gravity_scale", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Gravity_Scale_Argument'Address], System.Null_Address);
    end Set_Gravity_Scale;
 
    Get_Gravity_Scale_Bind : Runtime.Method_Cache;
@@ -245,8 +247,8 @@ package body Godot.PhysicalBone3D is
    function Get_Gravity_Scale (Self : Godot.PhysicalBone3D.PhysicalBone3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Gravity_Scale_Bind, "PhysicalBone3D", "get_gravity_scale", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Gravity_Scale_Bind, "PhysicalBone3D", "get_gravity_scale", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Gravity_Scale;
 
@@ -259,7 +261,7 @@ package body Godot.PhysicalBone3D is
         Godot.PhysicalBone3D.DampMode'Enum_Rep (Linear_Damp_Mode);
    begin
       Runtime.Call (Set_Linear_Damp_Mode_Bind, "PhysicalBone3D", "set_linear_damp_mode", 1244972221,
-         Godot.Handle (Self), [Linear_Damp_Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Linear_Damp_Mode_Argument'Address], System.Null_Address);
    end Set_Linear_Damp_Mode;
 
    Get_Linear_Damp_Mode_Bind : Runtime.Method_Cache;
@@ -268,7 +270,7 @@ package body Godot.PhysicalBone3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Linear_Damp_Mode_Bind, "PhysicalBone3D", "get_linear_damp_mode", 205884699,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.PhysicalBone3D.DampMode'Enum_Val (Result);
    end Get_Linear_Damp_Mode;
 
@@ -281,7 +283,7 @@ package body Godot.PhysicalBone3D is
         Godot.PhysicalBone3D.DampMode'Enum_Rep (Angular_Damp_Mode);
    begin
       Runtime.Call (Set_Angular_Damp_Mode_Bind, "PhysicalBone3D", "set_angular_damp_mode", 1244972221,
-         Godot.Handle (Self), [Angular_Damp_Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Angular_Damp_Mode_Argument'Address], System.Null_Address);
    end Set_Angular_Damp_Mode;
 
    Get_Angular_Damp_Mode_Bind : Runtime.Method_Cache;
@@ -290,7 +292,7 @@ package body Godot.PhysicalBone3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Angular_Damp_Mode_Bind, "PhysicalBone3D", "get_angular_damp_mode", 205884699,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.PhysicalBone3D.DampMode'Enum_Val (Result);
    end Get_Angular_Damp_Mode;
 
@@ -299,8 +301,8 @@ package body Godot.PhysicalBone3D is
    procedure Set_Linear_Damp (Self : Godot.PhysicalBone3D.PhysicalBone3D; Linear_Damp : Float) is
       Linear_Damp_Argument : aliased constant Long_Float := Long_Float (Linear_Damp);
    begin
-      Runtime.Call (Set_Linear_Damp_Bind, "PhysicalBone3D", "set_linear_damp", 373806689, Godot.Handle (Self),
-         [Linear_Damp_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Linear_Damp_Bind, "PhysicalBone3D", "set_linear_damp", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Linear_Damp_Argument'Address], System.Null_Address);
    end Set_Linear_Damp;
 
    Get_Linear_Damp_Bind : Runtime.Method_Cache;
@@ -308,8 +310,8 @@ package body Godot.PhysicalBone3D is
    function Get_Linear_Damp (Self : Godot.PhysicalBone3D.PhysicalBone3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Linear_Damp_Bind, "PhysicalBone3D", "get_linear_damp", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Linear_Damp_Bind, "PhysicalBone3D", "get_linear_damp", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Linear_Damp;
 
@@ -318,8 +320,8 @@ package body Godot.PhysicalBone3D is
    procedure Set_Angular_Damp (Self : Godot.PhysicalBone3D.PhysicalBone3D; Angular_Damp : Float) is
       Angular_Damp_Argument : aliased constant Long_Float := Long_Float (Angular_Damp);
    begin
-      Runtime.Call (Set_Angular_Damp_Bind, "PhysicalBone3D", "set_angular_damp", 373806689, Godot.Handle (Self),
-         [Angular_Damp_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Angular_Damp_Bind, "PhysicalBone3D", "set_angular_damp", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Angular_Damp_Argument'Address], System.Null_Address);
    end Set_Angular_Damp;
 
    Get_Angular_Damp_Bind : Runtime.Method_Cache;
@@ -327,8 +329,8 @@ package body Godot.PhysicalBone3D is
    function Get_Angular_Damp (Self : Godot.PhysicalBone3D.PhysicalBone3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Angular_Damp_Bind, "PhysicalBone3D", "get_angular_damp", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Angular_Damp_Bind, "PhysicalBone3D", "get_angular_damp", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Angular_Damp;
 
@@ -338,7 +340,7 @@ package body Godot.PhysicalBone3D is
       Linear_Velocity_Argument : aliased constant Godot.Vector3 := Linear_Velocity;
    begin
       Runtime.Call (Set_Linear_Velocity_Bind, "PhysicalBone3D", "set_linear_velocity", 3460891852,
-         Godot.Handle (Self), [Linear_Velocity_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Linear_Velocity_Argument'Address], System.Null_Address);
    end Set_Linear_Velocity;
 
    Get_Linear_Velocity_Bind : Runtime.Method_Cache;
@@ -347,7 +349,7 @@ package body Godot.PhysicalBone3D is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Linear_Velocity_Bind, "PhysicalBone3D", "get_linear_velocity", 3360562783,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Linear_Velocity;
 
@@ -357,7 +359,7 @@ package body Godot.PhysicalBone3D is
       Angular_Velocity_Argument : aliased constant Godot.Vector3 := Angular_Velocity;
    begin
       Runtime.Call (Set_Angular_Velocity_Bind, "PhysicalBone3D", "set_angular_velocity", 3460891852,
-         Godot.Handle (Self), [Angular_Velocity_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Angular_Velocity_Argument'Address], System.Null_Address);
    end Set_Angular_Velocity;
 
    Get_Angular_Velocity_Bind : Runtime.Method_Cache;
@@ -366,7 +368,7 @@ package body Godot.PhysicalBone3D is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Angular_Velocity_Bind, "PhysicalBone3D", "get_angular_velocity", 3360562783,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Angular_Velocity;
 
@@ -376,7 +378,7 @@ package body Godot.PhysicalBone3D is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Use_Custom_Integrator_Bind, "PhysicalBone3D", "set_use_custom_integrator", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Use_Custom_Integrator;
 
    Is_Using_Custom_Integrator_Bind : Runtime.Method_Cache;
@@ -385,7 +387,7 @@ package body Godot.PhysicalBone3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Using_Custom_Integrator_Bind, "PhysicalBone3D", "is_using_custom_integrator", 2240911060,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Using_Custom_Integrator;
 
@@ -394,8 +396,8 @@ package body Godot.PhysicalBone3D is
    procedure Set_Can_Sleep (Self : Godot.PhysicalBone3D.PhysicalBone3D; Able_To_Sleep : Boolean) is
       Able_To_Sleep_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Able_To_Sleep);
    begin
-      Runtime.Call (Set_Can_Sleep_Bind, "PhysicalBone3D", "set_can_sleep", 2586408642, Godot.Handle (Self),
-         [Able_To_Sleep_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Can_Sleep_Bind, "PhysicalBone3D", "set_can_sleep", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Able_To_Sleep_Argument'Address], System.Null_Address);
    end Set_Can_Sleep;
 
    Is_Able_To_Sleep_Bind : Runtime.Method_Cache;
@@ -403,8 +405,8 @@ package body Godot.PhysicalBone3D is
    function Is_Able_To_Sleep (Self : Godot.PhysicalBone3D.PhysicalBone3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Able_To_Sleep_Bind, "PhysicalBone3D", "is_able_to_sleep", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Able_To_Sleep_Bind, "PhysicalBone3D", "is_able_to_sleep", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Able_To_Sleep;
 
@@ -421,6 +423,15 @@ package body Godot.PhysicalBone3D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -598,8 +609,167 @@ package body Godot.PhysicalBone3D is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -608,7 +778,7 @@ package body Godot.PhysicalBone3D is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("PhysicalBone3D", Godot.PhysicalBone3D.PhysicalBone3D'Tag, Make'Access);
+      Runtime.Register_Class ("PhysicalBone3D", Godot.PhysicalBone3D.PhysicalBone3D'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

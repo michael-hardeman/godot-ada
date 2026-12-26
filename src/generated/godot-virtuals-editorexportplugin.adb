@@ -73,7 +73,7 @@ package body Godot.Virtuals.EditorExportPlugin is
          Stored : Interfaces.Unsigned_8 with Import, Address => Result;
          Value  : constant Boolean := Callback (Self,
            Godot.EditorExportPlatform.EditorExportPlatform'Class (Runtime.Wrap (Platform_Value,
-           Godot.EditorExportPlatform.EditorExportPlatform'Tag, Counted => True, Owned => False)),
+           Godot.EditorExportPlatform.EditorExportPlatform'Tag, Owned => False)),
            Godot.PackedStringArray_At (Registry.Argument (Arguments, 2)));
       begin
          Stored := Boolean'Pos (Value);
@@ -92,7 +92,7 @@ package body Godot.Virtuals.EditorExportPlugin is
          Stored : System.Address with Import, Address => Result;
          Value  : constant Godot.Resource.Resource'Class := Callback (Self,
            Godot.Resource.Resource'Class (Runtime.Wrap (Resource_Value_Value, Godot.Resource.Resource'Tag,
-           Counted => True, Owned => False)), Godot.GString_At (Registry.Argument (Arguments, 2)));
+           Owned => False)), Godot.GString_At (Registry.Argument (Arguments, 2)));
       begin
          Stored := Godot.Handle (Value);
          if Stored /= System.Null_Address then
@@ -113,7 +113,7 @@ package body Godot.Virtuals.EditorExportPlugin is
          Stored : Interfaces.Unsigned_8 with Import, Address => Result;
          Value  : constant Boolean := Callback (Self,
            Godot.EditorExportPlatform.EditorExportPlatform'Class (Runtime.Wrap (Platform_Value,
-           Godot.EditorExportPlatform.EditorExportPlatform'Tag, Counted => True, Owned => False)),
+           Godot.EditorExportPlatform.EditorExportPlatform'Tag, Owned => False)),
            Godot.PackedStringArray_At (Registry.Argument (Arguments, 2)));
       begin
          Stored := Boolean'Pos (Value);
@@ -131,8 +131,7 @@ package body Godot.Virtuals.EditorExportPlugin is
       declare
          Stored : System.Address with Import, Address => Result;
          Value  : constant Godot.Node.Node'Class := Callback (Self, Godot.Node.Node'Class (Runtime.Wrap (Scene_Value,
-           Godot.Node.Node'Tag, Counted => False, Owned => False)), Godot.GString_At (Registry.Argument (Arguments,
-           2)));
+           Godot.Node.Node'Tag, Owned => False)), Godot.GString_At (Registry.Argument (Arguments, 2)));
       begin
          Stored := Godot.Handle (Value);
       end;
@@ -183,7 +182,7 @@ package body Godot.Virtuals.EditorExportPlugin is
       end if;
       Godot.Store (Result, Callback (Self,
         Godot.EditorExportPlatform.EditorExportPlatform'Class (Runtime.Wrap (Platform_Value,
-        Godot.EditorExportPlatform.EditorExportPlatform'Tag, Counted => True, Owned => False))));
+        Godot.EditorExportPlatform.EditorExportPlatform'Tag, Owned => False))));
    end Get_Export_Options;
 
    procedure Get_Export_Options_Overrides (Instance, Arguments, Result : System.Address) is
@@ -196,7 +195,7 @@ package body Godot.Virtuals.EditorExportPlugin is
       end if;
       Godot.Store (Result, Callback (Self,
         Godot.EditorExportPlatform.EditorExportPlatform'Class (Runtime.Wrap (Platform_Value,
-        Godot.EditorExportPlatform.EditorExportPlatform'Tag, Counted => True, Owned => False))));
+        Godot.EditorExportPlatform.EditorExportPlatform'Tag, Owned => False))));
    end Get_Export_Options_Overrides;
 
    procedure Should_Update_Export_Options (Instance, Arguments, Result : System.Address) is
@@ -211,7 +210,7 @@ package body Godot.Virtuals.EditorExportPlugin is
          Stored : Interfaces.Unsigned_8 with Import, Address => Result;
          Value  : constant Boolean := Callback (Self,
            Godot.EditorExportPlatform.EditorExportPlatform'Class (Runtime.Wrap (Platform_Value,
-           Godot.EditorExportPlatform.EditorExportPlatform'Tag, Counted => True, Owned => False)));
+           Godot.EditorExportPlatform.EditorExportPlatform'Tag, Owned => False)));
       begin
          Stored := Boolean'Pos (Value);
       end;
@@ -229,7 +228,7 @@ package body Godot.Virtuals.EditorExportPlugin is
          Stored : Interfaces.Unsigned_8 with Import, Address => Result;
          Value  : constant Boolean := Callback (Self,
            Godot.EditorExportPlatform.EditorExportPlatform'Class (Runtime.Wrap (Platform_Value,
-           Godot.EditorExportPlatform.EditorExportPlatform'Tag, Counted => True, Owned => False)),
+           Godot.EditorExportPlatform.EditorExportPlatform'Tag, Owned => False)),
            Godot.GString_At (Registry.Argument (Arguments, 2)));
       begin
          Stored := Boolean'Pos (Value);
@@ -246,7 +245,7 @@ package body Godot.Virtuals.EditorExportPlugin is
       end if;
       Godot.Store (Result, Callback (Self,
         Godot.EditorExportPlatform.EditorExportPlatform'Class (Runtime.Wrap (Platform_Value,
-        Godot.EditorExportPlatform.EditorExportPlatform'Tag, Counted => True, Owned => False)),
+        Godot.EditorExportPlatform.EditorExportPlatform'Tag, Owned => False)),
         Godot.GString_At (Registry.Argument (Arguments, 2))));
    end Get_Export_Option_Warning;
 
@@ -261,7 +260,7 @@ package body Godot.Virtuals.EditorExportPlugin is
       end if;
       Godot.Store (Result, Callback (Self,
         Godot.EditorExportPlatform.EditorExportPlatform'Class (Runtime.Wrap (Platform_Value,
-        Godot.EditorExportPlatform.EditorExportPlatform'Tag, Counted => True, Owned => False)), Debug_Value /= 0));
+        Godot.EditorExportPlatform.EditorExportPlatform'Tag, Owned => False)), Debug_Value /= 0));
    end Get_Export_Features;
 
    procedure Get_Name (Instance, Arguments, Result : System.Address) is
@@ -286,7 +285,7 @@ package body Godot.Virtuals.EditorExportPlugin is
          Stored : Interfaces.Unsigned_8 with Import, Address => Result;
          Value  : constant Boolean := Callback (Self,
            Godot.EditorExportPlatform.EditorExportPlatform'Class (Runtime.Wrap (Platform_Value,
-           Godot.EditorExportPlatform.EditorExportPlatform'Tag, Counted => True, Owned => False)));
+           Godot.EditorExportPlatform.EditorExportPlatform'Tag, Owned => False)));
       begin
          Stored := Boolean'Pos (Value);
       end;
@@ -303,7 +302,7 @@ package body Godot.Virtuals.EditorExportPlugin is
       end if;
       Godot.Store (Result, Callback (Self,
         Godot.EditorExportPlatform.EditorExportPlatform'Class (Runtime.Wrap (Platform_Value,
-        Godot.EditorExportPlatform.EditorExportPlatform'Tag, Counted => True, Owned => False)), Debug_Value /= 0));
+        Godot.EditorExportPlatform.EditorExportPlatform'Tag, Owned => False)), Debug_Value /= 0));
    end Get_Android_Dependencies;
 
    procedure Get_Android_Dependencies_Maven_Repos (Instance, Arguments, Result : System.Address) is
@@ -317,7 +316,7 @@ package body Godot.Virtuals.EditorExportPlugin is
       end if;
       Godot.Store (Result, Callback (Self,
         Godot.EditorExportPlatform.EditorExportPlatform'Class (Runtime.Wrap (Platform_Value,
-        Godot.EditorExportPlatform.EditorExportPlatform'Tag, Counted => True, Owned => False)), Debug_Value /= 0));
+        Godot.EditorExportPlatform.EditorExportPlatform'Tag, Owned => False)), Debug_Value /= 0));
    end Get_Android_Dependencies_Maven_Repos;
 
    procedure Get_Android_Libraries (Instance, Arguments, Result : System.Address) is
@@ -331,7 +330,7 @@ package body Godot.Virtuals.EditorExportPlugin is
       end if;
       Godot.Store (Result, Callback (Self,
         Godot.EditorExportPlatform.EditorExportPlatform'Class (Runtime.Wrap (Platform_Value,
-        Godot.EditorExportPlatform.EditorExportPlatform'Tag, Counted => True, Owned => False)), Debug_Value /= 0));
+        Godot.EditorExportPlatform.EditorExportPlatform'Tag, Owned => False)), Debug_Value /= 0));
    end Get_Android_Libraries;
 
    procedure Get_Android_Manifest_Activity_Element_Contents (Instance, Arguments, Result : System.Address) is
@@ -345,7 +344,7 @@ package body Godot.Virtuals.EditorExportPlugin is
       end if;
       Godot.Store (Result, Callback (Self,
         Godot.EditorExportPlatform.EditorExportPlatform'Class (Runtime.Wrap (Platform_Value,
-        Godot.EditorExportPlatform.EditorExportPlatform'Tag, Counted => True, Owned => False)), Debug_Value /= 0));
+        Godot.EditorExportPlatform.EditorExportPlatform'Tag, Owned => False)), Debug_Value /= 0));
    end Get_Android_Manifest_Activity_Element_Contents;
 
    procedure Get_Android_Manifest_Application_Element_Contents (Instance, Arguments, Result : System.Address) is
@@ -359,7 +358,7 @@ package body Godot.Virtuals.EditorExportPlugin is
       end if;
       Godot.Store (Result, Callback (Self,
         Godot.EditorExportPlatform.EditorExportPlatform'Class (Runtime.Wrap (Platform_Value,
-        Godot.EditorExportPlatform.EditorExportPlatform'Tag, Counted => True, Owned => False)), Debug_Value /= 0));
+        Godot.EditorExportPlatform.EditorExportPlatform'Tag, Owned => False)), Debug_Value /= 0));
    end Get_Android_Manifest_Application_Element_Contents;
 
    procedure Get_Android_Manifest_Element_Contents (Instance, Arguments, Result : System.Address) is
@@ -373,7 +372,7 @@ package body Godot.Virtuals.EditorExportPlugin is
       end if;
       Godot.Store (Result, Callback (Self,
         Godot.EditorExportPlatform.EditorExportPlatform'Class (Runtime.Wrap (Platform_Value,
-        Godot.EditorExportPlatform.EditorExportPlatform'Tag, Counted => True, Owned => False)), Debug_Value /= 0));
+        Godot.EditorExportPlatform.EditorExportPlatform'Tag, Owned => False)), Debug_Value /= 0));
    end Get_Android_Manifest_Element_Contents;
 
    procedure Update_Android_Prebuilt_Manifest (Instance, Arguments, Result : System.Address) is
@@ -386,7 +385,7 @@ package body Godot.Virtuals.EditorExportPlugin is
       end if;
       Godot.Store (Result, Callback (Self,
         Godot.EditorExportPlatform.EditorExportPlatform'Class (Runtime.Wrap (Platform_Value,
-        Godot.EditorExportPlatform.EditorExportPlatform'Tag, Counted => True, Owned => False)),
+        Godot.EditorExportPlatform.EditorExportPlatform'Tag, Owned => False)),
         Godot.PackedByteArray_At (Registry.Argument (Arguments, 2))));
    end Update_Android_Prebuilt_Manifest;
 

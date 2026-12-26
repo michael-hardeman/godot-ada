@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with Interfaces;
 with System;
@@ -25,7 +26,7 @@ package body Godot.PacketPeerUDP is
 
    function Create return PacketPeerUDP'Class is
    begin
-      return PacketPeerUDP'Class (Runtime.Construct_Object ("PacketPeerUDP", PacketPeerUDP'Tag, Counted => True));
+      return PacketPeerUDP'Class (Runtime.Construct_Object ("PacketPeerUDP", PacketPeerUDP'Tag));
    end Create;
 
    Bind_Bind : Runtime.Method_Cache;
@@ -33,23 +34,36 @@ package body Godot.PacketPeerUDP is
    function Bind
      (Self          : Godot.PacketPeerUDP.PacketPeerUDP;
       Port          : Integer;
-      Bind_Address  : Godot.GString := +"*";
+      Bind_Address  : Godot.GString := "*";
       Recv_Buf_Size : Integer := 65536) return Godot.Global_Scope.Error is
       Port_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Port);
       Recv_Buf_Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Recv_Buf_Size);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Bind_Bind, "PacketPeerUDP", "bind", 4051239242, Godot.Handle (Self), [Port_Argument'Address,
-         Bind_Address.Value.Native'Address, Recv_Buf_Size_Argument'Address], Result'Address);
+      Runtime.Call (Bind_Bind, "PacketPeerUDP", "bind", 4051239242, Runtime.Not_Null (Godot.Handle (Self)),
+         [Port_Argument'Address, Bind_Address.Value.Native'Address, Recv_Buf_Size_Argument'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Bind;
+
+   procedure Bind
+     (Self          : Godot.PacketPeerUDP.PacketPeerUDP;
+      Port          : Integer;
+      Bind_Address  : Godot.GString := "*";
+      Recv_Buf_Size : Integer := 65536) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Bind (Self => Self, Port => Port,
+        Bind_Address => Bind_Address, Recv_Buf_Size => Recv_Buf_Size);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "PacketPeerUDP.bind: " & Status_Of_Call'Image;
+      end if;
    end Bind;
 
    Close_Bind : Runtime.Method_Cache;
 
    procedure Close (Self : Godot.PacketPeerUDP.PacketPeerUDP) is
    begin
-      Runtime.Call (Close_Bind, "PacketPeerUDP", "close", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Close_Bind, "PacketPeerUDP", "close", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Close;
 
    Wait_Bind : Runtime.Method_Cache;
@@ -57,9 +71,17 @@ package body Godot.PacketPeerUDP is
    function Wait (Self : Godot.PacketPeerUDP.PacketPeerUDP) return Godot.Global_Scope.Error is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Wait_Bind, "PacketPeerUDP", "wait", 166280745, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Wait_Bind, "PacketPeerUDP", "wait", 166280745, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Wait;
+
+   procedure Wait (Self : Godot.PacketPeerUDP.PacketPeerUDP) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Wait (Self => Self);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "PacketPeerUDP.wait: " & Status_Of_Call'Image;
+      end if;
    end Wait;
 
    Is_Bound_Bind : Runtime.Method_Cache;
@@ -67,8 +89,8 @@ package body Godot.PacketPeerUDP is
    function Is_Bound (Self : Godot.PacketPeerUDP.PacketPeerUDP) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Bound_Bind, "PacketPeerUDP", "is_bound", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Is_Bound_Bind, "PacketPeerUDP", "is_bound", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Bound;
 
@@ -81,9 +103,20 @@ package body Godot.PacketPeerUDP is
       Port_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Port);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Connect_To_Host_Bind, "PacketPeerUDP", "connect_to_host", 993915709, Godot.Handle (Self),
-         [Host.Value.Native'Address, Port_Argument'Address], Result'Address);
+      Runtime.Call (Connect_To_Host_Bind, "PacketPeerUDP", "connect_to_host", 993915709,
+         Runtime.Not_Null (Godot.Handle (Self)), [Host.Value.Native'Address, Port_Argument'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Connect_To_Host;
+
+   procedure Connect_To_Host
+     (Self : Godot.PacketPeerUDP.PacketPeerUDP;
+      Host : Godot.GString;
+      Port : Integer) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Connect_To_Host (Self => Self, Host => Host, Port => Port);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "PacketPeerUDP.connect_to_host: " & Status_Of_Call'Image;
+      end if;
    end Connect_To_Host;
 
    Is_Socket_Connected_Bind : Runtime.Method_Cache;
@@ -91,8 +124,8 @@ package body Godot.PacketPeerUDP is
    function Is_Socket_Connected (Self : Godot.PacketPeerUDP.PacketPeerUDP) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Socket_Connected_Bind, "PacketPeerUDP", "is_socket_connected", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Socket_Connected_Bind, "PacketPeerUDP", "is_socket_connected", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Socket_Connected;
 
@@ -101,8 +134,8 @@ package body Godot.PacketPeerUDP is
    function Get_Packet_Ip (Self : Godot.PacketPeerUDP.PacketPeerUDP) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Packet_Ip_Bind, "PacketPeerUDP", "get_packet_ip", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Packet_Ip_Bind, "PacketPeerUDP", "get_packet_ip", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Packet_Ip;
 
@@ -111,8 +144,8 @@ package body Godot.PacketPeerUDP is
    function Get_Packet_Port (Self : Godot.PacketPeerUDP.PacketPeerUDP) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Packet_Port_Bind, "PacketPeerUDP", "get_packet_port", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Packet_Port_Bind, "PacketPeerUDP", "get_packet_port", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Packet_Port;
 
@@ -121,8 +154,8 @@ package body Godot.PacketPeerUDP is
    function Get_Local_Port (Self : Godot.PacketPeerUDP.PacketPeerUDP) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Local_Port_Bind, "PacketPeerUDP", "get_local_port", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Local_Port_Bind, "PacketPeerUDP", "get_local_port", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Local_Port;
 
@@ -135,9 +168,20 @@ package body Godot.PacketPeerUDP is
       Port_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Port);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Set_Dest_Address_Bind, "PacketPeerUDP", "set_dest_address", 993915709, Godot.Handle (Self),
-         [Host.Value.Native'Address, Port_Argument'Address], Result'Address);
+      Runtime.Call (Set_Dest_Address_Bind, "PacketPeerUDP", "set_dest_address", 993915709,
+         Runtime.Not_Null (Godot.Handle (Self)), [Host.Value.Native'Address, Port_Argument'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Set_Dest_Address;
+
+   procedure Set_Dest_Address
+     (Self : Godot.PacketPeerUDP.PacketPeerUDP;
+      Host : Godot.GString;
+      Port : Integer) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Set_Dest_Address (Self => Self, Host => Host, Port => Port);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "PacketPeerUDP.set_dest_address: " & Status_Of_Call'Image;
+      end if;
    end Set_Dest_Address;
 
    Set_Broadcast_Enabled_Bind : Runtime.Method_Cache;
@@ -146,7 +190,7 @@ package body Godot.PacketPeerUDP is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Broadcast_Enabled_Bind, "PacketPeerUDP", "set_broadcast_enabled", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Broadcast_Enabled;
 
    Join_Multicast_Group_Bind : Runtime.Method_Cache;
@@ -158,9 +202,21 @@ package body Godot.PacketPeerUDP is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Join_Multicast_Group_Bind, "PacketPeerUDP", "join_multicast_group", 852856452,
-         Godot.Handle (Self), [Multicast_Address.Value.Native'Address, Interface_Name.Value.Native'Address],
-         Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Multicast_Address.Value.Native'Address,
+         Interface_Name.Value.Native'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Join_Multicast_Group;
+
+   procedure Join_Multicast_Group
+     (Self              : Godot.PacketPeerUDP.PacketPeerUDP;
+      Multicast_Address : Godot.GString;
+      Interface_Name    : Godot.GString) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Join_Multicast_Group (Self => Self,
+        Multicast_Address => Multicast_Address, Interface_Name => Interface_Name);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "PacketPeerUDP.join_multicast_group: " & Status_Of_Call'Image;
+      end if;
    end Join_Multicast_Group;
 
    Leave_Multicast_Group_Bind : Runtime.Method_Cache;
@@ -172,9 +228,21 @@ package body Godot.PacketPeerUDP is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Leave_Multicast_Group_Bind, "PacketPeerUDP", "leave_multicast_group", 852856452,
-         Godot.Handle (Self), [Multicast_Address.Value.Native'Address, Interface_Name.Value.Native'Address],
-         Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Multicast_Address.Value.Native'Address,
+         Interface_Name.Value.Native'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Leave_Multicast_Group;
+
+   procedure Leave_Multicast_Group
+     (Self              : Godot.PacketPeerUDP.PacketPeerUDP;
+      Multicast_Address : Godot.GString;
+      Interface_Name    : Godot.GString) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Leave_Multicast_Group (Self => Self,
+        Multicast_Address => Multicast_Address, Interface_Name => Interface_Name);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "PacketPeerUDP.leave_multicast_group: " & Status_Of_Call'Image;
+      end if;
    end Leave_Multicast_Group;
 
    package body Extension is
@@ -191,6 +259,15 @@ package body Godot.PacketPeerUDP is
          return Conversions.To_Address (Instance);
       end New_Instance;
 
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
+
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
       begin
@@ -203,8 +280,167 @@ package body Godot.PacketPeerUDP is
       begin
          Class := Registry.New_Class (Name, "PacketPeerUDP", New_Instance'Unrestricted_Access,
            Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -213,7 +449,7 @@ package body Godot.PacketPeerUDP is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("PacketPeerUDP", Godot.PacketPeerUDP.PacketPeerUDP'Tag, Make'Access);
+      Runtime.Register_Class ("PacketPeerUDP", Godot.PacketPeerUDP.PacketPeerUDP'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

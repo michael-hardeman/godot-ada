@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Texture2D;
@@ -31,7 +32,7 @@ package body Godot.NinePatchRect is
 
    function Create return NinePatchRect'Class is
    begin
-      return NinePatchRect'Class (Runtime.Construct_Object ("NinePatchRect", NinePatchRect'Tag, Counted => False));
+      return NinePatchRect'Class (Runtime.Construct_Object ("NinePatchRect", NinePatchRect'Tag));
    end Create;
 
    Set_Texture_Bind : Runtime.Method_Cache;
@@ -39,8 +40,8 @@ package body Godot.NinePatchRect is
    procedure Set_Texture (Self : Godot.NinePatchRect.NinePatchRect; Texture : Godot.Texture2D.Texture2D'Class) is
       Texture_Argument : aliased constant System.Address := Godot.Handle (Texture);
    begin
-      Runtime.Call (Set_Texture_Bind, "NinePatchRect", "set_texture", 4051416890, Godot.Handle (Self),
-         [Texture_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Texture_Bind, "NinePatchRect", "set_texture", 4051416890,
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address], System.Null_Address);
    end Set_Texture;
 
    Get_Texture_Bind : Runtime.Method_Cache;
@@ -48,10 +49,9 @@ package body Godot.NinePatchRect is
    function Get_Texture (Self : Godot.NinePatchRect.NinePatchRect) return Godot.Texture2D.Texture2D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Texture_Bind, "NinePatchRect", "get_texture", 3635182373, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Texture_Bind, "NinePatchRect", "get_texture", 3635182373,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Texture;
 
    Set_Patch_Margin_Bind : Runtime.Method_Cache;
@@ -63,8 +63,9 @@ package body Godot.NinePatchRect is
       Margin_Argument : aliased constant Interfaces.Integer_64 := Godot.Global_Scope.Side'Enum_Rep (Margin);
       Value_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Value);
    begin
-      Runtime.Call (Set_Patch_Margin_Bind, "NinePatchRect", "set_patch_margin", 437707142, Godot.Handle (Self),
-         [Margin_Argument'Address, Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Patch_Margin_Bind, "NinePatchRect", "set_patch_margin", 437707142,
+         Runtime.Not_Null (Godot.Handle (Self)), [Margin_Argument'Address, Value_Argument'Address],
+         System.Null_Address);
    end Set_Patch_Margin;
 
    Get_Patch_Margin_Bind : Runtime.Method_Cache;
@@ -75,8 +76,8 @@ package body Godot.NinePatchRect is
       Margin_Argument : aliased constant Interfaces.Integer_64 := Godot.Global_Scope.Side'Enum_Rep (Margin);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Patch_Margin_Bind, "NinePatchRect", "get_patch_margin", 1983885014, Godot.Handle (Self),
-         [Margin_Argument'Address], Result'Address);
+      Runtime.Call (Get_Patch_Margin_Bind, "NinePatchRect", "get_patch_margin", 1983885014,
+         Runtime.Not_Null (Godot.Handle (Self)), [Margin_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Patch_Margin;
 
@@ -85,8 +86,8 @@ package body Godot.NinePatchRect is
    procedure Set_Region_Rect (Self : Godot.NinePatchRect.NinePatchRect; Rect : Godot.Rect2) is
       Rect_Argument : aliased constant Godot.Rect2 := Rect;
    begin
-      Runtime.Call (Set_Region_Rect_Bind, "NinePatchRect", "set_region_rect", 2046264180, Godot.Handle (Self),
-         [Rect_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Region_Rect_Bind, "NinePatchRect", "set_region_rect", 2046264180,
+         Runtime.Not_Null (Godot.Handle (Self)), [Rect_Argument'Address], System.Null_Address);
    end Set_Region_Rect;
 
    Get_Region_Rect_Bind : Runtime.Method_Cache;
@@ -94,8 +95,8 @@ package body Godot.NinePatchRect is
    function Get_Region_Rect (Self : Godot.NinePatchRect.NinePatchRect) return Godot.Rect2 is
       Result : aliased Godot.Rect2;
    begin
-      Runtime.Call (Get_Region_Rect_Bind, "NinePatchRect", "get_region_rect", 1639390495, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Region_Rect_Bind, "NinePatchRect", "get_region_rect", 1639390495,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Region_Rect;
 
@@ -104,8 +105,8 @@ package body Godot.NinePatchRect is
    procedure Set_Draw_Center (Self : Godot.NinePatchRect.NinePatchRect; Draw_Center : Boolean) is
       Draw_Center_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Draw_Center);
    begin
-      Runtime.Call (Set_Draw_Center_Bind, "NinePatchRect", "set_draw_center", 2586408642, Godot.Handle (Self),
-         [Draw_Center_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Draw_Center_Bind, "NinePatchRect", "set_draw_center", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Draw_Center_Argument'Address], System.Null_Address);
    end Set_Draw_Center;
 
    Is_Draw_Center_Enabled_Bind : Runtime.Method_Cache;
@@ -114,7 +115,7 @@ package body Godot.NinePatchRect is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Draw_Center_Enabled_Bind, "NinePatchRect", "is_draw_center_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Draw_Center_Enabled;
 
@@ -126,7 +127,7 @@ package body Godot.NinePatchRect is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.NinePatchRect.AxisStretchMode'Enum_Rep (Mode);
    begin
       Runtime.Call (Set_H_Axis_Stretch_Mode_Bind, "NinePatchRect", "set_h_axis_stretch_mode", 3219608417,
-         Godot.Handle (Self), [Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_H_Axis_Stretch_Mode;
 
    Get_H_Axis_Stretch_Mode_Bind : Runtime.Method_Cache;
@@ -136,7 +137,7 @@ package body Godot.NinePatchRect is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_H_Axis_Stretch_Mode_Bind, "NinePatchRect", "get_h_axis_stretch_mode", 3317113799,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.NinePatchRect.AxisStretchMode'Enum_Val (Result);
    end Get_H_Axis_Stretch_Mode;
 
@@ -148,7 +149,7 @@ package body Godot.NinePatchRect is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.NinePatchRect.AxisStretchMode'Enum_Rep (Mode);
    begin
       Runtime.Call (Set_V_Axis_Stretch_Mode_Bind, "NinePatchRect", "set_v_axis_stretch_mode", 3219608417,
-         Godot.Handle (Self), [Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_V_Axis_Stretch_Mode;
 
    Get_V_Axis_Stretch_Mode_Bind : Runtime.Method_Cache;
@@ -158,7 +159,7 @@ package body Godot.NinePatchRect is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_V_Axis_Stretch_Mode_Bind, "NinePatchRect", "get_v_axis_stretch_mode", 3317113799,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.NinePatchRect.AxisStretchMode'Enum_Val (Result);
    end Get_V_Axis_Stretch_Mode;
 
@@ -175,6 +176,15 @@ package body Godot.NinePatchRect is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -474,8 +484,167 @@ package body Godot.NinePatchRect is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -484,7 +653,7 @@ package body Godot.NinePatchRect is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("NinePatchRect", Godot.NinePatchRect.NinePatchRect'Tag, Make'Access);
+      Runtime.Register_Class ("NinePatchRect", Godot.NinePatchRect.NinePatchRect'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.HScrollBar;
 with Godot.InputEvent;
 with Godot.PopupMenu;
@@ -36,7 +37,7 @@ package body Godot.TextEdit is
 
    function Create return TextEdit'Class is
    begin
-      return TextEdit'Class (Runtime.Construct_Object ("TextEdit", TextEdit'Tag, Counted => False));
+      return TextEdit'Class (Runtime.Construct_Object ("TextEdit", TextEdit'Tag));
    end Create;
 
    Has_Ime_Text_Bind : Runtime.Method_Cache;
@@ -44,7 +45,7 @@ package body Godot.TextEdit is
    function Has_Ime_Text (Self : Godot.TextEdit.TextEdit) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Ime_Text_Bind, "TextEdit", "has_ime_text", 36873697, Godot.Handle (Self),
+      Runtime.Call (Has_Ime_Text_Bind, "TextEdit", "has_ime_text", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Has_Ime_Text;
@@ -53,16 +54,16 @@ package body Godot.TextEdit is
 
    procedure Cancel_Ime (Self : Godot.TextEdit.TextEdit) is
    begin
-      Runtime.Call (Cancel_Ime_Bind, "TextEdit", "cancel_ime", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Cancel_Ime_Bind, "TextEdit", "cancel_ime", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Cancel_Ime;
 
    Apply_Ime_Bind : Runtime.Method_Cache;
 
    procedure Apply_Ime (Self : Godot.TextEdit.TextEdit) is
    begin
-      Runtime.Call (Apply_Ime_Bind, "TextEdit", "apply_ime", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Apply_Ime_Bind, "TextEdit", "apply_ime", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Apply_Ime;
 
    Set_Editable_Bind : Runtime.Method_Cache;
@@ -70,7 +71,7 @@ package body Godot.TextEdit is
    procedure Set_Editable (Self : Godot.TextEdit.TextEdit; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Editable_Bind, "TextEdit", "set_editable", 2586408642, Godot.Handle (Self),
+      Runtime.Call (Set_Editable_Bind, "TextEdit", "set_editable", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
          [Enabled_Argument'Address], System.Null_Address);
    end Set_Editable;
 
@@ -79,8 +80,8 @@ package body Godot.TextEdit is
    function Is_Editable (Self : Godot.TextEdit.TextEdit) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Editable_Bind, "TextEdit", "is_editable", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Is_Editable_Bind, "TextEdit", "is_editable", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Editable;
 
@@ -89,8 +90,8 @@ package body Godot.TextEdit is
    procedure Set_Text_Direction (Self : Godot.TextEdit.TextEdit; Direction : Godot.Control.TextDirection) is
       Direction_Argument : aliased constant Interfaces.Integer_64 := Godot.Control.TextDirection'Enum_Rep (Direction);
    begin
-      Runtime.Call (Set_Text_Direction_Bind, "TextEdit", "set_text_direction", 119160795, Godot.Handle (Self),
-         [Direction_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Text_Direction_Bind, "TextEdit", "set_text_direction", 119160795,
+         Runtime.Not_Null (Godot.Handle (Self)), [Direction_Argument'Address], System.Null_Address);
    end Set_Text_Direction;
 
    Get_Text_Direction_Bind : Runtime.Method_Cache;
@@ -98,8 +99,8 @@ package body Godot.TextEdit is
    function Get_Text_Direction (Self : Godot.TextEdit.TextEdit) return Godot.Control.TextDirection is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Text_Direction_Bind, "TextEdit", "get_text_direction", 797257663, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Text_Direction_Bind, "TextEdit", "get_text_direction", 797257663,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Control.TextDirection'Enum_Val (Result);
    end Get_Text_Direction;
 
@@ -107,7 +108,7 @@ package body Godot.TextEdit is
 
    procedure Set_Language (Self : Godot.TextEdit.TextEdit; Language : Godot.GString) is
    begin
-      Runtime.Call (Set_Language_Bind, "TextEdit", "set_language", 83702148, Godot.Handle (Self),
+      Runtime.Call (Set_Language_Bind, "TextEdit", "set_language", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
          [Language.Value.Native'Address], System.Null_Address);
    end Set_Language;
 
@@ -116,7 +117,7 @@ package body Godot.TextEdit is
    function Get_Language (Self : Godot.TextEdit.TextEdit) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Language_Bind, "TextEdit", "get_language", 201670096, Godot.Handle (Self),
+      Runtime.Call (Get_Language_Bind, "TextEdit", "get_language", 201670096, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Language;
@@ -130,7 +131,7 @@ package body Godot.TextEdit is
         Godot.TextServer.StructuredTextParser'Enum_Rep (Parser);
    begin
       Runtime.Call (Set_Structured_Text_Bidi_Override_Bind, "TextEdit", "set_structured_text_bidi_override", 55961453,
-         Godot.Handle (Self), [Parser_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Parser_Argument'Address], System.Null_Address);
    end Set_Structured_Text_Bidi_Override;
 
    Get_Structured_Text_Bidi_Override_Bind : Runtime.Method_Cache;
@@ -140,7 +141,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Structured_Text_Bidi_Override_Bind, "TextEdit", "get_structured_text_bidi_override",
-         3385126229, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         3385126229, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.StructuredTextParser'Enum_Val (Result);
    end Get_Structured_Text_Bidi_Override;
 
@@ -149,8 +150,8 @@ package body Godot.TextEdit is
    procedure Set_Structured_Text_Bidi_Override_Options (Self : Godot.TextEdit.TextEdit; Args : Godot.GArray) is
    begin
       Runtime.Call (Set_Structured_Text_Bidi_Override_Options_Bind, "TextEdit",
-         "set_structured_text_bidi_override_options", 381264803, Godot.Handle (Self), [Args.Value.Native'Address],
-         System.Null_Address);
+         "set_structured_text_bidi_override_options", 381264803, Runtime.Not_Null (Godot.Handle (Self)),
+         [Args.Value.Native'Address], System.Null_Address);
    end Set_Structured_Text_Bidi_Override_Options;
 
    Get_Structured_Text_Bidi_Override_Options_Bind : Runtime.Method_Cache;
@@ -159,8 +160,8 @@ package body Godot.TextEdit is
       Result : aliased Godot.GArray;
    begin
       Runtime.Call (Get_Structured_Text_Bidi_Override_Options_Bind, "TextEdit",
-         "get_structured_text_bidi_override_options", 3995934104, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+         "get_structured_text_bidi_override_options", 3995934104, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Structured_Text_Bidi_Override_Options;
 
@@ -169,7 +170,7 @@ package body Godot.TextEdit is
    procedure Set_Tab_Size (Self : Godot.TextEdit.TextEdit; Size : Integer) is
       Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Size);
    begin
-      Runtime.Call (Set_Tab_Size_Bind, "TextEdit", "set_tab_size", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Set_Tab_Size_Bind, "TextEdit", "set_tab_size", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Size_Argument'Address], System.Null_Address);
    end Set_Tab_Size;
 
@@ -178,7 +179,7 @@ package body Godot.TextEdit is
    function Get_Tab_Size (Self : Godot.TextEdit.TextEdit) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Tab_Size_Bind, "TextEdit", "get_tab_size", 3905245786, Godot.Handle (Self),
+      Runtime.Call (Get_Tab_Size_Bind, "TextEdit", "get_tab_size", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Tab_Size;
@@ -189,7 +190,7 @@ package body Godot.TextEdit is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Indent_Wrapped_Lines_Bind, "TextEdit", "set_indent_wrapped_lines", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Indent_Wrapped_Lines;
 
    Is_Indent_Wrapped_Lines_Bind : Runtime.Method_Cache;
@@ -198,7 +199,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Indent_Wrapped_Lines_Bind, "TextEdit", "is_indent_wrapped_lines", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Indent_Wrapped_Lines;
 
@@ -207,8 +208,8 @@ package body Godot.TextEdit is
    procedure Set_Tab_Input_Mode (Self : Godot.TextEdit.TextEdit; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Tab_Input_Mode_Bind, "TextEdit", "set_tab_input_mode", 2586408642, Godot.Handle (Self),
-         [Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Tab_Input_Mode_Bind, "TextEdit", "set_tab_input_mode", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Tab_Input_Mode;
 
    Get_Tab_Input_Mode_Bind : Runtime.Method_Cache;
@@ -216,8 +217,8 @@ package body Godot.TextEdit is
    function Get_Tab_Input_Mode (Self : Godot.TextEdit.TextEdit) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Tab_Input_Mode_Bind, "TextEdit", "get_tab_input_mode", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Tab_Input_Mode_Bind, "TextEdit", "get_tab_input_mode", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Tab_Input_Mode;
 
@@ -227,7 +228,7 @@ package body Godot.TextEdit is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Overtype_Mode_Enabled_Bind, "TextEdit", "set_overtype_mode_enabled", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Overtype_Mode_Enabled;
 
    Is_Overtype_Mode_Enabled_Bind : Runtime.Method_Cache;
@@ -236,7 +237,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Overtype_Mode_Enabled_Bind, "TextEdit", "is_overtype_mode_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Overtype_Mode_Enabled;
 
@@ -246,7 +247,7 @@ package body Godot.TextEdit is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Context_Menu_Enabled_Bind, "TextEdit", "set_context_menu_enabled", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Context_Menu_Enabled;
 
    Is_Context_Menu_Enabled_Bind : Runtime.Method_Cache;
@@ -255,7 +256,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Context_Menu_Enabled_Bind, "TextEdit", "is_context_menu_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Context_Menu_Enabled;
 
@@ -265,7 +266,7 @@ package body Godot.TextEdit is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Emoji_Menu_Enabled_Bind, "TextEdit", "set_emoji_menu_enabled", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Emoji_Menu_Enabled;
 
    Is_Emoji_Menu_Enabled_Bind : Runtime.Method_Cache;
@@ -273,8 +274,8 @@ package body Godot.TextEdit is
    function Is_Emoji_Menu_Enabled (Self : Godot.TextEdit.TextEdit) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Emoji_Menu_Enabled_Bind, "TextEdit", "is_emoji_menu_enabled", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Emoji_Menu_Enabled_Bind, "TextEdit", "is_emoji_menu_enabled", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Emoji_Menu_Enabled;
 
@@ -284,7 +285,7 @@ package body Godot.TextEdit is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Backspace_Deletes_Composite_Character_Enabled_Bind, "TextEdit",
-         "set_backspace_deletes_composite_character_enabled", 2586408642, Godot.Handle (Self),
+         "set_backspace_deletes_composite_character_enabled", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
          [Enable_Argument'Address], System.Null_Address);
    end Set_Backspace_Deletes_Composite_Character_Enabled;
 
@@ -294,8 +295,8 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Backspace_Deletes_Composite_Character_Enabled_Bind, "TextEdit",
-         "is_backspace_deletes_composite_character_enabled", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+         "is_backspace_deletes_composite_character_enabled", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Backspace_Deletes_Composite_Character_Enabled;
 
@@ -305,7 +306,7 @@ package body Godot.TextEdit is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Shortcut_Keys_Enabled_Bind, "TextEdit", "set_shortcut_keys_enabled", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Shortcut_Keys_Enabled;
 
    Is_Shortcut_Keys_Enabled_Bind : Runtime.Method_Cache;
@@ -314,7 +315,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Shortcut_Keys_Enabled_Bind, "TextEdit", "is_shortcut_keys_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Shortcut_Keys_Enabled;
 
@@ -324,7 +325,7 @@ package body Godot.TextEdit is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Virtual_Keyboard_Enabled_Bind, "TextEdit", "set_virtual_keyboard_enabled", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Virtual_Keyboard_Enabled;
 
    Is_Virtual_Keyboard_Enabled_Bind : Runtime.Method_Cache;
@@ -333,7 +334,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Virtual_Keyboard_Enabled_Bind, "TextEdit", "is_virtual_keyboard_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Virtual_Keyboard_Enabled;
 
@@ -343,7 +344,7 @@ package body Godot.TextEdit is
       Show_On_Focus_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Show_On_Focus);
    begin
       Runtime.Call (Set_Virtual_Keyboard_Show_On_Focus_Bind, "TextEdit", "set_virtual_keyboard_show_on_focus",
-         2586408642, Godot.Handle (Self), [Show_On_Focus_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Show_On_Focus_Argument'Address], System.Null_Address);
    end Set_Virtual_Keyboard_Show_On_Focus;
 
    Get_Virtual_Keyboard_Show_On_Focus_Bind : Runtime.Method_Cache;
@@ -352,7 +353,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Virtual_Keyboard_Show_On_Focus_Bind, "TextEdit", "get_virtual_keyboard_show_on_focus",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Virtual_Keyboard_Show_On_Focus;
 
@@ -362,7 +363,7 @@ package body Godot.TextEdit is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Middle_Mouse_Paste_Enabled_Bind, "TextEdit", "set_middle_mouse_paste_enabled", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Middle_Mouse_Paste_Enabled;
 
    Is_Middle_Mouse_Paste_Enabled_Bind : Runtime.Method_Cache;
@@ -371,7 +372,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Middle_Mouse_Paste_Enabled_Bind, "TextEdit", "is_middle_mouse_paste_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Middle_Mouse_Paste_Enabled;
 
@@ -381,7 +382,7 @@ package body Godot.TextEdit is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Empty_Selection_Clipboard_Enabled_Bind, "TextEdit", "set_empty_selection_clipboard_enabled",
-         2586408642, Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Empty_Selection_Clipboard_Enabled;
 
    Is_Empty_Selection_Clipboard_Enabled_Bind : Runtime.Method_Cache;
@@ -390,7 +391,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Empty_Selection_Clipboard_Enabled_Bind, "TextEdit", "is_empty_selection_clipboard_enabled",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Empty_Selection_Clipboard_Enabled;
 
@@ -398,16 +399,16 @@ package body Godot.TextEdit is
 
    procedure Clear (Self : Godot.TextEdit.TextEdit) is
    begin
-      Runtime.Call (Clear_Bind, "TextEdit", "clear", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Clear_Bind, "TextEdit", "clear", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear;
 
    Set_Text_Bind : Runtime.Method_Cache;
 
    procedure Set_Text (Self : Godot.TextEdit.TextEdit; Text : Godot.GString) is
    begin
-      Runtime.Call (Set_Text_Bind, "TextEdit", "set_text", 83702148, Godot.Handle (Self), [Text.Value.Native'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Text_Bind, "TextEdit", "set_text", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
+         [Text.Value.Native'Address], System.Null_Address);
    end Set_Text;
 
    Get_Text_Bind : Runtime.Method_Cache;
@@ -415,8 +416,8 @@ package body Godot.TextEdit is
    function Get_Text (Self : Godot.TextEdit.TextEdit) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Text_Bind, "TextEdit", "get_text", 201670096, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Text_Bind, "TextEdit", "get_text", 201670096, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Text;
 
@@ -425,8 +426,8 @@ package body Godot.TextEdit is
    function Get_Line_Count (Self : Godot.TextEdit.TextEdit) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Line_Count_Bind, "TextEdit", "get_line_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Line_Count_Bind, "TextEdit", "get_line_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Line_Count;
 
@@ -434,8 +435,8 @@ package body Godot.TextEdit is
 
    procedure Set_Placeholder (Self : Godot.TextEdit.TextEdit; Text : Godot.GString) is
    begin
-      Runtime.Call (Set_Placeholder_Bind, "TextEdit", "set_placeholder", 83702148, Godot.Handle (Self),
-         [Text.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Placeholder_Bind, "TextEdit", "set_placeholder", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Text.Value.Native'Address], System.Null_Address);
    end Set_Placeholder;
 
    Get_Placeholder_Bind : Runtime.Method_Cache;
@@ -443,8 +444,8 @@ package body Godot.TextEdit is
    function Get_Placeholder (Self : Godot.TextEdit.TextEdit) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Placeholder_Bind, "TextEdit", "get_placeholder", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Placeholder_Bind, "TextEdit", "get_placeholder", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Placeholder;
 
@@ -456,8 +457,8 @@ package body Godot.TextEdit is
       New_Text : Godot.GString) is
       Line_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Line);
    begin
-      Runtime.Call (Set_Line_Bind, "TextEdit", "set_line", 501894301, Godot.Handle (Self), [Line_Argument'Address,
-         New_Text.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Line_Bind, "TextEdit", "set_line", 501894301, Runtime.Not_Null (Godot.Handle (Self)),
+         [Line_Argument'Address, New_Text.Value.Native'Address], System.Null_Address);
    end Set_Line;
 
    Get_Line_Bind : Runtime.Method_Cache;
@@ -466,8 +467,8 @@ package body Godot.TextEdit is
       Line_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Line);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Line_Bind, "TextEdit", "get_line", 844755477, Godot.Handle (Self), [Line_Argument'Address],
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Line_Bind, "TextEdit", "get_line", 844755477, Runtime.Not_Null (Godot.Handle (Self)),
+         [Line_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Line;
 
@@ -477,8 +478,8 @@ package body Godot.TextEdit is
       Line_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Line);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Line_With_Ime_Bind, "TextEdit", "get_line_with_ime", 844755477, Godot.Handle (Self),
-         [Line_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Line_With_Ime_Bind, "TextEdit", "get_line_with_ime", 844755477,
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Line_With_Ime;
 
@@ -492,8 +493,8 @@ package body Godot.TextEdit is
       Wrap_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Wrap_Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Line_Width_Bind, "TextEdit", "get_line_width", 688195400, Godot.Handle (Self),
-         [Line_Argument'Address, Wrap_Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Line_Width_Bind, "TextEdit", "get_line_width", 688195400,
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address, Wrap_Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Line_Width;
 
@@ -502,8 +503,8 @@ package body Godot.TextEdit is
    function Get_Line_Height (Self : Godot.TextEdit.TextEdit) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Line_Height_Bind, "TextEdit", "get_line_height", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Line_Height_Bind, "TextEdit", "get_line_height", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Line_Height;
 
@@ -513,8 +514,8 @@ package body Godot.TextEdit is
       Line_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Line);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Indent_Level_Bind, "TextEdit", "get_indent_level", 923996154, Godot.Handle (Self),
-         [Line_Argument'Address], Result'Address);
+      Runtime.Call (Get_Indent_Level_Bind, "TextEdit", "get_indent_level", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Indent_Level;
 
@@ -525,7 +526,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_First_Non_Whitespace_Column_Bind, "TextEdit", "get_first_non_whitespace_column", 923996154,
-         Godot.Handle (Self), [Line_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_First_Non_Whitespace_Column;
 
@@ -538,7 +539,7 @@ package body Godot.TextEdit is
       From_Line_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (From_Line);
       To_Line_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Line);
    begin
-      Runtime.Call (Swap_Lines_Bind, "TextEdit", "swap_lines", 3937882851, Godot.Handle (Self),
+      Runtime.Call (Swap_Lines_Bind, "TextEdit", "swap_lines", 3937882851, Runtime.Not_Null (Godot.Handle (Self)),
          [From_Line_Argument'Address, To_Line_Argument'Address], System.Null_Address);
    end Swap_Lines;
 
@@ -550,8 +551,9 @@ package body Godot.TextEdit is
       Text : Godot.GString) is
       Line_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Line);
    begin
-      Runtime.Call (Insert_Line_At_Bind, "TextEdit", "insert_line_at", 501894301, Godot.Handle (Self),
-         [Line_Argument'Address, Text.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Insert_Line_At_Bind, "TextEdit", "insert_line_at", 501894301,
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address, Text.Value.Native'Address],
+         System.Null_Address);
    end Insert_Line_At;
 
    Remove_Line_At_Bind : Runtime.Method_Cache;
@@ -563,8 +565,9 @@ package body Godot.TextEdit is
       Line_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Line);
       Move_Carets_Down_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Move_Carets_Down);
    begin
-      Runtime.Call (Remove_Line_At_Bind, "TextEdit", "remove_line_at", 972357352, Godot.Handle (Self),
-         [Line_Argument'Address, Move_Carets_Down_Argument'Address], System.Null_Address);
+      Runtime.Call (Remove_Line_At_Bind, "TextEdit", "remove_line_at", 972357352,
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address, Move_Carets_Down_Argument'Address],
+         System.Null_Address);
    end Remove_Line_At;
 
    Insert_Text_At_Caret_Bind : Runtime.Method_Cache;
@@ -575,8 +578,9 @@ package body Godot.TextEdit is
       Caret_Index : Integer := -1) is
       Caret_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caret_Index);
    begin
-      Runtime.Call (Insert_Text_At_Caret_Bind, "TextEdit", "insert_text_at_caret", 2697778442, Godot.Handle (Self),
-         [Text.Value.Native'Address, Caret_Index_Argument'Address], System.Null_Address);
+      Runtime.Call (Insert_Text_At_Caret_Bind, "TextEdit", "insert_text_at_caret", 2697778442,
+         Runtime.Not_Null (Godot.Handle (Self)), [Text.Value.Native'Address, Caret_Index_Argument'Address],
+         System.Null_Address);
    end Insert_Text_At_Caret;
 
    Insert_Text_Bind : Runtime.Method_Cache;
@@ -593,7 +597,7 @@ package body Godot.TextEdit is
       Before_Selection_Begin_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Before_Selection_Begin);
       Before_Selection_End_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Before_Selection_End);
    begin
-      Runtime.Call (Insert_Text_Bind, "TextEdit", "insert_text", 1881564334, Godot.Handle (Self),
+      Runtime.Call (Insert_Text_Bind, "TextEdit", "insert_text", 1881564334, Runtime.Not_Null (Godot.Handle (Self)),
          [Text.Value.Native'Address, Line_Argument'Address, Column_Argument'Address,
          Before_Selection_Begin_Argument'Address, Before_Selection_End_Argument'Address], System.Null_Address);
    end Insert_Text;
@@ -611,7 +615,7 @@ package body Godot.TextEdit is
       To_Line_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Line);
       To_Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Column);
    begin
-      Runtime.Call (Remove_Text_Bind, "TextEdit", "remove_text", 4275841770, Godot.Handle (Self),
+      Runtime.Call (Remove_Text_Bind, "TextEdit", "remove_text", 4275841770, Runtime.Not_Null (Godot.Handle (Self)),
          [From_Line_Argument'Address, From_Column_Argument'Address, To_Line_Argument'Address,
          To_Column_Argument'Address], System.Null_Address);
    end Remove_Text;
@@ -622,7 +626,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Last_Unhidden_Line_Bind, "TextEdit", "get_last_unhidden_line", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Last_Unhidden_Line;
 
@@ -637,7 +641,8 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Next_Visible_Line_Offset_From_Bind, "TextEdit", "get_next_visible_line_offset_from",
-         3175239445, Godot.Handle (Self), [Line_Argument'Address, Visible_Amount_Argument'Address], Result'Address);
+         3175239445, Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address, Visible_Amount_Argument'Address],
+         Result'Address);
       return Integer (Result);
    end Get_Next_Visible_Line_Offset_From;
 
@@ -654,8 +659,8 @@ package body Godot.TextEdit is
       Result : aliased Godot.Vector2i;
    begin
       Runtime.Call (Get_Next_Visible_Line_Index_Offset_From_Bind, "TextEdit",
-         "get_next_visible_line_index_offset_from", 3386475622, Godot.Handle (Self), [Line_Argument'Address,
-         Wrap_Index_Argument'Address, Visible_Amount_Argument'Address], Result'Address);
+         "get_next_visible_line_index_offset_from", 3386475622, Runtime.Not_Null (Godot.Handle (Self)),
+         [Line_Argument'Address, Wrap_Index_Argument'Address, Visible_Amount_Argument'Address], Result'Address);
       return Result;
    end Get_Next_Visible_Line_Index_Offset_From;
 
@@ -664,7 +669,7 @@ package body Godot.TextEdit is
    procedure Backspace (Self : Godot.TextEdit.TextEdit; Caret_Index : Integer := -1) is
       Caret_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caret_Index);
    begin
-      Runtime.Call (Backspace_Bind, "TextEdit", "backspace", 1025054187, Godot.Handle (Self),
+      Runtime.Call (Backspace_Bind, "TextEdit", "backspace", 1025054187, Runtime.Not_Null (Godot.Handle (Self)),
          [Caret_Index_Argument'Address], System.Null_Address);
    end Backspace;
 
@@ -673,8 +678,8 @@ package body Godot.TextEdit is
    procedure Cut (Self : Godot.TextEdit.TextEdit; Caret_Index : Integer := -1) is
       Caret_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caret_Index);
    begin
-      Runtime.Call (Cut_Bind, "TextEdit", "cut", 1025054187, Godot.Handle (Self), [Caret_Index_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Cut_Bind, "TextEdit", "cut", 1025054187, Runtime.Not_Null (Godot.Handle (Self)),
+         [Caret_Index_Argument'Address], System.Null_Address);
    end Cut;
 
    Copy_Bind : Runtime.Method_Cache;
@@ -682,8 +687,8 @@ package body Godot.TextEdit is
    procedure Copy (Self : Godot.TextEdit.TextEdit; Caret_Index : Integer := -1) is
       Caret_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caret_Index);
    begin
-      Runtime.Call (Copy_Bind, "TextEdit", "copy", 1025054187, Godot.Handle (Self), [Caret_Index_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Copy_Bind, "TextEdit", "copy", 1025054187, Runtime.Not_Null (Godot.Handle (Self)),
+         [Caret_Index_Argument'Address], System.Null_Address);
    end Copy;
 
    Paste_Bind : Runtime.Method_Cache;
@@ -691,8 +696,8 @@ package body Godot.TextEdit is
    procedure Paste (Self : Godot.TextEdit.TextEdit; Caret_Index : Integer := -1) is
       Caret_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caret_Index);
    begin
-      Runtime.Call (Paste_Bind, "TextEdit", "paste", 1025054187, Godot.Handle (Self), [Caret_Index_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Paste_Bind, "TextEdit", "paste", 1025054187, Runtime.Not_Null (Godot.Handle (Self)),
+         [Caret_Index_Argument'Address], System.Null_Address);
    end Paste;
 
    Paste_Primary_Clipboard_Bind : Runtime.Method_Cache;
@@ -701,7 +706,7 @@ package body Godot.TextEdit is
       Caret_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caret_Index);
    begin
       Runtime.Call (Paste_Primary_Clipboard_Bind, "TextEdit", "paste_primary_clipboard", 1025054187,
-         Godot.Handle (Self), [Caret_Index_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Caret_Index_Argument'Address], System.Null_Address);
    end Paste_Primary_Clipboard;
 
    Start_Action_Bind : Runtime.Method_Cache;
@@ -709,7 +714,7 @@ package body Godot.TextEdit is
    procedure Start_Action (Self : Godot.TextEdit.TextEdit; Action : Godot.TextEdit.EditAction) is
       Action_Argument : aliased constant Interfaces.Integer_64 := Godot.TextEdit.EditAction'Enum_Rep (Action);
    begin
-      Runtime.Call (Start_Action_Bind, "TextEdit", "start_action", 2834827583, Godot.Handle (Self),
+      Runtime.Call (Start_Action_Bind, "TextEdit", "start_action", 2834827583, Runtime.Not_Null (Godot.Handle (Self)),
          [Action_Argument'Address], System.Null_Address);
    end Start_Action;
 
@@ -717,8 +722,8 @@ package body Godot.TextEdit is
 
    procedure End_Action (Self : Godot.TextEdit.TextEdit) is
    begin
-      Runtime.Call (End_Action_Bind, "TextEdit", "end_action", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (End_Action_Bind, "TextEdit", "end_action", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end End_Action;
 
    Begin_Complex_Operation_Bind : Runtime.Method_Cache;
@@ -726,15 +731,15 @@ package body Godot.TextEdit is
    procedure Begin_Complex_Operation (Self : Godot.TextEdit.TextEdit) is
    begin
       Runtime.Call (Begin_Complex_Operation_Bind, "TextEdit", "begin_complex_operation", 3218959716,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Begin_Complex_Operation;
 
    End_Complex_Operation_Bind : Runtime.Method_Cache;
 
    procedure End_Complex_Operation (Self : Godot.TextEdit.TextEdit) is
    begin
-      Runtime.Call (End_Complex_Operation_Bind, "TextEdit", "end_complex_operation", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (End_Complex_Operation_Bind, "TextEdit", "end_complex_operation", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end End_Complex_Operation;
 
    Has_Undo_Bind : Runtime.Method_Cache;
@@ -742,8 +747,8 @@ package body Godot.TextEdit is
    function Has_Undo (Self : Godot.TextEdit.TextEdit) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Undo_Bind, "TextEdit", "has_undo", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Has_Undo_Bind, "TextEdit", "has_undo", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Has_Undo;
 
@@ -752,8 +757,8 @@ package body Godot.TextEdit is
    function Has_Redo (Self : Godot.TextEdit.TextEdit) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Redo_Bind, "TextEdit", "has_redo", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Has_Redo_Bind, "TextEdit", "has_redo", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Has_Redo;
 
@@ -761,32 +766,32 @@ package body Godot.TextEdit is
 
    procedure Undo (Self : Godot.TextEdit.TextEdit) is
    begin
-      Runtime.Call (Undo_Bind, "TextEdit", "undo", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Undo_Bind, "TextEdit", "undo", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Undo;
 
    Redo_Bind : Runtime.Method_Cache;
 
    procedure Redo (Self : Godot.TextEdit.TextEdit) is
    begin
-      Runtime.Call (Redo_Bind, "TextEdit", "redo", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Redo_Bind, "TextEdit", "redo", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Redo;
 
    Clear_Undo_History_Bind : Runtime.Method_Cache;
 
    procedure Clear_Undo_History (Self : Godot.TextEdit.TextEdit) is
    begin
-      Runtime.Call (Clear_Undo_History_Bind, "TextEdit", "clear_undo_history", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Clear_Undo_History_Bind, "TextEdit", "clear_undo_history", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear_Undo_History;
 
    Tag_Saved_Version_Bind : Runtime.Method_Cache;
 
    procedure Tag_Saved_Version (Self : Godot.TextEdit.TextEdit) is
    begin
-      Runtime.Call (Tag_Saved_Version_Bind, "TextEdit", "tag_saved_version", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Tag_Saved_Version_Bind, "TextEdit", "tag_saved_version", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Tag_Saved_Version;
 
    Get_Version_Bind : Runtime.Method_Cache;
@@ -794,7 +799,7 @@ package body Godot.TextEdit is
    function Get_Version (Self : Godot.TextEdit.TextEdit) return Interfaces.Unsigned_32 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Version_Bind, "TextEdit", "get_version", 3905245786, Godot.Handle (Self),
+      Runtime.Call (Get_Version_Bind, "TextEdit", "get_version", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Version;
@@ -804,8 +809,8 @@ package body Godot.TextEdit is
    function Get_Saved_Version (Self : Godot.TextEdit.TextEdit) return Interfaces.Unsigned_32 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Saved_Version_Bind, "TextEdit", "get_saved_version", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Saved_Version_Bind, "TextEdit", "get_saved_version", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Saved_Version;
 
@@ -813,8 +818,8 @@ package body Godot.TextEdit is
 
    procedure Set_Search_Text (Self : Godot.TextEdit.TextEdit; Search_Text : Godot.GString) is
    begin
-      Runtime.Call (Set_Search_Text_Bind, "TextEdit", "set_search_text", 83702148, Godot.Handle (Self),
-         [Search_Text.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Search_Text_Bind, "TextEdit", "set_search_text", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Search_Text.Value.Native'Address], System.Null_Address);
    end Set_Search_Text;
 
    Set_Search_Flags_Bind : Runtime.Method_Cache;
@@ -822,8 +827,8 @@ package body Godot.TextEdit is
    procedure Set_Search_Flags (Self : Godot.TextEdit.TextEdit; Flags : Interfaces.Unsigned_32) is
       Flags_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Flags);
    begin
-      Runtime.Call (Set_Search_Flags_Bind, "TextEdit", "set_search_flags", 1286410249, Godot.Handle (Self),
-         [Flags_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Search_Flags_Bind, "TextEdit", "set_search_flags", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Flags_Argument'Address], System.Null_Address);
    end Set_Search_Flags;
 
    Search_Bind : Runtime.Method_Cache;
@@ -839,8 +844,9 @@ package body Godot.TextEdit is
       From_Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (From_Column);
       Result : aliased Godot.Vector2i;
    begin
-      Runtime.Call (Search_Bind, "TextEdit", "search", 1203739136, Godot.Handle (Self), [Text.Value.Native'Address,
-         Flags_Argument'Address, From_Line_Argument'Address, From_Column_Argument'Address], Result'Address);
+      Runtime.Call (Search_Bind, "TextEdit", "search", 1203739136, Runtime.Not_Null (Godot.Handle (Self)),
+         [Text.Value.Native'Address, Flags_Argument'Address, From_Line_Argument'Address,
+         From_Column_Argument'Address], Result'Address);
       return Result;
    end Search;
 
@@ -849,7 +855,7 @@ package body Godot.TextEdit is
    procedure Set_Tooltip_Request_Func (Self : Godot.TextEdit.TextEdit; Callback : Godot.Callable) is
    begin
       Runtime.Call (Set_Tooltip_Request_Func_Bind, "TextEdit", "set_tooltip_request_func", 1611583062,
-         Godot.Handle (Self), [Callback.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Callback.Value.Native'Address], System.Null_Address);
    end Set_Tooltip_Request_Func;
 
    Get_Local_Mouse_Pos_Bind : Runtime.Method_Cache;
@@ -857,8 +863,8 @@ package body Godot.TextEdit is
    function Get_Local_Mouse_Pos (Self : Godot.TextEdit.TextEdit) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Local_Mouse_Pos_Bind, "TextEdit", "get_local_mouse_pos", 3341600327, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Local_Mouse_Pos_Bind, "TextEdit", "get_local_mouse_pos", 3341600327,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Local_Mouse_Pos;
 
@@ -868,8 +874,8 @@ package body Godot.TextEdit is
       Position_Argument : aliased constant Godot.Vector2 := Position;
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Word_At_Pos_Bind, "TextEdit", "get_word_at_pos", 3674420000, Godot.Handle (Self),
-         [Position_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Word_At_Pos_Bind, "TextEdit", "get_word_at_pos", 3674420000,
+         Runtime.Not_Null (Godot.Handle (Self)), [Position_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Word_At_Pos;
 
@@ -886,8 +892,8 @@ package body Godot.TextEdit is
       Result : aliased Godot.Vector2i;
    begin
       Runtime.Call (Get_Line_Column_At_Pos_Bind, "TextEdit", "get_line_column_at_pos", 3472935744,
-         Godot.Handle (Self), [Position_Argument'Address, Clamp_Line_Argument'Address, Clamp_Column_Argument'Address],
-         Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Position_Argument'Address, Clamp_Line_Argument'Address,
+         Clamp_Column_Argument'Address], Result'Address);
       return Result;
    end Get_Line_Column_At_Pos;
 
@@ -901,8 +907,8 @@ package body Godot.TextEdit is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased Godot.Vector2i;
    begin
-      Runtime.Call (Get_Pos_At_Line_Column_Bind, "TextEdit", "get_pos_at_line_column", 410388347, Godot.Handle (Self),
-         [Line_Argument'Address, Column_Argument'Address], Result'Address);
+      Runtime.Call (Get_Pos_At_Line_Column_Bind, "TextEdit", "get_pos_at_line_column", 410388347,
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address, Column_Argument'Address], Result'Address);
       return Result;
    end Get_Pos_At_Line_Column;
 
@@ -917,7 +923,7 @@ package body Godot.TextEdit is
       Result : aliased Godot.Rect2i;
    begin
       Runtime.Call (Get_Rect_At_Line_Column_Bind, "TextEdit", "get_rect_at_line_column", 3256618057,
-         Godot.Handle (Self), [Line_Argument'Address, Column_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address, Column_Argument'Address], Result'Address);
       return Result;
    end Get_Rect_At_Line_Column;
 
@@ -928,7 +934,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Minimap_Line_At_Pos_Bind, "TextEdit", "get_minimap_line_at_pos", 2485466453,
-         Godot.Handle (Self), [Position_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Position_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Minimap_Line_At_Pos;
 
@@ -937,8 +943,8 @@ package body Godot.TextEdit is
    function Is_Dragging_Cursor (Self : Godot.TextEdit.TextEdit) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Dragging_Cursor_Bind, "TextEdit", "is_dragging_cursor", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Dragging_Cursor_Bind, "TextEdit", "is_dragging_cursor", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Dragging_Cursor;
 
@@ -953,7 +959,8 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Mouse_Over_Selection_Bind, "TextEdit", "is_mouse_over_selection", 1840282309,
-         Godot.Handle (Self), [Edges_Argument'Address, Caret_Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Edges_Argument'Address, Caret_Index_Argument'Address],
+         Result'Address);
       return Result /= 0;
    end Is_Mouse_Over_Selection;
 
@@ -962,8 +969,8 @@ package body Godot.TextEdit is
    procedure Set_Caret_Type (Self : Godot.TextEdit.TextEdit; Type_Value : Godot.TextEdit.CaretType) is
       Type_Value_Argument : aliased constant Interfaces.Integer_64 := Godot.TextEdit.CaretType'Enum_Rep (Type_Value);
    begin
-      Runtime.Call (Set_Caret_Type_Bind, "TextEdit", "set_caret_type", 1211596914, Godot.Handle (Self),
-         [Type_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Caret_Type_Bind, "TextEdit", "set_caret_type", 1211596914,
+         Runtime.Not_Null (Godot.Handle (Self)), [Type_Value_Argument'Address], System.Null_Address);
    end Set_Caret_Type;
 
    Get_Caret_Type_Bind : Runtime.Method_Cache;
@@ -971,8 +978,8 @@ package body Godot.TextEdit is
    function Get_Caret_Type (Self : Godot.TextEdit.TextEdit) return Godot.TextEdit.CaretType is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Caret_Type_Bind, "TextEdit", "get_caret_type", 2830252959, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Caret_Type_Bind, "TextEdit", "get_caret_type", 2830252959,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextEdit.CaretType'Enum_Val (Result);
    end Get_Caret_Type;
 
@@ -982,7 +989,7 @@ package body Godot.TextEdit is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Caret_Blink_Enabled_Bind, "TextEdit", "set_caret_blink_enabled", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Caret_Blink_Enabled;
 
    Is_Caret_Blink_Enabled_Bind : Runtime.Method_Cache;
@@ -990,8 +997,8 @@ package body Godot.TextEdit is
    function Is_Caret_Blink_Enabled (Self : Godot.TextEdit.TextEdit) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Caret_Blink_Enabled_Bind, "TextEdit", "is_caret_blink_enabled", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Caret_Blink_Enabled_Bind, "TextEdit", "is_caret_blink_enabled", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Caret_Blink_Enabled;
 
@@ -1001,7 +1008,7 @@ package body Godot.TextEdit is
       Interval_Argument : aliased constant Long_Float := Long_Float (Interval);
    begin
       Runtime.Call (Set_Caret_Blink_Interval_Bind, "TextEdit", "set_caret_blink_interval", 373806689,
-         Godot.Handle (Self), [Interval_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Interval_Argument'Address], System.Null_Address);
    end Set_Caret_Blink_Interval;
 
    Get_Caret_Blink_Interval_Bind : Runtime.Method_Cache;
@@ -1010,7 +1017,7 @@ package body Godot.TextEdit is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Caret_Blink_Interval_Bind, "TextEdit", "get_caret_blink_interval", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Caret_Blink_Interval;
 
@@ -1020,7 +1027,7 @@ package body Godot.TextEdit is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Draw_Caret_When_Editable_Disabled_Bind, "TextEdit", "set_draw_caret_when_editable_disabled",
-         2586408642, Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Draw_Caret_When_Editable_Disabled;
 
    Is_Drawing_Caret_When_Editable_Disabled_Bind : Runtime.Method_Cache;
@@ -1029,8 +1036,8 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Drawing_Caret_When_Editable_Disabled_Bind, "TextEdit",
-         "is_drawing_caret_when_editable_disabled", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+         "is_drawing_caret_when_editable_disabled", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Drawing_Caret_When_Editable_Disabled;
 
@@ -1040,7 +1047,7 @@ package body Godot.TextEdit is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Move_Caret_On_Right_Click_Enabled_Bind, "TextEdit", "set_move_caret_on_right_click_enabled",
-         2586408642, Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Move_Caret_On_Right_Click_Enabled;
 
    Is_Move_Caret_On_Right_Click_Enabled_Bind : Runtime.Method_Cache;
@@ -1049,7 +1056,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Move_Caret_On_Right_Click_Enabled_Bind, "TextEdit", "is_move_caret_on_right_click_enabled",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Move_Caret_On_Right_Click_Enabled;
 
@@ -1059,7 +1066,7 @@ package body Godot.TextEdit is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Caret_Mid_Grapheme_Enabled_Bind, "TextEdit", "set_caret_mid_grapheme_enabled", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Caret_Mid_Grapheme_Enabled;
 
    Is_Caret_Mid_Grapheme_Enabled_Bind : Runtime.Method_Cache;
@@ -1068,7 +1075,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Caret_Mid_Grapheme_Enabled_Bind, "TextEdit", "is_caret_mid_grapheme_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Caret_Mid_Grapheme_Enabled;
 
@@ -1078,7 +1085,7 @@ package body Godot.TextEdit is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Multiple_Carets_Enabled_Bind, "TextEdit", "set_multiple_carets_enabled", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Multiple_Carets_Enabled;
 
    Is_Multiple_Carets_Enabled_Bind : Runtime.Method_Cache;
@@ -1087,7 +1094,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Multiple_Carets_Enabled_Bind, "TextEdit", "is_multiple_carets_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Multiple_Carets_Enabled;
 
@@ -1101,8 +1108,8 @@ package body Godot.TextEdit is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Add_Caret_Bind, "TextEdit", "add_caret", 50157827, Godot.Handle (Self), [Line_Argument'Address,
-         Column_Argument'Address], Result'Address);
+      Runtime.Call (Add_Caret_Bind, "TextEdit", "add_caret", 50157827, Runtime.Not_Null (Godot.Handle (Self)),
+         [Line_Argument'Address, Column_Argument'Address], Result'Address);
       return Integer (Result);
    end Add_Caret;
 
@@ -1111,7 +1118,7 @@ package body Godot.TextEdit is
    procedure Remove_Caret (Self : Godot.TextEdit.TextEdit; Caret : Integer) is
       Caret_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caret);
    begin
-      Runtime.Call (Remove_Caret_Bind, "TextEdit", "remove_caret", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Remove_Caret_Bind, "TextEdit", "remove_caret", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Caret_Argument'Address], System.Null_Address);
    end Remove_Caret;
 
@@ -1120,7 +1127,7 @@ package body Godot.TextEdit is
    procedure Remove_Secondary_Carets (Self : Godot.TextEdit.TextEdit) is
    begin
       Runtime.Call (Remove_Secondary_Carets_Bind, "TextEdit", "remove_secondary_carets", 3218959716,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Remove_Secondary_Carets;
 
    Get_Caret_Count_Bind : Runtime.Method_Cache;
@@ -1128,8 +1135,8 @@ package body Godot.TextEdit is
    function Get_Caret_Count (Self : Godot.TextEdit.TextEdit) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Caret_Count_Bind, "TextEdit", "get_caret_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Caret_Count_Bind, "TextEdit", "get_caret_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Caret_Count;
 
@@ -1138,8 +1145,8 @@ package body Godot.TextEdit is
    procedure Add_Caret_At_Carets (Self : Godot.TextEdit.TextEdit; Below : Boolean) is
       Below_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Below);
    begin
-      Runtime.Call (Add_Caret_At_Carets_Bind, "TextEdit", "add_caret_at_carets", 2586408642, Godot.Handle (Self),
-         [Below_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Caret_At_Carets_Bind, "TextEdit", "add_caret_at_carets", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Below_Argument'Address], System.Null_Address);
    end Add_Caret_At_Carets;
 
    Get_Sorted_Carets_Bind : Runtime.Method_Cache;
@@ -1150,8 +1157,9 @@ package body Godot.TextEdit is
       Include_Ignored_Carets_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Include_Ignored_Carets);
       Result : aliased Godot.PackedInt32Array;
    begin
-      Runtime.Call (Get_Sorted_Carets_Bind, "TextEdit", "get_sorted_carets", 2131714034, Godot.Handle (Self),
-         [Include_Ignored_Carets_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Sorted_Carets_Bind, "TextEdit", "get_sorted_carets", 2131714034,
+         Runtime.Not_Null (Godot.Handle (Self)), [Include_Ignored_Carets_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Get_Sorted_Carets;
 
@@ -1170,9 +1178,9 @@ package body Godot.TextEdit is
       To_Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Column);
       Inclusive_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Inclusive);
    begin
-      Runtime.Call (Collapse_Carets_Bind, "TextEdit", "collapse_carets", 228654177, Godot.Handle (Self),
-         [From_Line_Argument'Address, From_Column_Argument'Address, To_Line_Argument'Address,
-         To_Column_Argument'Address, Inclusive_Argument'Address], System.Null_Address);
+      Runtime.Call (Collapse_Carets_Bind, "TextEdit", "collapse_carets", 228654177,
+         Runtime.Not_Null (Godot.Handle (Self)), [From_Line_Argument'Address, From_Column_Argument'Address,
+         To_Line_Argument'Address, To_Column_Argument'Address, Inclusive_Argument'Address], System.Null_Address);
    end Collapse_Carets;
 
    Merge_Overlapping_Carets_Bind : Runtime.Method_Cache;
@@ -1180,23 +1188,23 @@ package body Godot.TextEdit is
    procedure Merge_Overlapping_Carets (Self : Godot.TextEdit.TextEdit) is
    begin
       Runtime.Call (Merge_Overlapping_Carets_Bind, "TextEdit", "merge_overlapping_carets", 3218959716,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Merge_Overlapping_Carets;
 
    Begin_Multicaret_Edit_Bind : Runtime.Method_Cache;
 
    procedure Begin_Multicaret_Edit (Self : Godot.TextEdit.TextEdit) is
    begin
-      Runtime.Call (Begin_Multicaret_Edit_Bind, "TextEdit", "begin_multicaret_edit", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Begin_Multicaret_Edit_Bind, "TextEdit", "begin_multicaret_edit", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Begin_Multicaret_Edit;
 
    End_Multicaret_Edit_Bind : Runtime.Method_Cache;
 
    procedure End_Multicaret_Edit (Self : Godot.TextEdit.TextEdit) is
    begin
-      Runtime.Call (End_Multicaret_Edit_Bind, "TextEdit", "end_multicaret_edit", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (End_Multicaret_Edit_Bind, "TextEdit", "end_multicaret_edit", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end End_Multicaret_Edit;
 
    Is_In_Mulitcaret_Edit_Bind : Runtime.Method_Cache;
@@ -1204,8 +1212,8 @@ package body Godot.TextEdit is
    function Is_In_Mulitcaret_Edit (Self : Godot.TextEdit.TextEdit) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_In_Mulitcaret_Edit_Bind, "TextEdit", "is_in_mulitcaret_edit", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_In_Mulitcaret_Edit_Bind, "TextEdit", "is_in_mulitcaret_edit", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_In_Mulitcaret_Edit;
 
@@ -1216,7 +1224,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Multicaret_Edit_Ignore_Caret_Bind, "TextEdit", "multicaret_edit_ignore_caret", 1116898809,
-         Godot.Handle (Self), [Caret_Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Caret_Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Multicaret_Edit_Ignore_Caret;
 
@@ -1226,8 +1234,8 @@ package body Godot.TextEdit is
       Caret_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caret_Index);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Caret_Visible_Bind, "TextEdit", "is_caret_visible", 1051549951, Godot.Handle (Self),
-         [Caret_Index_Argument'Address], Result'Address);
+      Runtime.Call (Is_Caret_Visible_Bind, "TextEdit", "is_caret_visible", 1051549951,
+         Runtime.Not_Null (Godot.Handle (Self)), [Caret_Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Caret_Visible;
 
@@ -1237,8 +1245,8 @@ package body Godot.TextEdit is
       Caret_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caret_Index);
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Caret_Draw_Pos_Bind, "TextEdit", "get_caret_draw_pos", 478253731, Godot.Handle (Self),
-         [Caret_Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Caret_Draw_Pos_Bind, "TextEdit", "get_caret_draw_pos", 478253731,
+         Runtime.Not_Null (Godot.Handle (Self)), [Caret_Index_Argument'Address], Result'Address);
       return Result;
    end Get_Caret_Draw_Pos;
 
@@ -1257,9 +1265,10 @@ package body Godot.TextEdit is
       Wrap_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Wrap_Index);
       Caret_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caret_Index);
    begin
-      Runtime.Call (Set_Caret_Line_Bind, "TextEdit", "set_caret_line", 1302582944, Godot.Handle (Self),
-         [Line_Argument'Address, Adjust_Viewport_Argument'Address, Can_Be_Hidden_Argument'Address,
-         Wrap_Index_Argument'Address, Caret_Index_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Caret_Line_Bind, "TextEdit", "set_caret_line", 1302582944,
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address, Adjust_Viewport_Argument'Address,
+         Can_Be_Hidden_Argument'Address, Wrap_Index_Argument'Address, Caret_Index_Argument'Address],
+         System.Null_Address);
    end Set_Caret_Line;
 
    Get_Caret_Line_Bind : Runtime.Method_Cache;
@@ -1268,8 +1277,8 @@ package body Godot.TextEdit is
       Caret_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caret_Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Caret_Line_Bind, "TextEdit", "get_caret_line", 1591665591, Godot.Handle (Self),
-         [Caret_Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Caret_Line_Bind, "TextEdit", "get_caret_line", 1591665591,
+         Runtime.Not_Null (Godot.Handle (Self)), [Caret_Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Caret_Line;
 
@@ -1284,9 +1293,9 @@ package body Godot.TextEdit is
       Adjust_Viewport_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Adjust_Viewport);
       Caret_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caret_Index);
    begin
-      Runtime.Call (Set_Caret_Column_Bind, "TextEdit", "set_caret_column", 3796796178, Godot.Handle (Self),
-         [Column_Argument'Address, Adjust_Viewport_Argument'Address, Caret_Index_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Caret_Column_Bind, "TextEdit", "set_caret_column", 3796796178,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Adjust_Viewport_Argument'Address,
+         Caret_Index_Argument'Address], System.Null_Address);
    end Set_Caret_Column;
 
    Get_Caret_Column_Bind : Runtime.Method_Cache;
@@ -1295,8 +1304,8 @@ package body Godot.TextEdit is
       Caret_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caret_Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Caret_Column_Bind, "TextEdit", "get_caret_column", 1591665591, Godot.Handle (Self),
-         [Caret_Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Caret_Column_Bind, "TextEdit", "get_caret_column", 1591665591,
+         Runtime.Not_Null (Godot.Handle (Self)), [Caret_Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Caret_Column;
 
@@ -1311,7 +1320,8 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Next_Composite_Character_Column_Bind, "TextEdit", "get_next_composite_character_column",
-         3175239445, Godot.Handle (Self), [Line_Argument'Address, Column_Argument'Address], Result'Address);
+         3175239445, Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address, Column_Argument'Address],
+         Result'Address);
       return Integer (Result);
    end Get_Next_Composite_Character_Column;
 
@@ -1326,8 +1336,8 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Previous_Composite_Character_Column_Bind, "TextEdit",
-         "get_previous_composite_character_column", 3175239445, Godot.Handle (Self), [Line_Argument'Address,
-         Column_Argument'Address], Result'Address);
+         "get_previous_composite_character_column", 3175239445, Runtime.Not_Null (Godot.Handle (Self)),
+         [Line_Argument'Address, Column_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Previous_Composite_Character_Column;
 
@@ -1337,8 +1347,8 @@ package body Godot.TextEdit is
       Caret_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caret_Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Caret_Wrap_Index_Bind, "TextEdit", "get_caret_wrap_index", 1591665591, Godot.Handle (Self),
-         [Caret_Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Caret_Wrap_Index_Bind, "TextEdit", "get_caret_wrap_index", 1591665591,
+         Runtime.Not_Null (Godot.Handle (Self)), [Caret_Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Caret_Wrap_Index;
 
@@ -1348,8 +1358,8 @@ package body Godot.TextEdit is
       Caret_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caret_Index);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Word_Under_Caret_Bind, "TextEdit", "get_word_under_caret", 3929349208, Godot.Handle (Self),
-         [Caret_Index_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Word_Under_Caret_Bind, "TextEdit", "get_word_under_caret", 3929349208,
+         Runtime.Not_Null (Godot.Handle (Self)), [Caret_Index_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Word_Under_Caret;
 
@@ -1359,7 +1369,7 @@ package body Godot.TextEdit is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Use_Default_Word_Separators_Bind, "TextEdit", "set_use_default_word_separators", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Use_Default_Word_Separators;
 
    Is_Default_Word_Separators_Enabled_Bind : Runtime.Method_Cache;
@@ -1368,7 +1378,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Default_Word_Separators_Enabled_Bind, "TextEdit", "is_default_word_separators_enabled",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Default_Word_Separators_Enabled;
 
@@ -1378,7 +1388,7 @@ package body Godot.TextEdit is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Use_Custom_Word_Separators_Bind, "TextEdit", "set_use_custom_word_separators", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Use_Custom_Word_Separators;
 
    Is_Custom_Word_Separators_Enabled_Bind : Runtime.Method_Cache;
@@ -1387,7 +1397,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Custom_Word_Separators_Enabled_Bind, "TextEdit", "is_custom_word_separators_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Custom_Word_Separators_Enabled;
 
@@ -1396,7 +1406,7 @@ package body Godot.TextEdit is
    procedure Set_Custom_Word_Separators (Self : Godot.TextEdit.TextEdit; Custom_Word_Separators : Godot.GString) is
    begin
       Runtime.Call (Set_Custom_Word_Separators_Bind, "TextEdit", "set_custom_word_separators", 83702148,
-         Godot.Handle (Self), [Custom_Word_Separators.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Custom_Word_Separators.Value.Native'Address], System.Null_Address);
    end Set_Custom_Word_Separators;
 
    Get_Custom_Word_Separators_Bind : Runtime.Method_Cache;
@@ -1405,7 +1415,7 @@ package body Godot.TextEdit is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Get_Custom_Word_Separators_Bind, "TextEdit", "get_custom_word_separators", 201670096,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Custom_Word_Separators;
 
@@ -1414,8 +1424,8 @@ package body Godot.TextEdit is
    procedure Set_Selecting_Enabled (Self : Godot.TextEdit.TextEdit; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Selecting_Enabled_Bind, "TextEdit", "set_selecting_enabled", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Selecting_Enabled_Bind, "TextEdit", "set_selecting_enabled", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Selecting_Enabled;
 
    Is_Selecting_Enabled_Bind : Runtime.Method_Cache;
@@ -1423,8 +1433,8 @@ package body Godot.TextEdit is
    function Is_Selecting_Enabled (Self : Godot.TextEdit.TextEdit) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Selecting_Enabled_Bind, "TextEdit", "is_selecting_enabled", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Selecting_Enabled_Bind, "TextEdit", "is_selecting_enabled", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Selecting_Enabled;
 
@@ -1434,7 +1444,7 @@ package body Godot.TextEdit is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Deselect_On_Focus_Loss_Enabled_Bind, "TextEdit", "set_deselect_on_focus_loss_enabled",
-         2586408642, Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Deselect_On_Focus_Loss_Enabled;
 
    Is_Deselect_On_Focus_Loss_Enabled_Bind : Runtime.Method_Cache;
@@ -1443,7 +1453,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Deselect_On_Focus_Loss_Enabled_Bind, "TextEdit", "is_deselect_on_focus_loss_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Deselect_On_Focus_Loss_Enabled;
 
@@ -1453,7 +1463,7 @@ package body Godot.TextEdit is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Drag_And_Drop_Selection_Enabled_Bind, "TextEdit", "set_drag_and_drop_selection_enabled",
-         2586408642, Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Drag_And_Drop_Selection_Enabled;
 
    Is_Drag_And_Drop_Selection_Enabled_Bind : Runtime.Method_Cache;
@@ -1462,7 +1472,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Drag_And_Drop_Selection_Enabled_Bind, "TextEdit", "is_drag_and_drop_selection_enabled",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Drag_And_Drop_Selection_Enabled;
 
@@ -1471,8 +1481,8 @@ package body Godot.TextEdit is
    procedure Set_Selection_Mode (Self : Godot.TextEdit.TextEdit; Mode : Godot.TextEdit.SelectionMode) is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.TextEdit.SelectionMode'Enum_Rep (Mode);
    begin
-      Runtime.Call (Set_Selection_Mode_Bind, "TextEdit", "set_selection_mode", 1658801786, Godot.Handle (Self),
-         [Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Selection_Mode_Bind, "TextEdit", "set_selection_mode", 1658801786,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Selection_Mode;
 
    Get_Selection_Mode_Bind : Runtime.Method_Cache;
@@ -1480,8 +1490,8 @@ package body Godot.TextEdit is
    function Get_Selection_Mode (Self : Godot.TextEdit.TextEdit) return Godot.TextEdit.SelectionMode is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Selection_Mode_Bind, "TextEdit", "get_selection_mode", 3750106938, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Selection_Mode_Bind, "TextEdit", "get_selection_mode", 3750106938,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextEdit.SelectionMode'Enum_Val (Result);
    end Get_Selection_Mode;
 
@@ -1489,8 +1499,8 @@ package body Godot.TextEdit is
 
    procedure Select_All (Self : Godot.TextEdit.TextEdit) is
    begin
-      Runtime.Call (Select_All_Bind, "TextEdit", "select_all", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Select_All_Bind, "TextEdit", "select_all", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Select_All;
 
    Select_Word_Under_Caret_Bind : Runtime.Method_Cache;
@@ -1499,7 +1509,7 @@ package body Godot.TextEdit is
       Caret_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caret_Index);
    begin
       Runtime.Call (Select_Word_Under_Caret_Bind, "TextEdit", "select_word_under_caret", 1025054187,
-         Godot.Handle (Self), [Caret_Index_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Caret_Index_Argument'Address], System.Null_Address);
    end Select_Word_Under_Caret;
 
    Add_Selection_For_Next_Occurrence_Bind : Runtime.Method_Cache;
@@ -1507,7 +1517,7 @@ package body Godot.TextEdit is
    procedure Add_Selection_For_Next_Occurrence (Self : Godot.TextEdit.TextEdit) is
    begin
       Runtime.Call (Add_Selection_For_Next_Occurrence_Bind, "TextEdit", "add_selection_for_next_occurrence",
-         3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS, System.Null_Address);
+         3218959716, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Add_Selection_For_Next_Occurrence;
 
    Skip_Selection_For_Next_Occurrence_Bind : Runtime.Method_Cache;
@@ -1515,7 +1525,7 @@ package body Godot.TextEdit is
    procedure Skip_Selection_For_Next_Occurrence (Self : Godot.TextEdit.TextEdit) is
    begin
       Runtime.Call (Skip_Selection_For_Next_Occurrence_Bind, "TextEdit", "skip_selection_for_next_occurrence",
-         3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS, System.Null_Address);
+         3218959716, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Skip_Selection_For_Next_Occurrence;
 
    Select_Value_Bind : Runtime.Method_Cache;
@@ -1533,7 +1543,7 @@ package body Godot.TextEdit is
       Caret_Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caret_Column);
       Caret_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caret_Index);
    begin
-      Runtime.Call (Select_Value_Bind, "TextEdit", "select", 2560984452, Godot.Handle (Self),
+      Runtime.Call (Select_Value_Bind, "TextEdit", "select", 2560984452, Runtime.Not_Null (Godot.Handle (Self)),
          [Origin_Line_Argument'Address, Origin_Column_Argument'Address, Caret_Line_Argument'Address,
          Caret_Column_Argument'Address, Caret_Index_Argument'Address], System.Null_Address);
    end Select_Value;
@@ -1544,8 +1554,8 @@ package body Godot.TextEdit is
       Caret_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caret_Index);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Selection_Bind, "TextEdit", "has_selection", 2824505868, Godot.Handle (Self),
-         [Caret_Index_Argument'Address], Result'Address);
+      Runtime.Call (Has_Selection_Bind, "TextEdit", "has_selection", 2824505868,
+         Runtime.Not_Null (Godot.Handle (Self)), [Caret_Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Has_Selection;
 
@@ -1555,8 +1565,8 @@ package body Godot.TextEdit is
       Caret_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caret_Index);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Selected_Text_Bind, "TextEdit", "get_selected_text", 2309358862, Godot.Handle (Self),
-         [Caret_Index_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Selected_Text_Bind, "TextEdit", "get_selected_text", 2309358862,
+         Runtime.Not_Null (Godot.Handle (Self)), [Caret_Index_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Selected_Text;
 
@@ -1575,8 +1585,8 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Selection_At_Line_Column_Bind, "TextEdit", "get_selection_at_line_column", 1810224333,
-         Godot.Handle (Self), [Line_Argument'Address, Column_Argument'Address, Include_Edges_Argument'Address,
-         Only_Selections_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address, Column_Argument'Address,
+         Include_Edges_Argument'Address, Only_Selections_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Selection_At_Line_Column;
 
@@ -1591,7 +1601,7 @@ package body Godot.TextEdit is
       Result : aliased Godot.GArray;
    begin
       Runtime.Call (Get_Line_Ranges_From_Carets_Bind, "TextEdit", "get_line_ranges_from_carets", 2393089247,
-         Godot.Handle (Self), [Only_Selections_Argument'Address, Merge_Adjacent_Argument'Address],
+         Runtime.Not_Null (Godot.Handle (Self)), [Only_Selections_Argument'Address, Merge_Adjacent_Argument'Address],
          Result.Value.Native'Address);
       return Result;
    end Get_Line_Ranges_From_Carets;
@@ -1603,7 +1613,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Selection_Origin_Line_Bind, "TextEdit", "get_selection_origin_line", 1591665591,
-         Godot.Handle (Self), [Caret_Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Caret_Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Selection_Origin_Line;
 
@@ -1614,7 +1624,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Selection_Origin_Column_Bind, "TextEdit", "get_selection_origin_column", 1591665591,
-         Godot.Handle (Self), [Caret_Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Caret_Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Selection_Origin_Column;
 
@@ -1632,8 +1642,8 @@ package body Godot.TextEdit is
       Caret_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caret_Index);
    begin
       Runtime.Call (Set_Selection_Origin_Line_Bind, "TextEdit", "set_selection_origin_line", 195434140,
-         Godot.Handle (Self), [Line_Argument'Address, Can_Be_Hidden_Argument'Address, Wrap_Index_Argument'Address,
-         Caret_Index_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address, Can_Be_Hidden_Argument'Address,
+         Wrap_Index_Argument'Address, Caret_Index_Argument'Address], System.Null_Address);
    end Set_Selection_Origin_Line;
 
    Set_Selection_Origin_Column_Bind : Runtime.Method_Cache;
@@ -1646,7 +1656,8 @@ package body Godot.TextEdit is
       Caret_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caret_Index);
    begin
       Runtime.Call (Set_Selection_Origin_Column_Bind, "TextEdit", "set_selection_origin_column", 2230941749,
-         Godot.Handle (Self), [Column_Argument'Address, Caret_Index_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Caret_Index_Argument'Address],
+         System.Null_Address);
    end Set_Selection_Origin_Column;
 
    Get_Selection_From_Line_Bind : Runtime.Method_Cache;
@@ -1656,7 +1667,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Selection_From_Line_Bind, "TextEdit", "get_selection_from_line", 1591665591,
-         Godot.Handle (Self), [Caret_Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Caret_Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Selection_From_Line;
 
@@ -1667,7 +1678,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Selection_From_Column_Bind, "TextEdit", "get_selection_from_column", 1591665591,
-         Godot.Handle (Self), [Caret_Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Caret_Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Selection_From_Column;
 
@@ -1677,8 +1688,8 @@ package body Godot.TextEdit is
       Caret_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caret_Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Selection_To_Line_Bind, "TextEdit", "get_selection_to_line", 1591665591, Godot.Handle (Self),
-         [Caret_Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Selection_To_Line_Bind, "TextEdit", "get_selection_to_line", 1591665591,
+         Runtime.Not_Null (Godot.Handle (Self)), [Caret_Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Selection_To_Line;
 
@@ -1689,7 +1700,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Selection_To_Column_Bind, "TextEdit", "get_selection_to_column", 1591665591,
-         Godot.Handle (Self), [Caret_Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Caret_Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Selection_To_Column;
 
@@ -1702,7 +1713,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Caret_After_Selection_Origin_Bind, "TextEdit", "is_caret_after_selection_origin", 1051549951,
-         Godot.Handle (Self), [Caret_Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Caret_Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Caret_After_Selection_Origin;
 
@@ -1711,7 +1722,7 @@ package body Godot.TextEdit is
    procedure Deselect (Self : Godot.TextEdit.TextEdit; Caret_Index : Integer := -1) is
       Caret_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caret_Index);
    begin
-      Runtime.Call (Deselect_Bind, "TextEdit", "deselect", 1025054187, Godot.Handle (Self),
+      Runtime.Call (Deselect_Bind, "TextEdit", "deselect", 1025054187, Runtime.Not_Null (Godot.Handle (Self)),
          [Caret_Index_Argument'Address], System.Null_Address);
    end Deselect;
 
@@ -1720,8 +1731,8 @@ package body Godot.TextEdit is
    procedure Delete_Selection (Self : Godot.TextEdit.TextEdit; Caret_Index : Integer := -1) is
       Caret_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caret_Index);
    begin
-      Runtime.Call (Delete_Selection_Bind, "TextEdit", "delete_selection", 1025054187, Godot.Handle (Self),
-         [Caret_Index_Argument'Address], System.Null_Address);
+      Runtime.Call (Delete_Selection_Bind, "TextEdit", "delete_selection", 1025054187,
+         Runtime.Not_Null (Godot.Handle (Self)), [Caret_Index_Argument'Address], System.Null_Address);
    end Delete_Selection;
 
    Set_Selection_Handle_Enabled_Bind : Runtime.Method_Cache;
@@ -1730,7 +1741,7 @@ package body Godot.TextEdit is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Selection_Handle_Enabled_Bind, "TextEdit", "set_selection_handle_enabled", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Selection_Handle_Enabled;
 
    Is_Selection_Handle_Enabled_Bind : Runtime.Method_Cache;
@@ -1739,7 +1750,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Selection_Handle_Enabled_Bind, "TextEdit", "is_selection_handle_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Selection_Handle_Enabled;
 
@@ -1749,7 +1760,7 @@ package body Godot.TextEdit is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.TextEdit.LineWrappingMode'Enum_Rep (Mode);
    begin
       Runtime.Call (Set_Line_Wrapping_Mode_Bind, "TextEdit", "set_line_wrapping_mode", 2525115309,
-         Godot.Handle (Self), [Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Line_Wrapping_Mode;
 
    Get_Line_Wrapping_Mode_Bind : Runtime.Method_Cache;
@@ -1758,7 +1769,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Line_Wrapping_Mode_Bind, "TextEdit", "get_line_wrapping_mode", 3562716114,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextEdit.LineWrappingMode'Enum_Val (Result);
    end Get_Line_Wrapping_Mode;
 
@@ -1768,8 +1779,8 @@ package body Godot.TextEdit is
       Autowrap_Mode_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.TextServer.AutowrapMode'Enum_Rep (Autowrap_Mode);
    begin
-      Runtime.Call (Set_Autowrap_Mode_Bind, "TextEdit", "set_autowrap_mode", 3289138044, Godot.Handle (Self),
-         [Autowrap_Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Autowrap_Mode_Bind, "TextEdit", "set_autowrap_mode", 3289138044,
+         Runtime.Not_Null (Godot.Handle (Self)), [Autowrap_Mode_Argument'Address], System.Null_Address);
    end Set_Autowrap_Mode;
 
    Get_Autowrap_Mode_Bind : Runtime.Method_Cache;
@@ -1777,8 +1788,8 @@ package body Godot.TextEdit is
    function Get_Autowrap_Mode (Self : Godot.TextEdit.TextEdit) return Godot.TextServer.AutowrapMode is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Autowrap_Mode_Bind, "TextEdit", "get_autowrap_mode", 1549071663, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Autowrap_Mode_Bind, "TextEdit", "get_autowrap_mode", 1549071663,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.AutowrapMode'Enum_Val (Result);
    end Get_Autowrap_Mode;
 
@@ -1788,8 +1799,8 @@ package body Godot.TextEdit is
       Line_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Line);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Line_Wrapped_Bind, "TextEdit", "is_line_wrapped", 1116898809, Godot.Handle (Self),
-         [Line_Argument'Address], Result'Address);
+      Runtime.Call (Is_Line_Wrapped_Bind, "TextEdit", "is_line_wrapped", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Line_Wrapped;
 
@@ -1799,8 +1810,8 @@ package body Godot.TextEdit is
       Line_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Line);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Line_Wrap_Count_Bind, "TextEdit", "get_line_wrap_count", 923996154, Godot.Handle (Self),
-         [Line_Argument'Address], Result'Address);
+      Runtime.Call (Get_Line_Wrap_Count_Bind, "TextEdit", "get_line_wrap_count", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Line_Wrap_Count;
 
@@ -1815,7 +1826,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Line_Wrap_Index_At_Column_Bind, "TextEdit", "get_line_wrap_index_at_column", 3175239445,
-         Godot.Handle (Self), [Line_Argument'Address, Column_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address, Column_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Line_Wrap_Index_At_Column;
 
@@ -1825,8 +1836,8 @@ package body Godot.TextEdit is
       Line_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Line);
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Line_Wrapped_Text_Bind, "TextEdit", "get_line_wrapped_text", 647634434, Godot.Handle (Self),
-         [Line_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Line_Wrapped_Text_Bind, "TextEdit", "get_line_wrapped_text", 647634434,
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Line_Wrapped_Text;
 
@@ -1836,7 +1847,7 @@ package body Godot.TextEdit is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Smooth_Scroll_Enabled_Bind, "TextEdit", "set_smooth_scroll_enabled", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Smooth_Scroll_Enabled;
 
    Is_Smooth_Scroll_Enabled_Bind : Runtime.Method_Cache;
@@ -1845,7 +1856,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Smooth_Scroll_Enabled_Bind, "TextEdit", "is_smooth_scroll_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Smooth_Scroll_Enabled;
 
@@ -1854,10 +1865,9 @@ package body Godot.TextEdit is
    function Get_V_Scroll_Bar (Self : Godot.TextEdit.TextEdit) return Godot.VScrollBar.VScrollBar'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_V_Scroll_Bar_Bind, "TextEdit", "get_v_scroll_bar", 3226026593, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.VScrollBar.VScrollBar'Class (Runtime.Wrap (Result, Godot.VScrollBar.VScrollBar'Tag,
-         Counted => False, Owned => True));
+      Runtime.Call (Get_V_Scroll_Bar_Bind, "TextEdit", "get_v_scroll_bar", 3226026593,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.VScrollBar.VScrollBar'Class (Runtime.Wrap (Result, Godot.VScrollBar.VScrollBar'Tag, Owned => False));
    end Get_V_Scroll_Bar;
 
    Get_H_Scroll_Bar_Bind : Runtime.Method_Cache;
@@ -1865,10 +1875,9 @@ package body Godot.TextEdit is
    function Get_H_Scroll_Bar (Self : Godot.TextEdit.TextEdit) return Godot.HScrollBar.HScrollBar'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_H_Scroll_Bar_Bind, "TextEdit", "get_h_scroll_bar", 3774687988, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.HScrollBar.HScrollBar'Class (Runtime.Wrap (Result, Godot.HScrollBar.HScrollBar'Tag,
-         Counted => False, Owned => True));
+      Runtime.Call (Get_H_Scroll_Bar_Bind, "TextEdit", "get_h_scroll_bar", 3774687988,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.HScrollBar.HScrollBar'Class (Runtime.Wrap (Result, Godot.HScrollBar.HScrollBar'Tag, Owned => False));
    end Get_H_Scroll_Bar;
 
    Set_V_Scroll_Bind : Runtime.Method_Cache;
@@ -1876,7 +1885,7 @@ package body Godot.TextEdit is
    procedure Set_V_Scroll (Self : Godot.TextEdit.TextEdit; Value : Long_Float) is
       Value_Argument : aliased constant Long_Float := Value;
    begin
-      Runtime.Call (Set_V_Scroll_Bind, "TextEdit", "set_v_scroll", 373806689, Godot.Handle (Self),
+      Runtime.Call (Set_V_Scroll_Bind, "TextEdit", "set_v_scroll", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
          [Value_Argument'Address], System.Null_Address);
    end Set_V_Scroll;
 
@@ -1885,7 +1894,7 @@ package body Godot.TextEdit is
    function Get_V_Scroll (Self : Godot.TextEdit.TextEdit) return Long_Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_V_Scroll_Bind, "TextEdit", "get_v_scroll", 1740695150, Godot.Handle (Self),
+      Runtime.Call (Get_V_Scroll_Bind, "TextEdit", "get_v_scroll", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_V_Scroll;
@@ -1895,7 +1904,7 @@ package body Godot.TextEdit is
    procedure Set_H_Scroll (Self : Godot.TextEdit.TextEdit; Value : Integer) is
       Value_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Value);
    begin
-      Runtime.Call (Set_H_Scroll_Bind, "TextEdit", "set_h_scroll", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Set_H_Scroll_Bind, "TextEdit", "set_h_scroll", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Value_Argument'Address], System.Null_Address);
    end Set_H_Scroll;
 
@@ -1904,7 +1913,7 @@ package body Godot.TextEdit is
    function Get_H_Scroll (Self : Godot.TextEdit.TextEdit) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_H_Scroll_Bind, "TextEdit", "get_h_scroll", 3905245786, Godot.Handle (Self),
+      Runtime.Call (Get_H_Scroll_Bind, "TextEdit", "get_h_scroll", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_H_Scroll;
@@ -1915,7 +1924,7 @@ package body Godot.TextEdit is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Scroll_Past_End_Of_File_Enabled_Bind, "TextEdit", "set_scroll_past_end_of_file_enabled",
-         2586408642, Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Scroll_Past_End_Of_File_Enabled;
 
    Is_Scroll_Past_End_Of_File_Enabled_Bind : Runtime.Method_Cache;
@@ -1924,7 +1933,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Scroll_Past_End_Of_File_Enabled_Bind, "TextEdit", "is_scroll_past_end_of_file_enabled",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Scroll_Past_End_Of_File_Enabled;
 
@@ -1933,8 +1942,8 @@ package body Godot.TextEdit is
    procedure Set_V_Scroll_Speed (Self : Godot.TextEdit.TextEdit; Speed : Float) is
       Speed_Argument : aliased constant Long_Float := Long_Float (Speed);
    begin
-      Runtime.Call (Set_V_Scroll_Speed_Bind, "TextEdit", "set_v_scroll_speed", 373806689, Godot.Handle (Self),
-         [Speed_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_V_Scroll_Speed_Bind, "TextEdit", "set_v_scroll_speed", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Speed_Argument'Address], System.Null_Address);
    end Set_V_Scroll_Speed;
 
    Get_V_Scroll_Speed_Bind : Runtime.Method_Cache;
@@ -1942,8 +1951,8 @@ package body Godot.TextEdit is
    function Get_V_Scroll_Speed (Self : Godot.TextEdit.TextEdit) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_V_Scroll_Speed_Bind, "TextEdit", "get_v_scroll_speed", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_V_Scroll_Speed_Bind, "TextEdit", "get_v_scroll_speed", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_V_Scroll_Speed;
 
@@ -1953,7 +1962,7 @@ package body Godot.TextEdit is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Fit_Content_Height_Enabled_Bind, "TextEdit", "set_fit_content_height_enabled", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Fit_Content_Height_Enabled;
 
    Is_Fit_Content_Height_Enabled_Bind : Runtime.Method_Cache;
@@ -1962,7 +1971,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Fit_Content_Height_Enabled_Bind, "TextEdit", "is_fit_content_height_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Fit_Content_Height_Enabled;
 
@@ -1972,7 +1981,7 @@ package body Godot.TextEdit is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Fit_Content_Width_Enabled_Bind, "TextEdit", "set_fit_content_width_enabled", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Fit_Content_Width_Enabled;
 
    Is_Fit_Content_Width_Enabled_Bind : Runtime.Method_Cache;
@@ -1981,7 +1990,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Fit_Content_Width_Enabled_Bind, "TextEdit", "is_fit_content_width_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Fit_Content_Width_Enabled;
 
@@ -1996,7 +2005,7 @@ package body Godot.TextEdit is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Scroll_Pos_For_Line_Bind, "TextEdit", "get_scroll_pos_for_line", 3929084198,
-         Godot.Handle (Self), [Line_Argument'Address, Wrap_Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address, Wrap_Index_Argument'Address], Result'Address);
       return Result;
    end Get_Scroll_Pos_For_Line;
 
@@ -2010,7 +2019,8 @@ package body Godot.TextEdit is
       Wrap_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Wrap_Index);
    begin
       Runtime.Call (Set_Line_As_First_Visible_Bind, "TextEdit", "set_line_as_first_visible", 2230941749,
-         Godot.Handle (Self), [Line_Argument'Address, Wrap_Index_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address, Wrap_Index_Argument'Address],
+         System.Null_Address);
    end Set_Line_As_First_Visible;
 
    Get_First_Visible_Line_Bind : Runtime.Method_Cache;
@@ -2019,7 +2029,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_First_Visible_Line_Bind, "TextEdit", "get_first_visible_line", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_First_Visible_Line;
 
@@ -2029,8 +2039,8 @@ package body Godot.TextEdit is
       Line_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Line);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Line_In_Viewport_Bind, "TextEdit", "is_line_in_viewport", 1116898809, Godot.Handle (Self),
-         [Line_Argument'Address], Result'Address);
+      Runtime.Call (Is_Line_In_Viewport_Bind, "TextEdit", "is_line_in_viewport", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Line_In_Viewport;
 
@@ -2044,7 +2054,8 @@ package body Godot.TextEdit is
       Wrap_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Wrap_Index);
    begin
       Runtime.Call (Set_Line_As_Center_Visible_Bind, "TextEdit", "set_line_as_center_visible", 2230941749,
-         Godot.Handle (Self), [Line_Argument'Address, Wrap_Index_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address, Wrap_Index_Argument'Address],
+         System.Null_Address);
    end Set_Line_As_Center_Visible;
 
    Set_Line_As_Last_Visible_Bind : Runtime.Method_Cache;
@@ -2057,7 +2068,8 @@ package body Godot.TextEdit is
       Wrap_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Wrap_Index);
    begin
       Runtime.Call (Set_Line_As_Last_Visible_Bind, "TextEdit", "set_line_as_last_visible", 2230941749,
-         Godot.Handle (Self), [Line_Argument'Address, Wrap_Index_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address, Wrap_Index_Argument'Address],
+         System.Null_Address);
    end Set_Line_As_Last_Visible;
 
    Get_Last_Full_Visible_Line_Bind : Runtime.Method_Cache;
@@ -2066,7 +2078,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Last_Full_Visible_Line_Bind, "TextEdit", "get_last_full_visible_line", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Last_Full_Visible_Line;
 
@@ -2076,7 +2088,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Last_Full_Visible_Line_Wrap_Index_Bind, "TextEdit", "get_last_full_visible_line_wrap_index",
-         3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         3905245786, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Last_Full_Visible_Line_Wrap_Index;
 
@@ -2086,7 +2098,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Visible_Line_Count_Bind, "TextEdit", "get_visible_line_count", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Visible_Line_Count;
 
@@ -2101,7 +2113,8 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Visible_Line_Count_In_Range_Bind, "TextEdit", "get_visible_line_count_in_range", 3175239445,
-         Godot.Handle (Self), [From_Line_Argument'Address, To_Line_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [From_Line_Argument'Address, To_Line_Argument'Address],
+         Result'Address);
       return Integer (Result);
    end Get_Visible_Line_Count_In_Range;
 
@@ -2111,7 +2124,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Total_Visible_Line_Count_Bind, "TextEdit", "get_total_visible_line_count", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Total_Visible_Line_Count;
 
@@ -2121,7 +2134,7 @@ package body Godot.TextEdit is
       Caret_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caret_Index);
    begin
       Runtime.Call (Adjust_Viewport_To_Caret_Bind, "TextEdit", "adjust_viewport_to_caret", 1995695955,
-         Godot.Handle (Self), [Caret_Index_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Caret_Index_Argument'Address], System.Null_Address);
    end Adjust_Viewport_To_Caret;
 
    Center_Viewport_To_Caret_Bind : Runtime.Method_Cache;
@@ -2130,7 +2143,7 @@ package body Godot.TextEdit is
       Caret_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caret_Index);
    begin
       Runtime.Call (Center_Viewport_To_Caret_Bind, "TextEdit", "center_viewport_to_caret", 1995695955,
-         Godot.Handle (Self), [Caret_Index_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Caret_Index_Argument'Address], System.Null_Address);
    end Center_Viewport_To_Caret;
 
    Set_Draw_Minimap_Bind : Runtime.Method_Cache;
@@ -2138,8 +2151,8 @@ package body Godot.TextEdit is
    procedure Set_Draw_Minimap (Self : Godot.TextEdit.TextEdit; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Draw_Minimap_Bind, "TextEdit", "set_draw_minimap", 2586408642, Godot.Handle (Self),
-         [Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Draw_Minimap_Bind, "TextEdit", "set_draw_minimap", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Draw_Minimap;
 
    Is_Drawing_Minimap_Bind : Runtime.Method_Cache;
@@ -2147,8 +2160,8 @@ package body Godot.TextEdit is
    function Is_Drawing_Minimap (Self : Godot.TextEdit.TextEdit) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Drawing_Minimap_Bind, "TextEdit", "is_drawing_minimap", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Drawing_Minimap_Bind, "TextEdit", "is_drawing_minimap", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Drawing_Minimap;
 
@@ -2157,8 +2170,8 @@ package body Godot.TextEdit is
    procedure Set_Minimap_Width (Self : Godot.TextEdit.TextEdit; Width : Integer) is
       Width_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Width);
    begin
-      Runtime.Call (Set_Minimap_Width_Bind, "TextEdit", "set_minimap_width", 1286410249, Godot.Handle (Self),
-         [Width_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Minimap_Width_Bind, "TextEdit", "set_minimap_width", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Width_Argument'Address], System.Null_Address);
    end Set_Minimap_Width;
 
    Get_Minimap_Width_Bind : Runtime.Method_Cache;
@@ -2166,8 +2179,8 @@ package body Godot.TextEdit is
    function Get_Minimap_Width (Self : Godot.TextEdit.TextEdit) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Minimap_Width_Bind, "TextEdit", "get_minimap_width", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Minimap_Width_Bind, "TextEdit", "get_minimap_width", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Minimap_Width;
 
@@ -2177,7 +2190,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Minimap_Visible_Lines_Bind, "TextEdit", "get_minimap_visible_lines", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Minimap_Visible_Lines;
 
@@ -2186,7 +2199,7 @@ package body Godot.TextEdit is
    procedure Add_Gutter (Self : Godot.TextEdit.TextEdit; At_Value : Integer := -1) is
       At_Value_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (At_Value);
    begin
-      Runtime.Call (Add_Gutter_Bind, "TextEdit", "add_gutter", 1025054187, Godot.Handle (Self),
+      Runtime.Call (Add_Gutter_Bind, "TextEdit", "add_gutter", 1025054187, Runtime.Not_Null (Godot.Handle (Self)),
          [At_Value_Argument'Address], System.Null_Address);
    end Add_Gutter;
 
@@ -2195,8 +2208,8 @@ package body Godot.TextEdit is
    procedure Remove_Gutter (Self : Godot.TextEdit.TextEdit; Gutter : Integer) is
       Gutter_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Gutter);
    begin
-      Runtime.Call (Remove_Gutter_Bind, "TextEdit", "remove_gutter", 1286410249, Godot.Handle (Self),
-         [Gutter_Argument'Address], System.Null_Address);
+      Runtime.Call (Remove_Gutter_Bind, "TextEdit", "remove_gutter", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Gutter_Argument'Address], System.Null_Address);
    end Remove_Gutter;
 
    Get_Gutter_Count_Bind : Runtime.Method_Cache;
@@ -2204,8 +2217,8 @@ package body Godot.TextEdit is
    function Get_Gutter_Count (Self : Godot.TextEdit.TextEdit) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Gutter_Count_Bind, "TextEdit", "get_gutter_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Gutter_Count_Bind, "TextEdit", "get_gutter_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Gutter_Count;
 
@@ -2217,8 +2230,9 @@ package body Godot.TextEdit is
       Name   : Godot.GString) is
       Gutter_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Gutter);
    begin
-      Runtime.Call (Set_Gutter_Name_Bind, "TextEdit", "set_gutter_name", 501894301, Godot.Handle (Self),
-         [Gutter_Argument'Address, Name.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Gutter_Name_Bind, "TextEdit", "set_gutter_name", 501894301,
+         Runtime.Not_Null (Godot.Handle (Self)), [Gutter_Argument'Address, Name.Value.Native'Address],
+         System.Null_Address);
    end Set_Gutter_Name;
 
    Get_Gutter_Name_Bind : Runtime.Method_Cache;
@@ -2227,8 +2241,8 @@ package body Godot.TextEdit is
       Gutter_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Gutter);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Gutter_Name_Bind, "TextEdit", "get_gutter_name", 844755477, Godot.Handle (Self),
-         [Gutter_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Gutter_Name_Bind, "TextEdit", "get_gutter_name", 844755477,
+         Runtime.Not_Null (Godot.Handle (Self)), [Gutter_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Gutter_Name;
 
@@ -2241,8 +2255,9 @@ package body Godot.TextEdit is
       Gutter_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Gutter);
       Type_Value_Argument : aliased constant Interfaces.Integer_64 := Godot.TextEdit.GutterType'Enum_Rep (Type_Value);
    begin
-      Runtime.Call (Set_Gutter_Type_Bind, "TextEdit", "set_gutter_type", 1088959071, Godot.Handle (Self),
-         [Gutter_Argument'Address, Type_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Gutter_Type_Bind, "TextEdit", "set_gutter_type", 1088959071,
+         Runtime.Not_Null (Godot.Handle (Self)), [Gutter_Argument'Address, Type_Value_Argument'Address],
+         System.Null_Address);
    end Set_Gutter_Type;
 
    Get_Gutter_Type_Bind : Runtime.Method_Cache;
@@ -2251,8 +2266,8 @@ package body Godot.TextEdit is
       Gutter_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Gutter);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Gutter_Type_Bind, "TextEdit", "get_gutter_type", 1159699127, Godot.Handle (Self),
-         [Gutter_Argument'Address], Result'Address);
+      Runtime.Call (Get_Gutter_Type_Bind, "TextEdit", "get_gutter_type", 1159699127,
+         Runtime.Not_Null (Godot.Handle (Self)), [Gutter_Argument'Address], Result'Address);
       return Godot.TextEdit.GutterType'Enum_Val (Result);
    end Get_Gutter_Type;
 
@@ -2265,8 +2280,9 @@ package body Godot.TextEdit is
       Gutter_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Gutter);
       Width_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Width);
    begin
-      Runtime.Call (Set_Gutter_Width_Bind, "TextEdit", "set_gutter_width", 3937882851, Godot.Handle (Self),
-         [Gutter_Argument'Address, Width_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Gutter_Width_Bind, "TextEdit", "set_gutter_width", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [Gutter_Argument'Address, Width_Argument'Address],
+         System.Null_Address);
    end Set_Gutter_Width;
 
    Get_Gutter_Width_Bind : Runtime.Method_Cache;
@@ -2275,8 +2291,8 @@ package body Godot.TextEdit is
       Gutter_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Gutter);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Gutter_Width_Bind, "TextEdit", "get_gutter_width", 923996154, Godot.Handle (Self),
-         [Gutter_Argument'Address], Result'Address);
+      Runtime.Call (Get_Gutter_Width_Bind, "TextEdit", "get_gutter_width", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Gutter_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Gutter_Width;
 
@@ -2289,8 +2305,8 @@ package body Godot.TextEdit is
       Gutter_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Gutter);
       Draw_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Draw);
    begin
-      Runtime.Call (Set_Gutter_Draw_Bind, "TextEdit", "set_gutter_draw", 300928843, Godot.Handle (Self),
-         [Gutter_Argument'Address, Draw_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Gutter_Draw_Bind, "TextEdit", "set_gutter_draw", 300928843,
+         Runtime.Not_Null (Godot.Handle (Self)), [Gutter_Argument'Address, Draw_Argument'Address], System.Null_Address);
    end Set_Gutter_Draw;
 
    Is_Gutter_Drawn_Bind : Runtime.Method_Cache;
@@ -2299,8 +2315,8 @@ package body Godot.TextEdit is
       Gutter_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Gutter);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Gutter_Drawn_Bind, "TextEdit", "is_gutter_drawn", 1116898809, Godot.Handle (Self),
-         [Gutter_Argument'Address], Result'Address);
+      Runtime.Call (Is_Gutter_Drawn_Bind, "TextEdit", "is_gutter_drawn", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Gutter_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Gutter_Drawn;
 
@@ -2313,8 +2329,9 @@ package body Godot.TextEdit is
       Gutter_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Gutter);
       Clickable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Clickable);
    begin
-      Runtime.Call (Set_Gutter_Clickable_Bind, "TextEdit", "set_gutter_clickable", 300928843, Godot.Handle (Self),
-         [Gutter_Argument'Address, Clickable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Gutter_Clickable_Bind, "TextEdit", "set_gutter_clickable", 300928843,
+         Runtime.Not_Null (Godot.Handle (Self)), [Gutter_Argument'Address, Clickable_Argument'Address],
+         System.Null_Address);
    end Set_Gutter_Clickable;
 
    Is_Gutter_Clickable_Bind : Runtime.Method_Cache;
@@ -2323,8 +2340,8 @@ package body Godot.TextEdit is
       Gutter_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Gutter);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Gutter_Clickable_Bind, "TextEdit", "is_gutter_clickable", 1116898809, Godot.Handle (Self),
-         [Gutter_Argument'Address], Result'Address);
+      Runtime.Call (Is_Gutter_Clickable_Bind, "TextEdit", "is_gutter_clickable", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Gutter_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Gutter_Clickable;
 
@@ -2338,7 +2355,8 @@ package body Godot.TextEdit is
       Overwritable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Overwritable);
    begin
       Runtime.Call (Set_Gutter_Overwritable_Bind, "TextEdit", "set_gutter_overwritable", 300928843,
-         Godot.Handle (Self), [Gutter_Argument'Address, Overwritable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Gutter_Argument'Address, Overwritable_Argument'Address],
+         System.Null_Address);
    end Set_Gutter_Overwritable;
 
    Is_Gutter_Overwritable_Bind : Runtime.Method_Cache;
@@ -2348,7 +2366,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Gutter_Overwritable_Bind, "TextEdit", "is_gutter_overwritable", 1116898809,
-         Godot.Handle (Self), [Gutter_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Gutter_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Gutter_Overwritable;
 
@@ -2361,8 +2379,9 @@ package body Godot.TextEdit is
       From_Line_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (From_Line);
       To_Line_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Line);
    begin
-      Runtime.Call (Merge_Gutters_Bind, "TextEdit", "merge_gutters", 3937882851, Godot.Handle (Self),
-         [From_Line_Argument'Address, To_Line_Argument'Address], System.Null_Address);
+      Runtime.Call (Merge_Gutters_Bind, "TextEdit", "merge_gutters", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [From_Line_Argument'Address, To_Line_Argument'Address],
+         System.Null_Address);
    end Merge_Gutters;
 
    Set_Gutter_Custom_Draw_Bind : Runtime.Method_Cache;
@@ -2373,8 +2392,9 @@ package body Godot.TextEdit is
       Draw_Callback : Godot.Callable) is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
    begin
-      Runtime.Call (Set_Gutter_Custom_Draw_Bind, "TextEdit", "set_gutter_custom_draw", 957362965, Godot.Handle (Self),
-         [Column_Argument'Address, Draw_Callback.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Gutter_Custom_Draw_Bind, "TextEdit", "set_gutter_custom_draw", 957362965,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Draw_Callback.Value.Native'Address],
+         System.Null_Address);
    end Set_Gutter_Custom_Draw;
 
    Get_Total_Gutter_Width_Bind : Runtime.Method_Cache;
@@ -2383,7 +2403,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Total_Gutter_Width_Bind, "TextEdit", "get_total_gutter_width", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Total_Gutter_Width;
 
@@ -2398,8 +2418,8 @@ package body Godot.TextEdit is
       Gutter_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Gutter);
    begin
       Runtime.Call (Set_Line_Gutter_Metadata_Bind, "TextEdit", "set_line_gutter_metadata", 2060538656,
-         Godot.Handle (Self), [Line_Argument'Address, Gutter_Argument'Address, Metadata.Value.Native'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address, Gutter_Argument'Address,
+         Metadata.Value.Native'Address], System.Null_Address);
    end Set_Line_Gutter_Metadata;
 
    Get_Line_Gutter_Metadata_Bind : Runtime.Method_Cache;
@@ -2413,7 +2433,8 @@ package body Godot.TextEdit is
       Result : aliased Godot.Variant;
    begin
       Runtime.Call (Get_Line_Gutter_Metadata_Bind, "TextEdit", "get_line_gutter_metadata", 678354945,
-         Godot.Handle (Self), [Line_Argument'Address, Gutter_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address, Gutter_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Get_Line_Gutter_Metadata;
 
@@ -2427,8 +2448,9 @@ package body Godot.TextEdit is
       Line_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Line);
       Gutter_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Gutter);
    begin
-      Runtime.Call (Set_Line_Gutter_Text_Bind, "TextEdit", "set_line_gutter_text", 2285447957, Godot.Handle (Self),
-         [Line_Argument'Address, Gutter_Argument'Address, Text.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Line_Gutter_Text_Bind, "TextEdit", "set_line_gutter_text", 2285447957,
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address, Gutter_Argument'Address,
+         Text.Value.Native'Address], System.Null_Address);
    end Set_Line_Gutter_Text;
 
    Get_Line_Gutter_Text_Bind : Runtime.Method_Cache;
@@ -2441,8 +2463,9 @@ package body Godot.TextEdit is
       Gutter_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Gutter);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Line_Gutter_Text_Bind, "TextEdit", "get_line_gutter_text", 1391810591, Godot.Handle (Self),
-         [Line_Argument'Address, Gutter_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Line_Gutter_Text_Bind, "TextEdit", "get_line_gutter_text", 1391810591,
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address, Gutter_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Get_Line_Gutter_Text;
 
@@ -2457,8 +2480,9 @@ package body Godot.TextEdit is
       Gutter_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Gutter);
       Icon_Argument : aliased constant System.Address := Godot.Handle (Icon);
    begin
-      Runtime.Call (Set_Line_Gutter_Icon_Bind, "TextEdit", "set_line_gutter_icon", 176101966, Godot.Handle (Self),
-         [Line_Argument'Address, Gutter_Argument'Address, Icon_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Line_Gutter_Icon_Bind, "TextEdit", "set_line_gutter_icon", 176101966,
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address, Gutter_Argument'Address,
+         Icon_Argument'Address], System.Null_Address);
    end Set_Line_Gutter_Icon;
 
    Get_Line_Gutter_Icon_Bind : Runtime.Method_Cache;
@@ -2471,10 +2495,9 @@ package body Godot.TextEdit is
       Gutter_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Gutter);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Line_Gutter_Icon_Bind, "TextEdit", "get_line_gutter_icon", 2584904275, Godot.Handle (Self),
-         [Line_Argument'Address, Gutter_Argument'Address], Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Line_Gutter_Icon_Bind, "TextEdit", "get_line_gutter_icon", 2584904275,
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address, Gutter_Argument'Address], Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Line_Gutter_Icon;
 
    Set_Line_Gutter_Item_Color_Bind : Runtime.Method_Cache;
@@ -2489,8 +2512,8 @@ package body Godot.TextEdit is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
       Runtime.Call (Set_Line_Gutter_Item_Color_Bind, "TextEdit", "set_line_gutter_item_color", 3733378741,
-         Godot.Handle (Self), [Line_Argument'Address, Gutter_Argument'Address, Color_Value_Argument'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address, Gutter_Argument'Address,
+         Color_Value_Argument'Address], System.Null_Address);
    end Set_Line_Gutter_Item_Color;
 
    Get_Line_Gutter_Item_Color_Bind : Runtime.Method_Cache;
@@ -2504,7 +2527,7 @@ package body Godot.TextEdit is
       Result : aliased Godot.Color;
    begin
       Runtime.Call (Get_Line_Gutter_Item_Color_Bind, "TextEdit", "get_line_gutter_item_color", 2165839948,
-         Godot.Handle (Self), [Line_Argument'Address, Gutter_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address, Gutter_Argument'Address], Result'Address);
       return Result;
    end Get_Line_Gutter_Item_Color;
 
@@ -2520,8 +2543,8 @@ package body Godot.TextEdit is
       Clickable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Clickable);
    begin
       Runtime.Call (Set_Line_Gutter_Clickable_Bind, "TextEdit", "set_line_gutter_clickable", 1383440665,
-         Godot.Handle (Self), [Line_Argument'Address, Gutter_Argument'Address, Clickable_Argument'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address, Gutter_Argument'Address,
+         Clickable_Argument'Address], System.Null_Address);
    end Set_Line_Gutter_Clickable;
 
    Is_Line_Gutter_Clickable_Bind : Runtime.Method_Cache;
@@ -2535,7 +2558,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Line_Gutter_Clickable_Bind, "TextEdit", "is_line_gutter_clickable", 2522259332,
-         Godot.Handle (Self), [Line_Argument'Address, Gutter_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address, Gutter_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Line_Gutter_Clickable;
 
@@ -2549,7 +2572,8 @@ package body Godot.TextEdit is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
       Runtime.Call (Set_Line_Background_Color_Bind, "TextEdit", "set_line_background_color", 2878471219,
-         Godot.Handle (Self), [Line_Argument'Address, Color_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address, Color_Value_Argument'Address],
+         System.Null_Address);
    end Set_Line_Background_Color;
 
    Get_Line_Background_Color_Bind : Runtime.Method_Cache;
@@ -2559,7 +2583,7 @@ package body Godot.TextEdit is
       Result : aliased Godot.Color;
    begin
       Runtime.Call (Get_Line_Background_Color_Bind, "TextEdit", "get_line_background_color", 3457211756,
-         Godot.Handle (Self), [Line_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address], Result'Address);
       return Result;
    end Get_Line_Background_Color;
 
@@ -2571,7 +2595,7 @@ package body Godot.TextEdit is
       Syntax_Highlighter_Argument : aliased constant System.Address := Godot.Handle (Syntax_Highlighter);
    begin
       Runtime.Call (Set_Syntax_Highlighter_Bind, "TextEdit", "set_syntax_highlighter", 2765644541,
-         Godot.Handle (Self), [Syntax_Highlighter_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Syntax_Highlighter_Argument'Address], System.Null_Address);
    end Set_Syntax_Highlighter;
 
    Get_Syntax_Highlighter_Bind : Runtime.Method_Cache;
@@ -2581,9 +2605,9 @@ package body Godot.TextEdit is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Syntax_Highlighter_Bind, "TextEdit", "get_syntax_highlighter", 2721131626,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.SyntaxHighlighter.SyntaxHighlighter'Class (Runtime.Wrap (Result,
-         Godot.SyntaxHighlighter.SyntaxHighlighter'Tag, Counted => True, Owned => True));
+         Godot.SyntaxHighlighter.SyntaxHighlighter'Tag, Owned => True));
    end Get_Syntax_Highlighter;
 
    Set_Highlight_Current_Line_Bind : Runtime.Method_Cache;
@@ -2592,7 +2616,7 @@ package body Godot.TextEdit is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Highlight_Current_Line_Bind, "TextEdit", "set_highlight_current_line", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Highlight_Current_Line;
 
    Is_Highlight_Current_Line_Enabled_Bind : Runtime.Method_Cache;
@@ -2601,7 +2625,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Highlight_Current_Line_Enabled_Bind, "TextEdit", "is_highlight_current_line_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Highlight_Current_Line_Enabled;
 
@@ -2611,7 +2635,7 @@ package body Godot.TextEdit is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Highlight_All_Occurrences_Bind, "TextEdit", "set_highlight_all_occurrences", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Highlight_All_Occurrences;
 
    Is_Highlight_All_Occurrences_Enabled_Bind : Runtime.Method_Cache;
@@ -2620,7 +2644,7 @@ package body Godot.TextEdit is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Highlight_All_Occurrences_Enabled_Bind, "TextEdit", "is_highlight_all_occurrences_enabled",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Highlight_All_Occurrences_Enabled;
 
@@ -2629,8 +2653,8 @@ package body Godot.TextEdit is
    function Get_Draw_Control_Chars (Self : Godot.TextEdit.TextEdit) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Draw_Control_Chars_Bind, "TextEdit", "get_draw_control_chars", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Draw_Control_Chars_Bind, "TextEdit", "get_draw_control_chars", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Draw_Control_Chars;
 
@@ -2640,7 +2664,7 @@ package body Godot.TextEdit is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Draw_Control_Chars_Bind, "TextEdit", "set_draw_control_chars", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Draw_Control_Chars;
 
    Set_Draw_Tabs_Bind : Runtime.Method_Cache;
@@ -2648,8 +2672,8 @@ package body Godot.TextEdit is
    procedure Set_Draw_Tabs (Self : Godot.TextEdit.TextEdit; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Draw_Tabs_Bind, "TextEdit", "set_draw_tabs", 2586408642, Godot.Handle (Self),
-         [Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Draw_Tabs_Bind, "TextEdit", "set_draw_tabs", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Draw_Tabs;
 
    Is_Drawing_Tabs_Bind : Runtime.Method_Cache;
@@ -2657,8 +2681,8 @@ package body Godot.TextEdit is
    function Is_Drawing_Tabs (Self : Godot.TextEdit.TextEdit) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Drawing_Tabs_Bind, "TextEdit", "is_drawing_tabs", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Drawing_Tabs_Bind, "TextEdit", "is_drawing_tabs", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Drawing_Tabs;
 
@@ -2667,8 +2691,8 @@ package body Godot.TextEdit is
    procedure Set_Draw_Spaces (Self : Godot.TextEdit.TextEdit; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Draw_Spaces_Bind, "TextEdit", "set_draw_spaces", 2586408642, Godot.Handle (Self),
-         [Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Draw_Spaces_Bind, "TextEdit", "set_draw_spaces", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Draw_Spaces;
 
    Is_Drawing_Spaces_Bind : Runtime.Method_Cache;
@@ -2676,8 +2700,8 @@ package body Godot.TextEdit is
    function Is_Drawing_Spaces (Self : Godot.TextEdit.TextEdit) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Drawing_Spaces_Bind, "TextEdit", "is_drawing_spaces", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Drawing_Spaces_Bind, "TextEdit", "is_drawing_spaces", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Drawing_Spaces;
 
@@ -2686,10 +2710,9 @@ package body Godot.TextEdit is
    function Get_Menu (Self : Godot.TextEdit.TextEdit) return Godot.PopupMenu.PopupMenu'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Menu_Bind, "TextEdit", "get_menu", 229722558, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
-      return Godot.PopupMenu.PopupMenu'Class (Runtime.Wrap (Result, Godot.PopupMenu.PopupMenu'Tag, Counted => False,
-         Owned => True));
+      Runtime.Call (Get_Menu_Bind, "TextEdit", "get_menu", 229722558, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.PopupMenu.PopupMenu'Class (Runtime.Wrap (Result, Godot.PopupMenu.PopupMenu'Tag, Owned => False));
    end Get_Menu;
 
    Is_Menu_Visible_Bind : Runtime.Method_Cache;
@@ -2697,8 +2720,8 @@ package body Godot.TextEdit is
    function Is_Menu_Visible (Self : Godot.TextEdit.TextEdit) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Menu_Visible_Bind, "TextEdit", "is_menu_visible", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Menu_Visible_Bind, "TextEdit", "is_menu_visible", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Menu_Visible;
 
@@ -2707,7 +2730,7 @@ package body Godot.TextEdit is
    procedure Menu_Option (Self : Godot.TextEdit.TextEdit; Option : Integer) is
       Option_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Option);
    begin
-      Runtime.Call (Menu_Option_Bind, "TextEdit", "menu_option", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Menu_Option_Bind, "TextEdit", "menu_option", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Option_Argument'Address], System.Null_Address);
    end Menu_Option;
 
@@ -2727,8 +2750,8 @@ package body Godot.TextEdit is
       To_Col_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Col);
    begin
       Runtime.Call (Adjust_Carets_After_Edit_Bind, "TextEdit", "adjust_carets_after_edit", 1770277138,
-         Godot.Handle (Self), [Caret_Argument'Address, From_Line_Argument'Address, From_Col_Argument'Address,
-         To_Line_Argument'Address, To_Col_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Caret_Argument'Address, From_Line_Argument'Address,
+         From_Col_Argument'Address, To_Line_Argument'Address, To_Col_Argument'Address], System.Null_Address);
    end Adjust_Carets_After_Edit;
 
    Get_Caret_Index_Edit_Order_Bind : Runtime.Method_Cache;
@@ -2737,7 +2760,7 @@ package body Godot.TextEdit is
       Result : aliased Godot.PackedInt32Array;
    begin
       Runtime.Call (Get_Caret_Index_Edit_Order_Bind, "TextEdit", "get_caret_index_edit_order", 969006518,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Caret_Index_Edit_Order;
 
@@ -2747,8 +2770,8 @@ package body Godot.TextEdit is
       Caret_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caret_Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Selection_Line_Bind, "TextEdit", "get_selection_line", 1591665591, Godot.Handle (Self),
-         [Caret_Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Selection_Line_Bind, "TextEdit", "get_selection_line", 1591665591,
+         Runtime.Not_Null (Godot.Handle (Self)), [Caret_Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Selection_Line;
 
@@ -2758,8 +2781,8 @@ package body Godot.TextEdit is
       Caret_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caret_Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Selection_Column_Bind, "TextEdit", "get_selection_column", 1591665591, Godot.Handle (Self),
-         [Caret_Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Selection_Column_Bind, "TextEdit", "get_selection_column", 1591665591,
+         Runtime.Not_Null (Godot.Handle (Self)), [Caret_Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Selection_Column;
 
@@ -2776,6 +2799,15 @@ package body Godot.TextEdit is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -3136,8 +3168,167 @@ package body Godot.TextEdit is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -3146,7 +3337,7 @@ package body Godot.TextEdit is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("TextEdit", Godot.TextEdit.TextEdit'Tag, Make'Access);
+      Runtime.Register_Class ("TextEdit", Godot.TextEdit.TextEdit'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

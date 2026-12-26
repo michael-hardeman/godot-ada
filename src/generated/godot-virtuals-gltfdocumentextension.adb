@@ -26,8 +26,8 @@ package body Godot.Virtuals.GLTFDocumentExtension is
       declare
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Godot.Global_Scope.Error := Callback (Self,
-           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Counted => True,
-           Owned => False)), Godot.PackedStringArray_At (Registry.Argument (Arguments, 2)));
+           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Owned => False)),
+           Godot.PackedStringArray_At (Registry.Argument (Arguments, 2)));
       begin
          Stored := Godot.Global_Scope.Error'Enum_Rep (Value);
       end;
@@ -55,9 +55,9 @@ package body Godot.Virtuals.GLTFDocumentExtension is
       declare
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Godot.Global_Scope.Error := Callback (Self,
-           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Counted => True,
-           Owned => False)), Godot.GLTFNode.GLTFNode'Class (Runtime.Wrap (Gltf_Node_Value, Godot.GLTFNode.GLTFNode'Tag,
-           Counted => True, Owned => False)), Godot.Dictionary_At (Registry.Argument (Arguments, 3)));
+           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Owned => False)),
+           Godot.GLTFNode.GLTFNode'Class (Runtime.Wrap (Gltf_Node_Value, Godot.GLTFNode.GLTFNode'Tag, Owned => False)),
+           Godot.Dictionary_At (Registry.Argument (Arguments, 3)));
       begin
          Stored := Godot.Global_Scope.Error'Enum_Rep (Value);
       end;
@@ -75,10 +75,9 @@ package body Godot.Virtuals.GLTFDocumentExtension is
       declare
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Godot.Global_Scope.Error := Callback (Self,
-           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Counted => True,
-           Owned => False)), Godot.PackedByteArray_At (Registry.Argument (Arguments, 2)),
-           Godot.GString_At (Registry.Argument (Arguments, 3)), Godot.Image.Image'Class (Runtime.Wrap (Ret_Image_Value,
-           Godot.Image.Image'Tag, Counted => True, Owned => False)));
+           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Owned => False)),
+           Godot.PackedByteArray_At (Registry.Argument (Arguments, 2)), Godot.GString_At (Registry.Argument (Arguments,
+           3)), Godot.Image.Image'Class (Runtime.Wrap (Ret_Image_Value, Godot.Image.Image'Tag, Owned => False)));
       begin
          Stored := Godot.Global_Scope.Error'Enum_Rep (Value);
       end;
@@ -106,10 +105,10 @@ package body Godot.Virtuals.GLTFDocumentExtension is
       declare
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Godot.Global_Scope.Error := Callback (Self,
-           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Counted => True,
-           Owned => False)), Godot.Dictionary_At (Registry.Argument (Arguments, 2)),
+           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Owned => False)),
+           Godot.Dictionary_At (Registry.Argument (Arguments, 2)),
            Godot.GLTFTexture.GLTFTexture'Class (Runtime.Wrap (Ret_Gltf_Texture_Value,
-           Godot.GLTFTexture.GLTFTexture'Tag, Counted => True, Owned => False)));
+           Godot.GLTFTexture.GLTFTexture'Tag, Owned => False)));
       begin
          Stored := Godot.Global_Scope.Error'Enum_Rep (Value);
       end;
@@ -126,8 +125,8 @@ package body Godot.Virtuals.GLTFDocumentExtension is
       declare
          Stored : System.Address with Import, Address => Result;
          Value  : constant Godot.GLTFObjectModelProperty.GLTFObjectModelProperty'Class := Callback (Self,
-           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Counted => True,
-           Owned => False)), Godot.PackedStringArray_At (Registry.Argument (Arguments, 2)),
+           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Owned => False)),
+           Godot.PackedStringArray_At (Registry.Argument (Arguments, 2)),
            Godot.GArray_At (Registry.Argument (Arguments, 3)));
       begin
          Stored := Godot.Handle (Value);
@@ -148,8 +147,7 @@ package body Godot.Virtuals.GLTFDocumentExtension is
       declare
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Godot.Global_Scope.Error := Callback (Self,
-           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Counted => True,
-           Owned => False)));
+           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Owned => False)));
       begin
          Stored := Godot.Global_Scope.Error'Enum_Rep (Value);
       end;
@@ -166,8 +164,7 @@ package body Godot.Virtuals.GLTFDocumentExtension is
       declare
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Godot.Global_Scope.Error := Callback (Self,
-           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Counted => True,
-           Owned => False)));
+           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Owned => False)));
       begin
          Stored := Godot.Global_Scope.Error'Enum_Rep (Value);
       end;
@@ -186,10 +183,9 @@ package body Godot.Virtuals.GLTFDocumentExtension is
       declare
          Stored : System.Address with Import, Address => Result;
          Value  : constant Godot.Node3D.Node3D'Class := Callback (Self,
-           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Counted => True,
-           Owned => False)), Godot.GLTFNode.GLTFNode'Class (Runtime.Wrap (Gltf_Node_Value, Godot.GLTFNode.GLTFNode'Tag,
-           Counted => True, Owned => False)), Godot.Node.Node'Class (Runtime.Wrap (Scene_Parent_Value,
-           Godot.Node.Node'Tag, Counted => False, Owned => False)));
+           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Owned => False)),
+           Godot.GLTFNode.GLTFNode'Class (Runtime.Wrap (Gltf_Node_Value, Godot.GLTFNode.GLTFNode'Tag, Owned => False)),
+           Godot.Node.Node'Class (Runtime.Wrap (Scene_Parent_Value, Godot.Node.Node'Tag, Owned => False)));
       begin
          Stored := Godot.Handle (Value);
       end;
@@ -208,11 +204,10 @@ package body Godot.Virtuals.GLTFDocumentExtension is
       declare
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Godot.Global_Scope.Error := Callback (Self,
-           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Counted => True,
-           Owned => False)), Godot.GLTFNode.GLTFNode'Class (Runtime.Wrap (Gltf_Node_Value, Godot.GLTFNode.GLTFNode'Tag,
-           Counted => True, Owned => False)), Godot.Dictionary_At (Registry.Argument (Arguments, 3)),
-           Godot.Node.Node'Class (Runtime.Wrap (Node_Value_Value, Godot.Node.Node'Tag, Counted => False,
-           Owned => False)));
+           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Owned => False)),
+           Godot.GLTFNode.GLTFNode'Class (Runtime.Wrap (Gltf_Node_Value, Godot.GLTFNode.GLTFNode'Tag, Owned => False)),
+           Godot.Dictionary_At (Registry.Argument (Arguments, 3)),
+           Godot.Node.Node'Class (Runtime.Wrap (Node_Value_Value, Godot.Node.Node'Tag, Owned => False)));
       begin
          Stored := Godot.Global_Scope.Error'Enum_Rep (Value);
       end;
@@ -230,9 +225,8 @@ package body Godot.Virtuals.GLTFDocumentExtension is
       declare
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Godot.Global_Scope.Error := Callback (Self,
-           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Counted => True,
-           Owned => False)), Godot.Node.Node'Class (Runtime.Wrap (Root_Value, Godot.Node.Node'Tag, Counted => False,
-           Owned => False)));
+           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Owned => False)),
+           Godot.Node.Node'Class (Runtime.Wrap (Root_Value, Godot.Node.Node'Tag, Owned => False)));
       begin
          Stored := Godot.Global_Scope.Error'Enum_Rep (Value);
       end;
@@ -247,7 +241,7 @@ package body Godot.Virtuals.GLTFDocumentExtension is
          return;
       end if;
       Godot.Store (Result, Callback (Self, Godot.Node.Node'Class (Runtime.Wrap (Root_Node_Value, Godot.Node.Node'Tag,
-        Counted => False, Owned => False))));
+        Owned => False))));
    end Export_Get_Property_List;
 
    procedure Export_Preflight (Instance, Arguments, Result : System.Address) is
@@ -262,9 +256,8 @@ package body Godot.Virtuals.GLTFDocumentExtension is
       declare
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Godot.Global_Scope.Error := Callback (Self,
-           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Counted => True,
-           Owned => False)), Godot.Node.Node'Class (Runtime.Wrap (Root_Value, Godot.Node.Node'Tag, Counted => False,
-           Owned => False)));
+           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Owned => False)),
+           Godot.Node.Node'Class (Runtime.Wrap (Root_Value, Godot.Node.Node'Tag, Owned => False)));
       begin
          Stored := Godot.Global_Scope.Error'Enum_Rep (Value);
       end;
@@ -281,9 +274,8 @@ package body Godot.Virtuals.GLTFDocumentExtension is
          return;
       end if;
       Callback (Self, Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag,
-        Counted => True, Owned => False)), Godot.GLTFNode.GLTFNode'Class (Runtime.Wrap (Gltf_Node_Value,
-        Godot.GLTFNode.GLTFNode'Tag, Counted => True, Owned => False)),
-        Godot.Node.Node'Class (Runtime.Wrap (Scene_Node_Value, Godot.Node.Node'Tag, Counted => False, Owned => False)));
+        Owned => False)), Godot.GLTFNode.GLTFNode'Class (Runtime.Wrap (Gltf_Node_Value, Godot.GLTFNode.GLTFNode'Tag,
+        Owned => False)), Godot.Node.Node'Class (Runtime.Wrap (Scene_Node_Value, Godot.Node.Node'Tag, Owned => False)));
    end Convert_Scene_Node;
 
    procedure Export_Post_Convert (Instance, Arguments, Result : System.Address) is
@@ -298,9 +290,8 @@ package body Godot.Virtuals.GLTFDocumentExtension is
       declare
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Godot.Global_Scope.Error := Callback (Self,
-           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Counted => True,
-           Owned => False)), Godot.Node.Node'Class (Runtime.Wrap (Root_Value, Godot.Node.Node'Tag, Counted => False,
-           Owned => False)));
+           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Owned => False)),
+           Godot.Node.Node'Class (Runtime.Wrap (Root_Value, Godot.Node.Node'Tag, Owned => False)));
       begin
          Stored := Godot.Global_Scope.Error'Enum_Rep (Value);
       end;
@@ -317,8 +308,7 @@ package body Godot.Virtuals.GLTFDocumentExtension is
       declare
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Godot.Global_Scope.Error := Callback (Self,
-           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Counted => True,
-           Owned => False)));
+           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Owned => False)));
       begin
          Stored := Godot.Global_Scope.Error'Enum_Rep (Value);
       end;
@@ -339,12 +329,11 @@ package body Godot.Virtuals.GLTFDocumentExtension is
       declare
          Stored : System.Address with Import, Address => Result;
          Value  : constant Godot.GLTFObjectModelProperty.GLTFObjectModelProperty'Class := Callback (Self,
-           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Counted => True,
-           Owned => False)), Godot.NodePath_At (Registry.Argument (Arguments, 2)),
-           Godot.Node.Node'Class (Runtime.Wrap (Godot_Node_Value, Godot.Node.Node'Tag, Counted => False,
-           Owned => False)), Integer (Gltf_Node_Index_Value),
-           Godot.Object.Object'Class (Runtime.Wrap (Target_Object_Value, Godot.Object.Object'Tag, Counted => False,
-           Owned => False)), Integer (Target_Depth_Value));
+           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Owned => False)),
+           Godot.NodePath_At (Registry.Argument (Arguments, 2)), Godot.Node.Node'Class (Runtime.Wrap (Godot_Node_Value,
+           Godot.Node.Node'Tag, Owned => False)), Integer (Gltf_Node_Index_Value),
+           Godot.Object.Object'Class (Runtime.Wrap (Target_Object_Value, Godot.Object.Object'Tag, Owned => False)),
+           Integer (Target_Depth_Value));
       begin
          Stored := Godot.Handle (Value);
          if Stored /= System.Null_Address then
@@ -374,9 +363,8 @@ package body Godot.Virtuals.GLTFDocumentExtension is
          return;
       end if;
       Godot.Store (Result, Callback (Self, Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value,
-        Godot.GLTFState.GLTFState'Tag, Counted => True, Owned => False)),
-        Godot.Image.Image'Class (Runtime.Wrap (Image_Value_Value, Godot.Image.Image'Tag, Counted => True,
-        Owned => False)), Godot.Dictionary_At (Registry.Argument (Arguments, 3)),
+        Godot.GLTFState.GLTFState'Tag, Owned => False)), Godot.Image.Image'Class (Runtime.Wrap (Image_Value_Value,
+        Godot.Image.Image'Tag, Owned => False)), Godot.Dictionary_At (Registry.Argument (Arguments, 3)),
         Godot.GString_At (Registry.Argument (Arguments, 4)), Float (Lossy_Quality_Value)));
    end Serialize_Image_To_Bytes;
 
@@ -393,10 +381,10 @@ package body Godot.Virtuals.GLTFDocumentExtension is
       declare
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Godot.Global_Scope.Error := Callback (Self,
-           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Counted => True,
-           Owned => False)), Godot.Image.Image'Class (Runtime.Wrap (Image_Value_Value, Godot.Image.Image'Tag,
-           Counted => True, Owned => False)), Godot.GString_At (Registry.Argument (Arguments, 3)),
-           Godot.GString_At (Registry.Argument (Arguments, 4)), Float (Lossy_Quality_Value));
+           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Owned => False)),
+           Godot.Image.Image'Class (Runtime.Wrap (Image_Value_Value, Godot.Image.Image'Tag, Owned => False)),
+           Godot.GString_At (Registry.Argument (Arguments, 3)), Godot.GString_At (Registry.Argument (Arguments, 4)),
+           Float (Lossy_Quality_Value));
       begin
          Stored := Godot.Global_Scope.Error'Enum_Rep (Value);
       end;
@@ -414,10 +402,10 @@ package body Godot.Virtuals.GLTFDocumentExtension is
       declare
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Godot.Global_Scope.Error := Callback (Self,
-           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Counted => True,
-           Owned => False)), Godot.Dictionary_At (Registry.Argument (Arguments, 2)),
+           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Owned => False)),
+           Godot.Dictionary_At (Registry.Argument (Arguments, 2)),
            Godot.GLTFTexture.GLTFTexture'Class (Runtime.Wrap (Gltf_Texture_Value, Godot.GLTFTexture.GLTFTexture'Tag,
-           Counted => True, Owned => False)), Godot.GString_At (Registry.Argument (Arguments, 4)));
+           Owned => False)), Godot.GString_At (Registry.Argument (Arguments, 4)));
       begin
          Stored := Godot.Global_Scope.Error'Enum_Rep (Value);
       end;
@@ -436,11 +424,10 @@ package body Godot.Virtuals.GLTFDocumentExtension is
       declare
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Godot.Global_Scope.Error := Callback (Self,
-           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Counted => True,
-           Owned => False)), Godot.GLTFNode.GLTFNode'Class (Runtime.Wrap (Gltf_Node_Value, Godot.GLTFNode.GLTFNode'Tag,
-           Counted => True, Owned => False)), Godot.Dictionary_At (Registry.Argument (Arguments, 3)),
-           Godot.Node.Node'Class (Runtime.Wrap (Node_Value_Value, Godot.Node.Node'Tag, Counted => False,
-           Owned => False)));
+           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Owned => False)),
+           Godot.GLTFNode.GLTFNode'Class (Runtime.Wrap (Gltf_Node_Value, Godot.GLTFNode.GLTFNode'Tag, Owned => False)),
+           Godot.Dictionary_At (Registry.Argument (Arguments, 3)),
+           Godot.Node.Node'Class (Runtime.Wrap (Node_Value_Value, Godot.Node.Node'Tag, Owned => False)));
       begin
          Stored := Godot.Global_Scope.Error'Enum_Rep (Value);
       end;
@@ -457,8 +444,7 @@ package body Godot.Virtuals.GLTFDocumentExtension is
       declare
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Godot.Global_Scope.Error := Callback (Self,
-           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Counted => True,
-           Owned => False)));
+           Godot.GLTFState.GLTFState'Class (Runtime.Wrap (State_Value, Godot.GLTFState.GLTFState'Tag, Owned => False)));
       begin
          Stored := Godot.Global_Scope.Error'Enum_Rep (Value);
       end;

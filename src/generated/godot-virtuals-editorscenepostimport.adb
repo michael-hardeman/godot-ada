@@ -23,7 +23,7 @@ package body Godot.Virtuals.EditorScenePostImport is
       declare
          Stored : System.Address with Import, Address => Result;
          Value  : constant Godot.Object.Object'Class := Callback (Self,
-           Godot.Node.Node'Class (Runtime.Wrap (Scene_Value, Godot.Node.Node'Tag, Counted => False, Owned => False)));
+           Godot.Node.Node'Class (Runtime.Wrap (Scene_Value, Godot.Node.Node'Tag, Owned => False)));
       begin
          Stored := Godot.Handle (Value);
       end;

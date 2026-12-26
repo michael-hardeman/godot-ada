@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.ConfigFile;
 with Godot.EditorSyntaxHighlighter;
 with Godot.InputEvent;
@@ -40,10 +41,10 @@ package body Godot.ScriptEditor is
      (Self : Godot.ScriptEditor.ScriptEditor) return Godot.ScriptEditorBase.ScriptEditorBase'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Current_Editor_Bind, "ScriptEditor", "get_current_editor", 1906266726, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Current_Editor_Bind, "ScriptEditor", "get_current_editor", 1906266726,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.ScriptEditorBase.ScriptEditorBase'Class (Runtime.Wrap (Result,
-         Godot.ScriptEditorBase.ScriptEditorBase'Tag, Counted => False, Owned => True));
+         Godot.ScriptEditorBase.ScriptEditorBase'Tag, Owned => False));
    end Get_Current_Editor;
 
    Get_Open_Script_Editors_Bind : Runtime.Method_Cache;
@@ -52,7 +53,7 @@ package body Godot.ScriptEditor is
       Result : aliased Godot.GArray;
    begin
       Runtime.Call (Get_Open_Script_Editors_Bind, "ScriptEditor", "get_open_script_editors", 3995934104,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Open_Script_Editors;
 
@@ -61,8 +62,8 @@ package body Godot.ScriptEditor is
    function Get_Breakpoints (Self : Godot.ScriptEditor.ScriptEditor) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Breakpoints_Bind, "ScriptEditor", "get_breakpoints", 2981934095, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Breakpoints_Bind, "ScriptEditor", "get_breakpoints", 2981934095,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Breakpoints;
 
@@ -74,7 +75,7 @@ package body Godot.ScriptEditor is
       Syntax_Highlighter_Argument : aliased constant System.Address := Godot.Handle (Syntax_Highlighter);
    begin
       Runtime.Call (Register_Syntax_Highlighter_Bind, "ScriptEditor", "register_syntax_highlighter", 1092774468,
-         Godot.Handle (Self), [Syntax_Highlighter_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Syntax_Highlighter_Argument'Address], System.Null_Address);
    end Register_Syntax_Highlighter;
 
    Unregister_Syntax_Highlighter_Bind : Runtime.Method_Cache;
@@ -85,7 +86,7 @@ package body Godot.ScriptEditor is
       Syntax_Highlighter_Argument : aliased constant System.Address := Godot.Handle (Syntax_Highlighter);
    begin
       Runtime.Call (Unregister_Syntax_Highlighter_Bind, "ScriptEditor", "unregister_syntax_highlighter", 1092774468,
-         Godot.Handle (Self), [Syntax_Highlighter_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Syntax_Highlighter_Argument'Address], System.Null_Address);
    end Unregister_Syntax_Highlighter;
 
    Goto_Line_Bind : Runtime.Method_Cache;
@@ -93,7 +94,7 @@ package body Godot.ScriptEditor is
    procedure Goto_Line (Self : Godot.ScriptEditor.ScriptEditor; Line_Number : Integer) is
       Line_Number_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Line_Number);
    begin
-      Runtime.Call (Goto_Line_Bind, "ScriptEditor", "goto_line", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Goto_Line_Bind, "ScriptEditor", "goto_line", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Line_Number_Argument'Address], System.Null_Address);
    end Goto_Line;
 
@@ -102,9 +103,9 @@ package body Godot.ScriptEditor is
    function Get_Current_Script (Self : Godot.ScriptEditor.ScriptEditor) return Godot.Script.Script'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Current_Script_Bind, "ScriptEditor", "get_current_script", 2146468882, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Script.Script'Class (Runtime.Wrap (Result, Godot.Script.Script'Tag, Counted => True, Owned => True));
+      Runtime.Call (Get_Current_Script_Bind, "ScriptEditor", "get_current_script", 2146468882,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Script.Script'Class (Runtime.Wrap (Result, Godot.Script.Script'Tag, Owned => True));
    end Get_Current_Script;
 
    Get_Open_Scripts_Bind : Runtime.Method_Cache;
@@ -112,8 +113,8 @@ package body Godot.ScriptEditor is
    function Get_Open_Scripts (Self : Godot.ScriptEditor.ScriptEditor) return Godot.GArray is
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Open_Scripts_Bind, "ScriptEditor", "get_open_scripts", 3995934104, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Open_Scripts_Bind, "ScriptEditor", "get_open_scripts", 3995934104,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Open_Scripts;
 
@@ -125,22 +126,23 @@ package body Godot.ScriptEditor is
       Base_Path : Godot.GString) is
    begin
       Runtime.Call (Open_Script_Create_Dialog_Bind, "ScriptEditor", "open_script_create_dialog", 3186203200,
-         Godot.Handle (Self), [Base_Name.Value.Native'Address, Base_Path.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Base_Name.Value.Native'Address, Base_Path.Value.Native'Address],
+         System.Null_Address);
    end Open_Script_Create_Dialog;
 
    Reload_Open_Files_Bind : Runtime.Method_Cache;
 
    procedure Reload_Open_Files (Self : Godot.ScriptEditor.ScriptEditor) is
    begin
-      Runtime.Call (Reload_Open_Files_Bind, "ScriptEditor", "reload_open_files", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Reload_Open_Files_Bind, "ScriptEditor", "reload_open_files", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Reload_Open_Files;
 
    Goto_Help_Bind : Runtime.Method_Cache;
 
    procedure Goto_Help (Self : Godot.ScriptEditor.ScriptEditor; Topic : Godot.GString) is
    begin
-      Runtime.Call (Goto_Help_Bind, "ScriptEditor", "goto_help", 83702148, Godot.Handle (Self),
+      Runtime.Call (Goto_Help_Bind, "ScriptEditor", "goto_help", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
          [Topic.Value.Native'Address], System.Null_Address);
    end Goto_Help;
 
@@ -152,7 +154,7 @@ package body Godot.ScriptEditor is
       Script_Value_Argument : aliased constant System.Address := Godot.Handle (Script_Value);
    begin
       Runtime.Call (Update_Docs_From_Script_Bind, "ScriptEditor", "update_docs_from_script", 3657522847,
-         Godot.Handle (Self), [Script_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Script_Value_Argument'Address], System.Null_Address);
    end Update_Docs_From_Script;
 
    Clear_Docs_From_Script_Bind : Runtime.Method_Cache;
@@ -163,7 +165,7 @@ package body Godot.ScriptEditor is
       Script_Value_Argument : aliased constant System.Address := Godot.Handle (Script_Value);
    begin
       Runtime.Call (Clear_Docs_From_Script_Bind, "ScriptEditor", "clear_docs_from_script", 3657522847,
-         Godot.Handle (Self), [Script_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Script_Value_Argument'Address], System.Null_Address);
    end Clear_Docs_From_Script;
 
    Get_Unsaved_Files_Bind : Runtime.Method_Cache;
@@ -171,8 +173,8 @@ package body Godot.ScriptEditor is
    function Get_Unsaved_Files (Self : Godot.ScriptEditor.ScriptEditor) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Unsaved_Files_Bind, "ScriptEditor", "get_unsaved_files", 1139954409, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Unsaved_Files_Bind, "ScriptEditor", "get_unsaved_files", 1139954409,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Unsaved_Files;
 
@@ -180,8 +182,8 @@ package body Godot.ScriptEditor is
 
    procedure Save_All_Scripts (Self : Godot.ScriptEditor.ScriptEditor) is
    begin
-      Runtime.Call (Save_All_Scripts_Bind, "ScriptEditor", "save_all_scripts", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Save_All_Scripts_Bind, "ScriptEditor", "save_all_scripts", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Save_All_Scripts;
 
    Close_File_Bind : Runtime.Method_Cache;
@@ -189,9 +191,17 @@ package body Godot.ScriptEditor is
    function Close_File (Self : Godot.ScriptEditor.ScriptEditor; Path : Godot.GString) return Godot.Global_Scope.Error is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Close_File_Bind, "ScriptEditor", "close_file", 166001499, Godot.Handle (Self),
+      Runtime.Call (Close_File_Bind, "ScriptEditor", "close_file", 166001499, Runtime.Not_Null (Godot.Handle (Self)),
          [Path.Value.Native'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Close_File;
+
+   procedure Close_File (Self : Godot.ScriptEditor.ScriptEditor; Path : Godot.GString) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Close_File (Self => Self, Path => Path);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "ScriptEditor.close_file: " & Status_Of_Call'Image;
+      end if;
    end Close_File;
 
    package body Extension is
@@ -207,6 +217,15 @@ package body Godot.ScriptEditor is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -571,8 +590,167 @@ package body Godot.ScriptEditor is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -581,7 +759,7 @@ package body Godot.ScriptEditor is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("ScriptEditor", Godot.ScriptEditor.ScriptEditor'Tag, Make'Access);
+      Runtime.Register_Class ("ScriptEditor", Godot.ScriptEditor.ScriptEditor'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

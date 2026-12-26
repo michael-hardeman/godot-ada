@@ -2,6 +2,7 @@
 --  Regenerate with: make generate
 
 with Godot.AudioEffectInstance;
+with Godot.Callables;
 with Godot.Runtime;
 with Godot.Virtuals;
 with Interfaces;
@@ -29,8 +30,7 @@ package body Godot.AudioEffectDelay is
 
    function Create return AudioEffectDelay'Class is
    begin
-      return AudioEffectDelay'Class (Runtime.Construct_Object ("AudioEffectDelay", AudioEffectDelay'Tag,
-        Counted => True));
+      return AudioEffectDelay'Class (Runtime.Construct_Object ("AudioEffectDelay", AudioEffectDelay'Tag));
    end Create;
 
    Set_Dry_Bind : Runtime.Method_Cache;
@@ -38,7 +38,7 @@ package body Godot.AudioEffectDelay is
    procedure Set_Dry (Self : Godot.AudioEffectDelay.AudioEffectDelay; Amount : Float) is
       Amount_Argument : aliased constant Long_Float := Long_Float (Amount);
    begin
-      Runtime.Call (Set_Dry_Bind, "AudioEffectDelay", "set_dry", 373806689, Godot.Handle (Self),
+      Runtime.Call (Set_Dry_Bind, "AudioEffectDelay", "set_dry", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
          [Amount_Argument'Address], System.Null_Address);
    end Set_Dry;
 
@@ -47,8 +47,8 @@ package body Godot.AudioEffectDelay is
    function Get_Dry (Self : Godot.AudioEffectDelay.AudioEffectDelay) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Dry_Bind, "AudioEffectDelay", "get_dry", 191475506, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Dry_Bind, "AudioEffectDelay", "get_dry", 191475506, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Dry;
 
@@ -57,8 +57,8 @@ package body Godot.AudioEffectDelay is
    procedure Set_Tap_1_Active (Self : Godot.AudioEffectDelay.AudioEffectDelay; Amount : Boolean) is
       Amount_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Amount);
    begin
-      Runtime.Call (Set_Tap_1_Active_Bind, "AudioEffectDelay", "set_tap1_active", 2586408642, Godot.Handle (Self),
-         [Amount_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Tap_1_Active_Bind, "AudioEffectDelay", "set_tap1_active", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Amount_Argument'Address], System.Null_Address);
    end Set_Tap_1_Active;
 
    Is_Tap_1_Active_Bind : Runtime.Method_Cache;
@@ -66,8 +66,8 @@ package body Godot.AudioEffectDelay is
    function Is_Tap_1_Active (Self : Godot.AudioEffectDelay.AudioEffectDelay) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Tap_1_Active_Bind, "AudioEffectDelay", "is_tap1_active", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Tap_1_Active_Bind, "AudioEffectDelay", "is_tap1_active", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Tap_1_Active;
 
@@ -76,8 +76,8 @@ package body Godot.AudioEffectDelay is
    procedure Set_Tap_1_Delay_Ms (Self : Godot.AudioEffectDelay.AudioEffectDelay; Amount : Float) is
       Amount_Argument : aliased constant Long_Float := Long_Float (Amount);
    begin
-      Runtime.Call (Set_Tap_1_Delay_Ms_Bind, "AudioEffectDelay", "set_tap1_delay_ms", 373806689, Godot.Handle (Self),
-         [Amount_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Tap_1_Delay_Ms_Bind, "AudioEffectDelay", "set_tap1_delay_ms", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Amount_Argument'Address], System.Null_Address);
    end Set_Tap_1_Delay_Ms;
 
    Get_Tap_1_Delay_Ms_Bind : Runtime.Method_Cache;
@@ -85,8 +85,8 @@ package body Godot.AudioEffectDelay is
    function Get_Tap_1_Delay_Ms (Self : Godot.AudioEffectDelay.AudioEffectDelay) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Tap_1_Delay_Ms_Bind, "AudioEffectDelay", "get_tap1_delay_ms", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Tap_1_Delay_Ms_Bind, "AudioEffectDelay", "get_tap1_delay_ms", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Tap_1_Delay_Ms;
 
@@ -95,8 +95,8 @@ package body Godot.AudioEffectDelay is
    procedure Set_Tap_1_Level_Db (Self : Godot.AudioEffectDelay.AudioEffectDelay; Amount : Float) is
       Amount_Argument : aliased constant Long_Float := Long_Float (Amount);
    begin
-      Runtime.Call (Set_Tap_1_Level_Db_Bind, "AudioEffectDelay", "set_tap1_level_db", 373806689, Godot.Handle (Self),
-         [Amount_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Tap_1_Level_Db_Bind, "AudioEffectDelay", "set_tap1_level_db", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Amount_Argument'Address], System.Null_Address);
    end Set_Tap_1_Level_Db;
 
    Get_Tap_1_Level_Db_Bind : Runtime.Method_Cache;
@@ -104,8 +104,8 @@ package body Godot.AudioEffectDelay is
    function Get_Tap_1_Level_Db (Self : Godot.AudioEffectDelay.AudioEffectDelay) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Tap_1_Level_Db_Bind, "AudioEffectDelay", "get_tap1_level_db", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Tap_1_Level_Db_Bind, "AudioEffectDelay", "get_tap1_level_db", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Tap_1_Level_Db;
 
@@ -114,8 +114,8 @@ package body Godot.AudioEffectDelay is
    procedure Set_Tap_1_Pan (Self : Godot.AudioEffectDelay.AudioEffectDelay; Amount : Float) is
       Amount_Argument : aliased constant Long_Float := Long_Float (Amount);
    begin
-      Runtime.Call (Set_Tap_1_Pan_Bind, "AudioEffectDelay", "set_tap1_pan", 373806689, Godot.Handle (Self),
-         [Amount_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Tap_1_Pan_Bind, "AudioEffectDelay", "set_tap1_pan", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Amount_Argument'Address], System.Null_Address);
    end Set_Tap_1_Pan;
 
    Get_Tap_1_Pan_Bind : Runtime.Method_Cache;
@@ -123,8 +123,8 @@ package body Godot.AudioEffectDelay is
    function Get_Tap_1_Pan (Self : Godot.AudioEffectDelay.AudioEffectDelay) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Tap_1_Pan_Bind, "AudioEffectDelay", "get_tap1_pan", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Tap_1_Pan_Bind, "AudioEffectDelay", "get_tap1_pan", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Tap_1_Pan;
 
@@ -133,8 +133,8 @@ package body Godot.AudioEffectDelay is
    procedure Set_Tap_2_Active (Self : Godot.AudioEffectDelay.AudioEffectDelay; Amount : Boolean) is
       Amount_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Amount);
    begin
-      Runtime.Call (Set_Tap_2_Active_Bind, "AudioEffectDelay", "set_tap2_active", 2586408642, Godot.Handle (Self),
-         [Amount_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Tap_2_Active_Bind, "AudioEffectDelay", "set_tap2_active", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Amount_Argument'Address], System.Null_Address);
    end Set_Tap_2_Active;
 
    Is_Tap_2_Active_Bind : Runtime.Method_Cache;
@@ -142,8 +142,8 @@ package body Godot.AudioEffectDelay is
    function Is_Tap_2_Active (Self : Godot.AudioEffectDelay.AudioEffectDelay) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Tap_2_Active_Bind, "AudioEffectDelay", "is_tap2_active", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Tap_2_Active_Bind, "AudioEffectDelay", "is_tap2_active", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Tap_2_Active;
 
@@ -152,8 +152,8 @@ package body Godot.AudioEffectDelay is
    procedure Set_Tap_2_Delay_Ms (Self : Godot.AudioEffectDelay.AudioEffectDelay; Amount : Float) is
       Amount_Argument : aliased constant Long_Float := Long_Float (Amount);
    begin
-      Runtime.Call (Set_Tap_2_Delay_Ms_Bind, "AudioEffectDelay", "set_tap2_delay_ms", 373806689, Godot.Handle (Self),
-         [Amount_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Tap_2_Delay_Ms_Bind, "AudioEffectDelay", "set_tap2_delay_ms", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Amount_Argument'Address], System.Null_Address);
    end Set_Tap_2_Delay_Ms;
 
    Get_Tap_2_Delay_Ms_Bind : Runtime.Method_Cache;
@@ -161,8 +161,8 @@ package body Godot.AudioEffectDelay is
    function Get_Tap_2_Delay_Ms (Self : Godot.AudioEffectDelay.AudioEffectDelay) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Tap_2_Delay_Ms_Bind, "AudioEffectDelay", "get_tap2_delay_ms", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Tap_2_Delay_Ms_Bind, "AudioEffectDelay", "get_tap2_delay_ms", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Tap_2_Delay_Ms;
 
@@ -171,8 +171,8 @@ package body Godot.AudioEffectDelay is
    procedure Set_Tap_2_Level_Db (Self : Godot.AudioEffectDelay.AudioEffectDelay; Amount : Float) is
       Amount_Argument : aliased constant Long_Float := Long_Float (Amount);
    begin
-      Runtime.Call (Set_Tap_2_Level_Db_Bind, "AudioEffectDelay", "set_tap2_level_db", 373806689, Godot.Handle (Self),
-         [Amount_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Tap_2_Level_Db_Bind, "AudioEffectDelay", "set_tap2_level_db", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Amount_Argument'Address], System.Null_Address);
    end Set_Tap_2_Level_Db;
 
    Get_Tap_2_Level_Db_Bind : Runtime.Method_Cache;
@@ -180,8 +180,8 @@ package body Godot.AudioEffectDelay is
    function Get_Tap_2_Level_Db (Self : Godot.AudioEffectDelay.AudioEffectDelay) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Tap_2_Level_Db_Bind, "AudioEffectDelay", "get_tap2_level_db", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Tap_2_Level_Db_Bind, "AudioEffectDelay", "get_tap2_level_db", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Tap_2_Level_Db;
 
@@ -190,8 +190,8 @@ package body Godot.AudioEffectDelay is
    procedure Set_Tap_2_Pan (Self : Godot.AudioEffectDelay.AudioEffectDelay; Amount : Float) is
       Amount_Argument : aliased constant Long_Float := Long_Float (Amount);
    begin
-      Runtime.Call (Set_Tap_2_Pan_Bind, "AudioEffectDelay", "set_tap2_pan", 373806689, Godot.Handle (Self),
-         [Amount_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Tap_2_Pan_Bind, "AudioEffectDelay", "set_tap2_pan", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Amount_Argument'Address], System.Null_Address);
    end Set_Tap_2_Pan;
 
    Get_Tap_2_Pan_Bind : Runtime.Method_Cache;
@@ -199,8 +199,8 @@ package body Godot.AudioEffectDelay is
    function Get_Tap_2_Pan (Self : Godot.AudioEffectDelay.AudioEffectDelay) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Tap_2_Pan_Bind, "AudioEffectDelay", "get_tap2_pan", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Tap_2_Pan_Bind, "AudioEffectDelay", "get_tap2_pan", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Tap_2_Pan;
 
@@ -210,7 +210,7 @@ package body Godot.AudioEffectDelay is
       Amount_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Amount);
    begin
       Runtime.Call (Set_Feedback_Active_Bind, "AudioEffectDelay", "set_feedback_active", 2586408642,
-         Godot.Handle (Self), [Amount_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Amount_Argument'Address], System.Null_Address);
    end Set_Feedback_Active;
 
    Is_Feedback_Active_Bind : Runtime.Method_Cache;
@@ -218,8 +218,8 @@ package body Godot.AudioEffectDelay is
    function Is_Feedback_Active (Self : Godot.AudioEffectDelay.AudioEffectDelay) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Feedback_Active_Bind, "AudioEffectDelay", "is_feedback_active", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Feedback_Active_Bind, "AudioEffectDelay", "is_feedback_active", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Feedback_Active;
 
@@ -229,7 +229,7 @@ package body Godot.AudioEffectDelay is
       Amount_Argument : aliased constant Long_Float := Long_Float (Amount);
    begin
       Runtime.Call (Set_Feedback_Delay_Ms_Bind, "AudioEffectDelay", "set_feedback_delay_ms", 373806689,
-         Godot.Handle (Self), [Amount_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Amount_Argument'Address], System.Null_Address);
    end Set_Feedback_Delay_Ms;
 
    Get_Feedback_Delay_Ms_Bind : Runtime.Method_Cache;
@@ -238,7 +238,7 @@ package body Godot.AudioEffectDelay is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Feedback_Delay_Ms_Bind, "AudioEffectDelay", "get_feedback_delay_ms", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Feedback_Delay_Ms;
 
@@ -248,7 +248,7 @@ package body Godot.AudioEffectDelay is
       Amount_Argument : aliased constant Long_Float := Long_Float (Amount);
    begin
       Runtime.Call (Set_Feedback_Level_Db_Bind, "AudioEffectDelay", "set_feedback_level_db", 373806689,
-         Godot.Handle (Self), [Amount_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Amount_Argument'Address], System.Null_Address);
    end Set_Feedback_Level_Db;
 
    Get_Feedback_Level_Db_Bind : Runtime.Method_Cache;
@@ -257,7 +257,7 @@ package body Godot.AudioEffectDelay is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Feedback_Level_Db_Bind, "AudioEffectDelay", "get_feedback_level_db", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Feedback_Level_Db;
 
@@ -267,7 +267,7 @@ package body Godot.AudioEffectDelay is
       Amount_Argument : aliased constant Long_Float := Long_Float (Amount);
    begin
       Runtime.Call (Set_Feedback_Lowpass_Bind, "AudioEffectDelay", "set_feedback_lowpass", 373806689,
-         Godot.Handle (Self), [Amount_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Amount_Argument'Address], System.Null_Address);
    end Set_Feedback_Lowpass;
 
    Get_Feedback_Lowpass_Bind : Runtime.Method_Cache;
@@ -276,7 +276,7 @@ package body Godot.AudioEffectDelay is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Feedback_Lowpass_Bind, "AudioEffectDelay", "get_feedback_lowpass", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Feedback_Lowpass;
 
@@ -293,6 +293,15 @@ package body Godot.AudioEffectDelay is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -356,8 +365,167 @@ package body Godot.AudioEffectDelay is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -366,7 +534,8 @@ package body Godot.AudioEffectDelay is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("AudioEffectDelay", Godot.AudioEffectDelay.AudioEffectDelay'Tag, Make'Access);
+      Runtime.Register_Class ("AudioEffectDelay", Godot.AudioEffectDelay.AudioEffectDelay'Tag, Make'Access,
+        Counted => True);
    end Register;
 
 begin

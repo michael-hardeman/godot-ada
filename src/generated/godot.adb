@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Ada.Strings.UTF_Encoding.Wide_Wide_Strings;
 with Godot.Object;
 with Godot.Runtime;
 with Godot.Thin;
@@ -600,6 +601,11 @@ package body Godot is
       return Result : NodePath;
    end Empty;
 
+   function Empty return RID is
+   begin
+      return Result : RID;
+   end Empty;
+
    function Empty return Callable is
    begin
       return Result : Callable;
@@ -698,6 +704,38 @@ package body Godot is
    function Get_Type (Item : Variant) return Variant_Type is
      (Variant_Type'Enum_Val (Runtime.Type_Of (Item.Value.Native'Address)));
 
+   --  The UTF-8 form of a literal. GNAT reads sources as Latin-1 unless told -gnatW8, so without it a UTF-8 e-acute
+   --  arrives as two characters, the bytes of its UTF-8 form: take characters that all fit in a byte and form
+   --  valid UTF-8 as those bytes, and encode anything else.
+   function UTF_8 (Text : Wide_Wide_String) return Standard.String is
+   begin
+      if (for all Item of Text => Wide_Wide_Character'Pos (Item) < 256) then
+         declare
+            Bytes : constant Standard.String (1 .. Text'Length) :=
+              [for Index in 1 .. Text'Length => Character'Val
+                 (Wide_Wide_Character'Pos (Text (Text'First + Index - 1)))];
+         begin
+            if Ada.Strings.UTF_Encoding.Wide_Wide_Strings.Encode
+              (Ada.Strings.UTF_Encoding.Wide_Wide_Strings.Decode (Bytes)) = Bytes
+            then
+               return Bytes;
+            end if;
+         exception
+            when Ada.Strings.UTF_Encoding.Encoding_Error =>
+               null;
+         end;
+      end if;
+      return Ada.Strings.UTF_Encoding.Wide_Wide_Strings.Encode (Text);
+   end UTF_8;
+
+   function GString_Literal (Text : Wide_Wide_String) return GString is (+UTF_8 (Text));
+   function StringName_Literal (Text : Wide_Wide_String) return StringName is (+UTF_8 (Text));
+   function NodePath_Literal (Text : Wide_Wide_String) return NodePath is (+UTF_8 (Text));
+   function Variant_Integer_Literal (Text : Standard.String) return Variant is
+     (To_Variant (Long_Long_Integer'Value (Text)));
+   function Variant_Real_Literal (Text : Standard.String) return Variant is (To_Variant (Long_Float'Value (Text)));
+   function Variant_String_Literal (Text : Wide_Wide_String) return Variant is (To_Variant (UTF_8 (Text)));
+
    Boolean_Conversion : Runtime.Variant_Conversion_Cache;
 
    function To_Variant (Item : Boolean) return Variant is
@@ -776,7 +814,7 @@ package body Godot is
       end if;
       Runtime.From_Variant (Object_Conversion, Thin.GDEXTENSION_VARIANT_TYPE_OBJECT, Item.Value.Native'Address,
         Value'Address);
-      return Runtime.Wrap (Value, Godot.Object.Object'Tag, Counted => False, Owned => False);
+      return Runtime.Wrap (Value, Godot.Object.Object'Tag, Owned => False);
    end To_Object;
 
    GString_Conversion : Runtime.Variant_Conversion_Cache;
@@ -11040,7 +11078,7 @@ package body Godot is
    begin
       Runtime.Call_Builtin (Callable_Get_Object_Method, Thin.GDEXTENSION_VARIANT_TYPE_CALLABLE, "get_object",
          4008621732, Self.Value.Native'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Runtime.Wrap (Result, Godot.Object.Object'Tag, Counted => False, Owned => True);
+      return Runtime.Wrap (Result, Godot.Object.Object'Tag, Owned => False);
    end Get_Object;
 
    Callable_Get_Object_Id_Method : Runtime.Builtin_Method_Cache;
@@ -11135,6 +11173,59 @@ package body Godot is
       return Result;
    end Unbind;
 
+   Callable_Call_Method : Runtime.Builtin_Method_Cache;
+
+   function Call (Self : Godot.Callable; Arguments : Godot.Variant_Array := Godot.NO_VARIANTS) return Godot.Variant is
+      Variants : Godot.Variant_Array renames Arguments;
+      Result : aliased Godot.Variant;
+   begin
+      Runtime.Call_Builtin (Callable_Call_Method, Thin.GDEXTENSION_VARIANT_TYPE_CALLABLE, "call", 3643564216,
+         Self.Value.Native'Address, Godot.Addresses (Variants), Result.Value.Native'Address);
+      return Result;
+   end Call;
+
+   Callable_Call_Deferred_Method : Runtime.Builtin_Method_Cache;
+
+   procedure Call_Deferred (Self : Godot.Callable; Arguments : Godot.Variant_Array := Godot.NO_VARIANTS) is
+      Variants : Godot.Variant_Array renames Arguments;
+   begin
+      Runtime.Call_Builtin (Callable_Call_Deferred_Method, Thin.GDEXTENSION_VARIANT_TYPE_CALLABLE, "call_deferred",
+         3286317445, Self.Value.Native'Address, Godot.Addresses (Variants), System.Null_Address);
+   end Call_Deferred;
+
+   Callable_Rpc_Method : Runtime.Builtin_Method_Cache;
+
+   procedure Rpc (Self : Godot.Callable; Arguments : Godot.Variant_Array := Godot.NO_VARIANTS) is
+      Variants : Godot.Variant_Array renames Arguments;
+   begin
+      Runtime.Call_Builtin (Callable_Rpc_Method, Thin.GDEXTENSION_VARIANT_TYPE_CALLABLE, "rpc", 3286317445,
+         Self.Value.Native'Address, Godot.Addresses (Variants), System.Null_Address);
+   end Rpc;
+
+   Callable_Rpc_Id_Method : Runtime.Builtin_Method_Cache;
+
+   procedure Rpc_Id
+     (Self      : Godot.Callable;
+      Peer_Id   : Long_Long_Integer;
+      Arguments : Godot.Variant_Array := Godot.NO_VARIANTS) is
+      Variants : constant Godot.Variant_Array :=
+        Godot.Variant_Array'[Godot.To_Variant (Long_Long_Integer (Interfaces.Integer_64 (Peer_Id)))] & Arguments;
+   begin
+      Runtime.Call_Builtin (Callable_Rpc_Id_Method, Thin.GDEXTENSION_VARIANT_TYPE_CALLABLE, "rpc_id", 2270047679,
+         Self.Value.Native'Address, Godot.Addresses (Variants), System.Null_Address);
+   end Rpc_Id;
+
+   Callable_Bind_Method : Runtime.Builtin_Method_Cache;
+
+   function Bind (Self : Godot.Callable; Arguments : Godot.Variant_Array := Godot.NO_VARIANTS) return Godot.Callable is
+      Variants : Godot.Variant_Array renames Arguments;
+      Result : aliased Godot.Callable;
+   begin
+      Runtime.Call_Builtin (Callable_Bind_Method, Thin.GDEXTENSION_VARIANT_TYPE_CALLABLE, "bind", 3224143119,
+         Self.Value.Native'Address, Godot.Addresses (Variants), Result.Value.Native'Address);
+      return Result;
+   end Bind;
+
    Callable_EQUAL_Callable : Runtime.Operator_Cache;
 
    function "=" (Left : Godot.Callable; Right : Godot.Callable) return Boolean is
@@ -11175,7 +11266,7 @@ package body Godot is
    begin
       Runtime.Call_Builtin (Signal_Get_Object_Method, Thin.GDEXTENSION_VARIANT_TYPE_SIGNAL, "get_object", 4008621732,
          Self.Value.Native'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Runtime.Wrap (Result, Godot.Object.Object'Tag, Counted => False, Owned => True);
+      return Runtime.Wrap (Result, Godot.Object.Object'Tag, Owned => False);
    end Get_Object;
 
    Signal_Get_Object_Id_Method : Runtime.Builtin_Method_Cache;
@@ -11249,6 +11340,15 @@ package body Godot is
          3918633141, Self.Value.Native'Address, Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Has_Connections;
+
+   Signal_Emit_Method : Runtime.Builtin_Method_Cache;
+
+   procedure Emit (Self : Godot.Signal; Arguments : Godot.Variant_Array := Godot.NO_VARIANTS) is
+      Variants : Godot.Variant_Array renames Arguments;
+   begin
+      Runtime.Call_Builtin (Signal_Emit_Method, Thin.GDEXTENSION_VARIANT_TYPE_SIGNAL, "emit", 3286317445,
+         Self.Value.Native'Address, Godot.Addresses (Variants), System.Null_Address);
+   end Emit;
 
    Signal_EQUAL_Signal : Runtime.Operator_Cache;
 

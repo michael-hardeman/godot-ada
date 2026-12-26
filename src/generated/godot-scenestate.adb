@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.PackedScene;
 with Godot.Runtime;
 with Interfaces;
@@ -29,8 +30,8 @@ package body Godot.SceneState is
    function Get_Path (Self : Godot.SceneState.SceneState) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Path_Bind, "SceneState", "get_path", 201670096, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Path_Bind, "SceneState", "get_path", 201670096, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Path;
 
@@ -39,10 +40,9 @@ package body Godot.SceneState is
    function Get_Base_Scene_State (Self : Godot.SceneState.SceneState) return Godot.SceneState.SceneState'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Base_Scene_State_Bind, "SceneState", "get_base_scene_state", 3479783971, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.SceneState.SceneState'Class (Runtime.Wrap (Result, Godot.SceneState.SceneState'Tag,
-         Counted => True, Owned => True));
+      Runtime.Call (Get_Base_Scene_State_Bind, "SceneState", "get_base_scene_state", 3479783971,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.SceneState.SceneState'Class (Runtime.Wrap (Result, Godot.SceneState.SceneState'Tag, Owned => True));
    end Get_Base_Scene_State;
 
    Get_Node_Count_Bind : Runtime.Method_Cache;
@@ -50,8 +50,8 @@ package body Godot.SceneState is
    function Get_Node_Count (Self : Godot.SceneState.SceneState) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Node_Count_Bind, "SceneState", "get_node_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Node_Count_Bind, "SceneState", "get_node_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Node_Count;
 
@@ -61,8 +61,8 @@ package body Godot.SceneState is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Result : aliased Godot.StringName;
    begin
-      Runtime.Call (Get_Node_Type_Bind, "SceneState", "get_node_type", 659327637, Godot.Handle (Self),
-         [Idx_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Node_Type_Bind, "SceneState", "get_node_type", 659327637,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Node_Type;
 
@@ -72,8 +72,8 @@ package body Godot.SceneState is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Result : aliased Godot.StringName;
    begin
-      Runtime.Call (Get_Node_Name_Bind, "SceneState", "get_node_name", 659327637, Godot.Handle (Self),
-         [Idx_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Node_Name_Bind, "SceneState", "get_node_name", 659327637,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Node_Name;
 
@@ -87,8 +87,9 @@ package body Godot.SceneState is
       For_Parent_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (For_Parent);
       Result : aliased Godot.NodePath;
    begin
-      Runtime.Call (Get_Node_Path_Bind, "SceneState", "get_node_path", 2272487792, Godot.Handle (Self),
-         [Idx_Argument'Address, For_Parent_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Node_Path_Bind, "SceneState", "get_node_path", 2272487792,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address, For_Parent_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Get_Node_Path;
 
@@ -98,8 +99,8 @@ package body Godot.SceneState is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Result : aliased Godot.NodePath;
    begin
-      Runtime.Call (Get_Node_Owner_Path_Bind, "SceneState", "get_node_owner_path", 408788394, Godot.Handle (Self),
-         [Idx_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Node_Owner_Path_Bind, "SceneState", "get_node_owner_path", 408788394,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Node_Owner_Path;
 
@@ -110,7 +111,7 @@ package body Godot.SceneState is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Node_Instance_Placeholder_Bind, "SceneState", "is_node_instance_placeholder", 1116898809,
-         Godot.Handle (Self), [Idx_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Node_Instance_Placeholder;
 
@@ -121,7 +122,7 @@ package body Godot.SceneState is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Get_Node_Instance_Placeholder_Bind, "SceneState", "get_node_instance_placeholder", 844755477,
-         Godot.Handle (Self), [Idx_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Node_Instance_Placeholder;
 
@@ -133,10 +134,10 @@ package body Godot.SceneState is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Node_Instance_Bind, "SceneState", "get_node_instance", 511017218, Godot.Handle (Self),
-         [Idx_Argument'Address], Result'Address);
+      Runtime.Call (Get_Node_Instance_Bind, "SceneState", "get_node_instance", 511017218,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result'Address);
       return Godot.PackedScene.PackedScene'Class (Runtime.Wrap (Result, Godot.PackedScene.PackedScene'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end Get_Node_Instance;
 
    Get_Node_Groups_Bind : Runtime.Method_Cache;
@@ -145,8 +146,8 @@ package body Godot.SceneState is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Node_Groups_Bind, "SceneState", "get_node_groups", 647634434, Godot.Handle (Self),
-         [Idx_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Node_Groups_Bind, "SceneState", "get_node_groups", 647634434,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Node_Groups;
 
@@ -156,8 +157,8 @@ package body Godot.SceneState is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Node_Index_Bind, "SceneState", "get_node_index", 923996154, Godot.Handle (Self),
-         [Idx_Argument'Address], Result'Address);
+      Runtime.Call (Get_Node_Index_Bind, "SceneState", "get_node_index", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Node_Index;
 
@@ -168,7 +169,7 @@ package body Godot.SceneState is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Node_Property_Count_Bind, "SceneState", "get_node_property_count", 923996154,
-         Godot.Handle (Self), [Idx_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Node_Property_Count;
 
@@ -183,7 +184,8 @@ package body Godot.SceneState is
       Result : aliased Godot.StringName;
    begin
       Runtime.Call (Get_Node_Property_Name_Bind, "SceneState", "get_node_property_name", 351665558,
-         Godot.Handle (Self), [Idx_Argument'Address, Prop_Idx_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address, Prop_Idx_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Get_Node_Property_Name;
 
@@ -198,7 +200,8 @@ package body Godot.SceneState is
       Result : aliased Godot.Variant;
    begin
       Runtime.Call (Get_Node_Property_Value_Bind, "SceneState", "get_node_property_value", 678354945,
-         Godot.Handle (Self), [Idx_Argument'Address, Prop_Idx_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address, Prop_Idx_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Get_Node_Property_Value;
 
@@ -207,8 +210,8 @@ package body Godot.SceneState is
    function Get_Connection_Count (Self : Godot.SceneState.SceneState) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Connection_Count_Bind, "SceneState", "get_connection_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Connection_Count_Bind, "SceneState", "get_connection_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Connection_Count;
 
@@ -218,8 +221,8 @@ package body Godot.SceneState is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Result : aliased Godot.NodePath;
    begin
-      Runtime.Call (Get_Connection_Source_Bind, "SceneState", "get_connection_source", 408788394, Godot.Handle (Self),
-         [Idx_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Connection_Source_Bind, "SceneState", "get_connection_source", 408788394,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Connection_Source;
 
@@ -229,8 +232,8 @@ package body Godot.SceneState is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Result : aliased Godot.StringName;
    begin
-      Runtime.Call (Get_Connection_Signal_Bind, "SceneState", "get_connection_signal", 659327637, Godot.Handle (Self),
-         [Idx_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Connection_Signal_Bind, "SceneState", "get_connection_signal", 659327637,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Connection_Signal;
 
@@ -240,8 +243,8 @@ package body Godot.SceneState is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Result : aliased Godot.NodePath;
    begin
-      Runtime.Call (Get_Connection_Target_Bind, "SceneState", "get_connection_target", 408788394, Godot.Handle (Self),
-         [Idx_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Connection_Target_Bind, "SceneState", "get_connection_target", 408788394,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Connection_Target;
 
@@ -251,8 +254,8 @@ package body Godot.SceneState is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Result : aliased Godot.StringName;
    begin
-      Runtime.Call (Get_Connection_Method_Bind, "SceneState", "get_connection_method", 659327637, Godot.Handle (Self),
-         [Idx_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Connection_Method_Bind, "SceneState", "get_connection_method", 659327637,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Connection_Method;
 
@@ -262,8 +265,8 @@ package body Godot.SceneState is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Connection_Flags_Bind, "SceneState", "get_connection_flags", 923996154, Godot.Handle (Self),
-         [Idx_Argument'Address], Result'Address);
+      Runtime.Call (Get_Connection_Flags_Bind, "SceneState", "get_connection_flags", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Connection_Flags;
 
@@ -273,8 +276,8 @@ package body Godot.SceneState is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Connection_Binds_Bind, "SceneState", "get_connection_binds", 663333327, Godot.Handle (Self),
-         [Idx_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Connection_Binds_Bind, "SceneState", "get_connection_binds", 663333327,
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Connection_Binds;
 
@@ -285,7 +288,7 @@ package body Godot.SceneState is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Connection_Unbinds_Bind, "SceneState", "get_connection_unbinds", 923996154,
-         Godot.Handle (Self), [Idx_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Connection_Unbinds;
 
@@ -303,6 +306,15 @@ package body Godot.SceneState is
          return Conversions.To_Address (Instance);
       end New_Instance;
 
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
+
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
       begin
@@ -315,8 +327,167 @@ package body Godot.SceneState is
       begin
          Class := Registry.New_Class (Name, "SceneState", New_Instance'Unrestricted_Access,
            Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -325,7 +496,7 @@ package body Godot.SceneState is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("SceneState", Godot.SceneState.SceneState'Tag, Make'Access);
+      Runtime.Register_Class ("SceneState", Godot.SceneState.SceneState'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

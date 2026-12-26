@@ -42,8 +42,7 @@ package body Godot.Virtuals.EditorResourceTooltipPlugin is
          Stored : System.Address with Import, Address => Result;
          Value  : constant Godot.Control.Control'Class := Callback (Self,
            Godot.GString_At (Registry.Argument (Arguments, 1)), Godot.Dictionary_At (Registry.Argument (Arguments, 2)),
-           Godot.Control.Control'Class (Runtime.Wrap (Base_Value, Godot.Control.Control'Tag, Counted => False,
-           Owned => False)));
+           Godot.Control.Control'Class (Runtime.Wrap (Base_Value, Godot.Control.Control'Tag, Owned => False)));
       begin
          Stored := Godot.Handle (Value);
       end;

@@ -3,6 +3,7 @@
 
 with Godot.Global_Scope;
 with Godot.Resource;
+with Godot.Signals;
 
 package Godot.Image is
 
@@ -254,6 +255,13 @@ package Godot.Image is
       Preserve_Alpha_Test_Coverage : Boolean := False;
       Alpha_Test_Threshold         : Float := 0.5) return Godot.Global_Scope.Error;
 
+   --  Generate_Mipmaps, raising Godot_Error unless the result is OK.
+   procedure Generate_Mipmaps
+     (Self                         : Godot.Image.Image;
+      Renormalize                  : Boolean := False;
+      Preserve_Alpha_Test_Coverage : Boolean := False;
+      Alpha_Test_Threshold         : Float := 0.5);
+
    procedure Clear_Mipmaps (Self : Godot.Image.Image);
 
    function Create
@@ -287,9 +295,15 @@ package Godot.Image is
 
    function Load (Self : Godot.Image.Image; Path : Godot.GString) return Godot.Global_Scope.Error;
 
+   --  Load, raising Godot_Error unless the result is OK.
+   procedure Load (Self : Godot.Image.Image; Path : Godot.GString);
+
    function Load_From_File (Path : Godot.GString) return Godot.Image.Image'Class;
 
    function Save_Png (Self : Godot.Image.Image; Path : Godot.GString) return Godot.Global_Scope.Error;
+
+   --  Save_Png, raising Godot_Error unless the result is OK.
+   procedure Save_Png (Self : Godot.Image.Image; Path : Godot.GString);
 
    function Save_Png_To_Buffer (Self : Godot.Image.Image) return Godot.PackedByteArray;
 
@@ -297,6 +311,12 @@ package Godot.Image is
      (Self    : Godot.Image.Image;
       Path    : Godot.GString;
       Quality : Float := 0.75) return Godot.Global_Scope.Error;
+
+   --  Save_Jpg, raising Godot_Error unless the result is OK.
+   procedure Save_Jpg
+     (Self    : Godot.Image.Image;
+      Path    : Godot.GString;
+      Quality : Float := 0.75);
 
    function Save_Jpg_To_Buffer (Self : Godot.Image.Image; Quality : Float := 0.75) return Godot.PackedByteArray;
 
@@ -307,6 +327,14 @@ package Godot.Image is
       Color_Image      : Boolean := False;
       Max_Linear_Value : Float := -1.0) return Godot.Global_Scope.Error;
 
+   --  Save_Exr, raising Godot_Error unless the result is OK.
+   procedure Save_Exr
+     (Self             : Godot.Image.Image;
+      Path             : Godot.GString;
+      Grayscale        : Boolean := False;
+      Color_Image      : Boolean := False;
+      Max_Linear_Value : Float := -1.0);
+
    function Save_Exr_To_Buffer
      (Self             : Godot.Image.Image;
       Grayscale        : Boolean := False;
@@ -315,6 +343,9 @@ package Godot.Image is
 
    function Save_Dds (Self : Godot.Image.Image; Path : Godot.GString) return Godot.Global_Scope.Error;
 
+   --  Save_Dds, raising Godot_Error unless the result is OK.
+   procedure Save_Dds (Self : Godot.Image.Image; Path : Godot.GString);
+
    function Save_Dds_To_Buffer (Self : Godot.Image.Image) return Godot.PackedByteArray;
 
    function Save_Webp
@@ -322,6 +353,13 @@ package Godot.Image is
       Path    : Godot.GString;
       Lossy   : Boolean := False;
       Quality : Float := 0.75) return Godot.Global_Scope.Error;
+
+   --  Save_Webp, raising Godot_Error unless the result is OK.
+   procedure Save_Webp
+     (Self    : Godot.Image.Image;
+      Path    : Godot.GString;
+      Lossy   : Boolean := False;
+      Quality : Float := 0.75);
 
    function Save_Webp_To_Buffer
      (Self    : Godot.Image.Image;
@@ -343,6 +381,13 @@ package Godot.Image is
       Profile : Godot.Image.CompressProfile := Godot.Image.COMPRESS_PROFILE_AUTOMATIC)
      return Godot.Global_Scope.Error;
 
+   --  Compress, raising Godot_Error unless the result is OK.
+   procedure Compress
+     (Self    : Godot.Image.Image;
+      Mode    : Godot.Image.CompressMode;
+      Source  : Godot.Image.CompressSource := Godot.Image.COMPRESS_SOURCE_GENERIC;
+      Profile : Godot.Image.CompressProfile := Godot.Image.COMPRESS_PROFILE_AUTOMATIC);
+
    function Compress_From_Channels
      (Self     : Godot.Image.Image;
       Mode     : Godot.Image.CompressMode;
@@ -350,7 +395,17 @@ package Godot.Image is
       Profile  : Godot.Image.CompressProfile := Godot.Image.COMPRESS_PROFILE_AUTOMATIC)
      return Godot.Global_Scope.Error;
 
+   --  Compress_From_Channels, raising Godot_Error unless the result is OK.
+   procedure Compress_From_Channels
+     (Self     : Godot.Image.Image;
+      Mode     : Godot.Image.CompressMode;
+      Channels : Godot.Image.UsedChannels;
+      Profile  : Godot.Image.CompressProfile := Godot.Image.COMPRESS_PROFILE_AUTOMATIC);
+
    function Decompress (Self : Godot.Image.Image) return Godot.Global_Scope.Error;
+
+   --  Decompress, raising Godot_Error unless the result is OK.
+   procedure Decompress (Self : Godot.Image.Image);
 
    function Is_Compressed (Self : Godot.Image.Image) return Boolean;
 
@@ -444,52 +499,91 @@ package Godot.Image is
      (Self   : Godot.Image.Image;
       Buffer : Godot.PackedByteArray) return Godot.Global_Scope.Error;
 
+   --  Load_Png_From_Buffer, raising Godot_Error unless the result is OK.
+   procedure Load_Png_From_Buffer (Self : Godot.Image.Image; Buffer : Godot.PackedByteArray);
+
    function Load_Jpg_From_Buffer
      (Self   : Godot.Image.Image;
       Buffer : Godot.PackedByteArray) return Godot.Global_Scope.Error;
+
+   --  Load_Jpg_From_Buffer, raising Godot_Error unless the result is OK.
+   procedure Load_Jpg_From_Buffer (Self : Godot.Image.Image; Buffer : Godot.PackedByteArray);
 
    function Load_Webp_From_Buffer
      (Self   : Godot.Image.Image;
       Buffer : Godot.PackedByteArray) return Godot.Global_Scope.Error;
 
+   --  Load_Webp_From_Buffer, raising Godot_Error unless the result is OK.
+   procedure Load_Webp_From_Buffer (Self : Godot.Image.Image; Buffer : Godot.PackedByteArray);
+
    function Load_Tga_From_Buffer
      (Self   : Godot.Image.Image;
       Buffer : Godot.PackedByteArray) return Godot.Global_Scope.Error;
+
+   --  Load_Tga_From_Buffer, raising Godot_Error unless the result is OK.
+   procedure Load_Tga_From_Buffer (Self : Godot.Image.Image; Buffer : Godot.PackedByteArray);
 
    function Load_Bmp_From_Buffer
      (Self   : Godot.Image.Image;
       Buffer : Godot.PackedByteArray) return Godot.Global_Scope.Error;
 
+   --  Load_Bmp_From_Buffer, raising Godot_Error unless the result is OK.
+   procedure Load_Bmp_From_Buffer (Self : Godot.Image.Image; Buffer : Godot.PackedByteArray);
+
    function Load_Ktx_From_Buffer
      (Self   : Godot.Image.Image;
       Buffer : Godot.PackedByteArray) return Godot.Global_Scope.Error;
+
+   --  Load_Ktx_From_Buffer, raising Godot_Error unless the result is OK.
+   procedure Load_Ktx_From_Buffer (Self : Godot.Image.Image; Buffer : Godot.PackedByteArray);
 
    function Load_Dds_From_Buffer
      (Self   : Godot.Image.Image;
       Buffer : Godot.PackedByteArray) return Godot.Global_Scope.Error;
 
+   --  Load_Dds_From_Buffer, raising Godot_Error unless the result is OK.
+   procedure Load_Dds_From_Buffer (Self : Godot.Image.Image; Buffer : Godot.PackedByteArray);
+
    function Load_Exr_From_Buffer
      (Self   : Godot.Image.Image;
       Buffer : Godot.PackedByteArray) return Godot.Global_Scope.Error;
+
+   --  Load_Exr_From_Buffer, raising Godot_Error unless the result is OK.
+   procedure Load_Exr_From_Buffer (Self : Godot.Image.Image; Buffer : Godot.PackedByteArray);
 
    function Load_Svg_From_Buffer
      (Self   : Godot.Image.Image;
       Buffer : Godot.PackedByteArray;
       Scale  : Float := 1.0) return Godot.Global_Scope.Error;
 
+   --  Load_Svg_From_Buffer, raising Godot_Error unless the result is OK.
+   procedure Load_Svg_From_Buffer
+     (Self   : Godot.Image.Image;
+      Buffer : Godot.PackedByteArray;
+      Scale  : Float := 1.0);
+
    function Load_Svg_From_String
      (Self    : Godot.Image.Image;
       Svg_Str : Godot.GString;
       Scale   : Float := 1.0) return Godot.Global_Scope.Error;
 
+   --  Load_Svg_From_String, raising Godot_Error unless the result is OK.
+   procedure Load_Svg_From_String
+     (Self    : Godot.Image.Image;
+      Svg_Str : Godot.GString;
+      Scale   : Float := 1.0);
+
    --  Make Extended, an Ada type derived from Image, a new Godot class named Name. Give the procedures that
    --  override Godot's virtual methods (Ready => My_Ready'Access...); leave out the others. Instantiate at
-   --  library level, and call Register when your library initializes at the Scene level.
+   --  library level, and call Register when your library initializes at the Scene level (on the main thread).
    --  Runs_In_Editor: run the class's code in the editor too, as GDScript's @tool does.
    generic
       type Extended is new Godot.Image.Image with private;
       Name : Standard.String;
       Runs_In_Editor : Boolean := False;
+      --  Every notification the object receives, as _notification in GDScript: What is one of the
+      --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
+      Notification : access procedure (Self : in out Extended; What : Integer) := null;
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
@@ -508,7 +602,55 @@ package Godot.Image is
 
       procedure Register;
 
-      --  The Ada object of Item, or null if Item is not an instance of this class.
+      --  Add a signal to the class, as the signal keyword in GDScript. Call after Register.
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS);
+
+      type Method is access procedure (Self : in out Extended; Arguments : Godot.Variant_Array);
+
+      --  A Callable running Call on Self, for Connect and anything else taking a Callable. It is tied to
+      --  Self: when Self's engine object is freed, Godot disconnects it from every signal.
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable;
+
+      --  Add Call as the method Method_Name of the class, for GDScript, Object.Call, signals connected in the
+      --  editor and AnimationPlayer method tracks. Arguments name and type its arguments (TYPE_NIL: any
+      --  Variant); Godot refuses a call with another number of arguments, or with one it cannot convert to
+      --  the declared type. Call after Register.
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS);
+
+      type Function_Method is access procedure
+        (Self : in out Extended; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      --  The same for a method giving a value of type Result (TYPE_NIL: any Variant), which Call sets.
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL);
+
+      type Getter is access function (Self : Extended) return Godot.Variant;
+      type Setter is access procedure (Self : in out Extended; Value : Godot.Variant);
+
+      --  Add the property Property of type Kind, read by Get and written by Set (null: read-only), as
+      --  @export does in GDScript. It is registered with the methods get_<Property> and set_<Property>. The
+      --  inspector shows it and scenes save it, as Usage says; Hint and Hint_String refine how the editor
+      --  edits it (PROPERTY_HINT_RANGE with "0,100,1" for @export_range (0, 100, 1)). Call after Register.
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT);
+
+      --  The Ada object of Item, or null if Item is not an instance of this class. It lives as long as the
+      --  engine object: use it only while a wrapper such as Item keeps that alive, and not once another
+      --  thread may have freed the object.
       function Get (Item : Godot.Wrapper'Class) return access Extended;
 
    end Extension;

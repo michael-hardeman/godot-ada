@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.MultiplayerAPI;
 with Godot.Node;
 with Godot.PackedScene;
@@ -32,7 +33,7 @@ package body Godot.SceneTree is
 
    function Create return SceneTree'Class is
    begin
-      return SceneTree'Class (Runtime.Construct_Object ("SceneTree", SceneTree'Tag, Counted => False));
+      return SceneTree'Class (Runtime.Construct_Object ("SceneTree", SceneTree'Tag));
    end Create;
 
    Get_Root_Bind : Runtime.Method_Cache;
@@ -40,10 +41,9 @@ package body Godot.SceneTree is
    function Get_Root (Self : Godot.SceneTree.SceneTree) return Godot.Window.Window'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Root_Bind, "SceneTree", "get_root", 1757182445, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
-      return Godot.Window.Window'Class (Runtime.Wrap (Result, Godot.Window.Window'Tag, Counted => False,
-         Owned => True));
+      Runtime.Call (Get_Root_Bind, "SceneTree", "get_root", 1757182445, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Window.Window'Class (Runtime.Wrap (Result, Godot.Window.Window'Tag, Owned => False));
    end Get_Root;
 
    Has_Group_Bind : Runtime.Method_Cache;
@@ -51,7 +51,7 @@ package body Godot.SceneTree is
    function Has_Group (Self : Godot.SceneTree.SceneTree; Name : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Group_Bind, "SceneTree", "has_group", 2619796661, Godot.Handle (Self),
+      Runtime.Call (Has_Group_Bind, "SceneTree", "has_group", 2619796661, Runtime.Not_Null (Godot.Handle (Self)),
          [Name.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Group;
@@ -62,7 +62,7 @@ package body Godot.SceneTree is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Accessibility_Enabled_Bind, "SceneTree", "is_accessibility_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Accessibility_Enabled;
 
@@ -72,7 +72,7 @@ package body Godot.SceneTree is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Accessibility_Supported_Bind, "SceneTree", "is_accessibility_supported", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Accessibility_Supported;
 
@@ -81,8 +81,8 @@ package body Godot.SceneTree is
    function Is_Auto_Accept_Quit (Self : Godot.SceneTree.SceneTree) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Auto_Accept_Quit_Bind, "SceneTree", "is_auto_accept_quit", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Auto_Accept_Quit_Bind, "SceneTree", "is_auto_accept_quit", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Auto_Accept_Quit;
 
@@ -91,8 +91,8 @@ package body Godot.SceneTree is
    procedure Set_Auto_Accept_Quit (Self : Godot.SceneTree.SceneTree; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Auto_Accept_Quit_Bind, "SceneTree", "set_auto_accept_quit", 2586408642, Godot.Handle (Self),
-         [Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Auto_Accept_Quit_Bind, "SceneTree", "set_auto_accept_quit", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Auto_Accept_Quit;
 
    Is_Quit_On_Go_Back_Bind : Runtime.Method_Cache;
@@ -100,8 +100,8 @@ package body Godot.SceneTree is
    function Is_Quit_On_Go_Back (Self : Godot.SceneTree.SceneTree) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Quit_On_Go_Back_Bind, "SceneTree", "is_quit_on_go_back", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Quit_On_Go_Back_Bind, "SceneTree", "is_quit_on_go_back", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Quit_On_Go_Back;
 
@@ -110,8 +110,8 @@ package body Godot.SceneTree is
    procedure Set_Quit_On_Go_Back (Self : Godot.SceneTree.SceneTree; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Quit_On_Go_Back_Bind, "SceneTree", "set_quit_on_go_back", 2586408642, Godot.Handle (Self),
-         [Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Quit_On_Go_Back_Bind, "SceneTree", "set_quit_on_go_back", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Quit_On_Go_Back;
 
    Set_Debug_Collisions_Hint_Bind : Runtime.Method_Cache;
@@ -120,7 +120,7 @@ package body Godot.SceneTree is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Debug_Collisions_Hint_Bind, "SceneTree", "set_debug_collisions_hint", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Debug_Collisions_Hint;
 
    Is_Debugging_Collisions_Hint_Bind : Runtime.Method_Cache;
@@ -129,7 +129,7 @@ package body Godot.SceneTree is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Debugging_Collisions_Hint_Bind, "SceneTree", "is_debugging_collisions_hint", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Debugging_Collisions_Hint;
 
@@ -138,8 +138,8 @@ package body Godot.SceneTree is
    procedure Set_Debug_Paths_Hint (Self : Godot.SceneTree.SceneTree; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Debug_Paths_Hint_Bind, "SceneTree", "set_debug_paths_hint", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Debug_Paths_Hint_Bind, "SceneTree", "set_debug_paths_hint", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Debug_Paths_Hint;
 
    Is_Debugging_Paths_Hint_Bind : Runtime.Method_Cache;
@@ -148,7 +148,7 @@ package body Godot.SceneTree is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Debugging_Paths_Hint_Bind, "SceneTree", "is_debugging_paths_hint", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Debugging_Paths_Hint;
 
@@ -158,7 +158,7 @@ package body Godot.SceneTree is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Debug_Navigation_Hint_Bind, "SceneTree", "set_debug_navigation_hint", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Debug_Navigation_Hint;
 
    Is_Debugging_Navigation_Hint_Bind : Runtime.Method_Cache;
@@ -167,7 +167,7 @@ package body Godot.SceneTree is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Debugging_Navigation_Hint_Bind, "SceneTree", "is_debugging_navigation_hint", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Debugging_Navigation_Hint;
 
@@ -176,8 +176,8 @@ package body Godot.SceneTree is
    procedure Set_Edited_Scene_Root (Self : Godot.SceneTree.SceneTree; Scene : Godot.Node.Node'Class) is
       Scene_Argument : aliased constant System.Address := Godot.Handle (Scene);
    begin
-      Runtime.Call (Set_Edited_Scene_Root_Bind, "SceneTree", "set_edited_scene_root", 1078189570, Godot.Handle (Self),
-         [Scene_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Edited_Scene_Root_Bind, "SceneTree", "set_edited_scene_root", 1078189570,
+         Runtime.Not_Null (Godot.Handle (Self)), [Scene_Argument'Address], System.Null_Address);
    end Set_Edited_Scene_Root;
 
    Get_Edited_Scene_Root_Bind : Runtime.Method_Cache;
@@ -185,9 +185,9 @@ package body Godot.SceneTree is
    function Get_Edited_Scene_Root (Self : Godot.SceneTree.SceneTree) return Godot.Node.Node'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Edited_Scene_Root_Bind, "SceneTree", "get_edited_scene_root", 3160264692, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Node.Node'Class (Runtime.Wrap (Result, Godot.Node.Node'Tag, Counted => False, Owned => True));
+      Runtime.Call (Get_Edited_Scene_Root_Bind, "SceneTree", "get_edited_scene_root", 3160264692,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Node.Node'Class (Runtime.Wrap (Result, Godot.Node.Node'Tag, Owned => False));
    end Get_Edited_Scene_Root;
 
    Set_Pause_Bind : Runtime.Method_Cache;
@@ -195,7 +195,7 @@ package body Godot.SceneTree is
    procedure Set_Pause (Self : Godot.SceneTree.SceneTree; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Pause_Bind, "SceneTree", "set_pause", 2586408642, Godot.Handle (Self),
+      Runtime.Call (Set_Pause_Bind, "SceneTree", "set_pause", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
          [Enable_Argument'Address], System.Null_Address);
    end Set_Pause;
 
@@ -204,8 +204,8 @@ package body Godot.SceneTree is
    function Is_Paused (Self : Godot.SceneTree.SceneTree) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Paused_Bind, "SceneTree", "is_paused", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Is_Paused_Bind, "SceneTree", "is_paused", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Paused;
 
@@ -223,11 +223,11 @@ package body Godot.SceneTree is
       Ignore_Time_Scale_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Ignore_Time_Scale);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Create_Timer_Bind, "SceneTree", "create_timer", 2709170273, Godot.Handle (Self),
-         [Time_Sec_Argument'Address, Process_Always_Argument'Address, Process_In_Physics_Argument'Address,
-         Ignore_Time_Scale_Argument'Address], Result'Address);
+      Runtime.Call (Create_Timer_Bind, "SceneTree", "create_timer", 2709170273,
+         Runtime.Not_Null (Godot.Handle (Self)), [Time_Sec_Argument'Address, Process_Always_Argument'Address,
+         Process_In_Physics_Argument'Address, Ignore_Time_Scale_Argument'Address], Result'Address);
       return Godot.SceneTreeTimer.SceneTreeTimer'Class (Runtime.Wrap (Result, Godot.SceneTreeTimer.SceneTreeTimer'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end Create_Timer;
 
    Create_Tween_Bind : Runtime.Method_Cache;
@@ -235,9 +235,9 @@ package body Godot.SceneTree is
    function Create_Tween (Self : Godot.SceneTree.SceneTree) return Godot.Tween.Tween'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Create_Tween_Bind, "SceneTree", "create_tween", 3426978995, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Tween.Tween'Class (Runtime.Wrap (Result, Godot.Tween.Tween'Tag, Counted => True, Owned => True));
+      Runtime.Call (Create_Tween_Bind, "SceneTree", "create_tween", 3426978995,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Tween.Tween'Class (Runtime.Wrap (Result, Godot.Tween.Tween'Tag, Owned => True));
    end Create_Tween;
 
    Get_Processed_Tweens_Bind : Runtime.Method_Cache;
@@ -245,8 +245,8 @@ package body Godot.SceneTree is
    function Get_Processed_Tweens (Self : Godot.SceneTree.SceneTree) return Godot.GArray is
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Processed_Tweens_Bind, "SceneTree", "get_processed_tweens", 2915620761, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Processed_Tweens_Bind, "SceneTree", "get_processed_tweens", 2915620761,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Processed_Tweens;
 
@@ -255,8 +255,8 @@ package body Godot.SceneTree is
    function Get_Node_Count (Self : Godot.SceneTree.SceneTree) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Node_Count_Bind, "SceneTree", "get_node_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Node_Count_Bind, "SceneTree", "get_node_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Node_Count;
 
@@ -265,8 +265,8 @@ package body Godot.SceneTree is
    function Get_Frame (Self : Godot.SceneTree.SceneTree) return Long_Long_Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Frame_Bind, "SceneTree", "get_frame", 3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Frame_Bind, "SceneTree", "get_frame", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Long_Long_Integer (Result);
    end Get_Frame;
 
@@ -275,8 +275,8 @@ package body Godot.SceneTree is
    procedure Quit (Self : Godot.SceneTree.SceneTree; Exit_Code : Integer := 0) is
       Exit_Code_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Exit_Code);
    begin
-      Runtime.Call (Quit_Bind, "SceneTree", "quit", 1995695955, Godot.Handle (Self), [Exit_Code_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Quit_Bind, "SceneTree", "quit", 1995695955, Runtime.Not_Null (Godot.Handle (Self)),
+         [Exit_Code_Argument'Address], System.Null_Address);
    end Quit;
 
    Set_Physics_Interpolation_Enabled_Bind : Runtime.Method_Cache;
@@ -285,7 +285,7 @@ package body Godot.SceneTree is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Physics_Interpolation_Enabled_Bind, "SceneTree", "set_physics_interpolation_enabled",
-         2586408642, Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Physics_Interpolation_Enabled;
 
    Is_Physics_Interpolation_Enabled_Bind : Runtime.Method_Cache;
@@ -294,7 +294,7 @@ package body Godot.SceneTree is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Physics_Interpolation_Enabled_Bind, "SceneTree", "is_physics_interpolation_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Physics_Interpolation_Enabled;
 
@@ -303,8 +303,8 @@ package body Godot.SceneTree is
    procedure Queue_Delete (Self : Godot.SceneTree.SceneTree; Obj : Godot.Object.Object'Class) is
       Obj_Argument : aliased constant System.Address := Godot.Handle (Obj);
    begin
-      Runtime.Call (Queue_Delete_Bind, "SceneTree", "queue_delete", 3975164845, Godot.Handle (Self),
-         [Obj_Argument'Address], System.Null_Address);
+      Runtime.Call (Queue_Delete_Bind, "SceneTree", "queue_delete", 3975164845,
+         Runtime.Not_Null (Godot.Handle (Self)), [Obj_Argument'Address], System.Null_Address);
    end Queue_Delete;
 
    Call_Group_Flags_Bind : Runtime.Method_Cache;
@@ -320,8 +320,8 @@ package body Godot.SceneTree is
         Godot.To_Variant (Group), Godot.To_Variant (Method)] & Arguments;
       Result : aliased Godot.Variant;
    begin
-      Runtime.Call_Vararg (Call_Group_Flags_Bind, "SceneTree", "call_group_flags", 1527739229, Godot.Handle (Self),
-         Godot.Addresses (Variants), Result.Value.Native'Address);
+      Runtime.Call_Vararg (Call_Group_Flags_Bind, "SceneTree", "call_group_flags", 1527739229,
+         Runtime.Not_Null (Godot.Handle (Self)), Godot.Addresses (Variants), Result.Value.Native'Address);
    end Call_Group_Flags;
 
    Notify_Group_Flags_Bind : Runtime.Method_Cache;
@@ -334,8 +334,9 @@ package body Godot.SceneTree is
       Call_Flags_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Call_Flags);
       Notification_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Notification);
    begin
-      Runtime.Call (Notify_Group_Flags_Bind, "SceneTree", "notify_group_flags", 1245489420, Godot.Handle (Self),
-         [Call_Flags_Argument'Address, Group.Value.Native'Address, Notification_Argument'Address], System.Null_Address);
+      Runtime.Call (Notify_Group_Flags_Bind, "SceneTree", "notify_group_flags", 1245489420,
+         Runtime.Not_Null (Godot.Handle (Self)), [Call_Flags_Argument'Address, Group.Value.Native'Address,
+         Notification_Argument'Address], System.Null_Address);
    end Notify_Group_Flags;
 
    Set_Group_Flags_Bind : Runtime.Method_Cache;
@@ -348,9 +349,9 @@ package body Godot.SceneTree is
       Value      : Godot.Variant) is
       Call_Flags_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Call_Flags);
    begin
-      Runtime.Call (Set_Group_Flags_Bind, "SceneTree", "set_group_flags", 3497599527, Godot.Handle (Self),
-         [Call_Flags_Argument'Address, Group.Value.Native'Address, Property.Value.Native'Address,
-         Value.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Group_Flags_Bind, "SceneTree", "set_group_flags", 3497599527,
+         Runtime.Not_Null (Godot.Handle (Self)), [Call_Flags_Argument'Address, Group.Value.Native'Address,
+         Property.Value.Native'Address, Value.Value.Native'Address], System.Null_Address);
    end Set_Group_Flags;
 
    Call_Group_Bind : Runtime.Method_Cache;
@@ -364,8 +365,8 @@ package body Godot.SceneTree is
          Godot.To_Variant (Method)] & Arguments;
       Result : aliased Godot.Variant;
    begin
-      Runtime.Call_Vararg (Call_Group_Bind, "SceneTree", "call_group", 1257962832, Godot.Handle (Self),
-         Godot.Addresses (Variants), Result.Value.Native'Address);
+      Runtime.Call_Vararg (Call_Group_Bind, "SceneTree", "call_group", 1257962832,
+         Runtime.Not_Null (Godot.Handle (Self)), Godot.Addresses (Variants), Result.Value.Native'Address);
    end Call_Group;
 
    Notify_Group_Bind : Runtime.Method_Cache;
@@ -376,8 +377,9 @@ package body Godot.SceneTree is
       Notification : Integer) is
       Notification_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Notification);
    begin
-      Runtime.Call (Notify_Group_Bind, "SceneTree", "notify_group", 2415702435, Godot.Handle (Self),
-         [Group.Value.Native'Address, Notification_Argument'Address], System.Null_Address);
+      Runtime.Call (Notify_Group_Bind, "SceneTree", "notify_group", 2415702435,
+         Runtime.Not_Null (Godot.Handle (Self)), [Group.Value.Native'Address, Notification_Argument'Address],
+         System.Null_Address);
    end Notify_Group;
 
    Set_Group_Bind : Runtime.Method_Cache;
@@ -388,7 +390,7 @@ package body Godot.SceneTree is
       Property : Godot.GString;
       Value    : Godot.Variant) is
    begin
-      Runtime.Call (Set_Group_Bind, "SceneTree", "set_group", 1279312029, Godot.Handle (Self),
+      Runtime.Call (Set_Group_Bind, "SceneTree", "set_group", 1279312029, Runtime.Not_Null (Godot.Handle (Self)),
          [Group.Value.Native'Address, Property.Value.Native'Address, Value.Value.Native'Address], System.Null_Address);
    end Set_Group;
 
@@ -397,8 +399,8 @@ package body Godot.SceneTree is
    function Get_Nodes_In_Group (Self : Godot.SceneTree.SceneTree; Group : Godot.StringName) return Godot.GArray is
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Nodes_In_Group_Bind, "SceneTree", "get_nodes_in_group", 689397652, Godot.Handle (Self),
-         [Group.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Nodes_In_Group_Bind, "SceneTree", "get_nodes_in_group", 689397652,
+         Runtime.Not_Null (Godot.Handle (Self)), [Group.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Nodes_In_Group;
 
@@ -410,8 +412,8 @@ package body Godot.SceneTree is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_First_Node_In_Group_Bind, "SceneTree", "get_first_node_in_group", 4071044623,
-         Godot.Handle (Self), [Group.Value.Native'Address], Result'Address);
-      return Godot.Node.Node'Class (Runtime.Wrap (Result, Godot.Node.Node'Tag, Counted => False, Owned => True));
+         Runtime.Not_Null (Godot.Handle (Self)), [Group.Value.Native'Address], Result'Address);
+      return Godot.Node.Node'Class (Runtime.Wrap (Result, Godot.Node.Node'Tag, Owned => False));
    end Get_First_Node_In_Group;
 
    Get_Node_Count_In_Group_Bind : Runtime.Method_Cache;
@@ -420,7 +422,7 @@ package body Godot.SceneTree is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Node_Count_In_Group_Bind, "SceneTree", "get_node_count_in_group", 2458036349,
-         Godot.Handle (Self), [Group.Value.Native'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Group.Value.Native'Address], Result'Address);
       return Integer (Result);
    end Get_Node_Count_In_Group;
 
@@ -429,8 +431,8 @@ package body Godot.SceneTree is
    procedure Set_Current_Scene (Self : Godot.SceneTree.SceneTree; Child_Node : Godot.Node.Node'Class) is
       Child_Node_Argument : aliased constant System.Address := Godot.Handle (Child_Node);
    begin
-      Runtime.Call (Set_Current_Scene_Bind, "SceneTree", "set_current_scene", 1078189570, Godot.Handle (Self),
-         [Child_Node_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Current_Scene_Bind, "SceneTree", "set_current_scene", 1078189570,
+         Runtime.Not_Null (Godot.Handle (Self)), [Child_Node_Argument'Address], System.Null_Address);
    end Set_Current_Scene;
 
    Get_Current_Scene_Bind : Runtime.Method_Cache;
@@ -438,9 +440,9 @@ package body Godot.SceneTree is
    function Get_Current_Scene (Self : Godot.SceneTree.SceneTree) return Godot.Node.Node'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Current_Scene_Bind, "SceneTree", "get_current_scene", 3160264692, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Node.Node'Class (Runtime.Wrap (Result, Godot.Node.Node'Tag, Counted => False, Owned => True));
+      Runtime.Call (Get_Current_Scene_Bind, "SceneTree", "get_current_scene", 3160264692,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Node.Node'Class (Runtime.Wrap (Result, Godot.Node.Node'Tag, Owned => False));
    end Get_Current_Scene;
 
    Change_Scene_To_File_Bind : Runtime.Method_Cache;
@@ -450,9 +452,17 @@ package body Godot.SceneTree is
       Path : Godot.GString) return Godot.Global_Scope.Error is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Change_Scene_To_File_Bind, "SceneTree", "change_scene_to_file", 166001499, Godot.Handle (Self),
-         [Path.Value.Native'Address], Result'Address);
+      Runtime.Call (Change_Scene_To_File_Bind, "SceneTree", "change_scene_to_file", 166001499,
+         Runtime.Not_Null (Godot.Handle (Self)), [Path.Value.Native'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Change_Scene_To_File;
+
+   procedure Change_Scene_To_File (Self : Godot.SceneTree.SceneTree; Path : Godot.GString) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Change_Scene_To_File (Self => Self, Path => Path);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "SceneTree.change_scene_to_file: " & Status_Of_Call'Image;
+      end if;
    end Change_Scene_To_File;
 
    Change_Scene_To_Packed_Bind : Runtime.Method_Cache;
@@ -464,8 +474,19 @@ package body Godot.SceneTree is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Change_Scene_To_Packed_Bind, "SceneTree", "change_scene_to_packed", 107349098,
-         Godot.Handle (Self), [Packed_Scene_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Packed_Scene_Argument'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Change_Scene_To_Packed;
+
+   procedure Change_Scene_To_Packed
+     (Self         : Godot.SceneTree.SceneTree;
+      Packed_Scene : Godot.PackedScene.PackedScene'Class) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Change_Scene_To_Packed (Self => Self,
+        Packed_Scene => Packed_Scene);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "SceneTree.change_scene_to_packed: " & Status_Of_Call'Image;
+      end if;
    end Change_Scene_To_Packed;
 
    Change_Scene_To_Node_Bind : Runtime.Method_Cache;
@@ -476,9 +497,18 @@ package body Godot.SceneTree is
       Node_Value_Argument : aliased constant System.Address := Godot.Handle (Node_Value);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Change_Scene_To_Node_Bind, "SceneTree", "change_scene_to_node", 2584678054, Godot.Handle (Self),
-         [Node_Value_Argument'Address], Result'Address);
+      Runtime.Call (Change_Scene_To_Node_Bind, "SceneTree", "change_scene_to_node", 2584678054,
+         Runtime.Not_Null (Godot.Handle (Self)), [Node_Value_Argument'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Change_Scene_To_Node;
+
+   procedure Change_Scene_To_Node (Self : Godot.SceneTree.SceneTree; Node_Value : Godot.Node.Node'Class) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Change_Scene_To_Node (Self => Self,
+        Node_Value => Node_Value);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "SceneTree.change_scene_to_node: " & Status_Of_Call'Image;
+      end if;
    end Change_Scene_To_Node;
 
    Reload_Current_Scene_Bind : Runtime.Method_Cache;
@@ -486,17 +516,25 @@ package body Godot.SceneTree is
    function Reload_Current_Scene (Self : Godot.SceneTree.SceneTree) return Godot.Global_Scope.Error is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Reload_Current_Scene_Bind, "SceneTree", "reload_current_scene", 166280745, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Reload_Current_Scene_Bind, "SceneTree", "reload_current_scene", 166280745,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Reload_Current_Scene;
+
+   procedure Reload_Current_Scene (Self : Godot.SceneTree.SceneTree) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Reload_Current_Scene (Self => Self);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "SceneTree.reload_current_scene: " & Status_Of_Call'Image;
+      end if;
    end Reload_Current_Scene;
 
    Unload_Current_Scene_Bind : Runtime.Method_Cache;
 
    procedure Unload_Current_Scene (Self : Godot.SceneTree.SceneTree) is
    begin
-      Runtime.Call (Unload_Current_Scene_Bind, "SceneTree", "unload_current_scene", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Unload_Current_Scene_Bind, "SceneTree", "unload_current_scene", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Unload_Current_Scene;
 
    Set_Multiplayer_Bind : Runtime.Method_Cache;
@@ -504,24 +542,25 @@ package body Godot.SceneTree is
    procedure Set_Multiplayer
      (Self        : Godot.SceneTree.SceneTree;
       Multiplayer : Godot.MultiplayerAPI.MultiplayerAPI'Class;
-      Root_Path   : Godot.NodePath := +"") is
+      Root_Path   : Godot.NodePath := "") is
       Multiplayer_Argument : aliased constant System.Address := Godot.Handle (Multiplayer);
    begin
-      Runtime.Call (Set_Multiplayer_Bind, "SceneTree", "set_multiplayer", 2385607013, Godot.Handle (Self),
-         [Multiplayer_Argument'Address, Root_Path.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Multiplayer_Bind, "SceneTree", "set_multiplayer", 2385607013,
+         Runtime.Not_Null (Godot.Handle (Self)), [Multiplayer_Argument'Address, Root_Path.Value.Native'Address],
+         System.Null_Address);
    end Set_Multiplayer;
 
    Get_Multiplayer_Bind : Runtime.Method_Cache;
 
    function Get_Multiplayer
      (Self     : Godot.SceneTree.SceneTree;
-      For_Path : Godot.NodePath := +"") return Godot.MultiplayerAPI.MultiplayerAPI'Class is
+      For_Path : Godot.NodePath := "") return Godot.MultiplayerAPI.MultiplayerAPI'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Multiplayer_Bind, "SceneTree", "get_multiplayer", 3453401404, Godot.Handle (Self),
-         [For_Path.Value.Native'Address], Result'Address);
+      Runtime.Call (Get_Multiplayer_Bind, "SceneTree", "get_multiplayer", 3453401404,
+         Runtime.Not_Null (Godot.Handle (Self)), [For_Path.Value.Native'Address], Result'Address);
       return Godot.MultiplayerAPI.MultiplayerAPI'Class (Runtime.Wrap (Result, Godot.MultiplayerAPI.MultiplayerAPI'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end Get_Multiplayer;
 
    Set_Multiplayer_Poll_Enabled_Bind : Runtime.Method_Cache;
@@ -530,7 +569,7 @@ package body Godot.SceneTree is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Multiplayer_Poll_Enabled_Bind, "SceneTree", "set_multiplayer_poll_enabled", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Multiplayer_Poll_Enabled;
 
    Is_Multiplayer_Poll_Enabled_Bind : Runtime.Method_Cache;
@@ -539,7 +578,7 @@ package body Godot.SceneTree is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Multiplayer_Poll_Enabled_Bind, "SceneTree", "is_multiplayer_poll_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Multiplayer_Poll_Enabled;
 
@@ -556,6 +595,15 @@ package body Godot.SceneTree is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -611,8 +659,167 @@ package body Godot.SceneTree is
          if Finalize /= null then
             Registry.Add_Virtual (Class, "_finalize", Finalize_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -621,7 +828,7 @@ package body Godot.SceneTree is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("SceneTree", Godot.SceneTree.SceneTree'Tag, Make'Access);
+      Runtime.Register_Class ("SceneTree", Godot.SceneTree.SceneTree'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

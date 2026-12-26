@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Texture2D;
@@ -32,8 +33,7 @@ package body Godot.TextureProgressBar is
 
    function Create return TextureProgressBar'Class is
    begin
-      return TextureProgressBar'Class (Runtime.Construct_Object ("TextureProgressBar", TextureProgressBar'Tag,
-        Counted => False));
+      return TextureProgressBar'Class (Runtime.Construct_Object ("TextureProgressBar", TextureProgressBar'Tag));
    end Create;
 
    Set_Under_Texture_Bind : Runtime.Method_Cache;
@@ -44,7 +44,7 @@ package body Godot.TextureProgressBar is
       Tex_Argument : aliased constant System.Address := Godot.Handle (Tex);
    begin
       Runtime.Call (Set_Under_Texture_Bind, "TextureProgressBar", "set_under_texture", 4051416890,
-         Godot.Handle (Self), [Tex_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Tex_Argument'Address], System.Null_Address);
    end Set_Under_Texture;
 
    Get_Under_Texture_Bind : Runtime.Method_Cache;
@@ -54,9 +54,8 @@ package body Godot.TextureProgressBar is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Under_Texture_Bind, "TextureProgressBar", "get_under_texture", 3635182373,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Under_Texture;
 
    Set_Progress_Texture_Bind : Runtime.Method_Cache;
@@ -67,7 +66,7 @@ package body Godot.TextureProgressBar is
       Tex_Argument : aliased constant System.Address := Godot.Handle (Tex);
    begin
       Runtime.Call (Set_Progress_Texture_Bind, "TextureProgressBar", "set_progress_texture", 4051416890,
-         Godot.Handle (Self), [Tex_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Tex_Argument'Address], System.Null_Address);
    end Set_Progress_Texture;
 
    Get_Progress_Texture_Bind : Runtime.Method_Cache;
@@ -77,9 +76,8 @@ package body Godot.TextureProgressBar is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Progress_Texture_Bind, "TextureProgressBar", "get_progress_texture", 3635182373,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Progress_Texture;
 
    Set_Over_Texture_Bind : Runtime.Method_Cache;
@@ -89,8 +87,8 @@ package body Godot.TextureProgressBar is
       Tex  : Godot.Texture2D.Texture2D'Class) is
       Tex_Argument : aliased constant System.Address := Godot.Handle (Tex);
    begin
-      Runtime.Call (Set_Over_Texture_Bind, "TextureProgressBar", "set_over_texture", 4051416890, Godot.Handle (Self),
-         [Tex_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Over_Texture_Bind, "TextureProgressBar", "set_over_texture", 4051416890,
+         Runtime.Not_Null (Godot.Handle (Self)), [Tex_Argument'Address], System.Null_Address);
    end Set_Over_Texture;
 
    Get_Over_Texture_Bind : Runtime.Method_Cache;
@@ -99,10 +97,9 @@ package body Godot.TextureProgressBar is
      (Self : Godot.TextureProgressBar.TextureProgressBar) return Godot.Texture2D.Texture2D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Over_Texture_Bind, "TextureProgressBar", "get_over_texture", 3635182373, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Over_Texture_Bind, "TextureProgressBar", "get_over_texture", 3635182373,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Over_Texture;
 
    Set_Fill_Mode_Bind : Runtime.Method_Cache;
@@ -110,8 +107,8 @@ package body Godot.TextureProgressBar is
    procedure Set_Fill_Mode (Self : Godot.TextureProgressBar.TextureProgressBar; Mode : Integer) is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Mode);
    begin
-      Runtime.Call (Set_Fill_Mode_Bind, "TextureProgressBar", "set_fill_mode", 1286410249, Godot.Handle (Self),
-         [Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Fill_Mode_Bind, "TextureProgressBar", "set_fill_mode", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Fill_Mode;
 
    Get_Fill_Mode_Bind : Runtime.Method_Cache;
@@ -119,8 +116,8 @@ package body Godot.TextureProgressBar is
    function Get_Fill_Mode (Self : Godot.TextureProgressBar.TextureProgressBar) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Fill_Mode_Bind, "TextureProgressBar", "get_fill_mode", 2455072627, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Fill_Mode_Bind, "TextureProgressBar", "get_fill_mode", 2455072627,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Fill_Mode;
 
@@ -129,8 +126,8 @@ package body Godot.TextureProgressBar is
    procedure Set_Tint_Under (Self : Godot.TextureProgressBar.TextureProgressBar; Tint : Godot.Color) is
       Tint_Argument : aliased constant Godot.Color := Tint;
    begin
-      Runtime.Call (Set_Tint_Under_Bind, "TextureProgressBar", "set_tint_under", 2920490490, Godot.Handle (Self),
-         [Tint_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Tint_Under_Bind, "TextureProgressBar", "set_tint_under", 2920490490,
+         Runtime.Not_Null (Godot.Handle (Self)), [Tint_Argument'Address], System.Null_Address);
    end Set_Tint_Under;
 
    Get_Tint_Under_Bind : Runtime.Method_Cache;
@@ -138,8 +135,8 @@ package body Godot.TextureProgressBar is
    function Get_Tint_Under (Self : Godot.TextureProgressBar.TextureProgressBar) return Godot.Color is
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Tint_Under_Bind, "TextureProgressBar", "get_tint_under", 3444240500, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Tint_Under_Bind, "TextureProgressBar", "get_tint_under", 3444240500,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Tint_Under;
 
@@ -149,7 +146,7 @@ package body Godot.TextureProgressBar is
       Tint_Argument : aliased constant Godot.Color := Tint;
    begin
       Runtime.Call (Set_Tint_Progress_Bind, "TextureProgressBar", "set_tint_progress", 2920490490,
-         Godot.Handle (Self), [Tint_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Tint_Argument'Address], System.Null_Address);
    end Set_Tint_Progress;
 
    Get_Tint_Progress_Bind : Runtime.Method_Cache;
@@ -158,7 +155,7 @@ package body Godot.TextureProgressBar is
       Result : aliased Godot.Color;
    begin
       Runtime.Call (Get_Tint_Progress_Bind, "TextureProgressBar", "get_tint_progress", 3444240500,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Tint_Progress;
 
@@ -167,8 +164,8 @@ package body Godot.TextureProgressBar is
    procedure Set_Tint_Over (Self : Godot.TextureProgressBar.TextureProgressBar; Tint : Godot.Color) is
       Tint_Argument : aliased constant Godot.Color := Tint;
    begin
-      Runtime.Call (Set_Tint_Over_Bind, "TextureProgressBar", "set_tint_over", 2920490490, Godot.Handle (Self),
-         [Tint_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Tint_Over_Bind, "TextureProgressBar", "set_tint_over", 2920490490,
+         Runtime.Not_Null (Godot.Handle (Self)), [Tint_Argument'Address], System.Null_Address);
    end Set_Tint_Over;
 
    Get_Tint_Over_Bind : Runtime.Method_Cache;
@@ -176,8 +173,8 @@ package body Godot.TextureProgressBar is
    function Get_Tint_Over (Self : Godot.TextureProgressBar.TextureProgressBar) return Godot.Color is
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Tint_Over_Bind, "TextureProgressBar", "get_tint_over", 3444240500, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Tint_Over_Bind, "TextureProgressBar", "get_tint_over", 3444240500,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Tint_Over;
 
@@ -187,7 +184,7 @@ package body Godot.TextureProgressBar is
       Offset_Argument : aliased constant Godot.Vector2 := Offset;
    begin
       Runtime.Call (Set_Texture_Progress_Offset_Bind, "TextureProgressBar", "set_texture_progress_offset", 743155724,
-         Godot.Handle (Self), [Offset_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Offset_Argument'Address], System.Null_Address);
    end Set_Texture_Progress_Offset;
 
    Get_Texture_Progress_Offset_Bind : Runtime.Method_Cache;
@@ -196,7 +193,7 @@ package body Godot.TextureProgressBar is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Texture_Progress_Offset_Bind, "TextureProgressBar", "get_texture_progress_offset", 3341600327,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Texture_Progress_Offset;
 
@@ -206,7 +203,7 @@ package body Godot.TextureProgressBar is
       Mode_Argument : aliased constant Long_Float := Long_Float (Mode);
    begin
       Runtime.Call (Set_Radial_Initial_Angle_Bind, "TextureProgressBar", "set_radial_initial_angle", 373806689,
-         Godot.Handle (Self), [Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Radial_Initial_Angle;
 
    Get_Radial_Initial_Angle_Bind : Runtime.Method_Cache;
@@ -215,7 +212,7 @@ package body Godot.TextureProgressBar is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Radial_Initial_Angle_Bind, "TextureProgressBar", "get_radial_initial_angle", 191475506,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Radial_Initial_Angle;
 
@@ -225,7 +222,7 @@ package body Godot.TextureProgressBar is
       Mode_Argument : aliased constant Godot.Vector2 := Mode;
    begin
       Runtime.Call (Set_Radial_Center_Offset_Bind, "TextureProgressBar", "set_radial_center_offset", 743155724,
-         Godot.Handle (Self), [Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Radial_Center_Offset;
 
    Get_Radial_Center_Offset_Bind : Runtime.Method_Cache;
@@ -234,7 +231,7 @@ package body Godot.TextureProgressBar is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Radial_Center_Offset_Bind, "TextureProgressBar", "get_radial_center_offset", 1497962370,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Radial_Center_Offset;
 
@@ -243,8 +240,8 @@ package body Godot.TextureProgressBar is
    procedure Set_Fill_Degrees (Self : Godot.TextureProgressBar.TextureProgressBar; Mode : Float) is
       Mode_Argument : aliased constant Long_Float := Long_Float (Mode);
    begin
-      Runtime.Call (Set_Fill_Degrees_Bind, "TextureProgressBar", "set_fill_degrees", 373806689, Godot.Handle (Self),
-         [Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Fill_Degrees_Bind, "TextureProgressBar", "set_fill_degrees", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Fill_Degrees;
 
    Get_Fill_Degrees_Bind : Runtime.Method_Cache;
@@ -252,8 +249,8 @@ package body Godot.TextureProgressBar is
    function Get_Fill_Degrees (Self : Godot.TextureProgressBar.TextureProgressBar) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Fill_Degrees_Bind, "TextureProgressBar", "get_fill_degrees", 191475506, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Fill_Degrees_Bind, "TextureProgressBar", "get_fill_degrees", 191475506,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Fill_Degrees;
 
@@ -267,7 +264,8 @@ package body Godot.TextureProgressBar is
       Value_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Value);
    begin
       Runtime.Call (Set_Stretch_Margin_Bind, "TextureProgressBar", "set_stretch_margin", 437707142,
-         Godot.Handle (Self), [Margin_Argument'Address, Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Margin_Argument'Address, Value_Argument'Address],
+         System.Null_Address);
    end Set_Stretch_Margin;
 
    Get_Stretch_Margin_Bind : Runtime.Method_Cache;
@@ -279,7 +277,7 @@ package body Godot.TextureProgressBar is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Stretch_Margin_Bind, "TextureProgressBar", "get_stretch_margin", 1983885014,
-         Godot.Handle (Self), [Margin_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Margin_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Stretch_Margin;
 
@@ -289,7 +287,7 @@ package body Godot.TextureProgressBar is
       Stretch_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Stretch);
    begin
       Runtime.Call (Set_Nine_Patch_Stretch_Bind, "TextureProgressBar", "set_nine_patch_stretch", 2586408642,
-         Godot.Handle (Self), [Stretch_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Stretch_Argument'Address], System.Null_Address);
    end Set_Nine_Patch_Stretch;
 
    Get_Nine_Patch_Stretch_Bind : Runtime.Method_Cache;
@@ -298,7 +296,7 @@ package body Godot.TextureProgressBar is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Nine_Patch_Stretch_Bind, "TextureProgressBar", "get_nine_patch_stretch", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Nine_Patch_Stretch;
 
@@ -315,6 +313,15 @@ package body Godot.TextureProgressBar is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -624,8 +631,167 @@ package body Godot.TextureProgressBar is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -634,7 +800,8 @@ package body Godot.TextureProgressBar is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("TextureProgressBar", Godot.TextureProgressBar.TextureProgressBar'Tag, Make'Access);
+      Runtime.Register_Class ("TextureProgressBar", Godot.TextureProgressBar.TextureProgressBar'Tag, Make'Access,
+        Counted => False);
    end Register;
 
 begin

@@ -1601,8 +1601,7 @@ package body Godot.Virtuals.PhysicsServer3DExtension is
       Callback (Self, Body_Value_Value,
         Godot.PhysicsServer3DRenderingServerHandler.PhysicsServer3DRenderingServerHandler'Class (Runtime.Wrap
         (Rendering_Server_Handler_Value,
-        Godot.PhysicsServer3DRenderingServerHandler.PhysicsServer3DRenderingServerHandler'Tag, Counted => False,
-        Owned => False)));
+        Godot.PhysicsServer3DRenderingServerHandler.PhysicsServer3DRenderingServerHandler'Tag, Owned => False)));
    end Soft_Body_Update_Rendering_Server;
 
    procedure Soft_Body_Set_Space (Instance, Arguments, Result : System.Address) is

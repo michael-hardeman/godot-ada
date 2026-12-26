@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Virtuals;
@@ -27,8 +28,7 @@ package body Godot.NavigationLink3D is
 
    function Create return NavigationLink3D'Class is
    begin
-      return NavigationLink3D'Class (Runtime.Construct_Object ("NavigationLink3D", NavigationLink3D'Tag,
-        Counted => False));
+      return NavigationLink3D'Class (Runtime.Construct_Object ("NavigationLink3D", NavigationLink3D'Tag));
    end Create;
 
    Get_Rid_Bind : Runtime.Method_Cache;
@@ -36,7 +36,7 @@ package body Godot.NavigationLink3D is
    function Get_Rid (Self : Godot.NavigationLink3D.NavigationLink3D) return Godot.RID is
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Get_Rid_Bind, "NavigationLink3D", "get_rid", 2944877500, Godot.Handle (Self),
+      Runtime.Call (Get_Rid_Bind, "NavigationLink3D", "get_rid", 2944877500, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Rid;
@@ -46,8 +46,8 @@ package body Godot.NavigationLink3D is
    procedure Set_Enabled (Self : Godot.NavigationLink3D.NavigationLink3D; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Enabled_Bind, "NavigationLink3D", "set_enabled", 2586408642, Godot.Handle (Self),
-         [Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Enabled_Bind, "NavigationLink3D", "set_enabled", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Enabled;
 
    Is_Enabled_Bind : Runtime.Method_Cache;
@@ -55,8 +55,8 @@ package body Godot.NavigationLink3D is
    function Is_Enabled (Self : Godot.NavigationLink3D.NavigationLink3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Enabled_Bind, "NavigationLink3D", "is_enabled", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Enabled_Bind, "NavigationLink3D", "is_enabled", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Enabled;
 
@@ -66,7 +66,7 @@ package body Godot.NavigationLink3D is
       Navigation_Map_Argument : aliased constant Godot.RID := Navigation_Map;
    begin
       Runtime.Call (Set_Navigation_Map_Bind, "NavigationLink3D", "set_navigation_map", 2722037293,
-         Godot.Handle (Self), [Navigation_Map_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Navigation_Map_Argument'Address], System.Null_Address);
    end Set_Navigation_Map;
 
    Get_Navigation_Map_Bind : Runtime.Method_Cache;
@@ -75,7 +75,7 @@ package body Godot.NavigationLink3D is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Get_Navigation_Map_Bind, "NavigationLink3D", "get_navigation_map", 2944877500,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Navigation_Map;
 
@@ -84,8 +84,8 @@ package body Godot.NavigationLink3D is
    procedure Set_Bidirectional (Self : Godot.NavigationLink3D.NavigationLink3D; Bidirectional : Boolean) is
       Bidirectional_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Bidirectional);
    begin
-      Runtime.Call (Set_Bidirectional_Bind, "NavigationLink3D", "set_bidirectional", 2586408642, Godot.Handle (Self),
-         [Bidirectional_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Bidirectional_Bind, "NavigationLink3D", "set_bidirectional", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bidirectional_Argument'Address], System.Null_Address);
    end Set_Bidirectional;
 
    Is_Bidirectional_Bind : Runtime.Method_Cache;
@@ -93,8 +93,8 @@ package body Godot.NavigationLink3D is
    function Is_Bidirectional (Self : Godot.NavigationLink3D.NavigationLink3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Bidirectional_Bind, "NavigationLink3D", "is_bidirectional", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Bidirectional_Bind, "NavigationLink3D", "is_bidirectional", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Bidirectional;
 
@@ -106,7 +106,7 @@ package body Godot.NavigationLink3D is
       Navigation_Layers_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Navigation_Layers);
    begin
       Runtime.Call (Set_Navigation_Layers_Bind, "NavigationLink3D", "set_navigation_layers", 1286410249,
-         Godot.Handle (Self), [Navigation_Layers_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Navigation_Layers_Argument'Address], System.Null_Address);
    end Set_Navigation_Layers;
 
    Get_Navigation_Layers_Bind : Runtime.Method_Cache;
@@ -115,7 +115,7 @@ package body Godot.NavigationLink3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Navigation_Layers_Bind, "NavigationLink3D", "get_navigation_layers", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Navigation_Layers;
 
@@ -129,7 +129,8 @@ package body Godot.NavigationLink3D is
       Value_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Value);
    begin
       Runtime.Call (Set_Navigation_Layer_Value_Bind, "NavigationLink3D", "set_navigation_layer_value", 300928843,
-         Godot.Handle (Self), [Layer_Number_Argument'Address, Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Number_Argument'Address, Value_Argument'Address],
+         System.Null_Address);
    end Set_Navigation_Layer_Value;
 
    Get_Navigation_Layer_Value_Bind : Runtime.Method_Cache;
@@ -141,7 +142,7 @@ package body Godot.NavigationLink3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Navigation_Layer_Value_Bind, "NavigationLink3D", "get_navigation_layer_value", 1116898809,
-         Godot.Handle (Self), [Layer_Number_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Number_Argument'Address], Result'Address);
       return Result /= 0;
    end Get_Navigation_Layer_Value;
 
@@ -151,7 +152,7 @@ package body Godot.NavigationLink3D is
       Position_Argument : aliased constant Godot.Vector3 := Position;
    begin
       Runtime.Call (Set_Start_Position_Bind, "NavigationLink3D", "set_start_position", 3460891852,
-         Godot.Handle (Self), [Position_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Position_Argument'Address], System.Null_Address);
    end Set_Start_Position;
 
    Get_Start_Position_Bind : Runtime.Method_Cache;
@@ -160,7 +161,7 @@ package body Godot.NavigationLink3D is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Start_Position_Bind, "NavigationLink3D", "get_start_position", 3360562783,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Start_Position;
 
@@ -169,8 +170,8 @@ package body Godot.NavigationLink3D is
    procedure Set_End_Position (Self : Godot.NavigationLink3D.NavigationLink3D; Position : Godot.Vector3) is
       Position_Argument : aliased constant Godot.Vector3 := Position;
    begin
-      Runtime.Call (Set_End_Position_Bind, "NavigationLink3D", "set_end_position", 3460891852, Godot.Handle (Self),
-         [Position_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_End_Position_Bind, "NavigationLink3D", "set_end_position", 3460891852,
+         Runtime.Not_Null (Godot.Handle (Self)), [Position_Argument'Address], System.Null_Address);
    end Set_End_Position;
 
    Get_End_Position_Bind : Runtime.Method_Cache;
@@ -178,8 +179,8 @@ package body Godot.NavigationLink3D is
    function Get_End_Position (Self : Godot.NavigationLink3D.NavigationLink3D) return Godot.Vector3 is
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_End_Position_Bind, "NavigationLink3D", "get_end_position", 3360562783, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_End_Position_Bind, "NavigationLink3D", "get_end_position", 3360562783,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_End_Position;
 
@@ -189,7 +190,7 @@ package body Godot.NavigationLink3D is
       Position_Argument : aliased constant Godot.Vector3 := Position;
    begin
       Runtime.Call (Set_Global_Start_Position_Bind, "NavigationLink3D", "set_global_start_position", 3460891852,
-         Godot.Handle (Self), [Position_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Position_Argument'Address], System.Null_Address);
    end Set_Global_Start_Position;
 
    Get_Global_Start_Position_Bind : Runtime.Method_Cache;
@@ -198,7 +199,7 @@ package body Godot.NavigationLink3D is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Global_Start_Position_Bind, "NavigationLink3D", "get_global_start_position", 3360562783,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Global_Start_Position;
 
@@ -208,7 +209,7 @@ package body Godot.NavigationLink3D is
       Position_Argument : aliased constant Godot.Vector3 := Position;
    begin
       Runtime.Call (Set_Global_End_Position_Bind, "NavigationLink3D", "set_global_end_position", 3460891852,
-         Godot.Handle (Self), [Position_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Position_Argument'Address], System.Null_Address);
    end Set_Global_End_Position;
 
    Get_Global_End_Position_Bind : Runtime.Method_Cache;
@@ -217,7 +218,7 @@ package body Godot.NavigationLink3D is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Global_End_Position_Bind, "NavigationLink3D", "get_global_end_position", 3360562783,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Global_End_Position;
 
@@ -226,8 +227,8 @@ package body Godot.NavigationLink3D is
    procedure Set_Enter_Cost (Self : Godot.NavigationLink3D.NavigationLink3D; Enter_Cost : Float) is
       Enter_Cost_Argument : aliased constant Long_Float := Long_Float (Enter_Cost);
    begin
-      Runtime.Call (Set_Enter_Cost_Bind, "NavigationLink3D", "set_enter_cost", 373806689, Godot.Handle (Self),
-         [Enter_Cost_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Enter_Cost_Bind, "NavigationLink3D", "set_enter_cost", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enter_Cost_Argument'Address], System.Null_Address);
    end Set_Enter_Cost;
 
    Get_Enter_Cost_Bind : Runtime.Method_Cache;
@@ -235,8 +236,8 @@ package body Godot.NavigationLink3D is
    function Get_Enter_Cost (Self : Godot.NavigationLink3D.NavigationLink3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Enter_Cost_Bind, "NavigationLink3D", "get_enter_cost", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Enter_Cost_Bind, "NavigationLink3D", "get_enter_cost", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Enter_Cost;
 
@@ -245,8 +246,8 @@ package body Godot.NavigationLink3D is
    procedure Set_Travel_Cost (Self : Godot.NavigationLink3D.NavigationLink3D; Travel_Cost : Float) is
       Travel_Cost_Argument : aliased constant Long_Float := Long_Float (Travel_Cost);
    begin
-      Runtime.Call (Set_Travel_Cost_Bind, "NavigationLink3D", "set_travel_cost", 373806689, Godot.Handle (Self),
-         [Travel_Cost_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Travel_Cost_Bind, "NavigationLink3D", "set_travel_cost", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Travel_Cost_Argument'Address], System.Null_Address);
    end Set_Travel_Cost;
 
    Get_Travel_Cost_Bind : Runtime.Method_Cache;
@@ -254,8 +255,8 @@ package body Godot.NavigationLink3D is
    function Get_Travel_Cost (Self : Godot.NavigationLink3D.NavigationLink3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Travel_Cost_Bind, "NavigationLink3D", "get_travel_cost", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Travel_Cost_Bind, "NavigationLink3D", "get_travel_cost", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Travel_Cost;
 
@@ -272,6 +273,15 @@ package body Godot.NavigationLink3D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -407,8 +417,167 @@ package body Godot.NavigationLink3D is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -417,7 +586,8 @@ package body Godot.NavigationLink3D is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("NavigationLink3D", Godot.NavigationLink3D.NavigationLink3D'Tag, Make'Access);
+      Runtime.Register_Class ("NavigationLink3D", Godot.NavigationLink3D.NavigationLink3D'Tag, Make'Access,
+        Counted => False);
    end Register;
 
 begin

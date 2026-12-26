@@ -4,6 +4,7 @@
 with Godot.AudioServer;
 with Godot.AudioStream;
 with Godot.AudioStreamPlayback;
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Virtuals;
@@ -31,8 +32,7 @@ package body Godot.AudioStreamPlayer2D is
 
    function Create return AudioStreamPlayer2D'Class is
    begin
-      return AudioStreamPlayer2D'Class (Runtime.Construct_Object ("AudioStreamPlayer2D", AudioStreamPlayer2D'Tag,
-        Counted => False));
+      return AudioStreamPlayer2D'Class (Runtime.Construct_Object ("AudioStreamPlayer2D", AudioStreamPlayer2D'Tag));
    end Create;
 
    Set_Stream_Bind : Runtime.Method_Cache;
@@ -42,8 +42,8 @@ package body Godot.AudioStreamPlayer2D is
       Stream : Godot.AudioStream.AudioStream'Class) is
       Stream_Argument : aliased constant System.Address := Godot.Handle (Stream);
    begin
-      Runtime.Call (Set_Stream_Bind, "AudioStreamPlayer2D", "set_stream", 2210767741, Godot.Handle (Self),
-         [Stream_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Stream_Bind, "AudioStreamPlayer2D", "set_stream", 2210767741,
+         Runtime.Not_Null (Godot.Handle (Self)), [Stream_Argument'Address], System.Null_Address);
    end Set_Stream;
 
    Get_Stream_Bind : Runtime.Method_Cache;
@@ -52,10 +52,10 @@ package body Godot.AudioStreamPlayer2D is
      (Self : Godot.AudioStreamPlayer2D.AudioStreamPlayer2D) return Godot.AudioStream.AudioStream'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Stream_Bind, "AudioStreamPlayer2D", "get_stream", 160907539, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Stream_Bind, "AudioStreamPlayer2D", "get_stream", 160907539,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.AudioStream.AudioStream'Class (Runtime.Wrap (Result, Godot.AudioStream.AudioStream'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end Get_Stream;
 
    Set_Volume_Db_Bind : Runtime.Method_Cache;
@@ -63,8 +63,8 @@ package body Godot.AudioStreamPlayer2D is
    procedure Set_Volume_Db (Self : Godot.AudioStreamPlayer2D.AudioStreamPlayer2D; Volume_Db : Float) is
       Volume_Db_Argument : aliased constant Long_Float := Long_Float (Volume_Db);
    begin
-      Runtime.Call (Set_Volume_Db_Bind, "AudioStreamPlayer2D", "set_volume_db", 373806689, Godot.Handle (Self),
-         [Volume_Db_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Volume_Db_Bind, "AudioStreamPlayer2D", "set_volume_db", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Volume_Db_Argument'Address], System.Null_Address);
    end Set_Volume_Db;
 
    Get_Volume_Db_Bind : Runtime.Method_Cache;
@@ -72,8 +72,8 @@ package body Godot.AudioStreamPlayer2D is
    function Get_Volume_Db (Self : Godot.AudioStreamPlayer2D.AudioStreamPlayer2D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Volume_Db_Bind, "AudioStreamPlayer2D", "get_volume_db", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Volume_Db_Bind, "AudioStreamPlayer2D", "get_volume_db", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Volume_Db;
 
@@ -83,7 +83,7 @@ package body Godot.AudioStreamPlayer2D is
       Volume_Linear_Argument : aliased constant Long_Float := Long_Float (Volume_Linear);
    begin
       Runtime.Call (Set_Volume_Linear_Bind, "AudioStreamPlayer2D", "set_volume_linear", 373806689,
-         Godot.Handle (Self), [Volume_Linear_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Volume_Linear_Argument'Address], System.Null_Address);
    end Set_Volume_Linear;
 
    Get_Volume_Linear_Bind : Runtime.Method_Cache;
@@ -92,7 +92,7 @@ package body Godot.AudioStreamPlayer2D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Volume_Linear_Bind, "AudioStreamPlayer2D", "get_volume_linear", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Volume_Linear;
 
@@ -101,8 +101,8 @@ package body Godot.AudioStreamPlayer2D is
    procedure Set_Pitch_Scale (Self : Godot.AudioStreamPlayer2D.AudioStreamPlayer2D; Pitch_Scale : Float) is
       Pitch_Scale_Argument : aliased constant Long_Float := Long_Float (Pitch_Scale);
    begin
-      Runtime.Call (Set_Pitch_Scale_Bind, "AudioStreamPlayer2D", "set_pitch_scale", 373806689, Godot.Handle (Self),
-         [Pitch_Scale_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Pitch_Scale_Bind, "AudioStreamPlayer2D", "set_pitch_scale", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Pitch_Scale_Argument'Address], System.Null_Address);
    end Set_Pitch_Scale;
 
    Get_Pitch_Scale_Bind : Runtime.Method_Cache;
@@ -110,8 +110,8 @@ package body Godot.AudioStreamPlayer2D is
    function Get_Pitch_Scale (Self : Godot.AudioStreamPlayer2D.AudioStreamPlayer2D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Pitch_Scale_Bind, "AudioStreamPlayer2D", "get_pitch_scale", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Pitch_Scale_Bind, "AudioStreamPlayer2D", "get_pitch_scale", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Pitch_Scale;
 
@@ -120,7 +120,7 @@ package body Godot.AudioStreamPlayer2D is
    procedure Play (Self : Godot.AudioStreamPlayer2D.AudioStreamPlayer2D; From_Position : Float := 0.0) is
       From_Position_Argument : aliased constant Long_Float := Long_Float (From_Position);
    begin
-      Runtime.Call (Play_Bind, "AudioStreamPlayer2D", "play", 1958160172, Godot.Handle (Self),
+      Runtime.Call (Play_Bind, "AudioStreamPlayer2D", "play", 1958160172, Runtime.Not_Null (Godot.Handle (Self)),
          [From_Position_Argument'Address], System.Null_Address);
    end Play;
 
@@ -129,7 +129,7 @@ package body Godot.AudioStreamPlayer2D is
    procedure Seek (Self : Godot.AudioStreamPlayer2D.AudioStreamPlayer2D; To_Position : Float) is
       To_Position_Argument : aliased constant Long_Float := Long_Float (To_Position);
    begin
-      Runtime.Call (Seek_Bind, "AudioStreamPlayer2D", "seek", 373806689, Godot.Handle (Self),
+      Runtime.Call (Seek_Bind, "AudioStreamPlayer2D", "seek", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
          [To_Position_Argument'Address], System.Null_Address);
    end Seek;
 
@@ -137,8 +137,8 @@ package body Godot.AudioStreamPlayer2D is
 
    procedure Stop (Self : Godot.AudioStreamPlayer2D.AudioStreamPlayer2D) is
    begin
-      Runtime.Call (Stop_Bind, "AudioStreamPlayer2D", "stop", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Stop_Bind, "AudioStreamPlayer2D", "stop", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Stop;
 
    Is_Playing_Bind : Runtime.Method_Cache;
@@ -146,8 +146,8 @@ package body Godot.AudioStreamPlayer2D is
    function Is_Playing (Self : Godot.AudioStreamPlayer2D.AudioStreamPlayer2D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Playing_Bind, "AudioStreamPlayer2D", "is_playing", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Playing_Bind, "AudioStreamPlayer2D", "is_playing", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Playing;
 
@@ -157,7 +157,7 @@ package body Godot.AudioStreamPlayer2D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Playback_Position_Bind, "AudioStreamPlayer2D", "get_playback_position", 191475506,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Playback_Position;
 
@@ -165,8 +165,8 @@ package body Godot.AudioStreamPlayer2D is
 
    procedure Set_Bus (Self : Godot.AudioStreamPlayer2D.AudioStreamPlayer2D; Bus : Godot.StringName) is
    begin
-      Runtime.Call (Set_Bus_Bind, "AudioStreamPlayer2D", "set_bus", 3304788590, Godot.Handle (Self),
-         [Bus.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Bus_Bind, "AudioStreamPlayer2D", "set_bus", 3304788590,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bus.Value.Native'Address], System.Null_Address);
    end Set_Bus;
 
    Get_Bus_Bind : Runtime.Method_Cache;
@@ -174,8 +174,8 @@ package body Godot.AudioStreamPlayer2D is
    function Get_Bus (Self : Godot.AudioStreamPlayer2D.AudioStreamPlayer2D) return Godot.StringName is
       Result : aliased Godot.StringName;
    begin
-      Runtime.Call (Get_Bus_Bind, "AudioStreamPlayer2D", "get_bus", 2002593661, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Bus_Bind, "AudioStreamPlayer2D", "get_bus", 2002593661,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Bus;
 
@@ -184,8 +184,8 @@ package body Godot.AudioStreamPlayer2D is
    procedure Set_Autoplay (Self : Godot.AudioStreamPlayer2D.AudioStreamPlayer2D; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Autoplay_Bind, "AudioStreamPlayer2D", "set_autoplay", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Autoplay_Bind, "AudioStreamPlayer2D", "set_autoplay", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Autoplay;
 
    Is_Autoplay_Enabled_Bind : Runtime.Method_Cache;
@@ -194,7 +194,7 @@ package body Godot.AudioStreamPlayer2D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Autoplay_Enabled_Bind, "AudioStreamPlayer2D", "is_autoplay_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Autoplay_Enabled;
 
@@ -203,8 +203,8 @@ package body Godot.AudioStreamPlayer2D is
    procedure Set_Playing (Self : Godot.AudioStreamPlayer2D.AudioStreamPlayer2D; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Playing_Bind, "AudioStreamPlayer2D", "set_playing", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Playing_Bind, "AudioStreamPlayer2D", "set_playing", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Playing;
 
    Set_Max_Distance_Bind : Runtime.Method_Cache;
@@ -212,8 +212,8 @@ package body Godot.AudioStreamPlayer2D is
    procedure Set_Max_Distance (Self : Godot.AudioStreamPlayer2D.AudioStreamPlayer2D; Pixels : Float) is
       Pixels_Argument : aliased constant Long_Float := Long_Float (Pixels);
    begin
-      Runtime.Call (Set_Max_Distance_Bind, "AudioStreamPlayer2D", "set_max_distance", 373806689, Godot.Handle (Self),
-         [Pixels_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Max_Distance_Bind, "AudioStreamPlayer2D", "set_max_distance", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Pixels_Argument'Address], System.Null_Address);
    end Set_Max_Distance;
 
    Get_Max_Distance_Bind : Runtime.Method_Cache;
@@ -221,8 +221,8 @@ package body Godot.AudioStreamPlayer2D is
    function Get_Max_Distance (Self : Godot.AudioStreamPlayer2D.AudioStreamPlayer2D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Max_Distance_Bind, "AudioStreamPlayer2D", "get_max_distance", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Max_Distance_Bind, "AudioStreamPlayer2D", "get_max_distance", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Max_Distance;
 
@@ -231,8 +231,8 @@ package body Godot.AudioStreamPlayer2D is
    procedure Set_Attenuation (Self : Godot.AudioStreamPlayer2D.AudioStreamPlayer2D; Curve : Float) is
       Curve_Argument : aliased constant Long_Float := Long_Float (Curve);
    begin
-      Runtime.Call (Set_Attenuation_Bind, "AudioStreamPlayer2D", "set_attenuation", 373806689, Godot.Handle (Self),
-         [Curve_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Attenuation_Bind, "AudioStreamPlayer2D", "set_attenuation", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Curve_Argument'Address], System.Null_Address);
    end Set_Attenuation;
 
    Get_Attenuation_Bind : Runtime.Method_Cache;
@@ -240,8 +240,8 @@ package body Godot.AudioStreamPlayer2D is
    function Get_Attenuation (Self : Godot.AudioStreamPlayer2D.AudioStreamPlayer2D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Attenuation_Bind, "AudioStreamPlayer2D", "get_attenuation", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Attenuation_Bind, "AudioStreamPlayer2D", "get_attenuation", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Attenuation;
 
@@ -250,8 +250,8 @@ package body Godot.AudioStreamPlayer2D is
    procedure Set_Area_Mask (Self : Godot.AudioStreamPlayer2D.AudioStreamPlayer2D; Mask : Interfaces.Unsigned_32) is
       Mask_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Mask);
    begin
-      Runtime.Call (Set_Area_Mask_Bind, "AudioStreamPlayer2D", "set_area_mask", 1286410249, Godot.Handle (Self),
-         [Mask_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Area_Mask_Bind, "AudioStreamPlayer2D", "set_area_mask", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mask_Argument'Address], System.Null_Address);
    end Set_Area_Mask;
 
    Get_Area_Mask_Bind : Runtime.Method_Cache;
@@ -259,8 +259,8 @@ package body Godot.AudioStreamPlayer2D is
    function Get_Area_Mask (Self : Godot.AudioStreamPlayer2D.AudioStreamPlayer2D) return Interfaces.Unsigned_32 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Area_Mask_Bind, "AudioStreamPlayer2D", "get_area_mask", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Area_Mask_Bind, "AudioStreamPlayer2D", "get_area_mask", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Area_Mask;
 
@@ -270,7 +270,7 @@ package body Godot.AudioStreamPlayer2D is
       Pause_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Pause);
    begin
       Runtime.Call (Set_Stream_Paused_Bind, "AudioStreamPlayer2D", "set_stream_paused", 2586408642,
-         Godot.Handle (Self), [Pause_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Pause_Argument'Address], System.Null_Address);
    end Set_Stream_Paused;
 
    Get_Stream_Paused_Bind : Runtime.Method_Cache;
@@ -278,8 +278,8 @@ package body Godot.AudioStreamPlayer2D is
    function Get_Stream_Paused (Self : Godot.AudioStreamPlayer2D.AudioStreamPlayer2D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Stream_Paused_Bind, "AudioStreamPlayer2D", "get_stream_paused", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Stream_Paused_Bind, "AudioStreamPlayer2D", "get_stream_paused", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Stream_Paused;
 
@@ -289,7 +289,7 @@ package body Godot.AudioStreamPlayer2D is
       Max_Polyphony_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Max_Polyphony);
    begin
       Runtime.Call (Set_Max_Polyphony_Bind, "AudioStreamPlayer2D", "set_max_polyphony", 1286410249,
-         Godot.Handle (Self), [Max_Polyphony_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Max_Polyphony_Argument'Address], System.Null_Address);
    end Set_Max_Polyphony;
 
    Get_Max_Polyphony_Bind : Runtime.Method_Cache;
@@ -298,7 +298,7 @@ package body Godot.AudioStreamPlayer2D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Max_Polyphony_Bind, "AudioStreamPlayer2D", "get_max_polyphony", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Max_Polyphony;
 
@@ -308,7 +308,7 @@ package body Godot.AudioStreamPlayer2D is
       Panning_Strength_Argument : aliased constant Long_Float := Long_Float (Panning_Strength);
    begin
       Runtime.Call (Set_Panning_Strength_Bind, "AudioStreamPlayer2D", "set_panning_strength", 373806689,
-         Godot.Handle (Self), [Panning_Strength_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Panning_Strength_Argument'Address], System.Null_Address);
    end Set_Panning_Strength;
 
    Get_Panning_Strength_Bind : Runtime.Method_Cache;
@@ -317,7 +317,7 @@ package body Godot.AudioStreamPlayer2D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Panning_Strength_Bind, "AudioStreamPlayer2D", "get_panning_strength", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Panning_Strength;
 
@@ -327,7 +327,7 @@ package body Godot.AudioStreamPlayer2D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Has_Stream_Playback_Bind, "AudioStreamPlayer2D", "has_stream_playback", 2240911060,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Has_Stream_Playback;
 
@@ -339,9 +339,9 @@ package body Godot.AudioStreamPlayer2D is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Stream_Playback_Bind, "AudioStreamPlayer2D", "get_stream_playback", 210135309,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.AudioStreamPlayback.AudioStreamPlayback'Class (Runtime.Wrap (Result,
-         Godot.AudioStreamPlayback.AudioStreamPlayback'Tag, Counted => True, Owned => True));
+         Godot.AudioStreamPlayback.AudioStreamPlayback'Tag, Owned => True));
    end Get_Stream_Playback;
 
    Set_Playback_Type_Bind : Runtime.Method_Cache;
@@ -353,7 +353,7 @@ package body Godot.AudioStreamPlayer2D is
         Godot.AudioServer.PlaybackType'Enum_Rep (Playback_Type);
    begin
       Runtime.Call (Set_Playback_Type_Bind, "AudioStreamPlayer2D", "set_playback_type", 725473817,
-         Godot.Handle (Self), [Playback_Type_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Playback_Type_Argument'Address], System.Null_Address);
    end Set_Playback_Type;
 
    Get_Playback_Type_Bind : Runtime.Method_Cache;
@@ -363,7 +363,7 @@ package body Godot.AudioStreamPlayer2D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Playback_Type_Bind, "AudioStreamPlayer2D", "get_playback_type", 4011264623,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.AudioServer.PlaybackType'Enum_Val (Result);
    end Get_Playback_Type;
 
@@ -380,6 +380,15 @@ package body Godot.AudioStreamPlayer2D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -524,8 +533,167 @@ package body Godot.AudioStreamPlayer2D is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -534,7 +702,8 @@ package body Godot.AudioStreamPlayer2D is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("AudioStreamPlayer2D", Godot.AudioStreamPlayer2D.AudioStreamPlayer2D'Tag, Make'Access);
+      Runtime.Register_Class ("AudioStreamPlayer2D", Godot.AudioStreamPlayer2D.AudioStreamPlayer2D'Tag, Make'Access,
+        Counted => False);
    end Register;
 
 begin

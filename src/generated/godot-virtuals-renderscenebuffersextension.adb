@@ -25,7 +25,7 @@ package body Godot.Virtuals.RenderSceneBuffersExtension is
       end if;
       Callback (Self,
         Godot.RenderSceneBuffersConfiguration.RenderSceneBuffersConfiguration'Class (Runtime.Wrap (Config_Value,
-        Godot.RenderSceneBuffersConfiguration.RenderSceneBuffersConfiguration'Tag, Counted => True, Owned => False)));
+        Godot.RenderSceneBuffersConfiguration.RenderSceneBuffersConfiguration'Tag, Owned => False)));
    end Configure;
 
    procedure Set_Fsr_Sharpness (Instance, Arguments, Result : System.Address) is

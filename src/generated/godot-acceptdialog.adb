@@ -2,6 +2,7 @@
 --  Regenerate with: make generate
 
 with Godot.Button;
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Label;
 with Godot.LineEdit;
@@ -32,7 +33,7 @@ package body Godot.AcceptDialog is
 
    function Create return AcceptDialog'Class is
    begin
-      return AcceptDialog'Class (Runtime.Construct_Object ("AcceptDialog", AcceptDialog'Tag, Counted => False));
+      return AcceptDialog'Class (Runtime.Construct_Object ("AcceptDialog", AcceptDialog'Tag));
    end Create;
 
    Get_Ok_Button_Bind : Runtime.Method_Cache;
@@ -40,10 +41,9 @@ package body Godot.AcceptDialog is
    function Get_Ok_Button (Self : Godot.AcceptDialog.AcceptDialog) return Godot.Button.Button'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Ok_Button_Bind, "AcceptDialog", "get_ok_button", 1856205918, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Button.Button'Class (Runtime.Wrap (Result, Godot.Button.Button'Tag, Counted => False,
-         Owned => True));
+      Runtime.Call (Get_Ok_Button_Bind, "AcceptDialog", "get_ok_button", 1856205918,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Button.Button'Class (Runtime.Wrap (Result, Godot.Button.Button'Tag, Owned => False));
    end Get_Ok_Button;
 
    Get_Label_Bind : Runtime.Method_Cache;
@@ -51,9 +51,9 @@ package body Godot.AcceptDialog is
    function Get_Label (Self : Godot.AcceptDialog.AcceptDialog) return Godot.Label.Label'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Label_Bind, "AcceptDialog", "get_label", 566733104, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
-      return Godot.Label.Label'Class (Runtime.Wrap (Result, Godot.Label.Label'Tag, Counted => False, Owned => True));
+      Runtime.Call (Get_Label_Bind, "AcceptDialog", "get_label", 566733104, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Label.Label'Class (Runtime.Wrap (Result, Godot.Label.Label'Tag, Owned => False));
    end Get_Label;
 
    Set_Hide_On_Ok_Bind : Runtime.Method_Cache;
@@ -61,8 +61,8 @@ package body Godot.AcceptDialog is
    procedure Set_Hide_On_Ok (Self : Godot.AcceptDialog.AcceptDialog; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Hide_On_Ok_Bind, "AcceptDialog", "set_hide_on_ok", 2586408642, Godot.Handle (Self),
-         [Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Hide_On_Ok_Bind, "AcceptDialog", "set_hide_on_ok", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Hide_On_Ok;
 
    Get_Hide_On_Ok_Bind : Runtime.Method_Cache;
@@ -70,8 +70,8 @@ package body Godot.AcceptDialog is
    function Get_Hide_On_Ok (Self : Godot.AcceptDialog.AcceptDialog) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Hide_On_Ok_Bind, "AcceptDialog", "get_hide_on_ok", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Hide_On_Ok_Bind, "AcceptDialog", "get_hide_on_ok", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Hide_On_Ok;
 
@@ -80,8 +80,8 @@ package body Godot.AcceptDialog is
    procedure Set_Close_On_Escape (Self : Godot.AcceptDialog.AcceptDialog; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Close_On_Escape_Bind, "AcceptDialog", "set_close_on_escape", 2586408642, Godot.Handle (Self),
-         [Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Close_On_Escape_Bind, "AcceptDialog", "set_close_on_escape", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Close_On_Escape;
 
    Get_Close_On_Escape_Bind : Runtime.Method_Cache;
@@ -89,8 +89,8 @@ package body Godot.AcceptDialog is
    function Get_Close_On_Escape (Self : Godot.AcceptDialog.AcceptDialog) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Close_On_Escape_Bind, "AcceptDialog", "get_close_on_escape", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Close_On_Escape_Bind, "AcceptDialog", "get_close_on_escape", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Close_On_Escape;
 
@@ -100,14 +100,13 @@ package body Godot.AcceptDialog is
      (Self   : Godot.AcceptDialog.AcceptDialog;
       Text   : Godot.GString;
       Right  : Boolean := False;
-      Action : Godot.GString := +"") return Godot.Button.Button'Class is
+      Action : Godot.GString := "") return Godot.Button.Button'Class is
       Right_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Right);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Add_Button_Bind, "AcceptDialog", "add_button", 3328440682, Godot.Handle (Self),
+      Runtime.Call (Add_Button_Bind, "AcceptDialog", "add_button", 3328440682, Runtime.Not_Null (Godot.Handle (Self)),
          [Text.Value.Native'Address, Right_Argument'Address, Action.Value.Native'Address], Result'Address);
-      return Godot.Button.Button'Class (Runtime.Wrap (Result, Godot.Button.Button'Tag, Counted => False,
-         Owned => True));
+      return Godot.Button.Button'Class (Runtime.Wrap (Result, Godot.Button.Button'Tag, Owned => False));
    end Add_Button;
 
    Add_Cancel_Button_Bind : Runtime.Method_Cache;
@@ -117,10 +116,9 @@ package body Godot.AcceptDialog is
       Name : Godot.GString) return Godot.Button.Button'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Add_Cancel_Button_Bind, "AcceptDialog", "add_cancel_button", 242045556, Godot.Handle (Self),
-         [Name.Value.Native'Address], Result'Address);
-      return Godot.Button.Button'Class (Runtime.Wrap (Result, Godot.Button.Button'Tag, Counted => False,
-         Owned => True));
+      Runtime.Call (Add_Cancel_Button_Bind, "AcceptDialog", "add_cancel_button", 242045556,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], Result'Address);
+      return Godot.Button.Button'Class (Runtime.Wrap (Result, Godot.Button.Button'Tag, Owned => False));
    end Add_Cancel_Button;
 
    Remove_Button_Bind : Runtime.Method_Cache;
@@ -128,8 +126,8 @@ package body Godot.AcceptDialog is
    procedure Remove_Button (Self : Godot.AcceptDialog.AcceptDialog; Button_Value : Godot.Button.Button'Class) is
       Button_Value_Argument : aliased constant System.Address := Godot.Handle (Button_Value);
    begin
-      Runtime.Call (Remove_Button_Bind, "AcceptDialog", "remove_button", 2068354942, Godot.Handle (Self),
-         [Button_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Remove_Button_Bind, "AcceptDialog", "remove_button", 2068354942,
+         Runtime.Not_Null (Godot.Handle (Self)), [Button_Value_Argument'Address], System.Null_Address);
    end Remove_Button;
 
    Register_Text_Enter_Bind : Runtime.Method_Cache;
@@ -137,15 +135,15 @@ package body Godot.AcceptDialog is
    procedure Register_Text_Enter (Self : Godot.AcceptDialog.AcceptDialog; Line_Edit : Godot.LineEdit.LineEdit'Class) is
       Line_Edit_Argument : aliased constant System.Address := Godot.Handle (Line_Edit);
    begin
-      Runtime.Call (Register_Text_Enter_Bind, "AcceptDialog", "register_text_enter", 3714008017, Godot.Handle (Self),
-         [Line_Edit_Argument'Address], System.Null_Address);
+      Runtime.Call (Register_Text_Enter_Bind, "AcceptDialog", "register_text_enter", 3714008017,
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Edit_Argument'Address], System.Null_Address);
    end Register_Text_Enter;
 
    Set_Text_Bind : Runtime.Method_Cache;
 
    procedure Set_Text (Self : Godot.AcceptDialog.AcceptDialog; Text : Godot.GString) is
    begin
-      Runtime.Call (Set_Text_Bind, "AcceptDialog", "set_text", 83702148, Godot.Handle (Self),
+      Runtime.Call (Set_Text_Bind, "AcceptDialog", "set_text", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
          [Text.Value.Native'Address], System.Null_Address);
    end Set_Text;
 
@@ -154,8 +152,8 @@ package body Godot.AcceptDialog is
    function Get_Text (Self : Godot.AcceptDialog.AcceptDialog) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Text_Bind, "AcceptDialog", "get_text", 201670096, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Text_Bind, "AcceptDialog", "get_text", 201670096, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Text;
 
@@ -164,8 +162,8 @@ package body Godot.AcceptDialog is
    procedure Set_Autowrap (Self : Godot.AcceptDialog.AcceptDialog; Autowrap : Boolean) is
       Autowrap_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Autowrap);
    begin
-      Runtime.Call (Set_Autowrap_Bind, "AcceptDialog", "set_autowrap", 2586408642, Godot.Handle (Self),
-         [Autowrap_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Autowrap_Bind, "AcceptDialog", "set_autowrap", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Autowrap_Argument'Address], System.Null_Address);
    end Set_Autowrap;
 
    Has_Autowrap_Bind : Runtime.Method_Cache;
@@ -173,8 +171,8 @@ package body Godot.AcceptDialog is
    function Has_Autowrap (Self : Godot.AcceptDialog.AcceptDialog) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Autowrap_Bind, "AcceptDialog", "has_autowrap", 2240911060, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Has_Autowrap_Bind, "AcceptDialog", "has_autowrap", 2240911060,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Has_Autowrap;
 
@@ -182,8 +180,8 @@ package body Godot.AcceptDialog is
 
    procedure Set_Ok_Button_Text (Self : Godot.AcceptDialog.AcceptDialog; Text : Godot.GString) is
    begin
-      Runtime.Call (Set_Ok_Button_Text_Bind, "AcceptDialog", "set_ok_button_text", 83702148, Godot.Handle (Self),
-         [Text.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Ok_Button_Text_Bind, "AcceptDialog", "set_ok_button_text", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Text.Value.Native'Address], System.Null_Address);
    end Set_Ok_Button_Text;
 
    Get_Ok_Button_Text_Bind : Runtime.Method_Cache;
@@ -191,8 +189,8 @@ package body Godot.AcceptDialog is
    function Get_Ok_Button_Text (Self : Godot.AcceptDialog.AcceptDialog) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Ok_Button_Text_Bind, "AcceptDialog", "get_ok_button_text", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Ok_Button_Text_Bind, "AcceptDialog", "get_ok_button_text", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Ok_Button_Text;
 
@@ -209,6 +207,15 @@ package body Godot.AcceptDialog is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -355,8 +362,167 @@ package body Godot.AcceptDialog is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -365,7 +531,7 @@ package body Godot.AcceptDialog is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("AcceptDialog", Godot.AcceptDialog.AcceptDialog'Tag, Make'Access);
+      Runtime.Register_Class ("AcceptDialog", Godot.AcceptDialog.AcceptDialog'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

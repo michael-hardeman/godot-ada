@@ -26,7 +26,7 @@ package body Godot.Virtuals.SubViewportContainer is
       declare
          Stored : Interfaces.Unsigned_8 with Import, Address => Result;
          Value  : constant Boolean := Callback (Self, Godot.InputEvent.InputEvent'Class (Runtime.Wrap (Event_Value,
-           Godot.InputEvent.InputEvent'Tag, Counted => True, Owned => False)));
+           Godot.InputEvent.InputEvent'Tag, Owned => False)));
       begin
          Stored := Boolean'Pos (Value);
       end;

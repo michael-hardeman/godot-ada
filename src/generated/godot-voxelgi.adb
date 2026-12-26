@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.CameraAttributes;
 with Godot.InputEvent;
 with Godot.Runtime;
@@ -31,7 +32,7 @@ package body Godot.VoxelGI is
 
    function Create return VoxelGI'Class is
    begin
-      return VoxelGI'Class (Runtime.Construct_Object ("VoxelGI", VoxelGI'Tag, Counted => False));
+      return VoxelGI'Class (Runtime.Construct_Object ("VoxelGI", VoxelGI'Tag));
    end Create;
 
    Set_Probe_Data_Bind : Runtime.Method_Cache;
@@ -39,8 +40,8 @@ package body Godot.VoxelGI is
    procedure Set_Probe_Data (Self : Godot.VoxelGI.VoxelGI; Data : Godot.VoxelGIData.VoxelGIData'Class) is
       Data_Argument : aliased constant System.Address := Godot.Handle (Data);
    begin
-      Runtime.Call (Set_Probe_Data_Bind, "VoxelGI", "set_probe_data", 1637849675, Godot.Handle (Self),
-         [Data_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Probe_Data_Bind, "VoxelGI", "set_probe_data", 1637849675,
+         Runtime.Not_Null (Godot.Handle (Self)), [Data_Argument'Address], System.Null_Address);
    end Set_Probe_Data;
 
    Get_Probe_Data_Bind : Runtime.Method_Cache;
@@ -48,10 +49,10 @@ package body Godot.VoxelGI is
    function Get_Probe_Data (Self : Godot.VoxelGI.VoxelGI) return Godot.VoxelGIData.VoxelGIData'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Probe_Data_Bind, "VoxelGI", "get_probe_data", 1730645405, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Probe_Data_Bind, "VoxelGI", "get_probe_data", 1730645405,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.VoxelGIData.VoxelGIData'Class (Runtime.Wrap (Result, Godot.VoxelGIData.VoxelGIData'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end Get_Probe_Data;
 
    Set_Subdiv_Bind : Runtime.Method_Cache;
@@ -59,7 +60,7 @@ package body Godot.VoxelGI is
    procedure Set_Subdiv (Self : Godot.VoxelGI.VoxelGI; Subdiv_Value : Godot.VoxelGI.Subdiv) is
       Subdiv_Value_Argument : aliased constant Interfaces.Integer_64 := Godot.VoxelGI.Subdiv'Enum_Rep (Subdiv_Value);
    begin
-      Runtime.Call (Set_Subdiv_Bind, "VoxelGI", "set_subdiv", 2240898472, Godot.Handle (Self),
+      Runtime.Call (Set_Subdiv_Bind, "VoxelGI", "set_subdiv", 2240898472, Runtime.Not_Null (Godot.Handle (Self)),
          [Subdiv_Value_Argument'Address], System.Null_Address);
    end Set_Subdiv;
 
@@ -68,8 +69,8 @@ package body Godot.VoxelGI is
    function Get_Subdiv (Self : Godot.VoxelGI.VoxelGI) return Godot.VoxelGI.Subdiv is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Subdiv_Bind, "VoxelGI", "get_subdiv", 4261647950, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Subdiv_Bind, "VoxelGI", "get_subdiv", 4261647950, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.VoxelGI.Subdiv'Enum_Val (Result);
    end Get_Subdiv;
 
@@ -78,8 +79,8 @@ package body Godot.VoxelGI is
    procedure Set_Size (Self : Godot.VoxelGI.VoxelGI; Size : Godot.Vector3) is
       Size_Argument : aliased constant Godot.Vector3 := Size;
    begin
-      Runtime.Call (Set_Size_Bind, "VoxelGI", "set_size", 3460891852, Godot.Handle (Self), [Size_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Size_Bind, "VoxelGI", "set_size", 3460891852, Runtime.Not_Null (Godot.Handle (Self)),
+         [Size_Argument'Address], System.Null_Address);
    end Set_Size;
 
    Get_Size_Bind : Runtime.Method_Cache;
@@ -87,8 +88,8 @@ package body Godot.VoxelGI is
    function Get_Size (Self : Godot.VoxelGI.VoxelGI) return Godot.Vector3 is
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Size_Bind, "VoxelGI", "get_size", 3360562783, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Size_Bind, "VoxelGI", "get_size", 3360562783, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Size;
 
@@ -99,8 +100,8 @@ package body Godot.VoxelGI is
       Camera_Attributes : Godot.CameraAttributes.CameraAttributes'Class) is
       Camera_Attributes_Argument : aliased constant System.Address := Godot.Handle (Camera_Attributes);
    begin
-      Runtime.Call (Set_Camera_Attributes_Bind, "VoxelGI", "set_camera_attributes", 2817810567, Godot.Handle (Self),
-         [Camera_Attributes_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Camera_Attributes_Bind, "VoxelGI", "set_camera_attributes", 2817810567,
+         Runtime.Not_Null (Godot.Handle (Self)), [Camera_Attributes_Argument'Address], System.Null_Address);
    end Set_Camera_Attributes;
 
    Get_Camera_Attributes_Bind : Runtime.Method_Cache;
@@ -108,10 +109,10 @@ package body Godot.VoxelGI is
    function Get_Camera_Attributes (Self : Godot.VoxelGI.VoxelGI) return Godot.CameraAttributes.CameraAttributes'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Camera_Attributes_Bind, "VoxelGI", "get_camera_attributes", 3921283215, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Camera_Attributes_Bind, "VoxelGI", "get_camera_attributes", 3921283215,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.CameraAttributes.CameraAttributes'Class (Runtime.Wrap (Result,
-         Godot.CameraAttributes.CameraAttributes'Tag, Counted => True, Owned => True));
+         Godot.CameraAttributes.CameraAttributes'Tag, Owned => True));
    end Get_Camera_Attributes;
 
    Bake_Bind : Runtime.Method_Cache;
@@ -123,16 +124,24 @@ package body Godot.VoxelGI is
       From_Node_Argument : aliased constant System.Address := Godot.Handle (From_Node);
       Create_Visual_Debug_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Create_Visual_Debug);
    begin
-      Runtime.Call (Bake_Bind, "VoxelGI", "bake", 2781551026, Godot.Handle (Self), [From_Node_Argument'Address,
-         Create_Visual_Debug_Argument'Address], System.Null_Address);
+      Runtime.Call (Bake_Bind, "VoxelGI", "bake", 2781551026, Runtime.Not_Null (Godot.Handle (Self)),
+         [From_Node_Argument'Address, Create_Visual_Debug_Argument'Address], System.Null_Address);
+   end Bake;
+
+   procedure Bake (Self : Godot.VoxelGI.VoxelGI; Create_Visual_Debug : Boolean := False) is
+      From_Node_Argument : aliased constant System.Address := System.Null_Address;
+      Create_Visual_Debug_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Create_Visual_Debug);
+   begin
+      Runtime.Call (Bake_Bind, "VoxelGI", "bake", 2781551026, Runtime.Not_Null (Godot.Handle (Self)),
+         [From_Node_Argument'Address, Create_Visual_Debug_Argument'Address], System.Null_Address);
    end Bake;
 
    Debug_Bake_Bind : Runtime.Method_Cache;
 
    procedure Debug_Bake (Self : Godot.VoxelGI.VoxelGI) is
    begin
-      Runtime.Call (Debug_Bake_Bind, "VoxelGI", "debug_bake", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Debug_Bake_Bind, "VoxelGI", "debug_bake", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Debug_Bake;
 
    package body Extension is
@@ -148,6 +157,15 @@ package body Godot.VoxelGI is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -293,8 +311,167 @@ package body Godot.VoxelGI is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -303,7 +480,7 @@ package body Godot.VoxelGI is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("VoxelGI", Godot.VoxelGI.VoxelGI'Tag, Make'Access);
+      Runtime.Register_Class ("VoxelGI", Godot.VoxelGI.VoxelGI'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

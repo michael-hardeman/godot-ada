@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with Godot.Virtuals;
 with Interfaces;
@@ -28,7 +29,7 @@ package body Godot.StyleBoxFlat is
 
    function Create return StyleBoxFlat'Class is
    begin
-      return StyleBoxFlat'Class (Runtime.Construct_Object ("StyleBoxFlat", StyleBoxFlat'Tag, Counted => True));
+      return StyleBoxFlat'Class (Runtime.Construct_Object ("StyleBoxFlat", StyleBoxFlat'Tag));
    end Create;
 
    Set_Bg_Color_Bind : Runtime.Method_Cache;
@@ -36,8 +37,8 @@ package body Godot.StyleBoxFlat is
    procedure Set_Bg_Color (Self : Godot.StyleBoxFlat.StyleBoxFlat; Color_Value : Godot.Color) is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
-      Runtime.Call (Set_Bg_Color_Bind, "StyleBoxFlat", "set_bg_color", 2920490490, Godot.Handle (Self),
-         [Color_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Bg_Color_Bind, "StyleBoxFlat", "set_bg_color", 2920490490,
+         Runtime.Not_Null (Godot.Handle (Self)), [Color_Value_Argument'Address], System.Null_Address);
    end Set_Bg_Color;
 
    Get_Bg_Color_Bind : Runtime.Method_Cache;
@@ -45,8 +46,8 @@ package body Godot.StyleBoxFlat is
    function Get_Bg_Color (Self : Godot.StyleBoxFlat.StyleBoxFlat) return Godot.Color is
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Bg_Color_Bind, "StyleBoxFlat", "get_bg_color", 3444240500, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Bg_Color_Bind, "StyleBoxFlat", "get_bg_color", 3444240500,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Bg_Color;
 
@@ -55,8 +56,8 @@ package body Godot.StyleBoxFlat is
    procedure Set_Border_Color (Self : Godot.StyleBoxFlat.StyleBoxFlat; Color_Value : Godot.Color) is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
-      Runtime.Call (Set_Border_Color_Bind, "StyleBoxFlat", "set_border_color", 2920490490, Godot.Handle (Self),
-         [Color_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Border_Color_Bind, "StyleBoxFlat", "set_border_color", 2920490490,
+         Runtime.Not_Null (Godot.Handle (Self)), [Color_Value_Argument'Address], System.Null_Address);
    end Set_Border_Color;
 
    Get_Border_Color_Bind : Runtime.Method_Cache;
@@ -64,8 +65,8 @@ package body Godot.StyleBoxFlat is
    function Get_Border_Color (Self : Godot.StyleBoxFlat.StyleBoxFlat) return Godot.Color is
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Border_Color_Bind, "StyleBoxFlat", "get_border_color", 3444240500, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Border_Color_Bind, "StyleBoxFlat", "get_border_color", 3444240500,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Border_Color;
 
@@ -75,7 +76,7 @@ package body Godot.StyleBoxFlat is
       Width_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Width);
    begin
       Runtime.Call (Set_Border_Width_All_Bind, "StyleBoxFlat", "set_border_width_all", 1286410249,
-         Godot.Handle (Self), [Width_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Width_Argument'Address], System.Null_Address);
    end Set_Border_Width_All;
 
    Get_Border_Width_Min_Bind : Runtime.Method_Cache;
@@ -84,7 +85,7 @@ package body Godot.StyleBoxFlat is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Border_Width_Min_Bind, "StyleBoxFlat", "get_border_width_min", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Border_Width_Min;
 
@@ -97,8 +98,9 @@ package body Godot.StyleBoxFlat is
       Margin_Argument : aliased constant Interfaces.Integer_64 := Godot.Global_Scope.Side'Enum_Rep (Margin);
       Width_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Width);
    begin
-      Runtime.Call (Set_Border_Width_Bind, "StyleBoxFlat", "set_border_width", 437707142, Godot.Handle (Self),
-         [Margin_Argument'Address, Width_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Border_Width_Bind, "StyleBoxFlat", "set_border_width", 437707142,
+         Runtime.Not_Null (Godot.Handle (Self)), [Margin_Argument'Address, Width_Argument'Address],
+         System.Null_Address);
    end Set_Border_Width;
 
    Get_Border_Width_Bind : Runtime.Method_Cache;
@@ -109,8 +111,8 @@ package body Godot.StyleBoxFlat is
       Margin_Argument : aliased constant Interfaces.Integer_64 := Godot.Global_Scope.Side'Enum_Rep (Margin);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Border_Width_Bind, "StyleBoxFlat", "get_border_width", 1983885014, Godot.Handle (Self),
-         [Margin_Argument'Address], Result'Address);
+      Runtime.Call (Get_Border_Width_Bind, "StyleBoxFlat", "get_border_width", 1983885014,
+         Runtime.Not_Null (Godot.Handle (Self)), [Margin_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Border_Width;
 
@@ -119,8 +121,8 @@ package body Godot.StyleBoxFlat is
    procedure Set_Border_Blend (Self : Godot.StyleBoxFlat.StyleBoxFlat; Blend : Boolean) is
       Blend_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Blend);
    begin
-      Runtime.Call (Set_Border_Blend_Bind, "StyleBoxFlat", "set_border_blend", 2586408642, Godot.Handle (Self),
-         [Blend_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Border_Blend_Bind, "StyleBoxFlat", "set_border_blend", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Blend_Argument'Address], System.Null_Address);
    end Set_Border_Blend;
 
    Get_Border_Blend_Bind : Runtime.Method_Cache;
@@ -128,8 +130,8 @@ package body Godot.StyleBoxFlat is
    function Get_Border_Blend (Self : Godot.StyleBoxFlat.StyleBoxFlat) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Border_Blend_Bind, "StyleBoxFlat", "get_border_blend", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Border_Blend_Bind, "StyleBoxFlat", "get_border_blend", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Border_Blend;
 
@@ -139,7 +141,7 @@ package body Godot.StyleBoxFlat is
       Radius_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Radius);
    begin
       Runtime.Call (Set_Corner_Radius_All_Bind, "StyleBoxFlat", "set_corner_radius_all", 1286410249,
-         Godot.Handle (Self), [Radius_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Radius_Argument'Address], System.Null_Address);
    end Set_Corner_Radius_All;
 
    Set_Corner_Radius_Bind : Runtime.Method_Cache;
@@ -152,8 +154,9 @@ package body Godot.StyleBoxFlat is
         Godot.Global_Scope.Corner'Enum_Rep (Corner_Value);
       Radius_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Radius);
    begin
-      Runtime.Call (Set_Corner_Radius_Bind, "StyleBoxFlat", "set_corner_radius", 2696158768, Godot.Handle (Self),
-         [Corner_Value_Argument'Address, Radius_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Corner_Radius_Bind, "StyleBoxFlat", "set_corner_radius", 2696158768,
+         Runtime.Not_Null (Godot.Handle (Self)), [Corner_Value_Argument'Address, Radius_Argument'Address],
+         System.Null_Address);
    end Set_Corner_Radius;
 
    Get_Corner_Radius_Bind : Runtime.Method_Cache;
@@ -165,8 +168,8 @@ package body Godot.StyleBoxFlat is
         Godot.Global_Scope.Corner'Enum_Rep (Corner_Value);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Corner_Radius_Bind, "StyleBoxFlat", "get_corner_radius", 3982397690, Godot.Handle (Self),
-         [Corner_Value_Argument'Address], Result'Address);
+      Runtime.Call (Get_Corner_Radius_Bind, "StyleBoxFlat", "get_corner_radius", 3982397690,
+         Runtime.Not_Null (Godot.Handle (Self)), [Corner_Value_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Corner_Radius;
 
@@ -179,8 +182,8 @@ package body Godot.StyleBoxFlat is
       Margin_Argument : aliased constant Interfaces.Integer_64 := Godot.Global_Scope.Side'Enum_Rep (Margin);
       Size_Argument : aliased constant Long_Float := Long_Float (Size);
    begin
-      Runtime.Call (Set_Expand_Margin_Bind, "StyleBoxFlat", "set_expand_margin", 4290182280, Godot.Handle (Self),
-         [Margin_Argument'Address, Size_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Expand_Margin_Bind, "StyleBoxFlat", "set_expand_margin", 4290182280,
+         Runtime.Not_Null (Godot.Handle (Self)), [Margin_Argument'Address, Size_Argument'Address], System.Null_Address);
    end Set_Expand_Margin;
 
    Set_Expand_Margin_All_Bind : Runtime.Method_Cache;
@@ -189,7 +192,7 @@ package body Godot.StyleBoxFlat is
       Size_Argument : aliased constant Long_Float := Long_Float (Size);
    begin
       Runtime.Call (Set_Expand_Margin_All_Bind, "StyleBoxFlat", "set_expand_margin_all", 373806689,
-         Godot.Handle (Self), [Size_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Size_Argument'Address], System.Null_Address);
    end Set_Expand_Margin_All;
 
    Get_Expand_Margin_Bind : Runtime.Method_Cache;
@@ -198,8 +201,8 @@ package body Godot.StyleBoxFlat is
       Margin_Argument : aliased constant Interfaces.Integer_64 := Godot.Global_Scope.Side'Enum_Rep (Margin);
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Expand_Margin_Bind, "StyleBoxFlat", "get_expand_margin", 2869120046, Godot.Handle (Self),
-         [Margin_Argument'Address], Result'Address);
+      Runtime.Call (Get_Expand_Margin_Bind, "StyleBoxFlat", "get_expand_margin", 2869120046,
+         Runtime.Not_Null (Godot.Handle (Self)), [Margin_Argument'Address], Result'Address);
       return Float (Result);
    end Get_Expand_Margin;
 
@@ -208,8 +211,8 @@ package body Godot.StyleBoxFlat is
    procedure Set_Draw_Center (Self : Godot.StyleBoxFlat.StyleBoxFlat; Draw_Center : Boolean) is
       Draw_Center_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Draw_Center);
    begin
-      Runtime.Call (Set_Draw_Center_Bind, "StyleBoxFlat", "set_draw_center", 2586408642, Godot.Handle (Self),
-         [Draw_Center_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Draw_Center_Bind, "StyleBoxFlat", "set_draw_center", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Draw_Center_Argument'Address], System.Null_Address);
    end Set_Draw_Center;
 
    Is_Draw_Center_Enabled_Bind : Runtime.Method_Cache;
@@ -218,7 +221,7 @@ package body Godot.StyleBoxFlat is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Draw_Center_Enabled_Bind, "StyleBoxFlat", "is_draw_center_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Draw_Center_Enabled;
 
@@ -227,7 +230,7 @@ package body Godot.StyleBoxFlat is
    procedure Set_Skew (Self : Godot.StyleBoxFlat.StyleBoxFlat; Skew : Godot.Vector2) is
       Skew_Argument : aliased constant Godot.Vector2 := Skew;
    begin
-      Runtime.Call (Set_Skew_Bind, "StyleBoxFlat", "set_skew", 743155724, Godot.Handle (Self),
+      Runtime.Call (Set_Skew_Bind, "StyleBoxFlat", "set_skew", 743155724, Runtime.Not_Null (Godot.Handle (Self)),
          [Skew_Argument'Address], System.Null_Address);
    end Set_Skew;
 
@@ -236,8 +239,8 @@ package body Godot.StyleBoxFlat is
    function Get_Skew (Self : Godot.StyleBoxFlat.StyleBoxFlat) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Skew_Bind, "StyleBoxFlat", "get_skew", 3341600327, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Skew_Bind, "StyleBoxFlat", "get_skew", 3341600327, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Skew;
 
@@ -246,8 +249,8 @@ package body Godot.StyleBoxFlat is
    procedure Set_Shadow_Color (Self : Godot.StyleBoxFlat.StyleBoxFlat; Color_Value : Godot.Color) is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
-      Runtime.Call (Set_Shadow_Color_Bind, "StyleBoxFlat", "set_shadow_color", 2920490490, Godot.Handle (Self),
-         [Color_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Shadow_Color_Bind, "StyleBoxFlat", "set_shadow_color", 2920490490,
+         Runtime.Not_Null (Godot.Handle (Self)), [Color_Value_Argument'Address], System.Null_Address);
    end Set_Shadow_Color;
 
    Get_Shadow_Color_Bind : Runtime.Method_Cache;
@@ -255,8 +258,8 @@ package body Godot.StyleBoxFlat is
    function Get_Shadow_Color (Self : Godot.StyleBoxFlat.StyleBoxFlat) return Godot.Color is
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Shadow_Color_Bind, "StyleBoxFlat", "get_shadow_color", 3444240500, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Shadow_Color_Bind, "StyleBoxFlat", "get_shadow_color", 3444240500,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Shadow_Color;
 
@@ -265,8 +268,8 @@ package body Godot.StyleBoxFlat is
    procedure Set_Shadow_Size (Self : Godot.StyleBoxFlat.StyleBoxFlat; Size : Integer) is
       Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Size);
    begin
-      Runtime.Call (Set_Shadow_Size_Bind, "StyleBoxFlat", "set_shadow_size", 1286410249, Godot.Handle (Self),
-         [Size_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Shadow_Size_Bind, "StyleBoxFlat", "set_shadow_size", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Size_Argument'Address], System.Null_Address);
    end Set_Shadow_Size;
 
    Get_Shadow_Size_Bind : Runtime.Method_Cache;
@@ -274,8 +277,8 @@ package body Godot.StyleBoxFlat is
    function Get_Shadow_Size (Self : Godot.StyleBoxFlat.StyleBoxFlat) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Shadow_Size_Bind, "StyleBoxFlat", "get_shadow_size", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Shadow_Size_Bind, "StyleBoxFlat", "get_shadow_size", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Shadow_Size;
 
@@ -284,8 +287,8 @@ package body Godot.StyleBoxFlat is
    procedure Set_Shadow_Offset (Self : Godot.StyleBoxFlat.StyleBoxFlat; Offset : Godot.Vector2) is
       Offset_Argument : aliased constant Godot.Vector2 := Offset;
    begin
-      Runtime.Call (Set_Shadow_Offset_Bind, "StyleBoxFlat", "set_shadow_offset", 743155724, Godot.Handle (Self),
-         [Offset_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Shadow_Offset_Bind, "StyleBoxFlat", "set_shadow_offset", 743155724,
+         Runtime.Not_Null (Godot.Handle (Self)), [Offset_Argument'Address], System.Null_Address);
    end Set_Shadow_Offset;
 
    Get_Shadow_Offset_Bind : Runtime.Method_Cache;
@@ -293,8 +296,8 @@ package body Godot.StyleBoxFlat is
    function Get_Shadow_Offset (Self : Godot.StyleBoxFlat.StyleBoxFlat) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Shadow_Offset_Bind, "StyleBoxFlat", "get_shadow_offset", 3341600327, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Shadow_Offset_Bind, "StyleBoxFlat", "get_shadow_offset", 3341600327,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Shadow_Offset;
 
@@ -303,8 +306,8 @@ package body Godot.StyleBoxFlat is
    procedure Set_Anti_Aliased (Self : Godot.StyleBoxFlat.StyleBoxFlat; Anti_Aliased : Boolean) is
       Anti_Aliased_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Anti_Aliased);
    begin
-      Runtime.Call (Set_Anti_Aliased_Bind, "StyleBoxFlat", "set_anti_aliased", 2586408642, Godot.Handle (Self),
-         [Anti_Aliased_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Anti_Aliased_Bind, "StyleBoxFlat", "set_anti_aliased", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Anti_Aliased_Argument'Address], System.Null_Address);
    end Set_Anti_Aliased;
 
    Is_Anti_Aliased_Bind : Runtime.Method_Cache;
@@ -312,8 +315,8 @@ package body Godot.StyleBoxFlat is
    function Is_Anti_Aliased (Self : Godot.StyleBoxFlat.StyleBoxFlat) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Anti_Aliased_Bind, "StyleBoxFlat", "is_anti_aliased", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Anti_Aliased_Bind, "StyleBoxFlat", "is_anti_aliased", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Anti_Aliased;
 
@@ -322,8 +325,8 @@ package body Godot.StyleBoxFlat is
    procedure Set_Aa_Size (Self : Godot.StyleBoxFlat.StyleBoxFlat; Size : Float) is
       Size_Argument : aliased constant Long_Float := Long_Float (Size);
    begin
-      Runtime.Call (Set_Aa_Size_Bind, "StyleBoxFlat", "set_aa_size", 373806689, Godot.Handle (Self),
-         [Size_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Aa_Size_Bind, "StyleBoxFlat", "set_aa_size", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Size_Argument'Address], System.Null_Address);
    end Set_Aa_Size;
 
    Get_Aa_Size_Bind : Runtime.Method_Cache;
@@ -331,8 +334,8 @@ package body Godot.StyleBoxFlat is
    function Get_Aa_Size (Self : Godot.StyleBoxFlat.StyleBoxFlat) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Aa_Size_Bind, "StyleBoxFlat", "get_aa_size", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Aa_Size_Bind, "StyleBoxFlat", "get_aa_size", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Aa_Size;
 
@@ -341,8 +344,8 @@ package body Godot.StyleBoxFlat is
    procedure Set_Corner_Detail (Self : Godot.StyleBoxFlat.StyleBoxFlat; Detail : Integer) is
       Detail_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Detail);
    begin
-      Runtime.Call (Set_Corner_Detail_Bind, "StyleBoxFlat", "set_corner_detail", 1286410249, Godot.Handle (Self),
-         [Detail_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Corner_Detail_Bind, "StyleBoxFlat", "set_corner_detail", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Detail_Argument'Address], System.Null_Address);
    end Set_Corner_Detail;
 
    Get_Corner_Detail_Bind : Runtime.Method_Cache;
@@ -350,8 +353,8 @@ package body Godot.StyleBoxFlat is
    function Get_Corner_Detail (Self : Godot.StyleBoxFlat.StyleBoxFlat) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Corner_Detail_Bind, "StyleBoxFlat", "get_corner_detail", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Corner_Detail_Bind, "StyleBoxFlat", "get_corner_detail", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Corner_Detail;
 
@@ -368,6 +371,15 @@ package body Godot.StyleBoxFlat is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -465,8 +477,167 @@ package body Godot.StyleBoxFlat is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -475,7 +646,7 @@ package body Godot.StyleBoxFlat is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("StyleBoxFlat", Godot.StyleBoxFlat.StyleBoxFlat'Tag, Make'Access);
+      Runtime.Register_Class ("StyleBoxFlat", Godot.StyleBoxFlat.StyleBoxFlat'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

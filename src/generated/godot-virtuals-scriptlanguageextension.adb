@@ -332,8 +332,8 @@ package body Godot.Virtuals.ScriptLanguageExtension is
       declare
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Godot.Global_Scope.Error := Callback (Self,
-           Godot.Script.Script'Class (Runtime.Wrap (Script_Value_Value, Godot.Script.Script'Tag, Counted => True,
-           Owned => False)), Integer (Line_Value), Integer (Column_Value));
+           Godot.Script.Script'Class (Runtime.Wrap (Script_Value_Value, Godot.Script.Script'Tag, Owned => False)),
+           Integer (Line_Value), Integer (Column_Value));
       begin
          Stored := Godot.Global_Scope.Error'Enum_Rep (Value);
       end;
@@ -379,7 +379,7 @@ package body Godot.Virtuals.ScriptLanguageExtension is
       end if;
       Godot.Store (Result, Callback (Self, Godot.GString_At (Registry.Argument (Arguments, 1)),
         Godot.GString_At (Registry.Argument (Arguments, 2)), Godot.Object.Object'Class (Runtime.Wrap (Owner_Value,
-        Godot.Object.Object'Tag, Counted => False, Owned => False))));
+        Godot.Object.Object'Tag, Owned => False))));
    end Complete_Code;
 
    procedure Lookup_Code (Instance, Arguments, Result : System.Address) is
@@ -392,8 +392,7 @@ package body Godot.Virtuals.ScriptLanguageExtension is
       end if;
       Godot.Store (Result, Callback (Self, Godot.GString_At (Registry.Argument (Arguments, 1)),
         Godot.GString_At (Registry.Argument (Arguments, 2)), Godot.GString_At (Registry.Argument (Arguments, 3)),
-        Godot.Object.Object'Class (Runtime.Wrap (Owner_Value, Godot.Object.Object'Tag, Counted => False,
-        Owned => False))));
+        Godot.Object.Object'Class (Runtime.Wrap (Owner_Value, Godot.Object.Object'Tag, Owned => False))));
    end Lookup_Code;
 
    procedure Auto_Indent_Code (Instance, Arguments, Result : System.Address) is
@@ -635,7 +634,7 @@ package body Godot.Virtuals.ScriptLanguageExtension is
          return;
       end if;
       Callback (Self, Godot.Script.Script'Class (Runtime.Wrap (Script_Value_Value, Godot.Script.Script'Tag,
-        Counted => True, Owned => False)), Soft_Reload_Value /= 0);
+        Owned => False)), Soft_Reload_Value /= 0);
    end Reload_Tool_Script;
 
    procedure Get_Public_Functions (Instance, Arguments, Result : System.Address) is

@@ -1273,7 +1273,7 @@ package body Godot.Global_Scope is
    begin
       Runtime.Call_Utility (Instance_From_Id_Function, "instance_from_id", 1156694636, [Instance_Id_Argument'Address],
          Result'Address);
-      return Runtime.Wrap (Result, Godot.Object.Object'Tag, Counted => False, Owned => True);
+      return Runtime.Wrap (Result, Godot.Object.Object'Tag, Owned => False);
    end Instance_From_Id;
 
    Is_Instance_Id_Valid_Function : Runtime.Utility_Cache;

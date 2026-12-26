@@ -351,8 +351,7 @@ package body Godot.Virtuals.OpenXRExtensionWrapper is
       Callback (Self,
         Godot.OpenXRInteractionProfileMetadata.OpenXRInteractionProfileMetadata'Class (Runtime.Wrap
         (Interaction_Profile_Metadata_Value,
-        Godot.OpenXRInteractionProfileMetadata.OpenXRInteractionProfileMetadata'Tag, Counted => False,
-        Owned => False)));
+        Godot.OpenXRInteractionProfileMetadata.OpenXRInteractionProfileMetadata'Tag, Owned => False)));
    end On_Register_Metadata;
 
    procedure On_Before_Instance_Created (Instance, Arguments, Result : System.Address) is

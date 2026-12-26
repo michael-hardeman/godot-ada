@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Image;
 with Godot.Resource;
 with Godot.Runtime;
@@ -30,7 +31,7 @@ package body Godot.DisplayServer is
    function Singleton return DisplayServer is
    begin
       return DisplayServer (Runtime.Wrap (Runtime.Singleton (Singleton_Object, "DisplayServer"), DisplayServer'Tag,
-        Counted => False, Owned => False));
+        Owned => False));
    end Singleton;
 
    Has_Feature_Bind : Runtime.Method_Cache;
@@ -42,8 +43,8 @@ package body Godot.DisplayServer is
         Godot.DisplayServer.Feature'Enum_Rep (Feature_Value);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Feature_Bind, "DisplayServer", "has_feature", 334065950, Godot.Handle (Self),
-         [Feature_Value_Argument'Address], Result'Address);
+      Runtime.Call (Has_Feature_Bind, "DisplayServer", "has_feature", 334065950,
+         Runtime.Not_Null (Godot.Handle (Self)), [Feature_Value_Argument'Address], Result'Address);
       return Result /= 0;
    end Has_Feature;
 
@@ -52,8 +53,8 @@ package body Godot.DisplayServer is
    function Get_Name (Self : Godot.DisplayServer.DisplayServer) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Name_Bind, "DisplayServer", "get_name", 201670096, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Name_Bind, "DisplayServer", "get_name", 201670096, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Name;
 
@@ -65,8 +66,8 @@ package body Godot.DisplayServer is
       Action_Callback : Godot.Callable) is
    begin
       Runtime.Call (Help_Set_Search_Callbacks_Bind, "DisplayServer", "help_set_search_callbacks", 1687350599,
-         Godot.Handle (Self), [Search_Callback.Value.Native'Address, Action_Callback.Value.Native'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Search_Callback.Value.Native'Address,
+         Action_Callback.Value.Native'Address], System.Null_Address);
    end Help_Set_Search_Callbacks;
 
    Global_Menu_Set_Popup_Callbacks_Bind : Runtime.Method_Cache;
@@ -78,8 +79,8 @@ package body Godot.DisplayServer is
       Close_Callback : Godot.Callable) is
    begin
       Runtime.Call (Global_Menu_Set_Popup_Callbacks_Bind, "DisplayServer", "global_menu_set_popup_callbacks",
-         3893727526, Godot.Handle (Self), [Menu_Root.Value.Native'Address, Open_Callback.Value.Native'Address,
-         Close_Callback.Value.Native'Address], System.Null_Address);
+         3893727526, Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address,
+         Open_Callback.Value.Native'Address, Close_Callback.Value.Native'Address], System.Null_Address);
    end Global_Menu_Set_Popup_Callbacks;
 
    Global_Menu_Add_Submenu_Item_Bind : Runtime.Method_Cache;
@@ -94,7 +95,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Global_Menu_Add_Submenu_Item_Bind, "DisplayServer", "global_menu_add_submenu_item", 2828985934,
-         Godot.Handle (Self), [Menu_Root.Value.Native'Address, Label.Value.Native'Address,
+         Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Label.Value.Native'Address,
          Submenu.Value.Native'Address, Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Global_Menu_Add_Submenu_Item;
@@ -115,7 +116,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Global_Menu_Add_Item_Bind, "DisplayServer", "global_menu_add_item", 3616842746,
-         Godot.Handle (Self), [Menu_Root.Value.Native'Address, Label.Value.Native'Address,
+         Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Label.Value.Native'Address,
          Callback.Value.Native'Address, Key_Callback.Value.Native'Address, Tag.Value.Native'Address,
          Accelerator_Argument'Address, Index_Argument'Address], Result'Address);
       return Integer (Result);
@@ -137,7 +138,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Global_Menu_Add_Check_Item_Bind, "DisplayServer", "global_menu_add_check_item", 3616842746,
-         Godot.Handle (Self), [Menu_Root.Value.Native'Address, Label.Value.Native'Address,
+         Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Label.Value.Native'Address,
          Callback.Value.Native'Address, Key_Callback.Value.Native'Address, Tag.Value.Native'Address,
          Accelerator_Argument'Address, Index_Argument'Address], Result'Address);
       return Integer (Result);
@@ -161,9 +162,9 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Global_Menu_Add_Icon_Item_Bind, "DisplayServer", "global_menu_add_icon_item", 3867083847,
-         Godot.Handle (Self), [Menu_Root.Value.Native'Address, Icon_Argument'Address, Label.Value.Native'Address,
-         Callback.Value.Native'Address, Key_Callback.Value.Native'Address, Tag.Value.Native'Address,
-         Accelerator_Argument'Address, Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Icon_Argument'Address,
+         Label.Value.Native'Address, Callback.Value.Native'Address, Key_Callback.Value.Native'Address,
+         Tag.Value.Native'Address, Accelerator_Argument'Address, Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Global_Menu_Add_Icon_Item;
 
@@ -185,7 +186,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Global_Menu_Add_Icon_Check_Item_Bind, "DisplayServer", "global_menu_add_icon_check_item",
-         3867083847, Godot.Handle (Self), [Menu_Root.Value.Native'Address, Icon_Argument'Address,
+         3867083847, Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Icon_Argument'Address,
          Label.Value.Native'Address, Callback.Value.Native'Address, Key_Callback.Value.Native'Address,
          Tag.Value.Native'Address, Accelerator_Argument'Address, Index_Argument'Address], Result'Address);
       return Integer (Result);
@@ -207,9 +208,9 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Global_Menu_Add_Radio_Check_Item_Bind, "DisplayServer", "global_menu_add_radio_check_item",
-         3616842746, Godot.Handle (Self), [Menu_Root.Value.Native'Address, Label.Value.Native'Address,
-         Callback.Value.Native'Address, Key_Callback.Value.Native'Address, Tag.Value.Native'Address,
-         Accelerator_Argument'Address, Index_Argument'Address], Result'Address);
+         3616842746, Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address,
+         Label.Value.Native'Address, Callback.Value.Native'Address, Key_Callback.Value.Native'Address,
+         Tag.Value.Native'Address, Accelerator_Argument'Address, Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Global_Menu_Add_Radio_Check_Item;
 
@@ -231,10 +232,10 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Global_Menu_Add_Icon_Radio_Check_Item_Bind, "DisplayServer",
-         "global_menu_add_icon_radio_check_item", 3867083847, Godot.Handle (Self), [Menu_Root.Value.Native'Address,
-         Icon_Argument'Address, Label.Value.Native'Address, Callback.Value.Native'Address,
-         Key_Callback.Value.Native'Address, Tag.Value.Native'Address, Accelerator_Argument'Address,
-         Index_Argument'Address], Result'Address);
+         "global_menu_add_icon_radio_check_item", 3867083847, Runtime.Not_Null (Godot.Handle (Self)),
+         [Menu_Root.Value.Native'Address, Icon_Argument'Address, Label.Value.Native'Address,
+         Callback.Value.Native'Address, Key_Callback.Value.Native'Address, Tag.Value.Native'Address,
+         Accelerator_Argument'Address, Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Global_Menu_Add_Icon_Radio_Check_Item;
 
@@ -258,10 +259,10 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Global_Menu_Add_Multistate_Item_Bind, "DisplayServer", "global_menu_add_multistate_item",
-         3297554655, Godot.Handle (Self), [Menu_Root.Value.Native'Address, Label.Value.Native'Address,
-         Max_States_Argument'Address, Default_State_Argument'Address, Callback.Value.Native'Address,
-         Key_Callback.Value.Native'Address, Tag.Value.Native'Address, Accelerator_Argument'Address,
-         Index_Argument'Address], Result'Address);
+         3297554655, Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address,
+         Label.Value.Native'Address, Max_States_Argument'Address, Default_State_Argument'Address,
+         Callback.Value.Native'Address, Key_Callback.Value.Native'Address, Tag.Value.Native'Address,
+         Accelerator_Argument'Address, Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Global_Menu_Add_Multistate_Item;
 
@@ -275,7 +276,8 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Global_Menu_Add_Separator_Bind, "DisplayServer", "global_menu_add_separator", 3214812433,
-         Godot.Handle (Self), [Menu_Root.Value.Native'Address, Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Index_Argument'Address],
+         Result'Address);
       return Integer (Result);
    end Global_Menu_Add_Separator;
 
@@ -288,8 +290,8 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Global_Menu_Get_Item_Index_From_Text_Bind, "DisplayServer",
-         "global_menu_get_item_index_from_text", 2878152881, Godot.Handle (Self), [Menu_Root.Value.Native'Address,
-         Text.Value.Native'Address], Result'Address);
+         "global_menu_get_item_index_from_text", 2878152881, Runtime.Not_Null (Godot.Handle (Self)),
+         [Menu_Root.Value.Native'Address, Text.Value.Native'Address], Result'Address);
       return Integer (Result);
    end Global_Menu_Get_Item_Index_From_Text;
 
@@ -302,7 +304,8 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Global_Menu_Get_Item_Index_From_Tag_Bind, "DisplayServer", "global_menu_get_item_index_from_tag",
-         2941063483, Godot.Handle (Self), [Menu_Root.Value.Native'Address, Tag.Value.Native'Address], Result'Address);
+         2941063483, Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address,
+         Tag.Value.Native'Address], Result'Address);
       return Integer (Result);
    end Global_Menu_Get_Item_Index_From_Tag;
 
@@ -316,7 +319,8 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Global_Menu_Is_Item_Checked_Bind, "DisplayServer", "global_menu_is_item_checked", 3511468594,
-         Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address],
+         Result'Address);
       return Result /= 0;
    end Global_Menu_Is_Item_Checked;
 
@@ -330,7 +334,8 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Global_Menu_Is_Item_Checkable_Bind, "DisplayServer", "global_menu_is_item_checkable", 3511468594,
-         Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address],
+         Result'Address);
       return Result /= 0;
    end Global_Menu_Is_Item_Checkable;
 
@@ -344,7 +349,8 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Global_Menu_Is_Item_Radio_Checkable_Bind, "DisplayServer", "global_menu_is_item_radio_checkable",
-         3511468594, Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address], Result'Address);
+         3511468594, Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address],
+         Result'Address);
       return Result /= 0;
    end Global_Menu_Is_Item_Radio_Checkable;
 
@@ -358,7 +364,8 @@ package body Godot.DisplayServer is
       Result : aliased Godot.Callable;
    begin
       Runtime.Call (Global_Menu_Get_Item_Callback_Bind, "DisplayServer", "global_menu_get_item_callback", 748666903,
-         Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Global_Menu_Get_Item_Callback;
 
@@ -372,7 +379,7 @@ package body Godot.DisplayServer is
       Result : aliased Godot.Callable;
    begin
       Runtime.Call (Global_Menu_Get_Item_Key_Callback_Bind, "DisplayServer", "global_menu_get_item_key_callback",
-         748666903, Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address],
+         748666903, Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address],
          Result.Value.Native'Address);
       return Result;
    end Global_Menu_Get_Item_Key_Callback;
@@ -387,7 +394,8 @@ package body Godot.DisplayServer is
       Result : aliased Godot.Variant;
    begin
       Runtime.Call (Global_Menu_Get_Item_Tag_Bind, "DisplayServer", "global_menu_get_item_tag", 330672633,
-         Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Global_Menu_Get_Item_Tag;
 
@@ -401,7 +409,8 @@ package body Godot.DisplayServer is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Global_Menu_Get_Item_Text_Bind, "DisplayServer", "global_menu_get_item_text", 591067909,
-         Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Global_Menu_Get_Item_Text;
 
@@ -415,7 +424,8 @@ package body Godot.DisplayServer is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Global_Menu_Get_Item_Submenu_Bind, "DisplayServer", "global_menu_get_item_submenu", 591067909,
-         Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Global_Menu_Get_Item_Submenu;
 
@@ -429,7 +439,8 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Global_Menu_Get_Item_Accelerator_Bind, "DisplayServer", "global_menu_get_item_accelerator",
-         936065394, Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address], Result'Address);
+         936065394, Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address],
+         Result'Address);
       return Godot.Global_Scope.Key'Enum_Val (Result);
    end Global_Menu_Get_Item_Accelerator;
 
@@ -443,7 +454,8 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Global_Menu_Is_Item_Disabled_Bind, "DisplayServer", "global_menu_is_item_disabled", 3511468594,
-         Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address],
+         Result'Address);
       return Result /= 0;
    end Global_Menu_Is_Item_Disabled;
 
@@ -457,7 +469,8 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Global_Menu_Is_Item_Hidden_Bind, "DisplayServer", "global_menu_is_item_hidden", 3511468594,
-         Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address],
+         Result'Address);
       return Result /= 0;
    end Global_Menu_Is_Item_Hidden;
 
@@ -471,7 +484,8 @@ package body Godot.DisplayServer is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Global_Menu_Get_Item_Tooltip_Bind, "DisplayServer", "global_menu_get_item_tooltip", 591067909,
-         Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Global_Menu_Get_Item_Tooltip;
 
@@ -485,7 +499,8 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Global_Menu_Get_Item_State_Bind, "DisplayServer", "global_menu_get_item_state", 3422818498,
-         Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address],
+         Result'Address);
       return Integer (Result);
    end Global_Menu_Get_Item_State;
 
@@ -499,7 +514,8 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Global_Menu_Get_Item_Max_States_Bind, "DisplayServer", "global_menu_get_item_max_states",
-         3422818498, Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address], Result'Address);
+         3422818498, Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address],
+         Result'Address);
       return Integer (Result);
    end Global_Menu_Get_Item_Max_States;
 
@@ -513,9 +529,9 @@ package body Godot.DisplayServer is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Global_Menu_Get_Item_Icon_Bind, "DisplayServer", "global_menu_get_item_icon", 3591713183,
-         Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address], Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+         Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address],
+         Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Global_Menu_Get_Item_Icon;
 
    Global_Menu_Get_Item_Indentation_Level_Bind : Runtime.Method_Cache;
@@ -528,8 +544,8 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Global_Menu_Get_Item_Indentation_Level_Bind, "DisplayServer",
-         "global_menu_get_item_indentation_level", 3422818498, Godot.Handle (Self), [Menu_Root.Value.Native'Address,
-         Idx_Argument'Address], Result'Address);
+         "global_menu_get_item_indentation_level", 3422818498, Runtime.Not_Null (Godot.Handle (Self)),
+         [Menu_Root.Value.Native'Address, Idx_Argument'Address], Result'Address);
       return Integer (Result);
    end Global_Menu_Get_Item_Indentation_Level;
 
@@ -544,8 +560,8 @@ package body Godot.DisplayServer is
       Checked_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Checked);
    begin
       Runtime.Call (Global_Menu_Set_Item_Checked_Bind, "DisplayServer", "global_menu_set_item_checked", 4108344793,
-         Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address, Checked_Argument'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address,
+         Checked_Argument'Address], System.Null_Address);
    end Global_Menu_Set_Item_Checked;
 
    Global_Menu_Set_Item_Checkable_Bind : Runtime.Method_Cache;
@@ -559,7 +575,7 @@ package body Godot.DisplayServer is
       Checkable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Checkable);
    begin
       Runtime.Call (Global_Menu_Set_Item_Checkable_Bind, "DisplayServer", "global_menu_set_item_checkable",
-         4108344793, Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address,
+         4108344793, Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address,
          Checkable_Argument'Address], System.Null_Address);
    end Global_Menu_Set_Item_Checkable;
 
@@ -574,8 +590,8 @@ package body Godot.DisplayServer is
       Checkable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Checkable);
    begin
       Runtime.Call (Global_Menu_Set_Item_Radio_Checkable_Bind, "DisplayServer",
-         "global_menu_set_item_radio_checkable", 4108344793, Godot.Handle (Self), [Menu_Root.Value.Native'Address,
-         Idx_Argument'Address, Checkable_Argument'Address], System.Null_Address);
+         "global_menu_set_item_radio_checkable", 4108344793, Runtime.Not_Null (Godot.Handle (Self)),
+         [Menu_Root.Value.Native'Address, Idx_Argument'Address, Checkable_Argument'Address], System.Null_Address);
    end Global_Menu_Set_Item_Radio_Checkable;
 
    Global_Menu_Set_Item_Callback_Bind : Runtime.Method_Cache;
@@ -588,8 +604,8 @@ package body Godot.DisplayServer is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
    begin
       Runtime.Call (Global_Menu_Set_Item_Callback_Bind, "DisplayServer", "global_menu_set_item_callback", 3809915389,
-         Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address, Callback.Value.Native'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address,
+         Callback.Value.Native'Address], System.Null_Address);
    end Global_Menu_Set_Item_Callback;
 
    Global_Menu_Set_Item_Hover_Callbacks_Bind : Runtime.Method_Cache;
@@ -602,8 +618,8 @@ package body Godot.DisplayServer is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
    begin
       Runtime.Call (Global_Menu_Set_Item_Hover_Callbacks_Bind, "DisplayServer",
-         "global_menu_set_item_hover_callbacks", 3809915389, Godot.Handle (Self), [Menu_Root.Value.Native'Address,
-         Idx_Argument'Address, Callback.Value.Native'Address], System.Null_Address);
+         "global_menu_set_item_hover_callbacks", 3809915389, Runtime.Not_Null (Godot.Handle (Self)),
+         [Menu_Root.Value.Native'Address, Idx_Argument'Address, Callback.Value.Native'Address], System.Null_Address);
    end Global_Menu_Set_Item_Hover_Callbacks;
 
    Global_Menu_Set_Item_Key_Callback_Bind : Runtime.Method_Cache;
@@ -616,7 +632,7 @@ package body Godot.DisplayServer is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
    begin
       Runtime.Call (Global_Menu_Set_Item_Key_Callback_Bind, "DisplayServer", "global_menu_set_item_key_callback",
-         3809915389, Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address,
+         3809915389, Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address,
          Key_Callback.Value.Native'Address], System.Null_Address);
    end Global_Menu_Set_Item_Key_Callback;
 
@@ -630,8 +646,8 @@ package body Godot.DisplayServer is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
    begin
       Runtime.Call (Global_Menu_Set_Item_Tag_Bind, "DisplayServer", "global_menu_set_item_tag", 453659863,
-         Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address, Tag.Value.Native'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address,
+         Tag.Value.Native'Address], System.Null_Address);
    end Global_Menu_Set_Item_Tag;
 
    Global_Menu_Set_Item_Text_Bind : Runtime.Method_Cache;
@@ -644,8 +660,8 @@ package body Godot.DisplayServer is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
    begin
       Runtime.Call (Global_Menu_Set_Item_Text_Bind, "DisplayServer", "global_menu_set_item_text", 965966136,
-         Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address, Text.Value.Native'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address,
+         Text.Value.Native'Address], System.Null_Address);
    end Global_Menu_Set_Item_Text;
 
    Global_Menu_Set_Item_Submenu_Bind : Runtime.Method_Cache;
@@ -658,8 +674,8 @@ package body Godot.DisplayServer is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
    begin
       Runtime.Call (Global_Menu_Set_Item_Submenu_Bind, "DisplayServer", "global_menu_set_item_submenu", 965966136,
-         Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address, Submenu.Value.Native'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address,
+         Submenu.Value.Native'Address], System.Null_Address);
    end Global_Menu_Set_Item_Submenu;
 
    Global_Menu_Set_Item_Accelerator_Bind : Runtime.Method_Cache;
@@ -673,7 +689,7 @@ package body Godot.DisplayServer is
       Keycode_Argument : aliased constant Interfaces.Integer_64 := Godot.Global_Scope.Key'Enum_Rep (Keycode);
    begin
       Runtime.Call (Global_Menu_Set_Item_Accelerator_Bind, "DisplayServer", "global_menu_set_item_accelerator",
-         566943293, Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address,
+         566943293, Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address,
          Keycode_Argument'Address], System.Null_Address);
    end Global_Menu_Set_Item_Accelerator;
 
@@ -688,8 +704,8 @@ package body Godot.DisplayServer is
       Disabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Disabled);
    begin
       Runtime.Call (Global_Menu_Set_Item_Disabled_Bind, "DisplayServer", "global_menu_set_item_disabled", 4108344793,
-         Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address, Disabled_Argument'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address,
+         Disabled_Argument'Address], System.Null_Address);
    end Global_Menu_Set_Item_Disabled;
 
    Global_Menu_Set_Item_Hidden_Bind : Runtime.Method_Cache;
@@ -703,8 +719,8 @@ package body Godot.DisplayServer is
       Hidden_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Hidden);
    begin
       Runtime.Call (Global_Menu_Set_Item_Hidden_Bind, "DisplayServer", "global_menu_set_item_hidden", 4108344793,
-         Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address, Hidden_Argument'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address,
+         Hidden_Argument'Address], System.Null_Address);
    end Global_Menu_Set_Item_Hidden;
 
    Global_Menu_Set_Item_Tooltip_Bind : Runtime.Method_Cache;
@@ -717,8 +733,8 @@ package body Godot.DisplayServer is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
    begin
       Runtime.Call (Global_Menu_Set_Item_Tooltip_Bind, "DisplayServer", "global_menu_set_item_tooltip", 965966136,
-         Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address, Tooltip.Value.Native'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address,
+         Tooltip.Value.Native'Address], System.Null_Address);
    end Global_Menu_Set_Item_Tooltip;
 
    Global_Menu_Set_Item_State_Bind : Runtime.Method_Cache;
@@ -732,8 +748,8 @@ package body Godot.DisplayServer is
       State_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (State);
    begin
       Runtime.Call (Global_Menu_Set_Item_State_Bind, "DisplayServer", "global_menu_set_item_state", 3474840532,
-         Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address, State_Argument'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address,
+         State_Argument'Address], System.Null_Address);
    end Global_Menu_Set_Item_State;
 
    Global_Menu_Set_Item_Max_States_Bind : Runtime.Method_Cache;
@@ -747,7 +763,7 @@ package body Godot.DisplayServer is
       Max_States_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Max_States);
    begin
       Runtime.Call (Global_Menu_Set_Item_Max_States_Bind, "DisplayServer", "global_menu_set_item_max_states",
-         3474840532, Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address,
+         3474840532, Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address,
          Max_States_Argument'Address], System.Null_Address);
    end Global_Menu_Set_Item_Max_States;
 
@@ -762,8 +778,8 @@ package body Godot.DisplayServer is
       Icon_Argument : aliased constant System.Address := Godot.Handle (Icon);
    begin
       Runtime.Call (Global_Menu_Set_Item_Icon_Bind, "DisplayServer", "global_menu_set_item_icon", 3201338066,
-         Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address, Icon_Argument'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address,
+         Icon_Argument'Address], System.Null_Address);
    end Global_Menu_Set_Item_Icon;
 
    Global_Menu_Set_Item_Indentation_Level_Bind : Runtime.Method_Cache;
@@ -777,8 +793,8 @@ package body Godot.DisplayServer is
       Level_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Level);
    begin
       Runtime.Call (Global_Menu_Set_Item_Indentation_Level_Bind, "DisplayServer",
-         "global_menu_set_item_indentation_level", 3474840532, Godot.Handle (Self), [Menu_Root.Value.Native'Address,
-         Idx_Argument'Address, Level_Argument'Address], System.Null_Address);
+         "global_menu_set_item_indentation_level", 3474840532, Runtime.Not_Null (Godot.Handle (Self)),
+         [Menu_Root.Value.Native'Address, Idx_Argument'Address, Level_Argument'Address], System.Null_Address);
    end Global_Menu_Set_Item_Indentation_Level;
 
    Global_Menu_Get_Item_Count_Bind : Runtime.Method_Cache;
@@ -789,7 +805,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Global_Menu_Get_Item_Count_Bind, "DisplayServer", "global_menu_get_item_count", 1321353865,
-         Godot.Handle (Self), [Menu_Root.Value.Native'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address], Result'Address);
       return Integer (Result);
    end Global_Menu_Get_Item_Count;
 
@@ -802,15 +818,16 @@ package body Godot.DisplayServer is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
    begin
       Runtime.Call (Global_Menu_Remove_Item_Bind, "DisplayServer", "global_menu_remove_item", 2956805083,
-         Godot.Handle (Self), [Menu_Root.Value.Native'Address, Idx_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address, Idx_Argument'Address],
+         System.Null_Address);
    end Global_Menu_Remove_Item;
 
    Global_Menu_Clear_Bind : Runtime.Method_Cache;
 
    procedure Global_Menu_Clear (Self : Godot.DisplayServer.DisplayServer; Menu_Root : Godot.GString) is
    begin
-      Runtime.Call (Global_Menu_Clear_Bind, "DisplayServer", "global_menu_clear", 83702148, Godot.Handle (Self),
-         [Menu_Root.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Global_Menu_Clear_Bind, "DisplayServer", "global_menu_clear", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Menu_Root.Value.Native'Address], System.Null_Address);
    end Global_Menu_Clear;
 
    Global_Menu_Get_System_Menu_Roots_Bind : Runtime.Method_Cache;
@@ -819,7 +836,7 @@ package body Godot.DisplayServer is
       Result : aliased Godot.Dictionary;
    begin
       Runtime.Call (Global_Menu_Get_System_Menu_Roots_Bind, "DisplayServer", "global_menu_get_system_menu_roots",
-         3102165223, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         3102165223, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Global_Menu_Get_System_Menu_Roots;
 
@@ -828,8 +845,8 @@ package body Godot.DisplayServer is
    function Tts_Is_Speaking (Self : Godot.DisplayServer.DisplayServer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Tts_Is_Speaking_Bind, "DisplayServer", "tts_is_speaking", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Tts_Is_Speaking_Bind, "DisplayServer", "tts_is_speaking", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Tts_Is_Speaking;
 
@@ -838,8 +855,8 @@ package body Godot.DisplayServer is
    function Tts_Is_Paused (Self : Godot.DisplayServer.DisplayServer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Tts_Is_Paused_Bind, "DisplayServer", "tts_is_paused", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Tts_Is_Paused_Bind, "DisplayServer", "tts_is_paused", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Tts_Is_Paused;
 
@@ -848,8 +865,8 @@ package body Godot.DisplayServer is
    function Tts_Get_Voices (Self : Godot.DisplayServer.DisplayServer) return Godot.GArray is
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Tts_Get_Voices_Bind, "DisplayServer", "tts_get_voices", 3995934104, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Tts_Get_Voices_Bind, "DisplayServer", "tts_get_voices", 3995934104,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Tts_Get_Voices;
 
@@ -861,7 +878,7 @@ package body Godot.DisplayServer is
       Result : aliased Godot.PackedStringArray;
    begin
       Runtime.Call (Tts_Get_Voices_For_Language_Bind, "DisplayServer", "tts_get_voices_for_language", 4291131558,
-         Godot.Handle (Self), [Language.Value.Native'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Language.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Tts_Get_Voices_For_Language;
 
@@ -882,7 +899,7 @@ package body Godot.DisplayServer is
       Utterance_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Utterance_Id);
       Interrupt_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Interrupt);
    begin
-      Runtime.Call (Tts_Speak_Bind, "DisplayServer", "tts_speak", 903992738, Godot.Handle (Self),
+      Runtime.Call (Tts_Speak_Bind, "DisplayServer", "tts_speak", 903992738, Runtime.Not_Null (Godot.Handle (Self)),
          [Text.Value.Native'Address, Voice.Value.Native'Address, Volume_Argument'Address, Pitch_Argument'Address,
          Rate_Argument'Address, Utterance_Id_Argument'Address, Interrupt_Argument'Address], System.Null_Address);
    end Tts_Speak;
@@ -891,7 +908,7 @@ package body Godot.DisplayServer is
 
    procedure Tts_Pause (Self : Godot.DisplayServer.DisplayServer) is
    begin
-      Runtime.Call (Tts_Pause_Bind, "DisplayServer", "tts_pause", 3218959716, Godot.Handle (Self),
+      Runtime.Call (Tts_Pause_Bind, "DisplayServer", "tts_pause", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, System.Null_Address);
    end Tts_Pause;
 
@@ -899,16 +916,16 @@ package body Godot.DisplayServer is
 
    procedure Tts_Resume (Self : Godot.DisplayServer.DisplayServer) is
    begin
-      Runtime.Call (Tts_Resume_Bind, "DisplayServer", "tts_resume", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Tts_Resume_Bind, "DisplayServer", "tts_resume", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Tts_Resume;
 
    Tts_Stop_Bind : Runtime.Method_Cache;
 
    procedure Tts_Stop (Self : Godot.DisplayServer.DisplayServer) is
    begin
-      Runtime.Call (Tts_Stop_Bind, "DisplayServer", "tts_stop", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Tts_Stop_Bind, "DisplayServer", "tts_stop", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Tts_Stop;
 
    Tts_Set_Utterance_Callback_Bind : Runtime.Method_Cache;
@@ -920,7 +937,8 @@ package body Godot.DisplayServer is
       Event_Argument : aliased constant Interfaces.Integer_64 := Godot.DisplayServer.TTSUtteranceEvent'Enum_Rep (Event);
    begin
       Runtime.Call (Tts_Set_Utterance_Callback_Bind, "DisplayServer", "tts_set_utterance_callback", 109679083,
-         Godot.Handle (Self), [Event_Argument'Address, Callable_Value.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Event_Argument'Address, Callable_Value.Value.Native'Address],
+         System.Null_Address);
    end Tts_Set_Utterance_Callback;
 
    Is_Dark_Mode_Supported_Bind : Runtime.Method_Cache;
@@ -929,7 +947,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Dark_Mode_Supported_Bind, "DisplayServer", "is_dark_mode_supported", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Dark_Mode_Supported;
 
@@ -938,8 +956,8 @@ package body Godot.DisplayServer is
    function Is_Dark_Mode (Self : Godot.DisplayServer.DisplayServer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Dark_Mode_Bind, "DisplayServer", "is_dark_mode", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Dark_Mode_Bind, "DisplayServer", "is_dark_mode", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Dark_Mode;
 
@@ -948,8 +966,8 @@ package body Godot.DisplayServer is
    function Get_Accent_Color (Self : Godot.DisplayServer.DisplayServer) return Godot.Color is
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Accent_Color_Bind, "DisplayServer", "get_accent_color", 3444240500, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Accent_Color_Bind, "DisplayServer", "get_accent_color", 3444240500,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Accent_Color;
 
@@ -958,8 +976,8 @@ package body Godot.DisplayServer is
    function Get_Base_Color (Self : Godot.DisplayServer.DisplayServer) return Godot.Color is
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Base_Color_Bind, "DisplayServer", "get_base_color", 3444240500, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Base_Color_Bind, "DisplayServer", "get_base_color", 3444240500,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Base_Color;
 
@@ -970,7 +988,8 @@ package body Godot.DisplayServer is
       Callable_Value : Godot.Callable) is
    begin
       Runtime.Call (Set_System_Theme_Change_Callback_Bind, "DisplayServer", "set_system_theme_change_callback",
-         1611583062, Godot.Handle (Self), [Callable_Value.Value.Native'Address], System.Null_Address);
+         1611583062, Runtime.Not_Null (Godot.Handle (Self)), [Callable_Value.Value.Native'Address],
+         System.Null_Address);
    end Set_System_Theme_Change_Callback;
 
    Mouse_Set_Mode_Bind : Runtime.Method_Cache;
@@ -979,8 +998,8 @@ package body Godot.DisplayServer is
       Mouse_Mode_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.DisplayServer.MouseMode'Enum_Rep (Mouse_Mode);
    begin
-      Runtime.Call (Mouse_Set_Mode_Bind, "DisplayServer", "mouse_set_mode", 348288463, Godot.Handle (Self),
-         [Mouse_Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Mouse_Set_Mode_Bind, "DisplayServer", "mouse_set_mode", 348288463,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mouse_Mode_Argument'Address], System.Null_Address);
    end Mouse_Set_Mode;
 
    Mouse_Get_Mode_Bind : Runtime.Method_Cache;
@@ -988,8 +1007,8 @@ package body Godot.DisplayServer is
    function Mouse_Get_Mode (Self : Godot.DisplayServer.DisplayServer) return Godot.DisplayServer.MouseMode is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Mouse_Get_Mode_Bind, "DisplayServer", "mouse_get_mode", 1353961651, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Mouse_Get_Mode_Bind, "DisplayServer", "mouse_get_mode", 1353961651,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.DisplayServer.MouseMode'Enum_Val (Result);
    end Mouse_Get_Mode;
 
@@ -998,8 +1017,8 @@ package body Godot.DisplayServer is
    procedure Warp_Mouse (Self : Godot.DisplayServer.DisplayServer; Position : Godot.Vector2i) is
       Position_Argument : aliased constant Godot.Vector2i := Position;
    begin
-      Runtime.Call (Warp_Mouse_Bind, "DisplayServer", "warp_mouse", 1130785943, Godot.Handle (Self),
-         [Position_Argument'Address], System.Null_Address);
+      Runtime.Call (Warp_Mouse_Bind, "DisplayServer", "warp_mouse", 1130785943,
+         Runtime.Not_Null (Godot.Handle (Self)), [Position_Argument'Address], System.Null_Address);
    end Warp_Mouse;
 
    Mouse_Get_Position_Bind : Runtime.Method_Cache;
@@ -1007,8 +1026,8 @@ package body Godot.DisplayServer is
    function Mouse_Get_Position (Self : Godot.DisplayServer.DisplayServer) return Godot.Vector2i is
       Result : aliased Godot.Vector2i;
    begin
-      Runtime.Call (Mouse_Get_Position_Bind, "DisplayServer", "mouse_get_position", 3690982128, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Mouse_Get_Position_Bind, "DisplayServer", "mouse_get_position", 3690982128,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Mouse_Get_Position;
 
@@ -1019,7 +1038,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Mouse_Get_Button_State_Bind, "DisplayServer", "mouse_get_button_state", 2512161324,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Global_Scope.MouseButtonMask (Runtime.To_Unsigned_64 (Result));
    end Mouse_Get_Button_State;
 
@@ -1027,8 +1046,8 @@ package body Godot.DisplayServer is
 
    procedure Clipboard_Set (Self : Godot.DisplayServer.DisplayServer; Clipboard : Godot.GString) is
    begin
-      Runtime.Call (Clipboard_Set_Bind, "DisplayServer", "clipboard_set", 83702148, Godot.Handle (Self),
-         [Clipboard.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Clipboard_Set_Bind, "DisplayServer", "clipboard_set", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Clipboard.Value.Native'Address], System.Null_Address);
    end Clipboard_Set;
 
    Clipboard_Get_Bind : Runtime.Method_Cache;
@@ -1036,8 +1055,8 @@ package body Godot.DisplayServer is
    function Clipboard_Get (Self : Godot.DisplayServer.DisplayServer) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Clipboard_Get_Bind, "DisplayServer", "clipboard_get", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Clipboard_Get_Bind, "DisplayServer", "clipboard_get", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Clipboard_Get;
 
@@ -1046,9 +1065,9 @@ package body Godot.DisplayServer is
    function Clipboard_Get_Image (Self : Godot.DisplayServer.DisplayServer) return Godot.Image.Image'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Clipboard_Get_Image_Bind, "DisplayServer", "clipboard_get_image", 4190603485, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Image.Image'Class (Runtime.Wrap (Result, Godot.Image.Image'Tag, Counted => True, Owned => True));
+      Runtime.Call (Clipboard_Get_Image_Bind, "DisplayServer", "clipboard_get_image", 4190603485,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Image.Image'Class (Runtime.Wrap (Result, Godot.Image.Image'Tag, Owned => True));
    end Clipboard_Get_Image;
 
    Clipboard_Has_Bind : Runtime.Method_Cache;
@@ -1056,8 +1075,8 @@ package body Godot.DisplayServer is
    function Clipboard_Has (Self : Godot.DisplayServer.DisplayServer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Clipboard_Has_Bind, "DisplayServer", "clipboard_has", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Clipboard_Has_Bind, "DisplayServer", "clipboard_has", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Clipboard_Has;
 
@@ -1066,8 +1085,8 @@ package body Godot.DisplayServer is
    function Clipboard_Has_Image (Self : Godot.DisplayServer.DisplayServer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Clipboard_Has_Image_Bind, "DisplayServer", "clipboard_has_image", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Clipboard_Has_Image_Bind, "DisplayServer", "clipboard_has_image", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Clipboard_Has_Image;
 
@@ -1076,7 +1095,7 @@ package body Godot.DisplayServer is
    procedure Clipboard_Set_Primary (Self : Godot.DisplayServer.DisplayServer; Clipboard_Primary : Godot.GString) is
    begin
       Runtime.Call (Clipboard_Set_Primary_Bind, "DisplayServer", "clipboard_set_primary", 83702148,
-         Godot.Handle (Self), [Clipboard_Primary.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Clipboard_Primary.Value.Native'Address], System.Null_Address);
    end Clipboard_Set_Primary;
 
    Clipboard_Get_Primary_Bind : Runtime.Method_Cache;
@@ -1085,7 +1104,7 @@ package body Godot.DisplayServer is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Clipboard_Get_Primary_Bind, "DisplayServer", "clipboard_get_primary", 201670096,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Clipboard_Get_Primary;
 
@@ -1097,8 +1116,8 @@ package body Godot.DisplayServer is
       Screen_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Screen);
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Display_Cutouts_Bind, "DisplayServer", "get_display_cutouts", 1388654637, Godot.Handle (Self),
-         [Screen_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Display_Cutouts_Bind, "DisplayServer", "get_display_cutouts", 1388654637,
+         Runtime.Not_Null (Godot.Handle (Self)), [Screen_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Display_Cutouts;
 
@@ -1111,7 +1130,7 @@ package body Godot.DisplayServer is
       Result : aliased Godot.Rect2i;
    begin
       Runtime.Call (Get_Display_Safe_Area_Bind, "DisplayServer", "get_display_safe_area", 2439012528,
-         Godot.Handle (Self), [Screen_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Screen_Argument'Address], Result'Address);
       return Result;
    end Get_Display_Safe_Area;
 
@@ -1120,8 +1139,8 @@ package body Godot.DisplayServer is
    function Get_Screen_Count (Self : Godot.DisplayServer.DisplayServer) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Screen_Count_Bind, "DisplayServer", "get_screen_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Screen_Count_Bind, "DisplayServer", "get_screen_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Screen_Count;
 
@@ -1130,8 +1149,8 @@ package body Godot.DisplayServer is
    function Get_Primary_Screen (Self : Godot.DisplayServer.DisplayServer) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Primary_Screen_Bind, "DisplayServer", "get_primary_screen", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Primary_Screen_Bind, "DisplayServer", "get_primary_screen", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Primary_Screen;
 
@@ -1141,7 +1160,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Keyboard_Focus_Screen_Bind, "DisplayServer", "get_keyboard_focus_screen", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Keyboard_Focus_Screen;
 
@@ -1152,7 +1171,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Screen_From_Rect_Bind, "DisplayServer", "get_screen_from_rect", 741354659,
-         Godot.Handle (Self), [Rect_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Rect_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Screen_From_Rect;
 
@@ -1164,8 +1183,8 @@ package body Godot.DisplayServer is
       Screen_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Screen);
       Result : aliased Godot.Vector2i;
    begin
-      Runtime.Call (Screen_Get_Position_Bind, "DisplayServer", "screen_get_position", 1725937825, Godot.Handle (Self),
-         [Screen_Argument'Address], Result'Address);
+      Runtime.Call (Screen_Get_Position_Bind, "DisplayServer", "screen_get_position", 1725937825,
+         Runtime.Not_Null (Godot.Handle (Self)), [Screen_Argument'Address], Result'Address);
       return Result;
    end Screen_Get_Position;
 
@@ -1175,8 +1194,8 @@ package body Godot.DisplayServer is
       Screen_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Screen);
       Result : aliased Godot.Vector2i;
    begin
-      Runtime.Call (Screen_Get_Size_Bind, "DisplayServer", "screen_get_size", 1725937825, Godot.Handle (Self),
-         [Screen_Argument'Address], Result'Address);
+      Runtime.Call (Screen_Get_Size_Bind, "DisplayServer", "screen_get_size", 1725937825,
+         Runtime.Not_Null (Godot.Handle (Self)), [Screen_Argument'Address], Result'Address);
       return Result;
    end Screen_Get_Size;
 
@@ -1189,7 +1208,7 @@ package body Godot.DisplayServer is
       Result : aliased Godot.Rect2i;
    begin
       Runtime.Call (Screen_Get_Usable_Rect_Bind, "DisplayServer", "screen_get_usable_rect", 2439012528,
-         Godot.Handle (Self), [Screen_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Screen_Argument'Address], Result'Address);
       return Result;
    end Screen_Get_Usable_Rect;
 
@@ -1199,8 +1218,8 @@ package body Godot.DisplayServer is
       Screen_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Screen);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Screen_Get_Dpi_Bind, "DisplayServer", "screen_get_dpi", 181039630, Godot.Handle (Self),
-         [Screen_Argument'Address], Result'Address);
+      Runtime.Call (Screen_Get_Dpi_Bind, "DisplayServer", "screen_get_dpi", 181039630,
+         Runtime.Not_Null (Godot.Handle (Self)), [Screen_Argument'Address], Result'Address);
       return Integer (Result);
    end Screen_Get_Dpi;
 
@@ -1210,8 +1229,8 @@ package body Godot.DisplayServer is
       Screen_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Screen);
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Screen_Get_Scale_Bind, "DisplayServer", "screen_get_scale", 909105437, Godot.Handle (Self),
-         [Screen_Argument'Address], Result'Address);
+      Runtime.Call (Screen_Get_Scale_Bind, "DisplayServer", "screen_get_scale", 909105437,
+         Runtime.Not_Null (Godot.Handle (Self)), [Screen_Argument'Address], Result'Address);
       return Float (Result);
    end Screen_Get_Scale;
 
@@ -1221,7 +1240,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Touchscreen_Available_Bind, "DisplayServer", "is_touchscreen_available", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Touchscreen_Available;
 
@@ -1231,7 +1250,7 @@ package body Godot.DisplayServer is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Screen_Get_Max_Scale_Bind, "DisplayServer", "screen_get_max_scale", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Screen_Get_Max_Scale;
 
@@ -1242,7 +1261,7 @@ package body Godot.DisplayServer is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Screen_Get_Refresh_Rate_Bind, "DisplayServer", "screen_get_refresh_rate", 909105437,
-         Godot.Handle (Self), [Screen_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Screen_Argument'Address], Result'Address);
       return Float (Result);
    end Screen_Get_Refresh_Rate;
 
@@ -1252,8 +1271,8 @@ package body Godot.DisplayServer is
       Position_Argument : aliased constant Godot.Vector2i := Position;
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Screen_Get_Pixel_Bind, "DisplayServer", "screen_get_pixel", 1532707496, Godot.Handle (Self),
-         [Position_Argument'Address], Result'Address);
+      Runtime.Call (Screen_Get_Pixel_Bind, "DisplayServer", "screen_get_pixel", 1532707496,
+         Runtime.Not_Null (Godot.Handle (Self)), [Position_Argument'Address], Result'Address);
       return Result;
    end Screen_Get_Pixel;
 
@@ -1265,9 +1284,9 @@ package body Godot.DisplayServer is
       Screen_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Screen);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Screen_Get_Image_Bind, "DisplayServer", "screen_get_image", 3813388802, Godot.Handle (Self),
-         [Screen_Argument'Address], Result'Address);
-      return Godot.Image.Image'Class (Runtime.Wrap (Result, Godot.Image.Image'Tag, Counted => True, Owned => True));
+      Runtime.Call (Screen_Get_Image_Bind, "DisplayServer", "screen_get_image", 3813388802,
+         Runtime.Not_Null (Godot.Handle (Self)), [Screen_Argument'Address], Result'Address);
+      return Godot.Image.Image'Class (Runtime.Wrap (Result, Godot.Image.Image'Tag, Owned => True));
    end Screen_Get_Image;
 
    Screen_Get_Image_Rect_Bind : Runtime.Method_Cache;
@@ -1279,8 +1298,8 @@ package body Godot.DisplayServer is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Screen_Get_Image_Rect_Bind, "DisplayServer", "screen_get_image_rect", 2601441065,
-         Godot.Handle (Self), [Rect_Argument'Address], Result'Address);
-      return Godot.Image.Image'Class (Runtime.Wrap (Result, Godot.Image.Image'Tag, Counted => True, Owned => True));
+         Runtime.Not_Null (Godot.Handle (Self)), [Rect_Argument'Address], Result'Address);
+      return Godot.Image.Image'Class (Runtime.Wrap (Result, Godot.Image.Image'Tag, Owned => True));
    end Screen_Get_Image_Rect;
 
    Screen_Set_Orientation_Bind : Runtime.Method_Cache;
@@ -1294,7 +1313,8 @@ package body Godot.DisplayServer is
       Screen_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Screen);
    begin
       Runtime.Call (Screen_Set_Orientation_Bind, "DisplayServer", "screen_set_orientation", 2211511631,
-         Godot.Handle (Self), [Orientation_Argument'Address, Screen_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Orientation_Argument'Address, Screen_Argument'Address],
+         System.Null_Address);
    end Screen_Set_Orientation;
 
    Screen_Get_Orientation_Bind : Runtime.Method_Cache;
@@ -1306,7 +1326,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Screen_Get_Orientation_Bind, "DisplayServer", "screen_get_orientation", 133818562,
-         Godot.Handle (Self), [Screen_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Screen_Argument'Address], Result'Address);
       return Godot.DisplayServer.ScreenOrientation'Enum_Val (Result);
    end Screen_Get_Orientation;
 
@@ -1315,8 +1335,8 @@ package body Godot.DisplayServer is
    procedure Screen_Set_Keep_On (Self : Godot.DisplayServer.DisplayServer; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Screen_Set_Keep_On_Bind, "DisplayServer", "screen_set_keep_on", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Screen_Set_Keep_On_Bind, "DisplayServer", "screen_set_keep_on", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Screen_Set_Keep_On;
 
    Screen_Is_Kept_On_Bind : Runtime.Method_Cache;
@@ -1324,8 +1344,8 @@ package body Godot.DisplayServer is
    function Screen_Is_Kept_On (Self : Godot.DisplayServer.DisplayServer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Screen_Is_Kept_On_Bind, "DisplayServer", "screen_is_kept_on", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Screen_Is_Kept_On_Bind, "DisplayServer", "screen_is_kept_on", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Screen_Is_Kept_On;
 
@@ -1334,8 +1354,8 @@ package body Godot.DisplayServer is
    function Get_Window_List (Self : Godot.DisplayServer.DisplayServer) return Godot.PackedInt32Array is
       Result : aliased Godot.PackedInt32Array;
    begin
-      Runtime.Call (Get_Window_List_Bind, "DisplayServer", "get_window_list", 1930428628, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Window_List_Bind, "DisplayServer", "get_window_list", 1930428628,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Window_List;
 
@@ -1348,7 +1368,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Window_At_Screen_Position_Bind, "DisplayServer", "get_window_at_screen_position", 2485466453,
-         Godot.Handle (Self), [Position_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Position_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Window_At_Screen_Position;
 
@@ -1364,7 +1384,8 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Window_Get_Native_Handle_Bind, "DisplayServer", "window_get_native_handle", 1096425680,
-         Godot.Handle (Self), [Handle_Type_Argument'Address, Window_Id_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Handle_Type_Argument'Address, Window_Id_Argument'Address],
+         Result'Address);
       return Long_Long_Integer (Result);
    end Window_Get_Native_Handle;
 
@@ -1374,7 +1395,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Window_Get_Active_Popup_Bind, "DisplayServer", "window_get_active_popup", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Window_Get_Active_Popup;
 
@@ -1388,7 +1409,7 @@ package body Godot.DisplayServer is
       Rect_Argument : aliased constant Godot.Rect2i := Rect;
    begin
       Runtime.Call (Window_Set_Popup_Safe_Rect_Bind, "DisplayServer", "window_set_popup_safe_rect", 3317281434,
-         Godot.Handle (Self), [Window_Argument'Address, Rect_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Window_Argument'Address, Rect_Argument'Address], System.Null_Address);
    end Window_Set_Popup_Safe_Rect;
 
    Window_Get_Popup_Safe_Rect_Bind : Runtime.Method_Cache;
@@ -1400,7 +1421,7 @@ package body Godot.DisplayServer is
       Result : aliased Godot.Rect2i;
    begin
       Runtime.Call (Window_Get_Popup_Safe_Rect_Bind, "DisplayServer", "window_get_popup_safe_rect", 2161169500,
-         Godot.Handle (Self), [Window_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Window_Argument'Address], Result'Address);
       return Result;
    end Window_Get_Popup_Safe_Rect;
 
@@ -1412,8 +1433,9 @@ package body Godot.DisplayServer is
       Window_Id : Integer := 0) is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
-      Runtime.Call (Window_Set_Title_Bind, "DisplayServer", "window_set_title", 441246282, Godot.Handle (Self),
-         [Title.Value.Native'Address, Window_Id_Argument'Address], System.Null_Address);
+      Runtime.Call (Window_Set_Title_Bind, "DisplayServer", "window_set_title", 441246282,
+         Runtime.Not_Null (Godot.Handle (Self)), [Title.Value.Native'Address, Window_Id_Argument'Address],
+         System.Null_Address);
    end Window_Set_Title;
 
    Window_Get_Title_Size_Bind : Runtime.Method_Cache;
@@ -1426,7 +1448,8 @@ package body Godot.DisplayServer is
       Result : aliased Godot.Vector2i;
    begin
       Runtime.Call (Window_Get_Title_Size_Bind, "DisplayServer", "window_get_title_size", 2925301799,
-         Godot.Handle (Self), [Title.Value.Native'Address, Window_Id_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Title.Value.Native'Address, Window_Id_Argument'Address],
+         Result'Address);
       return Result;
    end Window_Get_Title_Size;
 
@@ -1439,7 +1462,8 @@ package body Godot.DisplayServer is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
       Runtime.Call (Window_Set_Mouse_Passthrough_Bind, "DisplayServer", "window_set_mouse_passthrough", 1993637420,
-         Godot.Handle (Self), [Region.Value.Native'Address, Window_Id_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Region.Value.Native'Address, Window_Id_Argument'Address],
+         System.Null_Address);
    end Window_Set_Mouse_Passthrough;
 
    Window_Get_Current_Screen_Bind : Runtime.Method_Cache;
@@ -1451,7 +1475,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Window_Get_Current_Screen_Bind, "DisplayServer", "window_get_current_screen", 1591665591,
-         Godot.Handle (Self), [Window_Id_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Window_Id_Argument'Address], Result'Address);
       return Integer (Result);
    end Window_Get_Current_Screen;
 
@@ -1465,7 +1489,8 @@ package body Godot.DisplayServer is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
       Runtime.Call (Window_Set_Current_Screen_Bind, "DisplayServer", "window_set_current_screen", 2230941749,
-         Godot.Handle (Self), [Screen_Argument'Address, Window_Id_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Screen_Argument'Address, Window_Id_Argument'Address],
+         System.Null_Address);
    end Window_Set_Current_Screen;
 
    Window_Get_Position_Bind : Runtime.Method_Cache;
@@ -1476,8 +1501,8 @@ package body Godot.DisplayServer is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
       Result : aliased Godot.Vector2i;
    begin
-      Runtime.Call (Window_Get_Position_Bind, "DisplayServer", "window_get_position", 763922886, Godot.Handle (Self),
-         [Window_Id_Argument'Address], Result'Address);
+      Runtime.Call (Window_Get_Position_Bind, "DisplayServer", "window_get_position", 763922886,
+         Runtime.Not_Null (Godot.Handle (Self)), [Window_Id_Argument'Address], Result'Address);
       return Result;
    end Window_Get_Position;
 
@@ -1490,8 +1515,8 @@ package body Godot.DisplayServer is
       Result : aliased Godot.Vector2i;
    begin
       Runtime.Call (Window_Get_Position_With_Decorations_Bind, "DisplayServer",
-         "window_get_position_with_decorations", 763922886, Godot.Handle (Self), [Window_Id_Argument'Address],
-         Result'Address);
+         "window_get_position_with_decorations", 763922886, Runtime.Not_Null (Godot.Handle (Self)),
+         [Window_Id_Argument'Address], Result'Address);
       return Result;
    end Window_Get_Position_With_Decorations;
 
@@ -1504,8 +1529,9 @@ package body Godot.DisplayServer is
       Position_Argument : aliased constant Godot.Vector2i := Position;
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
-      Runtime.Call (Window_Set_Position_Bind, "DisplayServer", "window_set_position", 2019273902, Godot.Handle (Self),
-         [Position_Argument'Address, Window_Id_Argument'Address], System.Null_Address);
+      Runtime.Call (Window_Set_Position_Bind, "DisplayServer", "window_set_position", 2019273902,
+         Runtime.Not_Null (Godot.Handle (Self)), [Position_Argument'Address, Window_Id_Argument'Address],
+         System.Null_Address);
    end Window_Set_Position;
 
    Window_Get_Size_Bind : Runtime.Method_Cache;
@@ -1516,8 +1542,8 @@ package body Godot.DisplayServer is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
       Result : aliased Godot.Vector2i;
    begin
-      Runtime.Call (Window_Get_Size_Bind, "DisplayServer", "window_get_size", 763922886, Godot.Handle (Self),
-         [Window_Id_Argument'Address], Result'Address);
+      Runtime.Call (Window_Get_Size_Bind, "DisplayServer", "window_get_size", 763922886,
+         Runtime.Not_Null (Godot.Handle (Self)), [Window_Id_Argument'Address], Result'Address);
       return Result;
    end Window_Get_Size;
 
@@ -1530,8 +1556,9 @@ package body Godot.DisplayServer is
       Size_Argument : aliased constant Godot.Vector2i := Size;
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
-      Runtime.Call (Window_Set_Size_Bind, "DisplayServer", "window_set_size", 2019273902, Godot.Handle (Self),
-         [Size_Argument'Address, Window_Id_Argument'Address], System.Null_Address);
+      Runtime.Call (Window_Set_Size_Bind, "DisplayServer", "window_set_size", 2019273902,
+         Runtime.Not_Null (Godot.Handle (Self)), [Size_Argument'Address, Window_Id_Argument'Address],
+         System.Null_Address);
    end Window_Set_Size;
 
    Window_Set_Rect_Changed_Callback_Bind : Runtime.Method_Cache;
@@ -1543,8 +1570,8 @@ package body Godot.DisplayServer is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
       Runtime.Call (Window_Set_Rect_Changed_Callback_Bind, "DisplayServer", "window_set_rect_changed_callback",
-         1091192925, Godot.Handle (Self), [Callback.Value.Native'Address, Window_Id_Argument'Address],
-         System.Null_Address);
+         1091192925, Runtime.Not_Null (Godot.Handle (Self)), [Callback.Value.Native'Address,
+         Window_Id_Argument'Address], System.Null_Address);
    end Window_Set_Rect_Changed_Callback;
 
    Window_Set_Window_Event_Callback_Bind : Runtime.Method_Cache;
@@ -1556,8 +1583,8 @@ package body Godot.DisplayServer is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
       Runtime.Call (Window_Set_Window_Event_Callback_Bind, "DisplayServer", "window_set_window_event_callback",
-         1091192925, Godot.Handle (Self), [Callback.Value.Native'Address, Window_Id_Argument'Address],
-         System.Null_Address);
+         1091192925, Runtime.Not_Null (Godot.Handle (Self)), [Callback.Value.Native'Address,
+         Window_Id_Argument'Address], System.Null_Address);
    end Window_Set_Window_Event_Callback;
 
    Window_Set_Input_Event_Callback_Bind : Runtime.Method_Cache;
@@ -1569,8 +1596,8 @@ package body Godot.DisplayServer is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
       Runtime.Call (Window_Set_Input_Event_Callback_Bind, "DisplayServer", "window_set_input_event_callback",
-         1091192925, Godot.Handle (Self), [Callback.Value.Native'Address, Window_Id_Argument'Address],
-         System.Null_Address);
+         1091192925, Runtime.Not_Null (Godot.Handle (Self)), [Callback.Value.Native'Address,
+         Window_Id_Argument'Address], System.Null_Address);
    end Window_Set_Input_Event_Callback;
 
    Window_Set_Input_Text_Callback_Bind : Runtime.Method_Cache;
@@ -1582,8 +1609,8 @@ package body Godot.DisplayServer is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
       Runtime.Call (Window_Set_Input_Text_Callback_Bind, "DisplayServer", "window_set_input_text_callback",
-         1091192925, Godot.Handle (Self), [Callback.Value.Native'Address, Window_Id_Argument'Address],
-         System.Null_Address);
+         1091192925, Runtime.Not_Null (Godot.Handle (Self)), [Callback.Value.Native'Address,
+         Window_Id_Argument'Address], System.Null_Address);
    end Window_Set_Input_Text_Callback;
 
    Window_Set_Drop_Files_Callback_Bind : Runtime.Method_Cache;
@@ -1595,8 +1622,8 @@ package body Godot.DisplayServer is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
       Runtime.Call (Window_Set_Drop_Files_Callback_Bind, "DisplayServer", "window_set_drop_files_callback",
-         1091192925, Godot.Handle (Self), [Callback.Value.Native'Address, Window_Id_Argument'Address],
-         System.Null_Address);
+         1091192925, Runtime.Not_Null (Godot.Handle (Self)), [Callback.Value.Native'Address,
+         Window_Id_Argument'Address], System.Null_Address);
    end Window_Set_Drop_Files_Callback;
 
    Window_Get_Attached_Instance_Id_Bind : Runtime.Method_Cache;
@@ -1608,7 +1635,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Window_Get_Attached_Instance_Id_Bind, "DisplayServer", "window_get_attached_instance_id",
-         1591665591, Godot.Handle (Self), [Window_Id_Argument'Address], Result'Address);
+         1591665591, Runtime.Not_Null (Godot.Handle (Self)), [Window_Id_Argument'Address], Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Window_Get_Attached_Instance_Id;
 
@@ -1620,8 +1647,8 @@ package body Godot.DisplayServer is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
       Result : aliased Godot.Vector2i;
    begin
-      Runtime.Call (Window_Get_Max_Size_Bind, "DisplayServer", "window_get_max_size", 763922886, Godot.Handle (Self),
-         [Window_Id_Argument'Address], Result'Address);
+      Runtime.Call (Window_Get_Max_Size_Bind, "DisplayServer", "window_get_max_size", 763922886,
+         Runtime.Not_Null (Godot.Handle (Self)), [Window_Id_Argument'Address], Result'Address);
       return Result;
    end Window_Get_Max_Size;
 
@@ -1634,8 +1661,9 @@ package body Godot.DisplayServer is
       Max_Size_Argument : aliased constant Godot.Vector2i := Max_Size;
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
-      Runtime.Call (Window_Set_Max_Size_Bind, "DisplayServer", "window_set_max_size", 2019273902, Godot.Handle (Self),
-         [Max_Size_Argument'Address, Window_Id_Argument'Address], System.Null_Address);
+      Runtime.Call (Window_Set_Max_Size_Bind, "DisplayServer", "window_set_max_size", 2019273902,
+         Runtime.Not_Null (Godot.Handle (Self)), [Max_Size_Argument'Address, Window_Id_Argument'Address],
+         System.Null_Address);
    end Window_Set_Max_Size;
 
    Window_Get_Min_Size_Bind : Runtime.Method_Cache;
@@ -1646,8 +1674,8 @@ package body Godot.DisplayServer is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
       Result : aliased Godot.Vector2i;
    begin
-      Runtime.Call (Window_Get_Min_Size_Bind, "DisplayServer", "window_get_min_size", 763922886, Godot.Handle (Self),
-         [Window_Id_Argument'Address], Result'Address);
+      Runtime.Call (Window_Get_Min_Size_Bind, "DisplayServer", "window_get_min_size", 763922886,
+         Runtime.Not_Null (Godot.Handle (Self)), [Window_Id_Argument'Address], Result'Address);
       return Result;
    end Window_Get_Min_Size;
 
@@ -1660,8 +1688,9 @@ package body Godot.DisplayServer is
       Min_Size_Argument : aliased constant Godot.Vector2i := Min_Size;
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
-      Runtime.Call (Window_Set_Min_Size_Bind, "DisplayServer", "window_set_min_size", 2019273902, Godot.Handle (Self),
-         [Min_Size_Argument'Address, Window_Id_Argument'Address], System.Null_Address);
+      Runtime.Call (Window_Set_Min_Size_Bind, "DisplayServer", "window_set_min_size", 2019273902,
+         Runtime.Not_Null (Godot.Handle (Self)), [Min_Size_Argument'Address, Window_Id_Argument'Address],
+         System.Null_Address);
    end Window_Set_Min_Size;
 
    Window_Get_Size_With_Decorations_Bind : Runtime.Method_Cache;
@@ -1673,7 +1702,7 @@ package body Godot.DisplayServer is
       Result : aliased Godot.Vector2i;
    begin
       Runtime.Call (Window_Get_Size_With_Decorations_Bind, "DisplayServer", "window_get_size_with_decorations",
-         763922886, Godot.Handle (Self), [Window_Id_Argument'Address], Result'Address);
+         763922886, Runtime.Not_Null (Godot.Handle (Self)), [Window_Id_Argument'Address], Result'Address);
       return Result;
    end Window_Get_Size_With_Decorations;
 
@@ -1685,8 +1714,8 @@ package body Godot.DisplayServer is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Window_Get_Mode_Bind, "DisplayServer", "window_get_mode", 2185728461, Godot.Handle (Self),
-         [Window_Id_Argument'Address], Result'Address);
+      Runtime.Call (Window_Get_Mode_Bind, "DisplayServer", "window_get_mode", 2185728461,
+         Runtime.Not_Null (Godot.Handle (Self)), [Window_Id_Argument'Address], Result'Address);
       return Godot.DisplayServer.WindowMode'Enum_Val (Result);
    end Window_Get_Mode;
 
@@ -1699,8 +1728,9 @@ package body Godot.DisplayServer is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.DisplayServer.WindowMode'Enum_Rep (Mode);
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
-      Runtime.Call (Window_Set_Mode_Bind, "DisplayServer", "window_set_mode", 1319965401, Godot.Handle (Self),
-         [Mode_Argument'Address, Window_Id_Argument'Address], System.Null_Address);
+      Runtime.Call (Window_Set_Mode_Bind, "DisplayServer", "window_set_mode", 1319965401,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address, Window_Id_Argument'Address],
+         System.Null_Address);
    end Window_Set_Mode;
 
    Window_Set_Flag_Bind : Runtime.Method_Cache;
@@ -1714,8 +1744,9 @@ package body Godot.DisplayServer is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
-      Runtime.Call (Window_Set_Flag_Bind, "DisplayServer", "window_set_flag", 254894155, Godot.Handle (Self),
-         [Flag_Argument'Address, Enabled_Argument'Address, Window_Id_Argument'Address], System.Null_Address);
+      Runtime.Call (Window_Set_Flag_Bind, "DisplayServer", "window_set_flag", 254894155,
+         Runtime.Not_Null (Godot.Handle (Self)), [Flag_Argument'Address, Enabled_Argument'Address,
+         Window_Id_Argument'Address], System.Null_Address);
    end Window_Set_Flag;
 
    Window_Get_Flag_Bind : Runtime.Method_Cache;
@@ -1728,8 +1759,8 @@ package body Godot.DisplayServer is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Window_Get_Flag_Bind, "DisplayServer", "window_get_flag", 802816991, Godot.Handle (Self),
-         [Flag_Argument'Address, Window_Id_Argument'Address], Result'Address);
+      Runtime.Call (Window_Get_Flag_Bind, "DisplayServer", "window_get_flag", 802816991,
+         Runtime.Not_Null (Godot.Handle (Self)), [Flag_Argument'Address, Window_Id_Argument'Address], Result'Address);
       return Result /= 0;
    end Window_Get_Flag;
 
@@ -1742,8 +1773,9 @@ package body Godot.DisplayServer is
       Icon_Argument : aliased constant System.Address := Godot.Handle (Icon);
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
-      Runtime.Call (Window_Set_Icon_Bind, "DisplayServer", "window_set_icon", 2457502155, Godot.Handle (Self),
-         [Icon_Argument'Address, Window_Id_Argument'Address], System.Null_Address);
+      Runtime.Call (Window_Set_Icon_Bind, "DisplayServer", "window_set_icon", 2457502155,
+         Runtime.Not_Null (Godot.Handle (Self)), [Icon_Argument'Address, Window_Id_Argument'Address],
+         System.Null_Address);
    end Window_Set_Icon;
 
    Window_Set_Window_Buttons_Offset_Bind : Runtime.Method_Cache;
@@ -1756,7 +1788,8 @@ package body Godot.DisplayServer is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
       Runtime.Call (Window_Set_Window_Buttons_Offset_Bind, "DisplayServer", "window_set_window_buttons_offset",
-         2019273902, Godot.Handle (Self), [Offset_Argument'Address, Window_Id_Argument'Address], System.Null_Address);
+         2019273902, Runtime.Not_Null (Godot.Handle (Self)), [Offset_Argument'Address, Window_Id_Argument'Address],
+         System.Null_Address);
    end Window_Set_Window_Buttons_Offset;
 
    Window_Get_Safe_Title_Margins_Bind : Runtime.Method_Cache;
@@ -1768,7 +1801,7 @@ package body Godot.DisplayServer is
       Result : aliased Godot.Vector3i;
    begin
       Runtime.Call (Window_Get_Safe_Title_Margins_Bind, "DisplayServer", "window_get_safe_title_margins", 2295066620,
-         Godot.Handle (Self), [Window_Id_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Window_Id_Argument'Address], Result'Address);
       return Result;
    end Window_Get_Safe_Title_Margins;
 
@@ -1778,7 +1811,7 @@ package body Godot.DisplayServer is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
       Runtime.Call (Window_Request_Attention_Bind, "DisplayServer", "window_request_attention", 1995695955,
-         Godot.Handle (Self), [Window_Id_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Window_Id_Argument'Address], System.Null_Address);
    end Window_Request_Attention;
 
    Window_Set_Taskbar_Progress_Value_Bind : Runtime.Method_Cache;
@@ -1791,7 +1824,8 @@ package body Godot.DisplayServer is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
       Runtime.Call (Window_Set_Taskbar_Progress_Value_Bind, "DisplayServer", "window_set_taskbar_progress_value",
-         3506631519, Godot.Handle (Self), [Value_Argument'Address, Window_Id_Argument'Address], System.Null_Address);
+         3506631519, Runtime.Not_Null (Godot.Handle (Self)), [Value_Argument'Address, Window_Id_Argument'Address],
+         System.Null_Address);
    end Window_Set_Taskbar_Progress_Value;
 
    Window_Set_Taskbar_Progress_State_Bind : Runtime.Method_Cache;
@@ -1804,7 +1838,8 @@ package body Godot.DisplayServer is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
       Runtime.Call (Window_Set_Taskbar_Progress_State_Bind, "DisplayServer", "window_set_taskbar_progress_state",
-         4119882768, Godot.Handle (Self), [State_Argument'Address, Window_Id_Argument'Address], System.Null_Address);
+         4119882768, Runtime.Not_Null (Godot.Handle (Self)), [State_Argument'Address, Window_Id_Argument'Address],
+         System.Null_Address);
    end Window_Set_Taskbar_Progress_State;
 
    Window_Move_To_Foreground_Bind : Runtime.Method_Cache;
@@ -1813,7 +1848,7 @@ package body Godot.DisplayServer is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
       Runtime.Call (Window_Move_To_Foreground_Bind, "DisplayServer", "window_move_to_foreground", 1995695955,
-         Godot.Handle (Self), [Window_Id_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Window_Id_Argument'Address], System.Null_Address);
    end Window_Move_To_Foreground;
 
    Window_Is_Focused_Bind : Runtime.Method_Cache;
@@ -1822,8 +1857,8 @@ package body Godot.DisplayServer is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Window_Is_Focused_Bind, "DisplayServer", "window_is_focused", 1051549951, Godot.Handle (Self),
-         [Window_Id_Argument'Address], Result'Address);
+      Runtime.Call (Window_Is_Focused_Bind, "DisplayServer", "window_is_focused", 1051549951,
+         Runtime.Not_Null (Godot.Handle (Self)), [Window_Id_Argument'Address], Result'Address);
       return Result /= 0;
    end Window_Is_Focused;
 
@@ -1833,8 +1868,8 @@ package body Godot.DisplayServer is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Window_Can_Draw_Bind, "DisplayServer", "window_can_draw", 1051549951, Godot.Handle (Self),
-         [Window_Id_Argument'Address], Result'Address);
+      Runtime.Call (Window_Can_Draw_Bind, "DisplayServer", "window_can_draw", 1051549951,
+         Runtime.Not_Null (Godot.Handle (Self)), [Window_Id_Argument'Address], Result'Address);
       return Result /= 0;
    end Window_Can_Draw;
 
@@ -1848,7 +1883,8 @@ package body Godot.DisplayServer is
       Parent_Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Parent_Window_Id);
    begin
       Runtime.Call (Window_Set_Transient_Bind, "DisplayServer", "window_set_transient", 3937882851,
-         Godot.Handle (Self), [Window_Id_Argument'Address, Parent_Window_Id_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Window_Id_Argument'Address, Parent_Window_Id_Argument'Address],
+         System.Null_Address);
    end Window_Set_Transient;
 
    Window_Set_Exclusive_Bind : Runtime.Method_Cache;
@@ -1861,7 +1897,8 @@ package body Godot.DisplayServer is
       Exclusive_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Exclusive);
    begin
       Runtime.Call (Window_Set_Exclusive_Bind, "DisplayServer", "window_set_exclusive", 300928843,
-         Godot.Handle (Self), [Window_Id_Argument'Address, Exclusive_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Window_Id_Argument'Address, Exclusive_Argument'Address],
+         System.Null_Address);
    end Window_Set_Exclusive;
 
    Window_Set_Ime_Active_Bind : Runtime.Method_Cache;
@@ -1874,7 +1911,8 @@ package body Godot.DisplayServer is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
       Runtime.Call (Window_Set_Ime_Active_Bind, "DisplayServer", "window_set_ime_active", 1661950165,
-         Godot.Handle (Self), [Active_Argument'Address, Window_Id_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Active_Argument'Address, Window_Id_Argument'Address],
+         System.Null_Address);
    end Window_Set_Ime_Active;
 
    Window_Set_Ime_Position_Bind : Runtime.Method_Cache;
@@ -1887,7 +1925,8 @@ package body Godot.DisplayServer is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
       Runtime.Call (Window_Set_Ime_Position_Bind, "DisplayServer", "window_set_ime_position", 2019273902,
-         Godot.Handle (Self), [Position_Argument'Address, Window_Id_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Position_Argument'Address, Window_Id_Argument'Address],
+         System.Null_Address);
    end Window_Set_Ime_Position;
 
    Window_Set_Ime_Rect_Bind : Runtime.Method_Cache;
@@ -1899,8 +1938,9 @@ package body Godot.DisplayServer is
       Rect_Argument : aliased constant Godot.Rect2i := Rect;
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
-      Runtime.Call (Window_Set_Ime_Rect_Bind, "DisplayServer", "window_set_ime_rect", 2829673102, Godot.Handle (Self),
-         [Rect_Argument'Address, Window_Id_Argument'Address], System.Null_Address);
+      Runtime.Call (Window_Set_Ime_Rect_Bind, "DisplayServer", "window_set_ime_rect", 2829673102,
+         Runtime.Not_Null (Godot.Handle (Self)), [Rect_Argument'Address, Window_Id_Argument'Address],
+         System.Null_Address);
    end Window_Set_Ime_Rect;
 
    Window_Set_Vsync_Mode_Bind : Runtime.Method_Cache;
@@ -1914,7 +1954,8 @@ package body Godot.DisplayServer is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
       Runtime.Call (Window_Set_Vsync_Mode_Bind, "DisplayServer", "window_set_vsync_mode", 2179333492,
-         Godot.Handle (Self), [Vsync_Mode_Argument'Address, Window_Id_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Vsync_Mode_Argument'Address, Window_Id_Argument'Address],
+         System.Null_Address);
    end Window_Set_Vsync_Mode;
 
    Window_Get_Vsync_Mode_Bind : Runtime.Method_Cache;
@@ -1926,7 +1967,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Window_Get_Vsync_Mode_Bind, "DisplayServer", "window_get_vsync_mode", 578873795,
-         Godot.Handle (Self), [Window_Id_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Window_Id_Argument'Address], Result'Address);
       return Godot.DisplayServer.VSyncMode'Enum_Val (Result);
    end Window_Get_Vsync_Mode;
 
@@ -1939,7 +1980,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Window_Is_Hdr_Output_Supported_Bind, "DisplayServer", "window_is_hdr_output_supported",
-         1051549951, Godot.Handle (Self), [Window_Id_Argument'Address], Result'Address);
+         1051549951, Runtime.Not_Null (Godot.Handle (Self)), [Window_Id_Argument'Address], Result'Address);
       return Result /= 0;
    end Window_Is_Hdr_Output_Supported;
 
@@ -1953,7 +1994,8 @@ package body Godot.DisplayServer is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
       Runtime.Call (Window_Request_Hdr_Output_Bind, "DisplayServer", "window_request_hdr_output", 1661950165,
-         Godot.Handle (Self), [Enable_Argument'Address, Window_Id_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address, Window_Id_Argument'Address],
+         System.Null_Address);
    end Window_Request_Hdr_Output;
 
    Window_Is_Hdr_Output_Requested_Bind : Runtime.Method_Cache;
@@ -1965,7 +2007,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Window_Is_Hdr_Output_Requested_Bind, "DisplayServer", "window_is_hdr_output_requested",
-         1051549951, Godot.Handle (Self), [Window_Id_Argument'Address], Result'Address);
+         1051549951, Runtime.Not_Null (Godot.Handle (Self)), [Window_Id_Argument'Address], Result'Address);
       return Result /= 0;
    end Window_Is_Hdr_Output_Requested;
 
@@ -1978,7 +2020,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Window_Is_Hdr_Output_Enabled_Bind, "DisplayServer", "window_is_hdr_output_enabled", 1051549951,
-         Godot.Handle (Self), [Window_Id_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Window_Id_Argument'Address], Result'Address);
       return Result /= 0;
    end Window_Is_Hdr_Output_Enabled;
 
@@ -1992,7 +2034,7 @@ package body Godot.DisplayServer is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
       Runtime.Call (Window_Set_Hdr_Output_Reference_Luminance_Bind, "DisplayServer",
-         "window_set_hdr_output_reference_luminance", 3506631519, Godot.Handle (Self),
+         "window_set_hdr_output_reference_luminance", 3506631519, Runtime.Not_Null (Godot.Handle (Self)),
          [Reference_Luminance_Argument'Address, Window_Id_Argument'Address], System.Null_Address);
    end Window_Set_Hdr_Output_Reference_Luminance;
 
@@ -2005,8 +2047,8 @@ package body Godot.DisplayServer is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Window_Get_Hdr_Output_Reference_Luminance_Bind, "DisplayServer",
-         "window_get_hdr_output_reference_luminance", 218038398, Godot.Handle (Self), [Window_Id_Argument'Address],
-         Result'Address);
+         "window_get_hdr_output_reference_luminance", 218038398, Runtime.Not_Null (Godot.Handle (Self)),
+         [Window_Id_Argument'Address], Result'Address);
       return Float (Result);
    end Window_Get_Hdr_Output_Reference_Luminance;
 
@@ -2019,7 +2061,7 @@ package body Godot.DisplayServer is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Window_Get_Hdr_Output_Current_Reference_Luminance_Bind, "DisplayServer",
-         "window_get_hdr_output_current_reference_luminance", 218038398, Godot.Handle (Self),
+         "window_get_hdr_output_current_reference_luminance", 218038398, Runtime.Not_Null (Godot.Handle (Self)),
          [Window_Id_Argument'Address], Result'Address);
       return Float (Result);
    end Window_Get_Hdr_Output_Current_Reference_Luminance;
@@ -2034,8 +2076,8 @@ package body Godot.DisplayServer is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
       Runtime.Call (Window_Set_Hdr_Output_Max_Luminance_Bind, "DisplayServer", "window_set_hdr_output_max_luminance",
-         3506631519, Godot.Handle (Self), [Max_Luminance_Argument'Address, Window_Id_Argument'Address],
-         System.Null_Address);
+         3506631519, Runtime.Not_Null (Godot.Handle (Self)), [Max_Luminance_Argument'Address,
+         Window_Id_Argument'Address], System.Null_Address);
    end Window_Set_Hdr_Output_Max_Luminance;
 
    Window_Get_Hdr_Output_Max_Luminance_Bind : Runtime.Method_Cache;
@@ -2047,7 +2089,7 @@ package body Godot.DisplayServer is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Window_Get_Hdr_Output_Max_Luminance_Bind, "DisplayServer", "window_get_hdr_output_max_luminance",
-         218038398, Godot.Handle (Self), [Window_Id_Argument'Address], Result'Address);
+         218038398, Runtime.Not_Null (Godot.Handle (Self)), [Window_Id_Argument'Address], Result'Address);
       return Float (Result);
    end Window_Get_Hdr_Output_Max_Luminance;
 
@@ -2060,8 +2102,8 @@ package body Godot.DisplayServer is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Window_Get_Hdr_Output_Current_Max_Luminance_Bind, "DisplayServer",
-         "window_get_hdr_output_current_max_luminance", 218038398, Godot.Handle (Self), [Window_Id_Argument'Address],
-         Result'Address);
+         "window_get_hdr_output_current_max_luminance", 218038398, Runtime.Not_Null (Godot.Handle (Self)),
+         [Window_Id_Argument'Address], Result'Address);
       return Float (Result);
    end Window_Get_Hdr_Output_Current_Max_Luminance;
 
@@ -2074,7 +2116,7 @@ package body Godot.DisplayServer is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Window_Get_Output_Max_Linear_Value_Bind, "DisplayServer", "window_get_output_max_linear_value",
-         218038398, Godot.Handle (Self), [Window_Id_Argument'Address], Result'Address);
+         218038398, Runtime.Not_Null (Godot.Handle (Self)), [Window_Id_Argument'Address], Result'Address);
       return Float (Result);
    end Window_Get_Output_Max_Linear_Value;
 
@@ -2087,7 +2129,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Window_Is_Maximize_Allowed_Bind, "DisplayServer", "window_is_maximize_allowed", 1051549951,
-         Godot.Handle (Self), [Window_Id_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Window_Id_Argument'Address], Result'Address);
       return Result /= 0;
    end Window_Is_Maximize_Allowed;
 
@@ -2097,7 +2139,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Window_Maximize_On_Title_Dbl_Click_Bind, "DisplayServer", "window_maximize_on_title_dbl_click",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Window_Maximize_On_Title_Dbl_Click;
 
@@ -2107,7 +2149,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Window_Minimize_On_Title_Dbl_Click_Bind, "DisplayServer", "window_minimize_on_title_dbl_click",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Window_Minimize_On_Title_Dbl_Click;
 
@@ -2116,8 +2158,8 @@ package body Godot.DisplayServer is
    procedure Window_Start_Drag (Self : Godot.DisplayServer.DisplayServer; Window_Id : Integer := 0) is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
-      Runtime.Call (Window_Start_Drag_Bind, "DisplayServer", "window_start_drag", 1995695955, Godot.Handle (Self),
-         [Window_Id_Argument'Address], System.Null_Address);
+      Runtime.Call (Window_Start_Drag_Bind, "DisplayServer", "window_start_drag", 1995695955,
+         Runtime.Not_Null (Godot.Handle (Self)), [Window_Id_Argument'Address], System.Null_Address);
    end Window_Start_Drag;
 
    Window_Start_Resize_Bind : Runtime.Method_Cache;
@@ -2129,8 +2171,9 @@ package body Godot.DisplayServer is
       Edge_Argument : aliased constant Interfaces.Integer_64 := Godot.DisplayServer.WindowResizeEdge'Enum_Rep (Edge);
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
-      Runtime.Call (Window_Start_Resize_Bind, "DisplayServer", "window_start_resize", 4009722312, Godot.Handle (Self),
-         [Edge_Argument'Address, Window_Id_Argument'Address], System.Null_Address);
+      Runtime.Call (Window_Start_Resize_Bind, "DisplayServer", "window_start_resize", 4009722312,
+         Runtime.Not_Null (Godot.Handle (Self)), [Edge_Argument'Address, Window_Id_Argument'Address],
+         System.Null_Address);
    end Window_Start_Resize;
 
    Window_Set_Color_Bind : Runtime.Method_Cache;
@@ -2138,8 +2181,8 @@ package body Godot.DisplayServer is
    procedure Window_Set_Color (Self : Godot.DisplayServer.DisplayServer; Color_Value : Godot.Color) is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
-      Runtime.Call (Window_Set_Color_Bind, "DisplayServer", "window_set_color", 2920490490, Godot.Handle (Self),
-         [Color_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Window_Set_Color_Bind, "DisplayServer", "window_set_color", 2920490490,
+         Runtime.Not_Null (Godot.Handle (Self)), [Color_Value_Argument'Address], System.Null_Address);
    end Window_Set_Color;
 
    Accessibility_Should_Increase_Contrast_Bind : Runtime.Method_Cache;
@@ -2148,8 +2191,8 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Accessibility_Should_Increase_Contrast_Bind, "DisplayServer",
-         "accessibility_should_increase_contrast", 3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+         "accessibility_should_increase_contrast", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Accessibility_Should_Increase_Contrast;
 
@@ -2159,8 +2202,8 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Accessibility_Should_Reduce_Animation_Bind, "DisplayServer",
-         "accessibility_should_reduce_animation", 3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+         "accessibility_should_reduce_animation", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Accessibility_Should_Reduce_Animation;
 
@@ -2170,8 +2213,8 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Accessibility_Should_Reduce_Transparency_Bind, "DisplayServer",
-         "accessibility_should_reduce_transparency", 3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+         "accessibility_should_reduce_transparency", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Accessibility_Should_Reduce_Transparency;
 
@@ -2181,7 +2224,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Accessibility_Screen_Reader_Active_Bind, "DisplayServer", "accessibility_screen_reader_active",
-         3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         3905245786, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Accessibility_Screen_Reader_Active;
 
@@ -2196,7 +2239,7 @@ package body Godot.DisplayServer is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Accessibility_Create_Element_Bind, "DisplayServer", "accessibility_create_element", 2968347744,
-         Godot.Handle (Self), [Window_Id_Argument'Address, Role_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Window_Id_Argument'Address, Role_Argument'Address], Result'Address);
       return Result;
    end Accessibility_Create_Element;
 
@@ -2213,7 +2256,7 @@ package body Godot.DisplayServer is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Accessibility_Create_Sub_Element_Bind, "DisplayServer", "accessibility_create_sub_element",
-         1949948826, Godot.Handle (Self), [Parent_Rid_Argument'Address, Role_Argument'Address,
+         1949948826, Runtime.Not_Null (Godot.Handle (Self)), [Parent_Rid_Argument'Address, Role_Argument'Address,
          Insert_Pos_Argument'Address], Result'Address);
       return Result;
    end Accessibility_Create_Sub_Element;
@@ -2235,9 +2278,9 @@ package body Godot.DisplayServer is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Accessibility_Create_Sub_Text_Edit_Elements_Bind, "DisplayServer",
-         "accessibility_create_sub_text_edit_elements", 2702009895, Godot.Handle (Self), [Parent_Rid_Argument'Address,
-         Shaped_Text_Argument'Address, Min_Height_Argument'Address, Insert_Pos_Argument'Address,
-         Is_Last_Line_Argument'Address], Result'Address);
+         "accessibility_create_sub_text_edit_elements", 2702009895, Runtime.Not_Null (Godot.Handle (Self)),
+         [Parent_Rid_Argument'Address, Shaped_Text_Argument'Address, Min_Height_Argument'Address,
+         Insert_Pos_Argument'Address, Is_Last_Line_Argument'Address], Result'Address);
       return Result;
    end Accessibility_Create_Sub_Text_Edit_Elements;
 
@@ -2248,7 +2291,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Accessibility_Has_Element_Bind, "DisplayServer", "accessibility_has_element", 4155700596,
-         Godot.Handle (Self), [Id_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address], Result'Address);
       return Result /= 0;
    end Accessibility_Has_Element;
 
@@ -2258,7 +2301,7 @@ package body Godot.DisplayServer is
       Id_Argument : aliased constant Godot.RID := Id;
    begin
       Runtime.Call (Accessibility_Free_Element_Bind, "DisplayServer", "accessibility_free_element", 2722037293,
-         Godot.Handle (Self), [Id_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address], System.Null_Address);
    end Accessibility_Free_Element;
 
    Accessibility_Element_Set_Meta_Bind : Runtime.Method_Cache;
@@ -2270,7 +2313,8 @@ package body Godot.DisplayServer is
       Id_Argument : aliased constant Godot.RID := Id;
    begin
       Runtime.Call (Accessibility_Element_Set_Meta_Bind, "DisplayServer", "accessibility_element_set_meta",
-         3175752987, Godot.Handle (Self), [Id_Argument'Address, Meta.Value.Native'Address], System.Null_Address);
+         3175752987, Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Meta.Value.Native'Address],
+         System.Null_Address);
    end Accessibility_Element_Set_Meta;
 
    Accessibility_Element_Get_Meta_Bind : Runtime.Method_Cache;
@@ -2282,7 +2326,7 @@ package body Godot.DisplayServer is
       Result : aliased Godot.Variant;
    begin
       Runtime.Call (Accessibility_Element_Get_Meta_Bind, "DisplayServer", "accessibility_element_get_meta",
-         4171304767, Godot.Handle (Self), [Id_Argument'Address], Result.Value.Native'Address);
+         4171304767, Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Accessibility_Element_Get_Meta;
 
@@ -2298,8 +2342,8 @@ package body Godot.DisplayServer is
       Rect_In_Argument : aliased constant Godot.Rect2 := Rect_In;
    begin
       Runtime.Call (Accessibility_Set_Window_Rect_Bind, "DisplayServer", "accessibility_set_window_rect", 2386961724,
-         Godot.Handle (Self), [Window_Id_Argument'Address, Rect_Out_Argument'Address, Rect_In_Argument'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Window_Id_Argument'Address, Rect_Out_Argument'Address,
+         Rect_In_Argument'Address], System.Null_Address);
    end Accessibility_Set_Window_Rect;
 
    Accessibility_Set_Window_Focused_Bind : Runtime.Method_Cache;
@@ -2312,7 +2356,8 @@ package body Godot.DisplayServer is
       Focused_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Focused);
    begin
       Runtime.Call (Accessibility_Set_Window_Focused_Bind, "DisplayServer", "accessibility_set_window_focused",
-         300928843, Godot.Handle (Self), [Window_Id_Argument'Address, Focused_Argument'Address], System.Null_Address);
+         300928843, Runtime.Not_Null (Godot.Handle (Self)), [Window_Id_Argument'Address, Focused_Argument'Address],
+         System.Null_Address);
    end Accessibility_Set_Window_Focused;
 
    Accessibility_Update_Set_Focus_Bind : Runtime.Method_Cache;
@@ -2321,7 +2366,7 @@ package body Godot.DisplayServer is
       Id_Argument : aliased constant Godot.RID := Id;
    begin
       Runtime.Call (Accessibility_Update_Set_Focus_Bind, "DisplayServer", "accessibility_update_set_focus",
-         2722037293, Godot.Handle (Self), [Id_Argument'Address], System.Null_Address);
+         2722037293, Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address], System.Null_Address);
    end Accessibility_Update_Set_Focus;
 
    Accessibility_Get_Window_Root_Bind : Runtime.Method_Cache;
@@ -2333,7 +2378,7 @@ package body Godot.DisplayServer is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Accessibility_Get_Window_Root_Bind, "DisplayServer", "accessibility_get_window_root", 495598643,
-         Godot.Handle (Self), [Window_Id_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Window_Id_Argument'Address], Result'Address);
       return Result;
    end Accessibility_Get_Window_Root;
 
@@ -2347,7 +2392,7 @@ package body Godot.DisplayServer is
       Role_Argument : aliased constant Interfaces.Integer_64 := Godot.DisplayServer.AccessibilityRole'Enum_Rep (Role);
    begin
       Runtime.Call (Accessibility_Update_Set_Role_Bind, "DisplayServer", "accessibility_update_set_role", 3352768215,
-         Godot.Handle (Self), [Id_Argument'Address, Role_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Role_Argument'Address], System.Null_Address);
    end Accessibility_Update_Set_Role;
 
    Accessibility_Update_Set_Name_Bind : Runtime.Method_Cache;
@@ -2359,7 +2404,7 @@ package body Godot.DisplayServer is
       Id_Argument : aliased constant Godot.RID := Id;
    begin
       Runtime.Call (Accessibility_Update_Set_Name_Bind, "DisplayServer", "accessibility_update_set_name", 2726140452,
-         Godot.Handle (Self), [Id_Argument'Address, Name.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Name.Value.Native'Address], System.Null_Address);
    end Accessibility_Update_Set_Name;
 
    Accessibility_Update_Set_Extra_Info_Bind : Runtime.Method_Cache;
@@ -2371,7 +2416,8 @@ package body Godot.DisplayServer is
       Id_Argument : aliased constant Godot.RID := Id;
    begin
       Runtime.Call (Accessibility_Update_Set_Extra_Info_Bind, "DisplayServer", "accessibility_update_set_extra_info",
-         2726140452, Godot.Handle (Self), [Id_Argument'Address, Name.Value.Native'Address], System.Null_Address);
+         2726140452, Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Name.Value.Native'Address],
+         System.Null_Address);
    end Accessibility_Update_Set_Extra_Info;
 
    Accessibility_Update_Set_Description_Bind : Runtime.Method_Cache;
@@ -2383,8 +2429,8 @@ package body Godot.DisplayServer is
       Id_Argument : aliased constant Godot.RID := Id;
    begin
       Runtime.Call (Accessibility_Update_Set_Description_Bind, "DisplayServer",
-         "accessibility_update_set_description", 2726140452, Godot.Handle (Self), [Id_Argument'Address,
-         Description.Value.Native'Address], System.Null_Address);
+         "accessibility_update_set_description", 2726140452, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Description.Value.Native'Address], System.Null_Address);
    end Accessibility_Update_Set_Description;
 
    Accessibility_Update_Set_Value_Bind : Runtime.Method_Cache;
@@ -2396,7 +2442,8 @@ package body Godot.DisplayServer is
       Id_Argument : aliased constant Godot.RID := Id;
    begin
       Runtime.Call (Accessibility_Update_Set_Value_Bind, "DisplayServer", "accessibility_update_set_value",
-         2726140452, Godot.Handle (Self), [Id_Argument'Address, Value.Value.Native'Address], System.Null_Address);
+         2726140452, Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Value.Value.Native'Address],
+         System.Null_Address);
    end Accessibility_Update_Set_Value;
 
    Accessibility_Update_Set_Tooltip_Bind : Runtime.Method_Cache;
@@ -2408,7 +2455,8 @@ package body Godot.DisplayServer is
       Id_Argument : aliased constant Godot.RID := Id;
    begin
       Runtime.Call (Accessibility_Update_Set_Tooltip_Bind, "DisplayServer", "accessibility_update_set_tooltip",
-         2726140452, Godot.Handle (Self), [Id_Argument'Address, Tooltip.Value.Native'Address], System.Null_Address);
+         2726140452, Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Tooltip.Value.Native'Address],
+         System.Null_Address);
    end Accessibility_Update_Set_Tooltip;
 
    Accessibility_Update_Set_Bounds_Bind : Runtime.Method_Cache;
@@ -2421,7 +2469,8 @@ package body Godot.DisplayServer is
       Rect_Argument : aliased constant Godot.Rect2 := Rect;
    begin
       Runtime.Call (Accessibility_Update_Set_Bounds_Bind, "DisplayServer", "accessibility_update_set_bounds",
-         1378122625, Godot.Handle (Self), [Id_Argument'Address, Rect_Argument'Address], System.Null_Address);
+         1378122625, Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Rect_Argument'Address],
+         System.Null_Address);
    end Accessibility_Update_Set_Bounds;
 
    Accessibility_Update_Set_Transform_Bind : Runtime.Method_Cache;
@@ -2434,7 +2483,8 @@ package body Godot.DisplayServer is
       Transform_Argument : aliased constant Godot.Transform2D := Transform;
    begin
       Runtime.Call (Accessibility_Update_Set_Transform_Bind, "DisplayServer", "accessibility_update_set_transform",
-         1246044741, Godot.Handle (Self), [Id_Argument'Address, Transform_Argument'Address], System.Null_Address);
+         1246044741, Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Transform_Argument'Address],
+         System.Null_Address);
    end Accessibility_Update_Set_Transform;
 
    Accessibility_Update_Add_Child_Bind : Runtime.Method_Cache;
@@ -2447,7 +2497,7 @@ package body Godot.DisplayServer is
       Child_Id_Argument : aliased constant Godot.RID := Child_Id;
    begin
       Runtime.Call (Accessibility_Update_Add_Child_Bind, "DisplayServer", "accessibility_update_add_child", 395945892,
-         Godot.Handle (Self), [Id_Argument'Address, Child_Id_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Child_Id_Argument'Address], System.Null_Address);
    end Accessibility_Update_Add_Child;
 
    Accessibility_Update_Add_Related_Controls_Bind : Runtime.Method_Cache;
@@ -2460,8 +2510,8 @@ package body Godot.DisplayServer is
       Related_Id_Argument : aliased constant Godot.RID := Related_Id;
    begin
       Runtime.Call (Accessibility_Update_Add_Related_Controls_Bind, "DisplayServer",
-         "accessibility_update_add_related_controls", 395945892, Godot.Handle (Self), [Id_Argument'Address,
-         Related_Id_Argument'Address], System.Null_Address);
+         "accessibility_update_add_related_controls", 395945892, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Related_Id_Argument'Address], System.Null_Address);
    end Accessibility_Update_Add_Related_Controls;
 
    Accessibility_Update_Add_Related_Details_Bind : Runtime.Method_Cache;
@@ -2474,8 +2524,8 @@ package body Godot.DisplayServer is
       Related_Id_Argument : aliased constant Godot.RID := Related_Id;
    begin
       Runtime.Call (Accessibility_Update_Add_Related_Details_Bind, "DisplayServer",
-         "accessibility_update_add_related_details", 395945892, Godot.Handle (Self), [Id_Argument'Address,
-         Related_Id_Argument'Address], System.Null_Address);
+         "accessibility_update_add_related_details", 395945892, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Related_Id_Argument'Address], System.Null_Address);
    end Accessibility_Update_Add_Related_Details;
 
    Accessibility_Update_Add_Related_Described_By_Bind : Runtime.Method_Cache;
@@ -2488,8 +2538,8 @@ package body Godot.DisplayServer is
       Related_Id_Argument : aliased constant Godot.RID := Related_Id;
    begin
       Runtime.Call (Accessibility_Update_Add_Related_Described_By_Bind, "DisplayServer",
-         "accessibility_update_add_related_described_by", 395945892, Godot.Handle (Self), [Id_Argument'Address,
-         Related_Id_Argument'Address], System.Null_Address);
+         "accessibility_update_add_related_described_by", 395945892, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Related_Id_Argument'Address], System.Null_Address);
    end Accessibility_Update_Add_Related_Described_By;
 
    Accessibility_Update_Add_Related_Flow_To_Bind : Runtime.Method_Cache;
@@ -2502,8 +2552,8 @@ package body Godot.DisplayServer is
       Related_Id_Argument : aliased constant Godot.RID := Related_Id;
    begin
       Runtime.Call (Accessibility_Update_Add_Related_Flow_To_Bind, "DisplayServer",
-         "accessibility_update_add_related_flow_to", 395945892, Godot.Handle (Self), [Id_Argument'Address,
-         Related_Id_Argument'Address], System.Null_Address);
+         "accessibility_update_add_related_flow_to", 395945892, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Related_Id_Argument'Address], System.Null_Address);
    end Accessibility_Update_Add_Related_Flow_To;
 
    Accessibility_Update_Add_Related_Labeled_By_Bind : Runtime.Method_Cache;
@@ -2516,8 +2566,8 @@ package body Godot.DisplayServer is
       Related_Id_Argument : aliased constant Godot.RID := Related_Id;
    begin
       Runtime.Call (Accessibility_Update_Add_Related_Labeled_By_Bind, "DisplayServer",
-         "accessibility_update_add_related_labeled_by", 395945892, Godot.Handle (Self), [Id_Argument'Address,
-         Related_Id_Argument'Address], System.Null_Address);
+         "accessibility_update_add_related_labeled_by", 395945892, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Related_Id_Argument'Address], System.Null_Address);
    end Accessibility_Update_Add_Related_Labeled_By;
 
    Accessibility_Update_Add_Related_Radio_Group_Bind : Runtime.Method_Cache;
@@ -2530,8 +2580,8 @@ package body Godot.DisplayServer is
       Related_Id_Argument : aliased constant Godot.RID := Related_Id;
    begin
       Runtime.Call (Accessibility_Update_Add_Related_Radio_Group_Bind, "DisplayServer",
-         "accessibility_update_add_related_radio_group", 395945892, Godot.Handle (Self), [Id_Argument'Address,
-         Related_Id_Argument'Address], System.Null_Address);
+         "accessibility_update_add_related_radio_group", 395945892, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Related_Id_Argument'Address], System.Null_Address);
    end Accessibility_Update_Add_Related_Radio_Group;
 
    Accessibility_Update_Set_Active_Descendant_Bind : Runtime.Method_Cache;
@@ -2544,8 +2594,8 @@ package body Godot.DisplayServer is
       Other_Id_Argument : aliased constant Godot.RID := Other_Id;
    begin
       Runtime.Call (Accessibility_Update_Set_Active_Descendant_Bind, "DisplayServer",
-         "accessibility_update_set_active_descendant", 395945892, Godot.Handle (Self), [Id_Argument'Address,
-         Other_Id_Argument'Address], System.Null_Address);
+         "accessibility_update_set_active_descendant", 395945892, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Other_Id_Argument'Address], System.Null_Address);
    end Accessibility_Update_Set_Active_Descendant;
 
    Accessibility_Update_Set_Next_On_Line_Bind : Runtime.Method_Cache;
@@ -2558,8 +2608,8 @@ package body Godot.DisplayServer is
       Other_Id_Argument : aliased constant Godot.RID := Other_Id;
    begin
       Runtime.Call (Accessibility_Update_Set_Next_On_Line_Bind, "DisplayServer",
-         "accessibility_update_set_next_on_line", 395945892, Godot.Handle (Self), [Id_Argument'Address,
-         Other_Id_Argument'Address], System.Null_Address);
+         "accessibility_update_set_next_on_line", 395945892, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Other_Id_Argument'Address], System.Null_Address);
    end Accessibility_Update_Set_Next_On_Line;
 
    Accessibility_Update_Set_Previous_On_Line_Bind : Runtime.Method_Cache;
@@ -2572,8 +2622,8 @@ package body Godot.DisplayServer is
       Other_Id_Argument : aliased constant Godot.RID := Other_Id;
    begin
       Runtime.Call (Accessibility_Update_Set_Previous_On_Line_Bind, "DisplayServer",
-         "accessibility_update_set_previous_on_line", 395945892, Godot.Handle (Self), [Id_Argument'Address,
-         Other_Id_Argument'Address], System.Null_Address);
+         "accessibility_update_set_previous_on_line", 395945892, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Other_Id_Argument'Address], System.Null_Address);
    end Accessibility_Update_Set_Previous_On_Line;
 
    Accessibility_Update_Set_Member_Of_Bind : Runtime.Method_Cache;
@@ -2586,7 +2636,8 @@ package body Godot.DisplayServer is
       Group_Id_Argument : aliased constant Godot.RID := Group_Id;
    begin
       Runtime.Call (Accessibility_Update_Set_Member_Of_Bind, "DisplayServer", "accessibility_update_set_member_of",
-         395945892, Godot.Handle (Self), [Id_Argument'Address, Group_Id_Argument'Address], System.Null_Address);
+         395945892, Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Group_Id_Argument'Address],
+         System.Null_Address);
    end Accessibility_Update_Set_Member_Of;
 
    Accessibility_Update_Set_In_Page_Link_Target_Bind : Runtime.Method_Cache;
@@ -2599,8 +2650,8 @@ package body Godot.DisplayServer is
       Other_Id_Argument : aliased constant Godot.RID := Other_Id;
    begin
       Runtime.Call (Accessibility_Update_Set_In_Page_Link_Target_Bind, "DisplayServer",
-         "accessibility_update_set_in_page_link_target", 395945892, Godot.Handle (Self), [Id_Argument'Address,
-         Other_Id_Argument'Address], System.Null_Address);
+         "accessibility_update_set_in_page_link_target", 395945892, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Other_Id_Argument'Address], System.Null_Address);
    end Accessibility_Update_Set_In_Page_Link_Target;
 
    Accessibility_Update_Set_Error_Message_Bind : Runtime.Method_Cache;
@@ -2613,8 +2664,8 @@ package body Godot.DisplayServer is
       Other_Id_Argument : aliased constant Godot.RID := Other_Id;
    begin
       Runtime.Call (Accessibility_Update_Set_Error_Message_Bind, "DisplayServer",
-         "accessibility_update_set_error_message", 395945892, Godot.Handle (Self), [Id_Argument'Address,
-         Other_Id_Argument'Address], System.Null_Address);
+         "accessibility_update_set_error_message", 395945892, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Other_Id_Argument'Address], System.Null_Address);
    end Accessibility_Update_Set_Error_Message;
 
    Accessibility_Update_Set_Live_Bind : Runtime.Method_Cache;
@@ -2628,7 +2679,7 @@ package body Godot.DisplayServer is
         Godot.DisplayServer.AccessibilityLiveMode'Enum_Rep (Live);
    begin
       Runtime.Call (Accessibility_Update_Set_Live_Bind, "DisplayServer", "accessibility_update_set_live", 2683302212,
-         Godot.Handle (Self), [Id_Argument'Address, Live_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Live_Argument'Address], System.Null_Address);
    end Accessibility_Update_Set_Live;
 
    Accessibility_Update_Add_Action_Bind : Runtime.Method_Cache;
@@ -2643,7 +2694,7 @@ package body Godot.DisplayServer is
         Godot.DisplayServer.AccessibilityAction'Enum_Rep (Action);
    begin
       Runtime.Call (Accessibility_Update_Add_Action_Bind, "DisplayServer", "accessibility_update_add_action",
-         2898696987, Godot.Handle (Self), [Id_Argument'Address, Action_Argument'Address,
+         2898696987, Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Action_Argument'Address,
          Callable_Value.Value.Native'Address], System.Null_Address);
    end Accessibility_Update_Add_Action;
 
@@ -2658,8 +2709,9 @@ package body Godot.DisplayServer is
       Action_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Action_Id);
    begin
       Runtime.Call (Accessibility_Update_Add_Custom_Action_Bind, "DisplayServer",
-         "accessibility_update_add_custom_action", 4153150897, Godot.Handle (Self), [Id_Argument'Address,
-         Action_Id_Argument'Address, Action_Description.Value.Native'Address], System.Null_Address);
+         "accessibility_update_add_custom_action", 4153150897, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Action_Id_Argument'Address, Action_Description.Value.Native'Address],
+         System.Null_Address);
    end Accessibility_Update_Add_Custom_Action;
 
    Accessibility_Update_Set_Table_Row_Count_Bind : Runtime.Method_Cache;
@@ -2672,8 +2724,8 @@ package body Godot.DisplayServer is
       Count_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Count);
    begin
       Runtime.Call (Accessibility_Update_Set_Table_Row_Count_Bind, "DisplayServer",
-         "accessibility_update_set_table_row_count", 3411492887, Godot.Handle (Self), [Id_Argument'Address,
-         Count_Argument'Address], System.Null_Address);
+         "accessibility_update_set_table_row_count", 3411492887, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Count_Argument'Address], System.Null_Address);
    end Accessibility_Update_Set_Table_Row_Count;
 
    Accessibility_Update_Set_Table_Column_Count_Bind : Runtime.Method_Cache;
@@ -2686,8 +2738,8 @@ package body Godot.DisplayServer is
       Count_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Count);
    begin
       Runtime.Call (Accessibility_Update_Set_Table_Column_Count_Bind, "DisplayServer",
-         "accessibility_update_set_table_column_count", 3411492887, Godot.Handle (Self), [Id_Argument'Address,
-         Count_Argument'Address], System.Null_Address);
+         "accessibility_update_set_table_column_count", 3411492887, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Count_Argument'Address], System.Null_Address);
    end Accessibility_Update_Set_Table_Column_Count;
 
    Accessibility_Update_Set_Table_Row_Index_Bind : Runtime.Method_Cache;
@@ -2700,8 +2752,8 @@ package body Godot.DisplayServer is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
       Runtime.Call (Accessibility_Update_Set_Table_Row_Index_Bind, "DisplayServer",
-         "accessibility_update_set_table_row_index", 3411492887, Godot.Handle (Self), [Id_Argument'Address,
-         Index_Argument'Address], System.Null_Address);
+         "accessibility_update_set_table_row_index", 3411492887, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Index_Argument'Address], System.Null_Address);
    end Accessibility_Update_Set_Table_Row_Index;
 
    Accessibility_Update_Set_Table_Column_Index_Bind : Runtime.Method_Cache;
@@ -2714,8 +2766,8 @@ package body Godot.DisplayServer is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
       Runtime.Call (Accessibility_Update_Set_Table_Column_Index_Bind, "DisplayServer",
-         "accessibility_update_set_table_column_index", 3411492887, Godot.Handle (Self), [Id_Argument'Address,
-         Index_Argument'Address], System.Null_Address);
+         "accessibility_update_set_table_column_index", 3411492887, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Index_Argument'Address], System.Null_Address);
    end Accessibility_Update_Set_Table_Column_Index;
 
    Accessibility_Update_Set_Table_Cell_Position_Bind : Runtime.Method_Cache;
@@ -2730,8 +2782,8 @@ package body Godot.DisplayServer is
       Column_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column_Index);
    begin
       Runtime.Call (Accessibility_Update_Set_Table_Cell_Position_Bind, "DisplayServer",
-         "accessibility_update_set_table_cell_position", 4288446313, Godot.Handle (Self), [Id_Argument'Address,
-         Row_Index_Argument'Address, Column_Index_Argument'Address], System.Null_Address);
+         "accessibility_update_set_table_cell_position", 4288446313, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Row_Index_Argument'Address, Column_Index_Argument'Address], System.Null_Address);
    end Accessibility_Update_Set_Table_Cell_Position;
 
    Accessibility_Update_Set_Table_Cell_Span_Bind : Runtime.Method_Cache;
@@ -2746,8 +2798,8 @@ package body Godot.DisplayServer is
       Column_Span_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column_Span);
    begin
       Runtime.Call (Accessibility_Update_Set_Table_Cell_Span_Bind, "DisplayServer",
-         "accessibility_update_set_table_cell_span", 4288446313, Godot.Handle (Self), [Id_Argument'Address,
-         Row_Span_Argument'Address, Column_Span_Argument'Address], System.Null_Address);
+         "accessibility_update_set_table_cell_span", 4288446313, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Row_Span_Argument'Address, Column_Span_Argument'Address], System.Null_Address);
    end Accessibility_Update_Set_Table_Cell_Span;
 
    Accessibility_Update_Set_List_Item_Count_Bind : Runtime.Method_Cache;
@@ -2760,8 +2812,8 @@ package body Godot.DisplayServer is
       Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Size);
    begin
       Runtime.Call (Accessibility_Update_Set_List_Item_Count_Bind, "DisplayServer",
-         "accessibility_update_set_list_item_count", 3411492887, Godot.Handle (Self), [Id_Argument'Address,
-         Size_Argument'Address], System.Null_Address);
+         "accessibility_update_set_list_item_count", 3411492887, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Size_Argument'Address], System.Null_Address);
    end Accessibility_Update_Set_List_Item_Count;
 
    Accessibility_Update_Set_List_Item_Index_Bind : Runtime.Method_Cache;
@@ -2774,8 +2826,8 @@ package body Godot.DisplayServer is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
       Runtime.Call (Accessibility_Update_Set_List_Item_Index_Bind, "DisplayServer",
-         "accessibility_update_set_list_item_index", 3411492887, Godot.Handle (Self), [Id_Argument'Address,
-         Index_Argument'Address], System.Null_Address);
+         "accessibility_update_set_list_item_index", 3411492887, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Index_Argument'Address], System.Null_Address);
    end Accessibility_Update_Set_List_Item_Index;
 
    Accessibility_Update_Set_List_Item_Level_Bind : Runtime.Method_Cache;
@@ -2788,8 +2840,8 @@ package body Godot.DisplayServer is
       Level_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Level);
    begin
       Runtime.Call (Accessibility_Update_Set_List_Item_Level_Bind, "DisplayServer",
-         "accessibility_update_set_list_item_level", 3411492887, Godot.Handle (Self), [Id_Argument'Address,
-         Level_Argument'Address], System.Null_Address);
+         "accessibility_update_set_list_item_level", 3411492887, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Level_Argument'Address], System.Null_Address);
    end Accessibility_Update_Set_List_Item_Level;
 
    Accessibility_Update_Set_List_Item_Selected_Bind : Runtime.Method_Cache;
@@ -2802,8 +2854,8 @@ package body Godot.DisplayServer is
       Selected_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Selected);
    begin
       Runtime.Call (Accessibility_Update_Set_List_Item_Selected_Bind, "DisplayServer",
-         "accessibility_update_set_list_item_selected", 1265174801, Godot.Handle (Self), [Id_Argument'Address,
-         Selected_Argument'Address], System.Null_Address);
+         "accessibility_update_set_list_item_selected", 1265174801, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Selected_Argument'Address], System.Null_Address);
    end Accessibility_Update_Set_List_Item_Selected;
 
    Accessibility_Update_Set_List_Item_Expanded_Bind : Runtime.Method_Cache;
@@ -2816,8 +2868,8 @@ package body Godot.DisplayServer is
       Expanded_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Expanded);
    begin
       Runtime.Call (Accessibility_Update_Set_List_Item_Expanded_Bind, "DisplayServer",
-         "accessibility_update_set_list_item_expanded", 1265174801, Godot.Handle (Self), [Id_Argument'Address,
-         Expanded_Argument'Address], System.Null_Address);
+         "accessibility_update_set_list_item_expanded", 1265174801, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Expanded_Argument'Address], System.Null_Address);
    end Accessibility_Update_Set_List_Item_Expanded;
 
    Accessibility_Update_Set_Popup_Type_Bind : Runtime.Method_Cache;
@@ -2831,7 +2883,8 @@ package body Godot.DisplayServer is
         Godot.DisplayServer.AccessibilityPopupType'Enum_Rep (Popup);
    begin
       Runtime.Call (Accessibility_Update_Set_Popup_Type_Bind, "DisplayServer", "accessibility_update_set_popup_type",
-         2040885448, Godot.Handle (Self), [Id_Argument'Address, Popup_Argument'Address], System.Null_Address);
+         2040885448, Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Popup_Argument'Address],
+         System.Null_Address);
    end Accessibility_Update_Set_Popup_Type;
 
    Accessibility_Update_Set_Checked_Bind : Runtime.Method_Cache;
@@ -2844,7 +2897,8 @@ package body Godot.DisplayServer is
       Checekd_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Checekd);
    begin
       Runtime.Call (Accessibility_Update_Set_Checked_Bind, "DisplayServer", "accessibility_update_set_checked",
-         1265174801, Godot.Handle (Self), [Id_Argument'Address, Checekd_Argument'Address], System.Null_Address);
+         1265174801, Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Checekd_Argument'Address],
+         System.Null_Address);
    end Accessibility_Update_Set_Checked;
 
    Accessibility_Update_Set_Num_Value_Bind : Runtime.Method_Cache;
@@ -2857,7 +2911,8 @@ package body Godot.DisplayServer is
       Position_Argument : aliased constant Long_Float := Position;
    begin
       Runtime.Call (Accessibility_Update_Set_Num_Value_Bind, "DisplayServer", "accessibility_update_set_num_value",
-         1794382983, Godot.Handle (Self), [Id_Argument'Address, Position_Argument'Address], System.Null_Address);
+         1794382983, Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Position_Argument'Address],
+         System.Null_Address);
    end Accessibility_Update_Set_Num_Value;
 
    Accessibility_Update_Set_Num_Range_Bind : Runtime.Method_Cache;
@@ -2872,8 +2927,8 @@ package body Godot.DisplayServer is
       Max_Argument : aliased constant Long_Float := Max;
    begin
       Runtime.Call (Accessibility_Update_Set_Num_Range_Bind, "DisplayServer", "accessibility_update_set_num_range",
-         2513314492, Godot.Handle (Self), [Id_Argument'Address, Min_Argument'Address, Max_Argument'Address],
-         System.Null_Address);
+         2513314492, Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Min_Argument'Address,
+         Max_Argument'Address], System.Null_Address);
    end Accessibility_Update_Set_Num_Range;
 
    Accessibility_Update_Set_Num_Step_Bind : Runtime.Method_Cache;
@@ -2886,7 +2941,8 @@ package body Godot.DisplayServer is
       Step_Argument : aliased constant Long_Float := Step;
    begin
       Runtime.Call (Accessibility_Update_Set_Num_Step_Bind, "DisplayServer", "accessibility_update_set_num_step",
-         1794382983, Godot.Handle (Self), [Id_Argument'Address, Step_Argument'Address], System.Null_Address);
+         1794382983, Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Step_Argument'Address],
+         System.Null_Address);
    end Accessibility_Update_Set_Num_Step;
 
    Accessibility_Update_Set_Num_Jump_Bind : Runtime.Method_Cache;
@@ -2899,7 +2955,8 @@ package body Godot.DisplayServer is
       Jump_Argument : aliased constant Long_Float := Jump;
    begin
       Runtime.Call (Accessibility_Update_Set_Num_Jump_Bind, "DisplayServer", "accessibility_update_set_num_jump",
-         1794382983, Godot.Handle (Self), [Id_Argument'Address, Jump_Argument'Address], System.Null_Address);
+         1794382983, Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Jump_Argument'Address],
+         System.Null_Address);
    end Accessibility_Update_Set_Num_Jump;
 
    Accessibility_Update_Set_Scroll_X_Bind : Runtime.Method_Cache;
@@ -2912,7 +2969,8 @@ package body Godot.DisplayServer is
       Position_Argument : aliased constant Long_Float := Position;
    begin
       Runtime.Call (Accessibility_Update_Set_Scroll_X_Bind, "DisplayServer", "accessibility_update_set_scroll_x",
-         1794382983, Godot.Handle (Self), [Id_Argument'Address, Position_Argument'Address], System.Null_Address);
+         1794382983, Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Position_Argument'Address],
+         System.Null_Address);
    end Accessibility_Update_Set_Scroll_X;
 
    Accessibility_Update_Set_Scroll_X_Range_Bind : Runtime.Method_Cache;
@@ -2927,8 +2985,8 @@ package body Godot.DisplayServer is
       Max_Argument : aliased constant Long_Float := Max;
    begin
       Runtime.Call (Accessibility_Update_Set_Scroll_X_Range_Bind, "DisplayServer",
-         "accessibility_update_set_scroll_x_range", 2513314492, Godot.Handle (Self), [Id_Argument'Address,
-         Min_Argument'Address, Max_Argument'Address], System.Null_Address);
+         "accessibility_update_set_scroll_x_range", 2513314492, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Min_Argument'Address, Max_Argument'Address], System.Null_Address);
    end Accessibility_Update_Set_Scroll_X_Range;
 
    Accessibility_Update_Set_Scroll_Y_Bind : Runtime.Method_Cache;
@@ -2941,7 +2999,8 @@ package body Godot.DisplayServer is
       Position_Argument : aliased constant Long_Float := Position;
    begin
       Runtime.Call (Accessibility_Update_Set_Scroll_Y_Bind, "DisplayServer", "accessibility_update_set_scroll_y",
-         1794382983, Godot.Handle (Self), [Id_Argument'Address, Position_Argument'Address], System.Null_Address);
+         1794382983, Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Position_Argument'Address],
+         System.Null_Address);
    end Accessibility_Update_Set_Scroll_Y;
 
    Accessibility_Update_Set_Scroll_Y_Range_Bind : Runtime.Method_Cache;
@@ -2956,8 +3015,8 @@ package body Godot.DisplayServer is
       Max_Argument : aliased constant Long_Float := Max;
    begin
       Runtime.Call (Accessibility_Update_Set_Scroll_Y_Range_Bind, "DisplayServer",
-         "accessibility_update_set_scroll_y_range", 2513314492, Godot.Handle (Self), [Id_Argument'Address,
-         Min_Argument'Address, Max_Argument'Address], System.Null_Address);
+         "accessibility_update_set_scroll_y_range", 2513314492, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Min_Argument'Address, Max_Argument'Address], System.Null_Address);
    end Accessibility_Update_Set_Scroll_Y_Range;
 
    Accessibility_Update_Set_Text_Decorations_Bind : Runtime.Method_Cache;
@@ -2974,8 +3033,9 @@ package body Godot.DisplayServer is
       Overline_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Overline);
    begin
       Runtime.Call (Accessibility_Update_Set_Text_Decorations_Bind, "DisplayServer",
-         "accessibility_update_set_text_decorations", 1672422386, Godot.Handle (Self), [Id_Argument'Address,
-         Underline_Argument'Address, Strikethrough_Argument'Address, Overline_Argument'Address], System.Null_Address);
+         "accessibility_update_set_text_decorations", 1672422386, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Underline_Argument'Address, Strikethrough_Argument'Address, Overline_Argument'Address],
+         System.Null_Address);
    end Accessibility_Update_Set_Text_Decorations;
 
    Accessibility_Update_Set_Text_Align_Bind : Runtime.Method_Cache;
@@ -2989,7 +3049,8 @@ package body Godot.DisplayServer is
         Godot.Global_Scope.HorizontalAlignment'Enum_Rep (Align);
    begin
       Runtime.Call (Accessibility_Update_Set_Text_Align_Bind, "DisplayServer", "accessibility_update_set_text_align",
-         3725995085, Godot.Handle (Self), [Id_Argument'Address, Align_Argument'Address], System.Null_Address);
+         3725995085, Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Align_Argument'Address],
+         System.Null_Address);
    end Accessibility_Update_Set_Text_Align;
 
    Accessibility_Update_Set_Text_Selection_Bind : Runtime.Method_Cache;
@@ -3008,9 +3069,9 @@ package body Godot.DisplayServer is
       End_Char_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (End_Char);
    begin
       Runtime.Call (Accessibility_Update_Set_Text_Selection_Bind, "DisplayServer",
-         "accessibility_update_set_text_selection", 3119144029, Godot.Handle (Self), [Id_Argument'Address,
-         Text_Start_Id_Argument'Address, Start_Char_Argument'Address, Text_End_Id_Argument'Address,
-         End_Char_Argument'Address], System.Null_Address);
+         "accessibility_update_set_text_selection", 3119144029, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Text_Start_Id_Argument'Address, Start_Char_Argument'Address,
+         Text_End_Id_Argument'Address, End_Char_Argument'Address], System.Null_Address);
    end Accessibility_Update_Set_Text_Selection;
 
    Accessibility_Update_Set_Flag_Bind : Runtime.Method_Cache;
@@ -3025,7 +3086,7 @@ package body Godot.DisplayServer is
       Value_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Value);
    begin
       Runtime.Call (Accessibility_Update_Set_Flag_Bind, "DisplayServer", "accessibility_update_set_flag", 3758675396,
-         Godot.Handle (Self), [Id_Argument'Address, Flag_Argument'Address, Value_Argument'Address],
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Flag_Argument'Address, Value_Argument'Address],
          System.Null_Address);
    end Accessibility_Update_Set_Flag;
 
@@ -3038,7 +3099,8 @@ package body Godot.DisplayServer is
       Id_Argument : aliased constant Godot.RID := Id;
    begin
       Runtime.Call (Accessibility_Update_Set_Classname_Bind, "DisplayServer", "accessibility_update_set_classname",
-         2726140452, Godot.Handle (Self), [Id_Argument'Address, Classname.Value.Native'Address], System.Null_Address);
+         2726140452, Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Classname.Value.Native'Address],
+         System.Null_Address);
    end Accessibility_Update_Set_Classname;
 
    Accessibility_Update_Set_Placeholder_Bind : Runtime.Method_Cache;
@@ -3050,8 +3112,8 @@ package body Godot.DisplayServer is
       Id_Argument : aliased constant Godot.RID := Id;
    begin
       Runtime.Call (Accessibility_Update_Set_Placeholder_Bind, "DisplayServer",
-         "accessibility_update_set_placeholder", 2726140452, Godot.Handle (Self), [Id_Argument'Address,
-         Placeholder.Value.Native'Address], System.Null_Address);
+         "accessibility_update_set_placeholder", 2726140452, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Placeholder.Value.Native'Address], System.Null_Address);
    end Accessibility_Update_Set_Placeholder;
 
    Accessibility_Update_Set_Language_Bind : Runtime.Method_Cache;
@@ -3063,7 +3125,8 @@ package body Godot.DisplayServer is
       Id_Argument : aliased constant Godot.RID := Id;
    begin
       Runtime.Call (Accessibility_Update_Set_Language_Bind, "DisplayServer", "accessibility_update_set_language",
-         2726140452, Godot.Handle (Self), [Id_Argument'Address, Language.Value.Native'Address], System.Null_Address);
+         2726140452, Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Language.Value.Native'Address],
+         System.Null_Address);
    end Accessibility_Update_Set_Language;
 
    Accessibility_Update_Set_Text_Orientation_Bind : Runtime.Method_Cache;
@@ -3076,8 +3139,8 @@ package body Godot.DisplayServer is
       Vertical_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Vertical);
    begin
       Runtime.Call (Accessibility_Update_Set_Text_Orientation_Bind, "DisplayServer",
-         "accessibility_update_set_text_orientation", 1265174801, Godot.Handle (Self), [Id_Argument'Address,
-         Vertical_Argument'Address], System.Null_Address);
+         "accessibility_update_set_text_orientation", 1265174801, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Vertical_Argument'Address], System.Null_Address);
    end Accessibility_Update_Set_Text_Orientation;
 
    Accessibility_Update_Set_List_Orientation_Bind : Runtime.Method_Cache;
@@ -3090,8 +3153,8 @@ package body Godot.DisplayServer is
       Vertical_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Vertical);
    begin
       Runtime.Call (Accessibility_Update_Set_List_Orientation_Bind, "DisplayServer",
-         "accessibility_update_set_list_orientation", 1265174801, Godot.Handle (Self), [Id_Argument'Address,
-         Vertical_Argument'Address], System.Null_Address);
+         "accessibility_update_set_list_orientation", 1265174801, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Vertical_Argument'Address], System.Null_Address);
    end Accessibility_Update_Set_List_Orientation;
 
    Accessibility_Update_Set_Shortcut_Bind : Runtime.Method_Cache;
@@ -3103,7 +3166,8 @@ package body Godot.DisplayServer is
       Id_Argument : aliased constant Godot.RID := Id;
    begin
       Runtime.Call (Accessibility_Update_Set_Shortcut_Bind, "DisplayServer", "accessibility_update_set_shortcut",
-         2726140452, Godot.Handle (Self), [Id_Argument'Address, Shortcut.Value.Native'Address], System.Null_Address);
+         2726140452, Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Shortcut.Value.Native'Address],
+         System.Null_Address);
    end Accessibility_Update_Set_Shortcut;
 
    Accessibility_Update_Set_Url_Bind : Runtime.Method_Cache;
@@ -3115,7 +3179,7 @@ package body Godot.DisplayServer is
       Id_Argument : aliased constant Godot.RID := Id;
    begin
       Runtime.Call (Accessibility_Update_Set_Url_Bind, "DisplayServer", "accessibility_update_set_url", 2726140452,
-         Godot.Handle (Self), [Id_Argument'Address, Url.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Url.Value.Native'Address], System.Null_Address);
    end Accessibility_Update_Set_Url;
 
    Accessibility_Update_Set_Role_Description_Bind : Runtime.Method_Cache;
@@ -3127,8 +3191,8 @@ package body Godot.DisplayServer is
       Id_Argument : aliased constant Godot.RID := Id;
    begin
       Runtime.Call (Accessibility_Update_Set_Role_Description_Bind, "DisplayServer",
-         "accessibility_update_set_role_description", 2726140452, Godot.Handle (Self), [Id_Argument'Address,
-         Description.Value.Native'Address], System.Null_Address);
+         "accessibility_update_set_role_description", 2726140452, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Description.Value.Native'Address], System.Null_Address);
    end Accessibility_Update_Set_Role_Description;
 
    Accessibility_Update_Set_State_Description_Bind : Runtime.Method_Cache;
@@ -3140,8 +3204,8 @@ package body Godot.DisplayServer is
       Id_Argument : aliased constant Godot.RID := Id;
    begin
       Runtime.Call (Accessibility_Update_Set_State_Description_Bind, "DisplayServer",
-         "accessibility_update_set_state_description", 2726140452, Godot.Handle (Self), [Id_Argument'Address,
-         Description.Value.Native'Address], System.Null_Address);
+         "accessibility_update_set_state_description", 2726140452, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Description.Value.Native'Address], System.Null_Address);
    end Accessibility_Update_Set_State_Description;
 
    Accessibility_Update_Set_Color_Value_Bind : Runtime.Method_Cache;
@@ -3154,8 +3218,8 @@ package body Godot.DisplayServer is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
       Runtime.Call (Accessibility_Update_Set_Color_Value_Bind, "DisplayServer",
-         "accessibility_update_set_color_value", 2948539648, Godot.Handle (Self), [Id_Argument'Address,
-         Color_Value_Argument'Address], System.Null_Address);
+         "accessibility_update_set_color_value", 2948539648, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Color_Value_Argument'Address], System.Null_Address);
    end Accessibility_Update_Set_Color_Value;
 
    Accessibility_Update_Set_Background_Color_Bind : Runtime.Method_Cache;
@@ -3168,8 +3232,8 @@ package body Godot.DisplayServer is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
       Runtime.Call (Accessibility_Update_Set_Background_Color_Bind, "DisplayServer",
-         "accessibility_update_set_background_color", 2948539648, Godot.Handle (Self), [Id_Argument'Address,
-         Color_Value_Argument'Address], System.Null_Address);
+         "accessibility_update_set_background_color", 2948539648, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Color_Value_Argument'Address], System.Null_Address);
    end Accessibility_Update_Set_Background_Color;
 
    Accessibility_Update_Set_Foreground_Color_Bind : Runtime.Method_Cache;
@@ -3182,8 +3246,8 @@ package body Godot.DisplayServer is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
       Runtime.Call (Accessibility_Update_Set_Foreground_Color_Bind, "DisplayServer",
-         "accessibility_update_set_foreground_color", 2948539648, Godot.Handle (Self), [Id_Argument'Address,
-         Color_Value_Argument'Address], System.Null_Address);
+         "accessibility_update_set_foreground_color", 2948539648, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Color_Value_Argument'Address], System.Null_Address);
    end Accessibility_Update_Set_Foreground_Color;
 
    Ime_Get_Selection_Bind : Runtime.Method_Cache;
@@ -3191,8 +3255,8 @@ package body Godot.DisplayServer is
    function Ime_Get_Selection (Self : Godot.DisplayServer.DisplayServer) return Godot.Vector2i is
       Result : aliased Godot.Vector2i;
    begin
-      Runtime.Call (Ime_Get_Selection_Bind, "DisplayServer", "ime_get_selection", 3690982128, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Ime_Get_Selection_Bind, "DisplayServer", "ime_get_selection", 3690982128,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Ime_Get_Selection;
 
@@ -3201,8 +3265,8 @@ package body Godot.DisplayServer is
    function Ime_Get_Text (Self : Godot.DisplayServer.DisplayServer) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Ime_Get_Text_Bind, "DisplayServer", "ime_get_text", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Ime_Get_Text_Bind, "DisplayServer", "ime_get_text", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Ime_Get_Text;
 
@@ -3224,7 +3288,7 @@ package body Godot.DisplayServer is
       Cursor_End_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Cursor_End);
    begin
       Runtime.Call (Virtual_Keyboard_Show_Bind, "DisplayServer", "virtual_keyboard_show", 3042891259,
-         Godot.Handle (Self), [Existing_Text.Value.Native'Address, Position_Argument'Address,
+         Runtime.Not_Null (Godot.Handle (Self)), [Existing_Text.Value.Native'Address, Position_Argument'Address,
          Type_Value_Argument'Address, Max_Length_Argument'Address, Cursor_Start_Argument'Address,
          Cursor_End_Argument'Address], System.Null_Address);
    end Virtual_Keyboard_Show;
@@ -3234,7 +3298,7 @@ package body Godot.DisplayServer is
    procedure Virtual_Keyboard_Hide (Self : Godot.DisplayServer.DisplayServer) is
    begin
       Runtime.Call (Virtual_Keyboard_Hide_Bind, "DisplayServer", "virtual_keyboard_hide", 3218959716,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Virtual_Keyboard_Hide;
 
    Virtual_Keyboard_Get_Height_Bind : Runtime.Method_Cache;
@@ -3243,7 +3307,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Virtual_Keyboard_Get_Height_Bind, "DisplayServer", "virtual_keyboard_get_height", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Virtual_Keyboard_Get_Height;
 
@@ -3253,7 +3317,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Has_Hardware_Keyboard_Bind, "DisplayServer", "has_hardware_keyboard", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Has_Hardware_Keyboard;
 
@@ -3264,7 +3328,7 @@ package body Godot.DisplayServer is
       Callable_Value : Godot.Callable) is
    begin
       Runtime.Call (Set_Hardware_Keyboard_Connection_Change_Callback_Bind, "DisplayServer",
-         "set_hardware_keyboard_connection_change_callback", 1611583062, Godot.Handle (Self),
+         "set_hardware_keyboard_connection_change_callback", 1611583062, Runtime.Not_Null (Godot.Handle (Self)),
          [Callable_Value.Value.Native'Address], System.Null_Address);
    end Set_Hardware_Keyboard_Connection_Change_Callback;
 
@@ -3273,8 +3337,8 @@ package body Godot.DisplayServer is
    procedure Cursor_Set_Shape (Self : Godot.DisplayServer.DisplayServer; Shape : Godot.DisplayServer.CursorShape) is
       Shape_Argument : aliased constant Interfaces.Integer_64 := Godot.DisplayServer.CursorShape'Enum_Rep (Shape);
    begin
-      Runtime.Call (Cursor_Set_Shape_Bind, "DisplayServer", "cursor_set_shape", 2026291549, Godot.Handle (Self),
-         [Shape_Argument'Address], System.Null_Address);
+      Runtime.Call (Cursor_Set_Shape_Bind, "DisplayServer", "cursor_set_shape", 2026291549,
+         Runtime.Not_Null (Godot.Handle (Self)), [Shape_Argument'Address], System.Null_Address);
    end Cursor_Set_Shape;
 
    Cursor_Get_Shape_Bind : Runtime.Method_Cache;
@@ -3282,8 +3346,8 @@ package body Godot.DisplayServer is
    function Cursor_Get_Shape (Self : Godot.DisplayServer.DisplayServer) return Godot.DisplayServer.CursorShape is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Cursor_Get_Shape_Bind, "DisplayServer", "cursor_get_shape", 1087724927, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Cursor_Get_Shape_Bind, "DisplayServer", "cursor_get_shape", 1087724927,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.DisplayServer.CursorShape'Enum_Val (Result);
    end Cursor_Get_Shape;
 
@@ -3299,8 +3363,8 @@ package body Godot.DisplayServer is
       Hotspot_Argument : aliased constant Godot.Vector2 := Hotspot;
    begin
       Runtime.Call (Cursor_Set_Custom_Image_Bind, "DisplayServer", "cursor_set_custom_image", 1816663697,
-         Godot.Handle (Self), [Cursor_Argument'Address, Shape_Argument'Address, Hotspot_Argument'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Cursor_Argument'Address, Shape_Argument'Address,
+         Hotspot_Argument'Address], System.Null_Address);
    end Cursor_Set_Custom_Image;
 
    Send_Toast_Notification_Bind : Runtime.Method_Cache;
@@ -3315,8 +3379,8 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Send_Toast_Notification_Bind, "DisplayServer", "send_toast_notification", 3914862447,
-         Godot.Handle (Self), [Title.Value.Native'Address, Text.Value.Native'Address, Image_Argument'Address,
-         Callback.Value.Native'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Title.Value.Native'Address, Text.Value.Native'Address,
+         Image_Argument'Address, Callback.Value.Native'Address], Result'Address);
       return Integer (Result);
    end Send_Toast_Notification;
 
@@ -3326,7 +3390,7 @@ package body Godot.DisplayServer is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
    begin
       Runtime.Call (Hide_Toast_Notification_Bind, "DisplayServer", "hide_toast_notification", 1286410249,
-         Godot.Handle (Self), [Id_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address], System.Null_Address);
    end Hide_Toast_Notification;
 
    Get_Swap_Cancel_Ok_Bind : Runtime.Method_Cache;
@@ -3334,8 +3398,8 @@ package body Godot.DisplayServer is
    function Get_Swap_Cancel_Ok (Self : Godot.DisplayServer.DisplayServer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Swap_Cancel_Ok_Bind, "DisplayServer", "get_swap_cancel_ok", 2240911060, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Swap_Cancel_Ok_Bind, "DisplayServer", "get_swap_cancel_ok", 2240911060,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Swap_Cancel_Ok;
 
@@ -3345,7 +3409,7 @@ package body Godot.DisplayServer is
       Process_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Process_Id);
    begin
       Runtime.Call (Enable_For_Stealing_Focus_Bind, "DisplayServer", "enable_for_stealing_focus", 1286410249,
-         Godot.Handle (Self), [Process_Id_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Process_Id_Argument'Address], System.Null_Address);
    end Enable_For_Stealing_Focus;
 
    Dialog_Show_Bind : Runtime.Method_Cache;
@@ -3358,10 +3422,24 @@ package body Godot.DisplayServer is
       Callback    : Godot.Callable) return Godot.Global_Scope.Error is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Dialog_Show_Bind, "DisplayServer", "dialog_show", 4115553226, Godot.Handle (Self),
-         [Title.Value.Native'Address, Description.Value.Native'Address, Buttons.Value.Native'Address,
-         Callback.Value.Native'Address], Result'Address);
+      Runtime.Call (Dialog_Show_Bind, "DisplayServer", "dialog_show", 4115553226,
+         Runtime.Not_Null (Godot.Handle (Self)), [Title.Value.Native'Address, Description.Value.Native'Address,
+         Buttons.Value.Native'Address, Callback.Value.Native'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Dialog_Show;
+
+   procedure Dialog_Show
+     (Self        : Godot.DisplayServer.DisplayServer;
+      Title       : Godot.GString;
+      Description : Godot.GString;
+      Buttons     : Godot.PackedStringArray;
+      Callback    : Godot.Callable) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Dialog_Show (Self => Self, Title => Title,
+        Description => Description, Buttons => Buttons, Callback => Callback);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "DisplayServer.dialog_show: " & Status_Of_Call'Image;
+      end if;
    end Dialog_Show;
 
    Dialog_Input_Text_Bind : Runtime.Method_Cache;
@@ -3374,10 +3452,24 @@ package body Godot.DisplayServer is
       Callback      : Godot.Callable) return Godot.Global_Scope.Error is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Dialog_Input_Text_Bind, "DisplayServer", "dialog_input_text", 3088703427, Godot.Handle (Self),
-         [Title.Value.Native'Address, Description.Value.Native'Address, Existing_Text.Value.Native'Address,
-         Callback.Value.Native'Address], Result'Address);
+      Runtime.Call (Dialog_Input_Text_Bind, "DisplayServer", "dialog_input_text", 3088703427,
+         Runtime.Not_Null (Godot.Handle (Self)), [Title.Value.Native'Address, Description.Value.Native'Address,
+         Existing_Text.Value.Native'Address, Callback.Value.Native'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Dialog_Input_Text;
+
+   procedure Dialog_Input_Text
+     (Self          : Godot.DisplayServer.DisplayServer;
+      Title         : Godot.GString;
+      Description   : Godot.GString;
+      Existing_Text : Godot.GString;
+      Callback      : Godot.Callable) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Dialog_Input_Text (Self => Self, Title => Title,
+        Description => Description, Existing_Text => Existing_Text, Callback => Callback);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "DisplayServer.dialog_input_text: " & Status_Of_Call'Image;
+      end if;
    end Dialog_Input_Text;
 
    File_Dialog_Show_Bind : Runtime.Method_Cache;
@@ -3397,11 +3489,31 @@ package body Godot.DisplayServer is
       Parent_Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Parent_Window_Id);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (File_Dialog_Show_Bind, "DisplayServer", "file_dialog_show", 1386825884, Godot.Handle (Self),
-         [Title.Value.Native'Address, Current_Directory.Value.Native'Address, Filename.Value.Native'Address,
-         Show_Hidden_Argument'Address, Mode_Argument'Address, Filters.Value.Native'Address,
-         Callback.Value.Native'Address, Parent_Window_Id_Argument'Address], Result'Address);
+      Runtime.Call (File_Dialog_Show_Bind, "DisplayServer", "file_dialog_show", 1386825884,
+         Runtime.Not_Null (Godot.Handle (Self)), [Title.Value.Native'Address, Current_Directory.Value.Native'Address,
+         Filename.Value.Native'Address, Show_Hidden_Argument'Address, Mode_Argument'Address,
+         Filters.Value.Native'Address, Callback.Value.Native'Address, Parent_Window_Id_Argument'Address],
+         Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end File_Dialog_Show;
+
+   procedure File_Dialog_Show
+     (Self              : Godot.DisplayServer.DisplayServer;
+      Title             : Godot.GString;
+      Current_Directory : Godot.GString;
+      Filename          : Godot.GString;
+      Show_Hidden       : Boolean;
+      Mode              : Godot.DisplayServer.FileDialogMode;
+      Filters           : Godot.PackedStringArray;
+      Callback          : Godot.Callable;
+      Parent_Window_Id  : Integer := 0) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := File_Dialog_Show (Self => Self, Title => Title,
+        Current_Directory => Current_Directory, Filename => Filename, Show_Hidden => Show_Hidden, Mode => Mode,
+        Filters => Filters, Callback => Callback, Parent_Window_Id => Parent_Window_Id);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "DisplayServer.file_dialog_show: " & Status_Of_Call'Image;
+      end if;
    end File_Dialog_Show;
 
    File_Dialog_With_Options_Show_Bind : Runtime.Method_Cache;
@@ -3424,19 +3536,41 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (File_Dialog_With_Options_Show_Bind, "DisplayServer", "file_dialog_with_options_show", 1448789813,
-         Godot.Handle (Self), [Title.Value.Native'Address, Current_Directory.Value.Native'Address,
+         Runtime.Not_Null (Godot.Handle (Self)), [Title.Value.Native'Address, Current_Directory.Value.Native'Address,
          Root.Value.Native'Address, Filename.Value.Native'Address, Show_Hidden_Argument'Address,
          Mode_Argument'Address, Filters.Value.Native'Address, Options.Value.Native'Address,
          Callback.Value.Native'Address, Parent_Window_Id_Argument'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
    end File_Dialog_With_Options_Show;
 
+   procedure File_Dialog_With_Options_Show
+     (Self              : Godot.DisplayServer.DisplayServer;
+      Title             : Godot.GString;
+      Current_Directory : Godot.GString;
+      Root              : Godot.GString;
+      Filename          : Godot.GString;
+      Show_Hidden       : Boolean;
+      Mode              : Godot.DisplayServer.FileDialogMode;
+      Filters           : Godot.PackedStringArray;
+      Options           : Godot.GArray;
+      Callback          : Godot.Callable;
+      Parent_Window_Id  : Integer := 0) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := File_Dialog_With_Options_Show (Self => Self,
+        Title => Title, Current_Directory => Current_Directory, Root => Root, Filename => Filename,
+        Show_Hidden => Show_Hidden, Mode => Mode, Filters => Filters, Options => Options, Callback => Callback,
+        Parent_Window_Id => Parent_Window_Id);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "DisplayServer.file_dialog_with_options_show: " & Status_Of_Call'Image;
+      end if;
+   end File_Dialog_With_Options_Show;
+
    Beep_Bind : Runtime.Method_Cache;
 
    procedure Beep (Self : Godot.DisplayServer.DisplayServer) is
    begin
-      Runtime.Call (Beep_Bind, "DisplayServer", "beep", 4051624405, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Beep_Bind, "DisplayServer", "beep", 4051624405, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Beep;
 
    Keyboard_Get_Layout_Count_Bind : Runtime.Method_Cache;
@@ -3445,7 +3579,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Keyboard_Get_Layout_Count_Bind, "DisplayServer", "keyboard_get_layout_count", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Keyboard_Get_Layout_Count;
 
@@ -3455,7 +3589,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Keyboard_Get_Current_Layout_Bind, "DisplayServer", "keyboard_get_current_layout", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Keyboard_Get_Current_Layout;
 
@@ -3465,7 +3599,7 @@ package body Godot.DisplayServer is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
       Runtime.Call (Keyboard_Set_Current_Layout_Bind, "DisplayServer", "keyboard_set_current_layout", 1286410249,
-         Godot.Handle (Self), [Index_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], System.Null_Address);
    end Keyboard_Set_Current_Layout;
 
    Keyboard_Get_Layout_Language_Bind : Runtime.Method_Cache;
@@ -3477,7 +3611,7 @@ package body Godot.DisplayServer is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Keyboard_Get_Layout_Language_Bind, "DisplayServer", "keyboard_get_layout_language", 844755477,
-         Godot.Handle (Self), [Index_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Keyboard_Get_Layout_Language;
 
@@ -3488,7 +3622,7 @@ package body Godot.DisplayServer is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Keyboard_Get_Layout_Name_Bind, "DisplayServer", "keyboard_get_layout_name", 844755477,
-         Godot.Handle (Self), [Index_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Keyboard_Get_Layout_Name;
 
@@ -3501,7 +3635,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Keyboard_Get_Keycode_From_Physical_Bind, "DisplayServer", "keyboard_get_keycode_from_physical",
-         3447613187, Godot.Handle (Self), [Keycode_Argument'Address], Result'Address);
+         3447613187, Runtime.Not_Null (Godot.Handle (Self)), [Keycode_Argument'Address], Result'Address);
       return Godot.Global_Scope.Key'Enum_Val (Result);
    end Keyboard_Get_Keycode_From_Physical;
 
@@ -3514,7 +3648,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Keyboard_Get_Label_From_Physical_Bind, "DisplayServer", "keyboard_get_label_from_physical",
-         3447613187, Godot.Handle (Self), [Keycode_Argument'Address], Result'Address);
+         3447613187, Runtime.Not_Null (Godot.Handle (Self)), [Keycode_Argument'Address], Result'Address);
       return Godot.Global_Scope.Key'Enum_Val (Result);
    end Keyboard_Get_Label_From_Physical;
 
@@ -3523,7 +3657,7 @@ package body Godot.DisplayServer is
    procedure Show_Emoji_And_Symbol_Picker (Self : Godot.DisplayServer.DisplayServer) is
    begin
       Runtime.Call (Show_Emoji_And_Symbol_Picker_Bind, "DisplayServer", "show_emoji_and_symbol_picker", 4051624405,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Show_Emoji_And_Symbol_Picker;
 
    Color_Picker_Bind : Runtime.Method_Cache;
@@ -3531,8 +3665,8 @@ package body Godot.DisplayServer is
    function Color_Picker (Self : Godot.DisplayServer.DisplayServer; Callback : Godot.Callable) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Color_Picker_Bind, "DisplayServer", "color_picker", 151643214, Godot.Handle (Self),
-         [Callback.Value.Native'Address], Result'Address);
+      Runtime.Call (Color_Picker_Bind, "DisplayServer", "color_picker", 151643214,
+         Runtime.Not_Null (Godot.Handle (Self)), [Callback.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Color_Picker;
 
@@ -3540,8 +3674,8 @@ package body Godot.DisplayServer is
 
    procedure Process_Events (Self : Godot.DisplayServer.DisplayServer) is
    begin
-      Runtime.Call (Process_Events_Bind, "DisplayServer", "process_events", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Process_Events_Bind, "DisplayServer", "process_events", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Process_Events;
 
    Force_Process_And_Drop_Events_Bind : Runtime.Method_Cache;
@@ -3549,15 +3683,15 @@ package body Godot.DisplayServer is
    procedure Force_Process_And_Drop_Events (Self : Godot.DisplayServer.DisplayServer) is
    begin
       Runtime.Call (Force_Process_And_Drop_Events_Bind, "DisplayServer", "force_process_and_drop_events", 3218959716,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Force_Process_And_Drop_Events;
 
    Set_Native_Icon_Bind : Runtime.Method_Cache;
 
    procedure Set_Native_Icon (Self : Godot.DisplayServer.DisplayServer; Filename : Godot.GString) is
    begin
-      Runtime.Call (Set_Native_Icon_Bind, "DisplayServer", "set_native_icon", 83702148, Godot.Handle (Self),
-         [Filename.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Native_Icon_Bind, "DisplayServer", "set_native_icon", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Filename.Value.Native'Address], System.Null_Address);
    end Set_Native_Icon;
 
    Set_Icon_Bind : Runtime.Method_Cache;
@@ -3565,7 +3699,7 @@ package body Godot.DisplayServer is
    procedure Set_Icon (Self : Godot.DisplayServer.DisplayServer; Image_Value : Godot.Image.Image'Class) is
       Image_Value_Argument : aliased constant System.Address := Godot.Handle (Image_Value);
    begin
-      Runtime.Call (Set_Icon_Bind, "DisplayServer", "set_icon", 532598488, Godot.Handle (Self),
+      Runtime.Call (Set_Icon_Bind, "DisplayServer", "set_icon", 532598488, Runtime.Not_Null (Godot.Handle (Self)),
          [Image_Value_Argument'Address], System.Null_Address);
    end Set_Icon;
 
@@ -3580,8 +3714,8 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Create_Status_Indicator_Bind, "DisplayServer", "create_status_indicator", 1904285171,
-         Godot.Handle (Self), [Icon_Argument'Address, Tooltip.Value.Native'Address, Callback.Value.Native'Address],
-         Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Icon_Argument'Address, Tooltip.Value.Native'Address,
+         Callback.Value.Native'Address], Result'Address);
       return Integer (Result);
    end Create_Status_Indicator;
 
@@ -3595,7 +3729,7 @@ package body Godot.DisplayServer is
       Icon_Argument : aliased constant System.Address := Godot.Handle (Icon);
    begin
       Runtime.Call (Status_Indicator_Set_Icon_Bind, "DisplayServer", "status_indicator_set_icon", 666127730,
-         Godot.Handle (Self), [Id_Argument'Address, Icon_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Icon_Argument'Address], System.Null_Address);
    end Status_Indicator_Set_Icon;
 
    Status_Indicator_Set_Tooltip_Bind : Runtime.Method_Cache;
@@ -3607,7 +3741,8 @@ package body Godot.DisplayServer is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
    begin
       Runtime.Call (Status_Indicator_Set_Tooltip_Bind, "DisplayServer", "status_indicator_set_tooltip", 501894301,
-         Godot.Handle (Self), [Id_Argument'Address, Tooltip.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Tooltip.Value.Native'Address],
+         System.Null_Address);
    end Status_Indicator_Set_Tooltip;
 
    Status_Indicator_Set_Menu_Bind : Runtime.Method_Cache;
@@ -3620,7 +3755,7 @@ package body Godot.DisplayServer is
       Menu_Rid_Argument : aliased constant Godot.RID := Menu_Rid;
    begin
       Runtime.Call (Status_Indicator_Set_Menu_Bind, "DisplayServer", "status_indicator_set_menu", 4040184819,
-         Godot.Handle (Self), [Id_Argument'Address, Menu_Rid_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Menu_Rid_Argument'Address], System.Null_Address);
    end Status_Indicator_Set_Menu;
 
    Status_Indicator_Set_Callback_Bind : Runtime.Method_Cache;
@@ -3632,7 +3767,8 @@ package body Godot.DisplayServer is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
    begin
       Runtime.Call (Status_Indicator_Set_Callback_Bind, "DisplayServer", "status_indicator_set_callback", 957362965,
-         Godot.Handle (Self), [Id_Argument'Address, Callback.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Callback.Value.Native'Address],
+         System.Null_Address);
    end Status_Indicator_Set_Callback;
 
    Status_Indicator_Get_Rect_Bind : Runtime.Method_Cache;
@@ -3642,7 +3778,7 @@ package body Godot.DisplayServer is
       Result : aliased Godot.Rect2;
    begin
       Runtime.Call (Status_Indicator_Get_Rect_Bind, "DisplayServer", "status_indicator_get_rect", 3327874267,
-         Godot.Handle (Self), [Id_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address], Result'Address);
       return Result;
    end Status_Indicator_Get_Rect;
 
@@ -3652,7 +3788,7 @@ package body Godot.DisplayServer is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
    begin
       Runtime.Call (Delete_Status_Indicator_Bind, "DisplayServer", "delete_status_indicator", 1286410249,
-         Godot.Handle (Self), [Id_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address], System.Null_Address);
    end Delete_Status_Indicator;
 
    Tablet_Get_Driver_Count_Bind : Runtime.Method_Cache;
@@ -3661,7 +3797,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Tablet_Get_Driver_Count_Bind, "DisplayServer", "tablet_get_driver_count", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Tablet_Get_Driver_Count;
 
@@ -3672,7 +3808,7 @@ package body Godot.DisplayServer is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Tablet_Get_Driver_Name_Bind, "DisplayServer", "tablet_get_driver_name", 844755477,
-         Godot.Handle (Self), [Idx_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Tablet_Get_Driver_Name;
 
@@ -3682,7 +3818,7 @@ package body Godot.DisplayServer is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Tablet_Get_Current_Driver_Bind, "DisplayServer", "tablet_get_current_driver", 201670096,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Tablet_Get_Current_Driver;
 
@@ -3691,7 +3827,7 @@ package body Godot.DisplayServer is
    procedure Tablet_Set_Current_Driver (Self : Godot.DisplayServer.DisplayServer; Name : Godot.GString) is
    begin
       Runtime.Call (Tablet_Set_Current_Driver_Bind, "DisplayServer", "tablet_set_current_driver", 83702148,
-         Godot.Handle (Self), [Name.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], System.Null_Address);
    end Tablet_Set_Current_Driver;
 
    Is_Window_Transparency_Available_Bind : Runtime.Method_Cache;
@@ -3700,7 +3836,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Window_Transparency_Available_Bind, "DisplayServer", "is_window_transparency_available",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Window_Transparency_Available;
 
@@ -3712,7 +3848,7 @@ package body Godot.DisplayServer is
       Object_Value_Argument : aliased constant System.Address := Godot.Handle (Object_Value);
    begin
       Runtime.Call (Register_Additional_Output_Bind, "DisplayServer", "register_additional_output", 3975164845,
-         Godot.Handle (Self), [Object_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Object_Value_Argument'Address], System.Null_Address);
    end Register_Additional_Output;
 
    Unregister_Additional_Output_Bind : Runtime.Method_Cache;
@@ -3723,7 +3859,7 @@ package body Godot.DisplayServer is
       Object_Value_Argument : aliased constant System.Address := Godot.Handle (Object_Value);
    begin
       Runtime.Call (Unregister_Additional_Output_Bind, "DisplayServer", "unregister_additional_output", 3975164845,
-         Godot.Handle (Self), [Object_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Object_Value_Argument'Address], System.Null_Address);
    end Unregister_Additional_Output;
 
    Has_Additional_Outputs_Bind : Runtime.Method_Cache;
@@ -3732,7 +3868,7 @@ package body Godot.DisplayServer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Has_Additional_Outputs_Bind, "DisplayServer", "has_additional_outputs", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Has_Additional_Outputs;
 
@@ -3742,8 +3878,8 @@ package body Godot.DisplayServer is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_In_Pip_Mode_Bind, "DisplayServer", "is_in_pip_mode", 1885608816, Godot.Handle (Self),
-         [Window_Id_Argument'Address], Result'Address);
+      Runtime.Call (Is_In_Pip_Mode_Bind, "DisplayServer", "is_in_pip_mode", 1885608816,
+         Runtime.Not_Null (Godot.Handle (Self)), [Window_Id_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_In_Pip_Mode;
 
@@ -3752,8 +3888,8 @@ package body Godot.DisplayServer is
    procedure Pip_Mode_Enter (Self : Godot.DisplayServer.DisplayServer; Window_Id : Integer := 0) is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
-      Runtime.Call (Pip_Mode_Enter_Bind, "DisplayServer", "pip_mode_enter", 1995695955, Godot.Handle (Self),
-         [Window_Id_Argument'Address], System.Null_Address);
+      Runtime.Call (Pip_Mode_Enter_Bind, "DisplayServer", "pip_mode_enter", 1995695955,
+         Runtime.Not_Null (Godot.Handle (Self)), [Window_Id_Argument'Address], System.Null_Address);
    end Pip_Mode_Enter;
 
    Pip_Mode_Set_Aspect_Ratio_Bind : Runtime.Method_Cache;
@@ -3768,8 +3904,8 @@ package body Godot.DisplayServer is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
       Runtime.Call (Pip_Mode_Set_Aspect_Ratio_Bind, "DisplayServer", "pip_mode_set_aspect_ratio", 3471927553,
-         Godot.Handle (Self), [Numerator_Argument'Address, Denominator_Argument'Address, Window_Id_Argument'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Numerator_Argument'Address, Denominator_Argument'Address,
+         Window_Id_Argument'Address], System.Null_Address);
    end Pip_Mode_Set_Aspect_Ratio;
 
    Pip_Mode_Set_Auto_Enter_On_Background_Bind : Runtime.Method_Cache;
@@ -3783,8 +3919,1754 @@ package body Godot.DisplayServer is
       Window_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Window_Id);
    begin
       Runtime.Call (Pip_Mode_Set_Auto_Enter_On_Background_Bind, "DisplayServer",
-         "pip_mode_set_auto_enter_on_background", 1661950165, Godot.Handle (Self),
+         "pip_mode_set_auto_enter_on_background", 1661950165, Runtime.Not_Null (Godot.Handle (Self)),
          [Auto_Enter_On_Background_Argument'Address, Window_Id_Argument'Address], System.Null_Address);
+   end Pip_Mode_Set_Auto_Enter_On_Background;
+
+   function Has_Feature (Feature_Value : Godot.DisplayServer.Feature) return Boolean is
+   begin
+      return Has_Feature (Singleton, Feature_Value => Feature_Value);
+   end Has_Feature;
+
+   function Get_Name return Godot.GString is
+   begin
+      return Get_Name (Singleton);
+   end Get_Name;
+
+   procedure Help_Set_Search_Callbacks (Search_Callback : Godot.Callable; Action_Callback : Godot.Callable) is
+   begin
+      Help_Set_Search_Callbacks (Singleton, Search_Callback => Search_Callback, Action_Callback => Action_Callback);
+   end Help_Set_Search_Callbacks;
+
+   procedure Global_Menu_Set_Popup_Callbacks
+     (Menu_Root      : Godot.GString;
+      Open_Callback  : Godot.Callable;
+      Close_Callback : Godot.Callable) is
+   begin
+      Global_Menu_Set_Popup_Callbacks (Singleton, Menu_Root => Menu_Root, Open_Callback => Open_Callback,
+        Close_Callback => Close_Callback);
+   end Global_Menu_Set_Popup_Callbacks;
+
+   function Global_Menu_Add_Submenu_Item
+     (Menu_Root : Godot.GString;
+      Label     : Godot.GString;
+      Submenu   : Godot.GString;
+      Index     : Integer := -1) return Integer is
+   begin
+      return Global_Menu_Add_Submenu_Item (Singleton, Menu_Root => Menu_Root, Label => Label, Submenu => Submenu,
+        Index => Index);
+   end Global_Menu_Add_Submenu_Item;
+
+   function Global_Menu_Add_Item
+     (Menu_Root    : Godot.GString;
+      Label        : Godot.GString;
+      Callback     : Godot.Callable := Godot.Empty;
+      Key_Callback : Godot.Callable := Godot.Empty;
+      Tag          : Godot.Variant := Godot.NIL;
+      Accelerator  : Godot.Global_Scope.Key := Godot.Global_Scope.KEY_NONE;
+      Index        : Integer := -1) return Integer is
+   begin
+      return Global_Menu_Add_Item (Singleton, Menu_Root => Menu_Root, Label => Label, Callback => Callback,
+        Key_Callback => Key_Callback, Tag => Tag, Accelerator => Accelerator, Index => Index);
+   end Global_Menu_Add_Item;
+
+   function Global_Menu_Add_Check_Item
+     (Menu_Root    : Godot.GString;
+      Label        : Godot.GString;
+      Callback     : Godot.Callable := Godot.Empty;
+      Key_Callback : Godot.Callable := Godot.Empty;
+      Tag          : Godot.Variant := Godot.NIL;
+      Accelerator  : Godot.Global_Scope.Key := Godot.Global_Scope.KEY_NONE;
+      Index        : Integer := -1) return Integer is
+   begin
+      return Global_Menu_Add_Check_Item (Singleton, Menu_Root => Menu_Root, Label => Label, Callback => Callback,
+        Key_Callback => Key_Callback, Tag => Tag, Accelerator => Accelerator, Index => Index);
+   end Global_Menu_Add_Check_Item;
+
+   function Global_Menu_Add_Icon_Item
+     (Menu_Root    : Godot.GString;
+      Icon         : Godot.Texture2D.Texture2D'Class;
+      Label        : Godot.GString;
+      Callback     : Godot.Callable := Godot.Empty;
+      Key_Callback : Godot.Callable := Godot.Empty;
+      Tag          : Godot.Variant := Godot.NIL;
+      Accelerator  : Godot.Global_Scope.Key := Godot.Global_Scope.KEY_NONE;
+      Index        : Integer := -1) return Integer is
+   begin
+      return Global_Menu_Add_Icon_Item (Singleton, Menu_Root => Menu_Root, Icon => Icon, Label => Label,
+        Callback => Callback, Key_Callback => Key_Callback, Tag => Tag, Accelerator => Accelerator, Index => Index);
+   end Global_Menu_Add_Icon_Item;
+
+   function Global_Menu_Add_Icon_Check_Item
+     (Menu_Root    : Godot.GString;
+      Icon         : Godot.Texture2D.Texture2D'Class;
+      Label        : Godot.GString;
+      Callback     : Godot.Callable := Godot.Empty;
+      Key_Callback : Godot.Callable := Godot.Empty;
+      Tag          : Godot.Variant := Godot.NIL;
+      Accelerator  : Godot.Global_Scope.Key := Godot.Global_Scope.KEY_NONE;
+      Index        : Integer := -1) return Integer is
+   begin
+      return Global_Menu_Add_Icon_Check_Item (Singleton, Menu_Root => Menu_Root, Icon => Icon, Label => Label,
+        Callback => Callback, Key_Callback => Key_Callback, Tag => Tag, Accelerator => Accelerator, Index => Index);
+   end Global_Menu_Add_Icon_Check_Item;
+
+   function Global_Menu_Add_Radio_Check_Item
+     (Menu_Root    : Godot.GString;
+      Label        : Godot.GString;
+      Callback     : Godot.Callable := Godot.Empty;
+      Key_Callback : Godot.Callable := Godot.Empty;
+      Tag          : Godot.Variant := Godot.NIL;
+      Accelerator  : Godot.Global_Scope.Key := Godot.Global_Scope.KEY_NONE;
+      Index        : Integer := -1) return Integer is
+   begin
+      return Global_Menu_Add_Radio_Check_Item (Singleton, Menu_Root => Menu_Root, Label => Label, Callback => Callback,
+        Key_Callback => Key_Callback, Tag => Tag, Accelerator => Accelerator, Index => Index);
+   end Global_Menu_Add_Radio_Check_Item;
+
+   function Global_Menu_Add_Icon_Radio_Check_Item
+     (Menu_Root    : Godot.GString;
+      Icon         : Godot.Texture2D.Texture2D'Class;
+      Label        : Godot.GString;
+      Callback     : Godot.Callable := Godot.Empty;
+      Key_Callback : Godot.Callable := Godot.Empty;
+      Tag          : Godot.Variant := Godot.NIL;
+      Accelerator  : Godot.Global_Scope.Key := Godot.Global_Scope.KEY_NONE;
+      Index        : Integer := -1) return Integer is
+   begin
+      return Global_Menu_Add_Icon_Radio_Check_Item (Singleton, Menu_Root => Menu_Root, Icon => Icon, Label => Label,
+        Callback => Callback, Key_Callback => Key_Callback, Tag => Tag, Accelerator => Accelerator, Index => Index);
+   end Global_Menu_Add_Icon_Radio_Check_Item;
+
+   function Global_Menu_Add_Multistate_Item
+     (Menu_Root     : Godot.GString;
+      Label         : Godot.GString;
+      Max_States    : Integer;
+      Default_State : Integer;
+      Callback      : Godot.Callable := Godot.Empty;
+      Key_Callback  : Godot.Callable := Godot.Empty;
+      Tag           : Godot.Variant := Godot.NIL;
+      Accelerator   : Godot.Global_Scope.Key := Godot.Global_Scope.KEY_NONE;
+      Index         : Integer := -1) return Integer is
+   begin
+      return Global_Menu_Add_Multistate_Item (Singleton, Menu_Root => Menu_Root, Label => Label,
+        Max_States => Max_States, Default_State => Default_State, Callback => Callback, Key_Callback => Key_Callback,
+        Tag => Tag, Accelerator => Accelerator, Index => Index);
+   end Global_Menu_Add_Multistate_Item;
+
+   function Global_Menu_Add_Separator (Menu_Root : Godot.GString; Index : Integer := -1) return Integer is
+   begin
+      return Global_Menu_Add_Separator (Singleton, Menu_Root => Menu_Root, Index => Index);
+   end Global_Menu_Add_Separator;
+
+   function Global_Menu_Get_Item_Index_From_Text (Menu_Root : Godot.GString; Text : Godot.GString) return Integer is
+   begin
+      return Global_Menu_Get_Item_Index_From_Text (Singleton, Menu_Root => Menu_Root, Text => Text);
+   end Global_Menu_Get_Item_Index_From_Text;
+
+   function Global_Menu_Get_Item_Index_From_Tag (Menu_Root : Godot.GString; Tag : Godot.Variant) return Integer is
+   begin
+      return Global_Menu_Get_Item_Index_From_Tag (Singleton, Menu_Root => Menu_Root, Tag => Tag);
+   end Global_Menu_Get_Item_Index_From_Tag;
+
+   function Global_Menu_Is_Item_Checked (Menu_Root : Godot.GString; Idx : Integer) return Boolean is
+   begin
+      return Global_Menu_Is_Item_Checked (Singleton, Menu_Root => Menu_Root, Idx => Idx);
+   end Global_Menu_Is_Item_Checked;
+
+   function Global_Menu_Is_Item_Checkable (Menu_Root : Godot.GString; Idx : Integer) return Boolean is
+   begin
+      return Global_Menu_Is_Item_Checkable (Singleton, Menu_Root => Menu_Root, Idx => Idx);
+   end Global_Menu_Is_Item_Checkable;
+
+   function Global_Menu_Is_Item_Radio_Checkable (Menu_Root : Godot.GString; Idx : Integer) return Boolean is
+   begin
+      return Global_Menu_Is_Item_Radio_Checkable (Singleton, Menu_Root => Menu_Root, Idx => Idx);
+   end Global_Menu_Is_Item_Radio_Checkable;
+
+   function Global_Menu_Get_Item_Callback (Menu_Root : Godot.GString; Idx : Integer) return Godot.Callable is
+   begin
+      return Global_Menu_Get_Item_Callback (Singleton, Menu_Root => Menu_Root, Idx => Idx);
+   end Global_Menu_Get_Item_Callback;
+
+   function Global_Menu_Get_Item_Key_Callback (Menu_Root : Godot.GString; Idx : Integer) return Godot.Callable is
+   begin
+      return Global_Menu_Get_Item_Key_Callback (Singleton, Menu_Root => Menu_Root, Idx => Idx);
+   end Global_Menu_Get_Item_Key_Callback;
+
+   function Global_Menu_Get_Item_Tag (Menu_Root : Godot.GString; Idx : Integer) return Godot.Variant is
+   begin
+      return Global_Menu_Get_Item_Tag (Singleton, Menu_Root => Menu_Root, Idx => Idx);
+   end Global_Menu_Get_Item_Tag;
+
+   function Global_Menu_Get_Item_Text (Menu_Root : Godot.GString; Idx : Integer) return Godot.GString is
+   begin
+      return Global_Menu_Get_Item_Text (Singleton, Menu_Root => Menu_Root, Idx => Idx);
+   end Global_Menu_Get_Item_Text;
+
+   function Global_Menu_Get_Item_Submenu (Menu_Root : Godot.GString; Idx : Integer) return Godot.GString is
+   begin
+      return Global_Menu_Get_Item_Submenu (Singleton, Menu_Root => Menu_Root, Idx => Idx);
+   end Global_Menu_Get_Item_Submenu;
+
+   function Global_Menu_Get_Item_Accelerator (Menu_Root : Godot.GString; Idx : Integer) return Godot.Global_Scope.Key is
+   begin
+      return Global_Menu_Get_Item_Accelerator (Singleton, Menu_Root => Menu_Root, Idx => Idx);
+   end Global_Menu_Get_Item_Accelerator;
+
+   function Global_Menu_Is_Item_Disabled (Menu_Root : Godot.GString; Idx : Integer) return Boolean is
+   begin
+      return Global_Menu_Is_Item_Disabled (Singleton, Menu_Root => Menu_Root, Idx => Idx);
+   end Global_Menu_Is_Item_Disabled;
+
+   function Global_Menu_Is_Item_Hidden (Menu_Root : Godot.GString; Idx : Integer) return Boolean is
+   begin
+      return Global_Menu_Is_Item_Hidden (Singleton, Menu_Root => Menu_Root, Idx => Idx);
+   end Global_Menu_Is_Item_Hidden;
+
+   function Global_Menu_Get_Item_Tooltip (Menu_Root : Godot.GString; Idx : Integer) return Godot.GString is
+   begin
+      return Global_Menu_Get_Item_Tooltip (Singleton, Menu_Root => Menu_Root, Idx => Idx);
+   end Global_Menu_Get_Item_Tooltip;
+
+   function Global_Menu_Get_Item_State (Menu_Root : Godot.GString; Idx : Integer) return Integer is
+   begin
+      return Global_Menu_Get_Item_State (Singleton, Menu_Root => Menu_Root, Idx => Idx);
+   end Global_Menu_Get_Item_State;
+
+   function Global_Menu_Get_Item_Max_States (Menu_Root : Godot.GString; Idx : Integer) return Integer is
+   begin
+      return Global_Menu_Get_Item_Max_States (Singleton, Menu_Root => Menu_Root, Idx => Idx);
+   end Global_Menu_Get_Item_Max_States;
+
+   function Global_Menu_Get_Item_Icon
+     (Menu_Root : Godot.GString;
+      Idx       : Integer) return Godot.Texture2D.Texture2D'Class is
+   begin
+      return Global_Menu_Get_Item_Icon (Singleton, Menu_Root => Menu_Root, Idx => Idx);
+   end Global_Menu_Get_Item_Icon;
+
+   function Global_Menu_Get_Item_Indentation_Level (Menu_Root : Godot.GString; Idx : Integer) return Integer is
+   begin
+      return Global_Menu_Get_Item_Indentation_Level (Singleton, Menu_Root => Menu_Root, Idx => Idx);
+   end Global_Menu_Get_Item_Indentation_Level;
+
+   procedure Global_Menu_Set_Item_Checked
+     (Menu_Root : Godot.GString;
+      Idx       : Integer;
+      Checked   : Boolean) is
+   begin
+      Global_Menu_Set_Item_Checked (Singleton, Menu_Root => Menu_Root, Idx => Idx, Checked => Checked);
+   end Global_Menu_Set_Item_Checked;
+
+   procedure Global_Menu_Set_Item_Checkable
+     (Menu_Root : Godot.GString;
+      Idx       : Integer;
+      Checkable : Boolean) is
+   begin
+      Global_Menu_Set_Item_Checkable (Singleton, Menu_Root => Menu_Root, Idx => Idx, Checkable => Checkable);
+   end Global_Menu_Set_Item_Checkable;
+
+   procedure Global_Menu_Set_Item_Radio_Checkable
+     (Menu_Root : Godot.GString;
+      Idx       : Integer;
+      Checkable : Boolean) is
+   begin
+      Global_Menu_Set_Item_Radio_Checkable (Singleton, Menu_Root => Menu_Root, Idx => Idx, Checkable => Checkable);
+   end Global_Menu_Set_Item_Radio_Checkable;
+
+   procedure Global_Menu_Set_Item_Callback
+     (Menu_Root : Godot.GString;
+      Idx       : Integer;
+      Callback  : Godot.Callable) is
+   begin
+      Global_Menu_Set_Item_Callback (Singleton, Menu_Root => Menu_Root, Idx => Idx, Callback => Callback);
+   end Global_Menu_Set_Item_Callback;
+
+   procedure Global_Menu_Set_Item_Hover_Callbacks
+     (Menu_Root : Godot.GString;
+      Idx       : Integer;
+      Callback  : Godot.Callable) is
+   begin
+      Global_Menu_Set_Item_Hover_Callbacks (Singleton, Menu_Root => Menu_Root, Idx => Idx, Callback => Callback);
+   end Global_Menu_Set_Item_Hover_Callbacks;
+
+   procedure Global_Menu_Set_Item_Key_Callback
+     (Menu_Root    : Godot.GString;
+      Idx          : Integer;
+      Key_Callback : Godot.Callable) is
+   begin
+      Global_Menu_Set_Item_Key_Callback (Singleton, Menu_Root => Menu_Root, Idx => Idx, Key_Callback => Key_Callback);
+   end Global_Menu_Set_Item_Key_Callback;
+
+   procedure Global_Menu_Set_Item_Tag
+     (Menu_Root : Godot.GString;
+      Idx       : Integer;
+      Tag       : Godot.Variant) is
+   begin
+      Global_Menu_Set_Item_Tag (Singleton, Menu_Root => Menu_Root, Idx => Idx, Tag => Tag);
+   end Global_Menu_Set_Item_Tag;
+
+   procedure Global_Menu_Set_Item_Text
+     (Menu_Root : Godot.GString;
+      Idx       : Integer;
+      Text      : Godot.GString) is
+   begin
+      Global_Menu_Set_Item_Text (Singleton, Menu_Root => Menu_Root, Idx => Idx, Text => Text);
+   end Global_Menu_Set_Item_Text;
+
+   procedure Global_Menu_Set_Item_Submenu
+     (Menu_Root : Godot.GString;
+      Idx       : Integer;
+      Submenu   : Godot.GString) is
+   begin
+      Global_Menu_Set_Item_Submenu (Singleton, Menu_Root => Menu_Root, Idx => Idx, Submenu => Submenu);
+   end Global_Menu_Set_Item_Submenu;
+
+   procedure Global_Menu_Set_Item_Accelerator
+     (Menu_Root : Godot.GString;
+      Idx       : Integer;
+      Keycode   : Godot.Global_Scope.Key) is
+   begin
+      Global_Menu_Set_Item_Accelerator (Singleton, Menu_Root => Menu_Root, Idx => Idx, Keycode => Keycode);
+   end Global_Menu_Set_Item_Accelerator;
+
+   procedure Global_Menu_Set_Item_Disabled
+     (Menu_Root : Godot.GString;
+      Idx       : Integer;
+      Disabled  : Boolean) is
+   begin
+      Global_Menu_Set_Item_Disabled (Singleton, Menu_Root => Menu_Root, Idx => Idx, Disabled => Disabled);
+   end Global_Menu_Set_Item_Disabled;
+
+   procedure Global_Menu_Set_Item_Hidden
+     (Menu_Root : Godot.GString;
+      Idx       : Integer;
+      Hidden    : Boolean) is
+   begin
+      Global_Menu_Set_Item_Hidden (Singleton, Menu_Root => Menu_Root, Idx => Idx, Hidden => Hidden);
+   end Global_Menu_Set_Item_Hidden;
+
+   procedure Global_Menu_Set_Item_Tooltip
+     (Menu_Root : Godot.GString;
+      Idx       : Integer;
+      Tooltip   : Godot.GString) is
+   begin
+      Global_Menu_Set_Item_Tooltip (Singleton, Menu_Root => Menu_Root, Idx => Idx, Tooltip => Tooltip);
+   end Global_Menu_Set_Item_Tooltip;
+
+   procedure Global_Menu_Set_Item_State
+     (Menu_Root : Godot.GString;
+      Idx       : Integer;
+      State     : Integer) is
+   begin
+      Global_Menu_Set_Item_State (Singleton, Menu_Root => Menu_Root, Idx => Idx, State => State);
+   end Global_Menu_Set_Item_State;
+
+   procedure Global_Menu_Set_Item_Max_States
+     (Menu_Root  : Godot.GString;
+      Idx        : Integer;
+      Max_States : Integer) is
+   begin
+      Global_Menu_Set_Item_Max_States (Singleton, Menu_Root => Menu_Root, Idx => Idx, Max_States => Max_States);
+   end Global_Menu_Set_Item_Max_States;
+
+   procedure Global_Menu_Set_Item_Icon
+     (Menu_Root : Godot.GString;
+      Idx       : Integer;
+      Icon      : Godot.Texture2D.Texture2D'Class) is
+   begin
+      Global_Menu_Set_Item_Icon (Singleton, Menu_Root => Menu_Root, Idx => Idx, Icon => Icon);
+   end Global_Menu_Set_Item_Icon;
+
+   procedure Global_Menu_Set_Item_Indentation_Level
+     (Menu_Root : Godot.GString;
+      Idx       : Integer;
+      Level     : Integer) is
+   begin
+      Global_Menu_Set_Item_Indentation_Level (Singleton, Menu_Root => Menu_Root, Idx => Idx, Level => Level);
+   end Global_Menu_Set_Item_Indentation_Level;
+
+   function Global_Menu_Get_Item_Count (Menu_Root : Godot.GString) return Integer is
+   begin
+      return Global_Menu_Get_Item_Count (Singleton, Menu_Root => Menu_Root);
+   end Global_Menu_Get_Item_Count;
+
+   procedure Global_Menu_Remove_Item (Menu_Root : Godot.GString; Idx : Integer) is
+   begin
+      Global_Menu_Remove_Item (Singleton, Menu_Root => Menu_Root, Idx => Idx);
+   end Global_Menu_Remove_Item;
+
+   procedure Global_Menu_Clear (Menu_Root : Godot.GString) is
+   begin
+      Global_Menu_Clear (Singleton, Menu_Root => Menu_Root);
+   end Global_Menu_Clear;
+
+   function Global_Menu_Get_System_Menu_Roots return Godot.Dictionary is
+   begin
+      return Global_Menu_Get_System_Menu_Roots (Singleton);
+   end Global_Menu_Get_System_Menu_Roots;
+
+   function Tts_Is_Speaking return Boolean is
+   begin
+      return Tts_Is_Speaking (Singleton);
+   end Tts_Is_Speaking;
+
+   function Tts_Is_Paused return Boolean is
+   begin
+      return Tts_Is_Paused (Singleton);
+   end Tts_Is_Paused;
+
+   function Tts_Get_Voices return Godot.GArray is
+   begin
+      return Tts_Get_Voices (Singleton);
+   end Tts_Get_Voices;
+
+   function Tts_Get_Voices_For_Language (Language : Godot.GString) return Godot.PackedStringArray is
+   begin
+      return Tts_Get_Voices_For_Language (Singleton, Language => Language);
+   end Tts_Get_Voices_For_Language;
+
+   procedure Tts_Speak
+     (Text         : Godot.GString;
+      Voice        : Godot.GString;
+      Volume       : Integer := 50;
+      Pitch        : Float := 1.0;
+      Rate         : Float := 1.0;
+      Utterance_Id : Long_Long_Integer := 0;
+      Interrupt    : Boolean := False) is
+   begin
+      Tts_Speak (Singleton, Text => Text, Voice => Voice, Volume => Volume, Pitch => Pitch, Rate => Rate,
+        Utterance_Id => Utterance_Id, Interrupt => Interrupt);
+   end Tts_Speak;
+
+   procedure Tts_Pause is
+   begin
+      Tts_Pause (Singleton);
+   end Tts_Pause;
+
+   procedure Tts_Resume is
+   begin
+      Tts_Resume (Singleton);
+   end Tts_Resume;
+
+   procedure Tts_Stop is
+   begin
+      Tts_Stop (Singleton);
+   end Tts_Stop;
+
+   procedure Tts_Set_Utterance_Callback
+     (Event          : Godot.DisplayServer.TTSUtteranceEvent;
+      Callable_Value : Godot.Callable) is
+   begin
+      Tts_Set_Utterance_Callback (Singleton, Event => Event, Callable_Value => Callable_Value);
+   end Tts_Set_Utterance_Callback;
+
+   function Is_Dark_Mode_Supported return Boolean is
+   begin
+      return Is_Dark_Mode_Supported (Singleton);
+   end Is_Dark_Mode_Supported;
+
+   function Is_Dark_Mode return Boolean is
+   begin
+      return Is_Dark_Mode (Singleton);
+   end Is_Dark_Mode;
+
+   function Get_Accent_Color return Godot.Color is
+   begin
+      return Get_Accent_Color (Singleton);
+   end Get_Accent_Color;
+
+   function Get_Base_Color return Godot.Color is
+   begin
+      return Get_Base_Color (Singleton);
+   end Get_Base_Color;
+
+   procedure Set_System_Theme_Change_Callback (Callable_Value : Godot.Callable) is
+   begin
+      Set_System_Theme_Change_Callback (Singleton, Callable_Value => Callable_Value);
+   end Set_System_Theme_Change_Callback;
+
+   procedure Mouse_Set_Mode (Mouse_Mode : Godot.DisplayServer.MouseMode) is
+   begin
+      Mouse_Set_Mode (Singleton, Mouse_Mode => Mouse_Mode);
+   end Mouse_Set_Mode;
+
+   function Mouse_Get_Mode return Godot.DisplayServer.MouseMode is
+   begin
+      return Mouse_Get_Mode (Singleton);
+   end Mouse_Get_Mode;
+
+   procedure Warp_Mouse (Position : Godot.Vector2i) is
+   begin
+      Warp_Mouse (Singleton, Position => Position);
+   end Warp_Mouse;
+
+   function Mouse_Get_Position return Godot.Vector2i is
+   begin
+      return Mouse_Get_Position (Singleton);
+   end Mouse_Get_Position;
+
+   function Mouse_Get_Button_State return Godot.Global_Scope.MouseButtonMask is
+   begin
+      return Mouse_Get_Button_State (Singleton);
+   end Mouse_Get_Button_State;
+
+   procedure Clipboard_Set (Clipboard : Godot.GString) is
+   begin
+      Clipboard_Set (Singleton, Clipboard => Clipboard);
+   end Clipboard_Set;
+
+   function Clipboard_Get return Godot.GString is
+   begin
+      return Clipboard_Get (Singleton);
+   end Clipboard_Get;
+
+   function Clipboard_Get_Image return Godot.Image.Image'Class is
+   begin
+      return Clipboard_Get_Image (Singleton);
+   end Clipboard_Get_Image;
+
+   function Clipboard_Has return Boolean is
+   begin
+      return Clipboard_Has (Singleton);
+   end Clipboard_Has;
+
+   function Clipboard_Has_Image return Boolean is
+   begin
+      return Clipboard_Has_Image (Singleton);
+   end Clipboard_Has_Image;
+
+   procedure Clipboard_Set_Primary (Clipboard_Primary : Godot.GString) is
+   begin
+      Clipboard_Set_Primary (Singleton, Clipboard_Primary => Clipboard_Primary);
+   end Clipboard_Set_Primary;
+
+   function Clipboard_Get_Primary return Godot.GString is
+   begin
+      return Clipboard_Get_Primary (Singleton);
+   end Clipboard_Get_Primary;
+
+   function Get_Display_Cutouts (Screen : Integer := -1) return Godot.GArray is
+   begin
+      return Get_Display_Cutouts (Singleton, Screen => Screen);
+   end Get_Display_Cutouts;
+
+   function Get_Display_Safe_Area (Screen : Integer := -1) return Godot.Rect2i is
+   begin
+      return Get_Display_Safe_Area (Singleton, Screen => Screen);
+   end Get_Display_Safe_Area;
+
+   function Get_Screen_Count return Integer is
+   begin
+      return Get_Screen_Count (Singleton);
+   end Get_Screen_Count;
+
+   function Get_Primary_Screen return Integer is
+   begin
+      return Get_Primary_Screen (Singleton);
+   end Get_Primary_Screen;
+
+   function Get_Keyboard_Focus_Screen return Integer is
+   begin
+      return Get_Keyboard_Focus_Screen (Singleton);
+   end Get_Keyboard_Focus_Screen;
+
+   function Get_Screen_From_Rect (Rect : Godot.Rect2) return Integer is
+   begin
+      return Get_Screen_From_Rect (Singleton, Rect => Rect);
+   end Get_Screen_From_Rect;
+
+   function Screen_Get_Position (Screen : Integer := -1) return Godot.Vector2i is
+   begin
+      return Screen_Get_Position (Singleton, Screen => Screen);
+   end Screen_Get_Position;
+
+   function Screen_Get_Size (Screen : Integer := -1) return Godot.Vector2i is
+   begin
+      return Screen_Get_Size (Singleton, Screen => Screen);
+   end Screen_Get_Size;
+
+   function Screen_Get_Usable_Rect (Screen : Integer := -1) return Godot.Rect2i is
+   begin
+      return Screen_Get_Usable_Rect (Singleton, Screen => Screen);
+   end Screen_Get_Usable_Rect;
+
+   function Screen_Get_Dpi (Screen : Integer := -1) return Integer is
+   begin
+      return Screen_Get_Dpi (Singleton, Screen => Screen);
+   end Screen_Get_Dpi;
+
+   function Screen_Get_Scale (Screen : Integer := -1) return Float is
+   begin
+      return Screen_Get_Scale (Singleton, Screen => Screen);
+   end Screen_Get_Scale;
+
+   function Is_Touchscreen_Available return Boolean is
+   begin
+      return Is_Touchscreen_Available (Singleton);
+   end Is_Touchscreen_Available;
+
+   function Screen_Get_Max_Scale return Float is
+   begin
+      return Screen_Get_Max_Scale (Singleton);
+   end Screen_Get_Max_Scale;
+
+   function Screen_Get_Refresh_Rate (Screen : Integer := -1) return Float is
+   begin
+      return Screen_Get_Refresh_Rate (Singleton, Screen => Screen);
+   end Screen_Get_Refresh_Rate;
+
+   function Screen_Get_Pixel (Position : Godot.Vector2i) return Godot.Color is
+   begin
+      return Screen_Get_Pixel (Singleton, Position => Position);
+   end Screen_Get_Pixel;
+
+   function Screen_Get_Image (Screen : Integer := -1) return Godot.Image.Image'Class is
+   begin
+      return Screen_Get_Image (Singleton, Screen => Screen);
+   end Screen_Get_Image;
+
+   function Screen_Get_Image_Rect (Rect : Godot.Rect2i) return Godot.Image.Image'Class is
+   begin
+      return Screen_Get_Image_Rect (Singleton, Rect => Rect);
+   end Screen_Get_Image_Rect;
+
+   procedure Screen_Set_Orientation (Orientation : Godot.DisplayServer.ScreenOrientation; Screen : Integer := -1) is
+   begin
+      Screen_Set_Orientation (Singleton, Orientation => Orientation, Screen => Screen);
+   end Screen_Set_Orientation;
+
+   function Screen_Get_Orientation (Screen : Integer := -1) return Godot.DisplayServer.ScreenOrientation is
+   begin
+      return Screen_Get_Orientation (Singleton, Screen => Screen);
+   end Screen_Get_Orientation;
+
+   procedure Screen_Set_Keep_On (Enable : Boolean) is
+   begin
+      Screen_Set_Keep_On (Singleton, Enable => Enable);
+   end Screen_Set_Keep_On;
+
+   function Screen_Is_Kept_On return Boolean is
+   begin
+      return Screen_Is_Kept_On (Singleton);
+   end Screen_Is_Kept_On;
+
+   function Get_Window_List return Godot.PackedInt32Array is
+   begin
+      return Get_Window_List (Singleton);
+   end Get_Window_List;
+
+   function Get_Window_At_Screen_Position (Position : Godot.Vector2i) return Integer is
+   begin
+      return Get_Window_At_Screen_Position (Singleton, Position => Position);
+   end Get_Window_At_Screen_Position;
+
+   function Window_Get_Native_Handle
+     (Handle_Type : Godot.DisplayServer.HandleType;
+      Window_Id   : Integer := 0) return Long_Long_Integer is
+   begin
+      return Window_Get_Native_Handle (Singleton, Handle_Type => Handle_Type, Window_Id => Window_Id);
+   end Window_Get_Native_Handle;
+
+   function Window_Get_Active_Popup return Integer is
+   begin
+      return Window_Get_Active_Popup (Singleton);
+   end Window_Get_Active_Popup;
+
+   procedure Window_Set_Popup_Safe_Rect (Window : Integer; Rect : Godot.Rect2i) is
+   begin
+      Window_Set_Popup_Safe_Rect (Singleton, Window => Window, Rect => Rect);
+   end Window_Set_Popup_Safe_Rect;
+
+   function Window_Get_Popup_Safe_Rect (Window : Integer) return Godot.Rect2i is
+   begin
+      return Window_Get_Popup_Safe_Rect (Singleton, Window => Window);
+   end Window_Get_Popup_Safe_Rect;
+
+   procedure Window_Set_Title (Title : Godot.GString; Window_Id : Integer := 0) is
+   begin
+      Window_Set_Title (Singleton, Title => Title, Window_Id => Window_Id);
+   end Window_Set_Title;
+
+   function Window_Get_Title_Size (Title : Godot.GString; Window_Id : Integer := 0) return Godot.Vector2i is
+   begin
+      return Window_Get_Title_Size (Singleton, Title => Title, Window_Id => Window_Id);
+   end Window_Get_Title_Size;
+
+   procedure Window_Set_Mouse_Passthrough (Region : Godot.PackedVector2Array; Window_Id : Integer := 0) is
+   begin
+      Window_Set_Mouse_Passthrough (Singleton, Region => Region, Window_Id => Window_Id);
+   end Window_Set_Mouse_Passthrough;
+
+   function Window_Get_Current_Screen (Window_Id : Integer := 0) return Integer is
+   begin
+      return Window_Get_Current_Screen (Singleton, Window_Id => Window_Id);
+   end Window_Get_Current_Screen;
+
+   procedure Window_Set_Current_Screen (Screen : Integer; Window_Id : Integer := 0) is
+   begin
+      Window_Set_Current_Screen (Singleton, Screen => Screen, Window_Id => Window_Id);
+   end Window_Set_Current_Screen;
+
+   function Window_Get_Position (Window_Id : Integer := 0) return Godot.Vector2i is
+   begin
+      return Window_Get_Position (Singleton, Window_Id => Window_Id);
+   end Window_Get_Position;
+
+   function Window_Get_Position_With_Decorations (Window_Id : Integer := 0) return Godot.Vector2i is
+   begin
+      return Window_Get_Position_With_Decorations (Singleton, Window_Id => Window_Id);
+   end Window_Get_Position_With_Decorations;
+
+   procedure Window_Set_Position (Position : Godot.Vector2i; Window_Id : Integer := 0) is
+   begin
+      Window_Set_Position (Singleton, Position => Position, Window_Id => Window_Id);
+   end Window_Set_Position;
+
+   function Window_Get_Size (Window_Id : Integer := 0) return Godot.Vector2i is
+   begin
+      return Window_Get_Size (Singleton, Window_Id => Window_Id);
+   end Window_Get_Size;
+
+   procedure Window_Set_Size (Size : Godot.Vector2i; Window_Id : Integer := 0) is
+   begin
+      Window_Set_Size (Singleton, Size => Size, Window_Id => Window_Id);
+   end Window_Set_Size;
+
+   procedure Window_Set_Rect_Changed_Callback (Callback : Godot.Callable; Window_Id : Integer := 0) is
+   begin
+      Window_Set_Rect_Changed_Callback (Singleton, Callback => Callback, Window_Id => Window_Id);
+   end Window_Set_Rect_Changed_Callback;
+
+   procedure Window_Set_Window_Event_Callback (Callback : Godot.Callable; Window_Id : Integer := 0) is
+   begin
+      Window_Set_Window_Event_Callback (Singleton, Callback => Callback, Window_Id => Window_Id);
+   end Window_Set_Window_Event_Callback;
+
+   procedure Window_Set_Input_Event_Callback (Callback : Godot.Callable; Window_Id : Integer := 0) is
+   begin
+      Window_Set_Input_Event_Callback (Singleton, Callback => Callback, Window_Id => Window_Id);
+   end Window_Set_Input_Event_Callback;
+
+   procedure Window_Set_Input_Text_Callback (Callback : Godot.Callable; Window_Id : Integer := 0) is
+   begin
+      Window_Set_Input_Text_Callback (Singleton, Callback => Callback, Window_Id => Window_Id);
+   end Window_Set_Input_Text_Callback;
+
+   procedure Window_Set_Drop_Files_Callback (Callback : Godot.Callable; Window_Id : Integer := 0) is
+   begin
+      Window_Set_Drop_Files_Callback (Singleton, Callback => Callback, Window_Id => Window_Id);
+   end Window_Set_Drop_Files_Callback;
+
+   function Window_Get_Attached_Instance_Id (Window_Id : Integer := 0) return Interfaces.Unsigned_64 is
+   begin
+      return Window_Get_Attached_Instance_Id (Singleton, Window_Id => Window_Id);
+   end Window_Get_Attached_Instance_Id;
+
+   function Window_Get_Max_Size (Window_Id : Integer := 0) return Godot.Vector2i is
+   begin
+      return Window_Get_Max_Size (Singleton, Window_Id => Window_Id);
+   end Window_Get_Max_Size;
+
+   procedure Window_Set_Max_Size (Max_Size : Godot.Vector2i; Window_Id : Integer := 0) is
+   begin
+      Window_Set_Max_Size (Singleton, Max_Size => Max_Size, Window_Id => Window_Id);
+   end Window_Set_Max_Size;
+
+   function Window_Get_Min_Size (Window_Id : Integer := 0) return Godot.Vector2i is
+   begin
+      return Window_Get_Min_Size (Singleton, Window_Id => Window_Id);
+   end Window_Get_Min_Size;
+
+   procedure Window_Set_Min_Size (Min_Size : Godot.Vector2i; Window_Id : Integer := 0) is
+   begin
+      Window_Set_Min_Size (Singleton, Min_Size => Min_Size, Window_Id => Window_Id);
+   end Window_Set_Min_Size;
+
+   function Window_Get_Size_With_Decorations (Window_Id : Integer := 0) return Godot.Vector2i is
+   begin
+      return Window_Get_Size_With_Decorations (Singleton, Window_Id => Window_Id);
+   end Window_Get_Size_With_Decorations;
+
+   function Window_Get_Mode (Window_Id : Integer := 0) return Godot.DisplayServer.WindowMode is
+   begin
+      return Window_Get_Mode (Singleton, Window_Id => Window_Id);
+   end Window_Get_Mode;
+
+   procedure Window_Set_Mode (Mode : Godot.DisplayServer.WindowMode; Window_Id : Integer := 0) is
+   begin
+      Window_Set_Mode (Singleton, Mode => Mode, Window_Id => Window_Id);
+   end Window_Set_Mode;
+
+   procedure Window_Set_Flag
+     (Flag      : Godot.DisplayServer.WindowFlags;
+      Enabled   : Boolean;
+      Window_Id : Integer := 0) is
+   begin
+      Window_Set_Flag (Singleton, Flag => Flag, Enabled => Enabled, Window_Id => Window_Id);
+   end Window_Set_Flag;
+
+   function Window_Get_Flag (Flag : Godot.DisplayServer.WindowFlags; Window_Id : Integer := 0) return Boolean is
+   begin
+      return Window_Get_Flag (Singleton, Flag => Flag, Window_Id => Window_Id);
+   end Window_Get_Flag;
+
+   procedure Window_Set_Icon (Icon : Godot.Image.Image'Class; Window_Id : Integer := 0) is
+   begin
+      Window_Set_Icon (Singleton, Icon => Icon, Window_Id => Window_Id);
+   end Window_Set_Icon;
+
+   procedure Window_Set_Window_Buttons_Offset (Offset : Godot.Vector2i; Window_Id : Integer := 0) is
+   begin
+      Window_Set_Window_Buttons_Offset (Singleton, Offset => Offset, Window_Id => Window_Id);
+   end Window_Set_Window_Buttons_Offset;
+
+   function Window_Get_Safe_Title_Margins (Window_Id : Integer := 0) return Godot.Vector3i is
+   begin
+      return Window_Get_Safe_Title_Margins (Singleton, Window_Id => Window_Id);
+   end Window_Get_Safe_Title_Margins;
+
+   procedure Window_Request_Attention (Window_Id : Integer := 0) is
+   begin
+      Window_Request_Attention (Singleton, Window_Id => Window_Id);
+   end Window_Request_Attention;
+
+   procedure Window_Set_Taskbar_Progress_Value (Value : Float; Window_Id : Integer := 0) is
+   begin
+      Window_Set_Taskbar_Progress_Value (Singleton, Value => Value, Window_Id => Window_Id);
+   end Window_Set_Taskbar_Progress_Value;
+
+   procedure Window_Set_Taskbar_Progress_State (State : Godot.DisplayServer.ProgressState; Window_Id : Integer := 0) is
+   begin
+      Window_Set_Taskbar_Progress_State (Singleton, State => State, Window_Id => Window_Id);
+   end Window_Set_Taskbar_Progress_State;
+
+   procedure Window_Move_To_Foreground (Window_Id : Integer := 0) is
+   begin
+      Window_Move_To_Foreground (Singleton, Window_Id => Window_Id);
+   end Window_Move_To_Foreground;
+
+   function Window_Is_Focused (Window_Id : Integer := 0) return Boolean is
+   begin
+      return Window_Is_Focused (Singleton, Window_Id => Window_Id);
+   end Window_Is_Focused;
+
+   function Window_Can_Draw (Window_Id : Integer := 0) return Boolean is
+   begin
+      return Window_Can_Draw (Singleton, Window_Id => Window_Id);
+   end Window_Can_Draw;
+
+   procedure Window_Set_Transient (Window_Id : Integer; Parent_Window_Id : Integer) is
+   begin
+      Window_Set_Transient (Singleton, Window_Id => Window_Id, Parent_Window_Id => Parent_Window_Id);
+   end Window_Set_Transient;
+
+   procedure Window_Set_Exclusive (Window_Id : Integer; Exclusive : Boolean) is
+   begin
+      Window_Set_Exclusive (Singleton, Window_Id => Window_Id, Exclusive => Exclusive);
+   end Window_Set_Exclusive;
+
+   procedure Window_Set_Ime_Active (Active : Boolean; Window_Id : Integer := 0) is
+   begin
+      Window_Set_Ime_Active (Singleton, Active => Active, Window_Id => Window_Id);
+   end Window_Set_Ime_Active;
+
+   procedure Window_Set_Ime_Position (Position : Godot.Vector2i; Window_Id : Integer := 0) is
+   begin
+      Window_Set_Ime_Position (Singleton, Position => Position, Window_Id => Window_Id);
+   end Window_Set_Ime_Position;
+
+   procedure Window_Set_Ime_Rect (Rect : Godot.Rect2i; Window_Id : Integer := 0) is
+   begin
+      Window_Set_Ime_Rect (Singleton, Rect => Rect, Window_Id => Window_Id);
+   end Window_Set_Ime_Rect;
+
+   procedure Window_Set_Vsync_Mode (Vsync_Mode : Godot.DisplayServer.VSyncMode; Window_Id : Integer := 0) is
+   begin
+      Window_Set_Vsync_Mode (Singleton, Vsync_Mode => Vsync_Mode, Window_Id => Window_Id);
+   end Window_Set_Vsync_Mode;
+
+   function Window_Get_Vsync_Mode (Window_Id : Integer := 0) return Godot.DisplayServer.VSyncMode is
+   begin
+      return Window_Get_Vsync_Mode (Singleton, Window_Id => Window_Id);
+   end Window_Get_Vsync_Mode;
+
+   function Window_Is_Hdr_Output_Supported (Window_Id : Integer := 0) return Boolean is
+   begin
+      return Window_Is_Hdr_Output_Supported (Singleton, Window_Id => Window_Id);
+   end Window_Is_Hdr_Output_Supported;
+
+   procedure Window_Request_Hdr_Output (Enable : Boolean; Window_Id : Integer := 0) is
+   begin
+      Window_Request_Hdr_Output (Singleton, Enable => Enable, Window_Id => Window_Id);
+   end Window_Request_Hdr_Output;
+
+   function Window_Is_Hdr_Output_Requested (Window_Id : Integer := 0) return Boolean is
+   begin
+      return Window_Is_Hdr_Output_Requested (Singleton, Window_Id => Window_Id);
+   end Window_Is_Hdr_Output_Requested;
+
+   function Window_Is_Hdr_Output_Enabled (Window_Id : Integer := 0) return Boolean is
+   begin
+      return Window_Is_Hdr_Output_Enabled (Singleton, Window_Id => Window_Id);
+   end Window_Is_Hdr_Output_Enabled;
+
+   procedure Window_Set_Hdr_Output_Reference_Luminance (Reference_Luminance : Float; Window_Id : Integer := 0) is
+   begin
+      Window_Set_Hdr_Output_Reference_Luminance (Singleton, Reference_Luminance => Reference_Luminance,
+        Window_Id => Window_Id);
+   end Window_Set_Hdr_Output_Reference_Luminance;
+
+   function Window_Get_Hdr_Output_Reference_Luminance (Window_Id : Integer := 0) return Float is
+   begin
+      return Window_Get_Hdr_Output_Reference_Luminance (Singleton, Window_Id => Window_Id);
+   end Window_Get_Hdr_Output_Reference_Luminance;
+
+   function Window_Get_Hdr_Output_Current_Reference_Luminance (Window_Id : Integer := 0) return Float is
+   begin
+      return Window_Get_Hdr_Output_Current_Reference_Luminance (Singleton, Window_Id => Window_Id);
+   end Window_Get_Hdr_Output_Current_Reference_Luminance;
+
+   procedure Window_Set_Hdr_Output_Max_Luminance (Max_Luminance : Float; Window_Id : Integer := 0) is
+   begin
+      Window_Set_Hdr_Output_Max_Luminance (Singleton, Max_Luminance => Max_Luminance, Window_Id => Window_Id);
+   end Window_Set_Hdr_Output_Max_Luminance;
+
+   function Window_Get_Hdr_Output_Max_Luminance (Window_Id : Integer := 0) return Float is
+   begin
+      return Window_Get_Hdr_Output_Max_Luminance (Singleton, Window_Id => Window_Id);
+   end Window_Get_Hdr_Output_Max_Luminance;
+
+   function Window_Get_Hdr_Output_Current_Max_Luminance (Window_Id : Integer := 0) return Float is
+   begin
+      return Window_Get_Hdr_Output_Current_Max_Luminance (Singleton, Window_Id => Window_Id);
+   end Window_Get_Hdr_Output_Current_Max_Luminance;
+
+   function Window_Get_Output_Max_Linear_Value (Window_Id : Integer := 0) return Float is
+   begin
+      return Window_Get_Output_Max_Linear_Value (Singleton, Window_Id => Window_Id);
+   end Window_Get_Output_Max_Linear_Value;
+
+   function Window_Is_Maximize_Allowed (Window_Id : Integer := 0) return Boolean is
+   begin
+      return Window_Is_Maximize_Allowed (Singleton, Window_Id => Window_Id);
+   end Window_Is_Maximize_Allowed;
+
+   function Window_Maximize_On_Title_Dbl_Click return Boolean is
+   begin
+      return Window_Maximize_On_Title_Dbl_Click (Singleton);
+   end Window_Maximize_On_Title_Dbl_Click;
+
+   function Window_Minimize_On_Title_Dbl_Click return Boolean is
+   begin
+      return Window_Minimize_On_Title_Dbl_Click (Singleton);
+   end Window_Minimize_On_Title_Dbl_Click;
+
+   procedure Window_Start_Drag (Window_Id : Integer := 0) is
+   begin
+      Window_Start_Drag (Singleton, Window_Id => Window_Id);
+   end Window_Start_Drag;
+
+   procedure Window_Start_Resize (Edge : Godot.DisplayServer.WindowResizeEdge; Window_Id : Integer := 0) is
+   begin
+      Window_Start_Resize (Singleton, Edge => Edge, Window_Id => Window_Id);
+   end Window_Start_Resize;
+
+   procedure Window_Set_Color (Color_Value : Godot.Color) is
+   begin
+      Window_Set_Color (Singleton, Color_Value => Color_Value);
+   end Window_Set_Color;
+
+   function Accessibility_Should_Increase_Contrast return Integer is
+   begin
+      return Accessibility_Should_Increase_Contrast (Singleton);
+   end Accessibility_Should_Increase_Contrast;
+
+   function Accessibility_Should_Reduce_Animation return Integer is
+   begin
+      return Accessibility_Should_Reduce_Animation (Singleton);
+   end Accessibility_Should_Reduce_Animation;
+
+   function Accessibility_Should_Reduce_Transparency return Integer is
+   begin
+      return Accessibility_Should_Reduce_Transparency (Singleton);
+   end Accessibility_Should_Reduce_Transparency;
+
+   function Accessibility_Screen_Reader_Active return Integer is
+   begin
+      return Accessibility_Screen_Reader_Active (Singleton);
+   end Accessibility_Screen_Reader_Active;
+
+   function Accessibility_Create_Element
+     (Window_Id : Integer;
+      Role      : Godot.DisplayServer.AccessibilityRole) return Godot.RID is
+   begin
+      return Accessibility_Create_Element (Singleton, Window_Id => Window_Id, Role => Role);
+   end Accessibility_Create_Element;
+
+   function Accessibility_Create_Sub_Element
+     (Parent_Rid : Godot.RID;
+      Role       : Godot.DisplayServer.AccessibilityRole;
+      Insert_Pos : Integer := -1) return Godot.RID is
+   begin
+      return Accessibility_Create_Sub_Element (Singleton, Parent_Rid => Parent_Rid, Role => Role,
+        Insert_Pos => Insert_Pos);
+   end Accessibility_Create_Sub_Element;
+
+   function Accessibility_Create_Sub_Text_Edit_Elements
+     (Parent_Rid   : Godot.RID;
+      Shaped_Text  : Godot.RID;
+      Min_Height   : Float;
+      Insert_Pos   : Integer := -1;
+      Is_Last_Line : Boolean := False) return Godot.RID is
+   begin
+      return Accessibility_Create_Sub_Text_Edit_Elements (Singleton, Parent_Rid => Parent_Rid,
+        Shaped_Text => Shaped_Text, Min_Height => Min_Height, Insert_Pos => Insert_Pos, Is_Last_Line => Is_Last_Line);
+   end Accessibility_Create_Sub_Text_Edit_Elements;
+
+   function Accessibility_Has_Element (Id : Godot.RID) return Boolean is
+   begin
+      return Accessibility_Has_Element (Singleton, Id => Id);
+   end Accessibility_Has_Element;
+
+   procedure Accessibility_Free_Element (Id : Godot.RID) is
+   begin
+      Accessibility_Free_Element (Singleton, Id => Id);
+   end Accessibility_Free_Element;
+
+   procedure Accessibility_Element_Set_Meta (Id : Godot.RID; Meta : Godot.Variant) is
+   begin
+      Accessibility_Element_Set_Meta (Singleton, Id => Id, Meta => Meta);
+   end Accessibility_Element_Set_Meta;
+
+   function Accessibility_Element_Get_Meta (Id : Godot.RID) return Godot.Variant is
+   begin
+      return Accessibility_Element_Get_Meta (Singleton, Id => Id);
+   end Accessibility_Element_Get_Meta;
+
+   procedure Accessibility_Set_Window_Rect
+     (Window_Id : Integer;
+      Rect_Out  : Godot.Rect2;
+      Rect_In   : Godot.Rect2) is
+   begin
+      Accessibility_Set_Window_Rect (Singleton, Window_Id => Window_Id, Rect_Out => Rect_Out, Rect_In => Rect_In);
+   end Accessibility_Set_Window_Rect;
+
+   procedure Accessibility_Set_Window_Focused (Window_Id : Integer; Focused : Boolean) is
+   begin
+      Accessibility_Set_Window_Focused (Singleton, Window_Id => Window_Id, Focused => Focused);
+   end Accessibility_Set_Window_Focused;
+
+   procedure Accessibility_Update_Set_Focus (Id : Godot.RID) is
+   begin
+      Accessibility_Update_Set_Focus (Singleton, Id => Id);
+   end Accessibility_Update_Set_Focus;
+
+   function Accessibility_Get_Window_Root (Window_Id : Integer) return Godot.RID is
+   begin
+      return Accessibility_Get_Window_Root (Singleton, Window_Id => Window_Id);
+   end Accessibility_Get_Window_Root;
+
+   procedure Accessibility_Update_Set_Role (Id : Godot.RID; Role : Godot.DisplayServer.AccessibilityRole) is
+   begin
+      Accessibility_Update_Set_Role (Singleton, Id => Id, Role => Role);
+   end Accessibility_Update_Set_Role;
+
+   procedure Accessibility_Update_Set_Name (Id : Godot.RID; Name : Godot.GString) is
+   begin
+      Accessibility_Update_Set_Name (Singleton, Id => Id, Name => Name);
+   end Accessibility_Update_Set_Name;
+
+   procedure Accessibility_Update_Set_Extra_Info (Id : Godot.RID; Name : Godot.GString) is
+   begin
+      Accessibility_Update_Set_Extra_Info (Singleton, Id => Id, Name => Name);
+   end Accessibility_Update_Set_Extra_Info;
+
+   procedure Accessibility_Update_Set_Description (Id : Godot.RID; Description : Godot.GString) is
+   begin
+      Accessibility_Update_Set_Description (Singleton, Id => Id, Description => Description);
+   end Accessibility_Update_Set_Description;
+
+   procedure Accessibility_Update_Set_Value (Id : Godot.RID; Value : Godot.GString) is
+   begin
+      Accessibility_Update_Set_Value (Singleton, Id => Id, Value => Value);
+   end Accessibility_Update_Set_Value;
+
+   procedure Accessibility_Update_Set_Tooltip (Id : Godot.RID; Tooltip : Godot.GString) is
+   begin
+      Accessibility_Update_Set_Tooltip (Singleton, Id => Id, Tooltip => Tooltip);
+   end Accessibility_Update_Set_Tooltip;
+
+   procedure Accessibility_Update_Set_Bounds (Id : Godot.RID; Rect : Godot.Rect2) is
+   begin
+      Accessibility_Update_Set_Bounds (Singleton, Id => Id, Rect => Rect);
+   end Accessibility_Update_Set_Bounds;
+
+   procedure Accessibility_Update_Set_Transform (Id : Godot.RID; Transform : Godot.Transform2D) is
+   begin
+      Accessibility_Update_Set_Transform (Singleton, Id => Id, Transform => Transform);
+   end Accessibility_Update_Set_Transform;
+
+   procedure Accessibility_Update_Add_Child (Id : Godot.RID; Child_Id : Godot.RID) is
+   begin
+      Accessibility_Update_Add_Child (Singleton, Id => Id, Child_Id => Child_Id);
+   end Accessibility_Update_Add_Child;
+
+   procedure Accessibility_Update_Add_Related_Controls (Id : Godot.RID; Related_Id : Godot.RID) is
+   begin
+      Accessibility_Update_Add_Related_Controls (Singleton, Id => Id, Related_Id => Related_Id);
+   end Accessibility_Update_Add_Related_Controls;
+
+   procedure Accessibility_Update_Add_Related_Details (Id : Godot.RID; Related_Id : Godot.RID) is
+   begin
+      Accessibility_Update_Add_Related_Details (Singleton, Id => Id, Related_Id => Related_Id);
+   end Accessibility_Update_Add_Related_Details;
+
+   procedure Accessibility_Update_Add_Related_Described_By (Id : Godot.RID; Related_Id : Godot.RID) is
+   begin
+      Accessibility_Update_Add_Related_Described_By (Singleton, Id => Id, Related_Id => Related_Id);
+   end Accessibility_Update_Add_Related_Described_By;
+
+   procedure Accessibility_Update_Add_Related_Flow_To (Id : Godot.RID; Related_Id : Godot.RID) is
+   begin
+      Accessibility_Update_Add_Related_Flow_To (Singleton, Id => Id, Related_Id => Related_Id);
+   end Accessibility_Update_Add_Related_Flow_To;
+
+   procedure Accessibility_Update_Add_Related_Labeled_By (Id : Godot.RID; Related_Id : Godot.RID) is
+   begin
+      Accessibility_Update_Add_Related_Labeled_By (Singleton, Id => Id, Related_Id => Related_Id);
+   end Accessibility_Update_Add_Related_Labeled_By;
+
+   procedure Accessibility_Update_Add_Related_Radio_Group (Id : Godot.RID; Related_Id : Godot.RID) is
+   begin
+      Accessibility_Update_Add_Related_Radio_Group (Singleton, Id => Id, Related_Id => Related_Id);
+   end Accessibility_Update_Add_Related_Radio_Group;
+
+   procedure Accessibility_Update_Set_Active_Descendant (Id : Godot.RID; Other_Id : Godot.RID) is
+   begin
+      Accessibility_Update_Set_Active_Descendant (Singleton, Id => Id, Other_Id => Other_Id);
+   end Accessibility_Update_Set_Active_Descendant;
+
+   procedure Accessibility_Update_Set_Next_On_Line (Id : Godot.RID; Other_Id : Godot.RID) is
+   begin
+      Accessibility_Update_Set_Next_On_Line (Singleton, Id => Id, Other_Id => Other_Id);
+   end Accessibility_Update_Set_Next_On_Line;
+
+   procedure Accessibility_Update_Set_Previous_On_Line (Id : Godot.RID; Other_Id : Godot.RID) is
+   begin
+      Accessibility_Update_Set_Previous_On_Line (Singleton, Id => Id, Other_Id => Other_Id);
+   end Accessibility_Update_Set_Previous_On_Line;
+
+   procedure Accessibility_Update_Set_Member_Of (Id : Godot.RID; Group_Id : Godot.RID) is
+   begin
+      Accessibility_Update_Set_Member_Of (Singleton, Id => Id, Group_Id => Group_Id);
+   end Accessibility_Update_Set_Member_Of;
+
+   procedure Accessibility_Update_Set_In_Page_Link_Target (Id : Godot.RID; Other_Id : Godot.RID) is
+   begin
+      Accessibility_Update_Set_In_Page_Link_Target (Singleton, Id => Id, Other_Id => Other_Id);
+   end Accessibility_Update_Set_In_Page_Link_Target;
+
+   procedure Accessibility_Update_Set_Error_Message (Id : Godot.RID; Other_Id : Godot.RID) is
+   begin
+      Accessibility_Update_Set_Error_Message (Singleton, Id => Id, Other_Id => Other_Id);
+   end Accessibility_Update_Set_Error_Message;
+
+   procedure Accessibility_Update_Set_Live (Id : Godot.RID; Live : Godot.DisplayServer.AccessibilityLiveMode) is
+   begin
+      Accessibility_Update_Set_Live (Singleton, Id => Id, Live => Live);
+   end Accessibility_Update_Set_Live;
+
+   procedure Accessibility_Update_Add_Action
+     (Id             : Godot.RID;
+      Action         : Godot.DisplayServer.AccessibilityAction;
+      Callable_Value : Godot.Callable) is
+   begin
+      Accessibility_Update_Add_Action (Singleton, Id => Id, Action => Action, Callable_Value => Callable_Value);
+   end Accessibility_Update_Add_Action;
+
+   procedure Accessibility_Update_Add_Custom_Action
+     (Id                 : Godot.RID;
+      Action_Id          : Integer;
+      Action_Description : Godot.GString) is
+   begin
+      Accessibility_Update_Add_Custom_Action (Singleton, Id => Id, Action_Id => Action_Id,
+        Action_Description => Action_Description);
+   end Accessibility_Update_Add_Custom_Action;
+
+   procedure Accessibility_Update_Set_Table_Row_Count (Id : Godot.RID; Count : Integer) is
+   begin
+      Accessibility_Update_Set_Table_Row_Count (Singleton, Id => Id, Count => Count);
+   end Accessibility_Update_Set_Table_Row_Count;
+
+   procedure Accessibility_Update_Set_Table_Column_Count (Id : Godot.RID; Count : Integer) is
+   begin
+      Accessibility_Update_Set_Table_Column_Count (Singleton, Id => Id, Count => Count);
+   end Accessibility_Update_Set_Table_Column_Count;
+
+   procedure Accessibility_Update_Set_Table_Row_Index (Id : Godot.RID; Index : Integer) is
+   begin
+      Accessibility_Update_Set_Table_Row_Index (Singleton, Id => Id, Index => Index);
+   end Accessibility_Update_Set_Table_Row_Index;
+
+   procedure Accessibility_Update_Set_Table_Column_Index (Id : Godot.RID; Index : Integer) is
+   begin
+      Accessibility_Update_Set_Table_Column_Index (Singleton, Id => Id, Index => Index);
+   end Accessibility_Update_Set_Table_Column_Index;
+
+   procedure Accessibility_Update_Set_Table_Cell_Position
+     (Id           : Godot.RID;
+      Row_Index    : Integer;
+      Column_Index : Integer) is
+   begin
+      Accessibility_Update_Set_Table_Cell_Position (Singleton, Id => Id, Row_Index => Row_Index,
+        Column_Index => Column_Index);
+   end Accessibility_Update_Set_Table_Cell_Position;
+
+   procedure Accessibility_Update_Set_Table_Cell_Span
+     (Id          : Godot.RID;
+      Row_Span    : Integer;
+      Column_Span : Integer) is
+   begin
+      Accessibility_Update_Set_Table_Cell_Span (Singleton, Id => Id, Row_Span => Row_Span, Column_Span => Column_Span);
+   end Accessibility_Update_Set_Table_Cell_Span;
+
+   procedure Accessibility_Update_Set_List_Item_Count (Id : Godot.RID; Size : Integer) is
+   begin
+      Accessibility_Update_Set_List_Item_Count (Singleton, Id => Id, Size => Size);
+   end Accessibility_Update_Set_List_Item_Count;
+
+   procedure Accessibility_Update_Set_List_Item_Index (Id : Godot.RID; Index : Integer) is
+   begin
+      Accessibility_Update_Set_List_Item_Index (Singleton, Id => Id, Index => Index);
+   end Accessibility_Update_Set_List_Item_Index;
+
+   procedure Accessibility_Update_Set_List_Item_Level (Id : Godot.RID; Level : Integer) is
+   begin
+      Accessibility_Update_Set_List_Item_Level (Singleton, Id => Id, Level => Level);
+   end Accessibility_Update_Set_List_Item_Level;
+
+   procedure Accessibility_Update_Set_List_Item_Selected (Id : Godot.RID; Selected : Boolean) is
+   begin
+      Accessibility_Update_Set_List_Item_Selected (Singleton, Id => Id, Selected => Selected);
+   end Accessibility_Update_Set_List_Item_Selected;
+
+   procedure Accessibility_Update_Set_List_Item_Expanded (Id : Godot.RID; Expanded : Boolean) is
+   begin
+      Accessibility_Update_Set_List_Item_Expanded (Singleton, Id => Id, Expanded => Expanded);
+   end Accessibility_Update_Set_List_Item_Expanded;
+
+   procedure Accessibility_Update_Set_Popup_Type (Id : Godot.RID; Popup : Godot.DisplayServer.AccessibilityPopupType) is
+   begin
+      Accessibility_Update_Set_Popup_Type (Singleton, Id => Id, Popup => Popup);
+   end Accessibility_Update_Set_Popup_Type;
+
+   procedure Accessibility_Update_Set_Checked (Id : Godot.RID; Checekd : Boolean) is
+   begin
+      Accessibility_Update_Set_Checked (Singleton, Id => Id, Checekd => Checekd);
+   end Accessibility_Update_Set_Checked;
+
+   procedure Accessibility_Update_Set_Num_Value (Id : Godot.RID; Position : Long_Float) is
+   begin
+      Accessibility_Update_Set_Num_Value (Singleton, Id => Id, Position => Position);
+   end Accessibility_Update_Set_Num_Value;
+
+   procedure Accessibility_Update_Set_Num_Range
+     (Id  : Godot.RID;
+      Min : Long_Float;
+      Max : Long_Float) is
+   begin
+      Accessibility_Update_Set_Num_Range (Singleton, Id => Id, Min => Min, Max => Max);
+   end Accessibility_Update_Set_Num_Range;
+
+   procedure Accessibility_Update_Set_Num_Step (Id : Godot.RID; Step : Long_Float) is
+   begin
+      Accessibility_Update_Set_Num_Step (Singleton, Id => Id, Step => Step);
+   end Accessibility_Update_Set_Num_Step;
+
+   procedure Accessibility_Update_Set_Num_Jump (Id : Godot.RID; Jump : Long_Float) is
+   begin
+      Accessibility_Update_Set_Num_Jump (Singleton, Id => Id, Jump => Jump);
+   end Accessibility_Update_Set_Num_Jump;
+
+   procedure Accessibility_Update_Set_Scroll_X (Id : Godot.RID; Position : Long_Float) is
+   begin
+      Accessibility_Update_Set_Scroll_X (Singleton, Id => Id, Position => Position);
+   end Accessibility_Update_Set_Scroll_X;
+
+   procedure Accessibility_Update_Set_Scroll_X_Range
+     (Id  : Godot.RID;
+      Min : Long_Float;
+      Max : Long_Float) is
+   begin
+      Accessibility_Update_Set_Scroll_X_Range (Singleton, Id => Id, Min => Min, Max => Max);
+   end Accessibility_Update_Set_Scroll_X_Range;
+
+   procedure Accessibility_Update_Set_Scroll_Y (Id : Godot.RID; Position : Long_Float) is
+   begin
+      Accessibility_Update_Set_Scroll_Y (Singleton, Id => Id, Position => Position);
+   end Accessibility_Update_Set_Scroll_Y;
+
+   procedure Accessibility_Update_Set_Scroll_Y_Range
+     (Id  : Godot.RID;
+      Min : Long_Float;
+      Max : Long_Float) is
+   begin
+      Accessibility_Update_Set_Scroll_Y_Range (Singleton, Id => Id, Min => Min, Max => Max);
+   end Accessibility_Update_Set_Scroll_Y_Range;
+
+   procedure Accessibility_Update_Set_Text_Decorations
+     (Id            : Godot.RID;
+      Underline     : Boolean;
+      Strikethrough : Boolean;
+      Overline      : Boolean) is
+   begin
+      Accessibility_Update_Set_Text_Decorations (Singleton, Id => Id, Underline => Underline,
+        Strikethrough => Strikethrough, Overline => Overline);
+   end Accessibility_Update_Set_Text_Decorations;
+
+   procedure Accessibility_Update_Set_Text_Align (Id : Godot.RID; Align : Godot.Global_Scope.HorizontalAlignment) is
+   begin
+      Accessibility_Update_Set_Text_Align (Singleton, Id => Id, Align => Align);
+   end Accessibility_Update_Set_Text_Align;
+
+   procedure Accessibility_Update_Set_Text_Selection
+     (Id            : Godot.RID;
+      Text_Start_Id : Godot.RID;
+      Start_Char    : Integer;
+      Text_End_Id   : Godot.RID;
+      End_Char      : Integer) is
+   begin
+      Accessibility_Update_Set_Text_Selection (Singleton, Id => Id, Text_Start_Id => Text_Start_Id,
+        Start_Char => Start_Char, Text_End_Id => Text_End_Id, End_Char => End_Char);
+   end Accessibility_Update_Set_Text_Selection;
+
+   procedure Accessibility_Update_Set_Flag
+     (Id    : Godot.RID;
+      Flag  : Godot.DisplayServer.AccessibilityFlags;
+      Value : Boolean) is
+   begin
+      Accessibility_Update_Set_Flag (Singleton, Id => Id, Flag => Flag, Value => Value);
+   end Accessibility_Update_Set_Flag;
+
+   procedure Accessibility_Update_Set_Classname (Id : Godot.RID; Classname : Godot.GString) is
+   begin
+      Accessibility_Update_Set_Classname (Singleton, Id => Id, Classname => Classname);
+   end Accessibility_Update_Set_Classname;
+
+   procedure Accessibility_Update_Set_Placeholder (Id : Godot.RID; Placeholder : Godot.GString) is
+   begin
+      Accessibility_Update_Set_Placeholder (Singleton, Id => Id, Placeholder => Placeholder);
+   end Accessibility_Update_Set_Placeholder;
+
+   procedure Accessibility_Update_Set_Language (Id : Godot.RID; Language : Godot.GString) is
+   begin
+      Accessibility_Update_Set_Language (Singleton, Id => Id, Language => Language);
+   end Accessibility_Update_Set_Language;
+
+   procedure Accessibility_Update_Set_Text_Orientation (Id : Godot.RID; Vertical : Boolean) is
+   begin
+      Accessibility_Update_Set_Text_Orientation (Singleton, Id => Id, Vertical => Vertical);
+   end Accessibility_Update_Set_Text_Orientation;
+
+   procedure Accessibility_Update_Set_List_Orientation (Id : Godot.RID; Vertical : Boolean) is
+   begin
+      Accessibility_Update_Set_List_Orientation (Singleton, Id => Id, Vertical => Vertical);
+   end Accessibility_Update_Set_List_Orientation;
+
+   procedure Accessibility_Update_Set_Shortcut (Id : Godot.RID; Shortcut : Godot.GString) is
+   begin
+      Accessibility_Update_Set_Shortcut (Singleton, Id => Id, Shortcut => Shortcut);
+   end Accessibility_Update_Set_Shortcut;
+
+   procedure Accessibility_Update_Set_Url (Id : Godot.RID; Url : Godot.GString) is
+   begin
+      Accessibility_Update_Set_Url (Singleton, Id => Id, Url => Url);
+   end Accessibility_Update_Set_Url;
+
+   procedure Accessibility_Update_Set_Role_Description (Id : Godot.RID; Description : Godot.GString) is
+   begin
+      Accessibility_Update_Set_Role_Description (Singleton, Id => Id, Description => Description);
+   end Accessibility_Update_Set_Role_Description;
+
+   procedure Accessibility_Update_Set_State_Description (Id : Godot.RID; Description : Godot.GString) is
+   begin
+      Accessibility_Update_Set_State_Description (Singleton, Id => Id, Description => Description);
+   end Accessibility_Update_Set_State_Description;
+
+   procedure Accessibility_Update_Set_Color_Value (Id : Godot.RID; Color_Value : Godot.Color) is
+   begin
+      Accessibility_Update_Set_Color_Value (Singleton, Id => Id, Color_Value => Color_Value);
+   end Accessibility_Update_Set_Color_Value;
+
+   procedure Accessibility_Update_Set_Background_Color (Id : Godot.RID; Color_Value : Godot.Color) is
+   begin
+      Accessibility_Update_Set_Background_Color (Singleton, Id => Id, Color_Value => Color_Value);
+   end Accessibility_Update_Set_Background_Color;
+
+   procedure Accessibility_Update_Set_Foreground_Color (Id : Godot.RID; Color_Value : Godot.Color) is
+   begin
+      Accessibility_Update_Set_Foreground_Color (Singleton, Id => Id, Color_Value => Color_Value);
+   end Accessibility_Update_Set_Foreground_Color;
+
+   function Ime_Get_Selection return Godot.Vector2i is
+   begin
+      return Ime_Get_Selection (Singleton);
+   end Ime_Get_Selection;
+
+   function Ime_Get_Text return Godot.GString is
+   begin
+      return Ime_Get_Text (Singleton);
+   end Ime_Get_Text;
+
+   procedure Virtual_Keyboard_Show
+     (Existing_Text : Godot.GString;
+      Position      : Godot.Rect2 := Godot.Rect2'((0.0, 0.0), (0.0, 0.0));
+      Type_Value    : Godot.DisplayServer.VirtualKeyboardType := Godot.DisplayServer.KEYBOARD_TYPE_DEFAULT;
+      Max_Length    : Integer := -1;
+      Cursor_Start  : Integer := -1;
+      Cursor_End    : Integer := -1) is
+   begin
+      Virtual_Keyboard_Show (Singleton, Existing_Text => Existing_Text, Position => Position, Type_Value => Type_Value,
+        Max_Length => Max_Length, Cursor_Start => Cursor_Start, Cursor_End => Cursor_End);
+   end Virtual_Keyboard_Show;
+
+   procedure Virtual_Keyboard_Hide is
+   begin
+      Virtual_Keyboard_Hide (Singleton);
+   end Virtual_Keyboard_Hide;
+
+   function Virtual_Keyboard_Get_Height return Integer is
+   begin
+      return Virtual_Keyboard_Get_Height (Singleton);
+   end Virtual_Keyboard_Get_Height;
+
+   function Has_Hardware_Keyboard return Boolean is
+   begin
+      return Has_Hardware_Keyboard (Singleton);
+   end Has_Hardware_Keyboard;
+
+   procedure Set_Hardware_Keyboard_Connection_Change_Callback (Callable_Value : Godot.Callable) is
+   begin
+      Set_Hardware_Keyboard_Connection_Change_Callback (Singleton, Callable_Value => Callable_Value);
+   end Set_Hardware_Keyboard_Connection_Change_Callback;
+
+   procedure Cursor_Set_Shape (Shape : Godot.DisplayServer.CursorShape) is
+   begin
+      Cursor_Set_Shape (Singleton, Shape => Shape);
+   end Cursor_Set_Shape;
+
+   function Cursor_Get_Shape return Godot.DisplayServer.CursorShape is
+   begin
+      return Cursor_Get_Shape (Singleton);
+   end Cursor_Get_Shape;
+
+   procedure Cursor_Set_Custom_Image
+     (Cursor  : Godot.Resource.Resource'Class;
+      Shape   : Godot.DisplayServer.CursorShape := Godot.DisplayServer.CURSOR_ARROW;
+      Hotspot : Godot.Vector2 := Godot.Vector2'(0.0, 0.0)) is
+   begin
+      Cursor_Set_Custom_Image (Singleton, Cursor => Cursor, Shape => Shape, Hotspot => Hotspot);
+   end Cursor_Set_Custom_Image;
+
+   function Send_Toast_Notification
+     (Title    : Godot.GString;
+      Text     : Godot.GString;
+      Image    : Godot.Texture2D.Texture2D'Class;
+      Callback : Godot.Callable) return Integer is
+   begin
+      return Send_Toast_Notification (Singleton, Title => Title, Text => Text, Image => Image, Callback => Callback);
+   end Send_Toast_Notification;
+
+   procedure Hide_Toast_Notification (Id : Integer) is
+   begin
+      Hide_Toast_Notification (Singleton, Id => Id);
+   end Hide_Toast_Notification;
+
+   function Get_Swap_Cancel_Ok return Boolean is
+   begin
+      return Get_Swap_Cancel_Ok (Singleton);
+   end Get_Swap_Cancel_Ok;
+
+   procedure Enable_For_Stealing_Focus (Process_Id : Long_Long_Integer) is
+   begin
+      Enable_For_Stealing_Focus (Singleton, Process_Id => Process_Id);
+   end Enable_For_Stealing_Focus;
+
+   function Dialog_Show
+     (Title       : Godot.GString;
+      Description : Godot.GString;
+      Buttons     : Godot.PackedStringArray;
+      Callback    : Godot.Callable) return Godot.Global_Scope.Error is
+   begin
+      return Dialog_Show (Singleton, Title => Title, Description => Description, Buttons => Buttons,
+        Callback => Callback);
+   end Dialog_Show;
+
+   procedure Dialog_Show
+     (Title       : Godot.GString;
+      Description : Godot.GString;
+      Buttons     : Godot.PackedStringArray;
+      Callback    : Godot.Callable) is
+   begin
+      Dialog_Show (Singleton, Title => Title, Description => Description, Buttons => Buttons, Callback => Callback);
+   end Dialog_Show;
+
+   function Dialog_Input_Text
+     (Title         : Godot.GString;
+      Description   : Godot.GString;
+      Existing_Text : Godot.GString;
+      Callback      : Godot.Callable) return Godot.Global_Scope.Error is
+   begin
+      return Dialog_Input_Text (Singleton, Title => Title, Description => Description, Existing_Text => Existing_Text,
+        Callback => Callback);
+   end Dialog_Input_Text;
+
+   procedure Dialog_Input_Text
+     (Title         : Godot.GString;
+      Description   : Godot.GString;
+      Existing_Text : Godot.GString;
+      Callback      : Godot.Callable) is
+   begin
+      Dialog_Input_Text (Singleton, Title => Title, Description => Description, Existing_Text => Existing_Text,
+        Callback => Callback);
+   end Dialog_Input_Text;
+
+   function File_Dialog_Show
+     (Title             : Godot.GString;
+      Current_Directory : Godot.GString;
+      Filename          : Godot.GString;
+      Show_Hidden       : Boolean;
+      Mode              : Godot.DisplayServer.FileDialogMode;
+      Filters           : Godot.PackedStringArray;
+      Callback          : Godot.Callable;
+      Parent_Window_Id  : Integer := 0) return Godot.Global_Scope.Error is
+   begin
+      return File_Dialog_Show (Singleton, Title => Title, Current_Directory => Current_Directory, Filename => Filename,
+        Show_Hidden => Show_Hidden, Mode => Mode, Filters => Filters, Callback => Callback,
+        Parent_Window_Id => Parent_Window_Id);
+   end File_Dialog_Show;
+
+   procedure File_Dialog_Show
+     (Title             : Godot.GString;
+      Current_Directory : Godot.GString;
+      Filename          : Godot.GString;
+      Show_Hidden       : Boolean;
+      Mode              : Godot.DisplayServer.FileDialogMode;
+      Filters           : Godot.PackedStringArray;
+      Callback          : Godot.Callable;
+      Parent_Window_Id  : Integer := 0) is
+   begin
+      File_Dialog_Show (Singleton, Title => Title, Current_Directory => Current_Directory, Filename => Filename,
+        Show_Hidden => Show_Hidden, Mode => Mode, Filters => Filters, Callback => Callback,
+        Parent_Window_Id => Parent_Window_Id);
+   end File_Dialog_Show;
+
+   function File_Dialog_With_Options_Show
+     (Title             : Godot.GString;
+      Current_Directory : Godot.GString;
+      Root              : Godot.GString;
+      Filename          : Godot.GString;
+      Show_Hidden       : Boolean;
+      Mode              : Godot.DisplayServer.FileDialogMode;
+      Filters           : Godot.PackedStringArray;
+      Options           : Godot.GArray;
+      Callback          : Godot.Callable;
+      Parent_Window_Id  : Integer := 0) return Godot.Global_Scope.Error is
+   begin
+      return File_Dialog_With_Options_Show (Singleton, Title => Title, Current_Directory => Current_Directory,
+        Root => Root, Filename => Filename, Show_Hidden => Show_Hidden, Mode => Mode, Filters => Filters,
+        Options => Options, Callback => Callback, Parent_Window_Id => Parent_Window_Id);
+   end File_Dialog_With_Options_Show;
+
+   procedure File_Dialog_With_Options_Show
+     (Title             : Godot.GString;
+      Current_Directory : Godot.GString;
+      Root              : Godot.GString;
+      Filename          : Godot.GString;
+      Show_Hidden       : Boolean;
+      Mode              : Godot.DisplayServer.FileDialogMode;
+      Filters           : Godot.PackedStringArray;
+      Options           : Godot.GArray;
+      Callback          : Godot.Callable;
+      Parent_Window_Id  : Integer := 0) is
+   begin
+      File_Dialog_With_Options_Show (Singleton, Title => Title, Current_Directory => Current_Directory, Root => Root,
+        Filename => Filename, Show_Hidden => Show_Hidden, Mode => Mode, Filters => Filters, Options => Options,
+        Callback => Callback, Parent_Window_Id => Parent_Window_Id);
+   end File_Dialog_With_Options_Show;
+
+   procedure Beep is
+   begin
+      Beep (Singleton);
+   end Beep;
+
+   function Keyboard_Get_Layout_Count return Integer is
+   begin
+      return Keyboard_Get_Layout_Count (Singleton);
+   end Keyboard_Get_Layout_Count;
+
+   function Keyboard_Get_Current_Layout return Integer is
+   begin
+      return Keyboard_Get_Current_Layout (Singleton);
+   end Keyboard_Get_Current_Layout;
+
+   procedure Keyboard_Set_Current_Layout (Index : Integer) is
+   begin
+      Keyboard_Set_Current_Layout (Singleton, Index => Index);
+   end Keyboard_Set_Current_Layout;
+
+   function Keyboard_Get_Layout_Language (Index : Integer) return Godot.GString is
+   begin
+      return Keyboard_Get_Layout_Language (Singleton, Index => Index);
+   end Keyboard_Get_Layout_Language;
+
+   function Keyboard_Get_Layout_Name (Index : Integer) return Godot.GString is
+   begin
+      return Keyboard_Get_Layout_Name (Singleton, Index => Index);
+   end Keyboard_Get_Layout_Name;
+
+   function Keyboard_Get_Keycode_From_Physical (Keycode : Godot.Global_Scope.Key) return Godot.Global_Scope.Key is
+   begin
+      return Keyboard_Get_Keycode_From_Physical (Singleton, Keycode => Keycode);
+   end Keyboard_Get_Keycode_From_Physical;
+
+   function Keyboard_Get_Label_From_Physical (Keycode : Godot.Global_Scope.Key) return Godot.Global_Scope.Key is
+   begin
+      return Keyboard_Get_Label_From_Physical (Singleton, Keycode => Keycode);
+   end Keyboard_Get_Label_From_Physical;
+
+   procedure Show_Emoji_And_Symbol_Picker is
+   begin
+      Show_Emoji_And_Symbol_Picker (Singleton);
+   end Show_Emoji_And_Symbol_Picker;
+
+   function Color_Picker (Callback : Godot.Callable) return Boolean is
+   begin
+      return Color_Picker (Singleton, Callback => Callback);
+   end Color_Picker;
+
+   procedure Process_Events is
+   begin
+      Process_Events (Singleton);
+   end Process_Events;
+
+   procedure Force_Process_And_Drop_Events is
+   begin
+      Force_Process_And_Drop_Events (Singleton);
+   end Force_Process_And_Drop_Events;
+
+   procedure Set_Native_Icon (Filename : Godot.GString) is
+   begin
+      Set_Native_Icon (Singleton, Filename => Filename);
+   end Set_Native_Icon;
+
+   procedure Set_Icon (Image_Value : Godot.Image.Image'Class) is
+   begin
+      Set_Icon (Singleton, Image_Value => Image_Value);
+   end Set_Icon;
+
+   function Create_Status_Indicator
+     (Icon     : Godot.Texture2D.Texture2D'Class;
+      Tooltip  : Godot.GString;
+      Callback : Godot.Callable) return Integer is
+   begin
+      return Create_Status_Indicator (Singleton, Icon => Icon, Tooltip => Tooltip, Callback => Callback);
+   end Create_Status_Indicator;
+
+   procedure Status_Indicator_Set_Icon (Id : Integer; Icon : Godot.Texture2D.Texture2D'Class) is
+   begin
+      Status_Indicator_Set_Icon (Singleton, Id => Id, Icon => Icon);
+   end Status_Indicator_Set_Icon;
+
+   procedure Status_Indicator_Set_Tooltip (Id : Integer; Tooltip : Godot.GString) is
+   begin
+      Status_Indicator_Set_Tooltip (Singleton, Id => Id, Tooltip => Tooltip);
+   end Status_Indicator_Set_Tooltip;
+
+   procedure Status_Indicator_Set_Menu (Id : Integer; Menu_Rid : Godot.RID) is
+   begin
+      Status_Indicator_Set_Menu (Singleton, Id => Id, Menu_Rid => Menu_Rid);
+   end Status_Indicator_Set_Menu;
+
+   procedure Status_Indicator_Set_Callback (Id : Integer; Callback : Godot.Callable) is
+   begin
+      Status_Indicator_Set_Callback (Singleton, Id => Id, Callback => Callback);
+   end Status_Indicator_Set_Callback;
+
+   function Status_Indicator_Get_Rect (Id : Integer) return Godot.Rect2 is
+   begin
+      return Status_Indicator_Get_Rect (Singleton, Id => Id);
+   end Status_Indicator_Get_Rect;
+
+   procedure Delete_Status_Indicator (Id : Integer) is
+   begin
+      Delete_Status_Indicator (Singleton, Id => Id);
+   end Delete_Status_Indicator;
+
+   function Tablet_Get_Driver_Count return Integer is
+   begin
+      return Tablet_Get_Driver_Count (Singleton);
+   end Tablet_Get_Driver_Count;
+
+   function Tablet_Get_Driver_Name (Idx : Integer) return Godot.GString is
+   begin
+      return Tablet_Get_Driver_Name (Singleton, Idx => Idx);
+   end Tablet_Get_Driver_Name;
+
+   function Tablet_Get_Current_Driver return Godot.GString is
+   begin
+      return Tablet_Get_Current_Driver (Singleton);
+   end Tablet_Get_Current_Driver;
+
+   procedure Tablet_Set_Current_Driver (Name : Godot.GString) is
+   begin
+      Tablet_Set_Current_Driver (Singleton, Name => Name);
+   end Tablet_Set_Current_Driver;
+
+   function Is_Window_Transparency_Available return Boolean is
+   begin
+      return Is_Window_Transparency_Available (Singleton);
+   end Is_Window_Transparency_Available;
+
+   procedure Register_Additional_Output (Object_Value : Godot.Object.Object'Class) is
+   begin
+      Register_Additional_Output (Singleton, Object_Value => Object_Value);
+   end Register_Additional_Output;
+
+   procedure Unregister_Additional_Output (Object_Value : Godot.Object.Object'Class) is
+   begin
+      Unregister_Additional_Output (Singleton, Object_Value => Object_Value);
+   end Unregister_Additional_Output;
+
+   function Has_Additional_Outputs return Boolean is
+   begin
+      return Has_Additional_Outputs (Singleton);
+   end Has_Additional_Outputs;
+
+   function Is_In_Pip_Mode (Window_Id : Integer := 0) return Boolean is
+   begin
+      return Is_In_Pip_Mode (Singleton, Window_Id => Window_Id);
+   end Is_In_Pip_Mode;
+
+   procedure Pip_Mode_Enter (Window_Id : Integer := 0) is
+   begin
+      Pip_Mode_Enter (Singleton, Window_Id => Window_Id);
+   end Pip_Mode_Enter;
+
+   procedure Pip_Mode_Set_Aspect_Ratio
+     (Numerator   : Integer;
+      Denominator : Integer;
+      Window_Id   : Integer := 0) is
+   begin
+      Pip_Mode_Set_Aspect_Ratio (Singleton, Numerator => Numerator, Denominator => Denominator, Window_Id => Window_Id);
+   end Pip_Mode_Set_Aspect_Ratio;
+
+   procedure Pip_Mode_Set_Auto_Enter_On_Background (Auto_Enter_On_Background : Boolean; Window_Id : Integer := 0) is
+   begin
+      Pip_Mode_Set_Auto_Enter_On_Background (Singleton, Auto_Enter_On_Background => Auto_Enter_On_Background,
+        Window_Id => Window_Id);
    end Pip_Mode_Set_Auto_Enter_On_Background;
 
    package body Extension is
@@ -3801,6 +5683,15 @@ package body Godot.DisplayServer is
          return Conversions.To_Address (Instance);
       end New_Instance;
 
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
+
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
       begin
@@ -3813,8 +5704,167 @@ package body Godot.DisplayServer is
       begin
          Class := Registry.New_Class (Name, "DisplayServer", New_Instance'Unrestricted_Access,
            Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -3823,7 +5873,7 @@ package body Godot.DisplayServer is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("DisplayServer", Godot.DisplayServer.DisplayServer'Tag, Make'Access);
+      Runtime.Register_Class ("DisplayServer", Godot.DisplayServer.DisplayServer'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

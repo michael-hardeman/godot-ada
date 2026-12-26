@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with Godot.Virtuals;
 with Interfaces;
@@ -27,7 +28,7 @@ package body Godot.InputEventKey is
 
    function Create return InputEventKey'Class is
    begin
-      return InputEventKey'Class (Runtime.Construct_Object ("InputEventKey", InputEventKey'Tag, Counted => True));
+      return InputEventKey'Class (Runtime.Construct_Object ("InputEventKey", InputEventKey'Tag));
    end Create;
 
    Set_Pressed_Bind : Runtime.Method_Cache;
@@ -35,8 +36,8 @@ package body Godot.InputEventKey is
    procedure Set_Pressed (Self : Godot.InputEventKey.InputEventKey; Pressed : Boolean) is
       Pressed_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Pressed);
    begin
-      Runtime.Call (Set_Pressed_Bind, "InputEventKey", "set_pressed", 2586408642, Godot.Handle (Self),
-         [Pressed_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Pressed_Bind, "InputEventKey", "set_pressed", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Pressed_Argument'Address], System.Null_Address);
    end Set_Pressed;
 
    Set_Keycode_Bind : Runtime.Method_Cache;
@@ -44,8 +45,8 @@ package body Godot.InputEventKey is
    procedure Set_Keycode (Self : Godot.InputEventKey.InputEventKey; Keycode : Godot.Global_Scope.Key) is
       Keycode_Argument : aliased constant Interfaces.Integer_64 := Godot.Global_Scope.Key'Enum_Rep (Keycode);
    begin
-      Runtime.Call (Set_Keycode_Bind, "InputEventKey", "set_keycode", 888074362, Godot.Handle (Self),
-         [Keycode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Keycode_Bind, "InputEventKey", "set_keycode", 888074362,
+         Runtime.Not_Null (Godot.Handle (Self)), [Keycode_Argument'Address], System.Null_Address);
    end Set_Keycode;
 
    Get_Keycode_Bind : Runtime.Method_Cache;
@@ -53,8 +54,8 @@ package body Godot.InputEventKey is
    function Get_Keycode (Self : Godot.InputEventKey.InputEventKey) return Godot.Global_Scope.Key is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Keycode_Bind, "InputEventKey", "get_keycode", 1585896689, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Keycode_Bind, "InputEventKey", "get_keycode", 1585896689,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Global_Scope.Key'Enum_Val (Result);
    end Get_Keycode;
 
@@ -67,7 +68,7 @@ package body Godot.InputEventKey is
         Godot.Global_Scope.Key'Enum_Rep (Physical_Keycode);
    begin
       Runtime.Call (Set_Physical_Keycode_Bind, "InputEventKey", "set_physical_keycode", 888074362,
-         Godot.Handle (Self), [Physical_Keycode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Physical_Keycode_Argument'Address], System.Null_Address);
    end Set_Physical_Keycode;
 
    Get_Physical_Keycode_Bind : Runtime.Method_Cache;
@@ -76,7 +77,7 @@ package body Godot.InputEventKey is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Physical_Keycode_Bind, "InputEventKey", "get_physical_keycode", 1585896689,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Global_Scope.Key'Enum_Val (Result);
    end Get_Physical_Keycode;
 
@@ -85,8 +86,8 @@ package body Godot.InputEventKey is
    procedure Set_Key_Label (Self : Godot.InputEventKey.InputEventKey; Key_Label : Godot.Global_Scope.Key) is
       Key_Label_Argument : aliased constant Interfaces.Integer_64 := Godot.Global_Scope.Key'Enum_Rep (Key_Label);
    begin
-      Runtime.Call (Set_Key_Label_Bind, "InputEventKey", "set_key_label", 888074362, Godot.Handle (Self),
-         [Key_Label_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Key_Label_Bind, "InputEventKey", "set_key_label", 888074362,
+         Runtime.Not_Null (Godot.Handle (Self)), [Key_Label_Argument'Address], System.Null_Address);
    end Set_Key_Label;
 
    Get_Key_Label_Bind : Runtime.Method_Cache;
@@ -94,8 +95,8 @@ package body Godot.InputEventKey is
    function Get_Key_Label (Self : Godot.InputEventKey.InputEventKey) return Godot.Global_Scope.Key is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Key_Label_Bind, "InputEventKey", "get_key_label", 1585896689, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Key_Label_Bind, "InputEventKey", "get_key_label", 1585896689,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Global_Scope.Key'Enum_Val (Result);
    end Get_Key_Label;
 
@@ -104,8 +105,8 @@ package body Godot.InputEventKey is
    procedure Set_Unicode (Self : Godot.InputEventKey.InputEventKey; Unicode : Wide_Wide_Character) is
       Unicode_Argument : aliased constant Interfaces.Integer_64 := Wide_Wide_Character'Pos (Unicode);
    begin
-      Runtime.Call (Set_Unicode_Bind, "InputEventKey", "set_unicode", 1286410249, Godot.Handle (Self),
-         [Unicode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Unicode_Bind, "InputEventKey", "set_unicode", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Unicode_Argument'Address], System.Null_Address);
    end Set_Unicode;
 
    Get_Unicode_Bind : Runtime.Method_Cache;
@@ -113,8 +114,8 @@ package body Godot.InputEventKey is
    function Get_Unicode (Self : Godot.InputEventKey.InputEventKey) return Wide_Wide_Character is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Unicode_Bind, "InputEventKey", "get_unicode", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Unicode_Bind, "InputEventKey", "get_unicode", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Wide_Wide_Character'Val (Result);
    end Get_Unicode;
 
@@ -123,8 +124,8 @@ package body Godot.InputEventKey is
    procedure Set_Location (Self : Godot.InputEventKey.InputEventKey; Location : Godot.Global_Scope.KeyLocation) is
       Location_Argument : aliased constant Interfaces.Integer_64 := Godot.Global_Scope.KeyLocation'Enum_Rep (Location);
    begin
-      Runtime.Call (Set_Location_Bind, "InputEventKey", "set_location", 634453155, Godot.Handle (Self),
-         [Location_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Location_Bind, "InputEventKey", "set_location", 634453155,
+         Runtime.Not_Null (Godot.Handle (Self)), [Location_Argument'Address], System.Null_Address);
    end Set_Location;
 
    Get_Location_Bind : Runtime.Method_Cache;
@@ -132,8 +133,8 @@ package body Godot.InputEventKey is
    function Get_Location (Self : Godot.InputEventKey.InputEventKey) return Godot.Global_Scope.KeyLocation is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Location_Bind, "InputEventKey", "get_location", 211810873, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Location_Bind, "InputEventKey", "get_location", 211810873,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Global_Scope.KeyLocation'Enum_Val (Result);
    end Get_Location;
 
@@ -142,7 +143,7 @@ package body Godot.InputEventKey is
    procedure Set_Echo (Self : Godot.InputEventKey.InputEventKey; Echo : Boolean) is
       Echo_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Echo);
    begin
-      Runtime.Call (Set_Echo_Bind, "InputEventKey", "set_echo", 2586408642, Godot.Handle (Self),
+      Runtime.Call (Set_Echo_Bind, "InputEventKey", "set_echo", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
          [Echo_Argument'Address], System.Null_Address);
    end Set_Echo;
 
@@ -152,7 +153,7 @@ package body Godot.InputEventKey is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Keycode_With_Modifiers_Bind, "InputEventKey", "get_keycode_with_modifiers", 1585896689,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Global_Scope.Key'Enum_Val (Result);
    end Get_Keycode_With_Modifiers;
 
@@ -163,7 +164,7 @@ package body Godot.InputEventKey is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Physical_Keycode_With_Modifiers_Bind, "InputEventKey", "get_physical_keycode_with_modifiers",
-         1585896689, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         1585896689, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Global_Scope.Key'Enum_Val (Result);
    end Get_Physical_Keycode_With_Modifiers;
 
@@ -173,7 +174,7 @@ package body Godot.InputEventKey is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Key_Label_With_Modifiers_Bind, "InputEventKey", "get_key_label_with_modifiers", 1585896689,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Global_Scope.Key'Enum_Val (Result);
    end Get_Key_Label_With_Modifiers;
 
@@ -182,8 +183,8 @@ package body Godot.InputEventKey is
    function As_Text_Keycode (Self : Godot.InputEventKey.InputEventKey) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (As_Text_Keycode_Bind, "InputEventKey", "as_text_keycode", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (As_Text_Keycode_Bind, "InputEventKey", "as_text_keycode", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end As_Text_Keycode;
 
@@ -193,7 +194,7 @@ package body Godot.InputEventKey is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (As_Text_Physical_Keycode_Bind, "InputEventKey", "as_text_physical_keycode", 201670096,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end As_Text_Physical_Keycode;
 
@@ -202,8 +203,8 @@ package body Godot.InputEventKey is
    function As_Text_Key_Label (Self : Godot.InputEventKey.InputEventKey) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (As_Text_Key_Label_Bind, "InputEventKey", "as_text_key_label", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (As_Text_Key_Label_Bind, "InputEventKey", "as_text_key_label", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end As_Text_Key_Label;
 
@@ -212,8 +213,8 @@ package body Godot.InputEventKey is
    function As_Text_Location (Self : Godot.InputEventKey.InputEventKey) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (As_Text_Location_Bind, "InputEventKey", "as_text_location", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (As_Text_Location_Bind, "InputEventKey", "as_text_location", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end As_Text_Location;
 
@@ -230,6 +231,15 @@ package body Godot.InputEventKey is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -283,8 +293,167 @@ package body Godot.InputEventKey is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -293,7 +462,7 @@ package body Godot.InputEventKey is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("InputEventKey", Godot.InputEventKey.InputEventKey'Tag, Make'Access);
+      Runtime.Register_Class ("InputEventKey", Godot.InputEventKey.InputEventKey'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.NavigationPathQueryParameters3D;
 with Godot.NavigationPathQueryResult3D;
@@ -29,8 +30,7 @@ package body Godot.NavigationAgent3D is
 
    function Create return NavigationAgent3D'Class is
    begin
-      return NavigationAgent3D'Class (Runtime.Construct_Object ("NavigationAgent3D", NavigationAgent3D'Tag,
-        Counted => False));
+      return NavigationAgent3D'Class (Runtime.Construct_Object ("NavigationAgent3D", NavigationAgent3D'Tag));
    end Create;
 
    Get_Rid_Bind : Runtime.Method_Cache;
@@ -38,7 +38,7 @@ package body Godot.NavigationAgent3D is
    function Get_Rid (Self : Godot.NavigationAgent3D.NavigationAgent3D) return Godot.RID is
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Get_Rid_Bind, "NavigationAgent3D", "get_rid", 2944877500, Godot.Handle (Self),
+      Runtime.Call (Get_Rid_Bind, "NavigationAgent3D", "get_rid", 2944877500, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Rid;
@@ -49,7 +49,7 @@ package body Godot.NavigationAgent3D is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Avoidance_Enabled_Bind, "NavigationAgent3D", "set_avoidance_enabled", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Avoidance_Enabled;
 
    Get_Avoidance_Enabled_Bind : Runtime.Method_Cache;
@@ -58,7 +58,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Avoidance_Enabled_Bind, "NavigationAgent3D", "get_avoidance_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Avoidance_Enabled;
 
@@ -68,7 +68,7 @@ package body Godot.NavigationAgent3D is
       Desired_Distance_Argument : aliased constant Long_Float := Long_Float (Desired_Distance);
    begin
       Runtime.Call (Set_Path_Desired_Distance_Bind, "NavigationAgent3D", "set_path_desired_distance", 373806689,
-         Godot.Handle (Self), [Desired_Distance_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Desired_Distance_Argument'Address], System.Null_Address);
    end Set_Path_Desired_Distance;
 
    Get_Path_Desired_Distance_Bind : Runtime.Method_Cache;
@@ -77,7 +77,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Path_Desired_Distance_Bind, "NavigationAgent3D", "get_path_desired_distance", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Path_Desired_Distance;
 
@@ -87,7 +87,7 @@ package body Godot.NavigationAgent3D is
       Desired_Distance_Argument : aliased constant Long_Float := Long_Float (Desired_Distance);
    begin
       Runtime.Call (Set_Target_Desired_Distance_Bind, "NavigationAgent3D", "set_target_desired_distance", 373806689,
-         Godot.Handle (Self), [Desired_Distance_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Desired_Distance_Argument'Address], System.Null_Address);
    end Set_Target_Desired_Distance;
 
    Get_Target_Desired_Distance_Bind : Runtime.Method_Cache;
@@ -96,7 +96,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Target_Desired_Distance_Bind, "NavigationAgent3D", "get_target_desired_distance", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Target_Desired_Distance;
 
@@ -105,8 +105,8 @@ package body Godot.NavigationAgent3D is
    procedure Set_Radius (Self : Godot.NavigationAgent3D.NavigationAgent3D; Radius : Float) is
       Radius_Argument : aliased constant Long_Float := Long_Float (Radius);
    begin
-      Runtime.Call (Set_Radius_Bind, "NavigationAgent3D", "set_radius", 373806689, Godot.Handle (Self),
-         [Radius_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Radius_Bind, "NavigationAgent3D", "set_radius", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Radius_Argument'Address], System.Null_Address);
    end Set_Radius;
 
    Get_Radius_Bind : Runtime.Method_Cache;
@@ -114,8 +114,8 @@ package body Godot.NavigationAgent3D is
    function Get_Radius (Self : Godot.NavigationAgent3D.NavigationAgent3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Radius_Bind, "NavigationAgent3D", "get_radius", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Radius_Bind, "NavigationAgent3D", "get_radius", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Radius;
 
@@ -124,8 +124,8 @@ package body Godot.NavigationAgent3D is
    procedure Set_Height (Self : Godot.NavigationAgent3D.NavigationAgent3D; Height : Float) is
       Height_Argument : aliased constant Long_Float := Long_Float (Height);
    begin
-      Runtime.Call (Set_Height_Bind, "NavigationAgent3D", "set_height", 373806689, Godot.Handle (Self),
-         [Height_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Height_Bind, "NavigationAgent3D", "set_height", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Height_Argument'Address], System.Null_Address);
    end Set_Height;
 
    Get_Height_Bind : Runtime.Method_Cache;
@@ -133,8 +133,8 @@ package body Godot.NavigationAgent3D is
    function Get_Height (Self : Godot.NavigationAgent3D.NavigationAgent3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Height_Bind, "NavigationAgent3D", "get_height", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Height_Bind, "NavigationAgent3D", "get_height", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Height;
 
@@ -144,7 +144,7 @@ package body Godot.NavigationAgent3D is
       Path_Height_Offset_Argument : aliased constant Long_Float := Long_Float (Path_Height_Offset);
    begin
       Runtime.Call (Set_Path_Height_Offset_Bind, "NavigationAgent3D", "set_path_height_offset", 373806689,
-         Godot.Handle (Self), [Path_Height_Offset_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Path_Height_Offset_Argument'Address], System.Null_Address);
    end Set_Path_Height_Offset;
 
    Get_Path_Height_Offset_Bind : Runtime.Method_Cache;
@@ -153,7 +153,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Path_Height_Offset_Bind, "NavigationAgent3D", "get_path_height_offset", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Path_Height_Offset;
 
@@ -163,7 +163,7 @@ package body Godot.NavigationAgent3D is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Use_3d_Avoidance_Bind, "NavigationAgent3D", "set_use_3d_avoidance", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Use_3d_Avoidance;
 
    Get_Use_3d_Avoidance_Bind : Runtime.Method_Cache;
@@ -172,7 +172,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Use_3d_Avoidance_Bind, "NavigationAgent3D", "get_use_3d_avoidance", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Use_3d_Avoidance;
 
@@ -182,7 +182,7 @@ package body Godot.NavigationAgent3D is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Keep_Y_Velocity_Bind, "NavigationAgent3D", "set_keep_y_velocity", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Keep_Y_Velocity;
 
    Get_Keep_Y_Velocity_Bind : Runtime.Method_Cache;
@@ -191,7 +191,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Keep_Y_Velocity_Bind, "NavigationAgent3D", "get_keep_y_velocity", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Keep_Y_Velocity;
 
@@ -201,7 +201,7 @@ package body Godot.NavigationAgent3D is
       Neighbor_Distance_Argument : aliased constant Long_Float := Long_Float (Neighbor_Distance);
    begin
       Runtime.Call (Set_Neighbor_Distance_Bind, "NavigationAgent3D", "set_neighbor_distance", 373806689,
-         Godot.Handle (Self), [Neighbor_Distance_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Neighbor_Distance_Argument'Address], System.Null_Address);
    end Set_Neighbor_Distance;
 
    Get_Neighbor_Distance_Bind : Runtime.Method_Cache;
@@ -210,7 +210,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Neighbor_Distance_Bind, "NavigationAgent3D", "get_neighbor_distance", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Neighbor_Distance;
 
@@ -219,8 +219,8 @@ package body Godot.NavigationAgent3D is
    procedure Set_Max_Neighbors (Self : Godot.NavigationAgent3D.NavigationAgent3D; Max_Neighbors : Integer) is
       Max_Neighbors_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Max_Neighbors);
    begin
-      Runtime.Call (Set_Max_Neighbors_Bind, "NavigationAgent3D", "set_max_neighbors", 1286410249, Godot.Handle (Self),
-         [Max_Neighbors_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Max_Neighbors_Bind, "NavigationAgent3D", "set_max_neighbors", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Max_Neighbors_Argument'Address], System.Null_Address);
    end Set_Max_Neighbors;
 
    Get_Max_Neighbors_Bind : Runtime.Method_Cache;
@@ -228,8 +228,8 @@ package body Godot.NavigationAgent3D is
    function Get_Max_Neighbors (Self : Godot.NavigationAgent3D.NavigationAgent3D) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Max_Neighbors_Bind, "NavigationAgent3D", "get_max_neighbors", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Max_Neighbors_Bind, "NavigationAgent3D", "get_max_neighbors", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Max_Neighbors;
 
@@ -239,7 +239,7 @@ package body Godot.NavigationAgent3D is
       Time_Horizon_Argument : aliased constant Long_Float := Long_Float (Time_Horizon);
    begin
       Runtime.Call (Set_Time_Horizon_Agents_Bind, "NavigationAgent3D", "set_time_horizon_agents", 373806689,
-         Godot.Handle (Self), [Time_Horizon_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Time_Horizon_Argument'Address], System.Null_Address);
    end Set_Time_Horizon_Agents;
 
    Get_Time_Horizon_Agents_Bind : Runtime.Method_Cache;
@@ -248,7 +248,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Time_Horizon_Agents_Bind, "NavigationAgent3D", "get_time_horizon_agents", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Time_Horizon_Agents;
 
@@ -258,7 +258,7 @@ package body Godot.NavigationAgent3D is
       Time_Horizon_Argument : aliased constant Long_Float := Long_Float (Time_Horizon);
    begin
       Runtime.Call (Set_Time_Horizon_Obstacles_Bind, "NavigationAgent3D", "set_time_horizon_obstacles", 373806689,
-         Godot.Handle (Self), [Time_Horizon_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Time_Horizon_Argument'Address], System.Null_Address);
    end Set_Time_Horizon_Obstacles;
 
    Get_Time_Horizon_Obstacles_Bind : Runtime.Method_Cache;
@@ -267,7 +267,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Time_Horizon_Obstacles_Bind, "NavigationAgent3D", "get_time_horizon_obstacles", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Time_Horizon_Obstacles;
 
@@ -276,8 +276,8 @@ package body Godot.NavigationAgent3D is
    procedure Set_Max_Speed (Self : Godot.NavigationAgent3D.NavigationAgent3D; Max_Speed : Float) is
       Max_Speed_Argument : aliased constant Long_Float := Long_Float (Max_Speed);
    begin
-      Runtime.Call (Set_Max_Speed_Bind, "NavigationAgent3D", "set_max_speed", 373806689, Godot.Handle (Self),
-         [Max_Speed_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Max_Speed_Bind, "NavigationAgent3D", "set_max_speed", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Max_Speed_Argument'Address], System.Null_Address);
    end Set_Max_Speed;
 
    Get_Max_Speed_Bind : Runtime.Method_Cache;
@@ -285,8 +285,8 @@ package body Godot.NavigationAgent3D is
    function Get_Max_Speed (Self : Godot.NavigationAgent3D.NavigationAgent3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Max_Speed_Bind, "NavigationAgent3D", "get_max_speed", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Max_Speed_Bind, "NavigationAgent3D", "get_max_speed", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Max_Speed;
 
@@ -296,7 +296,7 @@ package body Godot.NavigationAgent3D is
       Max_Speed_Argument : aliased constant Long_Float := Long_Float (Max_Speed);
    begin
       Runtime.Call (Set_Path_Max_Distance_Bind, "NavigationAgent3D", "set_path_max_distance", 373806689,
-         Godot.Handle (Self), [Max_Speed_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Max_Speed_Argument'Address], System.Null_Address);
    end Set_Path_Max_Distance;
 
    Get_Path_Max_Distance_Bind : Runtime.Method_Cache;
@@ -305,7 +305,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Path_Max_Distance_Bind, "NavigationAgent3D", "get_path_max_distance", 191475506,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Path_Max_Distance;
 
@@ -317,7 +317,7 @@ package body Godot.NavigationAgent3D is
       Navigation_Layers_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Navigation_Layers);
    begin
       Runtime.Call (Set_Navigation_Layers_Bind, "NavigationAgent3D", "set_navigation_layers", 1286410249,
-         Godot.Handle (Self), [Navigation_Layers_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Navigation_Layers_Argument'Address], System.Null_Address);
    end Set_Navigation_Layers;
 
    Get_Navigation_Layers_Bind : Runtime.Method_Cache;
@@ -326,7 +326,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Navigation_Layers_Bind, "NavigationAgent3D", "get_navigation_layers", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Navigation_Layers;
 
@@ -340,7 +340,8 @@ package body Godot.NavigationAgent3D is
       Value_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Value);
    begin
       Runtime.Call (Set_Navigation_Layer_Value_Bind, "NavigationAgent3D", "set_navigation_layer_value", 300928843,
-         Godot.Handle (Self), [Layer_Number_Argument'Address, Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Number_Argument'Address, Value_Argument'Address],
+         System.Null_Address);
    end Set_Navigation_Layer_Value;
 
    Get_Navigation_Layer_Value_Bind : Runtime.Method_Cache;
@@ -352,7 +353,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Navigation_Layer_Value_Bind, "NavigationAgent3D", "get_navigation_layer_value", 1116898809,
-         Godot.Handle (Self), [Layer_Number_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Number_Argument'Address], Result'Address);
       return Result /= 0;
    end Get_Navigation_Layer_Value;
 
@@ -365,7 +366,7 @@ package body Godot.NavigationAgent3D is
         Godot.NavigationPathQueryParameters3D.PathfindingAlgorithm'Enum_Rep (Pathfinding_Algorithm);
    begin
       Runtime.Call (Set_Pathfinding_Algorithm_Bind, "NavigationAgent3D", "set_pathfinding_algorithm", 394560454,
-         Godot.Handle (Self), [Pathfinding_Algorithm_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Pathfinding_Algorithm_Argument'Address], System.Null_Address);
    end Set_Pathfinding_Algorithm;
 
    Get_Pathfinding_Algorithm_Bind : Runtime.Method_Cache;
@@ -376,7 +377,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Pathfinding_Algorithm_Bind, "NavigationAgent3D", "get_pathfinding_algorithm", 3398491350,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.NavigationPathQueryParameters3D.PathfindingAlgorithm'Enum_Val (Result);
    end Get_Pathfinding_Algorithm;
 
@@ -389,7 +390,7 @@ package body Godot.NavigationAgent3D is
         Godot.NavigationPathQueryParameters3D.PathPostProcessing'Enum_Rep (Path_Postprocessing);
    begin
       Runtime.Call (Set_Path_Postprocessing_Bind, "NavigationAgent3D", "set_path_postprocessing", 2267362344,
-         Godot.Handle (Self), [Path_Postprocessing_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Path_Postprocessing_Argument'Address], System.Null_Address);
    end Set_Path_Postprocessing;
 
    Get_Path_Postprocessing_Bind : Runtime.Method_Cache;
@@ -400,7 +401,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Path_Postprocessing_Bind, "NavigationAgent3D", "get_path_postprocessing", 3883858360,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.NavigationPathQueryParameters3D.PathPostProcessing'Enum_Val (Result);
    end Get_Path_Postprocessing;
 
@@ -412,7 +413,7 @@ package body Godot.NavigationAgent3D is
       Flags_Argument : aliased constant Interfaces.Integer_64 := Runtime.To_Integer_64 (Interfaces.Unsigned_64 (Flags));
    begin
       Runtime.Call (Set_Path_Metadata_Flags_Bind, "NavigationAgent3D", "set_path_metadata_flags", 2713846708,
-         Godot.Handle (Self), [Flags_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Flags_Argument'Address], System.Null_Address);
    end Set_Path_Metadata_Flags;
 
    Get_Path_Metadata_Flags_Bind : Runtime.Method_Cache;
@@ -423,7 +424,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Path_Metadata_Flags_Bind, "NavigationAgent3D", "get_path_metadata_flags", 1582332802,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.NavigationPathQueryParameters3D.PathMetadataFlags (Runtime.To_Unsigned_64 (Result));
    end Get_Path_Metadata_Flags;
 
@@ -433,7 +434,7 @@ package body Godot.NavigationAgent3D is
       Navigation_Map_Argument : aliased constant Godot.RID := Navigation_Map;
    begin
       Runtime.Call (Set_Navigation_Map_Bind, "NavigationAgent3D", "set_navigation_map", 2722037293,
-         Godot.Handle (Self), [Navigation_Map_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Navigation_Map_Argument'Address], System.Null_Address);
    end Set_Navigation_Map;
 
    Get_Navigation_Map_Bind : Runtime.Method_Cache;
@@ -442,7 +443,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Get_Navigation_Map_Bind, "NavigationAgent3D", "get_navigation_map", 2944877500,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Navigation_Map;
 
@@ -452,7 +453,7 @@ package body Godot.NavigationAgent3D is
       Position_Argument : aliased constant Godot.Vector3 := Position;
    begin
       Runtime.Call (Set_Target_Position_Bind, "NavigationAgent3D", "set_target_position", 3460891852,
-         Godot.Handle (Self), [Position_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Position_Argument'Address], System.Null_Address);
    end Set_Target_Position;
 
    Get_Target_Position_Bind : Runtime.Method_Cache;
@@ -461,7 +462,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Target_Position_Bind, "NavigationAgent3D", "get_target_position", 3360562783,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Target_Position;
 
@@ -470,8 +471,8 @@ package body Godot.NavigationAgent3D is
    procedure Set_Simplify_Path (Self : Godot.NavigationAgent3D.NavigationAgent3D; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Simplify_Path_Bind, "NavigationAgent3D", "set_simplify_path", 2586408642, Godot.Handle (Self),
-         [Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Simplify_Path_Bind, "NavigationAgent3D", "set_simplify_path", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Simplify_Path;
 
    Get_Simplify_Path_Bind : Runtime.Method_Cache;
@@ -479,8 +480,8 @@ package body Godot.NavigationAgent3D is
    function Get_Simplify_Path (Self : Godot.NavigationAgent3D.NavigationAgent3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Simplify_Path_Bind, "NavigationAgent3D", "get_simplify_path", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Simplify_Path_Bind, "NavigationAgent3D", "get_simplify_path", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Simplify_Path;
 
@@ -490,7 +491,7 @@ package body Godot.NavigationAgent3D is
       Epsilon_Argument : aliased constant Long_Float := Long_Float (Epsilon);
    begin
       Runtime.Call (Set_Simplify_Epsilon_Bind, "NavigationAgent3D", "set_simplify_epsilon", 373806689,
-         Godot.Handle (Self), [Epsilon_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Epsilon_Argument'Address], System.Null_Address);
    end Set_Simplify_Epsilon;
 
    Get_Simplify_Epsilon_Bind : Runtime.Method_Cache;
@@ -499,7 +500,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Simplify_Epsilon_Bind, "NavigationAgent3D", "get_simplify_epsilon", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Simplify_Epsilon;
 
@@ -509,7 +510,7 @@ package body Godot.NavigationAgent3D is
       Length_Argument : aliased constant Long_Float := Long_Float (Length);
    begin
       Runtime.Call (Set_Path_Return_Max_Length_Bind, "NavigationAgent3D", "set_path_return_max_length", 373806689,
-         Godot.Handle (Self), [Length_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Length_Argument'Address], System.Null_Address);
    end Set_Path_Return_Max_Length;
 
    Get_Path_Return_Max_Length_Bind : Runtime.Method_Cache;
@@ -518,7 +519,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Path_Return_Max_Length_Bind, "NavigationAgent3D", "get_path_return_max_length", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Path_Return_Max_Length;
 
@@ -528,7 +529,7 @@ package body Godot.NavigationAgent3D is
       Radius_Argument : aliased constant Long_Float := Long_Float (Radius);
    begin
       Runtime.Call (Set_Path_Return_Max_Radius_Bind, "NavigationAgent3D", "set_path_return_max_radius", 373806689,
-         Godot.Handle (Self), [Radius_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Radius_Argument'Address], System.Null_Address);
    end Set_Path_Return_Max_Radius;
 
    Get_Path_Return_Max_Radius_Bind : Runtime.Method_Cache;
@@ -537,7 +538,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Path_Return_Max_Radius_Bind, "NavigationAgent3D", "get_path_return_max_radius", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Path_Return_Max_Radius;
 
@@ -547,7 +548,7 @@ package body Godot.NavigationAgent3D is
       Max_Polygons_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Max_Polygons);
    begin
       Runtime.Call (Set_Path_Search_Max_Polygons_Bind, "NavigationAgent3D", "set_path_search_max_polygons",
-         1286410249, Godot.Handle (Self), [Max_Polygons_Argument'Address], System.Null_Address);
+         1286410249, Runtime.Not_Null (Godot.Handle (Self)), [Max_Polygons_Argument'Address], System.Null_Address);
    end Set_Path_Search_Max_Polygons;
 
    Get_Path_Search_Max_Polygons_Bind : Runtime.Method_Cache;
@@ -556,7 +557,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Path_Search_Max_Polygons_Bind, "NavigationAgent3D", "get_path_search_max_polygons",
-         3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         3905245786, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Path_Search_Max_Polygons;
 
@@ -566,7 +567,7 @@ package body Godot.NavigationAgent3D is
       Distance_Argument : aliased constant Long_Float := Long_Float (Distance);
    begin
       Runtime.Call (Set_Path_Search_Max_Distance_Bind, "NavigationAgent3D", "set_path_search_max_distance", 373806689,
-         Godot.Handle (Self), [Distance_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Distance_Argument'Address], System.Null_Address);
    end Set_Path_Search_Max_Distance;
 
    Get_Path_Search_Max_Distance_Bind : Runtime.Method_Cache;
@@ -575,7 +576,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Path_Search_Max_Distance_Bind, "NavigationAgent3D", "get_path_search_max_distance",
-         1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         1740695150, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Path_Search_Max_Distance;
 
@@ -584,8 +585,8 @@ package body Godot.NavigationAgent3D is
    function Get_Path_Length (Self : Godot.NavigationAgent3D.NavigationAgent3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Path_Length_Bind, "NavigationAgent3D", "get_path_length", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Path_Length_Bind, "NavigationAgent3D", "get_path_length", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Path_Length;
 
@@ -595,7 +596,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Next_Path_Position_Bind, "NavigationAgent3D", "get_next_path_position", 3783033775,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Next_Path_Position;
 
@@ -605,7 +606,7 @@ package body Godot.NavigationAgent3D is
       Velocity_Argument : aliased constant Godot.Vector3 := Velocity;
    begin
       Runtime.Call (Set_Velocity_Forced_Bind, "NavigationAgent3D", "set_velocity_forced", 3460891852,
-         Godot.Handle (Self), [Velocity_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Velocity_Argument'Address], System.Null_Address);
    end Set_Velocity_Forced;
 
    Set_Velocity_Bind : Runtime.Method_Cache;
@@ -613,8 +614,8 @@ package body Godot.NavigationAgent3D is
    procedure Set_Velocity (Self : Godot.NavigationAgent3D.NavigationAgent3D; Velocity : Godot.Vector3) is
       Velocity_Argument : aliased constant Godot.Vector3 := Velocity;
    begin
-      Runtime.Call (Set_Velocity_Bind, "NavigationAgent3D", "set_velocity", 3460891852, Godot.Handle (Self),
-         [Velocity_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Velocity_Bind, "NavigationAgent3D", "set_velocity", 3460891852,
+         Runtime.Not_Null (Godot.Handle (Self)), [Velocity_Argument'Address], System.Null_Address);
    end Set_Velocity;
 
    Get_Velocity_Bind : Runtime.Method_Cache;
@@ -622,8 +623,8 @@ package body Godot.NavigationAgent3D is
    function Get_Velocity (Self : Godot.NavigationAgent3D.NavigationAgent3D) return Godot.Vector3 is
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Velocity_Bind, "NavigationAgent3D", "get_velocity", 3783033775, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Velocity_Bind, "NavigationAgent3D", "get_velocity", 3783033775,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Velocity;
 
@@ -633,7 +634,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Distance_To_Target_Bind, "NavigationAgent3D", "distance_to_target", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Distance_To_Target;
 
@@ -645,9 +646,9 @@ package body Godot.NavigationAgent3D is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Current_Navigation_Result_Bind, "NavigationAgent3D", "get_current_navigation_result",
-         728825684, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         728825684, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.NavigationPathQueryResult3D.NavigationPathQueryResult3D'Class (Runtime.Wrap (Result,
-         Godot.NavigationPathQueryResult3D.NavigationPathQueryResult3D'Tag, Counted => True, Owned => True));
+         Godot.NavigationPathQueryResult3D.NavigationPathQueryResult3D'Tag, Owned => True));
    end Get_Current_Navigation_Result;
 
    Get_Current_Navigation_Path_Bind : Runtime.Method_Cache;
@@ -657,7 +658,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Godot.PackedVector3Array;
    begin
       Runtime.Call (Get_Current_Navigation_Path_Bind, "NavigationAgent3D", "get_current_navigation_path", 497664490,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Current_Navigation_Path;
 
@@ -667,7 +668,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Current_Navigation_Path_Index_Bind, "NavigationAgent3D", "get_current_navigation_path_index",
-         3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         3905245786, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Current_Navigation_Path_Index;
 
@@ -676,8 +677,8 @@ package body Godot.NavigationAgent3D is
    function Is_Target_Reached (Self : Godot.NavigationAgent3D.NavigationAgent3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Target_Reached_Bind, "NavigationAgent3D", "is_target_reached", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Target_Reached_Bind, "NavigationAgent3D", "is_target_reached", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Target_Reached;
 
@@ -687,7 +688,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Target_Reachable_Bind, "NavigationAgent3D", "is_target_reachable", 2240911060,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Target_Reachable;
 
@@ -697,7 +698,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Navigation_Finished_Bind, "NavigationAgent3D", "is_navigation_finished", 2240911060,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Navigation_Finished;
 
@@ -707,7 +708,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Final_Position_Bind, "NavigationAgent3D", "get_final_position", 3783033775,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Final_Position;
 
@@ -717,7 +718,7 @@ package body Godot.NavigationAgent3D is
       Layers_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layers);
    begin
       Runtime.Call (Set_Avoidance_Layers_Bind, "NavigationAgent3D", "set_avoidance_layers", 1286410249,
-         Godot.Handle (Self), [Layers_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layers_Argument'Address], System.Null_Address);
    end Set_Avoidance_Layers;
 
    Get_Avoidance_Layers_Bind : Runtime.Method_Cache;
@@ -726,7 +727,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Avoidance_Layers_Bind, "NavigationAgent3D", "get_avoidance_layers", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Avoidance_Layers;
 
@@ -736,7 +737,7 @@ package body Godot.NavigationAgent3D is
       Mask_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Mask);
    begin
       Runtime.Call (Set_Avoidance_Mask_Bind, "NavigationAgent3D", "set_avoidance_mask", 1286410249,
-         Godot.Handle (Self), [Mask_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Mask_Argument'Address], System.Null_Address);
    end Set_Avoidance_Mask;
 
    Get_Avoidance_Mask_Bind : Runtime.Method_Cache;
@@ -745,7 +746,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Avoidance_Mask_Bind, "NavigationAgent3D", "get_avoidance_mask", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Avoidance_Mask;
 
@@ -759,7 +760,8 @@ package body Godot.NavigationAgent3D is
       Value_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Value);
    begin
       Runtime.Call (Set_Avoidance_Layer_Value_Bind, "NavigationAgent3D", "set_avoidance_layer_value", 300928843,
-         Godot.Handle (Self), [Layer_Number_Argument'Address, Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Number_Argument'Address, Value_Argument'Address],
+         System.Null_Address);
    end Set_Avoidance_Layer_Value;
 
    Get_Avoidance_Layer_Value_Bind : Runtime.Method_Cache;
@@ -771,7 +773,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Avoidance_Layer_Value_Bind, "NavigationAgent3D", "get_avoidance_layer_value", 1116898809,
-         Godot.Handle (Self), [Layer_Number_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Number_Argument'Address], Result'Address);
       return Result /= 0;
    end Get_Avoidance_Layer_Value;
 
@@ -785,7 +787,8 @@ package body Godot.NavigationAgent3D is
       Value_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Value);
    begin
       Runtime.Call (Set_Avoidance_Mask_Value_Bind, "NavigationAgent3D", "set_avoidance_mask_value", 300928843,
-         Godot.Handle (Self), [Mask_Number_Argument'Address, Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Mask_Number_Argument'Address, Value_Argument'Address],
+         System.Null_Address);
    end Set_Avoidance_Mask_Value;
 
    Get_Avoidance_Mask_Value_Bind : Runtime.Method_Cache;
@@ -797,7 +800,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Avoidance_Mask_Value_Bind, "NavigationAgent3D", "get_avoidance_mask_value", 1116898809,
-         Godot.Handle (Self), [Mask_Number_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Mask_Number_Argument'Address], Result'Address);
       return Result /= 0;
    end Get_Avoidance_Mask_Value;
 
@@ -807,7 +810,7 @@ package body Godot.NavigationAgent3D is
       Priority_Argument : aliased constant Long_Float := Long_Float (Priority);
    begin
       Runtime.Call (Set_Avoidance_Priority_Bind, "NavigationAgent3D", "set_avoidance_priority", 373806689,
-         Godot.Handle (Self), [Priority_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Priority_Argument'Address], System.Null_Address);
    end Set_Avoidance_Priority;
 
    Get_Avoidance_Priority_Bind : Runtime.Method_Cache;
@@ -816,7 +819,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Avoidance_Priority_Bind, "NavigationAgent3D", "get_avoidance_priority", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Avoidance_Priority;
 
@@ -825,8 +828,8 @@ package body Godot.NavigationAgent3D is
    procedure Set_Debug_Enabled (Self : Godot.NavigationAgent3D.NavigationAgent3D; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Debug_Enabled_Bind, "NavigationAgent3D", "set_debug_enabled", 2586408642, Godot.Handle (Self),
-         [Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Debug_Enabled_Bind, "NavigationAgent3D", "set_debug_enabled", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Debug_Enabled;
 
    Get_Debug_Enabled_Bind : Runtime.Method_Cache;
@@ -834,8 +837,8 @@ package body Godot.NavigationAgent3D is
    function Get_Debug_Enabled (Self : Godot.NavigationAgent3D.NavigationAgent3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Debug_Enabled_Bind, "NavigationAgent3D", "get_debug_enabled", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Debug_Enabled_Bind, "NavigationAgent3D", "get_debug_enabled", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Debug_Enabled;
 
@@ -845,7 +848,7 @@ package body Godot.NavigationAgent3D is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Debug_Use_Custom_Bind, "NavigationAgent3D", "set_debug_use_custom", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Debug_Use_Custom;
 
    Get_Debug_Use_Custom_Bind : Runtime.Method_Cache;
@@ -854,7 +857,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Debug_Use_Custom_Bind, "NavigationAgent3D", "get_debug_use_custom", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Debug_Use_Custom;
 
@@ -866,7 +869,7 @@ package body Godot.NavigationAgent3D is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
       Runtime.Call (Set_Debug_Path_Custom_Color_Bind, "NavigationAgent3D", "set_debug_path_custom_color", 2920490490,
-         Godot.Handle (Self), [Color_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Color_Value_Argument'Address], System.Null_Address);
    end Set_Debug_Path_Custom_Color;
 
    Get_Debug_Path_Custom_Color_Bind : Runtime.Method_Cache;
@@ -875,7 +878,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Godot.Color;
    begin
       Runtime.Call (Get_Debug_Path_Custom_Color_Bind, "NavigationAgent3D", "get_debug_path_custom_color", 3444240500,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Debug_Path_Custom_Color;
 
@@ -885,7 +888,7 @@ package body Godot.NavigationAgent3D is
       Point_Size_Argument : aliased constant Long_Float := Long_Float (Point_Size);
    begin
       Runtime.Call (Set_Debug_Path_Custom_Point_Size_Bind, "NavigationAgent3D", "set_debug_path_custom_point_size",
-         373806689, Godot.Handle (Self), [Point_Size_Argument'Address], System.Null_Address);
+         373806689, Runtime.Not_Null (Godot.Handle (Self)), [Point_Size_Argument'Address], System.Null_Address);
    end Set_Debug_Path_Custom_Point_Size;
 
    Get_Debug_Path_Custom_Point_Size_Bind : Runtime.Method_Cache;
@@ -894,7 +897,7 @@ package body Godot.NavigationAgent3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Debug_Path_Custom_Point_Size_Bind, "NavigationAgent3D", "get_debug_path_custom_point_size",
-         1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         1740695150, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Debug_Path_Custom_Point_Size;
 
@@ -911,6 +914,15 @@ package body Godot.NavigationAgent3D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -1046,8 +1058,167 @@ package body Godot.NavigationAgent3D is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -1056,7 +1227,8 @@ package body Godot.NavigationAgent3D is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("NavigationAgent3D", Godot.NavigationAgent3D.NavigationAgent3D'Tag, Make'Access);
+      Runtime.Register_Class ("NavigationAgent3D", Godot.NavigationAgent3D.NavigationAgent3D'Tag, Make'Access,
+        Counted => False);
    end Register;
 
 begin

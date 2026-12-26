@@ -48,6 +48,10 @@ OPERATORS = {
 }
 
 
+#  The built-ins a string literal can stand for.
+STRING_TYPES = ("GString", "StringName", "NodePath")
+
+
 def type_name(godot):
     """The Ada name of a Godot class or built-in type."""
     return RENAMED.get(godot, godot)
@@ -288,7 +292,8 @@ class Ty:
         if kind == "bitfield":
             return f"{ada} (Runtime.To_Unsigned_64 ({expression}))"
         if kind == "object":
-            wrapped = f"Runtime.Wrap ({expression}, {self.tag}, Counted => {self.refcounted}, Owned => {owned})"
+            #  Godot adds a reference only to a returned Ref<T>, so only a declared RefCounted result is owned.
+            wrapped = f"Runtime.Wrap ({expression}, {self.tag}, Owned => {bool(owned and self.refcounted)})"
             return wrapped if ada == "Godot.Wrapper" else f"{ada}'Class ({wrapped})"
         return expression
 
@@ -297,6 +302,32 @@ class Ty:
         if self.kind in ("opaque", "variant"):
             return f"{variable}.Value.Native'Address"
         return f"{variable}'Address"
+
+
+class Fixed(Ty):
+    """A parameter left out of an overload: the body passes `value`, an expression of the type's storage."""
+
+    def __init__(self, ty, value):
+        super().__init__(ty.kind, ty.ada, ty.package, ty.godot, ty.refcounted, ty.tag)
+        self.value = value
+
+    def encode(self, expression):
+        return self.value
+
+
+def typed_container(godot):
+    """Godot's spelling of a typed container: typedarray::Node is Array[Node]."""
+    kind, element = godot.split("::", 1)
+    return f"Array[{element}]" if kind == "typedarray" else f"Dictionary[{element.replace(';', ', ')}]"
+
+
+def fixed_value(ty, text):
+    """The storage expression of a Godot default value, for an overload that leaves the parameter out; or None."""
+    if ty.kind == "object" and text == "null":
+        return "System.Null_Address"
+    if ty.kind in ("enum", "bitfield") and re.fullmatch(r"-?\d+", text):
+        return text
+    return None
 
 
 class Subprogram:
@@ -501,14 +532,20 @@ class Generator:
             if ty.godot in ("String", "StringName", "NodePath"):
                 match = re.fullmatch(r'&?"(.*)"', text) or re.fullmatch(r'NodePath\("(.*)"\)', text)
                 if match and "\\" not in match.group(1):
-                    return '+"' + match.group(1).replace('"', '""') + '"'
+                    literal = '"' + match.group(1).replace('"', '""') + '"'
+                    # The String_Literal aspect takes effect past the full type, so the root package itself uses +.
+                    return "+" + literal if local_package == "Godot" else literal
                 return None
             if ty.kind == "variant" and text == "null":
                 return "Godot.NIL"
-            if text in ("[]", "{}", f"{ty.godot}()") and ty.kind == "opaque":
-                return f"Godot.Empty"
+            if ty.kind == "variant" and re.fullmatch(r"-?\d+", text):
+                return f"Godot.To_Variant (Long_Long_Integer'({text}))"
+            if ty.kind == "opaque" and (text in ("[]", "{}", f"{ty.godot}()") or re.fullmatch(r"Array\[\w+\]\(\[\]\)", text)):
+                return "Godot.Empty"
             return None
         if ty.kind == "pod":
+            if text == f"{ty.godot}()" and ty.godot == "RID":
+                return "Godot.Empty"
             return self.pod_literal(ty.godot, text)
         return None
 
@@ -581,8 +618,10 @@ class Generator:
         return f"Godot.{type_name(godot)}'{build(godot)}"
 
     def signature(self, scope, ada_name, arguments, return_godot, return_meta, local_package, self_parameter=None,
-                  vararg=False):
-        """Ada parameters (name, mode, subtype, default) and result subtype for an engine method."""
+                  vararg=False, dropped=None):
+        """Ada parameters (name, mode, subtype, default) and result subtype for an engine method.
+
+        dropped, if given, gets (index into typed, Godot default text) for each Godot default with no Ada form."""
         parameters = []
         used = {self_parameter[0].lower()} if self_parameter else set()
         if self_parameter:
@@ -595,6 +634,8 @@ class Generator:
                 name += "_Value"
             used.add(name.lower())
             default = self.default_value(ty, argument.get("default_value"), local_package)
+            if dropped is not None and default is None and argument.get("default_value") is not None:
+                dropped.append((len(typed), argument["default_value"]))
             parameters.append((name, "", ty.parameter, default))
             typed.append((name, ty))
         if vararg:
@@ -616,8 +657,12 @@ class Generator:
         typed = [(renamed.get(name, name), ty) for name, ty in typed]
         return parameters, typed, result_ty
 
-    def body(self, subprogram, typed, result_ty, call, vararg=False, owned=None):
-        """Body lines: encode arguments, run `call(arguments, result_address)`, decode the result."""
+    def body(self, subprogram, typed, result_ty, call, vararg=False, owned=None, variant_result=None):
+        """Body lines: encode arguments, run `call(arguments, result_address)`, decode the result.
+
+        vararg: the arguments go as Variants. variant_result (default: vararg): the result comes back as a Variant;
+        a vararg built-in method returns its declared type instead."""
+        variant_result = vararg if variant_result is None else variant_result
         marshal = Marshal()
         for name, ty in typed:
             marshal.argument(name, ty)
@@ -633,15 +678,15 @@ class Generator:
                                 else "Variants : Godot.Variant_Array renames Arguments;")
             arguments = "Godot.Addresses (Variants)"
         if result_ty is not None:
-            if vararg:
+            if variant_result:
                 declarations.append("Result : aliased Godot.Variant;")
             elif result_ty.kind in ("opaque", "variant", "pod"):
                 declarations.append(f"Result : aliased {result_ty.storage};")
             else:
                 declarations.append(f"Result : aliased {result_ty.storage} := {self.zero(result_ty)};")
-            result_address = "Result.Value.Native'Address" if vararg else result_ty.address("Result")
+            result_address = "Result.Value.Native'Address" if variant_result else result_ty.address("Result")
         else:
-            if vararg:
+            if variant_result:
                 declarations.append("Result : aliased Godot.Variant;")
                 result_address = "Result.Value.Native'Address"
             else:
@@ -651,7 +696,7 @@ class Generator:
         lines.append("   begin")
         lines += wrap_line("      " + call(arguments, result_address) + ";", 9)
         if result_ty is not None:
-            if vararg:
+            if variant_result:
                 if result_ty.kind == "variant":
                     lines.append("      return Result;")
                 else:
@@ -741,14 +786,29 @@ class Generator:
                     visible += [f"   type {name} is private;", ""]
                     private += [f"   type {name} is record", f"      Id : Interfaces.Unsigned_64 := 0;",
                                 "   end record", "     with Convention => C;", ""]
+            elif name in STRING_TYPES:
+                visible += [f"   type {name} is private with String_Literal => {name}_Literal;", ""]
             else:
                 visible += [f"   type {name} is private;", ""]
             if size and types.is_pod(godot):
                 private.append(f"   pragma Compile_Time_Error ({name}'Size /= {size * 8}, "
                                f"\"{name} does not match the engine's layout\");")
-        visible += ["   type Variant is private;", "", "   type Variant_Array is array (Positive range <>) of Variant;",
+        visible += ["   type Variant is private",
+                    "     with Integer_Literal => Variant_Integer_Literal,",
+                    "          Real_Literal    => Variant_Real_Literal,",
+                    "          String_Literal  => Variant_String_Literal;",
+                    "", "   type Variant_Array is array (Positive range <>) of Variant;",
                     "", "   --  The nil Variant, and no Variants.", "   NIL         : constant Variant;",
-                    "   NO_VARIANTS : constant Variant_Array;", ""]
+                    "   NO_VARIANTS : constant Variant_Array;", "",
+                    "   --  Literals: \"text\" is a GString, StringName, NodePath or Variant wherever one is expected, and 7 or",
+                    "   --  1.5 is a Variant: Get_Node (\"Player\"), Emit_Signal (\"hit\", [7, \"sword\"]). Text is UTF-8 Godot-side.",
+                    "   function GString_Literal (Text : Wide_Wide_String) return GString;",
+                    "   function StringName_Literal (Text : Wide_Wide_String) return StringName;",
+                    "   function NodePath_Literal (Text : Wide_Wide_String) return NodePath;",
+                    "   function Variant_Integer_Literal (Text : Standard.String) return Variant;",
+                    "   function Variant_Real_Literal (Text : Standard.String) return Variant;",
+                    "   function Variant_String_Literal (Text : Wide_Wide_String) return Variant;",
+                    ""]
         scope.add_object("Variant")
 
         # Enums of built-ins and of Variant.
@@ -929,7 +989,7 @@ class Generator:
             "   --  The opaque built-ins start out empty. Empty is a fresh empty value of any of them.",
         ]
         for godot in order:
-            if types.is_opaque(godot):
+            if types.is_opaque(godot) or godot == "RID":  # RID's empty value is the invalid RID.
                 name = type_name(godot)
                 visible.append(f"   function Empty return {name};")
                 body += [f"   function Empty return {name} is", "   begin",
@@ -986,6 +1046,38 @@ class Generator:
             "   function Get_Type (Item : Variant) return Variant_Type is",
             "     (Variant_Type'Enum_Val (Runtime.Type_Of (Item.Value.Native'Address)));",
             "",
+            "   --  The UTF-8 form of a literal. GNAT reads sources as Latin-1 unless told -gnatW8, so without it a UTF-8 e-acute",
+            "   --  arrives as two characters, the bytes of its UTF-8 form: take characters that all fit in a byte and form",
+            "   --  valid UTF-8 as those bytes, and encode anything else.",
+            "   function UTF_8 (Text : Wide_Wide_String) return Standard.String is",
+            "   begin",
+            "      if (for all Item of Text => Wide_Wide_Character'Pos (Item) < 256) then",
+            "         declare",
+            "            Bytes : constant Standard.String (1 .. Text'Length) :=",
+            "              [for Index in 1 .. Text'Length => Character'Val",
+            "                 (Wide_Wide_Character'Pos (Text (Text'First + Index - 1)))];",
+            "         begin",
+            "            if Ada.Strings.UTF_Encoding.Wide_Wide_Strings.Encode",
+            "              (Ada.Strings.UTF_Encoding.Wide_Wide_Strings.Decode (Bytes)) = Bytes",
+            "            then",
+            "               return Bytes;",
+            "            end if;",
+            "         exception",
+            "            when Ada.Strings.UTF_Encoding.Encoding_Error =>",
+            "               null;",
+            "         end;",
+            "      end if;",
+            "      return Ada.Strings.UTF_Encoding.Wide_Wide_Strings.Encode (Text);",
+            "   end UTF_8;",
+            "",
+            "   function GString_Literal (Text : Wide_Wide_String) return GString is (+UTF_8 (Text));",
+            "   function StringName_Literal (Text : Wide_Wide_String) return StringName is (+UTF_8 (Text));",
+            "   function NodePath_Literal (Text : Wide_Wide_String) return NodePath is (+UTF_8 (Text));",
+            "   function Variant_Integer_Literal (Text : Standard.String) return Variant is",
+            "     (To_Variant (Long_Long_Integer'Value (Text)));",
+            "   function Variant_Real_Literal (Text : Standard.String) return Variant is (To_Variant (Long_Float'Value (Text)));",
+            "   function Variant_String_Literal (Text : Wide_Wide_String) return Variant is (To_Variant (UTF_8 (Text)));",
+            "",
         ]
         # Variant conversions of the scalars.
         for ada, godot, storage, encode, decode in (
@@ -1038,7 +1130,7 @@ class Generator:
             "      end if;",
             "      Runtime.From_Variant (Object_Conversion, Thin.GDEXTENSION_VARIANT_TYPE_OBJECT, Item.Value.Native'Address, "
             "Value'Address);",
-            "      return Runtime.Wrap (Value, Godot.Object.Object'Tag, Counted => False, Owned => False);",
+            "      return Runtime.Wrap (Value, Godot.Object.Object'Tag, Owned => False);",
             "   end To_Object;",
             "",
         ]
@@ -1133,17 +1225,16 @@ class Generator:
             result.append((spec, lines))
 
         for method in item.get("methods", []):
-            if method.get("is_vararg"):
-                continue  # shortcut: vararg built-in methods (Callable.call...) are skipped; use Variant calls later.
             if not self.method_usable(method):
                 continue
             ada_name = Names.subprogram(method["name"])
             is_static = method.get("is_static")
             self_parameter = None if is_static else (
                 "Self", "" if method.get("is_const") else "in out", f"Godot.{name}", None)
+            vararg = method.get("is_vararg", False)
             parameters, typed, result_ty = self.signature(
                 scope, ada_name, method.get("arguments", []), method.get("return_type"), None, "Godot",
-                self_parameter=self_parameter)
+                self_parameter=self_parameter, vararg=vararg)
             subtypes = [p[2] for p in parameters]
             result_subtype = result_ty.parameter if result_ty else None
             if not scope.add_subprogram(ada_name, subtypes, result_subtype):
@@ -1156,7 +1247,8 @@ class Generator:
             lines = [f"   {cache} : Runtime.Builtin_Method_Cache;", ""]
             lines += self.body(subprogram, typed, result_ty, lambda arguments, result_address: (
                 f"Runtime.Call_Builtin ({cache}, {variant_type_constant(godot)}, \"{method['name']}\", "
-                f"{method['hash']}, {base}, {arguments}, {result_address})"), owned=True)
+                f"{method['hash']}, {base}, {arguments}, {result_address})"), owned=True, vararg=vararg,
+                variant_result=False)
             if not is_opaque and not is_static and not method.get("is_const"):
                 pass
             result.append((subprogram.declaration(), lines))
@@ -1365,7 +1457,7 @@ class Generator:
                 f"   function Singleton return {name} is",
                 "   begin",
                 f"      return {name} (Runtime.Wrap (Runtime.Singleton (Singleton_Object, \"{godot}\"), {name}'Tag, "
-                "Counted => False, Owned => False));",
+                "Owned => False));",
                 "   end Singleton;",
                 "",
             ]
@@ -1378,8 +1470,7 @@ class Generator:
             body += [
                 f"   function Create return {name}'Class is",
                 f"   begin",
-                f"      return {name}'Class (Runtime.Construct_Object (\"{godot}\", {name}'Tag, Counted => "
-                f"{item.get('is_refcounted', False)}));",
+                f"      return {name}'Class (Runtime.Construct_Object (\"{godot}\", {name}'Tag));",
                 "   end Create;",
                 "",
             ]
@@ -1396,6 +1487,7 @@ class Generator:
                      ""]
 
         virtuals = []
+        forwarded = []  # Instance methods of a singleton, to call on the package.
         for method in item.get("methods", []):
             if not self.method_usable(method):
                 continue
@@ -1410,26 +1502,77 @@ class Generator:
             vararg = method.get("is_vararg", False)
             self_parameter = None if is_static else ("Self", "", f"{package}.{name}", None)
             return_value = method.get("return_value", {})
+            dropped = []
             parameters, typed, result_ty = self.signature(
                 scope, ada_name, method.get("arguments", []), return_value.get("type"), return_value.get("meta"),
-                package, self_parameter=self_parameter, vararg=vararg)
-            subtypes = [p[2] for p in parameters]
+                package, self_parameter=self_parameter, vararg=vararg, dropped=dropped)
             result_subtype = result_ty.parameter if result_ty else None
-            if not scope.add_subprogram(ada_name, subtypes, result_subtype):
-                continue
-            subprogram = Subprogram(ada_name, parameters, result_subtype, method.get("description"))
+            description = list(method.get("description") or [])
+            # GArray and Dictionary carry no element type in Ada; say what Godot declares.
+            typed_notes = [f"{n} is {typed_container(a['type'])}"
+                           for (n, _), a in zip(typed, method.get("arguments", [])) if "::" in a["type"]
+                           and a["type"].startswith("typed")]
+            if return_value.get("type", "").startswith("typed"):
+                typed_notes.append(f"the result is {typed_container(return_value['type'])}")
+            if typed_notes:
+                description.append("Godot types: " + "; ".join(typed_notes) + ".")
+            forms = [(parameters, typed, description)]
+            # A Godot default the spec cannot name (a null object, or an enum of a class seen through a limited view)
+            # becomes an overload without those parameters, whose body passes the engine value itself.
+            fixed = {index: fixed_value(typed[index][1], text) for index, text in dropped}
+            if dropped and not vararg and None not in fixed.values():
+                omitted = {typed[index][0] for index in fixed}
+                forms.append(([p for p in parameters if p[0] not in omitted],
+                              [(n, Fixed(ty, fixed[i]) if i in fixed else ty) for i, (n, ty) in enumerate(typed)],
+                              [f"{ada_name} with {', '.join(sorted(omitted))} at {'its default' if len(omitted) == 1 else 'their defaults'}."]))
             cache = f"{ada_name}_Bind"
-            target = "System.Null_Address" if is_static else "Godot.Handle (Self)"
-            if is_static:
-                pass
+            target = "System.Null_Address" if is_static else "Runtime.Not_Null (Godot.Handle (Self))"
             routine = "Runtime.Call_Vararg" if vararg else "Runtime.Call"
-            body += [f"   {cache} : Runtime.Method_Cache;", ""]
-            body += self.body(subprogram, typed, result_ty, lambda arguments, result_address, cache=cache,
-                              method=method, target=target, routine=routine: (
-                f"{routine} ({cache}, \"{godot}\", \"{method['name']}\", {method['hash']}, {target}, "
-                f"{arguments}, {result_address})"), vararg=vararg, owned=True)
-            visible += comment(method.get("description"), 3)
-            visible += subprogram.declaration() + [""]
+            first = True
+            for form_parameters, form_typed, description in forms:
+                subtypes = [p[2] for p in form_parameters]
+                if not scope.add_subprogram(ada_name, subtypes, result_subtype):
+                    continue
+                subprogram = Subprogram(ada_name, form_parameters, result_subtype)
+                if first:
+                    body += [f"   {cache} : Runtime.Method_Cache;", ""]
+                    first = False
+                body += self.body(subprogram, form_typed, result_ty, lambda arguments, result_address, cache=cache,
+                                  method=method, target=target, routine=routine: (
+                    f"{routine} ({cache}, \"{godot}\", \"{method['name']}\", {method['hash']}, {target}, "
+                    f"{arguments}, {result_address})"), vararg=vararg, owned=True)
+                visible += comment(description, 3)
+                visible += subprogram.declaration() + [""]
+                if singleton and not is_static:
+                    forwarded.append(subprogram)
+                # A method returning Error gets a procedure form too, which raises Godot_Error unless the result is
+                # OK: a call statement checks it, a call in an expression gives the value.
+                if return_value.get("type") == "enum::Error" and scope.add_subprogram(ada_name, subtypes, None):
+                    checked = Subprogram(ada_name, form_parameters, None)
+                    visible += [f"   --  {ada_name}, raising Godot_Error unless the result is OK."]
+                    visible += checked.declaration() + [""]
+                    body += self.checked_body(checked, f"{godot}.{method['name']}")
+                    if singleton and not is_static:
+                        forwarded.append(checked)
+
+        # A singleton's methods on the package too, so Input.Is_Action_Pressed ("jump") calls the engine's instance.
+        # Skipped where a static method has the same profile, or the result is the class (that would be primitive).
+        if forwarded:
+            visible += [f"   --  The methods above, called on the Singleton."]
+        for subprogram in forwarded:
+            parameters = subprogram.parameters[1:]
+            if subprogram.result == f"{package}.{name}" or not scope.add_subprogram(
+                    subprogram.name, [p[2] for p in parameters], subprogram.result):
+                continue
+            forwarder = Subprogram(subprogram.name, parameters, subprogram.result)
+            visible += forwarder.declaration()
+            call = f"{subprogram.name} (" + ", ".join(["Singleton"] + [f"{p[0]} => {p[0]}" for p in parameters]) + ")"
+            heading = forwarder.profile(3)
+            heading[-1] += " is"
+            body += heading
+            body += ["   begin", f"      {'return ' if forwarder.result else ''}{call};", f"   end {subprogram.name};", ""]
+        if forwarded:
+            visible.append("")
 
         extension_spec, extension_body = self.extension_generic(godot)
         visible += extension_spec
@@ -1441,7 +1584,7 @@ class Generator:
         spec_text = "\n".join(visible)
         spec_withs, limited = set(), set()
         for unit in set(re.findall(r"\b(Godot\.\w+)\.", spec_text)) - {package, "Godot.Runtime"}:
-            if unit in ancestor_packages or unit == "Godot.Global_Scope":
+            if unit in ancestor_packages or unit in ("Godot.Global_Scope", "Godot.Signals"):
                 spec_withs.add(unit)
             else:
                 limited.add(unit)
@@ -1483,7 +1626,8 @@ class Generator:
         ] + body + [
             "   procedure Register is",
             "   begin",
-            f"      Runtime.Register_Class (\"{godot}\", {package}.{name}'Tag, Make'Access);",
+            f"      Runtime.Register_Class (\"{godot}\", {package}.{name}'Tag, Make'Access, "
+            f"Counted => {item.get('is_refcounted', False)});",
             "   end Register;",
             "",
             "begin",
@@ -1618,12 +1762,29 @@ class Generator:
     def virtuals_package_name(owner):
         return f"Godot.Virtuals.{type_name(owner)}"
 
+    @staticmethod
+    def checked_body(checked, where):
+        """The body of the procedure form of a function returning Error: call it, raise unless OK."""
+        heading = checked.profile(3)
+        heading[-1] += " is"
+        call = f"{checked.name} (" + ", ".join(f"{p[0]} => {p[0]}" for p in checked.parameters) + ")" \
+            if checked.parameters else checked.name
+        return heading + [
+            f"      Status_Of_Call : constant Godot.Global_Scope.Error := {call};",
+            "   begin",
+            "      if Godot.Global_Scope.\"/=\" (Status_Of_Call, Godot.Global_Scope.OK) then",
+            f"         raise Godot_Error with \"{where}: \" & Status_Of_Call'Image;",
+            "      end if;",
+            f"   end {checked.name};",
+            ""]
+
     def extension_generic(self, godot):
         """The Extension generic of one class package: make an Ada type a Godot class with virtual overrides."""
         name = type_name(godot)
         package = package_name(godot)
         virtuals = self.virtuals_of(godot)
-        reserved = {"extended", "name", "runs_in_editor", "register", "get"}
+        reserved = {"extended", "name", "runs_in_editor", "notification", "register", "get", "add_signal", "method",
+                    "to_callable", "add_method", "function_method", "getter", "setter", "add_property"}
         formals = []
         for owner, method in virtuals:
             formal = Names.subprogram(method["name"])
@@ -1633,12 +1794,15 @@ class Generator:
         spec = comment([
             f"Make Extended, an Ada type derived from {name}, a new Godot class named Name. Give the procedures that "
             "override Godot's virtual methods (Ready => My_Ready'Access...); leave out the others. Instantiate at "
-            "library level, and call Register when your library initializes at the Scene level.",
+            "library level, and call Register when your library initializes at the Scene level (on the main thread).",
             "Runs_In_Editor: run the class's code in the editor too, as GDScript's @tool does."], 3) + [
             "   generic",
             f"      type Extended is new {package}.{name} with private;",
             "      Name : Standard.String;",
             "      Runs_In_Editor : Boolean := False;",
+            "      --  Every notification the object receives, as _notification in GDScript: What is one of the",
+            "      --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.",
+            "      Notification : access procedure (Self : in out Extended; What : Integer) := null;",
         ]
         for formal, owner, method in formals:
             parameters, typed, result_ty = self.virtual_profile(owner, method, "Extended")
@@ -1650,7 +1814,55 @@ class Generator:
             "",
             "      procedure Register;",
             "",
-            "      --  The Ada object of Item, or null if Item is not an instance of this class.",
+            "      --  Add a signal to the class, as the signal keyword in GDScript. Call after Register.",
+            "      procedure Add_Signal",
+            "        (Signal    : Standard.String;",
+            "         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS);",
+            "",
+            "      type Method is access procedure (Self : in out Extended; Arguments : Godot.Variant_Array);",
+            "",
+            "      --  A Callable running Call on Self, for Connect and anything else taking a Callable. It is tied to",
+            "      --  Self: when Self's engine object is freed, Godot disconnects it from every signal.",
+            "      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable;",
+            "",
+            "      --  Add Call as the method Method_Name of the class, for GDScript, Object.Call, signals connected in the",
+            "      --  editor and AnimationPlayer method tracks. Arguments name and type its arguments (TYPE_NIL: any",
+            "      --  Variant); Godot refuses a call with another number of arguments, or with one it cannot convert to",
+            "      --  the declared type. Call after Register.",
+            "      procedure Add_Method",
+            "        (Method_Name : Standard.String;",
+            "         Call        : not null Method;",
+            "         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS);",
+            "",
+            "      type Function_Method is access procedure",
+            "        (Self : in out Extended; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);",
+            "",
+            "      --  The same for a method giving a value of type Result (TYPE_NIL: any Variant), which Call sets.",
+            "      procedure Add_Method",
+            "        (Method_Name : Standard.String;",
+            "         Call        : not null Function_Method;",
+            "         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;",
+            "         Result      : Godot.Variant_Type := Godot.TYPE_NIL);",
+            "",
+            "      type Getter is access function (Self : Extended) return Godot.Variant;",
+            "      type Setter is access procedure (Self : in out Extended; Value : Godot.Variant);",
+            "",
+            "      --  Add the property Property of type Kind, read by Get and written by Set (null: read-only), as",
+            "      --  @export does in GDScript. It is registered with the methods get_<Property> and set_<Property>. The",
+            "      --  inspector shows it and scenes save it, as Usage says; Hint and Hint_String refine how the editor",
+            "      --  edits it (PROPERTY_HINT_RANGE with \"0,100,1\" for @export_range (0, 100, 1)). Call after Register.",
+            "      procedure Add_Property",
+            "        (Property    : Standard.String;",
+            "         Kind        : Godot.Variant_Type;",
+            "         Get         : not null Getter;",
+            "         Set         : Setter := null;",
+            "         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;",
+            "         Hint_String : Standard.String := \"\";",
+            "         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT);",
+            "",
+            "      --  The Ada object of Item, or null if Item is not an instance of this class. It lives as long as the",
+            "      --  engine object: use it only while a wrapper such as Item keeps that alive, and not once another",
+            "      --  thread may have freed the object.",
             "      function Get (Item : Godot.Wrapper'Class) return access Extended;",
             "",
             "   end Extension;",
@@ -1670,6 +1882,15 @@ class Generator:
             "         Godot.Wrapper (Instance.all).Handle := Object;",
             "         return Conversions.To_Address (Instance);",
             "      end New_Instance;",
+            "",
+            "      pragma Warnings (Off, \"*is not modified, could be declared constant\");",
+            "      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;",
+            "      pragma Warnings (On, \"*is not modified, could be declared constant\");",
+            "",
+            "      procedure Notify (Instance : System.Address; What : Integer) is",
+            "      begin",
+            "         Notification_Callback (Conversions.To_Pointer (Instance).all, What);",
+            "      end Notify;",
             "",
             "      procedure Free_Instance (Instance : System.Address) is",
             "         Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);",
@@ -1704,8 +1925,167 @@ class Generator:
                      f"            Registry.Add_Virtual (Class, \"{method['name']}\", {formal}_Thunk'Unrestricted_Access);",
                      "         end if;"]
         body += [
+            "         if Notification /= null then",
+            "            Registry.Set_Notification (Class, Notify'Unrestricted_Access);",
+            "         end if;",
             "         Registry.Register (Class);",
             "      end Register;",
+            "",
+            "      procedure Add_Signal",
+            "        (Signal    : Standard.String;",
+            "         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is",
+            "      begin",
+            "         Registry.Add_Signal (Class, Signal, Arguments);",
+            "      end Add_Signal;",
+            "",
+            "      type Method_Handler is new Godot.Callables.Handler with record",
+            "         Object : System.Address;",
+            "         Run    : Method;",
+            "      end record;",
+            "",
+            "      overriding procedure Call",
+            "        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);",
+            "",
+            "      overriding procedure Call",
+            "        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)",
+            "      is",
+            "         pragma Unreferenced (Result);",
+            "         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);",
+            "      begin",
+            "         if System.\"=\" (Instance, System.Null_Address) then",
+            "            raise Godot.Godot_Error with Name & \": the object of this Callable is gone\";",
+            "         end if;",
+            "         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);",
+            "      end Call;",
+            "",
+            "      type Procedure_Binding is new Registry.Method_Binding with record",
+            "         Call : Method;",
+            "      end record;",
+            "",
+            "      overriding procedure Invoke",
+            "        (Self      : Procedure_Binding;",
+            "         Instance  : System.Address;",
+            "         Arguments : Godot.Variant_Array;",
+            "         Result    : in out Godot.Variant);",
+            "",
+            "      overriding procedure Invoke",
+            "        (Self      : Procedure_Binding;",
+            "         Instance  : System.Address;",
+            "         Arguments : Godot.Variant_Array;",
+            "         Result    : in out Godot.Variant)",
+            "      is",
+            "         pragma Unreferenced (Result);",
+            "      begin",
+            "         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);",
+            "      end Invoke;",
+            "",
+            "      type Function_Binding is new Registry.Method_Binding with record",
+            "         Call : Function_Method;",
+            "      end record;",
+            "",
+            "      overriding procedure Invoke",
+            "        (Self      : Function_Binding;",
+            "         Instance  : System.Address;",
+            "         Arguments : Godot.Variant_Array;",
+            "         Result    : in out Godot.Variant);",
+            "",
+            "      overriding procedure Invoke",
+            "        (Self      : Function_Binding;",
+            "         Instance  : System.Address;",
+            "         Arguments : Godot.Variant_Array;",
+            "         Result    : in out Godot.Variant) is",
+            "      begin",
+            "         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);",
+            "      end Invoke;",
+            "",
+            "      type Getter_Binding is new Registry.Method_Binding with record",
+            "         Get : Getter;",
+            "      end record;",
+            "",
+            "      overriding procedure Invoke",
+            "        (Self      : Getter_Binding;",
+            "         Instance  : System.Address;",
+            "         Arguments : Godot.Variant_Array;",
+            "         Result    : in out Godot.Variant);",
+            "",
+            "      overriding procedure Invoke",
+            "        (Self      : Getter_Binding;",
+            "         Instance  : System.Address;",
+            "         Arguments : Godot.Variant_Array;",
+            "         Result    : in out Godot.Variant)",
+            "      is",
+            "         pragma Unreferenced (Arguments);",
+            "      begin",
+            "         Result := Self.Get (Conversions.To_Pointer (Instance).all);",
+            "      end Invoke;",
+            "",
+            "      type Setter_Binding is new Registry.Method_Binding with record",
+            "         Set : Setter;",
+            "      end record;",
+            "",
+            "      overriding procedure Invoke",
+            "        (Self      : Setter_Binding;",
+            "         Instance  : System.Address;",
+            "         Arguments : Godot.Variant_Array;",
+            "         Result    : in out Godot.Variant);",
+            "",
+            "      overriding procedure Invoke",
+            "        (Self      : Setter_Binding;",
+            "         Instance  : System.Address;",
+            "         Arguments : Godot.Variant_Array;",
+            "         Result    : in out Godot.Variant)",
+            "      is",
+            "         pragma Unreferenced (Result);",
+            "      begin",
+            "         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));",
+            "      end Invoke;",
+            "",
+            "      procedure Add_Method",
+            "        (Method_Name : Standard.String;",
+            "         Call        : not null Method;",
+            "         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is",
+            "      begin",
+            "         Registry.Add_Method",
+            "           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,",
+            "            Result => Godot.TYPE_NIL);",
+            "      end Add_Method;",
+            "",
+            "      procedure Add_Method",
+            "        (Method_Name : Standard.String;",
+            "         Call        : not null Function_Method;",
+            "         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;",
+            "         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is",
+            "      begin",
+            "         Registry.Add_Method",
+            "           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);",
+            "      end Add_Method;",
+            "",
+            "      procedure Add_Property",
+            "        (Property    : Standard.String;",
+            "         Kind        : Godot.Variant_Type;",
+            "         Get         : not null Getter;",
+            "         Set         : Setter := null;",
+            "         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;",
+            "         Hint_String : Standard.String := \"\";",
+            "         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is",
+            "      begin",
+            "         Registry.Add_Method",
+            "           (Class, \"get_\" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,",
+            "            Returns => True, Result => Kind);",
+            "         if Set /= null then",
+            "            Registry.Add_Method",
+            "              (Class, \"set_\" & Property, new Setter_Binding'(Set => Set), [(\"value\", Kind)],",
+            "               Returns => False, Result => Godot.TYPE_NIL);",
+            "         end if;",
+            "         Registry.Add_Property",
+            "           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),",
+            "            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then \"\" else \"set_\" & Property),",
+            "            \"get_\" & Property);",
+            "      end Add_Property;",
+            "",
+            "      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is",
+            "        (Godot.Callables.To_Callable",
+            "           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));",
             "",
             "      function Get (Item : Godot.Wrapper'Class) return access Extended is",
             "        (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));",

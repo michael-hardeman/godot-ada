@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.OpenXRFutureResult;
 with Godot.OpenXRInteractionProfileMetadata;
 with Godot.OpenXRStructureBase;
@@ -29,7 +30,7 @@ package body Godot.OpenXRSpatialEntityExtension is
    function Create return OpenXRSpatialEntityExtension'Class is
    begin
       return OpenXRSpatialEntityExtension'Class (Runtime.Construct_Object ("OpenXRSpatialEntityExtension",
-        OpenXRSpatialEntityExtension'Tag, Counted => False));
+        OpenXRSpatialEntityExtension'Tag));
    end Create;
 
    Supports_Capability_Bind : Runtime.Method_Cache;
@@ -42,7 +43,7 @@ package body Godot.OpenXRSpatialEntityExtension is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Supports_Capability_Bind, "OpenXRSpatialEntityExtension", "supports_capability", 1940837202,
-         Godot.Handle (Self), [Capability_Value_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Capability_Value_Argument'Address], Result'Address);
       return Result /= 0;
    end Supports_Capability;
 
@@ -59,7 +60,8 @@ package body Godot.OpenXRSpatialEntityExtension is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Supports_Component_Type_Bind, "OpenXRSpatialEntityExtension", "supports_component_type", 26842779,
-         Godot.Handle (Self), [Capability_Value_Argument'Address, Component_Type_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Capability_Value_Argument'Address, Component_Type_Argument'Address],
+         Result'Address);
       return Result /= 0;
    end Supports_Component_Type;
 
@@ -76,10 +78,28 @@ package body Godot.OpenXRSpatialEntityExtension is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Create_Spatial_Context_Bind, "OpenXRSpatialEntityExtension", "create_spatial_context", 1586751596,
-         Godot.Handle (Self), [Capability_Configurations.Value.Native'Address, Next_Argument'Address,
-         User_Callback.Value.Native'Address, Failed_Callback.Value.Native'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Capability_Configurations.Value.Native'Address,
+         Next_Argument'Address, User_Callback.Value.Native'Address, Failed_Callback.Value.Native'Address],
+         Result'Address);
       return Godot.OpenXRFutureResult.OpenXRFutureResult'Class (Runtime.Wrap (Result,
-         Godot.OpenXRFutureResult.OpenXRFutureResult'Tag, Counted => True, Owned => True));
+         Godot.OpenXRFutureResult.OpenXRFutureResult'Tag, Owned => True));
+   end Create_Spatial_Context;
+
+   function Create_Spatial_Context
+     (Self                      : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Capability_Configurations : Godot.GArray;
+      User_Callback             : Godot.Callable := Godot.Empty;
+      Failed_Callback           : Godot.Callable := Godot.Empty)
+     return Godot.OpenXRFutureResult.OpenXRFutureResult'Class is
+      Next_Argument : aliased constant System.Address := System.Null_Address;
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Create_Spatial_Context_Bind, "OpenXRSpatialEntityExtension", "create_spatial_context", 1586751596,
+         Runtime.Not_Null (Godot.Handle (Self)), [Capability_Configurations.Value.Native'Address,
+         Next_Argument'Address, User_Callback.Value.Native'Address, Failed_Callback.Value.Native'Address],
+         Result'Address);
+      return Godot.OpenXRFutureResult.OpenXRFutureResult'Class (Runtime.Wrap (Result,
+         Godot.OpenXRFutureResult.OpenXRFutureResult'Tag, Owned => True));
    end Create_Spatial_Context;
 
    Get_Spatial_Context_Ready_Bind : Runtime.Method_Cache;
@@ -91,7 +111,7 @@ package body Godot.OpenXRSpatialEntityExtension is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Spatial_Context_Ready_Bind, "OpenXRSpatialEntityExtension", "get_spatial_context_ready",
-         4155700596, Godot.Handle (Self), [Spatial_Context_Argument'Address], Result'Address);
+         4155700596, Runtime.Not_Null (Godot.Handle (Self)), [Spatial_Context_Argument'Address], Result'Address);
       return Result /= 0;
    end Get_Spatial_Context_Ready;
 
@@ -103,7 +123,7 @@ package body Godot.OpenXRSpatialEntityExtension is
       Spatial_Context_Argument : aliased constant Godot.RID := Spatial_Context;
    begin
       Runtime.Call (Free_Spatial_Context_Bind, "OpenXRSpatialEntityExtension", "free_spatial_context", 2722037293,
-         Godot.Handle (Self), [Spatial_Context_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Spatial_Context_Argument'Address], System.Null_Address);
    end Free_Spatial_Context;
 
    Get_Spatial_Context_Handle_Bind : Runtime.Method_Cache;
@@ -115,7 +135,7 @@ package body Godot.OpenXRSpatialEntityExtension is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Spatial_Context_Handle_Bind, "OpenXRSpatialEntityExtension", "get_spatial_context_handle",
-         2198884583, Godot.Handle (Self), [Spatial_Context_Argument'Address], Result'Address);
+         2198884583, Runtime.Not_Null (Godot.Handle (Self)), [Spatial_Context_Argument'Address], Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Get_Spatial_Context_Handle;
 
@@ -132,11 +152,28 @@ package body Godot.OpenXRSpatialEntityExtension is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Discover_Spatial_Entities_With_Component_Data_Bind, "OpenXRSpatialEntityExtension",
-         "discover_spatial_entities_with_component_data", 1830928590, Godot.Handle (Self),
+         "discover_spatial_entities_with_component_data", 1830928590, Runtime.Not_Null (Godot.Handle (Self)),
          [Spatial_Context_Argument'Address, Component_Data.Value.Native'Address, Next_Argument'Address,
          User_Callback.Value.Native'Address], Result'Address);
       return Godot.OpenXRFutureResult.OpenXRFutureResult'Class (Runtime.Wrap (Result,
-         Godot.OpenXRFutureResult.OpenXRFutureResult'Tag, Counted => True, Owned => True));
+         Godot.OpenXRFutureResult.OpenXRFutureResult'Tag, Owned => True));
+   end Discover_Spatial_Entities_With_Component_Data;
+
+   function Discover_Spatial_Entities_With_Component_Data
+     (Self            : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Spatial_Context : Godot.RID;
+      Component_Data  : Godot.GArray;
+      User_Callback   : Godot.Callable := Godot.Empty) return Godot.OpenXRFutureResult.OpenXRFutureResult'Class is
+      Spatial_Context_Argument : aliased constant Godot.RID := Spatial_Context;
+      Next_Argument : aliased constant System.Address := System.Null_Address;
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Discover_Spatial_Entities_With_Component_Data_Bind, "OpenXRSpatialEntityExtension",
+         "discover_spatial_entities_with_component_data", 1830928590, Runtime.Not_Null (Godot.Handle (Self)),
+         [Spatial_Context_Argument'Address, Component_Data.Value.Native'Address, Next_Argument'Address,
+         User_Callback.Value.Native'Address], Result'Address);
+      return Godot.OpenXRFutureResult.OpenXRFutureResult'Class (Runtime.Wrap (Result,
+         Godot.OpenXRFutureResult.OpenXRFutureResult'Tag, Owned => True));
    end Discover_Spatial_Entities_With_Component_Data;
 
    Discover_Spatial_Entities_Bind : Runtime.Method_Cache;
@@ -152,10 +189,28 @@ package body Godot.OpenXRSpatialEntityExtension is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Discover_Spatial_Entities_Bind, "OpenXRSpatialEntityExtension", "discover_spatial_entities",
-         2252833536, Godot.Handle (Self), [Spatial_Context_Argument'Address, Component_Types.Value.Native'Address,
-         Next_Argument'Address, User_Callback.Value.Native'Address], Result'Address);
+         2252833536, Runtime.Not_Null (Godot.Handle (Self)), [Spatial_Context_Argument'Address,
+         Component_Types.Value.Native'Address, Next_Argument'Address, User_Callback.Value.Native'Address],
+         Result'Address);
       return Godot.OpenXRFutureResult.OpenXRFutureResult'Class (Runtime.Wrap (Result,
-         Godot.OpenXRFutureResult.OpenXRFutureResult'Tag, Counted => True, Owned => True));
+         Godot.OpenXRFutureResult.OpenXRFutureResult'Tag, Owned => True));
+   end Discover_Spatial_Entities;
+
+   function Discover_Spatial_Entities
+     (Self            : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Spatial_Context : Godot.RID;
+      Component_Types : Godot.PackedInt64Array;
+      User_Callback   : Godot.Callable := Godot.Empty) return Godot.OpenXRFutureResult.OpenXRFutureResult'Class is
+      Spatial_Context_Argument : aliased constant Godot.RID := Spatial_Context;
+      Next_Argument : aliased constant System.Address := System.Null_Address;
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Discover_Spatial_Entities_Bind, "OpenXRSpatialEntityExtension", "discover_spatial_entities",
+         2252833536, Runtime.Not_Null (Godot.Handle (Self)), [Spatial_Context_Argument'Address,
+         Component_Types.Value.Native'Address, Next_Argument'Address, User_Callback.Value.Native'Address],
+         Result'Address);
+      return Godot.OpenXRFutureResult.OpenXRFutureResult'Class (Runtime.Wrap (Result,
+         Godot.OpenXRFutureResult.OpenXRFutureResult'Tag, Owned => True));
    end Discover_Spatial_Entities;
 
    Update_Spatial_Entities_Bind : Runtime.Method_Cache;
@@ -171,8 +226,23 @@ package body Godot.OpenXRSpatialEntityExtension is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Update_Spatial_Entities_Bind, "OpenXRSpatialEntityExtension", "update_spatial_entities",
-         3446086438, Godot.Handle (Self), [Spatial_Context_Argument'Address, Entities.Value.Native'Address,
-         Component_Types.Value.Native'Address, Next_Argument'Address], Result'Address);
+         3446086438, Runtime.Not_Null (Godot.Handle (Self)), [Spatial_Context_Argument'Address,
+         Entities.Value.Native'Address, Component_Types.Value.Native'Address, Next_Argument'Address], Result'Address);
+      return Result;
+   end Update_Spatial_Entities;
+
+   function Update_Spatial_Entities
+     (Self            : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Spatial_Context : Godot.RID;
+      Entities        : Godot.GArray;
+      Component_Types : Godot.PackedInt64Array) return Godot.RID is
+      Spatial_Context_Argument : aliased constant Godot.RID := Spatial_Context;
+      Next_Argument : aliased constant System.Address := System.Null_Address;
+      Result : aliased Godot.RID;
+   begin
+      Runtime.Call (Update_Spatial_Entities_Bind, "OpenXRSpatialEntityExtension", "update_spatial_entities",
+         3446086438, Runtime.Not_Null (Godot.Handle (Self)), [Spatial_Context_Argument'Address,
+         Entities.Value.Native'Address, Component_Types.Value.Native'Address, Next_Argument'Address], Result'Address);
       return Result;
    end Update_Spatial_Entities;
 
@@ -184,7 +254,7 @@ package body Godot.OpenXRSpatialEntityExtension is
       Spatial_Snapshot_Argument : aliased constant Godot.RID := Spatial_Snapshot;
    begin
       Runtime.Call (Free_Spatial_Snapshot_Bind, "OpenXRSpatialEntityExtension", "free_spatial_snapshot", 2722037293,
-         Godot.Handle (Self), [Spatial_Snapshot_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Spatial_Snapshot_Argument'Address], System.Null_Address);
    end Free_Spatial_Snapshot;
 
    Get_Spatial_Snapshot_Handle_Bind : Runtime.Method_Cache;
@@ -196,7 +266,7 @@ package body Godot.OpenXRSpatialEntityExtension is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Spatial_Snapshot_Handle_Bind, "OpenXRSpatialEntityExtension", "get_spatial_snapshot_handle",
-         2198884583, Godot.Handle (Self), [Spatial_Snapshot_Argument'Address], Result'Address);
+         2198884583, Runtime.Not_Null (Godot.Handle (Self)), [Spatial_Snapshot_Argument'Address], Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Get_Spatial_Snapshot_Handle;
 
@@ -209,7 +279,7 @@ package body Godot.OpenXRSpatialEntityExtension is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Get_Spatial_Snapshot_Context_Bind, "OpenXRSpatialEntityExtension", "get_spatial_snapshot_context",
-         3814569979, Godot.Handle (Self), [Spatial_Snapshot_Argument'Address], Result'Address);
+         3814569979, Runtime.Not_Null (Godot.Handle (Self)), [Spatial_Snapshot_Argument'Address], Result'Address);
       return Result;
    end Get_Spatial_Snapshot_Context;
 
@@ -225,8 +295,22 @@ package body Godot.OpenXRSpatialEntityExtension is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Query_Snapshot_Bind, "OpenXRSpatialEntityExtension", "query_snapshot", 641015484,
-         Godot.Handle (Self), [Spatial_Snapshot_Argument'Address, Component_Data.Value.Native'Address,
-         Next_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Spatial_Snapshot_Argument'Address,
+         Component_Data.Value.Native'Address, Next_Argument'Address], Result'Address);
+      return Result /= 0;
+   end Query_Snapshot;
+
+   function Query_Snapshot
+     (Self             : Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension;
+      Spatial_Snapshot : Godot.RID;
+      Component_Data   : Godot.GArray) return Boolean is
+      Spatial_Snapshot_Argument : aliased constant Godot.RID := Spatial_Snapshot;
+      Next_Argument : aliased constant System.Address := System.Null_Address;
+      Result : aliased Interfaces.Unsigned_8 := 0;
+   begin
+      Runtime.Call (Query_Snapshot_Bind, "OpenXRSpatialEntityExtension", "query_snapshot", 641015484,
+         Runtime.Not_Null (Godot.Handle (Self)), [Spatial_Snapshot_Argument'Address,
+         Component_Data.Value.Native'Address, Next_Argument'Address], Result'Address);
       return Result /= 0;
    end Query_Snapshot;
 
@@ -240,8 +324,9 @@ package body Godot.OpenXRSpatialEntityExtension is
       Buffer_Id_Argument : aliased constant Interfaces.Integer_64 := Runtime.To_Integer_64 (Buffer_Id);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_String_Bind, "OpenXRSpatialEntityExtension", "get_string", 1464764419, Godot.Handle (Self),
-         [Spatial_Snapshot_Argument'Address, Buffer_Id_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_String_Bind, "OpenXRSpatialEntityExtension", "get_string", 1464764419,
+         Runtime.Not_Null (Godot.Handle (Self)), [Spatial_Snapshot_Argument'Address, Buffer_Id_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Get_String;
 
@@ -256,7 +341,7 @@ package body Godot.OpenXRSpatialEntityExtension is
       Result : aliased Godot.PackedByteArray;
    begin
       Runtime.Call (Get_Uint_8_Buffer_Bind, "OpenXRSpatialEntityExtension", "get_uint8_buffer", 3570600051,
-         Godot.Handle (Self), [Spatial_Snapshot_Argument'Address, Buffer_Id_Argument'Address],
+         Runtime.Not_Null (Godot.Handle (Self)), [Spatial_Snapshot_Argument'Address, Buffer_Id_Argument'Address],
          Result.Value.Native'Address);
       return Result;
    end Get_Uint_8_Buffer;
@@ -272,7 +357,7 @@ package body Godot.OpenXRSpatialEntityExtension is
       Result : aliased Godot.PackedInt32Array;
    begin
       Runtime.Call (Get_Uint_16_Buffer_Bind, "OpenXRSpatialEntityExtension", "get_uint16_buffer", 3393655756,
-         Godot.Handle (Self), [Spatial_Snapshot_Argument'Address, Buffer_Id_Argument'Address],
+         Runtime.Not_Null (Godot.Handle (Self)), [Spatial_Snapshot_Argument'Address, Buffer_Id_Argument'Address],
          Result.Value.Native'Address);
       return Result;
    end Get_Uint_16_Buffer;
@@ -288,7 +373,7 @@ package body Godot.OpenXRSpatialEntityExtension is
       Result : aliased Godot.PackedInt32Array;
    begin
       Runtime.Call (Get_Uint_32_Buffer_Bind, "OpenXRSpatialEntityExtension", "get_uint32_buffer", 3393655756,
-         Godot.Handle (Self), [Spatial_Snapshot_Argument'Address, Buffer_Id_Argument'Address],
+         Runtime.Not_Null (Godot.Handle (Self)), [Spatial_Snapshot_Argument'Address, Buffer_Id_Argument'Address],
          Result.Value.Native'Address);
       return Result;
    end Get_Uint_32_Buffer;
@@ -304,7 +389,7 @@ package body Godot.OpenXRSpatialEntityExtension is
       Result : aliased Godot.PackedFloat32Array;
    begin
       Runtime.Call (Get_Float_Buffer_Bind, "OpenXRSpatialEntityExtension", "get_float_buffer", 2313216651,
-         Godot.Handle (Self), [Spatial_Snapshot_Argument'Address, Buffer_Id_Argument'Address],
+         Runtime.Not_Null (Godot.Handle (Self)), [Spatial_Snapshot_Argument'Address, Buffer_Id_Argument'Address],
          Result.Value.Native'Address);
       return Result;
    end Get_Float_Buffer;
@@ -320,7 +405,7 @@ package body Godot.OpenXRSpatialEntityExtension is
       Result : aliased Godot.PackedVector2Array;
    begin
       Runtime.Call (Get_Vector_2_Buffer_Bind, "OpenXRSpatialEntityExtension", "get_vector2_buffer", 110850971,
-         Godot.Handle (Self), [Spatial_Snapshot_Argument'Address, Buffer_Id_Argument'Address],
+         Runtime.Not_Null (Godot.Handle (Self)), [Spatial_Snapshot_Argument'Address, Buffer_Id_Argument'Address],
          Result.Value.Native'Address);
       return Result;
    end Get_Vector_2_Buffer;
@@ -336,7 +421,7 @@ package body Godot.OpenXRSpatialEntityExtension is
       Result : aliased Godot.PackedVector3Array;
    begin
       Runtime.Call (Get_Vector_3_Buffer_Bind, "OpenXRSpatialEntityExtension", "get_vector3_buffer", 1166453791,
-         Godot.Handle (Self), [Spatial_Snapshot_Argument'Address, Buffer_Id_Argument'Address],
+         Runtime.Not_Null (Godot.Handle (Self)), [Spatial_Snapshot_Argument'Address, Buffer_Id_Argument'Address],
          Result.Value.Native'Address);
       return Result;
    end Get_Vector_3_Buffer;
@@ -350,7 +435,7 @@ package body Godot.OpenXRSpatialEntityExtension is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Find_Spatial_Entity_Bind, "OpenXRSpatialEntityExtension", "find_spatial_entity", 937000113,
-         Godot.Handle (Self), [Entity_Id_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Entity_Id_Argument'Address], Result'Address);
       return Result;
    end Find_Spatial_Entity;
 
@@ -367,8 +452,8 @@ package body Godot.OpenXRSpatialEntityExtension is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Add_Spatial_Entity_Bind, "OpenXRSpatialEntityExtension", "add_spatial_entity", 2256026069,
-         Godot.Handle (Self), [Spatial_Context_Argument'Address, Entity_Id_Argument'Address, Entity_Argument'Address],
-         Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Spatial_Context_Argument'Address, Entity_Id_Argument'Address,
+         Entity_Argument'Address], Result'Address);
       return Result;
    end Add_Spatial_Entity;
 
@@ -383,7 +468,8 @@ package body Godot.OpenXRSpatialEntityExtension is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Make_Spatial_Entity_Bind, "OpenXRSpatialEntityExtension", "make_spatial_entity", 2233757277,
-         Godot.Handle (Self), [Spatial_Context_Argument'Address, Entity_Id_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Spatial_Context_Argument'Address, Entity_Id_Argument'Address],
+         Result'Address);
       return Result;
    end Make_Spatial_Entity;
 
@@ -396,7 +482,7 @@ package body Godot.OpenXRSpatialEntityExtension is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Spatial_Entity_Id_Bind, "OpenXRSpatialEntityExtension", "get_spatial_entity_id", 2198884583,
-         Godot.Handle (Self), [Entity_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Entity_Argument'Address], Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Get_Spatial_Entity_Id;
 
@@ -409,7 +495,7 @@ package body Godot.OpenXRSpatialEntityExtension is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Get_Spatial_Entity_Context_Bind, "OpenXRSpatialEntityExtension", "get_spatial_entity_context",
-         3814569979, Godot.Handle (Self), [Entity_Argument'Address], Result'Address);
+         3814569979, Runtime.Not_Null (Godot.Handle (Self)), [Entity_Argument'Address], Result'Address);
       return Result;
    end Get_Spatial_Entity_Context;
 
@@ -421,7 +507,7 @@ package body Godot.OpenXRSpatialEntityExtension is
       Entity_Argument : aliased constant Godot.RID := Entity;
    begin
       Runtime.Call (Free_Spatial_Entity_Bind, "OpenXRSpatialEntityExtension", "free_spatial_entity", 2722037293,
-         Godot.Handle (Self), [Entity_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Entity_Argument'Address], System.Null_Address);
    end Free_Spatial_Entity;
 
    package body Extension is
@@ -437,6 +523,15 @@ package body Godot.OpenXRSpatialEntityExtension is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -990,8 +1085,167 @@ package body Godot.OpenXRSpatialEntityExtension is
          if Get_Camera_Offsets /= null then
             Registry.Add_Virtual (Class, "_get_camera_offsets", Get_Camera_Offsets_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -1001,7 +1255,7 @@ package body Godot.OpenXRSpatialEntityExtension is
    procedure Register is
    begin
       Runtime.Register_Class ("OpenXRSpatialEntityExtension",
-        Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension'Tag, Make'Access);
+        Godot.OpenXRSpatialEntityExtension.OpenXRSpatialEntityExtension'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

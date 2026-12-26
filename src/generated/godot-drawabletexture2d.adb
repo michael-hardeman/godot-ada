@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Image;
 with Godot.Material;
 with Godot.Runtime;
@@ -30,8 +31,7 @@ package body Godot.DrawableTexture2D is
 
    function Create return DrawableTexture2D'Class is
    begin
-      return DrawableTexture2D'Class (Runtime.Construct_Object ("DrawableTexture2D", DrawableTexture2D'Tag,
-        Counted => True));
+      return DrawableTexture2D'Class (Runtime.Construct_Object ("DrawableTexture2D", DrawableTexture2D'Tag));
    end Create;
 
    Set_Format_Bind : Runtime.Method_Cache;
@@ -42,8 +42,8 @@ package body Godot.DrawableTexture2D is
       Format_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.DrawableTexture2D.DrawableFormat'Enum_Rep (Format);
    begin
-      Runtime.Call (Set_Format_Bind, "DrawableTexture2D", "set_format", 2875673594, Godot.Handle (Self),
-         [Format_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Format_Bind, "DrawableTexture2D", "set_format", 2875673594,
+         Runtime.Not_Null (Godot.Handle (Self)), [Format_Argument'Address], System.Null_Address);
    end Set_Format;
 
    Set_Use_Mipmaps_Bind : Runtime.Method_Cache;
@@ -51,8 +51,8 @@ package body Godot.DrawableTexture2D is
    procedure Set_Use_Mipmaps (Self : Godot.DrawableTexture2D.DrawableTexture2D; Mipmaps : Boolean) is
       Mipmaps_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Mipmaps);
    begin
-      Runtime.Call (Set_Use_Mipmaps_Bind, "DrawableTexture2D", "set_use_mipmaps", 2586408642, Godot.Handle (Self),
-         [Mipmaps_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Use_Mipmaps_Bind, "DrawableTexture2D", "set_use_mipmaps", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mipmaps_Argument'Address], System.Null_Address);
    end Set_Use_Mipmaps;
 
    Get_Use_Mipmaps_Bind : Runtime.Method_Cache;
@@ -60,8 +60,8 @@ package body Godot.DrawableTexture2D is
    function Get_Use_Mipmaps (Self : Godot.DrawableTexture2D.DrawableTexture2D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Use_Mipmaps_Bind, "DrawableTexture2D", "get_use_mipmaps", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Use_Mipmaps_Bind, "DrawableTexture2D", "get_use_mipmaps", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Use_Mipmaps;
 
@@ -81,8 +81,8 @@ package body Godot.DrawableTexture2D is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
       Use_Mipmaps_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Use_Mipmaps);
    begin
-      Runtime.Call (Setup_Bind, "DrawableTexture2D", "setup", 674365339, Godot.Handle (Self), [Width_Argument'Address,
-         Height_Argument'Address, Format_Argument'Address, Color_Value_Argument'Address,
+      Runtime.Call (Setup_Bind, "DrawableTexture2D", "setup", 674365339, Runtime.Not_Null (Godot.Handle (Self)),
+         [Width_Argument'Address, Height_Argument'Address, Format_Argument'Address, Color_Value_Argument'Address,
          Use_Mipmaps_Argument'Address], System.Null_Address);
    end Setup;
 
@@ -101,9 +101,26 @@ package body Godot.DrawableTexture2D is
       Mipmap_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Mipmap);
       Material_Value_Argument : aliased constant System.Address := Godot.Handle (Material_Value);
    begin
-      Runtime.Call (Blit_Rect_Bind, "DrawableTexture2D", "blit_rect", 319217173, Godot.Handle (Self),
-         [Rect_Argument'Address, Source_Argument'Address, Modulate_Argument'Address, Mipmap_Argument'Address,
-         Material_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Blit_Rect_Bind, "DrawableTexture2D", "blit_rect", 319217173,
+         Runtime.Not_Null (Godot.Handle (Self)), [Rect_Argument'Address, Source_Argument'Address,
+         Modulate_Argument'Address, Mipmap_Argument'Address, Material_Value_Argument'Address], System.Null_Address);
+   end Blit_Rect;
+
+   procedure Blit_Rect
+     (Self     : Godot.DrawableTexture2D.DrawableTexture2D;
+      Rect     : Godot.Rect2i;
+      Source   : Godot.Texture2D.Texture2D'Class;
+      Modulate : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
+      Mipmap   : Integer := 0) is
+      Rect_Argument : aliased constant Godot.Rect2i := Rect;
+      Source_Argument : aliased constant System.Address := Godot.Handle (Source);
+      Modulate_Argument : aliased constant Godot.Color := Modulate;
+      Mipmap_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Mipmap);
+      Material_Value_Argument : aliased constant System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Blit_Rect_Bind, "DrawableTexture2D", "blit_rect", 319217173,
+         Runtime.Not_Null (Godot.Handle (Self)), [Rect_Argument'Address, Source_Argument'Address,
+         Modulate_Argument'Address, Mipmap_Argument'Address, Material_Value_Argument'Address], System.Null_Address);
    end Blit_Rect;
 
    Blit_Rect_Multi_Bind : Runtime.Method_Cache;
@@ -121,17 +138,36 @@ package body Godot.DrawableTexture2D is
       Mipmap_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Mipmap);
       Material_Value_Argument : aliased constant System.Address := Godot.Handle (Material_Value);
    begin
-      Runtime.Call (Blit_Rect_Multi_Bind, "DrawableTexture2D", "blit_rect_multi", 3074783066, Godot.Handle (Self),
-         [Rect_Argument'Address, Sources.Value.Native'Address, Extra_Targets.Value.Native'Address,
-         Modulate_Argument'Address, Mipmap_Argument'Address, Material_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Blit_Rect_Multi_Bind, "DrawableTexture2D", "blit_rect_multi", 3074783066,
+         Runtime.Not_Null (Godot.Handle (Self)), [Rect_Argument'Address, Sources.Value.Native'Address,
+         Extra_Targets.Value.Native'Address, Modulate_Argument'Address, Mipmap_Argument'Address,
+         Material_Value_Argument'Address], System.Null_Address);
+   end Blit_Rect_Multi;
+
+   procedure Blit_Rect_Multi
+     (Self          : Godot.DrawableTexture2D.DrawableTexture2D;
+      Rect          : Godot.Rect2i;
+      Sources       : Godot.GArray;
+      Extra_Targets : Godot.GArray;
+      Modulate      : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
+      Mipmap        : Integer := 0) is
+      Rect_Argument : aliased constant Godot.Rect2i := Rect;
+      Modulate_Argument : aliased constant Godot.Color := Modulate;
+      Mipmap_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Mipmap);
+      Material_Value_Argument : aliased constant System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Blit_Rect_Multi_Bind, "DrawableTexture2D", "blit_rect_multi", 3074783066,
+         Runtime.Not_Null (Godot.Handle (Self)), [Rect_Argument'Address, Sources.Value.Native'Address,
+         Extra_Targets.Value.Native'Address, Modulate_Argument'Address, Mipmap_Argument'Address,
+         Material_Value_Argument'Address], System.Null_Address);
    end Blit_Rect_Multi;
 
    Generate_Mipmaps_Bind : Runtime.Method_Cache;
 
    procedure Generate_Mipmaps (Self : Godot.DrawableTexture2D.DrawableTexture2D) is
    begin
-      Runtime.Call (Generate_Mipmaps_Bind, "DrawableTexture2D", "generate_mipmaps", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Generate_Mipmaps_Bind, "DrawableTexture2D", "generate_mipmaps", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Generate_Mipmaps;
 
    package body Extension is
@@ -147,6 +183,15 @@ package body Godot.DrawableTexture2D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -324,8 +369,167 @@ package body Godot.DrawableTexture2D is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -334,7 +538,8 @@ package body Godot.DrawableTexture2D is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("DrawableTexture2D", Godot.DrawableTexture2D.DrawableTexture2D'Tag, Make'Access);
+      Runtime.Register_Class ("DrawableTexture2D", Godot.DrawableTexture2D.DrawableTexture2D'Tag, Make'Access,
+        Counted => True);
    end Register;
 
 begin

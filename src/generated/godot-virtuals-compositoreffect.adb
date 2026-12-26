@@ -26,7 +26,7 @@ package body Godot.Virtuals.CompositorEffect is
       end if;
       Callback (Self, Integer (Effect_Callback_Type_Value),
         Godot.RenderData.RenderData'Class (Runtime.Wrap (Render_Data_Value, Godot.RenderData.RenderData'Tag,
-        Counted => False, Owned => False)));
+        Owned => False)));
    end Render_Callback;
 
 end Godot.Virtuals.CompositorEffect;

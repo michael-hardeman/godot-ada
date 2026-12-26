@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.RenderingServer;
 with Godot.Runtime;
 with System;
@@ -26,7 +27,7 @@ package body Godot.RenderSceneBuffersConfiguration is
    function Create return RenderSceneBuffersConfiguration'Class is
    begin
       return RenderSceneBuffersConfiguration'Class (Runtime.Construct_Object ("RenderSceneBuffersConfiguration",
-        RenderSceneBuffersConfiguration'Tag, Counted => True));
+        RenderSceneBuffersConfiguration'Tag));
    end Create;
 
    Get_Render_Target_Bind : Runtime.Method_Cache;
@@ -36,7 +37,7 @@ package body Godot.RenderSceneBuffersConfiguration is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Get_Render_Target_Bind, "RenderSceneBuffersConfiguration", "get_render_target", 2944877500,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Render_Target;
 
@@ -48,7 +49,7 @@ package body Godot.RenderSceneBuffersConfiguration is
       Render_Target_Argument : aliased constant Godot.RID := Render_Target;
    begin
       Runtime.Call (Set_Render_Target_Bind, "RenderSceneBuffersConfiguration", "set_render_target", 2722037293,
-         Godot.Handle (Self), [Render_Target_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Render_Target_Argument'Address], System.Null_Address);
    end Set_Render_Target;
 
    Get_Internal_Size_Bind : Runtime.Method_Cache;
@@ -58,7 +59,7 @@ package body Godot.RenderSceneBuffersConfiguration is
       Result : aliased Godot.Vector2i;
    begin
       Runtime.Call (Get_Internal_Size_Bind, "RenderSceneBuffersConfiguration", "get_internal_size", 3690982128,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Internal_Size;
 
@@ -70,7 +71,7 @@ package body Godot.RenderSceneBuffersConfiguration is
       Internal_Size_Argument : aliased constant Godot.Vector2i := Internal_Size;
    begin
       Runtime.Call (Set_Internal_Size_Bind, "RenderSceneBuffersConfiguration", "set_internal_size", 1130785943,
-         Godot.Handle (Self), [Internal_Size_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Internal_Size_Argument'Address], System.Null_Address);
    end Set_Internal_Size;
 
    Get_Target_Size_Bind : Runtime.Method_Cache;
@@ -80,7 +81,7 @@ package body Godot.RenderSceneBuffersConfiguration is
       Result : aliased Godot.Vector2i;
    begin
       Runtime.Call (Get_Target_Size_Bind, "RenderSceneBuffersConfiguration", "get_target_size", 3690982128,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Target_Size;
 
@@ -92,7 +93,7 @@ package body Godot.RenderSceneBuffersConfiguration is
       Target_Size_Argument : aliased constant Godot.Vector2i := Target_Size;
    begin
       Runtime.Call (Set_Target_Size_Bind, "RenderSceneBuffersConfiguration", "set_target_size", 1130785943,
-         Godot.Handle (Self), [Target_Size_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Target_Size_Argument'Address], System.Null_Address);
    end Set_Target_Size;
 
    Get_View_Count_Bind : Runtime.Method_Cache;
@@ -102,7 +103,7 @@ package body Godot.RenderSceneBuffersConfiguration is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_View_Count_Bind, "RenderSceneBuffersConfiguration", "get_view_count", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_View_Count;
 
@@ -114,7 +115,7 @@ package body Godot.RenderSceneBuffersConfiguration is
       View_Count_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (View_Count);
    begin
       Runtime.Call (Set_View_Count_Bind, "RenderSceneBuffersConfiguration", "set_view_count", 1286410249,
-         Godot.Handle (Self), [View_Count_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [View_Count_Argument'Address], System.Null_Address);
    end Set_View_Count;
 
    Get_Scaling_3d_Mode_Bind : Runtime.Method_Cache;
@@ -125,7 +126,7 @@ package body Godot.RenderSceneBuffersConfiguration is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Scaling_3d_Mode_Bind, "RenderSceneBuffersConfiguration", "get_scaling_3d_mode", 976778074,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.RenderingServer.ViewportScaling3DMode'Enum_Val (Result);
    end Get_Scaling_3d_Mode;
 
@@ -138,7 +139,7 @@ package body Godot.RenderSceneBuffersConfiguration is
         Godot.RenderingServer.ViewportScaling3DMode'Enum_Rep (Scaling_3d_Mode);
    begin
       Runtime.Call (Set_Scaling_3d_Mode_Bind, "RenderSceneBuffersConfiguration", "set_scaling_3d_mode", 447477857,
-         Godot.Handle (Self), [Scaling_3d_Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Scaling_3d_Mode_Argument'Address], System.Null_Address);
    end Set_Scaling_3d_Mode;
 
    Get_Msaa_3d_Bind : Runtime.Method_Cache;
@@ -149,7 +150,7 @@ package body Godot.RenderSceneBuffersConfiguration is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Msaa_3d_Bind, "RenderSceneBuffersConfiguration", "get_msaa_3d", 3109158617,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.RenderingServer.ViewportMSAA'Enum_Val (Result);
    end Get_Msaa_3d;
 
@@ -162,7 +163,7 @@ package body Godot.RenderSceneBuffersConfiguration is
         Godot.RenderingServer.ViewportMSAA'Enum_Rep (Msaa_3d);
    begin
       Runtime.Call (Set_Msaa_3d_Bind, "RenderSceneBuffersConfiguration", "set_msaa_3d", 3952630748,
-         Godot.Handle (Self), [Msaa_3d_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Msaa_3d_Argument'Address], System.Null_Address);
    end Set_Msaa_3d;
 
    Get_Screen_Space_Aa_Bind : Runtime.Method_Cache;
@@ -173,7 +174,7 @@ package body Godot.RenderSceneBuffersConfiguration is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Screen_Space_Aa_Bind, "RenderSceneBuffersConfiguration", "get_screen_space_aa", 641513172,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.RenderingServer.ViewportScreenSpaceAA'Enum_Val (Result);
    end Get_Screen_Space_Aa;
 
@@ -186,7 +187,7 @@ package body Godot.RenderSceneBuffersConfiguration is
         Godot.RenderingServer.ViewportScreenSpaceAA'Enum_Rep (Screen_Space_Aa);
    begin
       Runtime.Call (Set_Screen_Space_Aa_Bind, "RenderSceneBuffersConfiguration", "set_screen_space_aa", 139543108,
-         Godot.Handle (Self), [Screen_Space_Aa_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Screen_Space_Aa_Argument'Address], System.Null_Address);
    end Set_Screen_Space_Aa;
 
    Get_Fsr_Sharpness_Bind : Runtime.Method_Cache;
@@ -196,7 +197,7 @@ package body Godot.RenderSceneBuffersConfiguration is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Fsr_Sharpness_Bind, "RenderSceneBuffersConfiguration", "get_fsr_sharpness", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Fsr_Sharpness;
 
@@ -208,7 +209,7 @@ package body Godot.RenderSceneBuffersConfiguration is
       Fsr_Sharpness_Argument : aliased constant Long_Float := Long_Float (Fsr_Sharpness);
    begin
       Runtime.Call (Set_Fsr_Sharpness_Bind, "RenderSceneBuffersConfiguration", "set_fsr_sharpness", 373806689,
-         Godot.Handle (Self), [Fsr_Sharpness_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Fsr_Sharpness_Argument'Address], System.Null_Address);
    end Set_Fsr_Sharpness;
 
    Get_Texture_Mipmap_Bias_Bind : Runtime.Method_Cache;
@@ -218,7 +219,7 @@ package body Godot.RenderSceneBuffersConfiguration is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Texture_Mipmap_Bias_Bind, "RenderSceneBuffersConfiguration", "get_texture_mipmap_bias",
-         1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         1740695150, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Texture_Mipmap_Bias;
 
@@ -230,7 +231,8 @@ package body Godot.RenderSceneBuffersConfiguration is
       Texture_Mipmap_Bias_Argument : aliased constant Long_Float := Long_Float (Texture_Mipmap_Bias);
    begin
       Runtime.Call (Set_Texture_Mipmap_Bias_Bind, "RenderSceneBuffersConfiguration", "set_texture_mipmap_bias",
-         373806689, Godot.Handle (Self), [Texture_Mipmap_Bias_Argument'Address], System.Null_Address);
+         373806689, Runtime.Not_Null (Godot.Handle (Self)), [Texture_Mipmap_Bias_Argument'Address],
+         System.Null_Address);
    end Set_Texture_Mipmap_Bias;
 
    Get_Anisotropic_Filtering_Level_Bind : Runtime.Method_Cache;
@@ -241,7 +243,8 @@ package body Godot.RenderSceneBuffersConfiguration is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Anisotropic_Filtering_Level_Bind, "RenderSceneBuffersConfiguration",
-         "get_anisotropic_filtering_level", 1617414954, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         "get_anisotropic_filtering_level", 1617414954, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS,
+         Result'Address);
       return Godot.RenderingServer.ViewportAnisotropicFiltering'Enum_Val (Result);
    end Get_Anisotropic_Filtering_Level;
 
@@ -254,7 +257,7 @@ package body Godot.RenderSceneBuffersConfiguration is
         Godot.RenderingServer.ViewportAnisotropicFiltering'Enum_Rep (Anisotropic_Filtering_Level);
    begin
       Runtime.Call (Set_Anisotropic_Filtering_Level_Bind, "RenderSceneBuffersConfiguration",
-         "set_anisotropic_filtering_level", 2559658741, Godot.Handle (Self),
+         "set_anisotropic_filtering_level", 2559658741, Runtime.Not_Null (Godot.Handle (Self)),
          [Anisotropic_Filtering_Level_Argument'Address], System.Null_Address);
    end Set_Anisotropic_Filtering_Level;
 
@@ -272,6 +275,15 @@ package body Godot.RenderSceneBuffersConfiguration is
          return Conversions.To_Address (Instance);
       end New_Instance;
 
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
+
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
       begin
@@ -284,8 +296,167 @@ package body Godot.RenderSceneBuffersConfiguration is
       begin
          Class := Registry.New_Class (Name, "RenderSceneBuffersConfiguration", New_Instance'Unrestricted_Access,
            Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -295,7 +466,7 @@ package body Godot.RenderSceneBuffersConfiguration is
    procedure Register is
    begin
       Runtime.Register_Class ("RenderSceneBuffersConfiguration",
-        Godot.RenderSceneBuffersConfiguration.RenderSceneBuffersConfiguration'Tag, Make'Access);
+        Godot.RenderSceneBuffersConfiguration.RenderSceneBuffersConfiguration'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

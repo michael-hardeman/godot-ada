@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.MultiplayerPeer;
 with Godot.Runtime;
 with Interfaces;
@@ -26,16 +27,15 @@ package body Godot.SceneMultiplayer is
 
    function Create return SceneMultiplayer'Class is
    begin
-      return SceneMultiplayer'Class (Runtime.Construct_Object ("SceneMultiplayer", SceneMultiplayer'Tag,
-        Counted => True));
+      return SceneMultiplayer'Class (Runtime.Construct_Object ("SceneMultiplayer", SceneMultiplayer'Tag));
    end Create;
 
    Set_Root_Path_Bind : Runtime.Method_Cache;
 
    procedure Set_Root_Path (Self : Godot.SceneMultiplayer.SceneMultiplayer; Path : Godot.NodePath) is
    begin
-      Runtime.Call (Set_Root_Path_Bind, "SceneMultiplayer", "set_root_path", 1348162250, Godot.Handle (Self),
-         [Path.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Root_Path_Bind, "SceneMultiplayer", "set_root_path", 1348162250,
+         Runtime.Not_Null (Godot.Handle (Self)), [Path.Value.Native'Address], System.Null_Address);
    end Set_Root_Path;
 
    Get_Root_Path_Bind : Runtime.Method_Cache;
@@ -43,8 +43,8 @@ package body Godot.SceneMultiplayer is
    function Get_Root_Path (Self : Godot.SceneMultiplayer.SceneMultiplayer) return Godot.NodePath is
       Result : aliased Godot.NodePath;
    begin
-      Runtime.Call (Get_Root_Path_Bind, "SceneMultiplayer", "get_root_path", 4075236667, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Root_Path_Bind, "SceneMultiplayer", "get_root_path", 4075236667,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Root_Path;
 
@@ -52,8 +52,8 @@ package body Godot.SceneMultiplayer is
 
    procedure Clear (Self : Godot.SceneMultiplayer.SceneMultiplayer) is
    begin
-      Runtime.Call (Clear_Bind, "SceneMultiplayer", "clear", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Clear_Bind, "SceneMultiplayer", "clear", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear;
 
    Disconnect_Peer_Bind : Runtime.Method_Cache;
@@ -61,8 +61,8 @@ package body Godot.SceneMultiplayer is
    procedure Disconnect_Peer (Self : Godot.SceneMultiplayer.SceneMultiplayer; Id : Integer) is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
    begin
-      Runtime.Call (Disconnect_Peer_Bind, "SceneMultiplayer", "disconnect_peer", 1286410249, Godot.Handle (Self),
-         [Id_Argument'Address], System.Null_Address);
+      Runtime.Call (Disconnect_Peer_Bind, "SceneMultiplayer", "disconnect_peer", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address], System.Null_Address);
    end Disconnect_Peer;
 
    Get_Authenticating_Peers_Bind : Runtime.Method_Cache;
@@ -71,7 +71,7 @@ package body Godot.SceneMultiplayer is
       Result : aliased Godot.PackedInt32Array;
    begin
       Runtime.Call (Get_Authenticating_Peers_Bind, "SceneMultiplayer", "get_authenticating_peers", 969006518,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Authenticating_Peers;
 
@@ -84,9 +84,20 @@ package body Godot.SceneMultiplayer is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Send_Auth_Bind, "SceneMultiplayer", "send_auth", 506032537, Godot.Handle (Self),
-         [Id_Argument'Address, Data.Value.Native'Address], Result'Address);
+      Runtime.Call (Send_Auth_Bind, "SceneMultiplayer", "send_auth", 506032537,
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Data.Value.Native'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Send_Auth;
+
+   procedure Send_Auth
+     (Self : Godot.SceneMultiplayer.SceneMultiplayer;
+      Id   : Integer;
+      Data : Godot.PackedByteArray) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Send_Auth (Self => Self, Id => Id, Data => Data);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "SceneMultiplayer.send_auth: " & Status_Of_Call'Image;
+      end if;
    end Send_Auth;
 
    Complete_Auth_Bind : Runtime.Method_Cache;
@@ -97,17 +108,25 @@ package body Godot.SceneMultiplayer is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Complete_Auth_Bind, "SceneMultiplayer", "complete_auth", 844576869, Godot.Handle (Self),
-         [Id_Argument'Address], Result'Address);
+      Runtime.Call (Complete_Auth_Bind, "SceneMultiplayer", "complete_auth", 844576869,
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Complete_Auth;
+
+   procedure Complete_Auth (Self : Godot.SceneMultiplayer.SceneMultiplayer; Id : Integer) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Complete_Auth (Self => Self, Id => Id);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "SceneMultiplayer.complete_auth: " & Status_Of_Call'Image;
+      end if;
    end Complete_Auth;
 
    Set_Auth_Callback_Bind : Runtime.Method_Cache;
 
    procedure Set_Auth_Callback (Self : Godot.SceneMultiplayer.SceneMultiplayer; Callback : Godot.Callable) is
    begin
-      Runtime.Call (Set_Auth_Callback_Bind, "SceneMultiplayer", "set_auth_callback", 1611583062, Godot.Handle (Self),
-         [Callback.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Auth_Callback_Bind, "SceneMultiplayer", "set_auth_callback", 1611583062,
+         Runtime.Not_Null (Godot.Handle (Self)), [Callback.Value.Native'Address], System.Null_Address);
    end Set_Auth_Callback;
 
    Get_Auth_Callback_Bind : Runtime.Method_Cache;
@@ -115,8 +134,8 @@ package body Godot.SceneMultiplayer is
    function Get_Auth_Callback (Self : Godot.SceneMultiplayer.SceneMultiplayer) return Godot.Callable is
       Result : aliased Godot.Callable;
    begin
-      Runtime.Call (Get_Auth_Callback_Bind, "SceneMultiplayer", "get_auth_callback", 1307783378, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Auth_Callback_Bind, "SceneMultiplayer", "get_auth_callback", 1307783378,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Auth_Callback;
 
@@ -125,8 +144,8 @@ package body Godot.SceneMultiplayer is
    procedure Set_Auth_Timeout (Self : Godot.SceneMultiplayer.SceneMultiplayer; Timeout : Long_Float) is
       Timeout_Argument : aliased constant Long_Float := Timeout;
    begin
-      Runtime.Call (Set_Auth_Timeout_Bind, "SceneMultiplayer", "set_auth_timeout", 373806689, Godot.Handle (Self),
-         [Timeout_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Auth_Timeout_Bind, "SceneMultiplayer", "set_auth_timeout", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Timeout_Argument'Address], System.Null_Address);
    end Set_Auth_Timeout;
 
    Get_Auth_Timeout_Bind : Runtime.Method_Cache;
@@ -134,8 +153,8 @@ package body Godot.SceneMultiplayer is
    function Get_Auth_Timeout (Self : Godot.SceneMultiplayer.SceneMultiplayer) return Long_Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Auth_Timeout_Bind, "SceneMultiplayer", "get_auth_timeout", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Auth_Timeout_Bind, "SceneMultiplayer", "get_auth_timeout", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Auth_Timeout;
 
@@ -145,7 +164,7 @@ package body Godot.SceneMultiplayer is
       Refuse_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Refuse);
    begin
       Runtime.Call (Set_Refuse_New_Connections_Bind, "SceneMultiplayer", "set_refuse_new_connections", 2586408642,
-         Godot.Handle (Self), [Refuse_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Refuse_Argument'Address], System.Null_Address);
    end Set_Refuse_New_Connections;
 
    Is_Refusing_New_Connections_Bind : Runtime.Method_Cache;
@@ -154,7 +173,7 @@ package body Godot.SceneMultiplayer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Refusing_New_Connections_Bind, "SceneMultiplayer", "is_refusing_new_connections", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Refusing_New_Connections;
 
@@ -164,7 +183,7 @@ package body Godot.SceneMultiplayer is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Allow_Object_Decoding_Bind, "SceneMultiplayer", "set_allow_object_decoding", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Allow_Object_Decoding;
 
    Is_Object_Decoding_Allowed_Bind : Runtime.Method_Cache;
@@ -173,7 +192,7 @@ package body Godot.SceneMultiplayer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Object_Decoding_Allowed_Bind, "SceneMultiplayer", "is_object_decoding_allowed", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Object_Decoding_Allowed;
 
@@ -183,7 +202,7 @@ package body Godot.SceneMultiplayer is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Server_Relay_Enabled_Bind, "SceneMultiplayer", "set_server_relay_enabled", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Server_Relay_Enabled;
 
    Is_Server_Relay_Enabled_Bind : Runtime.Method_Cache;
@@ -192,7 +211,7 @@ package body Godot.SceneMultiplayer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Server_Relay_Enabled_Bind, "SceneMultiplayer", "is_server_relay_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Server_Relay_Enabled;
 
@@ -209,10 +228,53 @@ package body Godot.SceneMultiplayer is
       Channel_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Channel);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Send_Bytes_Bind, "SceneMultiplayer", "send_bytes", 1307428718, Godot.Handle (Self),
-         [Bytes.Value.Native'Address, Id_Argument'Address, Mode_Argument'Address, Channel_Argument'Address],
-         Result'Address);
+      Runtime.Call (Send_Bytes_Bind, "SceneMultiplayer", "send_bytes", 1307428718,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bytes.Value.Native'Address, Id_Argument'Address,
+         Mode_Argument'Address, Channel_Argument'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Send_Bytes;
+
+   procedure Send_Bytes
+     (Self    : Godot.SceneMultiplayer.SceneMultiplayer;
+      Bytes   : Godot.PackedByteArray;
+      Id      : Integer := 0;
+      Mode    : Godot.MultiplayerPeer.TransferMode;
+      Channel : Integer := 0) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Send_Bytes (Self => Self, Bytes => Bytes, Id => Id,
+        Mode => Mode, Channel => Channel);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "SceneMultiplayer.send_bytes: " & Status_Of_Call'Image;
+      end if;
+   end Send_Bytes;
+
+   function Send_Bytes
+     (Self    : Godot.SceneMultiplayer.SceneMultiplayer;
+      Bytes   : Godot.PackedByteArray;
+      Id      : Integer := 0;
+      Channel : Integer := 0) return Godot.Global_Scope.Error is
+      Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
+      Mode_Argument : aliased constant Interfaces.Integer_64 := 2;
+      Channel_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Channel);
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Send_Bytes_Bind, "SceneMultiplayer", "send_bytes", 1307428718,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bytes.Value.Native'Address, Id_Argument'Address,
+         Mode_Argument'Address, Channel_Argument'Address], Result'Address);
+      return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Send_Bytes;
+
+   procedure Send_Bytes
+     (Self    : Godot.SceneMultiplayer.SceneMultiplayer;
+      Bytes   : Godot.PackedByteArray;
+      Id      : Integer := 0;
+      Channel : Integer := 0) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Send_Bytes (Self => Self, Bytes => Bytes, Id => Id,
+        Channel => Channel);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "SceneMultiplayer.send_bytes: " & Status_Of_Call'Image;
+      end if;
    end Send_Bytes;
 
    Get_Max_Sync_Packet_Size_Bind : Runtime.Method_Cache;
@@ -221,7 +283,7 @@ package body Godot.SceneMultiplayer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Max_Sync_Packet_Size_Bind, "SceneMultiplayer", "get_max_sync_packet_size", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Max_Sync_Packet_Size;
 
@@ -231,7 +293,7 @@ package body Godot.SceneMultiplayer is
       Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Size);
    begin
       Runtime.Call (Set_Max_Sync_Packet_Size_Bind, "SceneMultiplayer", "set_max_sync_packet_size", 1286410249,
-         Godot.Handle (Self), [Size_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Size_Argument'Address], System.Null_Address);
    end Set_Max_Sync_Packet_Size;
 
    Get_Max_Delta_Packet_Size_Bind : Runtime.Method_Cache;
@@ -240,7 +302,7 @@ package body Godot.SceneMultiplayer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Max_Delta_Packet_Size_Bind, "SceneMultiplayer", "get_max_delta_packet_size", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Max_Delta_Packet_Size;
 
@@ -250,7 +312,7 @@ package body Godot.SceneMultiplayer is
       Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Size);
    begin
       Runtime.Call (Set_Max_Delta_Packet_Size_Bind, "SceneMultiplayer", "set_max_delta_packet_size", 1286410249,
-         Godot.Handle (Self), [Size_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Size_Argument'Address], System.Null_Address);
    end Set_Max_Delta_Packet_Size;
 
    package body Extension is
@@ -267,6 +329,15 @@ package body Godot.SceneMultiplayer is
          return Conversions.To_Address (Instance);
       end New_Instance;
 
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
+
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
       begin
@@ -279,8 +350,167 @@ package body Godot.SceneMultiplayer is
       begin
          Class := Registry.New_Class (Name, "SceneMultiplayer", New_Instance'Unrestricted_Access,
            Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -289,7 +519,8 @@ package body Godot.SceneMultiplayer is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("SceneMultiplayer", Godot.SceneMultiplayer.SceneMultiplayer'Tag, Make'Access);
+      Runtime.Register_Class ("SceneMultiplayer", Godot.SceneMultiplayer.SceneMultiplayer'Tag, Make'Access,
+        Counted => True);
    end Register;
 
 begin

@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with Godot.Shader;
 with Godot.Texture2D;
@@ -31,7 +32,7 @@ package body Godot.ParticleProcessMaterial is
    function Create return ParticleProcessMaterial'Class is
    begin
       return ParticleProcessMaterial'Class (Runtime.Construct_Object ("ParticleProcessMaterial",
-        ParticleProcessMaterial'Tag, Counted => True));
+        ParticleProcessMaterial'Tag));
    end Create;
 
    Set_Direction_Bind : Runtime.Method_Cache;
@@ -39,8 +40,8 @@ package body Godot.ParticleProcessMaterial is
    procedure Set_Direction (Self : Godot.ParticleProcessMaterial.ParticleProcessMaterial; Degrees : Godot.Vector3) is
       Degrees_Argument : aliased constant Godot.Vector3 := Degrees;
    begin
-      Runtime.Call (Set_Direction_Bind, "ParticleProcessMaterial", "set_direction", 3460891852, Godot.Handle (Self),
-         [Degrees_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Direction_Bind, "ParticleProcessMaterial", "set_direction", 3460891852,
+         Runtime.Not_Null (Godot.Handle (Self)), [Degrees_Argument'Address], System.Null_Address);
    end Set_Direction;
 
    Get_Direction_Bind : Runtime.Method_Cache;
@@ -48,8 +49,8 @@ package body Godot.ParticleProcessMaterial is
    function Get_Direction (Self : Godot.ParticleProcessMaterial.ParticleProcessMaterial) return Godot.Vector3 is
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Direction_Bind, "ParticleProcessMaterial", "get_direction", 3360562783, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Direction_Bind, "ParticleProcessMaterial", "get_direction", 3360562783,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Direction;
 
@@ -61,7 +62,7 @@ package body Godot.ParticleProcessMaterial is
       Ratio_Argument : aliased constant Long_Float := Ratio;
    begin
       Runtime.Call (Set_Inherit_Velocity_Ratio_Bind, "ParticleProcessMaterial", "set_inherit_velocity_ratio",
-         373806689, Godot.Handle (Self), [Ratio_Argument'Address], System.Null_Address);
+         373806689, Runtime.Not_Null (Godot.Handle (Self)), [Ratio_Argument'Address], System.Null_Address);
    end Set_Inherit_Velocity_Ratio;
 
    Get_Inherit_Velocity_Ratio_Bind : Runtime.Method_Cache;
@@ -71,7 +72,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Inherit_Velocity_Ratio_Bind, "ParticleProcessMaterial", "get_inherit_velocity_ratio",
-         191475506, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         191475506, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Inherit_Velocity_Ratio;
 
@@ -80,8 +81,8 @@ package body Godot.ParticleProcessMaterial is
    procedure Set_Spread (Self : Godot.ParticleProcessMaterial.ParticleProcessMaterial; Degrees : Float) is
       Degrees_Argument : aliased constant Long_Float := Long_Float (Degrees);
    begin
-      Runtime.Call (Set_Spread_Bind, "ParticleProcessMaterial", "set_spread", 373806689, Godot.Handle (Self),
-         [Degrees_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Spread_Bind, "ParticleProcessMaterial", "set_spread", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Degrees_Argument'Address], System.Null_Address);
    end Set_Spread;
 
    Get_Spread_Bind : Runtime.Method_Cache;
@@ -89,8 +90,8 @@ package body Godot.ParticleProcessMaterial is
    function Get_Spread (Self : Godot.ParticleProcessMaterial.ParticleProcessMaterial) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Spread_Bind, "ParticleProcessMaterial", "get_spread", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Spread_Bind, "ParticleProcessMaterial", "get_spread", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Spread;
 
@@ -99,8 +100,8 @@ package body Godot.ParticleProcessMaterial is
    procedure Set_Flatness (Self : Godot.ParticleProcessMaterial.ParticleProcessMaterial; Amount : Float) is
       Amount_Argument : aliased constant Long_Float := Long_Float (Amount);
    begin
-      Runtime.Call (Set_Flatness_Bind, "ParticleProcessMaterial", "set_flatness", 373806689, Godot.Handle (Self),
-         [Amount_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Flatness_Bind, "ParticleProcessMaterial", "set_flatness", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Amount_Argument'Address], System.Null_Address);
    end Set_Flatness;
 
    Get_Flatness_Bind : Runtime.Method_Cache;
@@ -108,8 +109,8 @@ package body Godot.ParticleProcessMaterial is
    function Get_Flatness (Self : Godot.ParticleProcessMaterial.ParticleProcessMaterial) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Flatness_Bind, "ParticleProcessMaterial", "get_flatness", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Flatness_Bind, "ParticleProcessMaterial", "get_flatness", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Flatness;
 
@@ -123,8 +124,8 @@ package body Godot.ParticleProcessMaterial is
         Godot.ParticleProcessMaterial.Parameter'Enum_Rep (Param);
       Value_Argument : aliased constant Godot.Vector2 := Value;
    begin
-      Runtime.Call (Set_Param_Bind, "ParticleProcessMaterial", "set_param", 676779352, Godot.Handle (Self),
-         [Param_Argument'Address, Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Param_Bind, "ParticleProcessMaterial", "set_param", 676779352,
+         Runtime.Not_Null (Godot.Handle (Self)), [Param_Argument'Address, Value_Argument'Address], System.Null_Address);
    end Set_Param;
 
    Get_Param_Bind : Runtime.Method_Cache;
@@ -136,8 +137,8 @@ package body Godot.ParticleProcessMaterial is
         Godot.ParticleProcessMaterial.Parameter'Enum_Rep (Param);
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Param_Bind, "ParticleProcessMaterial", "get_param", 2623708480, Godot.Handle (Self),
-         [Param_Argument'Address], Result'Address);
+      Runtime.Call (Get_Param_Bind, "ParticleProcessMaterial", "get_param", 2623708480,
+         Runtime.Not_Null (Godot.Handle (Self)), [Param_Argument'Address], Result'Address);
       return Result;
    end Get_Param;
 
@@ -151,8 +152,8 @@ package body Godot.ParticleProcessMaterial is
         Godot.ParticleProcessMaterial.Parameter'Enum_Rep (Param);
       Value_Argument : aliased constant Long_Float := Long_Float (Value);
    begin
-      Runtime.Call (Set_Param_Min_Bind, "ParticleProcessMaterial", "set_param_min", 2295964248, Godot.Handle (Self),
-         [Param_Argument'Address, Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Param_Min_Bind, "ParticleProcessMaterial", "set_param_min", 2295964248,
+         Runtime.Not_Null (Godot.Handle (Self)), [Param_Argument'Address, Value_Argument'Address], System.Null_Address);
    end Set_Param_Min;
 
    Get_Param_Min_Bind : Runtime.Method_Cache;
@@ -164,8 +165,8 @@ package body Godot.ParticleProcessMaterial is
         Godot.ParticleProcessMaterial.Parameter'Enum_Rep (Param);
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Param_Min_Bind, "ParticleProcessMaterial", "get_param_min", 3903786503, Godot.Handle (Self),
-         [Param_Argument'Address], Result'Address);
+      Runtime.Call (Get_Param_Min_Bind, "ParticleProcessMaterial", "get_param_min", 3903786503,
+         Runtime.Not_Null (Godot.Handle (Self)), [Param_Argument'Address], Result'Address);
       return Float (Result);
    end Get_Param_Min;
 
@@ -179,8 +180,8 @@ package body Godot.ParticleProcessMaterial is
         Godot.ParticleProcessMaterial.Parameter'Enum_Rep (Param);
       Value_Argument : aliased constant Long_Float := Long_Float (Value);
    begin
-      Runtime.Call (Set_Param_Max_Bind, "ParticleProcessMaterial", "set_param_max", 2295964248, Godot.Handle (Self),
-         [Param_Argument'Address, Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Param_Max_Bind, "ParticleProcessMaterial", "set_param_max", 2295964248,
+         Runtime.Not_Null (Godot.Handle (Self)), [Param_Argument'Address, Value_Argument'Address], System.Null_Address);
    end Set_Param_Max;
 
    Get_Param_Max_Bind : Runtime.Method_Cache;
@@ -192,8 +193,8 @@ package body Godot.ParticleProcessMaterial is
         Godot.ParticleProcessMaterial.Parameter'Enum_Rep (Param);
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Param_Max_Bind, "ParticleProcessMaterial", "get_param_max", 3903786503, Godot.Handle (Self),
-         [Param_Argument'Address], Result'Address);
+      Runtime.Call (Get_Param_Max_Bind, "ParticleProcessMaterial", "get_param_max", 3903786503,
+         Runtime.Not_Null (Godot.Handle (Self)), [Param_Argument'Address], Result'Address);
       return Float (Result);
    end Get_Param_Max;
 
@@ -208,7 +209,8 @@ package body Godot.ParticleProcessMaterial is
       Texture_Argument : aliased constant System.Address := Godot.Handle (Texture);
    begin
       Runtime.Call (Set_Param_Texture_Bind, "ParticleProcessMaterial", "set_param_texture", 526976089,
-         Godot.Handle (Self), [Param_Argument'Address, Texture_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Param_Argument'Address, Texture_Argument'Address],
+         System.Null_Address);
    end Set_Param_Texture;
 
    Get_Param_Texture_Bind : Runtime.Method_Cache;
@@ -221,9 +223,8 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Param_Texture_Bind, "ParticleProcessMaterial", "get_param_texture", 3489372978,
-         Godot.Handle (Self), [Param_Argument'Address], Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+         Runtime.Not_Null (Godot.Handle (Self)), [Param_Argument'Address], Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Param_Texture;
 
    Set_Color_Bind : Runtime.Method_Cache;
@@ -231,8 +232,8 @@ package body Godot.ParticleProcessMaterial is
    procedure Set_Color (Self : Godot.ParticleProcessMaterial.ParticleProcessMaterial; Color_Value : Godot.Color) is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
-      Runtime.Call (Set_Color_Bind, "ParticleProcessMaterial", "set_color", 2920490490, Godot.Handle (Self),
-         [Color_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Color_Bind, "ParticleProcessMaterial", "set_color", 2920490490,
+         Runtime.Not_Null (Godot.Handle (Self)), [Color_Value_Argument'Address], System.Null_Address);
    end Set_Color;
 
    Get_Color_Bind : Runtime.Method_Cache;
@@ -240,8 +241,8 @@ package body Godot.ParticleProcessMaterial is
    function Get_Color (Self : Godot.ParticleProcessMaterial.ParticleProcessMaterial) return Godot.Color is
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Color_Bind, "ParticleProcessMaterial", "get_color", 3444240500, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Color_Bind, "ParticleProcessMaterial", "get_color", 3444240500,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Color;
 
@@ -253,7 +254,7 @@ package body Godot.ParticleProcessMaterial is
       Using_Scale_3d_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Using_Scale_3d);
    begin
       Runtime.Call (Set_Use_Scale_3d_Bind, "ParticleProcessMaterial", "set_use_scale_3d", 2586408642,
-         Godot.Handle (Self), [Using_Scale_3d_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Using_Scale_3d_Argument'Address], System.Null_Address);
    end Set_Use_Scale_3d;
 
    Is_Using_Scale_3d_Bind : Runtime.Method_Cache;
@@ -262,7 +263,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Using_Scale_3d_Bind, "ParticleProcessMaterial", "is_using_scale_3d", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Using_Scale_3d;
 
@@ -274,7 +275,7 @@ package body Godot.ParticleProcessMaterial is
       Scale_3d_Min_Argument : aliased constant Godot.Vector3 := Scale_3d_Min;
    begin
       Runtime.Call (Set_Scale_3d_Min_Bind, "ParticleProcessMaterial", "set_scale_3d_min", 3460891852,
-         Godot.Handle (Self), [Scale_3d_Min_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Scale_3d_Min_Argument'Address], System.Null_Address);
    end Set_Scale_3d_Min;
 
    Get_Scale_3d_Min_Bind : Runtime.Method_Cache;
@@ -283,7 +284,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Scale_3d_Min_Bind, "ParticleProcessMaterial", "get_scale_3d_min", 3360562783,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Scale_3d_Min;
 
@@ -295,7 +296,7 @@ package body Godot.ParticleProcessMaterial is
       Scale_3d_Max_Argument : aliased constant Godot.Vector3 := Scale_3d_Max;
    begin
       Runtime.Call (Set_Scale_3d_Max_Bind, "ParticleProcessMaterial", "set_scale_3d_max", 3460891852,
-         Godot.Handle (Self), [Scale_3d_Max_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Scale_3d_Max_Argument'Address], System.Null_Address);
    end Set_Scale_3d_Max;
 
    Get_Scale_3d_Max_Bind : Runtime.Method_Cache;
@@ -304,7 +305,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Scale_3d_Max_Bind, "ParticleProcessMaterial", "get_scale_3d_max", 3360562783,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Scale_3d_Max;
 
@@ -316,7 +317,7 @@ package body Godot.ParticleProcessMaterial is
       Using_Rotation_3d_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Using_Rotation_3d);
    begin
       Runtime.Call (Set_Use_Rotation_3d_Bind, "ParticleProcessMaterial", "set_use_rotation_3d", 2586408642,
-         Godot.Handle (Self), [Using_Rotation_3d_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Using_Rotation_3d_Argument'Address], System.Null_Address);
    end Set_Use_Rotation_3d;
 
    Is_Using_Rotation_3d_Bind : Runtime.Method_Cache;
@@ -325,7 +326,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Using_Rotation_3d_Bind, "ParticleProcessMaterial", "is_using_rotation_3d", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Using_Rotation_3d;
 
@@ -337,7 +338,7 @@ package body Godot.ParticleProcessMaterial is
       Rotation_3d_Min_Argument : aliased constant Godot.Vector3 := Rotation_3d_Min;
    begin
       Runtime.Call (Set_Rotation_3d_Min_Bind, "ParticleProcessMaterial", "set_rotation_3d_min", 3460891852,
-         Godot.Handle (Self), [Rotation_3d_Min_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Rotation_3d_Min_Argument'Address], System.Null_Address);
    end Set_Rotation_3d_Min;
 
    Get_Rotation_3d_Min_Bind : Runtime.Method_Cache;
@@ -346,7 +347,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Rotation_3d_Min_Bind, "ParticleProcessMaterial", "get_rotation_3d_min", 3360562783,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Rotation_3d_Min;
 
@@ -358,7 +359,7 @@ package body Godot.ParticleProcessMaterial is
       Rotation_3d_Max_Argument : aliased constant Godot.Vector3 := Rotation_3d_Max;
    begin
       Runtime.Call (Set_Rotation_3d_Max_Bind, "ParticleProcessMaterial", "set_rotation_3d_max", 3460891852,
-         Godot.Handle (Self), [Rotation_3d_Max_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Rotation_3d_Max_Argument'Address], System.Null_Address);
    end Set_Rotation_3d_Max;
 
    Get_Rotation_3d_Max_Bind : Runtime.Method_Cache;
@@ -367,7 +368,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Rotation_3d_Max_Bind, "ParticleProcessMaterial", "get_rotation_3d_max", 3360562783,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Rotation_3d_Max;
 
@@ -378,8 +379,8 @@ package body Godot.ParticleProcessMaterial is
       Ramp : Godot.Texture2D.Texture2D'Class) is
       Ramp_Argument : aliased constant System.Address := Godot.Handle (Ramp);
    begin
-      Runtime.Call (Set_Color_Ramp_Bind, "ParticleProcessMaterial", "set_color_ramp", 4051416890, Godot.Handle (Self),
-         [Ramp_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Color_Ramp_Bind, "ParticleProcessMaterial", "set_color_ramp", 4051416890,
+         Runtime.Not_Null (Godot.Handle (Self)), [Ramp_Argument'Address], System.Null_Address);
    end Set_Color_Ramp;
 
    Get_Color_Ramp_Bind : Runtime.Method_Cache;
@@ -388,10 +389,9 @@ package body Godot.ParticleProcessMaterial is
      (Self : Godot.ParticleProcessMaterial.ParticleProcessMaterial) return Godot.Texture2D.Texture2D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Color_Ramp_Bind, "ParticleProcessMaterial", "get_color_ramp", 3635182373, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Color_Ramp_Bind, "ParticleProcessMaterial", "get_color_ramp", 3635182373,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Color_Ramp;
 
    Set_Alpha_Curve_Bind : Runtime.Method_Cache;
@@ -402,7 +402,7 @@ package body Godot.ParticleProcessMaterial is
       Curve_Argument : aliased constant System.Address := Godot.Handle (Curve);
    begin
       Runtime.Call (Set_Alpha_Curve_Bind, "ParticleProcessMaterial", "set_alpha_curve", 4051416890,
-         Godot.Handle (Self), [Curve_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Curve_Argument'Address], System.Null_Address);
    end Set_Alpha_Curve;
 
    Get_Alpha_Curve_Bind : Runtime.Method_Cache;
@@ -412,9 +412,8 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Alpha_Curve_Bind, "ParticleProcessMaterial", "get_alpha_curve", 3635182373,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Alpha_Curve;
 
    Set_Emission_Curve_Bind : Runtime.Method_Cache;
@@ -425,7 +424,7 @@ package body Godot.ParticleProcessMaterial is
       Curve_Argument : aliased constant System.Address := Godot.Handle (Curve);
    begin
       Runtime.Call (Set_Emission_Curve_Bind, "ParticleProcessMaterial", "set_emission_curve", 4051416890,
-         Godot.Handle (Self), [Curve_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Curve_Argument'Address], System.Null_Address);
    end Set_Emission_Curve;
 
    Get_Emission_Curve_Bind : Runtime.Method_Cache;
@@ -435,9 +434,8 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Emission_Curve_Bind, "ParticleProcessMaterial", "get_emission_curve", 3635182373,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Emission_Curve;
 
    Set_Color_Initial_Ramp_Bind : Runtime.Method_Cache;
@@ -448,7 +446,7 @@ package body Godot.ParticleProcessMaterial is
       Ramp_Argument : aliased constant System.Address := Godot.Handle (Ramp);
    begin
       Runtime.Call (Set_Color_Initial_Ramp_Bind, "ParticleProcessMaterial", "set_color_initial_ramp", 4051416890,
-         Godot.Handle (Self), [Ramp_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Ramp_Argument'Address], System.Null_Address);
    end Set_Color_Initial_Ramp;
 
    Get_Color_Initial_Ramp_Bind : Runtime.Method_Cache;
@@ -458,9 +456,8 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Color_Initial_Ramp_Bind, "ParticleProcessMaterial", "get_color_initial_ramp", 3635182373,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Color_Initial_Ramp;
 
    Set_Velocity_Limit_Curve_Bind : Runtime.Method_Cache;
@@ -471,7 +468,7 @@ package body Godot.ParticleProcessMaterial is
       Curve_Argument : aliased constant System.Address := Godot.Handle (Curve);
    begin
       Runtime.Call (Set_Velocity_Limit_Curve_Bind, "ParticleProcessMaterial", "set_velocity_limit_curve", 4051416890,
-         Godot.Handle (Self), [Curve_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Curve_Argument'Address], System.Null_Address);
    end Set_Velocity_Limit_Curve;
 
    Get_Velocity_Limit_Curve_Bind : Runtime.Method_Cache;
@@ -481,9 +478,8 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Velocity_Limit_Curve_Bind, "ParticleProcessMaterial", "get_velocity_limit_curve", 3635182373,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Velocity_Limit_Curve;
 
    Set_Particle_Flag_Bind : Runtime.Method_Cache;
@@ -497,7 +493,8 @@ package body Godot.ParticleProcessMaterial is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Particle_Flag_Bind, "ParticleProcessMaterial", "set_particle_flag", 1711815571,
-         Godot.Handle (Self), [Particle_Flag_Argument'Address, Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Particle_Flag_Argument'Address, Enable_Argument'Address],
+         System.Null_Address);
    end Set_Particle_Flag;
 
    Get_Particle_Flag_Bind : Runtime.Method_Cache;
@@ -510,7 +507,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Particle_Flag_Bind, "ParticleProcessMaterial", "get_particle_flag", 3895316907,
-         Godot.Handle (Self), [Particle_Flag_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Particle_Flag_Argument'Address], Result'Address);
       return Result /= 0;
    end Get_Particle_Flag;
 
@@ -520,7 +517,7 @@ package body Godot.ParticleProcessMaterial is
       Pivot_Argument : aliased constant Godot.Vector3 := Pivot;
    begin
       Runtime.Call (Set_Velocity_Pivot_Bind, "ParticleProcessMaterial", "set_velocity_pivot", 3460891852,
-         Godot.Handle (Self), [Pivot_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Pivot_Argument'Address], System.Null_Address);
    end Set_Velocity_Pivot;
 
    Get_Velocity_Pivot_Bind : Runtime.Method_Cache;
@@ -529,7 +526,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Velocity_Pivot_Bind, "ParticleProcessMaterial", "get_velocity_pivot", 3783033775,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Velocity_Pivot;
 
@@ -542,7 +539,7 @@ package body Godot.ParticleProcessMaterial is
         Godot.ParticleProcessMaterial.EmissionShape'Enum_Rep (Shape);
    begin
       Runtime.Call (Set_Emission_Shape_Bind, "ParticleProcessMaterial", "set_emission_shape", 461501442,
-         Godot.Handle (Self), [Shape_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Shape_Argument'Address], System.Null_Address);
    end Set_Emission_Shape;
 
    Get_Emission_Shape_Bind : Runtime.Method_Cache;
@@ -553,7 +550,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Emission_Shape_Bind, "ParticleProcessMaterial", "get_emission_shape", 3719733018,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.ParticleProcessMaterial.EmissionShape'Enum_Val (Result);
    end Get_Emission_Shape;
 
@@ -565,7 +562,7 @@ package body Godot.ParticleProcessMaterial is
       Radius_Argument : aliased constant Long_Float := Long_Float (Radius);
    begin
       Runtime.Call (Set_Emission_Sphere_Radius_Bind, "ParticleProcessMaterial", "set_emission_sphere_radius",
-         373806689, Godot.Handle (Self), [Radius_Argument'Address], System.Null_Address);
+         373806689, Runtime.Not_Null (Godot.Handle (Self)), [Radius_Argument'Address], System.Null_Address);
    end Set_Emission_Sphere_Radius;
 
    Get_Emission_Sphere_Radius_Bind : Runtime.Method_Cache;
@@ -574,7 +571,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Emission_Sphere_Radius_Bind, "ParticleProcessMaterial", "get_emission_sphere_radius",
-         1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         1740695150, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Emission_Sphere_Radius;
 
@@ -586,7 +583,7 @@ package body Godot.ParticleProcessMaterial is
       Extents_Argument : aliased constant Godot.Vector3 := Extents;
    begin
       Runtime.Call (Set_Emission_Box_Extents_Bind, "ParticleProcessMaterial", "set_emission_box_extents", 3460891852,
-         Godot.Handle (Self), [Extents_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Extents_Argument'Address], System.Null_Address);
    end Set_Emission_Box_Extents;
 
    Get_Emission_Box_Extents_Bind : Runtime.Method_Cache;
@@ -596,7 +593,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Emission_Box_Extents_Bind, "ParticleProcessMaterial", "get_emission_box_extents", 3360562783,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Emission_Box_Extents;
 
@@ -608,7 +605,7 @@ package body Godot.ParticleProcessMaterial is
       Texture_Argument : aliased constant System.Address := Godot.Handle (Texture);
    begin
       Runtime.Call (Set_Emission_Point_Texture_Bind, "ParticleProcessMaterial", "set_emission_point_texture",
-         4051416890, Godot.Handle (Self), [Texture_Argument'Address], System.Null_Address);
+         4051416890, Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address], System.Null_Address);
    end Set_Emission_Point_Texture;
 
    Get_Emission_Point_Texture_Bind : Runtime.Method_Cache;
@@ -618,9 +615,8 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Emission_Point_Texture_Bind, "ParticleProcessMaterial", "get_emission_point_texture",
-         3635182373, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+         3635182373, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Emission_Point_Texture;
 
    Set_Emission_Normal_Texture_Bind : Runtime.Method_Cache;
@@ -631,7 +627,7 @@ package body Godot.ParticleProcessMaterial is
       Texture_Argument : aliased constant System.Address := Godot.Handle (Texture);
    begin
       Runtime.Call (Set_Emission_Normal_Texture_Bind, "ParticleProcessMaterial", "set_emission_normal_texture",
-         4051416890, Godot.Handle (Self), [Texture_Argument'Address], System.Null_Address);
+         4051416890, Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address], System.Null_Address);
    end Set_Emission_Normal_Texture;
 
    Get_Emission_Normal_Texture_Bind : Runtime.Method_Cache;
@@ -641,9 +637,8 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Emission_Normal_Texture_Bind, "ParticleProcessMaterial", "get_emission_normal_texture",
-         3635182373, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+         3635182373, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Emission_Normal_Texture;
 
    Set_Emission_Color_Texture_Bind : Runtime.Method_Cache;
@@ -654,7 +649,7 @@ package body Godot.ParticleProcessMaterial is
       Texture_Argument : aliased constant System.Address := Godot.Handle (Texture);
    begin
       Runtime.Call (Set_Emission_Color_Texture_Bind, "ParticleProcessMaterial", "set_emission_color_texture",
-         4051416890, Godot.Handle (Self), [Texture_Argument'Address], System.Null_Address);
+         4051416890, Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address], System.Null_Address);
    end Set_Emission_Color_Texture;
 
    Get_Emission_Color_Texture_Bind : Runtime.Method_Cache;
@@ -664,9 +659,8 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Emission_Color_Texture_Bind, "ParticleProcessMaterial", "get_emission_color_texture",
-         3635182373, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+         3635182373, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Emission_Color_Texture;
 
    Set_Emission_Point_Count_Bind : Runtime.Method_Cache;
@@ -677,7 +671,7 @@ package body Godot.ParticleProcessMaterial is
       Point_Count_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Point_Count);
    begin
       Runtime.Call (Set_Emission_Point_Count_Bind, "ParticleProcessMaterial", "set_emission_point_count", 1286410249,
-         Godot.Handle (Self), [Point_Count_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Point_Count_Argument'Address], System.Null_Address);
    end Set_Emission_Point_Count;
 
    Get_Emission_Point_Count_Bind : Runtime.Method_Cache;
@@ -686,7 +680,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Emission_Point_Count_Bind, "ParticleProcessMaterial", "get_emission_point_count", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Emission_Point_Count;
 
@@ -698,7 +692,7 @@ package body Godot.ParticleProcessMaterial is
       Axis_Argument : aliased constant Godot.Vector3 := Axis;
    begin
       Runtime.Call (Set_Emission_Ring_Axis_Bind, "ParticleProcessMaterial", "set_emission_ring_axis", 3460891852,
-         Godot.Handle (Self), [Axis_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Axis_Argument'Address], System.Null_Address);
    end Set_Emission_Ring_Axis;
 
    Get_Emission_Ring_Axis_Bind : Runtime.Method_Cache;
@@ -708,7 +702,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Emission_Ring_Axis_Bind, "ParticleProcessMaterial", "get_emission_ring_axis", 3360562783,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Emission_Ring_Axis;
 
@@ -718,7 +712,7 @@ package body Godot.ParticleProcessMaterial is
       Height_Argument : aliased constant Long_Float := Long_Float (Height);
    begin
       Runtime.Call (Set_Emission_Ring_Height_Bind, "ParticleProcessMaterial", "set_emission_ring_height", 373806689,
-         Godot.Handle (Self), [Height_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Height_Argument'Address], System.Null_Address);
    end Set_Emission_Ring_Height;
 
    Get_Emission_Ring_Height_Bind : Runtime.Method_Cache;
@@ -727,7 +721,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Emission_Ring_Height_Bind, "ParticleProcessMaterial", "get_emission_ring_height", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Emission_Ring_Height;
 
@@ -737,7 +731,7 @@ package body Godot.ParticleProcessMaterial is
       Radius_Argument : aliased constant Long_Float := Long_Float (Radius);
    begin
       Runtime.Call (Set_Emission_Ring_Radius_Bind, "ParticleProcessMaterial", "set_emission_ring_radius", 373806689,
-         Godot.Handle (Self), [Radius_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Radius_Argument'Address], System.Null_Address);
    end Set_Emission_Ring_Radius;
 
    Get_Emission_Ring_Radius_Bind : Runtime.Method_Cache;
@@ -746,7 +740,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Emission_Ring_Radius_Bind, "ParticleProcessMaterial", "get_emission_ring_radius", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Emission_Ring_Radius;
 
@@ -758,7 +752,7 @@ package body Godot.ParticleProcessMaterial is
       Inner_Radius_Argument : aliased constant Long_Float := Long_Float (Inner_Radius);
    begin
       Runtime.Call (Set_Emission_Ring_Inner_Radius_Bind, "ParticleProcessMaterial", "set_emission_ring_inner_radius",
-         373806689, Godot.Handle (Self), [Inner_Radius_Argument'Address], System.Null_Address);
+         373806689, Runtime.Not_Null (Godot.Handle (Self)), [Inner_Radius_Argument'Address], System.Null_Address);
    end Set_Emission_Ring_Inner_Radius;
 
    Get_Emission_Ring_Inner_Radius_Bind : Runtime.Method_Cache;
@@ -768,7 +762,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Emission_Ring_Inner_Radius_Bind, "ParticleProcessMaterial", "get_emission_ring_inner_radius",
-         1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         1740695150, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Emission_Ring_Inner_Radius;
 
@@ -780,7 +774,7 @@ package body Godot.ParticleProcessMaterial is
       Cone_Angle_Argument : aliased constant Long_Float := Long_Float (Cone_Angle);
    begin
       Runtime.Call (Set_Emission_Ring_Cone_Angle_Bind, "ParticleProcessMaterial", "set_emission_ring_cone_angle",
-         373806689, Godot.Handle (Self), [Cone_Angle_Argument'Address], System.Null_Address);
+         373806689, Runtime.Not_Null (Godot.Handle (Self)), [Cone_Angle_Argument'Address], System.Null_Address);
    end Set_Emission_Ring_Cone_Angle;
 
    Get_Emission_Ring_Cone_Angle_Bind : Runtime.Method_Cache;
@@ -789,7 +783,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Emission_Ring_Cone_Angle_Bind, "ParticleProcessMaterial", "get_emission_ring_cone_angle",
-         1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         1740695150, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Emission_Ring_Cone_Angle;
 
@@ -801,7 +795,8 @@ package body Godot.ParticleProcessMaterial is
       Emission_Shape_Offset_Argument : aliased constant Godot.Vector3 := Emission_Shape_Offset;
    begin
       Runtime.Call (Set_Emission_Shape_Offset_Bind, "ParticleProcessMaterial", "set_emission_shape_offset",
-         3460891852, Godot.Handle (Self), [Emission_Shape_Offset_Argument'Address], System.Null_Address);
+         3460891852, Runtime.Not_Null (Godot.Handle (Self)), [Emission_Shape_Offset_Argument'Address],
+         System.Null_Address);
    end Set_Emission_Shape_Offset;
 
    Get_Emission_Shape_Offset_Bind : Runtime.Method_Cache;
@@ -811,7 +806,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Emission_Shape_Offset_Bind, "ParticleProcessMaterial", "get_emission_shape_offset",
-         3360562783, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         3360562783, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Emission_Shape_Offset;
 
@@ -823,7 +818,7 @@ package body Godot.ParticleProcessMaterial is
       Emission_Shape_Scale_Argument : aliased constant Godot.Vector3 := Emission_Shape_Scale;
    begin
       Runtime.Call (Set_Emission_Shape_Scale_Bind, "ParticleProcessMaterial", "set_emission_shape_scale", 3460891852,
-         Godot.Handle (Self), [Emission_Shape_Scale_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Emission_Shape_Scale_Argument'Address], System.Null_Address);
    end Set_Emission_Shape_Scale;
 
    Get_Emission_Shape_Scale_Bind : Runtime.Method_Cache;
@@ -833,7 +828,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Emission_Shape_Scale_Bind, "ParticleProcessMaterial", "get_emission_shape_scale", 3360562783,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Emission_Shape_Scale;
 
@@ -843,7 +838,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Turbulence_Enabled_Bind, "ParticleProcessMaterial", "get_turbulence_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Turbulence_Enabled;
 
@@ -855,7 +850,7 @@ package body Godot.ParticleProcessMaterial is
       Turbulence_Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Turbulence_Enabled);
    begin
       Runtime.Call (Set_Turbulence_Enabled_Bind, "ParticleProcessMaterial", "set_turbulence_enabled", 2586408642,
-         Godot.Handle (Self), [Turbulence_Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Turbulence_Enabled_Argument'Address], System.Null_Address);
    end Set_Turbulence_Enabled;
 
    Get_Turbulence_Noise_Strength_Bind : Runtime.Method_Cache;
@@ -864,7 +859,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Turbulence_Noise_Strength_Bind, "ParticleProcessMaterial", "get_turbulence_noise_strength",
-         1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         1740695150, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Turbulence_Noise_Strength;
 
@@ -876,7 +871,8 @@ package body Godot.ParticleProcessMaterial is
       Turbulence_Noise_Strength_Argument : aliased constant Long_Float := Long_Float (Turbulence_Noise_Strength);
    begin
       Runtime.Call (Set_Turbulence_Noise_Strength_Bind, "ParticleProcessMaterial", "set_turbulence_noise_strength",
-         373806689, Godot.Handle (Self), [Turbulence_Noise_Strength_Argument'Address], System.Null_Address);
+         373806689, Runtime.Not_Null (Godot.Handle (Self)), [Turbulence_Noise_Strength_Argument'Address],
+         System.Null_Address);
    end Set_Turbulence_Noise_Strength;
 
    Get_Turbulence_Noise_Scale_Bind : Runtime.Method_Cache;
@@ -885,7 +881,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Turbulence_Noise_Scale_Bind, "ParticleProcessMaterial", "get_turbulence_noise_scale",
-         1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         1740695150, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Turbulence_Noise_Scale;
 
@@ -897,7 +893,8 @@ package body Godot.ParticleProcessMaterial is
       Turbulence_Noise_Scale_Argument : aliased constant Long_Float := Long_Float (Turbulence_Noise_Scale);
    begin
       Runtime.Call (Set_Turbulence_Noise_Scale_Bind, "ParticleProcessMaterial", "set_turbulence_noise_scale",
-         373806689, Godot.Handle (Self), [Turbulence_Noise_Scale_Argument'Address], System.Null_Address);
+         373806689, Runtime.Not_Null (Godot.Handle (Self)), [Turbulence_Noise_Scale_Argument'Address],
+         System.Null_Address);
    end Set_Turbulence_Noise_Scale;
 
    Get_Turbulence_Noise_Speed_Random_Bind : Runtime.Method_Cache;
@@ -907,7 +904,8 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Turbulence_Noise_Speed_Random_Bind, "ParticleProcessMaterial",
-         "get_turbulence_noise_speed_random", 1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         "get_turbulence_noise_speed_random", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Turbulence_Noise_Speed_Random;
 
@@ -920,7 +918,7 @@ package body Godot.ParticleProcessMaterial is
         Long_Float (Turbulence_Noise_Speed_Random);
    begin
       Runtime.Call (Set_Turbulence_Noise_Speed_Random_Bind, "ParticleProcessMaterial",
-         "set_turbulence_noise_speed_random", 373806689, Godot.Handle (Self),
+         "set_turbulence_noise_speed_random", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
          [Turbulence_Noise_Speed_Random_Argument'Address], System.Null_Address);
    end Set_Turbulence_Noise_Speed_Random;
 
@@ -931,7 +929,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Turbulence_Noise_Speed_Bind, "ParticleProcessMaterial", "get_turbulence_noise_speed",
-         3360562783, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         3360562783, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Turbulence_Noise_Speed;
 
@@ -943,7 +941,8 @@ package body Godot.ParticleProcessMaterial is
       Turbulence_Noise_Speed_Argument : aliased constant Godot.Vector3 := Turbulence_Noise_Speed;
    begin
       Runtime.Call (Set_Turbulence_Noise_Speed_Bind, "ParticleProcessMaterial", "set_turbulence_noise_speed",
-         3460891852, Godot.Handle (Self), [Turbulence_Noise_Speed_Argument'Address], System.Null_Address);
+         3460891852, Runtime.Not_Null (Godot.Handle (Self)), [Turbulence_Noise_Speed_Argument'Address],
+         System.Null_Address);
    end Set_Turbulence_Noise_Speed;
 
    Get_Gravity_Bind : Runtime.Method_Cache;
@@ -951,8 +950,8 @@ package body Godot.ParticleProcessMaterial is
    function Get_Gravity (Self : Godot.ParticleProcessMaterial.ParticleProcessMaterial) return Godot.Vector3 is
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Gravity_Bind, "ParticleProcessMaterial", "get_gravity", 3360562783, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Gravity_Bind, "ParticleProcessMaterial", "get_gravity", 3360562783,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Gravity;
 
@@ -961,8 +960,8 @@ package body Godot.ParticleProcessMaterial is
    procedure Set_Gravity (Self : Godot.ParticleProcessMaterial.ParticleProcessMaterial; Accel_Vec : Godot.Vector3) is
       Accel_Vec_Argument : aliased constant Godot.Vector3 := Accel_Vec;
    begin
-      Runtime.Call (Set_Gravity_Bind, "ParticleProcessMaterial", "set_gravity", 3460891852, Godot.Handle (Self),
-         [Accel_Vec_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Gravity_Bind, "ParticleProcessMaterial", "set_gravity", 3460891852,
+         Runtime.Not_Null (Godot.Handle (Self)), [Accel_Vec_Argument'Address], System.Null_Address);
    end Set_Gravity;
 
    Set_Lifetime_Randomness_Bind : Runtime.Method_Cache;
@@ -973,7 +972,7 @@ package body Godot.ParticleProcessMaterial is
       Randomness_Argument : aliased constant Long_Float := Randomness;
    begin
       Runtime.Call (Set_Lifetime_Randomness_Bind, "ParticleProcessMaterial", "set_lifetime_randomness", 373806689,
-         Godot.Handle (Self), [Randomness_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Randomness_Argument'Address], System.Null_Address);
    end Set_Lifetime_Randomness;
 
    Get_Lifetime_Randomness_Bind : Runtime.Method_Cache;
@@ -982,7 +981,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Lifetime_Randomness_Bind, "ParticleProcessMaterial", "get_lifetime_randomness", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Lifetime_Randomness;
 
@@ -994,7 +993,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Sub_Emitter_Mode_Bind, "ParticleProcessMaterial", "get_sub_emitter_mode", 2399052877,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.ParticleProcessMaterial.SubEmitterMode'Enum_Val (Result);
    end Get_Sub_Emitter_Mode;
 
@@ -1007,7 +1006,7 @@ package body Godot.ParticleProcessMaterial is
         Godot.ParticleProcessMaterial.SubEmitterMode'Enum_Rep (Mode);
    begin
       Runtime.Call (Set_Sub_Emitter_Mode_Bind, "ParticleProcessMaterial", "set_sub_emitter_mode", 2161806672,
-         Godot.Handle (Self), [Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Sub_Emitter_Mode;
 
    Get_Sub_Emitter_Frequency_Bind : Runtime.Method_Cache;
@@ -1017,7 +1016,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Sub_Emitter_Frequency_Bind, "ParticleProcessMaterial", "get_sub_emitter_frequency",
-         1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         1740695150, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Sub_Emitter_Frequency;
 
@@ -1029,7 +1028,7 @@ package body Godot.ParticleProcessMaterial is
       Hz_Argument : aliased constant Long_Float := Hz;
    begin
       Runtime.Call (Set_Sub_Emitter_Frequency_Bind, "ParticleProcessMaterial", "set_sub_emitter_frequency", 373806689,
-         Godot.Handle (Self), [Hz_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Hz_Argument'Address], System.Null_Address);
    end Set_Sub_Emitter_Frequency;
 
    Get_Sub_Emitter_Amount_At_End_Bind : Runtime.Method_Cache;
@@ -1039,7 +1038,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Sub_Emitter_Amount_At_End_Bind, "ParticleProcessMaterial", "get_sub_emitter_amount_at_end",
-         3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         3905245786, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Sub_Emitter_Amount_At_End;
 
@@ -1051,7 +1050,7 @@ package body Godot.ParticleProcessMaterial is
       Amount_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Amount);
    begin
       Runtime.Call (Set_Sub_Emitter_Amount_At_End_Bind, "ParticleProcessMaterial", "set_sub_emitter_amount_at_end",
-         1286410249, Godot.Handle (Self), [Amount_Argument'Address], System.Null_Address);
+         1286410249, Runtime.Not_Null (Godot.Handle (Self)), [Amount_Argument'Address], System.Null_Address);
    end Set_Sub_Emitter_Amount_At_End;
 
    Get_Sub_Emitter_Amount_At_Collision_Bind : Runtime.Method_Cache;
@@ -1061,7 +1060,8 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Sub_Emitter_Amount_At_Collision_Bind, "ParticleProcessMaterial",
-         "get_sub_emitter_amount_at_collision", 3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         "get_sub_emitter_amount_at_collision", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Sub_Emitter_Amount_At_Collision;
 
@@ -1073,8 +1073,8 @@ package body Godot.ParticleProcessMaterial is
       Amount_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Amount);
    begin
       Runtime.Call (Set_Sub_Emitter_Amount_At_Collision_Bind, "ParticleProcessMaterial",
-         "set_sub_emitter_amount_at_collision", 1286410249, Godot.Handle (Self), [Amount_Argument'Address],
-         System.Null_Address);
+         "set_sub_emitter_amount_at_collision", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
+         [Amount_Argument'Address], System.Null_Address);
    end Set_Sub_Emitter_Amount_At_Collision;
 
    Get_Sub_Emitter_Amount_At_Start_Bind : Runtime.Method_Cache;
@@ -1084,7 +1084,8 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Sub_Emitter_Amount_At_Start_Bind, "ParticleProcessMaterial",
-         "get_sub_emitter_amount_at_start", 3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         "get_sub_emitter_amount_at_start", 3905245786, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS,
+         Result'Address);
       return Integer (Result);
    end Get_Sub_Emitter_Amount_At_Start;
 
@@ -1096,8 +1097,8 @@ package body Godot.ParticleProcessMaterial is
       Amount_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Amount);
    begin
       Runtime.Call (Set_Sub_Emitter_Amount_At_Start_Bind, "ParticleProcessMaterial",
-         "set_sub_emitter_amount_at_start", 1286410249, Godot.Handle (Self), [Amount_Argument'Address],
-         System.Null_Address);
+         "set_sub_emitter_amount_at_start", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
+         [Amount_Argument'Address], System.Null_Address);
    end Set_Sub_Emitter_Amount_At_Start;
 
    Get_Sub_Emitter_Keep_Velocity_Bind : Runtime.Method_Cache;
@@ -1107,7 +1108,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Sub_Emitter_Keep_Velocity_Bind, "ParticleProcessMaterial", "get_sub_emitter_keep_velocity",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Sub_Emitter_Keep_Velocity;
 
@@ -1119,7 +1120,7 @@ package body Godot.ParticleProcessMaterial is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Sub_Emitter_Keep_Velocity_Bind, "ParticleProcessMaterial", "set_sub_emitter_keep_velocity",
-         2586408642, Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Sub_Emitter_Keep_Velocity;
 
    Set_Attractor_Interaction_Enabled_Bind : Runtime.Method_Cache;
@@ -1130,8 +1131,8 @@ package body Godot.ParticleProcessMaterial is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Attractor_Interaction_Enabled_Bind, "ParticleProcessMaterial",
-         "set_attractor_interaction_enabled", 2586408642, Godot.Handle (Self), [Enabled_Argument'Address],
-         System.Null_Address);
+         "set_attractor_interaction_enabled", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
+         [Enabled_Argument'Address], System.Null_Address);
    end Set_Attractor_Interaction_Enabled;
 
    Is_Attractor_Interaction_Enabled_Bind : Runtime.Method_Cache;
@@ -1141,7 +1142,8 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Attractor_Interaction_Enabled_Bind, "ParticleProcessMaterial",
-         "is_attractor_interaction_enabled", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         "is_attractor_interaction_enabled", 36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS,
+         Result'Address);
       return Result /= 0;
    end Is_Attractor_Interaction_Enabled;
 
@@ -1154,7 +1156,7 @@ package body Godot.ParticleProcessMaterial is
         Godot.ParticleProcessMaterial.CollisionMode'Enum_Rep (Mode);
    begin
       Runtime.Call (Set_Collision_Mode_Bind, "ParticleProcessMaterial", "set_collision_mode", 653804659,
-         Godot.Handle (Self), [Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Collision_Mode;
 
    Get_Collision_Mode_Bind : Runtime.Method_Cache;
@@ -1165,7 +1167,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Collision_Mode_Bind, "ParticleProcessMaterial", "get_collision_mode", 139371864,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.ParticleProcessMaterial.CollisionMode'Enum_Val (Result);
    end Get_Collision_Mode;
 
@@ -1175,7 +1177,7 @@ package body Godot.ParticleProcessMaterial is
       Radius_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Radius);
    begin
       Runtime.Call (Set_Collision_Use_Scale_Bind, "ParticleProcessMaterial", "set_collision_use_scale", 2586408642,
-         Godot.Handle (Self), [Radius_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Radius_Argument'Address], System.Null_Address);
    end Set_Collision_Use_Scale;
 
    Is_Collision_Using_Scale_Bind : Runtime.Method_Cache;
@@ -1184,7 +1186,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Collision_Using_Scale_Bind, "ParticleProcessMaterial", "is_collision_using_scale", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Collision_Using_Scale;
 
@@ -1194,7 +1196,7 @@ package body Godot.ParticleProcessMaterial is
       Friction_Argument : aliased constant Long_Float := Long_Float (Friction);
    begin
       Runtime.Call (Set_Collision_Friction_Bind, "ParticleProcessMaterial", "set_collision_friction", 373806689,
-         Godot.Handle (Self), [Friction_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Friction_Argument'Address], System.Null_Address);
    end Set_Collision_Friction;
 
    Get_Collision_Friction_Bind : Runtime.Method_Cache;
@@ -1203,7 +1205,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Collision_Friction_Bind, "ParticleProcessMaterial", "get_collision_friction", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Collision_Friction;
 
@@ -1213,7 +1215,7 @@ package body Godot.ParticleProcessMaterial is
       Bounce_Argument : aliased constant Long_Float := Long_Float (Bounce);
    begin
       Runtime.Call (Set_Collision_Bounce_Bind, "ParticleProcessMaterial", "set_collision_bounce", 373806689,
-         Godot.Handle (Self), [Bounce_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Bounce_Argument'Address], System.Null_Address);
    end Set_Collision_Bounce;
 
    Get_Collision_Bounce_Bind : Runtime.Method_Cache;
@@ -1222,7 +1224,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Collision_Bounce_Bind, "ParticleProcessMaterial", "get_collision_bounce", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Collision_Bounce;
 
@@ -1235,7 +1237,8 @@ package body Godot.ParticleProcessMaterial is
         Boolean'Pos (Use_Rotation_Velocity_3d);
    begin
       Runtime.Call (Set_Using_Rotation_Velocity_3d_Bind, "ParticleProcessMaterial", "set_using_rotation_velocity_3d",
-         2586408642, Godot.Handle (Self), [Use_Rotation_Velocity_3d_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Use_Rotation_Velocity_3d_Argument'Address],
+         System.Null_Address);
    end Set_Using_Rotation_Velocity_3d;
 
    Is_Using_Rotation_Velocity_3d_Bind : Runtime.Method_Cache;
@@ -1245,7 +1248,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Using_Rotation_Velocity_3d_Bind, "ParticleProcessMaterial", "is_using_rotation_velocity_3d",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Using_Rotation_Velocity_3d;
 
@@ -1257,7 +1260,8 @@ package body Godot.ParticleProcessMaterial is
       Rotation_Velocity_3d_Max_Argument : aliased constant Godot.Vector3 := Rotation_Velocity_3d_Max;
    begin
       Runtime.Call (Set_Rotation_Velocity_3d_Max_Bind, "ParticleProcessMaterial", "set_rotation_velocity_3d_max",
-         3460891852, Godot.Handle (Self), [Rotation_Velocity_3d_Max_Argument'Address], System.Null_Address);
+         3460891852, Runtime.Not_Null (Godot.Handle (Self)), [Rotation_Velocity_3d_Max_Argument'Address],
+         System.Null_Address);
    end Set_Rotation_Velocity_3d_Max;
 
    Get_Rotation_Velocity_3d_Max_Bind : Runtime.Method_Cache;
@@ -1267,7 +1271,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Rotation_Velocity_3d_Max_Bind, "ParticleProcessMaterial", "get_rotation_velocity_3d_max",
-         3360562783, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         3360562783, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Rotation_Velocity_3d_Max;
 
@@ -1279,7 +1283,8 @@ package body Godot.ParticleProcessMaterial is
       Rotation_Velocity_3d_Min_Argument : aliased constant Godot.Vector3 := Rotation_Velocity_3d_Min;
    begin
       Runtime.Call (Set_Rotation_Velocity_3d_Min_Bind, "ParticleProcessMaterial", "set_rotation_velocity_3d_min",
-         3460891852, Godot.Handle (Self), [Rotation_Velocity_3d_Min_Argument'Address], System.Null_Address);
+         3460891852, Runtime.Not_Null (Godot.Handle (Self)), [Rotation_Velocity_3d_Min_Argument'Address],
+         System.Null_Address);
    end Set_Rotation_Velocity_3d_Min;
 
    Get_Rotation_Velocity_3d_Min_Bind : Runtime.Method_Cache;
@@ -1289,7 +1294,7 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Rotation_Velocity_3d_Min_Bind, "ParticleProcessMaterial", "get_rotation_velocity_3d_min",
-         3360562783, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         3360562783, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Rotation_Velocity_3d_Min;
 
@@ -1302,7 +1307,8 @@ package body Godot.ParticleProcessMaterial is
         Godot.Handle (Rotation_Velocity_3d_Curve);
    begin
       Runtime.Call (Set_Rotation_Velocity_3d_Curve_Bind, "ParticleProcessMaterial", "set_rotation_velocity_3d_curve",
-         4051416890, Godot.Handle (Self), [Rotation_Velocity_3d_Curve_Argument'Address], System.Null_Address);
+         4051416890, Runtime.Not_Null (Godot.Handle (Self)), [Rotation_Velocity_3d_Curve_Argument'Address],
+         System.Null_Address);
    end Set_Rotation_Velocity_3d_Curve;
 
    Get_Rotation_Velocity_3d_Curve_Bind : Runtime.Method_Cache;
@@ -1312,9 +1318,8 @@ package body Godot.ParticleProcessMaterial is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Rotation_Velocity_3d_Curve_Bind, "ParticleProcessMaterial", "get_rotation_velocity_3d_curve",
-         3635182373, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+         3635182373, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Rotation_Velocity_3d_Curve;
 
    package body Extension is
@@ -1330,6 +1335,15 @@ package body Godot.ParticleProcessMaterial is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -1423,8 +1437,167 @@ package body Godot.ParticleProcessMaterial is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -1434,7 +1607,7 @@ package body Godot.ParticleProcessMaterial is
    procedure Register is
    begin
       Runtime.Register_Class ("ParticleProcessMaterial", Godot.ParticleProcessMaterial.ParticleProcessMaterial'Tag,
-        Make'Access);
+        Make'Access, Counted => True);
    end Register;
 
 begin

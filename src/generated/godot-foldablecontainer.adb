@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.FoldableGroup;
 with Godot.InputEvent;
 with Godot.Runtime;
@@ -33,24 +34,23 @@ package body Godot.FoldableContainer is
 
    function Create return FoldableContainer'Class is
    begin
-      return FoldableContainer'Class (Runtime.Construct_Object ("FoldableContainer", FoldableContainer'Tag,
-        Counted => False));
+      return FoldableContainer'Class (Runtime.Construct_Object ("FoldableContainer", FoldableContainer'Tag));
    end Create;
 
    Fold_Bind : Runtime.Method_Cache;
 
    procedure Fold (Self : Godot.FoldableContainer.FoldableContainer) is
    begin
-      Runtime.Call (Fold_Bind, "FoldableContainer", "fold", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Fold_Bind, "FoldableContainer", "fold", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Fold;
 
    Expand_Bind : Runtime.Method_Cache;
 
    procedure Expand (Self : Godot.FoldableContainer.FoldableContainer) is
    begin
-      Runtime.Call (Expand_Bind, "FoldableContainer", "expand", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Expand_Bind, "FoldableContainer", "expand", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Expand;
 
    Set_Folded_Bind : Runtime.Method_Cache;
@@ -58,8 +58,8 @@ package body Godot.FoldableContainer is
    procedure Set_Folded (Self : Godot.FoldableContainer.FoldableContainer; Folded : Boolean) is
       Folded_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Folded);
    begin
-      Runtime.Call (Set_Folded_Bind, "FoldableContainer", "set_folded", 2586408642, Godot.Handle (Self),
-         [Folded_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Folded_Bind, "FoldableContainer", "set_folded", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Folded_Argument'Address], System.Null_Address);
    end Set_Folded;
 
    Is_Folded_Bind : Runtime.Method_Cache;
@@ -67,8 +67,8 @@ package body Godot.FoldableContainer is
    function Is_Folded (Self : Godot.FoldableContainer.FoldableContainer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Folded_Bind, "FoldableContainer", "is_folded", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Folded_Bind, "FoldableContainer", "is_folded", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Folded;
 
@@ -80,7 +80,7 @@ package body Godot.FoldableContainer is
       Button_Group_Argument : aliased constant System.Address := Godot.Handle (Button_Group);
    begin
       Runtime.Call (Set_Foldable_Group_Bind, "FoldableContainer", "set_foldable_group", 3001390597,
-         Godot.Handle (Self), [Button_Group_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Button_Group_Argument'Address], System.Null_Address);
    end Set_Foldable_Group;
 
    Get_Foldable_Group_Bind : Runtime.Method_Cache;
@@ -89,18 +89,18 @@ package body Godot.FoldableContainer is
      (Self : Godot.FoldableContainer.FoldableContainer) return Godot.FoldableGroup.FoldableGroup'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Foldable_Group_Bind, "FoldableContainer", "get_foldable_group", 66499518, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Foldable_Group_Bind, "FoldableContainer", "get_foldable_group", 66499518,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.FoldableGroup.FoldableGroup'Class (Runtime.Wrap (Result, Godot.FoldableGroup.FoldableGroup'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end Get_Foldable_Group;
 
    Set_Title_Bind : Runtime.Method_Cache;
 
    procedure Set_Title (Self : Godot.FoldableContainer.FoldableContainer; Text : Godot.GString) is
    begin
-      Runtime.Call (Set_Title_Bind, "FoldableContainer", "set_title", 83702148, Godot.Handle (Self),
-         [Text.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Title_Bind, "FoldableContainer", "set_title", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Text.Value.Native'Address], System.Null_Address);
    end Set_Title;
 
    Get_Title_Bind : Runtime.Method_Cache;
@@ -108,8 +108,8 @@ package body Godot.FoldableContainer is
    function Get_Title (Self : Godot.FoldableContainer.FoldableContainer) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Title_Bind, "FoldableContainer", "get_title", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Title_Bind, "FoldableContainer", "get_title", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Title;
 
@@ -122,7 +122,7 @@ package body Godot.FoldableContainer is
         Godot.Global_Scope.HorizontalAlignment'Enum_Rep (Alignment);
    begin
       Runtime.Call (Set_Title_Alignment_Bind, "FoldableContainer", "set_title_alignment", 2312603777,
-         Godot.Handle (Self), [Alignment_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Alignment_Argument'Address], System.Null_Address);
    end Set_Title_Alignment;
 
    Get_Title_Alignment_Bind : Runtime.Method_Cache;
@@ -132,7 +132,7 @@ package body Godot.FoldableContainer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Title_Alignment_Bind, "FoldableContainer", "get_title_alignment", 341400642,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Global_Scope.HorizontalAlignment'Enum_Val (Result);
    end Get_Title_Alignment;
 
@@ -140,8 +140,8 @@ package body Godot.FoldableContainer is
 
    procedure Set_Language (Self : Godot.FoldableContainer.FoldableContainer; Language : Godot.GString) is
    begin
-      Runtime.Call (Set_Language_Bind, "FoldableContainer", "set_language", 83702148, Godot.Handle (Self),
-         [Language.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Language_Bind, "FoldableContainer", "set_language", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Language.Value.Native'Address], System.Null_Address);
    end Set_Language;
 
    Get_Language_Bind : Runtime.Method_Cache;
@@ -149,8 +149,8 @@ package body Godot.FoldableContainer is
    function Get_Language (Self : Godot.FoldableContainer.FoldableContainer) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Language_Bind, "FoldableContainer", "get_language", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Language_Bind, "FoldableContainer", "get_language", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Language;
 
@@ -163,7 +163,7 @@ package body Godot.FoldableContainer is
         Godot.Control.TextDirection'Enum_Rep (Text_Direction);
    begin
       Runtime.Call (Set_Title_Text_Direction_Bind, "FoldableContainer", "set_title_text_direction", 119160795,
-         Godot.Handle (Self), [Text_Direction_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Text_Direction_Argument'Address], System.Null_Address);
    end Set_Title_Text_Direction;
 
    Get_Title_Text_Direction_Bind : Runtime.Method_Cache;
@@ -173,7 +173,7 @@ package body Godot.FoldableContainer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Title_Text_Direction_Bind, "FoldableContainer", "get_title_text_direction", 797257663,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Control.TextDirection'Enum_Val (Result);
    end Get_Title_Text_Direction;
 
@@ -186,7 +186,7 @@ package body Godot.FoldableContainer is
         Godot.TextServer.OverrunBehavior'Enum_Rep (Overrun_Behavior);
    begin
       Runtime.Call (Set_Title_Text_Overrun_Behavior_Bind, "FoldableContainer", "set_title_text_overrun_behavior",
-         1008890932, Godot.Handle (Self), [Overrun_Behavior_Argument'Address], System.Null_Address);
+         1008890932, Runtime.Not_Null (Godot.Handle (Self)), [Overrun_Behavior_Argument'Address], System.Null_Address);
    end Set_Title_Text_Overrun_Behavior;
 
    Get_Title_Text_Overrun_Behavior_Bind : Runtime.Method_Cache;
@@ -196,7 +196,7 @@ package body Godot.FoldableContainer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Title_Text_Overrun_Behavior_Bind, "FoldableContainer", "get_title_text_overrun_behavior",
-         3779142101, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         3779142101, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.OverrunBehavior'Enum_Val (Result);
    end Get_Title_Text_Overrun_Behavior;
 
@@ -209,7 +209,7 @@ package body Godot.FoldableContainer is
         Godot.FoldableContainer.TitlePosition'Enum_Rep (Title_Position);
    begin
       Runtime.Call (Set_Title_Position_Bind, "FoldableContainer", "set_title_position", 2276829442,
-         Godot.Handle (Self), [Title_Position_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Title_Position_Argument'Address], System.Null_Address);
    end Set_Title_Position;
 
    Get_Title_Position_Bind : Runtime.Method_Cache;
@@ -219,7 +219,7 @@ package body Godot.FoldableContainer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Title_Position_Bind, "FoldableContainer", "get_title_position", 3028840207,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.FoldableContainer.TitlePosition'Enum_Val (Result);
    end Get_Title_Position;
 
@@ -231,7 +231,7 @@ package body Godot.FoldableContainer is
       Control_Value_Argument : aliased constant System.Address := Godot.Handle (Control_Value);
    begin
       Runtime.Call (Add_Title_Bar_Control_Bind, "FoldableContainer", "add_title_bar_control", 1496901182,
-         Godot.Handle (Self), [Control_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Control_Value_Argument'Address], System.Null_Address);
    end Add_Title_Bar_Control;
 
    Get_Title_Bar_Control_Bind : Runtime.Method_Cache;
@@ -243,9 +243,8 @@ package body Godot.FoldableContainer is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Title_Bar_Control_Bind, "FoldableContainer", "get_title_bar_control", 1065994134,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
-      return Godot.Control.Control'Class (Runtime.Wrap (Result, Godot.Control.Control'Tag, Counted => False,
-         Owned => True));
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
+      return Godot.Control.Control'Class (Runtime.Wrap (Result, Godot.Control.Control'Tag, Owned => False));
    end Get_Title_Bar_Control;
 
    Get_Title_Bar_Control_Count_Bind : Runtime.Method_Cache;
@@ -254,7 +253,7 @@ package body Godot.FoldableContainer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Title_Bar_Control_Count_Bind, "FoldableContainer", "get_title_bar_control_count", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Title_Bar_Control_Count;
 
@@ -266,7 +265,7 @@ package body Godot.FoldableContainer is
       Control_Value_Argument : aliased constant System.Address := Godot.Handle (Control_Value);
    begin
       Runtime.Call (Remove_Title_Bar_Control_Bind, "FoldableContainer", "remove_title_bar_control", 1496901182,
-         Godot.Handle (Self), [Control_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Control_Value_Argument'Address], System.Null_Address);
    end Remove_Title_Bar_Control;
 
    package body Extension is
@@ -282,6 +281,15 @@ package body Godot.FoldableContainer is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -603,8 +611,167 @@ package body Godot.FoldableContainer is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -613,7 +780,8 @@ package body Godot.FoldableContainer is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("FoldableContainer", Godot.FoldableContainer.FoldableContainer'Tag, Make'Access);
+      Runtime.Register_Class ("FoldableContainer", Godot.FoldableContainer.FoldableContainer'Tag, Make'Access,
+        Counted => False);
    end Register;
 
 begin

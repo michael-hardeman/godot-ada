@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with Godot.Virtuals;
 with Interfaces;
@@ -29,7 +30,7 @@ package body Godot.AnimationNodeBlendSpace2D is
    function Create return AnimationNodeBlendSpace2D'Class is
    begin
       return AnimationNodeBlendSpace2D'Class (Runtime.Construct_Object ("AnimationNodeBlendSpace2D",
-        AnimationNodeBlendSpace2D'Tag, Counted => True));
+        AnimationNodeBlendSpace2D'Tag));
    end Create;
 
    Add_Blend_Point_Bind : Runtime.Method_Cache;
@@ -39,14 +40,14 @@ package body Godot.AnimationNodeBlendSpace2D is
       Node     : Godot.AnimationRootNode.AnimationRootNode'Class;
       Pos      : Godot.Vector2;
       At_Index : Integer := -1;
-      Name     : Godot.StringName := +"") is
+      Name     : Godot.StringName := "") is
       Node_Argument : aliased constant System.Address := Godot.Handle (Node);
       Pos_Argument : aliased constant Godot.Vector2 := Pos;
       At_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (At_Index);
    begin
       Runtime.Call (Add_Blend_Point_Bind, "AnimationNodeBlendSpace2D", "add_blend_point", 768750458,
-         Godot.Handle (Self), [Node_Argument'Address, Pos_Argument'Address, At_Index_Argument'Address,
-         Name.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Node_Argument'Address, Pos_Argument'Address,
+         At_Index_Argument'Address, Name.Value.Native'Address], System.Null_Address);
    end Add_Blend_Point;
 
    Set_Blend_Point_Position_Bind : Runtime.Method_Cache;
@@ -59,7 +60,7 @@ package body Godot.AnimationNodeBlendSpace2D is
       Pos_Argument : aliased constant Godot.Vector2 := Pos;
    begin
       Runtime.Call (Set_Blend_Point_Position_Bind, "AnimationNodeBlendSpace2D", "set_blend_point_position", 163021252,
-         Godot.Handle (Self), [Point_Argument'Address, Pos_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Point_Argument'Address, Pos_Argument'Address], System.Null_Address);
    end Set_Blend_Point_Position;
 
    Get_Blend_Point_Position_Bind : Runtime.Method_Cache;
@@ -71,7 +72,7 @@ package body Godot.AnimationNodeBlendSpace2D is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Blend_Point_Position_Bind, "AnimationNodeBlendSpace2D", "get_blend_point_position",
-         2299179447, Godot.Handle (Self), [Point_Argument'Address], Result'Address);
+         2299179447, Runtime.Not_Null (Godot.Handle (Self)), [Point_Argument'Address], Result'Address);
       return Result;
    end Get_Blend_Point_Position;
 
@@ -85,7 +86,7 @@ package body Godot.AnimationNodeBlendSpace2D is
       Node_Argument : aliased constant System.Address := Godot.Handle (Node);
    begin
       Runtime.Call (Set_Blend_Point_Node_Bind, "AnimationNodeBlendSpace2D", "set_blend_point_node", 4240341528,
-         Godot.Handle (Self), [Point_Argument'Address, Node_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Point_Argument'Address, Node_Argument'Address], System.Null_Address);
    end Set_Blend_Point_Node;
 
    Get_Blend_Point_Node_Bind : Runtime.Method_Cache;
@@ -97,9 +98,9 @@ package body Godot.AnimationNodeBlendSpace2D is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Blend_Point_Node_Bind, "AnimationNodeBlendSpace2D", "get_blend_point_node", 665599029,
-         Godot.Handle (Self), [Point_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Point_Argument'Address], Result'Address);
       return Godot.AnimationRootNode.AnimationRootNode'Class (Runtime.Wrap (Result,
-         Godot.AnimationRootNode.AnimationRootNode'Tag, Counted => True, Owned => True));
+         Godot.AnimationRootNode.AnimationRootNode'Tag, Owned => True));
    end Get_Blend_Point_Node;
 
    Set_Blend_Point_Name_Bind : Runtime.Method_Cache;
@@ -111,7 +112,8 @@ package body Godot.AnimationNodeBlendSpace2D is
       Point_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Point);
    begin
       Runtime.Call (Set_Blend_Point_Name_Bind, "AnimationNodeBlendSpace2D", "set_blend_point_name", 3780747571,
-         Godot.Handle (Self), [Point_Argument'Address, Name.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Point_Argument'Address, Name.Value.Native'Address],
+         System.Null_Address);
    end Set_Blend_Point_Name;
 
    Get_Blend_Point_Name_Bind : Runtime.Method_Cache;
@@ -123,7 +125,7 @@ package body Godot.AnimationNodeBlendSpace2D is
       Result : aliased Godot.StringName;
    begin
       Runtime.Call (Get_Blend_Point_Name_Bind, "AnimationNodeBlendSpace2D", "get_blend_point_name", 659327637,
-         Godot.Handle (Self), [Point_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Point_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Blend_Point_Name;
 
@@ -135,7 +137,7 @@ package body Godot.AnimationNodeBlendSpace2D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Find_Blend_Point_By_Name_Bind, "AnimationNodeBlendSpace2D", "find_blend_point_by_name",
-         2458036349, Godot.Handle (Self), [Name.Value.Native'Address], Result'Address);
+         2458036349, Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], Result'Address);
       return Integer (Result);
    end Find_Blend_Point_By_Name;
 
@@ -145,7 +147,7 @@ package body Godot.AnimationNodeBlendSpace2D is
       Point_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Point);
    begin
       Runtime.Call (Remove_Blend_Point_Bind, "AnimationNodeBlendSpace2D", "remove_blend_point", 1286410249,
-         Godot.Handle (Self), [Point_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Point_Argument'Address], System.Null_Address);
    end Remove_Blend_Point;
 
    Get_Blend_Point_Count_Bind : Runtime.Method_Cache;
@@ -154,7 +156,7 @@ package body Godot.AnimationNodeBlendSpace2D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Blend_Point_Count_Bind, "AnimationNodeBlendSpace2D", "get_blend_point_count", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Blend_Point_Count;
 
@@ -168,7 +170,8 @@ package body Godot.AnimationNodeBlendSpace2D is
       To_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Index);
    begin
       Runtime.Call (Reorder_Blend_Point_Bind, "AnimationNodeBlendSpace2D", "reorder_blend_point", 3937882851,
-         Godot.Handle (Self), [From_Index_Argument'Address, To_Index_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [From_Index_Argument'Address, To_Index_Argument'Address],
+         System.Null_Address);
    end Reorder_Blend_Point;
 
    Add_Triangle_Bind : Runtime.Method_Cache;
@@ -184,8 +187,9 @@ package body Godot.AnimationNodeBlendSpace2D is
       Z_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Z);
       At_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (At_Index);
    begin
-      Runtime.Call (Add_Triangle_Bind, "AnimationNodeBlendSpace2D", "add_triangle", 753017335, Godot.Handle (Self),
-         [X_Argument'Address, Y_Argument'Address, Z_Argument'Address, At_Index_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Triangle_Bind, "AnimationNodeBlendSpace2D", "add_triangle", 753017335,
+         Runtime.Not_Null (Godot.Handle (Self)), [X_Argument'Address, Y_Argument'Address, Z_Argument'Address,
+         At_Index_Argument'Address], System.Null_Address);
    end Add_Triangle;
 
    Get_Triangle_Point_Bind : Runtime.Method_Cache;
@@ -199,7 +203,7 @@ package body Godot.AnimationNodeBlendSpace2D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Triangle_Point_Bind, "AnimationNodeBlendSpace2D", "get_triangle_point", 50157827,
-         Godot.Handle (Self), [Triangle_Argument'Address, Point_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Triangle_Argument'Address, Point_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Triangle_Point;
 
@@ -209,7 +213,7 @@ package body Godot.AnimationNodeBlendSpace2D is
       Triangle_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Triangle);
    begin
       Runtime.Call (Remove_Triangle_Bind, "AnimationNodeBlendSpace2D", "remove_triangle", 1286410249,
-         Godot.Handle (Self), [Triangle_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Triangle_Argument'Address], System.Null_Address);
    end Remove_Triangle;
 
    Get_Triangle_Count_Bind : Runtime.Method_Cache;
@@ -218,7 +222,7 @@ package body Godot.AnimationNodeBlendSpace2D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Triangle_Count_Bind, "AnimationNodeBlendSpace2D", "get_triangle_count", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Triangle_Count;
 
@@ -229,8 +233,8 @@ package body Godot.AnimationNodeBlendSpace2D is
       Min_Space : Godot.Vector2) is
       Min_Space_Argument : aliased constant Godot.Vector2 := Min_Space;
    begin
-      Runtime.Call (Set_Min_Space_Bind, "AnimationNodeBlendSpace2D", "set_min_space", 743155724, Godot.Handle (Self),
-         [Min_Space_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Min_Space_Bind, "AnimationNodeBlendSpace2D", "set_min_space", 743155724,
+         Runtime.Not_Null (Godot.Handle (Self)), [Min_Space_Argument'Address], System.Null_Address);
    end Set_Min_Space;
 
    Get_Min_Space_Bind : Runtime.Method_Cache;
@@ -238,8 +242,8 @@ package body Godot.AnimationNodeBlendSpace2D is
    function Get_Min_Space (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Min_Space_Bind, "AnimationNodeBlendSpace2D", "get_min_space", 3341600327, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Min_Space_Bind, "AnimationNodeBlendSpace2D", "get_min_space", 3341600327,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Min_Space;
 
@@ -250,8 +254,8 @@ package body Godot.AnimationNodeBlendSpace2D is
       Max_Space : Godot.Vector2) is
       Max_Space_Argument : aliased constant Godot.Vector2 := Max_Space;
    begin
-      Runtime.Call (Set_Max_Space_Bind, "AnimationNodeBlendSpace2D", "set_max_space", 743155724, Godot.Handle (Self),
-         [Max_Space_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Max_Space_Bind, "AnimationNodeBlendSpace2D", "set_max_space", 743155724,
+         Runtime.Not_Null (Godot.Handle (Self)), [Max_Space_Argument'Address], System.Null_Address);
    end Set_Max_Space;
 
    Get_Max_Space_Bind : Runtime.Method_Cache;
@@ -259,8 +263,8 @@ package body Godot.AnimationNodeBlendSpace2D is
    function Get_Max_Space (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Max_Space_Bind, "AnimationNodeBlendSpace2D", "get_max_space", 3341600327, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Max_Space_Bind, "AnimationNodeBlendSpace2D", "get_max_space", 3341600327,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Max_Space;
 
@@ -269,8 +273,8 @@ package body Godot.AnimationNodeBlendSpace2D is
    procedure Set_Snap (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D; Snap : Godot.Vector2) is
       Snap_Argument : aliased constant Godot.Vector2 := Snap;
    begin
-      Runtime.Call (Set_Snap_Bind, "AnimationNodeBlendSpace2D", "set_snap", 743155724, Godot.Handle (Self),
-         [Snap_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Snap_Bind, "AnimationNodeBlendSpace2D", "set_snap", 743155724,
+         Runtime.Not_Null (Godot.Handle (Self)), [Snap_Argument'Address], System.Null_Address);
    end Set_Snap;
 
    Get_Snap_Bind : Runtime.Method_Cache;
@@ -278,8 +282,8 @@ package body Godot.AnimationNodeBlendSpace2D is
    function Get_Snap (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Snap_Bind, "AnimationNodeBlendSpace2D", "get_snap", 3341600327, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Snap_Bind, "AnimationNodeBlendSpace2D", "get_snap", 3341600327,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Snap;
 
@@ -287,8 +291,8 @@ package body Godot.AnimationNodeBlendSpace2D is
 
    procedure Set_X_Label (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D; Text : Godot.GString) is
    begin
-      Runtime.Call (Set_X_Label_Bind, "AnimationNodeBlendSpace2D", "set_x_label", 83702148, Godot.Handle (Self),
-         [Text.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_X_Label_Bind, "AnimationNodeBlendSpace2D", "set_x_label", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Text.Value.Native'Address], System.Null_Address);
    end Set_X_Label;
 
    Get_X_Label_Bind : Runtime.Method_Cache;
@@ -296,8 +300,8 @@ package body Godot.AnimationNodeBlendSpace2D is
    function Get_X_Label (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_X_Label_Bind, "AnimationNodeBlendSpace2D", "get_x_label", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_X_Label_Bind, "AnimationNodeBlendSpace2D", "get_x_label", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_X_Label;
 
@@ -305,8 +309,8 @@ package body Godot.AnimationNodeBlendSpace2D is
 
    procedure Set_Y_Label (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D; Text : Godot.GString) is
    begin
-      Runtime.Call (Set_Y_Label_Bind, "AnimationNodeBlendSpace2D", "set_y_label", 83702148, Godot.Handle (Self),
-         [Text.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Y_Label_Bind, "AnimationNodeBlendSpace2D", "set_y_label", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Text.Value.Native'Address], System.Null_Address);
    end Set_Y_Label;
 
    Get_Y_Label_Bind : Runtime.Method_Cache;
@@ -314,8 +318,8 @@ package body Godot.AnimationNodeBlendSpace2D is
    function Get_Y_Label (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Y_Label_Bind, "AnimationNodeBlendSpace2D", "get_y_label", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Y_Label_Bind, "AnimationNodeBlendSpace2D", "get_y_label", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Y_Label;
 
@@ -325,7 +329,7 @@ package body Godot.AnimationNodeBlendSpace2D is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Auto_Triangles_Bind, "AnimationNodeBlendSpace2D", "set_auto_triangles", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Auto_Triangles;
 
    Get_Auto_Triangles_Bind : Runtime.Method_Cache;
@@ -334,7 +338,7 @@ package body Godot.AnimationNodeBlendSpace2D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Auto_Triangles_Bind, "AnimationNodeBlendSpace2D", "get_auto_triangles", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Auto_Triangles;
 
@@ -346,8 +350,8 @@ package body Godot.AnimationNodeBlendSpace2D is
       Mode_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.AnimationNodeBlendSpace2D.BlendMode'Enum_Rep (Mode);
    begin
-      Runtime.Call (Set_Blend_Mode_Bind, "AnimationNodeBlendSpace2D", "set_blend_mode", 81193520, Godot.Handle (Self),
-         [Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Blend_Mode_Bind, "AnimationNodeBlendSpace2D", "set_blend_mode", 81193520,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Blend_Mode;
 
    Get_Blend_Mode_Bind : Runtime.Method_Cache;
@@ -358,7 +362,7 @@ package body Godot.AnimationNodeBlendSpace2D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Blend_Mode_Bind, "AnimationNodeBlendSpace2D", "get_blend_mode", 1398433632,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.AnimationNodeBlendSpace2D.BlendMode'Enum_Val (Result);
    end Get_Blend_Mode;
 
@@ -367,8 +371,8 @@ package body Godot.AnimationNodeBlendSpace2D is
    procedure Set_Use_Sync (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Use_Sync_Bind, "AnimationNodeBlendSpace2D", "set_use_sync", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Use_Sync_Bind, "AnimationNodeBlendSpace2D", "set_use_sync", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Use_Sync;
 
    Is_Using_Sync_Bind : Runtime.Method_Cache;
@@ -376,8 +380,8 @@ package body Godot.AnimationNodeBlendSpace2D is
    function Is_Using_Sync (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Using_Sync_Bind, "AnimationNodeBlendSpace2D", "is_using_sync", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Using_Sync_Bind, "AnimationNodeBlendSpace2D", "is_using_sync", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Using_Sync;
 
@@ -389,8 +393,8 @@ package body Godot.AnimationNodeBlendSpace2D is
       Sync_Mode_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.AnimationNodeBlendSpace2D.SyncMode'Enum_Rep (Sync_Mode);
    begin
-      Runtime.Call (Set_Sync_Mode_Bind, "AnimationNodeBlendSpace2D", "set_sync_mode", 2615784488, Godot.Handle (Self),
-         [Sync_Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Sync_Mode_Bind, "AnimationNodeBlendSpace2D", "set_sync_mode", 2615784488,
+         Runtime.Not_Null (Godot.Handle (Self)), [Sync_Mode_Argument'Address], System.Null_Address);
    end Set_Sync_Mode;
 
    Get_Sync_Mode_Bind : Runtime.Method_Cache;
@@ -400,8 +404,8 @@ package body Godot.AnimationNodeBlendSpace2D is
      return Godot.AnimationNodeBlendSpace2D.SyncMode is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Sync_Mode_Bind, "AnimationNodeBlendSpace2D", "get_sync_mode", 242032665, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Sync_Mode_Bind, "AnimationNodeBlendSpace2D", "get_sync_mode", 242032665,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.AnimationNodeBlendSpace2D.SyncMode'Enum_Val (Result);
    end Get_Sync_Mode;
 
@@ -413,7 +417,7 @@ package body Godot.AnimationNodeBlendSpace2D is
       Length_Argument : aliased constant Long_Float := Length;
    begin
       Runtime.Call (Set_Cyclic_Length_Bind, "AnimationNodeBlendSpace2D", "set_cyclic_length", 373806689,
-         Godot.Handle (Self), [Length_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Length_Argument'Address], System.Null_Address);
    end Set_Cyclic_Length;
 
    Get_Cyclic_Length_Bind : Runtime.Method_Cache;
@@ -422,7 +426,7 @@ package body Godot.AnimationNodeBlendSpace2D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Cyclic_Length_Bind, "AnimationNodeBlendSpace2D", "get_cyclic_length", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Cyclic_Length;
 
@@ -439,6 +443,15 @@ package body Godot.AnimationNodeBlendSpace2D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -580,8 +593,167 @@ package body Godot.AnimationNodeBlendSpace2D is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -591,7 +763,7 @@ package body Godot.AnimationNodeBlendSpace2D is
    procedure Register is
    begin
       Runtime.Register_Class ("AnimationNodeBlendSpace2D",
-        Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D'Tag, Make'Access);
+        Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

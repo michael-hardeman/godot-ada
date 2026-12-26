@@ -39,7 +39,7 @@ package body Godot.Virtuals.MultiplayerAPIExtension is
          return;
       end if;
       Callback (Self, Godot.MultiplayerPeer.MultiplayerPeer'Class (Runtime.Wrap (Multiplayer_Peer_Value,
-        Godot.MultiplayerPeer.MultiplayerPeer'Tag, Counted => True, Owned => False)));
+        Godot.MultiplayerPeer.MultiplayerPeer'Tag, Owned => False)));
    end Set_Multiplayer_Peer;
 
    procedure Get_Multiplayer_Peer (Instance, Arguments, Result : System.Address) is
@@ -97,9 +97,8 @@ package body Godot.Virtuals.MultiplayerAPIExtension is
       declare
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Godot.Global_Scope.Error := Callback (Self, Integer (Peer_Value),
-           Godot.Object.Object'Class (Runtime.Wrap (Object_Value_Value, Godot.Object.Object'Tag, Counted => False,
-           Owned => False)), Godot.StringName_At (Registry.Argument (Arguments, 3)),
-           Godot.GArray_At (Registry.Argument (Arguments, 4)));
+           Godot.Object.Object'Class (Runtime.Wrap (Object_Value_Value, Godot.Object.Object'Tag, Owned => False)),
+           Godot.StringName_At (Registry.Argument (Arguments, 3)), Godot.GArray_At (Registry.Argument (Arguments, 4)));
       begin
          Stored := Godot.Global_Scope.Error'Enum_Rep (Value);
       end;
@@ -131,8 +130,8 @@ package body Godot.Virtuals.MultiplayerAPIExtension is
       declare
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Godot.Global_Scope.Error := Callback (Self,
-           Godot.Object.Object'Class (Runtime.Wrap (Object_Value_Value, Godot.Object.Object'Tag, Counted => False,
-           Owned => False)), Godot.Variant_At (Registry.Argument (Arguments, 2)));
+           Godot.Object.Object'Class (Runtime.Wrap (Object_Value_Value, Godot.Object.Object'Tag, Owned => False)),
+           Godot.Variant_At (Registry.Argument (Arguments, 2)));
       begin
          Stored := Godot.Global_Scope.Error'Enum_Rep (Value);
       end;
@@ -149,8 +148,8 @@ package body Godot.Virtuals.MultiplayerAPIExtension is
       declare
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Godot.Global_Scope.Error := Callback (Self,
-           Godot.Object.Object'Class (Runtime.Wrap (Object_Value_Value, Godot.Object.Object'Tag, Counted => False,
-           Owned => False)), Godot.Variant_At (Registry.Argument (Arguments, 2)));
+           Godot.Object.Object'Class (Runtime.Wrap (Object_Value_Value, Godot.Object.Object'Tag, Owned => False)),
+           Godot.Variant_At (Registry.Argument (Arguments, 2)));
       begin
          Stored := Godot.Global_Scope.Error'Enum_Rep (Value);
       end;

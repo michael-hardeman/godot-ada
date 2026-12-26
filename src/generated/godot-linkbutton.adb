@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.TextServer;
@@ -32,14 +33,14 @@ package body Godot.LinkButton is
 
    function Create return LinkButton'Class is
    begin
-      return LinkButton'Class (Runtime.Construct_Object ("LinkButton", LinkButton'Tag, Counted => False));
+      return LinkButton'Class (Runtime.Construct_Object ("LinkButton", LinkButton'Tag));
    end Create;
 
    Set_Text_Bind : Runtime.Method_Cache;
 
    procedure Set_Text (Self : Godot.LinkButton.LinkButton; Text : Godot.GString) is
    begin
-      Runtime.Call (Set_Text_Bind, "LinkButton", "set_text", 83702148, Godot.Handle (Self),
+      Runtime.Call (Set_Text_Bind, "LinkButton", "set_text", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
          [Text.Value.Native'Address], System.Null_Address);
    end Set_Text;
 
@@ -48,8 +49,8 @@ package body Godot.LinkButton is
    function Get_Text (Self : Godot.LinkButton.LinkButton) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Text_Bind, "LinkButton", "get_text", 201670096, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Text_Bind, "LinkButton", "get_text", 201670096, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Text;
 
@@ -62,7 +63,7 @@ package body Godot.LinkButton is
         Godot.TextServer.OverrunBehavior'Enum_Rep (Overrun_Behavior);
    begin
       Runtime.Call (Set_Text_Overrun_Behavior_Bind, "LinkButton", "set_text_overrun_behavior", 1008890932,
-         Godot.Handle (Self), [Overrun_Behavior_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Overrun_Behavior_Argument'Address], System.Null_Address);
    end Set_Text_Overrun_Behavior;
 
    Get_Text_Overrun_Behavior_Bind : Runtime.Method_Cache;
@@ -71,7 +72,7 @@ package body Godot.LinkButton is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Text_Overrun_Behavior_Bind, "LinkButton", "get_text_overrun_behavior", 3779142101,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.OverrunBehavior'Enum_Val (Result);
    end Get_Text_Overrun_Behavior;
 
@@ -79,8 +80,8 @@ package body Godot.LinkButton is
 
    procedure Set_Ellipsis_Char (Self : Godot.LinkButton.LinkButton; Char : Godot.GString) is
    begin
-      Runtime.Call (Set_Ellipsis_Char_Bind, "LinkButton", "set_ellipsis_char", 83702148, Godot.Handle (Self),
-         [Char.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Ellipsis_Char_Bind, "LinkButton", "set_ellipsis_char", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Char.Value.Native'Address], System.Null_Address);
    end Set_Ellipsis_Char;
 
    Get_Ellipsis_Char_Bind : Runtime.Method_Cache;
@@ -88,8 +89,8 @@ package body Godot.LinkButton is
    function Get_Ellipsis_Char (Self : Godot.LinkButton.LinkButton) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Ellipsis_Char_Bind, "LinkButton", "get_ellipsis_char", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Ellipsis_Char_Bind, "LinkButton", "get_ellipsis_char", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Ellipsis_Char;
 
@@ -98,8 +99,8 @@ package body Godot.LinkButton is
    procedure Set_Text_Direction (Self : Godot.LinkButton.LinkButton; Direction : Godot.Control.TextDirection) is
       Direction_Argument : aliased constant Interfaces.Integer_64 := Godot.Control.TextDirection'Enum_Rep (Direction);
    begin
-      Runtime.Call (Set_Text_Direction_Bind, "LinkButton", "set_text_direction", 119160795, Godot.Handle (Self),
-         [Direction_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Text_Direction_Bind, "LinkButton", "set_text_direction", 119160795,
+         Runtime.Not_Null (Godot.Handle (Self)), [Direction_Argument'Address], System.Null_Address);
    end Set_Text_Direction;
 
    Get_Text_Direction_Bind : Runtime.Method_Cache;
@@ -107,8 +108,8 @@ package body Godot.LinkButton is
    function Get_Text_Direction (Self : Godot.LinkButton.LinkButton) return Godot.Control.TextDirection is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Text_Direction_Bind, "LinkButton", "get_text_direction", 797257663, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Text_Direction_Bind, "LinkButton", "get_text_direction", 797257663,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Control.TextDirection'Enum_Val (Result);
    end Get_Text_Direction;
 
@@ -116,7 +117,7 @@ package body Godot.LinkButton is
 
    procedure Set_Language (Self : Godot.LinkButton.LinkButton; Language : Godot.GString) is
    begin
-      Runtime.Call (Set_Language_Bind, "LinkButton", "set_language", 83702148, Godot.Handle (Self),
+      Runtime.Call (Set_Language_Bind, "LinkButton", "set_language", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
          [Language.Value.Native'Address], System.Null_Address);
    end Set_Language;
 
@@ -125,8 +126,8 @@ package body Godot.LinkButton is
    function Get_Language (Self : Godot.LinkButton.LinkButton) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Language_Bind, "LinkButton", "get_language", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Language_Bind, "LinkButton", "get_language", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Language;
 
@@ -134,8 +135,8 @@ package body Godot.LinkButton is
 
    procedure Set_Uri (Self : Godot.LinkButton.LinkButton; Uri : Godot.GString) is
    begin
-      Runtime.Call (Set_Uri_Bind, "LinkButton", "set_uri", 83702148, Godot.Handle (Self), [Uri.Value.Native'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Uri_Bind, "LinkButton", "set_uri", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
+         [Uri.Value.Native'Address], System.Null_Address);
    end Set_Uri;
 
    Get_Uri_Bind : Runtime.Method_Cache;
@@ -143,8 +144,8 @@ package body Godot.LinkButton is
    function Get_Uri (Self : Godot.LinkButton.LinkButton) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Uri_Bind, "LinkButton", "get_uri", 201670096, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Uri_Bind, "LinkButton", "get_uri", 201670096, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Uri;
 
@@ -154,8 +155,8 @@ package body Godot.LinkButton is
       Underline_Mode_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.LinkButton.UnderlineMode'Enum_Rep (Underline_Mode);
    begin
-      Runtime.Call (Set_Underline_Mode_Bind, "LinkButton", "set_underline_mode", 4032947085, Godot.Handle (Self),
-         [Underline_Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Underline_Mode_Bind, "LinkButton", "set_underline_mode", 4032947085,
+         Runtime.Not_Null (Godot.Handle (Self)), [Underline_Mode_Argument'Address], System.Null_Address);
    end Set_Underline_Mode;
 
    Get_Underline_Mode_Bind : Runtime.Method_Cache;
@@ -163,8 +164,8 @@ package body Godot.LinkButton is
    function Get_Underline_Mode (Self : Godot.LinkButton.LinkButton) return Godot.LinkButton.UnderlineMode is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Underline_Mode_Bind, "LinkButton", "get_underline_mode", 568343738, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Underline_Mode_Bind, "LinkButton", "get_underline_mode", 568343738,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.LinkButton.UnderlineMode'Enum_Val (Result);
    end Get_Underline_Mode;
 
@@ -177,7 +178,7 @@ package body Godot.LinkButton is
         Godot.TextServer.StructuredTextParser'Enum_Rep (Parser);
    begin
       Runtime.Call (Set_Structured_Text_Bidi_Override_Bind, "LinkButton", "set_structured_text_bidi_override",
-         55961453, Godot.Handle (Self), [Parser_Argument'Address], System.Null_Address);
+         55961453, Runtime.Not_Null (Godot.Handle (Self)), [Parser_Argument'Address], System.Null_Address);
    end Set_Structured_Text_Bidi_Override;
 
    Get_Structured_Text_Bidi_Override_Bind : Runtime.Method_Cache;
@@ -187,7 +188,7 @@ package body Godot.LinkButton is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Structured_Text_Bidi_Override_Bind, "LinkButton", "get_structured_text_bidi_override",
-         3385126229, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         3385126229, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.StructuredTextParser'Enum_Val (Result);
    end Get_Structured_Text_Bidi_Override;
 
@@ -196,8 +197,8 @@ package body Godot.LinkButton is
    procedure Set_Structured_Text_Bidi_Override_Options (Self : Godot.LinkButton.LinkButton; Args : Godot.GArray) is
    begin
       Runtime.Call (Set_Structured_Text_Bidi_Override_Options_Bind, "LinkButton",
-         "set_structured_text_bidi_override_options", 381264803, Godot.Handle (Self), [Args.Value.Native'Address],
-         System.Null_Address);
+         "set_structured_text_bidi_override_options", 381264803, Runtime.Not_Null (Godot.Handle (Self)),
+         [Args.Value.Native'Address], System.Null_Address);
    end Set_Structured_Text_Bidi_Override_Options;
 
    Get_Structured_Text_Bidi_Override_Options_Bind : Runtime.Method_Cache;
@@ -206,8 +207,8 @@ package body Godot.LinkButton is
       Result : aliased Godot.GArray;
    begin
       Runtime.Call (Get_Structured_Text_Bidi_Override_Options_Bind, "LinkButton",
-         "get_structured_text_bidi_override_options", 3995934104, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+         "get_structured_text_bidi_override_options", 3995934104, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Structured_Text_Bidi_Override_Options;
 
@@ -224,6 +225,15 @@ package body Godot.LinkButton is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -542,8 +552,167 @@ package body Godot.LinkButton is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -552,7 +721,7 @@ package body Godot.LinkButton is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("LinkButton", Godot.LinkButton.LinkButton'Tag, Make'Access);
+      Runtime.Register_Class ("LinkButton", Godot.LinkButton.LinkButton'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

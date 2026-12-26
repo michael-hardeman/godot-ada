@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Texture2D;
@@ -29,7 +30,7 @@ package body Godot.Decal is
 
    function Create return Decal'Class is
    begin
-      return Decal'Class (Runtime.Construct_Object ("Decal", Decal'Tag, Counted => False));
+      return Decal'Class (Runtime.Construct_Object ("Decal", Decal'Tag));
    end Create;
 
    Set_Size_Bind : Runtime.Method_Cache;
@@ -37,8 +38,8 @@ package body Godot.Decal is
    procedure Set_Size (Self : Godot.Decal.Decal; Size : Godot.Vector3) is
       Size_Argument : aliased constant Godot.Vector3 := Size;
    begin
-      Runtime.Call (Set_Size_Bind, "Decal", "set_size", 3460891852, Godot.Handle (Self), [Size_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Size_Bind, "Decal", "set_size", 3460891852, Runtime.Not_Null (Godot.Handle (Self)),
+         [Size_Argument'Address], System.Null_Address);
    end Set_Size;
 
    Get_Size_Bind : Runtime.Method_Cache;
@@ -46,8 +47,8 @@ package body Godot.Decal is
    function Get_Size (Self : Godot.Decal.Decal) return Godot.Vector3 is
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Size_Bind, "Decal", "get_size", 3360562783, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Size_Bind, "Decal", "get_size", 3360562783, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Size;
 
@@ -60,7 +61,7 @@ package body Godot.Decal is
       Type_Value_Argument : aliased constant Interfaces.Integer_64 := Godot.Decal.DecalTexture'Enum_Rep (Type_Value);
       Texture_Argument : aliased constant System.Address := Godot.Handle (Texture);
    begin
-      Runtime.Call (Set_Texture_Bind, "Decal", "set_texture", 2086764391, Godot.Handle (Self),
+      Runtime.Call (Set_Texture_Bind, "Decal", "set_texture", 2086764391, Runtime.Not_Null (Godot.Handle (Self)),
          [Type_Value_Argument'Address, Texture_Argument'Address], System.Null_Address);
    end Set_Texture;
 
@@ -72,10 +73,9 @@ package body Godot.Decal is
       Type_Value_Argument : aliased constant Interfaces.Integer_64 := Godot.Decal.DecalTexture'Enum_Rep (Type_Value);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Texture_Bind, "Decal", "get_texture", 3244119503, Godot.Handle (Self),
+      Runtime.Call (Get_Texture_Bind, "Decal", "get_texture", 3244119503, Runtime.Not_Null (Godot.Handle (Self)),
          [Type_Value_Argument'Address], Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Texture;
 
    Set_Emission_Energy_Bind : Runtime.Method_Cache;
@@ -83,8 +83,8 @@ package body Godot.Decal is
    procedure Set_Emission_Energy (Self : Godot.Decal.Decal; Energy : Float) is
       Energy_Argument : aliased constant Long_Float := Long_Float (Energy);
    begin
-      Runtime.Call (Set_Emission_Energy_Bind, "Decal", "set_emission_energy", 373806689, Godot.Handle (Self),
-         [Energy_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Emission_Energy_Bind, "Decal", "set_emission_energy", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Energy_Argument'Address], System.Null_Address);
    end Set_Emission_Energy;
 
    Get_Emission_Energy_Bind : Runtime.Method_Cache;
@@ -92,8 +92,8 @@ package body Godot.Decal is
    function Get_Emission_Energy (Self : Godot.Decal.Decal) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Emission_Energy_Bind, "Decal", "get_emission_energy", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Emission_Energy_Bind, "Decal", "get_emission_energy", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Emission_Energy;
 
@@ -102,7 +102,7 @@ package body Godot.Decal is
    procedure Set_Albedo_Mix (Self : Godot.Decal.Decal; Energy : Float) is
       Energy_Argument : aliased constant Long_Float := Long_Float (Energy);
    begin
-      Runtime.Call (Set_Albedo_Mix_Bind, "Decal", "set_albedo_mix", 373806689, Godot.Handle (Self),
+      Runtime.Call (Set_Albedo_Mix_Bind, "Decal", "set_albedo_mix", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
          [Energy_Argument'Address], System.Null_Address);
    end Set_Albedo_Mix;
 
@@ -111,8 +111,8 @@ package body Godot.Decal is
    function Get_Albedo_Mix (Self : Godot.Decal.Decal) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Albedo_Mix_Bind, "Decal", "get_albedo_mix", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Albedo_Mix_Bind, "Decal", "get_albedo_mix", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Albedo_Mix;
 
@@ -121,7 +121,7 @@ package body Godot.Decal is
    procedure Set_Modulate (Self : Godot.Decal.Decal; Color_Value : Godot.Color) is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
-      Runtime.Call (Set_Modulate_Bind, "Decal", "set_modulate", 2920490490, Godot.Handle (Self),
+      Runtime.Call (Set_Modulate_Bind, "Decal", "set_modulate", 2920490490, Runtime.Not_Null (Godot.Handle (Self)),
          [Color_Value_Argument'Address], System.Null_Address);
    end Set_Modulate;
 
@@ -130,8 +130,8 @@ package body Godot.Decal is
    function Get_Modulate (Self : Godot.Decal.Decal) return Godot.Color is
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Modulate_Bind, "Decal", "get_modulate", 3444240500, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Modulate_Bind, "Decal", "get_modulate", 3444240500, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Modulate;
 
@@ -140,7 +140,7 @@ package body Godot.Decal is
    procedure Set_Upper_Fade (Self : Godot.Decal.Decal; Fade : Float) is
       Fade_Argument : aliased constant Long_Float := Long_Float (Fade);
    begin
-      Runtime.Call (Set_Upper_Fade_Bind, "Decal", "set_upper_fade", 373806689, Godot.Handle (Self),
+      Runtime.Call (Set_Upper_Fade_Bind, "Decal", "set_upper_fade", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
          [Fade_Argument'Address], System.Null_Address);
    end Set_Upper_Fade;
 
@@ -149,8 +149,8 @@ package body Godot.Decal is
    function Get_Upper_Fade (Self : Godot.Decal.Decal) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Upper_Fade_Bind, "Decal", "get_upper_fade", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Upper_Fade_Bind, "Decal", "get_upper_fade", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Upper_Fade;
 
@@ -159,7 +159,7 @@ package body Godot.Decal is
    procedure Set_Lower_Fade (Self : Godot.Decal.Decal; Fade : Float) is
       Fade_Argument : aliased constant Long_Float := Long_Float (Fade);
    begin
-      Runtime.Call (Set_Lower_Fade_Bind, "Decal", "set_lower_fade", 373806689, Godot.Handle (Self),
+      Runtime.Call (Set_Lower_Fade_Bind, "Decal", "set_lower_fade", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
          [Fade_Argument'Address], System.Null_Address);
    end Set_Lower_Fade;
 
@@ -168,8 +168,8 @@ package body Godot.Decal is
    function Get_Lower_Fade (Self : Godot.Decal.Decal) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Lower_Fade_Bind, "Decal", "get_lower_fade", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Lower_Fade_Bind, "Decal", "get_lower_fade", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Lower_Fade;
 
@@ -178,8 +178,8 @@ package body Godot.Decal is
    procedure Set_Normal_Fade (Self : Godot.Decal.Decal; Fade : Float) is
       Fade_Argument : aliased constant Long_Float := Long_Float (Fade);
    begin
-      Runtime.Call (Set_Normal_Fade_Bind, "Decal", "set_normal_fade", 373806689, Godot.Handle (Self),
-         [Fade_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Normal_Fade_Bind, "Decal", "set_normal_fade", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Fade_Argument'Address], System.Null_Address);
    end Set_Normal_Fade;
 
    Get_Normal_Fade_Bind : Runtime.Method_Cache;
@@ -187,8 +187,8 @@ package body Godot.Decal is
    function Get_Normal_Fade (Self : Godot.Decal.Decal) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Normal_Fade_Bind, "Decal", "get_normal_fade", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Normal_Fade_Bind, "Decal", "get_normal_fade", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Normal_Fade;
 
@@ -198,7 +198,7 @@ package body Godot.Decal is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Enable_Distance_Fade_Bind, "Decal", "set_enable_distance_fade", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Enable_Distance_Fade;
 
    Is_Distance_Fade_Enabled_Bind : Runtime.Method_Cache;
@@ -206,8 +206,8 @@ package body Godot.Decal is
    function Is_Distance_Fade_Enabled (Self : Godot.Decal.Decal) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Distance_Fade_Enabled_Bind, "Decal", "is_distance_fade_enabled", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Distance_Fade_Enabled_Bind, "Decal", "is_distance_fade_enabled", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Distance_Fade_Enabled;
 
@@ -216,8 +216,8 @@ package body Godot.Decal is
    procedure Set_Distance_Fade_Begin (Self : Godot.Decal.Decal; Distance : Float) is
       Distance_Argument : aliased constant Long_Float := Long_Float (Distance);
    begin
-      Runtime.Call (Set_Distance_Fade_Begin_Bind, "Decal", "set_distance_fade_begin", 373806689, Godot.Handle (Self),
-         [Distance_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Distance_Fade_Begin_Bind, "Decal", "set_distance_fade_begin", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Distance_Argument'Address], System.Null_Address);
    end Set_Distance_Fade_Begin;
 
    Get_Distance_Fade_Begin_Bind : Runtime.Method_Cache;
@@ -225,8 +225,8 @@ package body Godot.Decal is
    function Get_Distance_Fade_Begin (Self : Godot.Decal.Decal) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Distance_Fade_Begin_Bind, "Decal", "get_distance_fade_begin", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Distance_Fade_Begin_Bind, "Decal", "get_distance_fade_begin", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Distance_Fade_Begin;
 
@@ -236,7 +236,7 @@ package body Godot.Decal is
       Distance_Argument : aliased constant Long_Float := Long_Float (Distance);
    begin
       Runtime.Call (Set_Distance_Fade_Length_Bind, "Decal", "set_distance_fade_length", 373806689,
-         Godot.Handle (Self), [Distance_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Distance_Argument'Address], System.Null_Address);
    end Set_Distance_Fade_Length;
 
    Get_Distance_Fade_Length_Bind : Runtime.Method_Cache;
@@ -245,7 +245,7 @@ package body Godot.Decal is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Distance_Fade_Length_Bind, "Decal", "get_distance_fade_length", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Distance_Fade_Length;
 
@@ -254,7 +254,7 @@ package body Godot.Decal is
    procedure Set_Cull_Mask (Self : Godot.Decal.Decal; Mask : Interfaces.Unsigned_32) is
       Mask_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Mask);
    begin
-      Runtime.Call (Set_Cull_Mask_Bind, "Decal", "set_cull_mask", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Set_Cull_Mask_Bind, "Decal", "set_cull_mask", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Mask_Argument'Address], System.Null_Address);
    end Set_Cull_Mask;
 
@@ -263,7 +263,7 @@ package body Godot.Decal is
    function Get_Cull_Mask (Self : Godot.Decal.Decal) return Interfaces.Unsigned_32 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Cull_Mask_Bind, "Decal", "get_cull_mask", 3905245786, Godot.Handle (Self),
+      Runtime.Call (Get_Cull_Mask_Bind, "Decal", "get_cull_mask", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Cull_Mask;
@@ -281,6 +281,15 @@ package body Godot.Decal is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -426,8 +435,167 @@ package body Godot.Decal is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -436,7 +604,7 @@ package body Godot.Decal is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("Decal", Godot.Decal.Decal'Tag, Make'Access);
+      Runtime.Register_Class ("Decal", Godot.Decal.Decal'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

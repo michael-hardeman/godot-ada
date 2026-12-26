@@ -43,7 +43,7 @@ package body Godot.Virtuals.EditorResourcePreviewGenerator is
          Stored : System.Address with Import, Address => Result;
          Value  : constant Godot.Texture2D.Texture2D'Class := Callback (Self,
            Godot.Resource.Resource'Class (Runtime.Wrap (Resource_Value_Value, Godot.Resource.Resource'Tag,
-           Counted => True, Owned => False)), Size_Value, Godot.Dictionary_At (Registry.Argument (Arguments, 3)));
+           Owned => False)), Size_Value, Godot.Dictionary_At (Registry.Argument (Arguments, 3)));
       begin
          Stored := Godot.Handle (Value);
          if Stored /= System.Null_Address then

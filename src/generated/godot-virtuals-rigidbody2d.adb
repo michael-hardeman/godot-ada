@@ -21,7 +21,7 @@ package body Godot.Virtuals.RigidBody2D is
          return;
       end if;
       Callback (Self, Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D'Class (Runtime.Wrap (State_Value,
-        Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D'Tag, Counted => False, Owned => False)));
+        Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D'Tag, Owned => False)));
    end Integrate_Forces;
 
 end Godot.Virtuals.RigidBody2D;

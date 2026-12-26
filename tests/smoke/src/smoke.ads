@@ -14,4 +14,7 @@ private
    --  Print the result, SMOKE PASS or how many checks failed, and return the process exit code.
    function Finish return Integer;
 
+   --  Checks that need the scene tree running (Controls need the theme system): called from AdaMover's Ready.
+   procedure Defaults;
+
 end Smoke;

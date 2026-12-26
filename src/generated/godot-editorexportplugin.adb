@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.EditorExportPlatform;
 with Godot.EditorExportPreset;
 with Godot.Node;
@@ -30,8 +31,7 @@ package body Godot.EditorExportPlugin is
 
    function Create return EditorExportPlugin'Class is
    begin
-      return EditorExportPlugin'Class (Runtime.Construct_Object ("EditorExportPlugin", EditorExportPlugin'Tag,
-        Counted => True));
+      return EditorExportPlugin'Class (Runtime.Construct_Object ("EditorExportPlugin", EditorExportPlugin'Tag));
    end Create;
 
    Add_Shared_Object_Bind : Runtime.Method_Cache;
@@ -43,8 +43,8 @@ package body Godot.EditorExportPlugin is
       Target : Godot.GString) is
    begin
       Runtime.Call (Add_Shared_Object_Bind, "EditorExportPlugin", "add_shared_object", 3098291045,
-         Godot.Handle (Self), [Path.Value.Native'Address, Tags.Value.Native'Address, Target.Value.Native'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Path.Value.Native'Address, Tags.Value.Native'Address,
+         Target.Value.Native'Address], System.Null_Address);
    end Add_Shared_Object;
 
    Add_File_Bind : Runtime.Method_Cache;
@@ -56,8 +56,9 @@ package body Godot.EditorExportPlugin is
       Remap : Boolean) is
       Remap_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Remap);
    begin
-      Runtime.Call (Add_File_Bind, "EditorExportPlugin", "add_file", 527928637, Godot.Handle (Self),
-         [Path.Value.Native'Address, File.Value.Native'Address, Remap_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_File_Bind, "EditorExportPlugin", "add_file", 527928637,
+         Runtime.Not_Null (Godot.Handle (Self)), [Path.Value.Native'Address, File.Value.Native'Address,
+         Remap_Argument'Address], System.Null_Address);
    end Add_File;
 
    Add_Apple_Embedded_Platform_Project_Static_Lib_Bind : Runtime.Method_Cache;
@@ -67,8 +68,8 @@ package body Godot.EditorExportPlugin is
       Path : Godot.GString) is
    begin
       Runtime.Call (Add_Apple_Embedded_Platform_Project_Static_Lib_Bind, "EditorExportPlugin",
-         "add_apple_embedded_platform_project_static_lib", 83702148, Godot.Handle (Self), [Path.Value.Native'Address],
-         System.Null_Address);
+         "add_apple_embedded_platform_project_static_lib", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
+         [Path.Value.Native'Address], System.Null_Address);
    end Add_Apple_Embedded_Platform_Project_Static_Lib;
 
    Add_Apple_Embedded_Platform_Framework_Bind : Runtime.Method_Cache;
@@ -78,8 +79,8 @@ package body Godot.EditorExportPlugin is
       Path : Godot.GString) is
    begin
       Runtime.Call (Add_Apple_Embedded_Platform_Framework_Bind, "EditorExportPlugin",
-         "add_apple_embedded_platform_framework", 83702148, Godot.Handle (Self), [Path.Value.Native'Address],
-         System.Null_Address);
+         "add_apple_embedded_platform_framework", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
+         [Path.Value.Native'Address], System.Null_Address);
    end Add_Apple_Embedded_Platform_Framework;
 
    Add_Apple_Embedded_Platform_Embedded_Framework_Bind : Runtime.Method_Cache;
@@ -89,8 +90,8 @@ package body Godot.EditorExportPlugin is
       Path : Godot.GString) is
    begin
       Runtime.Call (Add_Apple_Embedded_Platform_Embedded_Framework_Bind, "EditorExportPlugin",
-         "add_apple_embedded_platform_embedded_framework", 83702148, Godot.Handle (Self), [Path.Value.Native'Address],
-         System.Null_Address);
+         "add_apple_embedded_platform_embedded_framework", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
+         [Path.Value.Native'Address], System.Null_Address);
    end Add_Apple_Embedded_Platform_Embedded_Framework;
 
    Add_Apple_Embedded_Platform_Plist_Content_Bind : Runtime.Method_Cache;
@@ -100,7 +101,7 @@ package body Godot.EditorExportPlugin is
       Plist_Content : Godot.GString) is
    begin
       Runtime.Call (Add_Apple_Embedded_Platform_Plist_Content_Bind, "EditorExportPlugin",
-         "add_apple_embedded_platform_plist_content", 83702148, Godot.Handle (Self),
+         "add_apple_embedded_platform_plist_content", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
          [Plist_Content.Value.Native'Address], System.Null_Address);
    end Add_Apple_Embedded_Platform_Plist_Content;
 
@@ -111,8 +112,8 @@ package body Godot.EditorExportPlugin is
       Flags : Godot.GString) is
    begin
       Runtime.Call (Add_Apple_Embedded_Platform_Linker_Flags_Bind, "EditorExportPlugin",
-         "add_apple_embedded_platform_linker_flags", 83702148, Godot.Handle (Self), [Flags.Value.Native'Address],
-         System.Null_Address);
+         "add_apple_embedded_platform_linker_flags", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
+         [Flags.Value.Native'Address], System.Null_Address);
    end Add_Apple_Embedded_Platform_Linker_Flags;
 
    Add_Apple_Embedded_Platform_Bundle_File_Bind : Runtime.Method_Cache;
@@ -122,8 +123,8 @@ package body Godot.EditorExportPlugin is
       Path : Godot.GString) is
    begin
       Runtime.Call (Add_Apple_Embedded_Platform_Bundle_File_Bind, "EditorExportPlugin",
-         "add_apple_embedded_platform_bundle_file", 83702148, Godot.Handle (Self), [Path.Value.Native'Address],
-         System.Null_Address);
+         "add_apple_embedded_platform_bundle_file", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
+         [Path.Value.Native'Address], System.Null_Address);
    end Add_Apple_Embedded_Platform_Bundle_File;
 
    Add_Apple_Embedded_Platform_Cpp_Code_Bind : Runtime.Method_Cache;
@@ -133,8 +134,8 @@ package body Godot.EditorExportPlugin is
       Code : Godot.GString) is
    begin
       Runtime.Call (Add_Apple_Embedded_Platform_Cpp_Code_Bind, "EditorExportPlugin",
-         "add_apple_embedded_platform_cpp_code", 83702148, Godot.Handle (Self), [Code.Value.Native'Address],
-         System.Null_Address);
+         "add_apple_embedded_platform_cpp_code", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
+         [Code.Value.Native'Address], System.Null_Address);
    end Add_Apple_Embedded_Platform_Cpp_Code;
 
    Add_Apple_Embedded_Platform_Spm_Package_Bind : Runtime.Method_Cache;
@@ -146,8 +147,8 @@ package body Godot.EditorExportPlugin is
       Products : Godot.PackedStringArray) is
    begin
       Runtime.Call (Add_Apple_Embedded_Platform_Spm_Package_Bind, "EditorExportPlugin",
-         "add_apple_embedded_platform_spm_package", 3533781844, Godot.Handle (Self), [Url.Value.Native'Address,
-         Version.Value.Native'Address, Products.Value.Native'Address], System.Null_Address);
+         "add_apple_embedded_platform_spm_package", 3533781844, Runtime.Not_Null (Godot.Handle (Self)),
+         [Url.Value.Native'Address, Version.Value.Native'Address, Products.Value.Native'Address], System.Null_Address);
    end Add_Apple_Embedded_Platform_Spm_Package;
 
    Add_Ios_Project_Static_Lib_Bind : Runtime.Method_Cache;
@@ -155,15 +156,15 @@ package body Godot.EditorExportPlugin is
    procedure Add_Ios_Project_Static_Lib (Self : Godot.EditorExportPlugin.EditorExportPlugin; Path : Godot.GString) is
    begin
       Runtime.Call (Add_Ios_Project_Static_Lib_Bind, "EditorExportPlugin", "add_ios_project_static_lib", 83702148,
-         Godot.Handle (Self), [Path.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Path.Value.Native'Address], System.Null_Address);
    end Add_Ios_Project_Static_Lib;
 
    Add_Ios_Framework_Bind : Runtime.Method_Cache;
 
    procedure Add_Ios_Framework (Self : Godot.EditorExportPlugin.EditorExportPlugin; Path : Godot.GString) is
    begin
-      Runtime.Call (Add_Ios_Framework_Bind, "EditorExportPlugin", "add_ios_framework", 83702148, Godot.Handle (Self),
-         [Path.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Add_Ios_Framework_Bind, "EditorExportPlugin", "add_ios_framework", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Path.Value.Native'Address], System.Null_Address);
    end Add_Ios_Framework;
 
    Add_Ios_Embedded_Framework_Bind : Runtime.Method_Cache;
@@ -171,7 +172,7 @@ package body Godot.EditorExportPlugin is
    procedure Add_Ios_Embedded_Framework (Self : Godot.EditorExportPlugin.EditorExportPlugin; Path : Godot.GString) is
    begin
       Runtime.Call (Add_Ios_Embedded_Framework_Bind, "EditorExportPlugin", "add_ios_embedded_framework", 83702148,
-         Godot.Handle (Self), [Path.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Path.Value.Native'Address], System.Null_Address);
    end Add_Ios_Embedded_Framework;
 
    Add_Ios_Plist_Content_Bind : Runtime.Method_Cache;
@@ -181,7 +182,7 @@ package body Godot.EditorExportPlugin is
       Plist_Content : Godot.GString) is
    begin
       Runtime.Call (Add_Ios_Plist_Content_Bind, "EditorExportPlugin", "add_ios_plist_content", 83702148,
-         Godot.Handle (Self), [Plist_Content.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Plist_Content.Value.Native'Address], System.Null_Address);
    end Add_Ios_Plist_Content;
 
    Add_Ios_Linker_Flags_Bind : Runtime.Method_Cache;
@@ -189,7 +190,7 @@ package body Godot.EditorExportPlugin is
    procedure Add_Ios_Linker_Flags (Self : Godot.EditorExportPlugin.EditorExportPlugin; Flags : Godot.GString) is
    begin
       Runtime.Call (Add_Ios_Linker_Flags_Bind, "EditorExportPlugin", "add_ios_linker_flags", 83702148,
-         Godot.Handle (Self), [Flags.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Flags.Value.Native'Address], System.Null_Address);
    end Add_Ios_Linker_Flags;
 
    Add_Ios_Bundle_File_Bind : Runtime.Method_Cache;
@@ -197,15 +198,15 @@ package body Godot.EditorExportPlugin is
    procedure Add_Ios_Bundle_File (Self : Godot.EditorExportPlugin.EditorExportPlugin; Path : Godot.GString) is
    begin
       Runtime.Call (Add_Ios_Bundle_File_Bind, "EditorExportPlugin", "add_ios_bundle_file", 83702148,
-         Godot.Handle (Self), [Path.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Path.Value.Native'Address], System.Null_Address);
    end Add_Ios_Bundle_File;
 
    Add_Ios_Cpp_Code_Bind : Runtime.Method_Cache;
 
    procedure Add_Ios_Cpp_Code (Self : Godot.EditorExportPlugin.EditorExportPlugin; Code : Godot.GString) is
    begin
-      Runtime.Call (Add_Ios_Cpp_Code_Bind, "EditorExportPlugin", "add_ios_cpp_code", 83702148, Godot.Handle (Self),
-         [Code.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Add_Ios_Cpp_Code_Bind, "EditorExportPlugin", "add_ios_cpp_code", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Code.Value.Native'Address], System.Null_Address);
    end Add_Ios_Cpp_Code;
 
    Add_Macos_Plugin_File_Bind : Runtime.Method_Cache;
@@ -213,15 +214,15 @@ package body Godot.EditorExportPlugin is
    procedure Add_Macos_Plugin_File (Self : Godot.EditorExportPlugin.EditorExportPlugin; Path : Godot.GString) is
    begin
       Runtime.Call (Add_Macos_Plugin_File_Bind, "EditorExportPlugin", "add_macos_plugin_file", 83702148,
-         Godot.Handle (Self), [Path.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Path.Value.Native'Address], System.Null_Address);
    end Add_Macos_Plugin_File;
 
    Skip_Bind : Runtime.Method_Cache;
 
    procedure Skip (Self : Godot.EditorExportPlugin.EditorExportPlugin) is
    begin
-      Runtime.Call (Skip_Bind, "EditorExportPlugin", "skip", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Skip_Bind, "EditorExportPlugin", "skip", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Skip;
 
    Get_Option_Bind : Runtime.Method_Cache;
@@ -231,8 +232,8 @@ package body Godot.EditorExportPlugin is
       Name : Godot.StringName) return Godot.Variant is
       Result : aliased Godot.Variant;
    begin
-      Runtime.Call (Get_Option_Bind, "EditorExportPlugin", "get_option", 2760726917, Godot.Handle (Self),
-         [Name.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Option_Bind, "EditorExportPlugin", "get_option", 2760726917,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Option;
 
@@ -243,9 +244,9 @@ package body Godot.EditorExportPlugin is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Export_Preset_Bind, "EditorExportPlugin", "get_export_preset", 1610607222,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.EditorExportPreset.EditorExportPreset'Class (Runtime.Wrap (Result,
-         Godot.EditorExportPreset.EditorExportPreset'Tag, Counted => True, Owned => True));
+         Godot.EditorExportPreset.EditorExportPreset'Tag, Owned => True));
    end Get_Export_Preset;
 
    Get_Export_Platform_Bind : Runtime.Method_Cache;
@@ -256,9 +257,9 @@ package body Godot.EditorExportPlugin is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Export_Platform_Bind, "EditorExportPlugin", "get_export_platform", 282254641,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.EditorExportPlatform.EditorExportPlatform'Class (Runtime.Wrap (Result,
-         Godot.EditorExportPlatform.EditorExportPlatform'Tag, Counted => True, Owned => True));
+         Godot.EditorExportPlatform.EditorExportPlatform'Tag, Owned => True));
    end Get_Export_Platform;
 
    package body Extension is
@@ -274,6 +275,15 @@ package body Godot.EditorExportPlugin is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -597,8 +607,167 @@ package body Godot.EditorExportPlugin is
             Registry.Add_Virtual (Class, "_update_android_prebuilt_manifest",
               Update_Android_Prebuilt_Manifest_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -607,7 +776,8 @@ package body Godot.EditorExportPlugin is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("EditorExportPlugin", Godot.EditorExportPlugin.EditorExportPlugin'Tag, Make'Access);
+      Runtime.Register_Class ("EditorExportPlugin", Godot.EditorExportPlugin.EditorExportPlugin'Tag, Make'Access,
+        Counted => True);
    end Register;
 
 begin

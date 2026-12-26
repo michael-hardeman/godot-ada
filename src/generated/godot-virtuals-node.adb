@@ -93,7 +93,7 @@ package body Godot.Virtuals.Node is
          return;
       end if;
       Callback (Self, Godot.InputEvent.InputEvent'Class (Runtime.Wrap (Event_Value, Godot.InputEvent.InputEvent'Tag,
-        Counted => True, Owned => False)));
+        Owned => False)));
    end Input;
 
    procedure Shortcut_Input (Instance, Arguments, Result : System.Address) is
@@ -105,7 +105,7 @@ package body Godot.Virtuals.Node is
          return;
       end if;
       Callback (Self, Godot.InputEvent.InputEvent'Class (Runtime.Wrap (Event_Value, Godot.InputEvent.InputEvent'Tag,
-        Counted => True, Owned => False)));
+        Owned => False)));
    end Shortcut_Input;
 
    procedure Unhandled_Input (Instance, Arguments, Result : System.Address) is
@@ -117,7 +117,7 @@ package body Godot.Virtuals.Node is
          return;
       end if;
       Callback (Self, Godot.InputEvent.InputEvent'Class (Runtime.Wrap (Event_Value, Godot.InputEvent.InputEvent'Tag,
-        Counted => True, Owned => False)));
+        Owned => False)));
    end Unhandled_Input;
 
    procedure Unhandled_Key_Input (Instance, Arguments, Result : System.Address) is
@@ -129,7 +129,7 @@ package body Godot.Virtuals.Node is
          return;
       end if;
       Callback (Self, Godot.InputEvent.InputEvent'Class (Runtime.Wrap (Event_Value, Godot.InputEvent.InputEvent'Tag,
-        Counted => True, Owned => False)));
+        Owned => False)));
    end Unhandled_Key_Input;
 
    procedure Get_Focused_Accessibility_Element (Instance, Arguments, Result : System.Address) is

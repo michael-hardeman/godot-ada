@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.RDTextureFormat;
 with Godot.RDTextureView;
 with Godot.RenderingDevice;
@@ -28,8 +29,7 @@ package body Godot.RenderSceneBuffersRD is
 
    function Create return RenderSceneBuffersRD'Class is
    begin
-      return RenderSceneBuffersRD'Class (Runtime.Construct_Object ("RenderSceneBuffersRD", RenderSceneBuffersRD'Tag,
-        Counted => True));
+      return RenderSceneBuffersRD'Class (Runtime.Construct_Object ("RenderSceneBuffersRD", RenderSceneBuffersRD'Tag));
    end Create;
 
    Has_Texture_Bind : Runtime.Method_Cache;
@@ -40,8 +40,9 @@ package body Godot.RenderSceneBuffersRD is
       Name    : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Texture_Bind, "RenderSceneBuffersRD", "has_texture", 471820014, Godot.Handle (Self),
-         [Context.Value.Native'Address, Name.Value.Native'Address], Result'Address);
+      Runtime.Call (Has_Texture_Bind, "RenderSceneBuffersRD", "has_texture", 471820014,
+         Runtime.Not_Null (Godot.Handle (Self)), [Context.Value.Native'Address, Name.Value.Native'Address],
+         Result'Address);
       return Result /= 0;
    end Has_Texture;
 
@@ -71,11 +72,11 @@ package body Godot.RenderSceneBuffersRD is
       Discardable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Discardable);
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Create_Texture_Bind, "RenderSceneBuffersRD", "create_texture", 2950875024, Godot.Handle (Self),
-         [Context.Value.Native'Address, Name.Value.Native'Address, Data_Format_Argument'Address,
-         Usage_Bits_Argument'Address, Texture_Samples_Argument'Address, Size_Argument'Address,
-         Layers_Argument'Address, Mipmaps_Argument'Address, Unique_Argument'Address, Discardable_Argument'Address],
-         Result'Address);
+      Runtime.Call (Create_Texture_Bind, "RenderSceneBuffersRD", "create_texture", 2950875024,
+         Runtime.Not_Null (Godot.Handle (Self)), [Context.Value.Native'Address, Name.Value.Native'Address,
+         Data_Format_Argument'Address, Usage_Bits_Argument'Address, Texture_Samples_Argument'Address,
+         Size_Argument'Address, Layers_Argument'Address, Mipmaps_Argument'Address, Unique_Argument'Address,
+         Discardable_Argument'Address], Result'Address);
       return Result;
    end Create_Texture;
 
@@ -94,8 +95,8 @@ package body Godot.RenderSceneBuffersRD is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Create_Texture_From_Format_Bind, "RenderSceneBuffersRD", "create_texture_from_format", 3344669382,
-         Godot.Handle (Self), [Context.Value.Native'Address, Name.Value.Native'Address, Format_Argument'Address,
-         View_Argument'Address, Unique_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Context.Value.Native'Address, Name.Value.Native'Address,
+         Format_Argument'Address, View_Argument'Address, Unique_Argument'Address], Result'Address);
       return Result;
    end Create_Texture_From_Format;
 
@@ -111,7 +112,7 @@ package body Godot.RenderSceneBuffersRD is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Create_Texture_View_Bind, "RenderSceneBuffersRD", "create_texture_view", 283055834,
-         Godot.Handle (Self), [Context.Value.Native'Address, Name.Value.Native'Address,
+         Runtime.Not_Null (Godot.Handle (Self)), [Context.Value.Native'Address, Name.Value.Native'Address,
          View_Name.Value.Native'Address, View_Argument'Address], Result'Address);
       return Result;
    end Create_Texture_View;
@@ -124,8 +125,9 @@ package body Godot.RenderSceneBuffersRD is
       Name    : Godot.StringName) return Godot.RID is
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Get_Texture_Bind, "RenderSceneBuffersRD", "get_texture", 750006389, Godot.Handle (Self),
-         [Context.Value.Native'Address, Name.Value.Native'Address], Result'Address);
+      Runtime.Call (Get_Texture_Bind, "RenderSceneBuffersRD", "get_texture", 750006389,
+         Runtime.Not_Null (Godot.Handle (Self)), [Context.Value.Native'Address, Name.Value.Native'Address],
+         Result'Address);
       return Result;
    end Get_Texture;
 
@@ -138,9 +140,10 @@ package body Godot.RenderSceneBuffersRD is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Texture_Format_Bind, "RenderSceneBuffersRD", "get_texture_format", 371461758,
-         Godot.Handle (Self), [Context.Value.Native'Address, Name.Value.Native'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Context.Value.Native'Address, Name.Value.Native'Address],
+         Result'Address);
       return Godot.RDTextureFormat.RDTextureFormat'Class (Runtime.Wrap (Result,
-         Godot.RDTextureFormat.RDTextureFormat'Tag, Counted => True, Owned => True));
+         Godot.RDTextureFormat.RDTextureFormat'Tag, Owned => True));
    end Get_Texture_Format;
 
    Get_Texture_Slice_Bind : Runtime.Method_Cache;
@@ -160,8 +163,9 @@ package body Godot.RenderSceneBuffersRD is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Get_Texture_Slice_Bind, "RenderSceneBuffersRD", "get_texture_slice", 588440706,
-         Godot.Handle (Self), [Context.Value.Native'Address, Name.Value.Native'Address, Layer_Argument'Address,
-         Mipmap_Argument'Address, Layers_Argument'Address, Mipmaps_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Context.Value.Native'Address, Name.Value.Native'Address,
+         Layer_Argument'Address, Mipmap_Argument'Address, Layers_Argument'Address, Mipmaps_Argument'Address],
+         Result'Address);
       return Result;
    end Get_Texture_Slice;
 
@@ -184,9 +188,9 @@ package body Godot.RenderSceneBuffersRD is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Get_Texture_Slice_View_Bind, "RenderSceneBuffersRD", "get_texture_slice_view", 682451778,
-         Godot.Handle (Self), [Context.Value.Native'Address, Name.Value.Native'Address, Layer_Argument'Address,
-         Mipmap_Argument'Address, Layers_Argument'Address, Mipmaps_Argument'Address, View_Argument'Address],
-         Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Context.Value.Native'Address, Name.Value.Native'Address,
+         Layer_Argument'Address, Mipmap_Argument'Address, Layers_Argument'Address, Mipmaps_Argument'Address,
+         View_Argument'Address], Result'Address);
       return Result;
    end Get_Texture_Slice_View;
 
@@ -201,8 +205,8 @@ package body Godot.RenderSceneBuffersRD is
       Result : aliased Godot.Vector2i;
    begin
       Runtime.Call (Get_Texture_Slice_Size_Bind, "RenderSceneBuffersRD", "get_texture_slice_size", 2617625368,
-         Godot.Handle (Self), [Context.Value.Native'Address, Name.Value.Native'Address, Mipmap_Argument'Address],
-         Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Context.Value.Native'Address, Name.Value.Native'Address,
+         Mipmap_Argument'Address], Result'Address);
       return Result;
    end Get_Texture_Slice_Size;
 
@@ -210,8 +214,8 @@ package body Godot.RenderSceneBuffersRD is
 
    procedure Clear_Context (Self : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD; Context : Godot.StringName) is
    begin
-      Runtime.Call (Clear_Context_Bind, "RenderSceneBuffersRD", "clear_context", 3304788590, Godot.Handle (Self),
-         [Context.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Clear_Context_Bind, "RenderSceneBuffersRD", "clear_context", 3304788590,
+         Runtime.Not_Null (Godot.Handle (Self)), [Context.Value.Native'Address], System.Null_Address);
    end Clear_Context;
 
    Get_Color_Texture_Bind : Runtime.Method_Cache;
@@ -223,7 +227,7 @@ package body Godot.RenderSceneBuffersRD is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Get_Color_Texture_Bind, "RenderSceneBuffersRD", "get_color_texture", 3050822880,
-         Godot.Handle (Self), [Msaa_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Msaa_Argument'Address], Result'Address);
       return Result;
    end Get_Color_Texture;
 
@@ -237,8 +241,8 @@ package body Godot.RenderSceneBuffersRD is
       Msaa_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Msaa);
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Get_Color_Layer_Bind, "RenderSceneBuffersRD", "get_color_layer", 3087988589, Godot.Handle (Self),
-         [Layer_Argument'Address, Msaa_Argument'Address], Result'Address);
+      Runtime.Call (Get_Color_Layer_Bind, "RenderSceneBuffersRD", "get_color_layer", 3087988589,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address, Msaa_Argument'Address], Result'Address);
       return Result;
    end Get_Color_Layer;
 
@@ -251,7 +255,7 @@ package body Godot.RenderSceneBuffersRD is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Get_Depth_Texture_Bind, "RenderSceneBuffersRD", "get_depth_texture", 3050822880,
-         Godot.Handle (Self), [Msaa_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Msaa_Argument'Address], Result'Address);
       return Result;
    end Get_Depth_Texture;
 
@@ -265,8 +269,8 @@ package body Godot.RenderSceneBuffersRD is
       Msaa_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Msaa);
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Get_Depth_Layer_Bind, "RenderSceneBuffersRD", "get_depth_layer", 3087988589, Godot.Handle (Self),
-         [Layer_Argument'Address, Msaa_Argument'Address], Result'Address);
+      Runtime.Call (Get_Depth_Layer_Bind, "RenderSceneBuffersRD", "get_depth_layer", 3087988589,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address, Msaa_Argument'Address], Result'Address);
       return Result;
    end Get_Depth_Layer;
 
@@ -279,7 +283,7 @@ package body Godot.RenderSceneBuffersRD is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Get_Velocity_Texture_Bind, "RenderSceneBuffersRD", "get_velocity_texture", 3050822880,
-         Godot.Handle (Self), [Msaa_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Msaa_Argument'Address], Result'Address);
       return Result;
    end Get_Velocity_Texture;
 
@@ -294,7 +298,7 @@ package body Godot.RenderSceneBuffersRD is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Get_Velocity_Layer_Bind, "RenderSceneBuffersRD", "get_velocity_layer", 3087988589,
-         Godot.Handle (Self), [Layer_Argument'Address, Msaa_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address, Msaa_Argument'Address], Result'Address);
       return Result;
    end Get_Velocity_Layer;
 
@@ -304,7 +308,7 @@ package body Godot.RenderSceneBuffersRD is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Get_Render_Target_Bind, "RenderSceneBuffersRD", "get_render_target", 2944877500,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Render_Target;
 
@@ -313,8 +317,8 @@ package body Godot.RenderSceneBuffersRD is
    function Get_View_Count (Self : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD) return Interfaces.Unsigned_32 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_View_Count_Bind, "RenderSceneBuffersRD", "get_view_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_View_Count_Bind, "RenderSceneBuffersRD", "get_view_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_View_Count;
 
@@ -324,7 +328,7 @@ package body Godot.RenderSceneBuffersRD is
       Result : aliased Godot.Vector2i;
    begin
       Runtime.Call (Get_Internal_Size_Bind, "RenderSceneBuffersRD", "get_internal_size", 3690982128,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Internal_Size;
 
@@ -333,8 +337,8 @@ package body Godot.RenderSceneBuffersRD is
    function Get_Target_Size (Self : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD) return Godot.Vector2i is
       Result : aliased Godot.Vector2i;
    begin
-      Runtime.Call (Get_Target_Size_Bind, "RenderSceneBuffersRD", "get_target_size", 3690982128, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Target_Size_Bind, "RenderSceneBuffersRD", "get_target_size", 3690982128,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Target_Size;
 
@@ -345,7 +349,7 @@ package body Godot.RenderSceneBuffersRD is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Scaling_3d_Mode_Bind, "RenderSceneBuffersRD", "get_scaling_3d_mode", 976778074,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.RenderingServer.ViewportScaling3DMode'Enum_Val (Result);
    end Get_Scaling_3d_Mode;
 
@@ -355,7 +359,7 @@ package body Godot.RenderSceneBuffersRD is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Fsr_Sharpness_Bind, "RenderSceneBuffersRD", "get_fsr_sharpness", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Fsr_Sharpness;
 
@@ -365,8 +369,8 @@ package body Godot.RenderSceneBuffersRD is
      (Self : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD) return Godot.RenderingServer.ViewportMSAA is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Msaa_3d_Bind, "RenderSceneBuffersRD", "get_msaa_3d", 3109158617, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Msaa_3d_Bind, "RenderSceneBuffersRD", "get_msaa_3d", 3109158617,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.RenderingServer.ViewportMSAA'Enum_Val (Result);
    end Get_Msaa_3d;
 
@@ -377,7 +381,7 @@ package body Godot.RenderSceneBuffersRD is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Texture_Samples_Bind, "RenderSceneBuffersRD", "get_texture_samples", 407791724,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.RenderingDevice.TextureSamples'Enum_Val (Result);
    end Get_Texture_Samples;
 
@@ -388,7 +392,7 @@ package body Godot.RenderSceneBuffersRD is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Screen_Space_Aa_Bind, "RenderSceneBuffersRD", "get_screen_space_aa", 641513172,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.RenderingServer.ViewportScreenSpaceAA'Enum_Val (Result);
    end Get_Screen_Space_Aa;
 
@@ -397,8 +401,8 @@ package body Godot.RenderSceneBuffersRD is
    function Get_Use_Taa (Self : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Use_Taa_Bind, "RenderSceneBuffersRD", "get_use_taa", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Use_Taa_Bind, "RenderSceneBuffersRD", "get_use_taa", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Use_Taa;
 
@@ -408,7 +412,7 @@ package body Godot.RenderSceneBuffersRD is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Use_Debanding_Bind, "RenderSceneBuffersRD", "get_use_debanding", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Use_Debanding;
 
@@ -426,6 +430,15 @@ package body Godot.RenderSceneBuffersRD is
          return Conversions.To_Address (Instance);
       end New_Instance;
 
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
+
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
       begin
@@ -438,8 +451,167 @@ package body Godot.RenderSceneBuffersRD is
       begin
          Class := Registry.New_Class (Name, "RenderSceneBuffersRD", New_Instance'Unrestricted_Access,
            Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -448,7 +620,8 @@ package body Godot.RenderSceneBuffersRD is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("RenderSceneBuffersRD", Godot.RenderSceneBuffersRD.RenderSceneBuffersRD'Tag, Make'Access);
+      Runtime.Register_Class ("RenderSceneBuffersRD", Godot.RenderSceneBuffersRD.RenderSceneBuffersRD'Tag, Make'Access,
+        Counted => True);
    end Register;
 
 begin

@@ -28,7 +28,7 @@ package body Godot.Virtuals.GraphEdit is
       declare
          Stored : Interfaces.Unsigned_8 with Import, Address => Result;
          Value  : constant Boolean := Callback (Self, Godot.Object.Object'Class (Runtime.Wrap (In_Node_Value,
-           Godot.Object.Object'Tag, Counted => False, Owned => False)), Integer (In_Port_Value), Mouse_Position_Value);
+           Godot.Object.Object'Tag, Owned => False)), Integer (In_Port_Value), Mouse_Position_Value);
       begin
          Stored := Boolean'Pos (Value);
       end;
@@ -47,7 +47,7 @@ package body Godot.Virtuals.GraphEdit is
       declare
          Stored : Interfaces.Unsigned_8 with Import, Address => Result;
          Value  : constant Boolean := Callback (Self, Godot.Object.Object'Class (Runtime.Wrap (In_Node_Value,
-           Godot.Object.Object'Tag, Counted => False, Owned => False)), Integer (In_Port_Value), Mouse_Position_Value);
+           Godot.Object.Object'Tag, Owned => False)), Integer (In_Port_Value), Mouse_Position_Value);
       begin
          Stored := Boolean'Pos (Value);
       end;

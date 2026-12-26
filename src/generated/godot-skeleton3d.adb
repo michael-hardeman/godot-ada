@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Skin;
@@ -29,7 +30,7 @@ package body Godot.Skeleton3D is
 
    function Create return Skeleton3D'Class is
    begin
-      return Skeleton3D'Class (Runtime.Construct_Object ("Skeleton3D", Skeleton3D'Tag, Counted => False));
+      return Skeleton3D'Class (Runtime.Construct_Object ("Skeleton3D", Skeleton3D'Tag));
    end Create;
 
    Add_Bone_Bind : Runtime.Method_Cache;
@@ -37,7 +38,7 @@ package body Godot.Skeleton3D is
    function Add_Bone (Self : Godot.Skeleton3D.Skeleton3D; Name : Godot.GString) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Add_Bone_Bind, "Skeleton3D", "add_bone", 1597066294, Godot.Handle (Self),
+      Runtime.Call (Add_Bone_Bind, "Skeleton3D", "add_bone", 1597066294, Runtime.Not_Null (Godot.Handle (Self)),
          [Name.Value.Native'Address], Result'Address);
       return Integer (Result);
    end Add_Bone;
@@ -47,7 +48,7 @@ package body Godot.Skeleton3D is
    function Find_Bone (Self : Godot.Skeleton3D.Skeleton3D; Name : Godot.GString) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Find_Bone_Bind, "Skeleton3D", "find_bone", 1321353865, Godot.Handle (Self),
+      Runtime.Call (Find_Bone_Bind, "Skeleton3D", "find_bone", 1321353865, Runtime.Not_Null (Godot.Handle (Self)),
          [Name.Value.Native'Address], Result'Address);
       return Integer (Result);
    end Find_Bone;
@@ -58,8 +59,8 @@ package body Godot.Skeleton3D is
       Bone_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone_Idx);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Bone_Name_Bind, "Skeleton3D", "get_bone_name", 844755477, Godot.Handle (Self),
-         [Bone_Idx_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Bone_Name_Bind, "Skeleton3D", "get_bone_name", 844755477,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Bone_Name;
 
@@ -71,8 +72,9 @@ package body Godot.Skeleton3D is
       Name     : Godot.GString) is
       Bone_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone_Idx);
    begin
-      Runtime.Call (Set_Bone_Name_Bind, "Skeleton3D", "set_bone_name", 501894301, Godot.Handle (Self),
-         [Bone_Idx_Argument'Address, Name.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Bone_Name_Bind, "Skeleton3D", "set_bone_name", 501894301,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address, Name.Value.Native'Address],
+         System.Null_Address);
    end Set_Bone_Name;
 
    Get_Bone_Meta_Bind : Runtime.Method_Cache;
@@ -84,8 +86,9 @@ package body Godot.Skeleton3D is
       Bone_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone_Idx);
       Result : aliased Godot.Variant;
    begin
-      Runtime.Call (Get_Bone_Meta_Bind, "Skeleton3D", "get_bone_meta", 203112058, Godot.Handle (Self),
-         [Bone_Idx_Argument'Address, Key.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Bone_Meta_Bind, "Skeleton3D", "get_bone_meta", 203112058,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address, Key.Value.Native'Address],
+         Result.Value.Native'Address);
       return Result;
    end Get_Bone_Meta;
 
@@ -95,8 +98,8 @@ package body Godot.Skeleton3D is
       Bone_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone_Idx);
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Bone_Meta_List_Bind, "Skeleton3D", "get_bone_meta_list", 663333327, Godot.Handle (Self),
-         [Bone_Idx_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Bone_Meta_List_Bind, "Skeleton3D", "get_bone_meta_list", 663333327,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Bone_Meta_List;
 
@@ -109,8 +112,8 @@ package body Godot.Skeleton3D is
       Bone_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone_Idx);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Bone_Meta_Bind, "Skeleton3D", "has_bone_meta", 921227809, Godot.Handle (Self),
-         [Bone_Idx_Argument'Address, Key.Value.Native'Address], Result'Address);
+      Runtime.Call (Has_Bone_Meta_Bind, "Skeleton3D", "has_bone_meta", 921227809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address, Key.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Bone_Meta;
 
@@ -123,8 +126,9 @@ package body Godot.Skeleton3D is
       Value    : Godot.Variant) is
       Bone_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone_Idx);
    begin
-      Runtime.Call (Set_Bone_Meta_Bind, "Skeleton3D", "set_bone_meta", 702482756, Godot.Handle (Self),
-         [Bone_Idx_Argument'Address, Key.Value.Native'Address, Value.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Bone_Meta_Bind, "Skeleton3D", "set_bone_meta", 702482756,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address, Key.Value.Native'Address,
+         Value.Value.Native'Address], System.Null_Address);
    end Set_Bone_Meta;
 
    Get_Concatenated_Bone_Names_Bind : Runtime.Method_Cache;
@@ -133,7 +137,7 @@ package body Godot.Skeleton3D is
       Result : aliased Godot.StringName;
    begin
       Runtime.Call (Get_Concatenated_Bone_Names_Bind, "Skeleton3D", "get_concatenated_bone_names", 2002593661,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Concatenated_Bone_Names;
 
@@ -143,8 +147,8 @@ package body Godot.Skeleton3D is
       Bone_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone_Idx);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Bone_Parent_Bind, "Skeleton3D", "get_bone_parent", 923996154, Godot.Handle (Self),
-         [Bone_Idx_Argument'Address], Result'Address);
+      Runtime.Call (Get_Bone_Parent_Bind, "Skeleton3D", "get_bone_parent", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Bone_Parent;
 
@@ -157,8 +161,9 @@ package body Godot.Skeleton3D is
       Bone_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone_Idx);
       Parent_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Parent_Idx);
    begin
-      Runtime.Call (Set_Bone_Parent_Bind, "Skeleton3D", "set_bone_parent", 3937882851, Godot.Handle (Self),
-         [Bone_Idx_Argument'Address, Parent_Idx_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Bone_Parent_Bind, "Skeleton3D", "set_bone_parent", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address, Parent_Idx_Argument'Address],
+         System.Null_Address);
    end Set_Bone_Parent;
 
    Get_Bone_Count_Bind : Runtime.Method_Cache;
@@ -166,8 +171,8 @@ package body Godot.Skeleton3D is
    function Get_Bone_Count (Self : Godot.Skeleton3D.Skeleton3D) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Bone_Count_Bind, "Skeleton3D", "get_bone_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Bone_Count_Bind, "Skeleton3D", "get_bone_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Bone_Count;
 
@@ -176,7 +181,7 @@ package body Godot.Skeleton3D is
    function Get_Version (Self : Godot.Skeleton3D.Skeleton3D) return Interfaces.Unsigned_64 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Version_Bind, "Skeleton3D", "get_version", 3905245786, Godot.Handle (Self),
+      Runtime.Call (Get_Version_Bind, "Skeleton3D", "get_version", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Get_Version;
@@ -187,7 +192,7 @@ package body Godot.Skeleton3D is
       Bone_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone_Idx);
    begin
       Runtime.Call (Unparent_Bone_And_Rest_Bind, "Skeleton3D", "unparent_bone_and_rest", 1286410249,
-         Godot.Handle (Self), [Bone_Idx_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address], System.Null_Address);
    end Unparent_Bone_And_Rest;
 
    Get_Bone_Children_Bind : Runtime.Method_Cache;
@@ -196,8 +201,8 @@ package body Godot.Skeleton3D is
       Bone_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone_Idx);
       Result : aliased Godot.PackedInt32Array;
    begin
-      Runtime.Call (Get_Bone_Children_Bind, "Skeleton3D", "get_bone_children", 1706082319, Godot.Handle (Self),
-         [Bone_Idx_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Bone_Children_Bind, "Skeleton3D", "get_bone_children", 1706082319,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Bone_Children;
 
@@ -206,8 +211,8 @@ package body Godot.Skeleton3D is
    function Get_Parentless_Bones (Self : Godot.Skeleton3D.Skeleton3D) return Godot.PackedInt32Array is
       Result : aliased Godot.PackedInt32Array;
    begin
-      Runtime.Call (Get_Parentless_Bones_Bind, "Skeleton3D", "get_parentless_bones", 1930428628, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Parentless_Bones_Bind, "Skeleton3D", "get_parentless_bones", 1930428628,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Parentless_Bones;
 
@@ -217,8 +222,8 @@ package body Godot.Skeleton3D is
       Bone_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone_Idx);
       Result : aliased Godot.Transform3D;
    begin
-      Runtime.Call (Get_Bone_Rest_Bind, "Skeleton3D", "get_bone_rest", 1965739696, Godot.Handle (Self),
-         [Bone_Idx_Argument'Address], Result'Address);
+      Runtime.Call (Get_Bone_Rest_Bind, "Skeleton3D", "get_bone_rest", 1965739696,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address], Result'Address);
       return Result;
    end Get_Bone_Rest;
 
@@ -231,8 +236,9 @@ package body Godot.Skeleton3D is
       Bone_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone_Idx);
       Rest_Argument : aliased constant Godot.Transform3D := Rest;
    begin
-      Runtime.Call (Set_Bone_Rest_Bind, "Skeleton3D", "set_bone_rest", 3616898986, Godot.Handle (Self),
-         [Bone_Idx_Argument'Address, Rest_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Bone_Rest_Bind, "Skeleton3D", "set_bone_rest", 3616898986,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address, Rest_Argument'Address],
+         System.Null_Address);
    end Set_Bone_Rest;
 
    Get_Bone_Global_Rest_Bind : Runtime.Method_Cache;
@@ -241,8 +247,8 @@ package body Godot.Skeleton3D is
       Bone_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone_Idx);
       Result : aliased Godot.Transform3D;
    begin
-      Runtime.Call (Get_Bone_Global_Rest_Bind, "Skeleton3D", "get_bone_global_rest", 1965739696, Godot.Handle (Self),
-         [Bone_Idx_Argument'Address], Result'Address);
+      Runtime.Call (Get_Bone_Global_Rest_Bind, "Skeleton3D", "get_bone_global_rest", 1965739696,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address], Result'Address);
       return Result;
    end Get_Bone_Global_Rest;
 
@@ -252,8 +258,8 @@ package body Godot.Skeleton3D is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Create_Skin_From_Rest_Transforms_Bind, "Skeleton3D", "create_skin_from_rest_transforms",
-         1032037385, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Skin.Skin'Class (Runtime.Wrap (Result, Godot.Skin.Skin'Tag, Counted => True, Owned => True));
+         1032037385, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Skin.Skin'Class (Runtime.Wrap (Result, Godot.Skin.Skin'Tag, Owned => True));
    end Create_Skin_From_Rest_Transforms;
 
    Register_Skin_Bind : Runtime.Method_Cache;
@@ -264,25 +270,25 @@ package body Godot.Skeleton3D is
       Skin_Value_Argument : aliased constant System.Address := Godot.Handle (Skin_Value);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Register_Skin_Bind, "Skeleton3D", "register_skin", 3405789568, Godot.Handle (Self),
-         [Skin_Value_Argument'Address], Result'Address);
+      Runtime.Call (Register_Skin_Bind, "Skeleton3D", "register_skin", 3405789568,
+         Runtime.Not_Null (Godot.Handle (Self)), [Skin_Value_Argument'Address], Result'Address);
       return Godot.SkinReference.SkinReference'Class (Runtime.Wrap (Result, Godot.SkinReference.SkinReference'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end Register_Skin;
 
    Localize_Rests_Bind : Runtime.Method_Cache;
 
    procedure Localize_Rests (Self : Godot.Skeleton3D.Skeleton3D) is
    begin
-      Runtime.Call (Localize_Rests_Bind, "Skeleton3D", "localize_rests", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Localize_Rests_Bind, "Skeleton3D", "localize_rests", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Localize_Rests;
 
    Clear_Bones_Bind : Runtime.Method_Cache;
 
    procedure Clear_Bones (Self : Godot.Skeleton3D.Skeleton3D) is
    begin
-      Runtime.Call (Clear_Bones_Bind, "Skeleton3D", "clear_bones", 3218959716, Godot.Handle (Self),
+      Runtime.Call (Clear_Bones_Bind, "Skeleton3D", "clear_bones", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear_Bones;
 
@@ -292,8 +298,8 @@ package body Godot.Skeleton3D is
       Bone_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone_Idx);
       Result : aliased Godot.Transform3D;
    begin
-      Runtime.Call (Get_Bone_Pose_Bind, "Skeleton3D", "get_bone_pose", 1965739696, Godot.Handle (Self),
-         [Bone_Idx_Argument'Address], Result'Address);
+      Runtime.Call (Get_Bone_Pose_Bind, "Skeleton3D", "get_bone_pose", 1965739696,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address], Result'Address);
       return Result;
    end Get_Bone_Pose;
 
@@ -306,8 +312,9 @@ package body Godot.Skeleton3D is
       Bone_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone_Idx);
       Pose_Argument : aliased constant Godot.Transform3D := Pose;
    begin
-      Runtime.Call (Set_Bone_Pose_Bind, "Skeleton3D", "set_bone_pose", 3616898986, Godot.Handle (Self),
-         [Bone_Idx_Argument'Address, Pose_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Bone_Pose_Bind, "Skeleton3D", "set_bone_pose", 3616898986,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address, Pose_Argument'Address],
+         System.Null_Address);
    end Set_Bone_Pose;
 
    Set_Bone_Pose_Position_Bind : Runtime.Method_Cache;
@@ -320,7 +327,8 @@ package body Godot.Skeleton3D is
       Position_Argument : aliased constant Godot.Vector3 := Position;
    begin
       Runtime.Call (Set_Bone_Pose_Position_Bind, "Skeleton3D", "set_bone_pose_position", 1530502735,
-         Godot.Handle (Self), [Bone_Idx_Argument'Address, Position_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address, Position_Argument'Address],
+         System.Null_Address);
    end Set_Bone_Pose_Position;
 
    Set_Bone_Pose_Rotation_Bind : Runtime.Method_Cache;
@@ -333,7 +341,8 @@ package body Godot.Skeleton3D is
       Rotation_Argument : aliased constant Godot.Quaternion := Rotation;
    begin
       Runtime.Call (Set_Bone_Pose_Rotation_Bind, "Skeleton3D", "set_bone_pose_rotation", 2823819782,
-         Godot.Handle (Self), [Bone_Idx_Argument'Address, Rotation_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address, Rotation_Argument'Address],
+         System.Null_Address);
    end Set_Bone_Pose_Rotation;
 
    Set_Bone_Pose_Scale_Bind : Runtime.Method_Cache;
@@ -345,8 +354,9 @@ package body Godot.Skeleton3D is
       Bone_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone_Idx);
       Scale_Argument : aliased constant Godot.Vector3 := Scale;
    begin
-      Runtime.Call (Set_Bone_Pose_Scale_Bind, "Skeleton3D", "set_bone_pose_scale", 1530502735, Godot.Handle (Self),
-         [Bone_Idx_Argument'Address, Scale_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Bone_Pose_Scale_Bind, "Skeleton3D", "set_bone_pose_scale", 1530502735,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address, Scale_Argument'Address],
+         System.Null_Address);
    end Set_Bone_Pose_Scale;
 
    Get_Bone_Pose_Position_Bind : Runtime.Method_Cache;
@@ -356,7 +366,7 @@ package body Godot.Skeleton3D is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Bone_Pose_Position_Bind, "Skeleton3D", "get_bone_pose_position", 711720468,
-         Godot.Handle (Self), [Bone_Idx_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address], Result'Address);
       return Result;
    end Get_Bone_Pose_Position;
 
@@ -367,7 +377,7 @@ package body Godot.Skeleton3D is
       Result : aliased Godot.Quaternion;
    begin
       Runtime.Call (Get_Bone_Pose_Rotation_Bind, "Skeleton3D", "get_bone_pose_rotation", 476865136,
-         Godot.Handle (Self), [Bone_Idx_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address], Result'Address);
       return Result;
    end Get_Bone_Pose_Rotation;
 
@@ -377,8 +387,8 @@ package body Godot.Skeleton3D is
       Bone_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone_Idx);
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Bone_Pose_Scale_Bind, "Skeleton3D", "get_bone_pose_scale", 711720468, Godot.Handle (Self),
-         [Bone_Idx_Argument'Address], Result'Address);
+      Runtime.Call (Get_Bone_Pose_Scale_Bind, "Skeleton3D", "get_bone_pose_scale", 711720468,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address], Result'Address);
       return Result;
    end Get_Bone_Pose_Scale;
 
@@ -391,8 +401,9 @@ package body Godot.Skeleton3D is
       Bone_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone_Idx);
       Skin_Scale_Argument : aliased constant Godot.Vector3 := Skin_Scale;
    begin
-      Runtime.Call (Set_Bone_Skin_Scale_Bind, "Skeleton3D", "set_bone_skin_scale", 1530502735, Godot.Handle (Self),
-         [Bone_Idx_Argument'Address, Skin_Scale_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Bone_Skin_Scale_Bind, "Skeleton3D", "set_bone_skin_scale", 1530502735,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address, Skin_Scale_Argument'Address],
+         System.Null_Address);
    end Set_Bone_Skin_Scale;
 
    Get_Bone_Skin_Scale_Bind : Runtime.Method_Cache;
@@ -401,8 +412,8 @@ package body Godot.Skeleton3D is
       Bone_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone_Idx);
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Bone_Skin_Scale_Bind, "Skeleton3D", "get_bone_skin_scale", 711720468, Godot.Handle (Self),
-         [Bone_Idx_Argument'Address], Result'Address);
+      Runtime.Call (Get_Bone_Skin_Scale_Bind, "Skeleton3D", "get_bone_skin_scale", 711720468,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address], Result'Address);
       return Result;
    end Get_Bone_Skin_Scale;
 
@@ -415,8 +426,9 @@ package body Godot.Skeleton3D is
       Bone_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone_Idx);
       Reset_Bone_Skin_Scale_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Reset_Bone_Skin_Scale);
    begin
-      Runtime.Call (Reset_Bone_Pose_Bind, "Skeleton3D", "reset_bone_pose", 4023243586, Godot.Handle (Self),
-         [Bone_Idx_Argument'Address, Reset_Bone_Skin_Scale_Argument'Address], System.Null_Address);
+      Runtime.Call (Reset_Bone_Pose_Bind, "Skeleton3D", "reset_bone_pose", 4023243586,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address, Reset_Bone_Skin_Scale_Argument'Address],
+         System.Null_Address);
    end Reset_Bone_Pose;
 
    Reset_Bone_Poses_Bind : Runtime.Method_Cache;
@@ -424,8 +436,8 @@ package body Godot.Skeleton3D is
    procedure Reset_Bone_Poses (Self : Godot.Skeleton3D.Skeleton3D; Reset_Bone_Skin_Scale : Boolean := False) is
       Reset_Bone_Skin_Scale_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Reset_Bone_Skin_Scale);
    begin
-      Runtime.Call (Reset_Bone_Poses_Bind, "Skeleton3D", "reset_bone_poses", 107499316, Godot.Handle (Self),
-         [Reset_Bone_Skin_Scale_Argument'Address], System.Null_Address);
+      Runtime.Call (Reset_Bone_Poses_Bind, "Skeleton3D", "reset_bone_poses", 107499316,
+         Runtime.Not_Null (Godot.Handle (Self)), [Reset_Bone_Skin_Scale_Argument'Address], System.Null_Address);
    end Reset_Bone_Poses;
 
    Is_Bone_Enabled_Bind : Runtime.Method_Cache;
@@ -434,8 +446,8 @@ package body Godot.Skeleton3D is
       Bone_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone_Idx);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Bone_Enabled_Bind, "Skeleton3D", "is_bone_enabled", 1116898809, Godot.Handle (Self),
-         [Bone_Idx_Argument'Address], Result'Address);
+      Runtime.Call (Is_Bone_Enabled_Bind, "Skeleton3D", "is_bone_enabled", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Bone_Enabled;
 
@@ -448,8 +460,9 @@ package body Godot.Skeleton3D is
       Bone_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone_Idx);
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Bone_Enabled_Bind, "Skeleton3D", "set_bone_enabled", 972357352, Godot.Handle (Self),
-         [Bone_Idx_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Bone_Enabled_Bind, "Skeleton3D", "set_bone_enabled", 972357352,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address, Enabled_Argument'Address],
+         System.Null_Address);
    end Set_Bone_Enabled;
 
    Get_Bone_Global_Pose_Bind : Runtime.Method_Cache;
@@ -458,8 +471,8 @@ package body Godot.Skeleton3D is
       Bone_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone_Idx);
       Result : aliased Godot.Transform3D;
    begin
-      Runtime.Call (Get_Bone_Global_Pose_Bind, "Skeleton3D", "get_bone_global_pose", 1965739696, Godot.Handle (Self),
-         [Bone_Idx_Argument'Address], Result'Address);
+      Runtime.Call (Get_Bone_Global_Pose_Bind, "Skeleton3D", "get_bone_global_pose", 1965739696,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address], Result'Address);
       return Result;
    end Get_Bone_Global_Pose;
 
@@ -472,8 +485,9 @@ package body Godot.Skeleton3D is
       Bone_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone_Idx);
       Pose_Argument : aliased constant Godot.Transform3D := Pose;
    begin
-      Runtime.Call (Set_Bone_Global_Pose_Bind, "Skeleton3D", "set_bone_global_pose", 3616898986, Godot.Handle (Self),
-         [Bone_Idx_Argument'Address, Pose_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Bone_Global_Pose_Bind, "Skeleton3D", "set_bone_global_pose", 3616898986,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address, Pose_Argument'Address],
+         System.Null_Address);
    end Set_Bone_Global_Pose;
 
    Force_Update_All_Bone_Transforms_Bind : Runtime.Method_Cache;
@@ -481,7 +495,7 @@ package body Godot.Skeleton3D is
    procedure Force_Update_All_Bone_Transforms (Self : Godot.Skeleton3D.Skeleton3D) is
    begin
       Runtime.Call (Force_Update_All_Bone_Transforms_Bind, "Skeleton3D", "force_update_all_bone_transforms",
-         3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS, System.Null_Address);
+         3218959716, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Force_Update_All_Bone_Transforms;
 
    Force_Update_Bone_Child_Transform_Bind : Runtime.Method_Cache;
@@ -490,7 +504,7 @@ package body Godot.Skeleton3D is
       Bone_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone_Idx);
    begin
       Runtime.Call (Force_Update_Bone_Child_Transform_Bind, "Skeleton3D", "force_update_bone_child_transform",
-         1286410249, Godot.Handle (Self), [Bone_Idx_Argument'Address], System.Null_Address);
+         1286410249, Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address], System.Null_Address);
    end Force_Update_Bone_Child_Transform;
 
    Set_Motion_Scale_Bind : Runtime.Method_Cache;
@@ -498,8 +512,8 @@ package body Godot.Skeleton3D is
    procedure Set_Motion_Scale (Self : Godot.Skeleton3D.Skeleton3D; Motion_Scale : Float) is
       Motion_Scale_Argument : aliased constant Long_Float := Long_Float (Motion_Scale);
    begin
-      Runtime.Call (Set_Motion_Scale_Bind, "Skeleton3D", "set_motion_scale", 373806689, Godot.Handle (Self),
-         [Motion_Scale_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Motion_Scale_Bind, "Skeleton3D", "set_motion_scale", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Motion_Scale_Argument'Address], System.Null_Address);
    end Set_Motion_Scale;
 
    Get_Motion_Scale_Bind : Runtime.Method_Cache;
@@ -507,8 +521,8 @@ package body Godot.Skeleton3D is
    function Get_Motion_Scale (Self : Godot.Skeleton3D.Skeleton3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Motion_Scale_Bind, "Skeleton3D", "get_motion_scale", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Motion_Scale_Bind, "Skeleton3D", "get_motion_scale", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Motion_Scale;
 
@@ -517,8 +531,8 @@ package body Godot.Skeleton3D is
    procedure Set_Show_Rest_Only (Self : Godot.Skeleton3D.Skeleton3D; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Show_Rest_Only_Bind, "Skeleton3D", "set_show_rest_only", 2586408642, Godot.Handle (Self),
-         [Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Show_Rest_Only_Bind, "Skeleton3D", "set_show_rest_only", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Show_Rest_Only;
 
    Is_Show_Rest_Only_Bind : Runtime.Method_Cache;
@@ -526,8 +540,8 @@ package body Godot.Skeleton3D is
    function Is_Show_Rest_Only (Self : Godot.Skeleton3D.Skeleton3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Show_Rest_Only_Bind, "Skeleton3D", "is_show_rest_only", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Show_Rest_Only_Bind, "Skeleton3D", "is_show_rest_only", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Show_Rest_Only;
 
@@ -540,7 +554,7 @@ package body Godot.Skeleton3D is
         Godot.Skeleton3D.ModifierCallbackModeProcess'Enum_Rep (Mode);
    begin
       Runtime.Call (Set_Modifier_Callback_Mode_Process_Bind, "Skeleton3D", "set_modifier_callback_mode_process",
-         3916362634, Godot.Handle (Self), [Mode_Argument'Address], System.Null_Address);
+         3916362634, Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Modifier_Callback_Mode_Process;
 
    Get_Modifier_Callback_Mode_Process_Bind : Runtime.Method_Cache;
@@ -550,7 +564,7 @@ package body Godot.Skeleton3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Modifier_Callback_Mode_Process_Bind, "Skeleton3D", "get_modifier_callback_mode_process",
-         997182536, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         997182536, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Skeleton3D.ModifierCallbackModeProcess'Enum_Val (Result);
    end Get_Modifier_Callback_Mode_Process;
 
@@ -559,7 +573,7 @@ package body Godot.Skeleton3D is
    procedure Advance (Self : Godot.Skeleton3D.Skeleton3D; Delta_Value : Long_Float) is
       Delta_Value_Argument : aliased constant Long_Float := Delta_Value;
    begin
-      Runtime.Call (Advance_Bind, "Skeleton3D", "advance", 373806689, Godot.Handle (Self),
+      Runtime.Call (Advance_Bind, "Skeleton3D", "advance", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
          [Delta_Value_Argument'Address], System.Null_Address);
    end Advance;
 
@@ -568,7 +582,7 @@ package body Godot.Skeleton3D is
    procedure Clear_Bones_Global_Pose_Override (Self : Godot.Skeleton3D.Skeleton3D) is
    begin
       Runtime.Call (Clear_Bones_Global_Pose_Override_Bind, "Skeleton3D", "clear_bones_global_pose_override",
-         3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS, System.Null_Address);
+         3218959716, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear_Bones_Global_Pose_Override;
 
    Set_Bone_Global_Pose_Override_Bind : Runtime.Method_Cache;
@@ -585,8 +599,8 @@ package body Godot.Skeleton3D is
       Persistent_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Persistent);
    begin
       Runtime.Call (Set_Bone_Global_Pose_Override_Bind, "Skeleton3D", "set_bone_global_pose_override", 3483398371,
-         Godot.Handle (Self), [Bone_Idx_Argument'Address, Pose_Argument'Address, Amount_Argument'Address,
-         Persistent_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address, Pose_Argument'Address,
+         Amount_Argument'Address, Persistent_Argument'Address], System.Null_Address);
    end Set_Bone_Global_Pose_Override;
 
    Get_Bone_Global_Pose_Override_Bind : Runtime.Method_Cache;
@@ -598,7 +612,7 @@ package body Godot.Skeleton3D is
       Result : aliased Godot.Transform3D;
    begin
       Runtime.Call (Get_Bone_Global_Pose_Override_Bind, "Skeleton3D", "get_bone_global_pose_override", 1965739696,
-         Godot.Handle (Self), [Bone_Idx_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address], Result'Address);
       return Result;
    end Get_Bone_Global_Pose_Override;
 
@@ -611,7 +625,7 @@ package body Godot.Skeleton3D is
       Result : aliased Godot.Transform3D;
    begin
       Runtime.Call (Get_Bone_Global_Pose_No_Override_Bind, "Skeleton3D", "get_bone_global_pose_no_override",
-         1965739696, Godot.Handle (Self), [Bone_Idx_Argument'Address], Result'Address);
+         1965739696, Runtime.Not_Null (Godot.Handle (Self)), [Bone_Idx_Argument'Address], Result'Address);
       return Result;
    end Get_Bone_Global_Pose_No_Override;
 
@@ -621,7 +635,7 @@ package body Godot.Skeleton3D is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Animate_Physical_Bones_Bind, "Skeleton3D", "set_animate_physical_bones", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Animate_Physical_Bones;
 
    Get_Animate_Physical_Bones_Bind : Runtime.Method_Cache;
@@ -630,7 +644,7 @@ package body Godot.Skeleton3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Animate_Physical_Bones_Bind, "Skeleton3D", "get_animate_physical_bones", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Animate_Physical_Bones;
 
@@ -639,7 +653,7 @@ package body Godot.Skeleton3D is
    procedure Physical_Bones_Stop_Simulation (Self : Godot.Skeleton3D.Skeleton3D) is
    begin
       Runtime.Call (Physical_Bones_Stop_Simulation_Bind, "Skeleton3D", "physical_bones_stop_simulation", 3218959716,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Physical_Bones_Stop_Simulation;
 
    Physical_Bones_Start_Simulation_Bind : Runtime.Method_Cache;
@@ -649,7 +663,7 @@ package body Godot.Skeleton3D is
       Bones : Godot.GArray := Godot.Empty) is
    begin
       Runtime.Call (Physical_Bones_Start_Simulation_Bind, "Skeleton3D", "physical_bones_start_simulation", 2787316981,
-         Godot.Handle (Self), [Bones.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Bones.Value.Native'Address], System.Null_Address);
    end Physical_Bones_Start_Simulation;
 
    Physical_Bones_Add_Collision_Exception_Bind : Runtime.Method_Cache;
@@ -658,7 +672,7 @@ package body Godot.Skeleton3D is
       Exception_Value_Argument : aliased constant Godot.RID := Exception_Value;
    begin
       Runtime.Call (Physical_Bones_Add_Collision_Exception_Bind, "Skeleton3D",
-         "physical_bones_add_collision_exception", 2722037293, Godot.Handle (Self),
+         "physical_bones_add_collision_exception", 2722037293, Runtime.Not_Null (Godot.Handle (Self)),
          [Exception_Value_Argument'Address], System.Null_Address);
    end Physical_Bones_Add_Collision_Exception;
 
@@ -670,7 +684,7 @@ package body Godot.Skeleton3D is
       Exception_Value_Argument : aliased constant Godot.RID := Exception_Value;
    begin
       Runtime.Call (Physical_Bones_Remove_Collision_Exception_Bind, "Skeleton3D",
-         "physical_bones_remove_collision_exception", 2722037293, Godot.Handle (Self),
+         "physical_bones_remove_collision_exception", 2722037293, Runtime.Not_Null (Godot.Handle (Self)),
          [Exception_Value_Argument'Address], System.Null_Address);
    end Physical_Bones_Remove_Collision_Exception;
 
@@ -687,6 +701,15 @@ package body Godot.Skeleton3D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -822,8 +845,167 @@ package body Godot.Skeleton3D is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -832,7 +1014,7 @@ package body Godot.Skeleton3D is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("Skeleton3D", Godot.Skeleton3D.Skeleton3D'Tag, Make'Access);
+      Runtime.Register_Class ("Skeleton3D", Godot.Skeleton3D.Skeleton3D'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

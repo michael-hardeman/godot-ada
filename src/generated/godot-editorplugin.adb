@@ -2,6 +2,7 @@
 --  Regenerate with: make generate
 
 with Godot.Button;
+with Godot.Callables;
 with Godot.Camera3D;
 with Godot.ConfigFile;
 with Godot.Control;
@@ -52,7 +53,7 @@ package body Godot.EditorPlugin is
 
    function Create return EditorPlugin'Class is
    begin
-      return EditorPlugin'Class (Runtime.Construct_Object ("EditorPlugin", EditorPlugin'Tag, Counted => False));
+      return EditorPlugin'Class (Runtime.Construct_Object ("EditorPlugin", EditorPlugin'Tag));
    end Create;
 
    Add_Dock_Bind : Runtime.Method_Cache;
@@ -60,7 +61,7 @@ package body Godot.EditorPlugin is
    procedure Add_Dock (Self : Godot.EditorPlugin.EditorPlugin; Dock : Godot.EditorDock.EditorDock'Class) is
       Dock_Argument : aliased constant System.Address := Godot.Handle (Dock);
    begin
-      Runtime.Call (Add_Dock_Bind, "EditorPlugin", "add_dock", 158651717, Godot.Handle (Self),
+      Runtime.Call (Add_Dock_Bind, "EditorPlugin", "add_dock", 158651717, Runtime.Not_Null (Godot.Handle (Self)),
          [Dock_Argument'Address], System.Null_Address);
    end Add_Dock;
 
@@ -69,8 +70,8 @@ package body Godot.EditorPlugin is
    procedure Remove_Dock (Self : Godot.EditorPlugin.EditorPlugin; Dock : Godot.EditorDock.EditorDock'Class) is
       Dock_Argument : aliased constant System.Address := Godot.Handle (Dock);
    begin
-      Runtime.Call (Remove_Dock_Bind, "EditorPlugin", "remove_dock", 158651717, Godot.Handle (Self),
-         [Dock_Argument'Address], System.Null_Address);
+      Runtime.Call (Remove_Dock_Bind, "EditorPlugin", "remove_dock", 158651717,
+         Runtime.Not_Null (Godot.Handle (Self)), [Dock_Argument'Address], System.Null_Address);
    end Remove_Dock;
 
    Add_Control_To_Container_Bind : Runtime.Method_Cache;
@@ -84,7 +85,8 @@ package body Godot.EditorPlugin is
       Control_Value_Argument : aliased constant System.Address := Godot.Handle (Control_Value);
    begin
       Runtime.Call (Add_Control_To_Container_Bind, "EditorPlugin", "add_control_to_container", 3092750152,
-         Godot.Handle (Self), [Container_Argument'Address, Control_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Container_Argument'Address, Control_Value_Argument'Address],
+         System.Null_Address);
    end Add_Control_To_Container;
 
    Remove_Control_From_Container_Bind : Runtime.Method_Cache;
@@ -98,7 +100,8 @@ package body Godot.EditorPlugin is
       Control_Value_Argument : aliased constant System.Address := Godot.Handle (Control_Value);
    begin
       Runtime.Call (Remove_Control_From_Container_Bind, "EditorPlugin", "remove_control_from_container", 3092750152,
-         Godot.Handle (Self), [Container_Argument'Address, Control_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Container_Argument'Address, Control_Value_Argument'Address],
+         System.Null_Address);
    end Remove_Control_From_Container;
 
    Add_Tool_Menu_Item_Bind : Runtime.Method_Cache;
@@ -108,8 +111,9 @@ package body Godot.EditorPlugin is
       Name           : Godot.GString;
       Callable_Value : Godot.Callable) is
    begin
-      Runtime.Call (Add_Tool_Menu_Item_Bind, "EditorPlugin", "add_tool_menu_item", 2137474292, Godot.Handle (Self),
-         [Name.Value.Native'Address, Callable_Value.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Add_Tool_Menu_Item_Bind, "EditorPlugin", "add_tool_menu_item", 2137474292,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Callable_Value.Value.Native'Address],
+         System.Null_Address);
    end Add_Tool_Menu_Item;
 
    Add_Tool_Submenu_Item_Bind : Runtime.Method_Cache;
@@ -121,7 +125,8 @@ package body Godot.EditorPlugin is
       Submenu_Argument : aliased constant System.Address := Godot.Handle (Submenu);
    begin
       Runtime.Call (Add_Tool_Submenu_Item_Bind, "EditorPlugin", "add_tool_submenu_item", 1019428915,
-         Godot.Handle (Self), [Name.Value.Native'Address, Submenu_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Submenu_Argument'Address],
+         System.Null_Address);
    end Add_Tool_Submenu_Item;
 
    Remove_Tool_Menu_Item_Bind : Runtime.Method_Cache;
@@ -129,7 +134,7 @@ package body Godot.EditorPlugin is
    procedure Remove_Tool_Menu_Item (Self : Godot.EditorPlugin.EditorPlugin; Name : Godot.GString) is
    begin
       Runtime.Call (Remove_Tool_Menu_Item_Bind, "EditorPlugin", "remove_tool_menu_item", 83702148,
-         Godot.Handle (Self), [Name.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], System.Null_Address);
    end Remove_Tool_Menu_Item;
 
    Get_Export_As_Menu_Bind : Runtime.Method_Cache;
@@ -137,10 +142,9 @@ package body Godot.EditorPlugin is
    function Get_Export_As_Menu (Self : Godot.EditorPlugin.EditorPlugin) return Godot.PopupMenu.PopupMenu'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Export_As_Menu_Bind, "EditorPlugin", "get_export_as_menu", 1775878644, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.PopupMenu.PopupMenu'Class (Runtime.Wrap (Result, Godot.PopupMenu.PopupMenu'Tag, Counted => False,
-         Owned => True));
+      Runtime.Call (Get_Export_As_Menu_Bind, "EditorPlugin", "get_export_as_menu", 1775878644,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.PopupMenu.PopupMenu'Class (Runtime.Wrap (Result, Godot.PopupMenu.PopupMenu'Tag, Owned => False));
    end Get_Export_As_Menu;
 
    Add_Custom_Type_Bind : Runtime.Method_Cache;
@@ -154,17 +158,17 @@ package body Godot.EditorPlugin is
       Script_Value_Argument : aliased constant System.Address := Godot.Handle (Script_Value);
       Icon_Argument : aliased constant System.Address := Godot.Handle (Icon);
    begin
-      Runtime.Call (Add_Custom_Type_Bind, "EditorPlugin", "add_custom_type", 1986814599, Godot.Handle (Self),
-         [Type_Value.Value.Native'Address, Base.Value.Native'Address, Script_Value_Argument'Address,
-         Icon_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Custom_Type_Bind, "EditorPlugin", "add_custom_type", 1986814599,
+         Runtime.Not_Null (Godot.Handle (Self)), [Type_Value.Value.Native'Address, Base.Value.Native'Address,
+         Script_Value_Argument'Address, Icon_Argument'Address], System.Null_Address);
    end Add_Custom_Type;
 
    Remove_Custom_Type_Bind : Runtime.Method_Cache;
 
    procedure Remove_Custom_Type (Self : Godot.EditorPlugin.EditorPlugin; Type_Value : Godot.GString) is
    begin
-      Runtime.Call (Remove_Custom_Type_Bind, "EditorPlugin", "remove_custom_type", 83702148, Godot.Handle (Self),
-         [Type_Value.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Remove_Custom_Type_Bind, "EditorPlugin", "remove_custom_type", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Type_Value.Value.Native'Address], System.Null_Address);
    end Remove_Custom_Type;
 
    Add_Control_To_Dock_Bind : Runtime.Method_Cache;
@@ -178,8 +182,22 @@ package body Godot.EditorPlugin is
       Control_Value_Argument : aliased constant System.Address := Godot.Handle (Control_Value);
       Shortcut_Value_Argument : aliased constant System.Address := Godot.Handle (Shortcut_Value);
    begin
-      Runtime.Call (Add_Control_To_Dock_Bind, "EditorPlugin", "add_control_to_dock", 2994930786, Godot.Handle (Self),
-         [Slot_Argument'Address, Control_Value_Argument'Address, Shortcut_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Control_To_Dock_Bind, "EditorPlugin", "add_control_to_dock", 2994930786,
+         Runtime.Not_Null (Godot.Handle (Self)), [Slot_Argument'Address, Control_Value_Argument'Address,
+         Shortcut_Value_Argument'Address], System.Null_Address);
+   end Add_Control_To_Dock;
+
+   procedure Add_Control_To_Dock
+     (Self          : Godot.EditorPlugin.EditorPlugin;
+      Slot          : Godot.EditorPlugin.DockSlot;
+      Control_Value : Godot.Control.Control'Class) is
+      Slot_Argument : aliased constant Interfaces.Integer_64 := Godot.EditorPlugin.DockSlot'Enum_Rep (Slot);
+      Control_Value_Argument : aliased constant System.Address := Godot.Handle (Control_Value);
+      Shortcut_Value_Argument : aliased constant System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Add_Control_To_Dock_Bind, "EditorPlugin", "add_control_to_dock", 2994930786,
+         Runtime.Not_Null (Godot.Handle (Self)), [Slot_Argument'Address, Control_Value_Argument'Address,
+         Shortcut_Value_Argument'Address], System.Null_Address);
    end Add_Control_To_Dock;
 
    Remove_Control_From_Docks_Bind : Runtime.Method_Cache;
@@ -190,7 +208,7 @@ package body Godot.EditorPlugin is
       Control_Value_Argument : aliased constant System.Address := Godot.Handle (Control_Value);
    begin
       Runtime.Call (Remove_Control_From_Docks_Bind, "EditorPlugin", "remove_control_from_docks", 1496901182,
-         Godot.Handle (Self), [Control_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Control_Value_Argument'Address], System.Null_Address);
    end Remove_Control_From_Docks;
 
    Set_Dock_Tab_Icon_Bind : Runtime.Method_Cache;
@@ -202,8 +220,9 @@ package body Godot.EditorPlugin is
       Control_Value_Argument : aliased constant System.Address := Godot.Handle (Control_Value);
       Icon_Argument : aliased constant System.Address := Godot.Handle (Icon);
    begin
-      Runtime.Call (Set_Dock_Tab_Icon_Bind, "EditorPlugin", "set_dock_tab_icon", 3450529724, Godot.Handle (Self),
-         [Control_Value_Argument'Address, Icon_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Dock_Tab_Icon_Bind, "EditorPlugin", "set_dock_tab_icon", 3450529724,
+         Runtime.Not_Null (Godot.Handle (Self)), [Control_Value_Argument'Address, Icon_Argument'Address],
+         System.Null_Address);
    end Set_Dock_Tab_Icon;
 
    Add_Control_To_Bottom_Panel_Bind : Runtime.Method_Cache;
@@ -218,10 +237,23 @@ package body Godot.EditorPlugin is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Add_Control_To_Bottom_Panel_Bind, "EditorPlugin", "add_control_to_bottom_panel", 111032269,
-         Godot.Handle (Self), [Control_Value_Argument'Address, Title.Value.Native'Address,
+         Runtime.Not_Null (Godot.Handle (Self)), [Control_Value_Argument'Address, Title.Value.Native'Address,
          Shortcut_Value_Argument'Address], Result'Address);
-      return Godot.Button.Button'Class (Runtime.Wrap (Result, Godot.Button.Button'Tag, Counted => False,
-         Owned => True));
+      return Godot.Button.Button'Class (Runtime.Wrap (Result, Godot.Button.Button'Tag, Owned => False));
+   end Add_Control_To_Bottom_Panel;
+
+   function Add_Control_To_Bottom_Panel
+     (Self          : Godot.EditorPlugin.EditorPlugin;
+      Control_Value : Godot.Control.Control'Class;
+      Title         : Godot.GString) return Godot.Button.Button'Class is
+      Control_Value_Argument : aliased constant System.Address := Godot.Handle (Control_Value);
+      Shortcut_Value_Argument : aliased constant System.Address := System.Null_Address;
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Add_Control_To_Bottom_Panel_Bind, "EditorPlugin", "add_control_to_bottom_panel", 111032269,
+         Runtime.Not_Null (Godot.Handle (Self)), [Control_Value_Argument'Address, Title.Value.Native'Address,
+         Shortcut_Value_Argument'Address], Result'Address);
+      return Godot.Button.Button'Class (Runtime.Wrap (Result, Godot.Button.Button'Tag, Owned => False));
    end Add_Control_To_Bottom_Panel;
 
    Remove_Control_From_Bottom_Panel_Bind : Runtime.Method_Cache;
@@ -232,7 +264,7 @@ package body Godot.EditorPlugin is
       Control_Value_Argument : aliased constant System.Address := Godot.Handle (Control_Value);
    begin
       Runtime.Call (Remove_Control_From_Bottom_Panel_Bind, "EditorPlugin", "remove_control_from_bottom_panel",
-         1496901182, Godot.Handle (Self), [Control_Value_Argument'Address], System.Null_Address);
+         1496901182, Runtime.Not_Null (Godot.Handle (Self)), [Control_Value_Argument'Address], System.Null_Address);
    end Remove_Control_From_Bottom_Panel;
 
    Add_Autoload_Singleton_Bind : Runtime.Method_Cache;
@@ -243,7 +275,8 @@ package body Godot.EditorPlugin is
       Path : Godot.GString) is
    begin
       Runtime.Call (Add_Autoload_Singleton_Bind, "EditorPlugin", "add_autoload_singleton", 3186203200,
-         Godot.Handle (Self), [Name.Value.Native'Address, Path.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Path.Value.Native'Address],
+         System.Null_Address);
    end Add_Autoload_Singleton;
 
    Remove_Autoload_Singleton_Bind : Runtime.Method_Cache;
@@ -251,7 +284,7 @@ package body Godot.EditorPlugin is
    procedure Remove_Autoload_Singleton (Self : Godot.EditorPlugin.EditorPlugin; Name : Godot.GString) is
    begin
       Runtime.Call (Remove_Autoload_Singleton_Bind, "EditorPlugin", "remove_autoload_singleton", 83702148,
-         Godot.Handle (Self), [Name.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], System.Null_Address);
    end Remove_Autoload_Singleton;
 
    Update_Overlays_Bind : Runtime.Method_Cache;
@@ -259,8 +292,8 @@ package body Godot.EditorPlugin is
    function Update_Overlays (Self : Godot.EditorPlugin.EditorPlugin) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Update_Overlays_Bind, "EditorPlugin", "update_overlays", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Update_Overlays_Bind, "EditorPlugin", "update_overlays", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Update_Overlays;
 
@@ -272,15 +305,15 @@ package body Godot.EditorPlugin is
       Item_Argument : aliased constant System.Address := Godot.Handle (Item);
    begin
       Runtime.Call (Make_Bottom_Panel_Item_Visible_Bind, "EditorPlugin", "make_bottom_panel_item_visible", 1496901182,
-         Godot.Handle (Self), [Item_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Item_Argument'Address], System.Null_Address);
    end Make_Bottom_Panel_Item_Visible;
 
    Hide_Bottom_Panel_Bind : Runtime.Method_Cache;
 
    procedure Hide_Bottom_Panel (Self : Godot.EditorPlugin.EditorPlugin) is
    begin
-      Runtime.Call (Hide_Bottom_Panel_Bind, "EditorPlugin", "hide_bottom_panel", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Hide_Bottom_Panel_Bind, "EditorPlugin", "hide_bottom_panel", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Hide_Bottom_Panel;
 
    Get_Undo_Redo_Bind : Runtime.Method_Cache;
@@ -289,10 +322,10 @@ package body Godot.EditorPlugin is
      (Self : Godot.EditorPlugin.EditorPlugin) return Godot.EditorUndoRedoManager.EditorUndoRedoManager'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Undo_Redo_Bind, "EditorPlugin", "get_undo_redo", 773492341, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Undo_Redo_Bind, "EditorPlugin", "get_undo_redo", 773492341,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.EditorUndoRedoManager.EditorUndoRedoManager'Class (Runtime.Wrap (Result,
-         Godot.EditorUndoRedoManager.EditorUndoRedoManager'Tag, Counted => False, Owned => True));
+         Godot.EditorUndoRedoManager.EditorUndoRedoManager'Tag, Owned => False));
    end Get_Undo_Redo;
 
    Add_Undo_Redo_Inspector_Hook_Callback_Bind : Runtime.Method_Cache;
@@ -302,7 +335,7 @@ package body Godot.EditorPlugin is
       Callable_Value : Godot.Callable) is
    begin
       Runtime.Call (Add_Undo_Redo_Inspector_Hook_Callback_Bind, "EditorPlugin",
-         "add_undo_redo_inspector_hook_callback", 1611583062, Godot.Handle (Self),
+         "add_undo_redo_inspector_hook_callback", 1611583062, Runtime.Not_Null (Godot.Handle (Self)),
          [Callable_Value.Value.Native'Address], System.Null_Address);
    end Add_Undo_Redo_Inspector_Hook_Callback;
 
@@ -313,7 +346,7 @@ package body Godot.EditorPlugin is
       Callable_Value : Godot.Callable) is
    begin
       Runtime.Call (Remove_Undo_Redo_Inspector_Hook_Callback_Bind, "EditorPlugin",
-         "remove_undo_redo_inspector_hook_callback", 1611583062, Godot.Handle (Self),
+         "remove_undo_redo_inspector_hook_callback", 1611583062, Runtime.Not_Null (Godot.Handle (Self)),
          [Callable_Value.Value.Native'Address], System.Null_Address);
    end Remove_Undo_Redo_Inspector_Hook_Callback;
 
@@ -321,8 +354,8 @@ package body Godot.EditorPlugin is
 
    procedure Queue_Save_Layout (Self : Godot.EditorPlugin.EditorPlugin) is
    begin
-      Runtime.Call (Queue_Save_Layout_Bind, "EditorPlugin", "queue_save_layout", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Queue_Save_Layout_Bind, "EditorPlugin", "queue_save_layout", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Queue_Save_Layout;
 
    Add_Translation_Parser_Plugin_Bind : Runtime.Method_Cache;
@@ -333,7 +366,7 @@ package body Godot.EditorPlugin is
       Parser_Argument : aliased constant System.Address := Godot.Handle (Parser);
    begin
       Runtime.Call (Add_Translation_Parser_Plugin_Bind, "EditorPlugin", "add_translation_parser_plugin", 3116463128,
-         Godot.Handle (Self), [Parser_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Parser_Argument'Address], System.Null_Address);
    end Add_Translation_Parser_Plugin;
 
    Remove_Translation_Parser_Plugin_Bind : Runtime.Method_Cache;
@@ -344,7 +377,7 @@ package body Godot.EditorPlugin is
       Parser_Argument : aliased constant System.Address := Godot.Handle (Parser);
    begin
       Runtime.Call (Remove_Translation_Parser_Plugin_Bind, "EditorPlugin", "remove_translation_parser_plugin",
-         3116463128, Godot.Handle (Self), [Parser_Argument'Address], System.Null_Address);
+         3116463128, Runtime.Not_Null (Godot.Handle (Self)), [Parser_Argument'Address], System.Null_Address);
    end Remove_Translation_Parser_Plugin;
 
    Add_Import_Plugin_Bind : Runtime.Method_Cache;
@@ -356,8 +389,9 @@ package body Godot.EditorPlugin is
       Importer_Argument : aliased constant System.Address := Godot.Handle (Importer);
       First_Priority_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (First_Priority);
    begin
-      Runtime.Call (Add_Import_Plugin_Bind, "EditorPlugin", "add_import_plugin", 3113975762, Godot.Handle (Self),
-         [Importer_Argument'Address, First_Priority_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Import_Plugin_Bind, "EditorPlugin", "add_import_plugin", 3113975762,
+         Runtime.Not_Null (Godot.Handle (Self)), [Importer_Argument'Address, First_Priority_Argument'Address],
+         System.Null_Address);
    end Add_Import_Plugin;
 
    Remove_Import_Plugin_Bind : Runtime.Method_Cache;
@@ -368,7 +402,7 @@ package body Godot.EditorPlugin is
       Importer_Argument : aliased constant System.Address := Godot.Handle (Importer);
    begin
       Runtime.Call (Remove_Import_Plugin_Bind, "EditorPlugin", "remove_import_plugin", 2312482773,
-         Godot.Handle (Self), [Importer_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Importer_Argument'Address], System.Null_Address);
    end Remove_Import_Plugin;
 
    Add_Export_Plugin_Bind : Runtime.Method_Cache;
@@ -378,8 +412,8 @@ package body Godot.EditorPlugin is
       Plugin : Godot.EditorExportPlugin.EditorExportPlugin'Class) is
       Plugin_Argument : aliased constant System.Address := Godot.Handle (Plugin);
    begin
-      Runtime.Call (Add_Export_Plugin_Bind, "EditorPlugin", "add_export_plugin", 4095952207, Godot.Handle (Self),
-         [Plugin_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Export_Plugin_Bind, "EditorPlugin", "add_export_plugin", 4095952207,
+         Runtime.Not_Null (Godot.Handle (Self)), [Plugin_Argument'Address], System.Null_Address);
    end Add_Export_Plugin;
 
    Remove_Export_Plugin_Bind : Runtime.Method_Cache;
@@ -390,7 +424,7 @@ package body Godot.EditorPlugin is
       Plugin_Argument : aliased constant System.Address := Godot.Handle (Plugin);
    begin
       Runtime.Call (Remove_Export_Plugin_Bind, "EditorPlugin", "remove_export_plugin", 4095952207,
-         Godot.Handle (Self), [Plugin_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Plugin_Argument'Address], System.Null_Address);
    end Remove_Export_Plugin;
 
    Add_Export_Platform_Bind : Runtime.Method_Cache;
@@ -400,8 +434,8 @@ package body Godot.EditorPlugin is
       Platform : Godot.EditorExportPlatform.EditorExportPlatform'Class) is
       Platform_Argument : aliased constant System.Address := Godot.Handle (Platform);
    begin
-      Runtime.Call (Add_Export_Platform_Bind, "EditorPlugin", "add_export_platform", 3431312373, Godot.Handle (Self),
-         [Platform_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Export_Platform_Bind, "EditorPlugin", "add_export_platform", 3431312373,
+         Runtime.Not_Null (Godot.Handle (Self)), [Platform_Argument'Address], System.Null_Address);
    end Add_Export_Platform;
 
    Remove_Export_Platform_Bind : Runtime.Method_Cache;
@@ -412,7 +446,7 @@ package body Godot.EditorPlugin is
       Platform_Argument : aliased constant System.Address := Godot.Handle (Platform);
    begin
       Runtime.Call (Remove_Export_Platform_Bind, "EditorPlugin", "remove_export_platform", 3431312373,
-         Godot.Handle (Self), [Platform_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Platform_Argument'Address], System.Null_Address);
    end Remove_Export_Platform;
 
    Add_Inspector_Plugin_Bind : Runtime.Method_Cache;
@@ -422,8 +456,8 @@ package body Godot.EditorPlugin is
       Plugin : Godot.EditorInspectorPlugin.EditorInspectorPlugin'Class) is
       Plugin_Argument : aliased constant System.Address := Godot.Handle (Plugin);
    begin
-      Runtime.Call (Add_Inspector_Plugin_Bind, "EditorPlugin", "add_inspector_plugin", 546395733, Godot.Handle (Self),
-         [Plugin_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Inspector_Plugin_Bind, "EditorPlugin", "add_inspector_plugin", 546395733,
+         Runtime.Not_Null (Godot.Handle (Self)), [Plugin_Argument'Address], System.Null_Address);
    end Add_Inspector_Plugin;
 
    Remove_Inspector_Plugin_Bind : Runtime.Method_Cache;
@@ -434,7 +468,7 @@ package body Godot.EditorPlugin is
       Plugin_Argument : aliased constant System.Address := Godot.Handle (Plugin);
    begin
       Runtime.Call (Remove_Inspector_Plugin_Bind, "EditorPlugin", "remove_inspector_plugin", 546395733,
-         Godot.Handle (Self), [Plugin_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Plugin_Argument'Address], System.Null_Address);
    end Remove_Inspector_Plugin;
 
    Add_Resource_Conversion_Plugin_Bind : Runtime.Method_Cache;
@@ -445,7 +479,7 @@ package body Godot.EditorPlugin is
       Plugin_Argument : aliased constant System.Address := Godot.Handle (Plugin);
    begin
       Runtime.Call (Add_Resource_Conversion_Plugin_Bind, "EditorPlugin", "add_resource_conversion_plugin", 2124849111,
-         Godot.Handle (Self), [Plugin_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Plugin_Argument'Address], System.Null_Address);
    end Add_Resource_Conversion_Plugin;
 
    Remove_Resource_Conversion_Plugin_Bind : Runtime.Method_Cache;
@@ -456,7 +490,7 @@ package body Godot.EditorPlugin is
       Plugin_Argument : aliased constant System.Address := Godot.Handle (Plugin);
    begin
       Runtime.Call (Remove_Resource_Conversion_Plugin_Bind, "EditorPlugin", "remove_resource_conversion_plugin",
-         2124849111, Godot.Handle (Self), [Plugin_Argument'Address], System.Null_Address);
+         2124849111, Runtime.Not_Null (Godot.Handle (Self)), [Plugin_Argument'Address], System.Null_Address);
    end Remove_Resource_Conversion_Plugin;
 
    Set_Input_Event_Forwarding_Always_Enabled_Bind : Runtime.Method_Cache;
@@ -464,8 +498,8 @@ package body Godot.EditorPlugin is
    procedure Set_Input_Event_Forwarding_Always_Enabled (Self : Godot.EditorPlugin.EditorPlugin) is
    begin
       Runtime.Call (Set_Input_Event_Forwarding_Always_Enabled_Bind, "EditorPlugin",
-         "set_input_event_forwarding_always_enabled", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+         "set_input_event_forwarding_always_enabled", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Set_Input_Event_Forwarding_Always_Enabled;
 
    Set_Force_Draw_Over_Forwarding_Enabled_Bind : Runtime.Method_Cache;
@@ -473,8 +507,8 @@ package body Godot.EditorPlugin is
    procedure Set_Force_Draw_Over_Forwarding_Enabled (Self : Godot.EditorPlugin.EditorPlugin) is
    begin
       Runtime.Call (Set_Force_Draw_Over_Forwarding_Enabled_Bind, "EditorPlugin",
-         "set_force_draw_over_forwarding_enabled", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+         "set_force_draw_over_forwarding_enabled", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Set_Force_Draw_Over_Forwarding_Enabled;
 
    Add_Context_Menu_Plugin_Bind : Runtime.Method_Cache;
@@ -488,7 +522,7 @@ package body Godot.EditorPlugin is
       Plugin_Argument : aliased constant System.Address := Godot.Handle (Plugin);
    begin
       Runtime.Call (Add_Context_Menu_Plugin_Bind, "EditorPlugin", "add_context_menu_plugin", 1904221872,
-         Godot.Handle (Self), [Slot_Argument'Address, Plugin_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Slot_Argument'Address, Plugin_Argument'Address], System.Null_Address);
    end Add_Context_Menu_Plugin;
 
    Remove_Context_Menu_Plugin_Bind : Runtime.Method_Cache;
@@ -499,7 +533,7 @@ package body Godot.EditorPlugin is
       Plugin_Argument : aliased constant System.Address := Godot.Handle (Plugin);
    begin
       Runtime.Call (Remove_Context_Menu_Plugin_Bind, "EditorPlugin", "remove_context_menu_plugin", 2281511854,
-         Godot.Handle (Self), [Plugin_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Plugin_Argument'Address], System.Null_Address);
    end Remove_Context_Menu_Plugin;
 
    Add_Node_3d_Gizmo_Plugin_Bind : Runtime.Method_Cache;
@@ -510,7 +544,7 @@ package body Godot.EditorPlugin is
       Plugin_Argument : aliased constant System.Address := Godot.Handle (Plugin);
    begin
       Runtime.Call (Add_Node_3d_Gizmo_Plugin_Bind, "EditorPlugin", "add_node_3d_gizmo_plugin", 1541015022,
-         Godot.Handle (Self), [Plugin_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Plugin_Argument'Address], System.Null_Address);
    end Add_Node_3d_Gizmo_Plugin;
 
    Remove_Node_3d_Gizmo_Plugin_Bind : Runtime.Method_Cache;
@@ -521,7 +555,7 @@ package body Godot.EditorPlugin is
       Plugin_Argument : aliased constant System.Address := Godot.Handle (Plugin);
    begin
       Runtime.Call (Remove_Node_3d_Gizmo_Plugin_Bind, "EditorPlugin", "remove_node_3d_gizmo_plugin", 1541015022,
-         Godot.Handle (Self), [Plugin_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Plugin_Argument'Address], System.Null_Address);
    end Remove_Node_3d_Gizmo_Plugin;
 
    Add_Scene_Format_Importer_Plugin_Bind : Runtime.Method_Cache;
@@ -534,8 +568,8 @@ package body Godot.EditorPlugin is
       First_Priority_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (First_Priority);
    begin
       Runtime.Call (Add_Scene_Format_Importer_Plugin_Bind, "EditorPlugin", "add_scene_format_importer_plugin",
-         2764104752, Godot.Handle (Self), [Scene_Format_Importer_Argument'Address, First_Priority_Argument'Address],
-         System.Null_Address);
+         2764104752, Runtime.Not_Null (Godot.Handle (Self)), [Scene_Format_Importer_Argument'Address,
+         First_Priority_Argument'Address], System.Null_Address);
    end Add_Scene_Format_Importer_Plugin;
 
    Remove_Scene_Format_Importer_Plugin_Bind : Runtime.Method_Cache;
@@ -546,7 +580,8 @@ package body Godot.EditorPlugin is
       Scene_Format_Importer_Argument : aliased constant System.Address := Godot.Handle (Scene_Format_Importer);
    begin
       Runtime.Call (Remove_Scene_Format_Importer_Plugin_Bind, "EditorPlugin", "remove_scene_format_importer_plugin",
-         2637776123, Godot.Handle (Self), [Scene_Format_Importer_Argument'Address], System.Null_Address);
+         2637776123, Runtime.Not_Null (Godot.Handle (Self)), [Scene_Format_Importer_Argument'Address],
+         System.Null_Address);
    end Remove_Scene_Format_Importer_Plugin;
 
    Add_Scene_Post_Import_Plugin_Bind : Runtime.Method_Cache;
@@ -559,8 +594,8 @@ package body Godot.EditorPlugin is
       First_Priority_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (First_Priority);
    begin
       Runtime.Call (Add_Scene_Post_Import_Plugin_Bind, "EditorPlugin", "add_scene_post_import_plugin", 3492436322,
-         Godot.Handle (Self), [Scene_Import_Plugin_Argument'Address, First_Priority_Argument'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Scene_Import_Plugin_Argument'Address,
+         First_Priority_Argument'Address], System.Null_Address);
    end Add_Scene_Post_Import_Plugin;
 
    Remove_Scene_Post_Import_Plugin_Bind : Runtime.Method_Cache;
@@ -571,7 +606,8 @@ package body Godot.EditorPlugin is
       Scene_Import_Plugin_Argument : aliased constant System.Address := Godot.Handle (Scene_Import_Plugin);
    begin
       Runtime.Call (Remove_Scene_Post_Import_Plugin_Bind, "EditorPlugin", "remove_scene_post_import_plugin",
-         3045178206, Godot.Handle (Self), [Scene_Import_Plugin_Argument'Address], System.Null_Address);
+         3045178206, Runtime.Not_Null (Godot.Handle (Self)), [Scene_Import_Plugin_Argument'Address],
+         System.Null_Address);
    end Remove_Scene_Post_Import_Plugin;
 
    Get_Editor_Interface_Bind : Runtime.Method_Cache;
@@ -581,9 +617,9 @@ package body Godot.EditorPlugin is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Editor_Interface_Bind, "EditorPlugin", "get_editor_interface", 4223731786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.EditorInterface.EditorInterface'Class (Runtime.Wrap (Result,
-         Godot.EditorInterface.EditorInterface'Tag, Counted => False, Owned => True));
+         Godot.EditorInterface.EditorInterface'Tag, Owned => False));
    end Get_Editor_Interface;
 
    Get_Script_Create_Dialog_Bind : Runtime.Method_Cache;
@@ -593,9 +629,9 @@ package body Godot.EditorPlugin is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Script_Create_Dialog_Bind, "EditorPlugin", "get_script_create_dialog", 3121871482,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.ScriptCreateDialog.ScriptCreateDialog'Class (Runtime.Wrap (Result,
-         Godot.ScriptCreateDialog.ScriptCreateDialog'Tag, Counted => False, Owned => True));
+         Godot.ScriptCreateDialog.ScriptCreateDialog'Tag, Owned => False));
    end Get_Script_Create_Dialog;
 
    Add_Debugger_Plugin_Bind : Runtime.Method_Cache;
@@ -605,8 +641,8 @@ package body Godot.EditorPlugin is
       Script : Godot.EditorDebuggerPlugin.EditorDebuggerPlugin'Class) is
       Script_Argument : aliased constant System.Address := Godot.Handle (Script);
    begin
-      Runtime.Call (Add_Debugger_Plugin_Bind, "EditorPlugin", "add_debugger_plugin", 3749880309, Godot.Handle (Self),
-         [Script_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Debugger_Plugin_Bind, "EditorPlugin", "add_debugger_plugin", 3749880309,
+         Runtime.Not_Null (Godot.Handle (Self)), [Script_Argument'Address], System.Null_Address);
    end Add_Debugger_Plugin;
 
    Remove_Debugger_Plugin_Bind : Runtime.Method_Cache;
@@ -617,7 +653,7 @@ package body Godot.EditorPlugin is
       Script_Argument : aliased constant System.Address := Godot.Handle (Script);
    begin
       Runtime.Call (Remove_Debugger_Plugin_Bind, "EditorPlugin", "remove_debugger_plugin", 3749880309,
-         Godot.Handle (Self), [Script_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Script_Argument'Address], System.Null_Address);
    end Remove_Debugger_Plugin;
 
    Get_Plugin_Version_Bind : Runtime.Method_Cache;
@@ -625,8 +661,8 @@ package body Godot.EditorPlugin is
    function Get_Plugin_Version (Self : Godot.EditorPlugin.EditorPlugin) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Plugin_Version_Bind, "EditorPlugin", "get_plugin_version", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Plugin_Version_Bind, "EditorPlugin", "get_plugin_version", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Plugin_Version;
 
@@ -643,6 +679,15 @@ package body Godot.EditorPlugin is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -1035,8 +1080,167 @@ package body Godot.EditorPlugin is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -1045,7 +1249,7 @@ package body Godot.EditorPlugin is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("EditorPlugin", Godot.EditorPlugin.EditorPlugin'Tag, Make'Access);
+      Runtime.Register_Class ("EditorPlugin", Godot.EditorPlugin.EditorPlugin'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

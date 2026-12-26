@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Resource;
 with Godot.ResourceFormatLoader;
 with Godot.Runtime;
@@ -30,12 +31,12 @@ package body Godot.ResourceLoader is
    function Singleton return ResourceLoader is
    begin
       return ResourceLoader (Runtime.Wrap (Runtime.Singleton (Singleton_Object, "ResourceLoader"), ResourceLoader'Tag,
-        Counted => False, Owned => False));
+        Owned => False));
    end Singleton;
 
    function Create return ResourceLoader'Class is
    begin
-      return ResourceLoader'Class (Runtime.Construct_Object ("ResourceLoader", ResourceLoader'Tag, Counted => False));
+      return ResourceLoader'Class (Runtime.Construct_Object ("ResourceLoader", ResourceLoader'Tag));
    end Create;
 
    Load_Threaded_Request_Bind : Runtime.Method_Cache;
@@ -43,7 +44,7 @@ package body Godot.ResourceLoader is
    function Load_Threaded_Request
      (Self            : Godot.ResourceLoader.ResourceLoader;
       Path            : Godot.GString;
-      Type_Hint       : Godot.GString := +"";
+      Type_Hint       : Godot.GString := "";
       Use_Sub_Threads : Boolean := False;
       Cache_Mode      : Godot.ResourceLoader.CacheMode := Godot.ResourceLoader.CACHE_MODE_REUSE)
      return Godot.Global_Scope.Error is
@@ -53,9 +54,23 @@ package body Godot.ResourceLoader is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Load_Threaded_Request_Bind, "ResourceLoader", "load_threaded_request", 3614384323,
-         Godot.Handle (Self), [Path.Value.Native'Address, Type_Hint.Value.Native'Address,
+         Runtime.Not_Null (Godot.Handle (Self)), [Path.Value.Native'Address, Type_Hint.Value.Native'Address,
          Use_Sub_Threads_Argument'Address, Cache_Mode_Argument'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Load_Threaded_Request;
+
+   procedure Load_Threaded_Request
+     (Self            : Godot.ResourceLoader.ResourceLoader;
+      Path            : Godot.GString;
+      Type_Hint       : Godot.GString := "";
+      Use_Sub_Threads : Boolean := False;
+      Cache_Mode      : Godot.ResourceLoader.CacheMode := Godot.ResourceLoader.CACHE_MODE_REUSE) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Load_Threaded_Request (Self => Self, Path => Path,
+        Type_Hint => Type_Hint, Use_Sub_Threads => Use_Sub_Threads, Cache_Mode => Cache_Mode);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "ResourceLoader.load_threaded_request: " & Status_Of_Call'Image;
+      end if;
    end Load_Threaded_Request;
 
    Load_Threaded_Get_Status_Bind : Runtime.Method_Cache;
@@ -67,7 +82,8 @@ package body Godot.ResourceLoader is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Load_Threaded_Get_Status_Bind, "ResourceLoader", "load_threaded_get_status", 4137685479,
-         Godot.Handle (Self), [Path.Value.Native'Address, Progress.Value.Native'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Path.Value.Native'Address, Progress.Value.Native'Address],
+         Result'Address);
       return Godot.ResourceLoader.ThreadLoadStatus'Enum_Val (Result);
    end Load_Threaded_Get_Status;
 
@@ -78,10 +94,9 @@ package body Godot.ResourceLoader is
       Path : Godot.GString) return Godot.Resource.Resource'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Load_Threaded_Get_Bind, "ResourceLoader", "load_threaded_get", 1748875256, Godot.Handle (Self),
-         [Path.Value.Native'Address], Result'Address);
-      return Godot.Resource.Resource'Class (Runtime.Wrap (Result, Godot.Resource.Resource'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Load_Threaded_Get_Bind, "ResourceLoader", "load_threaded_get", 1748875256,
+         Runtime.Not_Null (Godot.Handle (Self)), [Path.Value.Native'Address], Result'Address);
+      return Godot.Resource.Resource'Class (Runtime.Wrap (Result, Godot.Resource.Resource'Tag, Owned => True));
    end Load_Threaded_Get;
 
    Load_Bind : Runtime.Method_Cache;
@@ -89,17 +104,16 @@ package body Godot.ResourceLoader is
    function Load
      (Self       : Godot.ResourceLoader.ResourceLoader;
       Path       : Godot.GString;
-      Type_Hint  : Godot.GString := +"";
+      Type_Hint  : Godot.GString := "";
       Cache_Mode : Godot.ResourceLoader.CacheMode := Godot.ResourceLoader.CACHE_MODE_REUSE)
      return Godot.Resource.Resource'Class is
       Cache_Mode_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.ResourceLoader.CacheMode'Enum_Rep (Cache_Mode);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Load_Bind, "ResourceLoader", "load", 3358495409, Godot.Handle (Self), [Path.Value.Native'Address,
-         Type_Hint.Value.Native'Address, Cache_Mode_Argument'Address], Result'Address);
-      return Godot.Resource.Resource'Class (Runtime.Wrap (Result, Godot.Resource.Resource'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Load_Bind, "ResourceLoader", "load", 3358495409, Runtime.Not_Null (Godot.Handle (Self)),
+         [Path.Value.Native'Address, Type_Hint.Value.Native'Address, Cache_Mode_Argument'Address], Result'Address);
+      return Godot.Resource.Resource'Class (Runtime.Wrap (Result, Godot.Resource.Resource'Tag, Owned => True));
    end Load;
 
    Get_Recognized_Extensions_For_Type_Bind : Runtime.Method_Cache;
@@ -110,7 +124,8 @@ package body Godot.ResourceLoader is
       Result : aliased Godot.PackedStringArray;
    begin
       Runtime.Call (Get_Recognized_Extensions_For_Type_Bind, "ResourceLoader", "get_recognized_extensions_for_type",
-         3538744774, Godot.Handle (Self), [Type_Value.Value.Native'Address], Result.Value.Native'Address);
+         3538744774, Runtime.Not_Null (Godot.Handle (Self)), [Type_Value.Value.Native'Address],
+         Result.Value.Native'Address);
       return Result;
    end Get_Recognized_Extensions_For_Type;
 
@@ -124,7 +139,8 @@ package body Godot.ResourceLoader is
       At_Front_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (At_Front);
    begin
       Runtime.Call (Add_Resource_Format_Loader_Bind, "ResourceLoader", "add_resource_format_loader", 2896595483,
-         Godot.Handle (Self), [Format_Loader_Argument'Address, At_Front_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Format_Loader_Argument'Address, At_Front_Argument'Address],
+         System.Null_Address);
    end Add_Resource_Format_Loader;
 
    Remove_Resource_Format_Loader_Bind : Runtime.Method_Cache;
@@ -135,7 +151,7 @@ package body Godot.ResourceLoader is
       Format_Loader_Argument : aliased constant System.Address := Godot.Handle (Format_Loader);
    begin
       Runtime.Call (Remove_Resource_Format_Loader_Bind, "ResourceLoader", "remove_resource_format_loader", 405397102,
-         Godot.Handle (Self), [Format_Loader_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Format_Loader_Argument'Address], System.Null_Address);
    end Remove_Resource_Format_Loader;
 
    Set_Abort_On_Missing_Resources_Bind : Runtime.Method_Cache;
@@ -144,7 +160,7 @@ package body Godot.ResourceLoader is
       Abort_Value_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Abort_Value);
    begin
       Runtime.Call (Set_Abort_On_Missing_Resources_Bind, "ResourceLoader", "set_abort_on_missing_resources",
-         2586408642, Godot.Handle (Self), [Abort_Value_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Abort_Value_Argument'Address], System.Null_Address);
    end Set_Abort_On_Missing_Resources;
 
    Get_Dependencies_Bind : Runtime.Method_Cache;
@@ -154,8 +170,8 @@ package body Godot.ResourceLoader is
       Path : Godot.GString) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Dependencies_Bind, "ResourceLoader", "get_dependencies", 3538744774, Godot.Handle (Self),
-         [Path.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Dependencies_Bind, "ResourceLoader", "get_dependencies", 3538744774,
+         Runtime.Not_Null (Godot.Handle (Self)), [Path.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Dependencies;
 
@@ -164,8 +180,8 @@ package body Godot.ResourceLoader is
    function Has_Cached (Self : Godot.ResourceLoader.ResourceLoader; Path : Godot.GString) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Cached_Bind, "ResourceLoader", "has_cached", 2323990056, Godot.Handle (Self),
-         [Path.Value.Native'Address], Result'Address);
+      Runtime.Call (Has_Cached_Bind, "ResourceLoader", "has_cached", 2323990056,
+         Runtime.Not_Null (Godot.Handle (Self)), [Path.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Cached;
 
@@ -176,10 +192,9 @@ package body Godot.ResourceLoader is
       Path : Godot.GString) return Godot.Resource.Resource'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Cached_Ref_Bind, "ResourceLoader", "get_cached_ref", 1748875256, Godot.Handle (Self),
-         [Path.Value.Native'Address], Result'Address);
-      return Godot.Resource.Resource'Class (Runtime.Wrap (Result, Godot.Resource.Resource'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Cached_Ref_Bind, "ResourceLoader", "get_cached_ref", 1748875256,
+         Runtime.Not_Null (Godot.Handle (Self)), [Path.Value.Native'Address], Result'Address);
+      return Godot.Resource.Resource'Class (Runtime.Wrap (Result, Godot.Resource.Resource'Tag, Owned => True));
    end Get_Cached_Ref;
 
    Exists_Bind : Runtime.Method_Cache;
@@ -187,10 +202,10 @@ package body Godot.ResourceLoader is
    function Exists
      (Self      : Godot.ResourceLoader.ResourceLoader;
       Path      : Godot.GString;
-      Type_Hint : Godot.GString := +"") return Boolean is
+      Type_Hint : Godot.GString := "") return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Exists_Bind, "ResourceLoader", "exists", 4185558881, Godot.Handle (Self),
+      Runtime.Call (Exists_Bind, "ResourceLoader", "exists", 4185558881, Runtime.Not_Null (Godot.Handle (Self)),
          [Path.Value.Native'Address, Type_Hint.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Exists;
@@ -202,8 +217,8 @@ package body Godot.ResourceLoader is
       Path : Godot.GString) return Long_Long_Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Resource_Uid_Bind, "ResourceLoader", "get_resource_uid", 1597066294, Godot.Handle (Self),
-         [Path.Value.Native'Address], Result'Address);
+      Runtime.Call (Get_Resource_Uid_Bind, "ResourceLoader", "get_resource_uid", 1597066294,
+         Runtime.Not_Null (Godot.Handle (Self)), [Path.Value.Native'Address], Result'Address);
       return Long_Long_Integer (Result);
    end Get_Resource_Uid;
 
@@ -212,8 +227,8 @@ package body Godot.ResourceLoader is
    function Get_Resource_Type (Self : Godot.ResourceLoader.ResourceLoader; Path : Godot.GString) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Resource_Type_Bind, "ResourceLoader", "get_resource_type", 1703090593, Godot.Handle (Self),
-         [Path.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Resource_Type_Bind, "ResourceLoader", "get_resource_type", 1703090593,
+         Runtime.Not_Null (Godot.Handle (Self)), [Path.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Resource_Type;
 
@@ -224,9 +239,108 @@ package body Godot.ResourceLoader is
       Directory_Path : Godot.GString) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (List_Directory_Bind, "ResourceLoader", "list_directory", 3538744774, Godot.Handle (Self),
-         [Directory_Path.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (List_Directory_Bind, "ResourceLoader", "list_directory", 3538744774,
+         Runtime.Not_Null (Godot.Handle (Self)), [Directory_Path.Value.Native'Address], Result.Value.Native'Address);
       return Result;
+   end List_Directory;
+
+   function Load_Threaded_Request
+     (Path            : Godot.GString;
+      Type_Hint       : Godot.GString := "";
+      Use_Sub_Threads : Boolean := False;
+      Cache_Mode      : Godot.ResourceLoader.CacheMode := Godot.ResourceLoader.CACHE_MODE_REUSE)
+     return Godot.Global_Scope.Error is
+   begin
+      return Load_Threaded_Request (Singleton, Path => Path, Type_Hint => Type_Hint,
+        Use_Sub_Threads => Use_Sub_Threads, Cache_Mode => Cache_Mode);
+   end Load_Threaded_Request;
+
+   procedure Load_Threaded_Request
+     (Path            : Godot.GString;
+      Type_Hint       : Godot.GString := "";
+      Use_Sub_Threads : Boolean := False;
+      Cache_Mode      : Godot.ResourceLoader.CacheMode := Godot.ResourceLoader.CACHE_MODE_REUSE) is
+   begin
+      Load_Threaded_Request (Singleton, Path => Path, Type_Hint => Type_Hint, Use_Sub_Threads => Use_Sub_Threads,
+        Cache_Mode => Cache_Mode);
+   end Load_Threaded_Request;
+
+   function Load_Threaded_Get_Status
+     (Path     : Godot.GString;
+      Progress : Godot.GArray := Godot.Empty) return Godot.ResourceLoader.ThreadLoadStatus is
+   begin
+      return Load_Threaded_Get_Status (Singleton, Path => Path, Progress => Progress);
+   end Load_Threaded_Get_Status;
+
+   function Load_Threaded_Get (Path : Godot.GString) return Godot.Resource.Resource'Class is
+   begin
+      return Load_Threaded_Get (Singleton, Path => Path);
+   end Load_Threaded_Get;
+
+   function Load
+     (Path       : Godot.GString;
+      Type_Hint  : Godot.GString := "";
+      Cache_Mode : Godot.ResourceLoader.CacheMode := Godot.ResourceLoader.CACHE_MODE_REUSE)
+     return Godot.Resource.Resource'Class is
+   begin
+      return Load (Singleton, Path => Path, Type_Hint => Type_Hint, Cache_Mode => Cache_Mode);
+   end Load;
+
+   function Get_Recognized_Extensions_For_Type (Type_Value : Godot.GString) return Godot.PackedStringArray is
+   begin
+      return Get_Recognized_Extensions_For_Type (Singleton, Type_Value => Type_Value);
+   end Get_Recognized_Extensions_For_Type;
+
+   procedure Add_Resource_Format_Loader
+     (Format_Loader : Godot.ResourceFormatLoader.ResourceFormatLoader'Class;
+      At_Front      : Boolean := False) is
+   begin
+      Add_Resource_Format_Loader (Singleton, Format_Loader => Format_Loader, At_Front => At_Front);
+   end Add_Resource_Format_Loader;
+
+   procedure Remove_Resource_Format_Loader (Format_Loader : Godot.ResourceFormatLoader.ResourceFormatLoader'Class) is
+   begin
+      Remove_Resource_Format_Loader (Singleton, Format_Loader => Format_Loader);
+   end Remove_Resource_Format_Loader;
+
+   procedure Set_Abort_On_Missing_Resources (Abort_Value : Boolean) is
+   begin
+      Set_Abort_On_Missing_Resources (Singleton, Abort_Value => Abort_Value);
+   end Set_Abort_On_Missing_Resources;
+
+   function Get_Dependencies (Path : Godot.GString) return Godot.PackedStringArray is
+   begin
+      return Get_Dependencies (Singleton, Path => Path);
+   end Get_Dependencies;
+
+   function Has_Cached (Path : Godot.GString) return Boolean is
+   begin
+      return Has_Cached (Singleton, Path => Path);
+   end Has_Cached;
+
+   function Get_Cached_Ref (Path : Godot.GString) return Godot.Resource.Resource'Class is
+   begin
+      return Get_Cached_Ref (Singleton, Path => Path);
+   end Get_Cached_Ref;
+
+   function Exists (Path : Godot.GString; Type_Hint : Godot.GString := "") return Boolean is
+   begin
+      return Exists (Singleton, Path => Path, Type_Hint => Type_Hint);
+   end Exists;
+
+   function Get_Resource_Uid (Path : Godot.GString) return Long_Long_Integer is
+   begin
+      return Get_Resource_Uid (Singleton, Path => Path);
+   end Get_Resource_Uid;
+
+   function Get_Resource_Type (Path : Godot.GString) return Godot.GString is
+   begin
+      return Get_Resource_Type (Singleton, Path => Path);
+   end Get_Resource_Type;
+
+   function List_Directory (Directory_Path : Godot.GString) return Godot.PackedStringArray is
+   begin
+      return List_Directory (Singleton, Directory_Path => Directory_Path);
    end List_Directory;
 
    package body Extension is
@@ -243,6 +357,15 @@ package body Godot.ResourceLoader is
          return Conversions.To_Address (Instance);
       end New_Instance;
 
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
+
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
       begin
@@ -255,8 +378,167 @@ package body Godot.ResourceLoader is
       begin
          Class := Registry.New_Class (Name, "ResourceLoader", New_Instance'Unrestricted_Access,
            Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -265,7 +547,7 @@ package body Godot.ResourceLoader is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("ResourceLoader", Godot.ResourceLoader.ResourceLoader'Tag, Make'Access);
+      Runtime.Register_Class ("ResourceLoader", Godot.ResourceLoader.ResourceLoader'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

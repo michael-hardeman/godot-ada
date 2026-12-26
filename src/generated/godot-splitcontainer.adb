@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Virtuals;
@@ -31,15 +32,15 @@ package body Godot.SplitContainer is
 
    function Create return SplitContainer'Class is
    begin
-      return SplitContainer'Class (Runtime.Construct_Object ("SplitContainer", SplitContainer'Tag, Counted => False));
+      return SplitContainer'Class (Runtime.Construct_Object ("SplitContainer", SplitContainer'Tag));
    end Create;
 
    Set_Split_Offsets_Bind : Runtime.Method_Cache;
 
    procedure Set_Split_Offsets (Self : Godot.SplitContainer.SplitContainer; Offsets : Godot.PackedInt32Array) is
    begin
-      Runtime.Call (Set_Split_Offsets_Bind, "SplitContainer", "set_split_offsets", 3614634198, Godot.Handle (Self),
-         [Offsets.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Split_Offsets_Bind, "SplitContainer", "set_split_offsets", 3614634198,
+         Runtime.Not_Null (Godot.Handle (Self)), [Offsets.Value.Native'Address], System.Null_Address);
    end Set_Split_Offsets;
 
    Get_Split_Offsets_Bind : Runtime.Method_Cache;
@@ -47,8 +48,8 @@ package body Godot.SplitContainer is
    function Get_Split_Offsets (Self : Godot.SplitContainer.SplitContainer) return Godot.PackedInt32Array is
       Result : aliased Godot.PackedInt32Array;
    begin
-      Runtime.Call (Get_Split_Offsets_Bind, "SplitContainer", "get_split_offsets", 1930428628, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Split_Offsets_Bind, "SplitContainer", "get_split_offsets", 1930428628,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Split_Offsets;
 
@@ -57,8 +58,8 @@ package body Godot.SplitContainer is
    procedure Clamp_Split_Offset (Self : Godot.SplitContainer.SplitContainer; Priority_Index : Integer := 0) is
       Priority_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Priority_Index);
    begin
-      Runtime.Call (Clamp_Split_Offset_Bind, "SplitContainer", "clamp_split_offset", 1995695955, Godot.Handle (Self),
-         [Priority_Index_Argument'Address], System.Null_Address);
+      Runtime.Call (Clamp_Split_Offset_Bind, "SplitContainer", "clamp_split_offset", 1995695955,
+         Runtime.Not_Null (Godot.Handle (Self)), [Priority_Index_Argument'Address], System.Null_Address);
    end Clamp_Split_Offset;
 
    Set_Collapsed_Bind : Runtime.Method_Cache;
@@ -66,8 +67,8 @@ package body Godot.SplitContainer is
    procedure Set_Collapsed (Self : Godot.SplitContainer.SplitContainer; Collapsed : Boolean) is
       Collapsed_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Collapsed);
    begin
-      Runtime.Call (Set_Collapsed_Bind, "SplitContainer", "set_collapsed", 2586408642, Godot.Handle (Self),
-         [Collapsed_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Collapsed_Bind, "SplitContainer", "set_collapsed", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Collapsed_Argument'Address], System.Null_Address);
    end Set_Collapsed;
 
    Is_Collapsed_Bind : Runtime.Method_Cache;
@@ -75,8 +76,8 @@ package body Godot.SplitContainer is
    function Is_Collapsed (Self : Godot.SplitContainer.SplitContainer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Collapsed_Bind, "SplitContainer", "is_collapsed", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Collapsed_Bind, "SplitContainer", "is_collapsed", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Collapsed;
 
@@ -88,7 +89,7 @@ package body Godot.SplitContainer is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.SplitContainer.DraggerVisibility'Enum_Rep (Mode);
    begin
       Runtime.Call (Set_Dragger_Visibility_Bind, "SplitContainer", "set_dragger_visibility", 1168273952,
-         Godot.Handle (Self), [Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Dragger_Visibility;
 
    Get_Dragger_Visibility_Bind : Runtime.Method_Cache;
@@ -98,7 +99,7 @@ package body Godot.SplitContainer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Dragger_Visibility_Bind, "SplitContainer", "get_dragger_visibility", 967297479,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.SplitContainer.DraggerVisibility'Enum_Val (Result);
    end Get_Dragger_Visibility;
 
@@ -107,8 +108,8 @@ package body Godot.SplitContainer is
    procedure Set_Vertical (Self : Godot.SplitContainer.SplitContainer; Vertical : Boolean) is
       Vertical_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Vertical);
    begin
-      Runtime.Call (Set_Vertical_Bind, "SplitContainer", "set_vertical", 2586408642, Godot.Handle (Self),
-         [Vertical_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Vertical_Bind, "SplitContainer", "set_vertical", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Vertical_Argument'Address], System.Null_Address);
    end Set_Vertical;
 
    Is_Vertical_Bind : Runtime.Method_Cache;
@@ -116,8 +117,8 @@ package body Godot.SplitContainer is
    function Is_Vertical (Self : Godot.SplitContainer.SplitContainer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Vertical_Bind, "SplitContainer", "is_vertical", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Vertical_Bind, "SplitContainer", "is_vertical", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Vertical;
 
@@ -127,7 +128,7 @@ package body Godot.SplitContainer is
       Dragging_Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Dragging_Enabled);
    begin
       Runtime.Call (Set_Dragging_Enabled_Bind, "SplitContainer", "set_dragging_enabled", 2586408642,
-         Godot.Handle (Self), [Dragging_Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Dragging_Enabled_Argument'Address], System.Null_Address);
    end Set_Dragging_Enabled;
 
    Is_Dragging_Enabled_Bind : Runtime.Method_Cache;
@@ -135,8 +136,8 @@ package body Godot.SplitContainer is
    function Is_Dragging_Enabled (Self : Godot.SplitContainer.SplitContainer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Dragging_Enabled_Bind, "SplitContainer", "is_dragging_enabled", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Dragging_Enabled_Bind, "SplitContainer", "is_dragging_enabled", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Dragging_Enabled;
 
@@ -146,7 +147,7 @@ package body Godot.SplitContainer is
       Margin_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Margin);
    begin
       Runtime.Call (Set_Drag_Area_Margin_Begin_Bind, "SplitContainer", "set_drag_area_margin_begin", 1286410249,
-         Godot.Handle (Self), [Margin_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Margin_Argument'Address], System.Null_Address);
    end Set_Drag_Area_Margin_Begin;
 
    Get_Drag_Area_Margin_Begin_Bind : Runtime.Method_Cache;
@@ -155,7 +156,7 @@ package body Godot.SplitContainer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Drag_Area_Margin_Begin_Bind, "SplitContainer", "get_drag_area_margin_begin", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Drag_Area_Margin_Begin;
 
@@ -165,7 +166,7 @@ package body Godot.SplitContainer is
       Margin_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Margin);
    begin
       Runtime.Call (Set_Drag_Area_Margin_End_Bind, "SplitContainer", "set_drag_area_margin_end", 1286410249,
-         Godot.Handle (Self), [Margin_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Margin_Argument'Address], System.Null_Address);
    end Set_Drag_Area_Margin_End;
 
    Get_Drag_Area_Margin_End_Bind : Runtime.Method_Cache;
@@ -174,7 +175,7 @@ package body Godot.SplitContainer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Drag_Area_Margin_End_Bind, "SplitContainer", "get_drag_area_margin_end", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Drag_Area_Margin_End;
 
@@ -184,7 +185,7 @@ package body Godot.SplitContainer is
       Offset_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Offset);
    begin
       Runtime.Call (Set_Drag_Area_Offset_Bind, "SplitContainer", "set_drag_area_offset", 1286410249,
-         Godot.Handle (Self), [Offset_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Offset_Argument'Address], System.Null_Address);
    end Set_Drag_Area_Offset;
 
    Get_Drag_Area_Offset_Bind : Runtime.Method_Cache;
@@ -193,7 +194,7 @@ package body Godot.SplitContainer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Drag_Area_Offset_Bind, "SplitContainer", "get_drag_area_offset", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Drag_Area_Offset;
 
@@ -206,7 +207,8 @@ package body Godot.SplitContainer is
         Boolean'Pos (Drag_Area_Highlight_In_Editor);
    begin
       Runtime.Call (Set_Drag_Area_Highlight_In_Editor_Bind, "SplitContainer", "set_drag_area_highlight_in_editor",
-         2586408642, Godot.Handle (Self), [Drag_Area_Highlight_In_Editor_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Drag_Area_Highlight_In_Editor_Argument'Address],
+         System.Null_Address);
    end Set_Drag_Area_Highlight_In_Editor;
 
    Is_Drag_Area_Highlight_In_Editor_Enabled_Bind : Runtime.Method_Cache;
@@ -215,8 +217,8 @@ package body Godot.SplitContainer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Drag_Area_Highlight_In_Editor_Enabled_Bind, "SplitContainer",
-         "is_drag_area_highlight_in_editor_enabled", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+         "is_drag_area_highlight_in_editor_enabled", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Drag_Area_Highlight_In_Editor_Enabled;
 
@@ -226,7 +228,7 @@ package body Godot.SplitContainer is
       Result : aliased Godot.GArray;
    begin
       Runtime.Call (Get_Drag_Area_Controls_Bind, "SplitContainer", "get_drag_area_controls", 2915620761,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Drag_Area_Controls;
 
@@ -236,7 +238,7 @@ package body Godot.SplitContainer is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Touch_Dragger_Enabled_Bind, "SplitContainer", "set_touch_dragger_enabled", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Touch_Dragger_Enabled;
 
    Is_Touch_Dragger_Enabled_Bind : Runtime.Method_Cache;
@@ -245,7 +247,7 @@ package body Godot.SplitContainer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Touch_Dragger_Enabled_Bind, "SplitContainer", "is_touch_dragger_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Touch_Dragger_Enabled;
 
@@ -255,7 +257,7 @@ package body Godot.SplitContainer is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Drag_Nested_Intersections_Bind, "SplitContainer", "set_drag_nested_intersections", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Drag_Nested_Intersections;
 
    Is_Dragging_Nested_Intersections_Bind : Runtime.Method_Cache;
@@ -264,7 +266,7 @@ package body Godot.SplitContainer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Dragging_Nested_Intersections_Bind, "SplitContainer", "is_dragging_nested_intersections",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Dragging_Nested_Intersections;
 
@@ -274,9 +276,8 @@ package body Godot.SplitContainer is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Drag_Area_Control_Bind, "SplitContainer", "get_drag_area_control", 829782337,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Control.Control'Class (Runtime.Wrap (Result, Godot.Control.Control'Tag, Counted => False,
-         Owned => True));
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Control.Control'Class (Runtime.Wrap (Result, Godot.Control.Control'Tag, Owned => False));
    end Get_Drag_Area_Control;
 
    Set_Split_Offset_Bind : Runtime.Method_Cache;
@@ -284,8 +285,8 @@ package body Godot.SplitContainer is
    procedure Set_Split_Offset (Self : Godot.SplitContainer.SplitContainer; Offset : Integer) is
       Offset_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Offset);
    begin
-      Runtime.Call (Set_Split_Offset_Bind, "SplitContainer", "set_split_offset", 1286410249, Godot.Handle (Self),
-         [Offset_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Split_Offset_Bind, "SplitContainer", "set_split_offset", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Offset_Argument'Address], System.Null_Address);
    end Set_Split_Offset;
 
    Get_Split_Offset_Bind : Runtime.Method_Cache;
@@ -293,8 +294,8 @@ package body Godot.SplitContainer is
    function Get_Split_Offset (Self : Godot.SplitContainer.SplitContainer) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Split_Offset_Bind, "SplitContainer", "get_split_offset", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Split_Offset_Bind, "SplitContainer", "get_split_offset", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Split_Offset;
 
@@ -311,6 +312,15 @@ package body Godot.SplitContainer is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -632,8 +642,167 @@ package body Godot.SplitContainer is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -642,7 +811,7 @@ package body Godot.SplitContainer is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("SplitContainer", Godot.SplitContainer.SplitContainer'Tag, Make'Access);
+      Runtime.Register_Class ("SplitContainer", Godot.SplitContainer.SplitContainer'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

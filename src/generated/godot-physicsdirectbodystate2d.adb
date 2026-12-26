@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.PhysicsDirectSpaceState2D;
 with Godot.Runtime;
 with System;
@@ -29,7 +30,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Total_Gravity_Bind, "PhysicsDirectBodyState2D", "get_total_gravity", 3341600327,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Total_Gravity;
 
@@ -39,7 +40,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Total_Linear_Damp_Bind, "PhysicsDirectBodyState2D", "get_total_linear_damp", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Total_Linear_Damp;
 
@@ -49,7 +50,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Total_Angular_Damp_Bind, "PhysicsDirectBodyState2D", "get_total_angular_damp", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Total_Angular_Damp;
 
@@ -59,7 +60,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Center_Of_Mass_Bind, "PhysicsDirectBodyState2D", "get_center_of_mass", 3341600327,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Center_Of_Mass;
 
@@ -70,7 +71,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Center_Of_Mass_Local_Bind, "PhysicsDirectBodyState2D", "get_center_of_mass_local", 3341600327,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Center_Of_Mass_Local;
 
@@ -80,7 +81,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Inverse_Mass_Bind, "PhysicsDirectBodyState2D", "get_inverse_mass", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Inverse_Mass;
 
@@ -90,7 +91,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Inverse_Inertia_Bind, "PhysicsDirectBodyState2D", "get_inverse_inertia", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Inverse_Inertia;
 
@@ -102,7 +103,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Velocity_Argument : aliased constant Godot.Vector2 := Velocity;
    begin
       Runtime.Call (Set_Linear_Velocity_Bind, "PhysicsDirectBodyState2D", "set_linear_velocity", 743155724,
-         Godot.Handle (Self), [Velocity_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Velocity_Argument'Address], System.Null_Address);
    end Set_Linear_Velocity;
 
    Get_Linear_Velocity_Bind : Runtime.Method_Cache;
@@ -111,7 +112,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Linear_Velocity_Bind, "PhysicsDirectBodyState2D", "get_linear_velocity", 3341600327,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Linear_Velocity;
 
@@ -121,7 +122,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Velocity_Argument : aliased constant Long_Float := Long_Float (Velocity);
    begin
       Runtime.Call (Set_Angular_Velocity_Bind, "PhysicsDirectBodyState2D", "set_angular_velocity", 373806689,
-         Godot.Handle (Self), [Velocity_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Velocity_Argument'Address], System.Null_Address);
    end Set_Angular_Velocity;
 
    Get_Angular_Velocity_Bind : Runtime.Method_Cache;
@@ -130,7 +131,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Angular_Velocity_Bind, "PhysicsDirectBodyState2D", "get_angular_velocity", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Angular_Velocity;
 
@@ -141,8 +142,8 @@ package body Godot.PhysicsDirectBodyState2D is
       Transform : Godot.Transform2D) is
       Transform_Argument : aliased constant Godot.Transform2D := Transform;
    begin
-      Runtime.Call (Set_Transform_Bind, "PhysicsDirectBodyState2D", "set_transform", 2761652528, Godot.Handle (Self),
-         [Transform_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Transform_Bind, "PhysicsDirectBodyState2D", "set_transform", 2761652528,
+         Runtime.Not_Null (Godot.Handle (Self)), [Transform_Argument'Address], System.Null_Address);
    end Set_Transform;
 
    Get_Transform_Bind : Runtime.Method_Cache;
@@ -150,8 +151,8 @@ package body Godot.PhysicsDirectBodyState2D is
    function Get_Transform (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D) return Godot.Transform2D is
       Result : aliased Godot.Transform2D;
    begin
-      Runtime.Call (Get_Transform_Bind, "PhysicsDirectBodyState2D", "get_transform", 3814499831, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Transform_Bind, "PhysicsDirectBodyState2D", "get_transform", 3814499831,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Transform;
 
@@ -164,7 +165,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Velocity_At_Local_Position_Bind, "PhysicsDirectBodyState2D", "get_velocity_at_local_position",
-         2656412154, Godot.Handle (Self), [Local_Position_Argument'Address], Result'Address);
+         2656412154, Runtime.Not_Null (Godot.Handle (Self)), [Local_Position_Argument'Address], Result'Address);
       return Result;
    end Get_Velocity_At_Local_Position;
 
@@ -176,7 +177,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Impulse_Argument : aliased constant Godot.Vector2 := Impulse;
    begin
       Runtime.Call (Apply_Central_Impulse_Bind, "PhysicsDirectBodyState2D", "apply_central_impulse", 743155724,
-         Godot.Handle (Self), [Impulse_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Impulse_Argument'Address], System.Null_Address);
    end Apply_Central_Impulse;
 
    Apply_Torque_Impulse_Bind : Runtime.Method_Cache;
@@ -185,7 +186,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Impulse_Argument : aliased constant Long_Float := Long_Float (Impulse);
    begin
       Runtime.Call (Apply_Torque_Impulse_Bind, "PhysicsDirectBodyState2D", "apply_torque_impulse", 373806689,
-         Godot.Handle (Self), [Impulse_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Impulse_Argument'Address], System.Null_Address);
    end Apply_Torque_Impulse;
 
    Apply_Impulse_Bind : Runtime.Method_Cache;
@@ -197,8 +198,9 @@ package body Godot.PhysicsDirectBodyState2D is
       Impulse_Argument : aliased constant Godot.Vector2 := Impulse;
       Position_Argument : aliased constant Godot.Vector2 := Position;
    begin
-      Runtime.Call (Apply_Impulse_Bind, "PhysicsDirectBodyState2D", "apply_impulse", 4288681949, Godot.Handle (Self),
-         [Impulse_Argument'Address, Position_Argument'Address], System.Null_Address);
+      Runtime.Call (Apply_Impulse_Bind, "PhysicsDirectBodyState2D", "apply_impulse", 4288681949,
+         Runtime.Not_Null (Godot.Handle (Self)), [Impulse_Argument'Address, Position_Argument'Address],
+         System.Null_Address);
    end Apply_Impulse;
 
    Apply_Central_Force_Bind : Runtime.Method_Cache;
@@ -209,7 +211,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Force_Argument : aliased constant Godot.Vector2 := Force;
    begin
       Runtime.Call (Apply_Central_Force_Bind, "PhysicsDirectBodyState2D", "apply_central_force", 3862383994,
-         Godot.Handle (Self), [Force_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Force_Argument'Address], System.Null_Address);
    end Apply_Central_Force;
 
    Apply_Force_Bind : Runtime.Method_Cache;
@@ -221,8 +223,9 @@ package body Godot.PhysicsDirectBodyState2D is
       Force_Argument : aliased constant Godot.Vector2 := Force;
       Position_Argument : aliased constant Godot.Vector2 := Position;
    begin
-      Runtime.Call (Apply_Force_Bind, "PhysicsDirectBodyState2D", "apply_force", 4288681949, Godot.Handle (Self),
-         [Force_Argument'Address, Position_Argument'Address], System.Null_Address);
+      Runtime.Call (Apply_Force_Bind, "PhysicsDirectBodyState2D", "apply_force", 4288681949,
+         Runtime.Not_Null (Godot.Handle (Self)), [Force_Argument'Address, Position_Argument'Address],
+         System.Null_Address);
    end Apply_Force;
 
    Apply_Torque_Bind : Runtime.Method_Cache;
@@ -230,8 +233,8 @@ package body Godot.PhysicsDirectBodyState2D is
    procedure Apply_Torque (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D; Torque : Float) is
       Torque_Argument : aliased constant Long_Float := Long_Float (Torque);
    begin
-      Runtime.Call (Apply_Torque_Bind, "PhysicsDirectBodyState2D", "apply_torque", 373806689, Godot.Handle (Self),
-         [Torque_Argument'Address], System.Null_Address);
+      Runtime.Call (Apply_Torque_Bind, "PhysicsDirectBodyState2D", "apply_torque", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Torque_Argument'Address], System.Null_Address);
    end Apply_Torque;
 
    Add_Constant_Central_Force_Bind : Runtime.Method_Cache;
@@ -242,7 +245,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Force_Argument : aliased constant Godot.Vector2 := Force;
    begin
       Runtime.Call (Add_Constant_Central_Force_Bind, "PhysicsDirectBodyState2D", "add_constant_central_force",
-         3862383994, Godot.Handle (Self), [Force_Argument'Address], System.Null_Address);
+         3862383994, Runtime.Not_Null (Godot.Handle (Self)), [Force_Argument'Address], System.Null_Address);
    end Add_Constant_Central_Force;
 
    Add_Constant_Force_Bind : Runtime.Method_Cache;
@@ -255,7 +258,8 @@ package body Godot.PhysicsDirectBodyState2D is
       Position_Argument : aliased constant Godot.Vector2 := Position;
    begin
       Runtime.Call (Add_Constant_Force_Bind, "PhysicsDirectBodyState2D", "add_constant_force", 4288681949,
-         Godot.Handle (Self), [Force_Argument'Address, Position_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Force_Argument'Address, Position_Argument'Address],
+         System.Null_Address);
    end Add_Constant_Force;
 
    Add_Constant_Torque_Bind : Runtime.Method_Cache;
@@ -264,7 +268,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Torque_Argument : aliased constant Long_Float := Long_Float (Torque);
    begin
       Runtime.Call (Add_Constant_Torque_Bind, "PhysicsDirectBodyState2D", "add_constant_torque", 373806689,
-         Godot.Handle (Self), [Torque_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Torque_Argument'Address], System.Null_Address);
    end Add_Constant_Torque;
 
    Set_Constant_Force_Bind : Runtime.Method_Cache;
@@ -275,7 +279,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Force_Argument : aliased constant Godot.Vector2 := Force;
    begin
       Runtime.Call (Set_Constant_Force_Bind, "PhysicsDirectBodyState2D", "set_constant_force", 743155724,
-         Godot.Handle (Self), [Force_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Force_Argument'Address], System.Null_Address);
    end Set_Constant_Force;
 
    Get_Constant_Force_Bind : Runtime.Method_Cache;
@@ -284,7 +288,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Constant_Force_Bind, "PhysicsDirectBodyState2D", "get_constant_force", 3341600327,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Constant_Force;
 
@@ -294,7 +298,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Torque_Argument : aliased constant Long_Float := Long_Float (Torque);
    begin
       Runtime.Call (Set_Constant_Torque_Bind, "PhysicsDirectBodyState2D", "set_constant_torque", 373806689,
-         Godot.Handle (Self), [Torque_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Torque_Argument'Address], System.Null_Address);
    end Set_Constant_Torque;
 
    Get_Constant_Torque_Bind : Runtime.Method_Cache;
@@ -303,7 +307,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Constant_Torque_Bind, "PhysicsDirectBodyState2D", "get_constant_torque", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Constant_Torque;
 
@@ -313,7 +317,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Sleep_State_Bind, "PhysicsDirectBodyState2D", "set_sleep_state", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Sleep_State;
 
    Is_Sleeping_Bind : Runtime.Method_Cache;
@@ -321,8 +325,8 @@ package body Godot.PhysicsDirectBodyState2D is
    function Is_Sleeping (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Sleeping_Bind, "PhysicsDirectBodyState2D", "is_sleeping", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Sleeping_Bind, "PhysicsDirectBodyState2D", "is_sleeping", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Sleeping;
 
@@ -334,7 +338,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer);
    begin
       Runtime.Call (Set_Collision_Layer_Bind, "PhysicsDirectBodyState2D", "set_collision_layer", 1286410249,
-         Godot.Handle (Self), [Layer_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address], System.Null_Address);
    end Set_Collision_Layer;
 
    Get_Collision_Layer_Bind : Runtime.Method_Cache;
@@ -344,7 +348,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Collision_Layer_Bind, "PhysicsDirectBodyState2D", "get_collision_layer", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Collision_Layer;
 
@@ -356,7 +360,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Mask_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Mask);
    begin
       Runtime.Call (Set_Collision_Mask_Bind, "PhysicsDirectBodyState2D", "set_collision_mask", 1286410249,
-         Godot.Handle (Self), [Mask_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Mask_Argument'Address], System.Null_Address);
    end Set_Collision_Mask;
 
    Get_Collision_Mask_Bind : Runtime.Method_Cache;
@@ -366,7 +370,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Collision_Mask_Bind, "PhysicsDirectBodyState2D", "get_collision_mask", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Collision_Mask;
 
@@ -376,7 +380,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Contact_Count_Bind, "PhysicsDirectBodyState2D", "get_contact_count", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Contact_Count;
 
@@ -389,7 +393,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Contact_Local_Position_Bind, "PhysicsDirectBodyState2D", "get_contact_local_position",
-         2299179447, Godot.Handle (Self), [Contact_Idx_Argument'Address], Result'Address);
+         2299179447, Runtime.Not_Null (Godot.Handle (Self)), [Contact_Idx_Argument'Address], Result'Address);
       return Result;
    end Get_Contact_Local_Position;
 
@@ -402,7 +406,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Contact_Local_Normal_Bind, "PhysicsDirectBodyState2D", "get_contact_local_normal", 2299179447,
-         Godot.Handle (Self), [Contact_Idx_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Contact_Idx_Argument'Address], Result'Address);
       return Result;
    end Get_Contact_Local_Normal;
 
@@ -415,7 +419,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Contact_Local_Shape_Bind, "PhysicsDirectBodyState2D", "get_contact_local_shape", 923996154,
-         Godot.Handle (Self), [Contact_Idx_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Contact_Idx_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Contact_Local_Shape;
 
@@ -428,8 +432,8 @@ package body Godot.PhysicsDirectBodyState2D is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Contact_Local_Velocity_At_Position_Bind, "PhysicsDirectBodyState2D",
-         "get_contact_local_velocity_at_position", 2299179447, Godot.Handle (Self), [Contact_Idx_Argument'Address],
-         Result'Address);
+         "get_contact_local_velocity_at_position", 2299179447, Runtime.Not_Null (Godot.Handle (Self)),
+         [Contact_Idx_Argument'Address], Result'Address);
       return Result;
    end Get_Contact_Local_Velocity_At_Position;
 
@@ -442,7 +446,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Get_Contact_Collider_Bind, "PhysicsDirectBodyState2D", "get_contact_collider", 495598643,
-         Godot.Handle (Self), [Contact_Idx_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Contact_Idx_Argument'Address], Result'Address);
       return Result;
    end Get_Contact_Collider;
 
@@ -455,7 +459,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Contact_Collider_Position_Bind, "PhysicsDirectBodyState2D", "get_contact_collider_position",
-         2299179447, Godot.Handle (Self), [Contact_Idx_Argument'Address], Result'Address);
+         2299179447, Runtime.Not_Null (Godot.Handle (Self)), [Contact_Idx_Argument'Address], Result'Address);
       return Result;
    end Get_Contact_Collider_Position;
 
@@ -468,7 +472,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Contact_Collider_Id_Bind, "PhysicsDirectBodyState2D", "get_contact_collider_id", 923996154,
-         Godot.Handle (Self), [Contact_Idx_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Contact_Idx_Argument'Address], Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Get_Contact_Collider_Id;
 
@@ -481,9 +485,8 @@ package body Godot.PhysicsDirectBodyState2D is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Contact_Collider_Object_Bind, "PhysicsDirectBodyState2D", "get_contact_collider_object",
-         3332903315, Godot.Handle (Self), [Contact_Idx_Argument'Address], Result'Address);
-      return Godot.Object.Object'Class (Runtime.Wrap (Result, Godot.Object.Object'Tag, Counted => False,
-         Owned => True));
+         3332903315, Runtime.Not_Null (Godot.Handle (Self)), [Contact_Idx_Argument'Address], Result'Address);
+      return Godot.Object.Object'Class (Runtime.Wrap (Result, Godot.Object.Object'Tag, Owned => False));
    end Get_Contact_Collider_Object;
 
    Get_Contact_Collider_Shape_Bind : Runtime.Method_Cache;
@@ -495,7 +498,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Contact_Collider_Shape_Bind, "PhysicsDirectBodyState2D", "get_contact_collider_shape",
-         923996154, Godot.Handle (Self), [Contact_Idx_Argument'Address], Result'Address);
+         923996154, Runtime.Not_Null (Godot.Handle (Self)), [Contact_Idx_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Contact_Collider_Shape;
 
@@ -508,8 +511,8 @@ package body Godot.PhysicsDirectBodyState2D is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Contact_Collider_Velocity_At_Position_Bind, "PhysicsDirectBodyState2D",
-         "get_contact_collider_velocity_at_position", 2299179447, Godot.Handle (Self), [Contact_Idx_Argument'Address],
-         Result'Address);
+         "get_contact_collider_velocity_at_position", 2299179447, Runtime.Not_Null (Godot.Handle (Self)),
+         [Contact_Idx_Argument'Address], Result'Address);
       return Result;
    end Get_Contact_Collider_Velocity_At_Position;
 
@@ -522,7 +525,7 @@ package body Godot.PhysicsDirectBodyState2D is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Contact_Impulse_Bind, "PhysicsDirectBodyState2D", "get_contact_impulse", 2299179447,
-         Godot.Handle (Self), [Contact_Idx_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Contact_Idx_Argument'Address], Result'Address);
       return Result;
    end Get_Contact_Impulse;
 
@@ -531,8 +534,8 @@ package body Godot.PhysicsDirectBodyState2D is
    function Get_Step (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Step_Bind, "PhysicsDirectBodyState2D", "get_step", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Step_Bind, "PhysicsDirectBodyState2D", "get_step", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Step;
 
@@ -541,7 +544,7 @@ package body Godot.PhysicsDirectBodyState2D is
    procedure Integrate_Forces (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D) is
    begin
       Runtime.Call (Integrate_Forces_Bind, "PhysicsDirectBodyState2D", "integrate_forces", 3218959716,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Integrate_Forces;
 
    Get_Space_State_Bind : Runtime.Method_Cache;
@@ -552,9 +555,9 @@ package body Godot.PhysicsDirectBodyState2D is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Space_State_Bind, "PhysicsDirectBodyState2D", "get_space_state", 2506717822,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.PhysicsDirectSpaceState2D.PhysicsDirectSpaceState2D'Class (Runtime.Wrap (Result,
-         Godot.PhysicsDirectSpaceState2D.PhysicsDirectSpaceState2D'Tag, Counted => False, Owned => True));
+         Godot.PhysicsDirectSpaceState2D.PhysicsDirectSpaceState2D'Tag, Owned => False));
    end Get_Space_State;
 
    package body Extension is
@@ -571,6 +574,15 @@ package body Godot.PhysicsDirectBodyState2D is
          return Conversions.To_Address (Instance);
       end New_Instance;
 
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
+
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
       begin
@@ -583,8 +595,167 @@ package body Godot.PhysicsDirectBodyState2D is
       begin
          Class := Registry.New_Class (Name, "PhysicsDirectBodyState2D", New_Instance'Unrestricted_Access,
            Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -594,7 +765,7 @@ package body Godot.PhysicsDirectBodyState2D is
    procedure Register is
    begin
       Runtime.Register_Class ("PhysicsDirectBodyState2D", Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D'Tag,
-        Make'Access);
+        Make'Access, Counted => False);
    end Register;
 
 begin

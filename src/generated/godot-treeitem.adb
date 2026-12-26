@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Control;
 with Godot.Font;
 with Godot.Node;
@@ -39,8 +40,8 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.TreeItem.TreeCellMode'Enum_Rep (Mode);
    begin
-      Runtime.Call (Set_Cell_Mode_Bind, "TreeItem", "set_cell_mode", 289920701, Godot.Handle (Self),
-         [Column_Argument'Address, Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Cell_Mode_Bind, "TreeItem", "set_cell_mode", 289920701,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Mode_Argument'Address], System.Null_Address);
    end Set_Cell_Mode;
 
    Get_Cell_Mode_Bind : Runtime.Method_Cache;
@@ -49,8 +50,8 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Cell_Mode_Bind, "TreeItem", "get_cell_mode", 3406114978, Godot.Handle (Self),
-         [Column_Argument'Address], Result'Address);
+      Runtime.Call (Get_Cell_Mode_Bind, "TreeItem", "get_cell_mode", 3406114978,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address], Result'Address);
       return Godot.TreeItem.TreeCellMode'Enum_Val (Result);
    end Get_Cell_Mode;
 
@@ -64,7 +65,7 @@ package body Godot.TreeItem is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.Node.AutoTranslateMode'Enum_Rep (Mode);
    begin
       Runtime.Call (Set_Auto_Translate_Mode_Bind, "TreeItem", "set_auto_translate_mode", 287402019,
-         Godot.Handle (Self), [Column_Argument'Address, Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Mode_Argument'Address], System.Null_Address);
    end Set_Auto_Translate_Mode;
 
    Get_Auto_Translate_Mode_Bind : Runtime.Method_Cache;
@@ -76,7 +77,7 @@ package body Godot.TreeItem is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Auto_Translate_Mode_Bind, "TreeItem", "get_auto_translate_mode", 906302372,
-         Godot.Handle (Self), [Column_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address], Result'Address);
       return Godot.Node.AutoTranslateMode'Enum_Val (Result);
    end Get_Auto_Translate_Mode;
 
@@ -89,8 +90,9 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Multiline_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Multiline);
    begin
-      Runtime.Call (Set_Edit_Multiline_Bind, "TreeItem", "set_edit_multiline", 300928843, Godot.Handle (Self),
-         [Column_Argument'Address, Multiline_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Edit_Multiline_Bind, "TreeItem", "set_edit_multiline", 300928843,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Multiline_Argument'Address],
+         System.Null_Address);
    end Set_Edit_Multiline;
 
    Is_Edit_Multiline_Bind : Runtime.Method_Cache;
@@ -99,8 +101,8 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Edit_Multiline_Bind, "TreeItem", "is_edit_multiline", 1116898809, Godot.Handle (Self),
-         [Column_Argument'Address], Result'Address);
+      Runtime.Call (Is_Edit_Multiline_Bind, "TreeItem", "is_edit_multiline", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Edit_Multiline;
 
@@ -113,7 +115,7 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Checked_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Checked);
    begin
-      Runtime.Call (Set_Checked_Bind, "TreeItem", "set_checked", 300928843, Godot.Handle (Self),
+      Runtime.Call (Set_Checked_Bind, "TreeItem", "set_checked", 300928843, Runtime.Not_Null (Godot.Handle (Self)),
          [Column_Argument'Address, Checked_Argument'Address], System.Null_Address);
    end Set_Checked;
 
@@ -126,8 +128,9 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Indeterminate_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Indeterminate);
    begin
-      Runtime.Call (Set_Indeterminate_Bind, "TreeItem", "set_indeterminate", 300928843, Godot.Handle (Self),
-         [Column_Argument'Address, Indeterminate_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Indeterminate_Bind, "TreeItem", "set_indeterminate", 300928843,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Indeterminate_Argument'Address],
+         System.Null_Address);
    end Set_Indeterminate;
 
    Is_Checked_Bind : Runtime.Method_Cache;
@@ -136,7 +139,7 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Checked_Bind, "TreeItem", "is_checked", 1116898809, Godot.Handle (Self),
+      Runtime.Call (Is_Checked_Bind, "TreeItem", "is_checked", 1116898809, Runtime.Not_Null (Godot.Handle (Self)),
          [Column_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Checked;
@@ -147,8 +150,8 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Indeterminate_Bind, "TreeItem", "is_indeterminate", 1116898809, Godot.Handle (Self),
-         [Column_Argument'Address], Result'Address);
+      Runtime.Call (Is_Indeterminate_Bind, "TreeItem", "is_indeterminate", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Indeterminate;
 
@@ -161,8 +164,9 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Emit_Signal_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Emit_Signal);
    begin
-      Runtime.Call (Propagate_Check_Bind, "TreeItem", "propagate_check", 972357352, Godot.Handle (Self),
-         [Column_Argument'Address, Emit_Signal_Argument'Address], System.Null_Address);
+      Runtime.Call (Propagate_Check_Bind, "TreeItem", "propagate_check", 972357352,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Emit_Signal_Argument'Address],
+         System.Null_Address);
    end Propagate_Check;
 
    Set_Text_Bind : Runtime.Method_Cache;
@@ -173,8 +177,8 @@ package body Godot.TreeItem is
       Text   : Godot.GString) is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
    begin
-      Runtime.Call (Set_Text_Bind, "TreeItem", "set_text", 501894301, Godot.Handle (Self), [Column_Argument'Address,
-         Text.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Text_Bind, "TreeItem", "set_text", 501894301, Runtime.Not_Null (Godot.Handle (Self)),
+         [Column_Argument'Address, Text.Value.Native'Address], System.Null_Address);
    end Set_Text;
 
    Get_Text_Bind : Runtime.Method_Cache;
@@ -183,8 +187,8 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Text_Bind, "TreeItem", "get_text", 844755477, Godot.Handle (Self), [Column_Argument'Address],
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Text_Bind, "TreeItem", "get_text", 844755477, Runtime.Not_Null (Godot.Handle (Self)),
+         [Column_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Text;
 
@@ -196,8 +200,9 @@ package body Godot.TreeItem is
       Description : Godot.GString) is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
    begin
-      Runtime.Call (Set_Description_Bind, "TreeItem", "set_description", 501894301, Godot.Handle (Self),
-         [Column_Argument'Address, Description.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Description_Bind, "TreeItem", "set_description", 501894301,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Description.Value.Native'Address],
+         System.Null_Address);
    end Set_Description;
 
    Get_Description_Bind : Runtime.Method_Cache;
@@ -206,8 +211,8 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Description_Bind, "TreeItem", "get_description", 844755477, Godot.Handle (Self),
-         [Column_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Description_Bind, "TreeItem", "get_description", 844755477,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Description;
 
@@ -220,8 +225,9 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Direction_Argument : aliased constant Interfaces.Integer_64 := Godot.Control.TextDirection'Enum_Rep (Direction);
    begin
-      Runtime.Call (Set_Text_Direction_Bind, "TreeItem", "set_text_direction", 1707680378, Godot.Handle (Self),
-         [Column_Argument'Address, Direction_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Text_Direction_Bind, "TreeItem", "set_text_direction", 1707680378,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Direction_Argument'Address],
+         System.Null_Address);
    end Set_Text_Direction;
 
    Get_Text_Direction_Bind : Runtime.Method_Cache;
@@ -230,8 +236,8 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Text_Direction_Bind, "TreeItem", "get_text_direction", 4235602388, Godot.Handle (Self),
-         [Column_Argument'Address], Result'Address);
+      Runtime.Call (Get_Text_Direction_Bind, "TreeItem", "get_text_direction", 4235602388,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address], Result'Address);
       return Godot.Control.TextDirection'Enum_Val (Result);
    end Get_Text_Direction;
 
@@ -245,8 +251,9 @@ package body Godot.TreeItem is
       Autowrap_Mode_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.TextServer.AutowrapMode'Enum_Rep (Autowrap_Mode);
    begin
-      Runtime.Call (Set_Autowrap_Mode_Bind, "TreeItem", "set_autowrap_mode", 3633006561, Godot.Handle (Self),
-         [Column_Argument'Address, Autowrap_Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Autowrap_Mode_Bind, "TreeItem", "set_autowrap_mode", 3633006561,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Autowrap_Mode_Argument'Address],
+         System.Null_Address);
    end Set_Autowrap_Mode;
 
    Get_Autowrap_Mode_Bind : Runtime.Method_Cache;
@@ -255,8 +262,8 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Autowrap_Mode_Bind, "TreeItem", "get_autowrap_mode", 2902757236, Godot.Handle (Self),
-         [Column_Argument'Address], Result'Address);
+      Runtime.Call (Get_Autowrap_Mode_Bind, "TreeItem", "get_autowrap_mode", 2902757236,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address], Result'Address);
       return Godot.TextServer.AutowrapMode'Enum_Val (Result);
    end Get_Autowrap_Mode;
 
@@ -270,7 +277,8 @@ package body Godot.TreeItem is
       Flags_Argument : aliased constant Interfaces.Integer_64 := Runtime.To_Integer_64 (Interfaces.Unsigned_64 (Flags));
    begin
       Runtime.Call (Set_Autowrap_Trim_Flags_Bind, "TreeItem", "set_autowrap_trim_flags", 2186029660,
-         Godot.Handle (Self), [Column_Argument'Address, Flags_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Flags_Argument'Address],
+         System.Null_Address);
    end Set_Autowrap_Trim_Flags;
 
    Get_Autowrap_Trim_Flags_Bind : Runtime.Method_Cache;
@@ -282,7 +290,7 @@ package body Godot.TreeItem is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Autowrap_Trim_Flags_Bind, "TreeItem", "get_autowrap_trim_flags", 3513056523,
-         Godot.Handle (Self), [Column_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address], Result'Address);
       return Godot.TextServer.LineBreakFlag (Runtime.To_Unsigned_64 (Result));
    end Get_Autowrap_Trim_Flags;
 
@@ -297,7 +305,8 @@ package body Godot.TreeItem is
         Godot.TextServer.OverrunBehavior'Enum_Rep (Overrun_Behavior);
    begin
       Runtime.Call (Set_Text_Overrun_Behavior_Bind, "TreeItem", "set_text_overrun_behavior", 1940772195,
-         Godot.Handle (Self), [Column_Argument'Address, Overrun_Behavior_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Overrun_Behavior_Argument'Address],
+         System.Null_Address);
    end Set_Text_Overrun_Behavior;
 
    Get_Text_Overrun_Behavior_Bind : Runtime.Method_Cache;
@@ -309,7 +318,7 @@ package body Godot.TreeItem is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Text_Overrun_Behavior_Bind, "TreeItem", "get_text_overrun_behavior", 3782727860,
-         Godot.Handle (Self), [Column_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address], Result'Address);
       return Godot.TextServer.OverrunBehavior'Enum_Val (Result);
    end Get_Text_Overrun_Behavior;
 
@@ -324,7 +333,8 @@ package body Godot.TreeItem is
         Godot.TextServer.StructuredTextParser'Enum_Rep (Parser);
    begin
       Runtime.Call (Set_Structured_Text_Bidi_Override_Bind, "TreeItem", "set_structured_text_bidi_override",
-         868756907, Godot.Handle (Self), [Column_Argument'Address, Parser_Argument'Address], System.Null_Address);
+         868756907, Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Parser_Argument'Address],
+         System.Null_Address);
    end Set_Structured_Text_Bidi_Override;
 
    Get_Structured_Text_Bidi_Override_Bind : Runtime.Method_Cache;
@@ -336,7 +346,7 @@ package body Godot.TreeItem is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Structured_Text_Bidi_Override_Bind, "TreeItem", "get_structured_text_bidi_override",
-         3377823772, Godot.Handle (Self), [Column_Argument'Address], Result'Address);
+         3377823772, Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address], Result'Address);
       return Godot.TextServer.StructuredTextParser'Enum_Val (Result);
    end Get_Structured_Text_Bidi_Override;
 
@@ -349,8 +359,8 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
    begin
       Runtime.Call (Set_Structured_Text_Bidi_Override_Options_Bind, "TreeItem",
-         "set_structured_text_bidi_override_options", 537221740, Godot.Handle (Self), [Column_Argument'Address,
-         Args.Value.Native'Address], System.Null_Address);
+         "set_structured_text_bidi_override_options", 537221740, Runtime.Not_Null (Godot.Handle (Self)),
+         [Column_Argument'Address, Args.Value.Native'Address], System.Null_Address);
    end Set_Structured_Text_Bidi_Override_Options;
 
    Get_Structured_Text_Bidi_Override_Options_Bind : Runtime.Method_Cache;
@@ -362,8 +372,8 @@ package body Godot.TreeItem is
       Result : aliased Godot.GArray;
    begin
       Runtime.Call (Get_Structured_Text_Bidi_Override_Options_Bind, "TreeItem",
-         "get_structured_text_bidi_override_options", 663333327, Godot.Handle (Self), [Column_Argument'Address],
-         Result.Value.Native'Address);
+         "get_structured_text_bidi_override_options", 663333327, Runtime.Not_Null (Godot.Handle (Self)),
+         [Column_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Structured_Text_Bidi_Override_Options;
 
@@ -375,7 +385,7 @@ package body Godot.TreeItem is
       Language : Godot.GString) is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
    begin
-      Runtime.Call (Set_Language_Bind, "TreeItem", "set_language", 501894301, Godot.Handle (Self),
+      Runtime.Call (Set_Language_Bind, "TreeItem", "set_language", 501894301, Runtime.Not_Null (Godot.Handle (Self)),
          [Column_Argument'Address, Language.Value.Native'Address], System.Null_Address);
    end Set_Language;
 
@@ -385,7 +395,7 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Language_Bind, "TreeItem", "get_language", 844755477, Godot.Handle (Self),
+      Runtime.Call (Get_Language_Bind, "TreeItem", "get_language", 844755477, Runtime.Not_Null (Godot.Handle (Self)),
          [Column_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Language;
@@ -398,7 +408,7 @@ package body Godot.TreeItem is
       Text   : Godot.GString) is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
    begin
-      Runtime.Call (Set_Suffix_Bind, "TreeItem", "set_suffix", 501894301, Godot.Handle (Self),
+      Runtime.Call (Set_Suffix_Bind, "TreeItem", "set_suffix", 501894301, Runtime.Not_Null (Godot.Handle (Self)),
          [Column_Argument'Address, Text.Value.Native'Address], System.Null_Address);
    end Set_Suffix;
 
@@ -408,7 +418,7 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Suffix_Bind, "TreeItem", "get_suffix", 844755477, Godot.Handle (Self),
+      Runtime.Call (Get_Suffix_Bind, "TreeItem", "get_suffix", 844755477, Runtime.Not_Null (Godot.Handle (Self)),
          [Column_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Suffix;
@@ -422,8 +432,8 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Texture_Argument : aliased constant System.Address := Godot.Handle (Texture);
    begin
-      Runtime.Call (Set_Icon_Bind, "TreeItem", "set_icon", 666127730, Godot.Handle (Self), [Column_Argument'Address,
-         Texture_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Icon_Bind, "TreeItem", "set_icon", 666127730, Runtime.Not_Null (Godot.Handle (Self)),
+         [Column_Argument'Address, Texture_Argument'Address], System.Null_Address);
    end Set_Icon;
 
    Get_Icon_Bind : Runtime.Method_Cache;
@@ -432,10 +442,9 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Icon_Bind, "TreeItem", "get_icon", 3536238170, Godot.Handle (Self), [Column_Argument'Address],
-         Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Icon_Bind, "TreeItem", "get_icon", 3536238170, Runtime.Not_Null (Godot.Handle (Self)),
+         [Column_Argument'Address], Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Icon;
 
    Set_Icon_Overlay_Bind : Runtime.Method_Cache;
@@ -447,8 +456,9 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Texture_Argument : aliased constant System.Address := Godot.Handle (Texture);
    begin
-      Runtime.Call (Set_Icon_Overlay_Bind, "TreeItem", "set_icon_overlay", 666127730, Godot.Handle (Self),
-         [Column_Argument'Address, Texture_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Icon_Overlay_Bind, "TreeItem", "set_icon_overlay", 666127730,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Texture_Argument'Address],
+         System.Null_Address);
    end Set_Icon_Overlay;
 
    Get_Icon_Overlay_Bind : Runtime.Method_Cache;
@@ -459,10 +469,9 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Icon_Overlay_Bind, "TreeItem", "get_icon_overlay", 3536238170, Godot.Handle (Self),
-         [Column_Argument'Address], Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Icon_Overlay_Bind, "TreeItem", "get_icon_overlay", 3536238170,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address], Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Icon_Overlay;
 
    Set_Icon_Region_Bind : Runtime.Method_Cache;
@@ -474,8 +483,9 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Region_Argument : aliased constant Godot.Rect2 := Region;
    begin
-      Runtime.Call (Set_Icon_Region_Bind, "TreeItem", "set_icon_region", 1356297692, Godot.Handle (Self),
-         [Column_Argument'Address, Region_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Icon_Region_Bind, "TreeItem", "set_icon_region", 1356297692,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Region_Argument'Address],
+         System.Null_Address);
    end Set_Icon_Region;
 
    Get_Icon_Region_Bind : Runtime.Method_Cache;
@@ -484,8 +494,8 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased Godot.Rect2;
    begin
-      Runtime.Call (Get_Icon_Region_Bind, "TreeItem", "get_icon_region", 3327874267, Godot.Handle (Self),
-         [Column_Argument'Address], Result'Address);
+      Runtime.Call (Get_Icon_Region_Bind, "TreeItem", "get_icon_region", 3327874267,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address], Result'Address);
       return Result;
    end Get_Icon_Region;
 
@@ -498,8 +508,9 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Width_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Width);
    begin
-      Runtime.Call (Set_Icon_Max_Width_Bind, "TreeItem", "set_icon_max_width", 3937882851, Godot.Handle (Self),
-         [Column_Argument'Address, Width_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Icon_Max_Width_Bind, "TreeItem", "set_icon_max_width", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Width_Argument'Address],
+         System.Null_Address);
    end Set_Icon_Max_Width;
 
    Get_Icon_Max_Width_Bind : Runtime.Method_Cache;
@@ -508,8 +519,8 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Icon_Max_Width_Bind, "TreeItem", "get_icon_max_width", 923996154, Godot.Handle (Self),
-         [Column_Argument'Address], Result'Address);
+      Runtime.Call (Get_Icon_Max_Width_Bind, "TreeItem", "get_icon_max_width", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Icon_Max_Width;
 
@@ -522,8 +533,9 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Modulate_Argument : aliased constant Godot.Color := Modulate;
    begin
-      Runtime.Call (Set_Icon_Modulate_Bind, "TreeItem", "set_icon_modulate", 2878471219, Godot.Handle (Self),
-         [Column_Argument'Address, Modulate_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Icon_Modulate_Bind, "TreeItem", "set_icon_modulate", 2878471219,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Modulate_Argument'Address],
+         System.Null_Address);
    end Set_Icon_Modulate;
 
    Get_Icon_Modulate_Bind : Runtime.Method_Cache;
@@ -532,8 +544,8 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Icon_Modulate_Bind, "TreeItem", "get_icon_modulate", 3457211756, Godot.Handle (Self),
-         [Column_Argument'Address], Result'Address);
+      Runtime.Call (Get_Icon_Modulate_Bind, "TreeItem", "get_icon_modulate", 3457211756,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address], Result'Address);
       return Result;
    end Get_Icon_Modulate;
 
@@ -546,7 +558,7 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Value_Argument : aliased constant Long_Float := Value;
    begin
-      Runtime.Call (Set_Range_Bind, "TreeItem", "set_range", 1602489585, Godot.Handle (Self),
+      Runtime.Call (Set_Range_Bind, "TreeItem", "set_range", 1602489585, Runtime.Not_Null (Godot.Handle (Self)),
          [Column_Argument'Address, Value_Argument'Address], System.Null_Address);
    end Set_Range;
 
@@ -556,7 +568,7 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Range_Bind, "TreeItem", "get_range", 2339986948, Godot.Handle (Self),
+      Runtime.Call (Get_Range_Bind, "TreeItem", "get_range", 2339986948, Runtime.Not_Null (Godot.Handle (Self)),
          [Column_Argument'Address], Result'Address);
       return Result;
    end Get_Range;
@@ -576,9 +588,9 @@ package body Godot.TreeItem is
       Step_Argument : aliased constant Long_Float := Step;
       Expr_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Expr);
    begin
-      Runtime.Call (Set_Range_Config_Bind, "TreeItem", "set_range_config", 1547181014, Godot.Handle (Self),
-         [Column_Argument'Address, Min_Argument'Address, Max_Argument'Address, Step_Argument'Address,
-         Expr_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Range_Config_Bind, "TreeItem", "set_range_config", 1547181014,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Min_Argument'Address, Max_Argument'Address,
+         Step_Argument'Address, Expr_Argument'Address], System.Null_Address);
    end Set_Range_Config;
 
    Get_Range_Config_Bind : Runtime.Method_Cache;
@@ -587,8 +599,8 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased Godot.Dictionary;
    begin
-      Runtime.Call (Get_Range_Config_Bind, "TreeItem", "get_range_config", 3554694381, Godot.Handle (Self),
-         [Column_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Range_Config_Bind, "TreeItem", "get_range_config", 3554694381,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Range_Config;
 
@@ -600,7 +612,7 @@ package body Godot.TreeItem is
       Meta   : Godot.Variant) is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
    begin
-      Runtime.Call (Set_Metadata_Bind, "TreeItem", "set_metadata", 2152698145, Godot.Handle (Self),
+      Runtime.Call (Set_Metadata_Bind, "TreeItem", "set_metadata", 2152698145, Runtime.Not_Null (Godot.Handle (Self)),
          [Column_Argument'Address, Meta.Value.Native'Address], System.Null_Address);
    end Set_Metadata;
 
@@ -610,7 +622,7 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased Godot.Variant;
    begin
-      Runtime.Call (Get_Metadata_Bind, "TreeItem", "get_metadata", 4227898402, Godot.Handle (Self),
+      Runtime.Call (Get_Metadata_Bind, "TreeItem", "get_metadata", 4227898402, Runtime.Not_Null (Godot.Handle (Self)),
          [Column_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Metadata;
@@ -625,8 +637,9 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Object_Value_Argument : aliased constant System.Address := Godot.Handle (Object_Value);
    begin
-      Runtime.Call (Set_Custom_Draw_Bind, "TreeItem", "set_custom_draw", 272420368, Godot.Handle (Self),
-         [Column_Argument'Address, Object_Value_Argument'Address, Callback.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Custom_Draw_Bind, "TreeItem", "set_custom_draw", 272420368,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Object_Value_Argument'Address,
+         Callback.Value.Native'Address], System.Null_Address);
    end Set_Custom_Draw;
 
    Set_Custom_Draw_Callback_Bind : Runtime.Method_Cache;
@@ -638,7 +651,8 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
    begin
       Runtime.Call (Set_Custom_Draw_Callback_Bind, "TreeItem", "set_custom_draw_callback", 957362965,
-         Godot.Handle (Self), [Column_Argument'Address, Callback.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Callback.Value.Native'Address],
+         System.Null_Address);
    end Set_Custom_Draw_Callback;
 
    Get_Custom_Draw_Callback_Bind : Runtime.Method_Cache;
@@ -648,7 +662,7 @@ package body Godot.TreeItem is
       Result : aliased Godot.Callable;
    begin
       Runtime.Call (Get_Custom_Draw_Callback_Bind, "TreeItem", "get_custom_draw_callback", 1317077508,
-         Godot.Handle (Self), [Column_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Custom_Draw_Callback;
 
@@ -661,8 +675,9 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Stylebox_Value_Argument : aliased constant System.Address := Godot.Handle (Stylebox_Value);
    begin
-      Runtime.Call (Set_Custom_Stylebox_Bind, "TreeItem", "set_custom_stylebox", 1433009359, Godot.Handle (Self),
-         [Column_Argument'Address, Stylebox_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Custom_Stylebox_Bind, "TreeItem", "set_custom_stylebox", 1433009359,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Stylebox_Value_Argument'Address],
+         System.Null_Address);
    end Set_Custom_Stylebox;
 
    Get_Custom_Stylebox_Bind : Runtime.Method_Cache;
@@ -673,10 +688,9 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Custom_Stylebox_Bind, "TreeItem", "get_custom_stylebox", 3362509644, Godot.Handle (Self),
-         [Column_Argument'Address], Result'Address);
-      return Godot.StyleBox.StyleBox'Class (Runtime.Wrap (Result, Godot.StyleBox.StyleBox'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Custom_Stylebox_Bind, "TreeItem", "get_custom_stylebox", 3362509644,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address], Result'Address);
+      return Godot.StyleBox.StyleBox'Class (Runtime.Wrap (Result, Godot.StyleBox.StyleBox'Tag, Owned => True));
    end Get_Custom_Stylebox;
 
    Set_Collapsed_Bind : Runtime.Method_Cache;
@@ -684,8 +698,8 @@ package body Godot.TreeItem is
    procedure Set_Collapsed (Self : Godot.TreeItem.TreeItem; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Collapsed_Bind, "TreeItem", "set_collapsed", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Collapsed_Bind, "TreeItem", "set_collapsed", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Collapsed;
 
    Is_Collapsed_Bind : Runtime.Method_Cache;
@@ -693,7 +707,7 @@ package body Godot.TreeItem is
    function Is_Collapsed (Self : Godot.TreeItem.TreeItem) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Collapsed_Bind, "TreeItem", "is_collapsed", 2240911060, Godot.Handle (Self),
+      Runtime.Call (Is_Collapsed_Bind, "TreeItem", "is_collapsed", 2240911060, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Collapsed;
@@ -704,7 +718,7 @@ package body Godot.TreeItem is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Collapsed_Recursive_Bind, "TreeItem", "set_collapsed_recursive", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Collapsed_Recursive;
 
    Is_Any_Collapsed_Bind : Runtime.Method_Cache;
@@ -713,8 +727,8 @@ package body Godot.TreeItem is
       Only_Visible_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Only_Visible);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Any_Collapsed_Bind, "TreeItem", "is_any_collapsed", 2595650253, Godot.Handle (Self),
-         [Only_Visible_Argument'Address], Result'Address);
+      Runtime.Call (Is_Any_Collapsed_Bind, "TreeItem", "is_any_collapsed", 2595650253,
+         Runtime.Not_Null (Godot.Handle (Self)), [Only_Visible_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Any_Collapsed;
 
@@ -723,7 +737,7 @@ package body Godot.TreeItem is
    procedure Set_Visible (Self : Godot.TreeItem.TreeItem; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Visible_Bind, "TreeItem", "set_visible", 2586408642, Godot.Handle (Self),
+      Runtime.Call (Set_Visible_Bind, "TreeItem", "set_visible", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
          [Enable_Argument'Address], System.Null_Address);
    end Set_Visible;
 
@@ -732,8 +746,8 @@ package body Godot.TreeItem is
    function Is_Visible (Self : Godot.TreeItem.TreeItem) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Visible_Bind, "TreeItem", "is_visible", 2240911060, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Is_Visible_Bind, "TreeItem", "is_visible", 2240911060, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Visible;
 
@@ -742,8 +756,8 @@ package body Godot.TreeItem is
    function Is_Visible_In_Tree (Self : Godot.TreeItem.TreeItem) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Visible_In_Tree_Bind, "TreeItem", "is_visible_in_tree", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Visible_In_Tree_Bind, "TreeItem", "is_visible_in_tree", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Visible_In_Tree;
 
@@ -751,8 +765,8 @@ package body Godot.TreeItem is
 
    procedure Uncollapse_Tree (Self : Godot.TreeItem.TreeItem) is
    begin
-      Runtime.Call (Uncollapse_Tree_Bind, "TreeItem", "uncollapse_tree", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Uncollapse_Tree_Bind, "TreeItem", "uncollapse_tree", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Uncollapse_Tree;
 
    Set_Custom_Minimum_Height_Bind : Runtime.Method_Cache;
@@ -761,7 +775,7 @@ package body Godot.TreeItem is
       Height_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Height);
    begin
       Runtime.Call (Set_Custom_Minimum_Height_Bind, "TreeItem", "set_custom_minimum_height", 1286410249,
-         Godot.Handle (Self), [Height_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Height_Argument'Address], System.Null_Address);
    end Set_Custom_Minimum_Height;
 
    Get_Custom_Minimum_Height_Bind : Runtime.Method_Cache;
@@ -770,7 +784,7 @@ package body Godot.TreeItem is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Custom_Minimum_Height_Bind, "TreeItem", "get_custom_minimum_height", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Custom_Minimum_Height;
 
@@ -783,8 +797,9 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Selectable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Selectable);
    begin
-      Runtime.Call (Set_Selectable_Bind, "TreeItem", "set_selectable", 300928843, Godot.Handle (Self),
-         [Column_Argument'Address, Selectable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Selectable_Bind, "TreeItem", "set_selectable", 300928843,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Selectable_Argument'Address],
+         System.Null_Address);
    end Set_Selectable;
 
    Is_Selectable_Bind : Runtime.Method_Cache;
@@ -793,8 +808,8 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Selectable_Bind, "TreeItem", "is_selectable", 1116898809, Godot.Handle (Self),
-         [Column_Argument'Address], Result'Address);
+      Runtime.Call (Is_Selectable_Bind, "TreeItem", "is_selectable", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Selectable;
 
@@ -804,7 +819,7 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Selected_Bind, "TreeItem", "is_selected", 3067735520, Godot.Handle (Self),
+      Runtime.Call (Is_Selected_Bind, "TreeItem", "is_selected", 3067735520, Runtime.Not_Null (Godot.Handle (Self)),
          [Column_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Selected;
@@ -818,8 +833,8 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Set_As_Cursor_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Set_As_Cursor);
    begin
-      Runtime.Call (Select_Value_Bind, "TreeItem", "select", 972357352, Godot.Handle (Self), [Column_Argument'Address,
-         Set_As_Cursor_Argument'Address], System.Null_Address);
+      Runtime.Call (Select_Value_Bind, "TreeItem", "select", 972357352, Runtime.Not_Null (Godot.Handle (Self)),
+         [Column_Argument'Address, Set_As_Cursor_Argument'Address], System.Null_Address);
    end Select_Value;
 
    Deselect_Bind : Runtime.Method_Cache;
@@ -827,8 +842,8 @@ package body Godot.TreeItem is
    procedure Deselect (Self : Godot.TreeItem.TreeItem; Column : Integer) is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
    begin
-      Runtime.Call (Deselect_Bind, "TreeItem", "deselect", 1286410249, Godot.Handle (Self), [Column_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Deselect_Bind, "TreeItem", "deselect", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
+         [Column_Argument'Address], System.Null_Address);
    end Deselect;
 
    Set_Editable_Bind : Runtime.Method_Cache;
@@ -840,7 +855,7 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Editable_Bind, "TreeItem", "set_editable", 300928843, Godot.Handle (Self),
+      Runtime.Call (Set_Editable_Bind, "TreeItem", "set_editable", 300928843, Runtime.Not_Null (Godot.Handle (Self)),
          [Column_Argument'Address, Enabled_Argument'Address], System.Null_Address);
    end Set_Editable;
 
@@ -850,7 +865,7 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Editable_Bind, "TreeItem", "is_editable", 3067735520, Godot.Handle (Self),
+      Runtime.Call (Is_Editable_Bind, "TreeItem", "is_editable", 3067735520, Runtime.Not_Null (Godot.Handle (Self)),
          [Column_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Editable;
@@ -864,8 +879,9 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
-      Runtime.Call (Set_Custom_Color_Bind, "TreeItem", "set_custom_color", 2878471219, Godot.Handle (Self),
-         [Column_Argument'Address, Color_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Custom_Color_Bind, "TreeItem", "set_custom_color", 2878471219,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Color_Value_Argument'Address],
+         System.Null_Address);
    end Set_Custom_Color;
 
    Get_Custom_Color_Bind : Runtime.Method_Cache;
@@ -874,8 +890,8 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Custom_Color_Bind, "TreeItem", "get_custom_color", 3457211756, Godot.Handle (Self),
-         [Column_Argument'Address], Result'Address);
+      Runtime.Call (Get_Custom_Color_Bind, "TreeItem", "get_custom_color", 3457211756,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address], Result'Address);
       return Result;
    end Get_Custom_Color;
 
@@ -884,8 +900,8 @@ package body Godot.TreeItem is
    procedure Clear_Custom_Color (Self : Godot.TreeItem.TreeItem; Column : Integer) is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
    begin
-      Runtime.Call (Clear_Custom_Color_Bind, "TreeItem", "clear_custom_color", 1286410249, Godot.Handle (Self),
-         [Column_Argument'Address], System.Null_Address);
+      Runtime.Call (Clear_Custom_Color_Bind, "TreeItem", "clear_custom_color", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address], System.Null_Address);
    end Clear_Custom_Color;
 
    Set_Custom_Font_Bind : Runtime.Method_Cache;
@@ -897,8 +913,9 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Font_Value_Argument : aliased constant System.Address := Godot.Handle (Font_Value);
    begin
-      Runtime.Call (Set_Custom_Font_Bind, "TreeItem", "set_custom_font", 2637609184, Godot.Handle (Self),
-         [Column_Argument'Address, Font_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Custom_Font_Bind, "TreeItem", "set_custom_font", 2637609184,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Font_Value_Argument'Address],
+         System.Null_Address);
    end Set_Custom_Font;
 
    Get_Custom_Font_Bind : Runtime.Method_Cache;
@@ -907,9 +924,9 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Custom_Font_Bind, "TreeItem", "get_custom_font", 4244553094, Godot.Handle (Self),
-         [Column_Argument'Address], Result'Address);
-      return Godot.Font.Font'Class (Runtime.Wrap (Result, Godot.Font.Font'Tag, Counted => True, Owned => True));
+      Runtime.Call (Get_Custom_Font_Bind, "TreeItem", "get_custom_font", 4244553094,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address], Result'Address);
+      return Godot.Font.Font'Class (Runtime.Wrap (Result, Godot.Font.Font'Tag, Owned => True));
    end Get_Custom_Font;
 
    Set_Custom_Font_Size_Bind : Runtime.Method_Cache;
@@ -921,8 +938,9 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Font_Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Font_Size);
    begin
-      Runtime.Call (Set_Custom_Font_Size_Bind, "TreeItem", "set_custom_font_size", 3937882851, Godot.Handle (Self),
-         [Column_Argument'Address, Font_Size_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Custom_Font_Size_Bind, "TreeItem", "set_custom_font_size", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Font_Size_Argument'Address],
+         System.Null_Address);
    end Set_Custom_Font_Size;
 
    Get_Custom_Font_Size_Bind : Runtime.Method_Cache;
@@ -931,8 +949,8 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Custom_Font_Size_Bind, "TreeItem", "get_custom_font_size", 923996154, Godot.Handle (Self),
-         [Column_Argument'Address], Result'Address);
+      Runtime.Call (Get_Custom_Font_Size_Bind, "TreeItem", "get_custom_font_size", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Custom_Font_Size;
 
@@ -947,8 +965,9 @@ package body Godot.TreeItem is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
       Just_Outline_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Just_Outline);
    begin
-      Runtime.Call (Set_Custom_Bg_Color_Bind, "TreeItem", "set_custom_bg_color", 894174518, Godot.Handle (Self),
-         [Column_Argument'Address, Color_Value_Argument'Address, Just_Outline_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Custom_Bg_Color_Bind, "TreeItem", "set_custom_bg_color", 894174518,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Color_Value_Argument'Address,
+         Just_Outline_Argument'Address], System.Null_Address);
    end Set_Custom_Bg_Color;
 
    Clear_Custom_Bg_Color_Bind : Runtime.Method_Cache;
@@ -956,8 +975,8 @@ package body Godot.TreeItem is
    procedure Clear_Custom_Bg_Color (Self : Godot.TreeItem.TreeItem; Column : Integer) is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
    begin
-      Runtime.Call (Clear_Custom_Bg_Color_Bind, "TreeItem", "clear_custom_bg_color", 1286410249, Godot.Handle (Self),
-         [Column_Argument'Address], System.Null_Address);
+      Runtime.Call (Clear_Custom_Bg_Color_Bind, "TreeItem", "clear_custom_bg_color", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address], System.Null_Address);
    end Clear_Custom_Bg_Color;
 
    Get_Custom_Bg_Color_Bind : Runtime.Method_Cache;
@@ -966,8 +985,8 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Custom_Bg_Color_Bind, "TreeItem", "get_custom_bg_color", 3457211756, Godot.Handle (Self),
-         [Column_Argument'Address], Result'Address);
+      Runtime.Call (Get_Custom_Bg_Color_Bind, "TreeItem", "get_custom_bg_color", 3457211756,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address], Result'Address);
       return Result;
    end Get_Custom_Bg_Color;
 
@@ -980,8 +999,9 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Custom_As_Button_Bind, "TreeItem", "set_custom_as_button", 300928843, Godot.Handle (Self),
-         [Column_Argument'Address, Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Custom_As_Button_Bind, "TreeItem", "set_custom_as_button", 300928843,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Enable_Argument'Address],
+         System.Null_Address);
    end Set_Custom_As_Button;
 
    Is_Custom_Set_As_Button_Bind : Runtime.Method_Cache;
@@ -991,7 +1011,7 @@ package body Godot.TreeItem is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Custom_Set_As_Button_Bind, "TreeItem", "is_custom_set_as_button", 1116898809,
-         Godot.Handle (Self), [Column_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Custom_Set_As_Button;
 
@@ -999,8 +1019,8 @@ package body Godot.TreeItem is
 
    procedure Clear_Buttons (Self : Godot.TreeItem.TreeItem) is
    begin
-      Runtime.Call (Clear_Buttons_Bind, "TreeItem", "clear_buttons", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Clear_Buttons_Bind, "TreeItem", "clear_buttons", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear_Buttons;
 
    Add_Button_Bind : Runtime.Method_Cache;
@@ -1011,14 +1031,14 @@ package body Godot.TreeItem is
       Button       : Godot.Texture2D.Texture2D'Class;
       Id           : Integer := -1;
       Disabled     : Boolean := False;
-      Tooltip_Text : Godot.GString := +"";
-      Description  : Godot.GString := +"") is
+      Tooltip_Text : Godot.GString := "";
+      Description  : Godot.GString := "") is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Button_Argument : aliased constant System.Address := Godot.Handle (Button);
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Disabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Disabled);
    begin
-      Runtime.Call (Add_Button_Bind, "TreeItem", "add_button", 973481897, Godot.Handle (Self),
+      Runtime.Call (Add_Button_Bind, "TreeItem", "add_button", 973481897, Runtime.Not_Null (Godot.Handle (Self)),
          [Column_Argument'Address, Button_Argument'Address, Id_Argument'Address, Disabled_Argument'Address,
          Tooltip_Text.Value.Native'Address, Description.Value.Native'Address], System.Null_Address);
    end Add_Button;
@@ -1029,8 +1049,8 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Button_Count_Bind, "TreeItem", "get_button_count", 923996154, Godot.Handle (Self),
-         [Column_Argument'Address], Result'Address);
+      Runtime.Call (Get_Button_Count_Bind, "TreeItem", "get_button_count", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Button_Count;
 
@@ -1045,7 +1065,8 @@ package body Godot.TreeItem is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Get_Button_Tooltip_Text_Bind, "TreeItem", "get_button_tooltip_text", 1391810591,
-         Godot.Handle (Self), [Column_Argument'Address, Button_Index_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Button_Index_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Get_Button_Tooltip_Text;
 
@@ -1059,8 +1080,9 @@ package body Godot.TreeItem is
       Button_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Button_Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Button_Id_Bind, "TreeItem", "get_button_id", 3175239445, Godot.Handle (Self),
-         [Column_Argument'Address, Button_Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Button_Id_Bind, "TreeItem", "get_button_id", 3175239445,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Button_Index_Argument'Address],
+         Result'Address);
       return Integer (Result);
    end Get_Button_Id;
 
@@ -1074,8 +1096,8 @@ package body Godot.TreeItem is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Button_By_Id_Bind, "TreeItem", "get_button_by_id", 3175239445, Godot.Handle (Self),
-         [Column_Argument'Address, Id_Argument'Address], Result'Address);
+      Runtime.Call (Get_Button_By_Id_Bind, "TreeItem", "get_button_by_id", 3175239445,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Id_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Button_By_Id;
 
@@ -1089,8 +1111,8 @@ package body Godot.TreeItem is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Button_Color_Bind, "TreeItem", "get_button_color", 2165839948, Godot.Handle (Self),
-         [Column_Argument'Address, Id_Argument'Address], Result'Address);
+      Runtime.Call (Get_Button_Color_Bind, "TreeItem", "get_button_color", 2165839948,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Id_Argument'Address], Result'Address);
       return Result;
    end Get_Button_Color;
 
@@ -1104,10 +1126,9 @@ package body Godot.TreeItem is
       Button_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Button_Index);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Button_Bind, "TreeItem", "get_button", 2584904275, Godot.Handle (Self),
+      Runtime.Call (Get_Button_Bind, "TreeItem", "get_button", 2584904275, Runtime.Not_Null (Godot.Handle (Self)),
          [Column_Argument'Address, Button_Index_Argument'Address], Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Button;
 
    Set_Button_Tooltip_Text_Bind : Runtime.Method_Cache;
@@ -1121,8 +1142,8 @@ package body Godot.TreeItem is
       Button_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Button_Index);
    begin
       Runtime.Call (Set_Button_Tooltip_Text_Bind, "TreeItem", "set_button_tooltip_text", 2285447957,
-         Godot.Handle (Self), [Column_Argument'Address, Button_Index_Argument'Address, Tooltip.Value.Native'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Button_Index_Argument'Address,
+         Tooltip.Value.Native'Address], System.Null_Address);
    end Set_Button_Tooltip_Text;
 
    Set_Button_Bind : Runtime.Method_Cache;
@@ -1136,7 +1157,7 @@ package body Godot.TreeItem is
       Button_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Button_Index);
       Button_Argument : aliased constant System.Address := Godot.Handle (Button);
    begin
-      Runtime.Call (Set_Button_Bind, "TreeItem", "set_button", 176101966, Godot.Handle (Self),
+      Runtime.Call (Set_Button_Bind, "TreeItem", "set_button", 176101966, Runtime.Not_Null (Godot.Handle (Self)),
          [Column_Argument'Address, Button_Index_Argument'Address, Button_Argument'Address], System.Null_Address);
    end Set_Button;
 
@@ -1149,7 +1170,7 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Button_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Button_Index);
    begin
-      Runtime.Call (Erase_Button_Bind, "TreeItem", "erase_button", 3937882851, Godot.Handle (Self),
+      Runtime.Call (Erase_Button_Bind, "TreeItem", "erase_button", 3937882851, Runtime.Not_Null (Godot.Handle (Self)),
          [Column_Argument'Address, Button_Index_Argument'Address], System.Null_Address);
    end Erase_Button;
 
@@ -1164,7 +1185,7 @@ package body Godot.TreeItem is
       Button_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Button_Index);
    begin
       Runtime.Call (Set_Button_Description_Bind, "TreeItem", "set_button_description", 2285447957,
-         Godot.Handle (Self), [Column_Argument'Address, Button_Index_Argument'Address,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Button_Index_Argument'Address,
          Description.Value.Native'Address], System.Null_Address);
    end Set_Button_Description;
 
@@ -1179,8 +1200,9 @@ package body Godot.TreeItem is
       Button_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Button_Index);
       Disabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Disabled);
    begin
-      Runtime.Call (Set_Button_Disabled_Bind, "TreeItem", "set_button_disabled", 1383440665, Godot.Handle (Self),
-         [Column_Argument'Address, Button_Index_Argument'Address, Disabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Button_Disabled_Bind, "TreeItem", "set_button_disabled", 1383440665,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Button_Index_Argument'Address,
+         Disabled_Argument'Address], System.Null_Address);
    end Set_Button_Disabled;
 
    Set_Button_Color_Bind : Runtime.Method_Cache;
@@ -1194,8 +1216,9 @@ package body Godot.TreeItem is
       Button_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Button_Index);
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
-      Runtime.Call (Set_Button_Color_Bind, "TreeItem", "set_button_color", 3733378741, Godot.Handle (Self),
-         [Column_Argument'Address, Button_Index_Argument'Address, Color_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Button_Color_Bind, "TreeItem", "set_button_color", 3733378741,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Button_Index_Argument'Address,
+         Color_Value_Argument'Address], System.Null_Address);
    end Set_Button_Color;
 
    Is_Button_Disabled_Bind : Runtime.Method_Cache;
@@ -1208,8 +1231,9 @@ package body Godot.TreeItem is
       Button_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Button_Index);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Button_Disabled_Bind, "TreeItem", "is_button_disabled", 2522259332, Godot.Handle (Self),
-         [Column_Argument'Address, Button_Index_Argument'Address], Result'Address);
+      Runtime.Call (Is_Button_Disabled_Bind, "TreeItem", "is_button_disabled", 2522259332,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Button_Index_Argument'Address],
+         Result'Address);
       return Result /= 0;
    end Is_Button_Disabled;
 
@@ -1221,8 +1245,9 @@ package body Godot.TreeItem is
       Tooltip : Godot.GString) is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
    begin
-      Runtime.Call (Set_Tooltip_Text_Bind, "TreeItem", "set_tooltip_text", 501894301, Godot.Handle (Self),
-         [Column_Argument'Address, Tooltip.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Tooltip_Text_Bind, "TreeItem", "set_tooltip_text", 501894301,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Tooltip.Value.Native'Address],
+         System.Null_Address);
    end Set_Tooltip_Text;
 
    Get_Tooltip_Text_Bind : Runtime.Method_Cache;
@@ -1231,8 +1256,8 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Tooltip_Text_Bind, "TreeItem", "get_tooltip_text", 844755477, Godot.Handle (Self),
-         [Column_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Tooltip_Text_Bind, "TreeItem", "get_tooltip_text", 844755477,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Tooltip_Text;
 
@@ -1246,8 +1271,9 @@ package body Godot.TreeItem is
       Text_Alignment_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.Global_Scope.HorizontalAlignment'Enum_Rep (Text_Alignment);
    begin
-      Runtime.Call (Set_Text_Alignment_Bind, "TreeItem", "set_text_alignment", 3276431499, Godot.Handle (Self),
-         [Column_Argument'Address, Text_Alignment_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Text_Alignment_Bind, "TreeItem", "set_text_alignment", 3276431499,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Text_Alignment_Argument'Address],
+         System.Null_Address);
    end Set_Text_Alignment;
 
    Get_Text_Alignment_Bind : Runtime.Method_Cache;
@@ -1258,8 +1284,8 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Text_Alignment_Bind, "TreeItem", "get_text_alignment", 4171562184, Godot.Handle (Self),
-         [Column_Argument'Address], Result'Address);
+      Runtime.Call (Get_Text_Alignment_Bind, "TreeItem", "get_text_alignment", 4171562184,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address], Result'Address);
       return Godot.Global_Scope.HorizontalAlignment'Enum_Val (Result);
    end Get_Text_Alignment;
 
@@ -1272,8 +1298,9 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Expand_Right_Bind, "TreeItem", "set_expand_right", 300928843, Godot.Handle (Self),
-         [Column_Argument'Address, Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Expand_Right_Bind, "TreeItem", "set_expand_right", 300928843,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address, Enable_Argument'Address],
+         System.Null_Address);
    end Set_Expand_Right;
 
    Get_Expand_Right_Bind : Runtime.Method_Cache;
@@ -1282,8 +1309,8 @@ package body Godot.TreeItem is
       Column_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Column);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Expand_Right_Bind, "TreeItem", "get_expand_right", 1116898809, Godot.Handle (Self),
-         [Column_Argument'Address], Result'Address);
+      Runtime.Call (Get_Expand_Right_Bind, "TreeItem", "get_expand_right", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Column_Argument'Address], Result'Address);
       return Result /= 0;
    end Get_Expand_Right;
 
@@ -1292,8 +1319,8 @@ package body Godot.TreeItem is
    procedure Set_Disable_Folding (Self : Godot.TreeItem.TreeItem; Disable : Boolean) is
       Disable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Disable);
    begin
-      Runtime.Call (Set_Disable_Folding_Bind, "TreeItem", "set_disable_folding", 2586408642, Godot.Handle (Self),
-         [Disable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Disable_Folding_Bind, "TreeItem", "set_disable_folding", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Disable_Argument'Address], System.Null_Address);
    end Set_Disable_Folding;
 
    Is_Folding_Disabled_Bind : Runtime.Method_Cache;
@@ -1301,8 +1328,8 @@ package body Godot.TreeItem is
    function Is_Folding_Disabled (Self : Godot.TreeItem.TreeItem) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Folding_Disabled_Bind, "TreeItem", "is_folding_disabled", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Folding_Disabled_Bind, "TreeItem", "is_folding_disabled", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Folding_Disabled;
 
@@ -1311,8 +1338,8 @@ package body Godot.TreeItem is
    procedure Set_Accept_Children (Self : Godot.TreeItem.TreeItem; Allowed : Boolean) is
       Allowed_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Allowed);
    begin
-      Runtime.Call (Set_Accept_Children_Bind, "TreeItem", "set_accept_children", 2586408642, Godot.Handle (Self),
-         [Allowed_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Accept_Children_Bind, "TreeItem", "set_accept_children", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Allowed_Argument'Address], System.Null_Address);
    end Set_Accept_Children;
 
    Is_Accepting_Children_Bind : Runtime.Method_Cache;
@@ -1320,8 +1347,8 @@ package body Godot.TreeItem is
    function Is_Accepting_Children (Self : Godot.TreeItem.TreeItem) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Accepting_Children_Bind, "TreeItem", "is_accepting_children", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Accepting_Children_Bind, "TreeItem", "is_accepting_children", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Accepting_Children;
 
@@ -1331,10 +1358,9 @@ package body Godot.TreeItem is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Create_Child_Bind, "TreeItem", "create_child", 954243986, Godot.Handle (Self),
+      Runtime.Call (Create_Child_Bind, "TreeItem", "create_child", 954243986, Runtime.Not_Null (Godot.Handle (Self)),
          [Index_Argument'Address], Result'Address);
-      return Godot.TreeItem.TreeItem'Class (Runtime.Wrap (Result, Godot.TreeItem.TreeItem'Tag, Counted => False,
-         Owned => True));
+      return Godot.TreeItem.TreeItem'Class (Runtime.Wrap (Result, Godot.TreeItem.TreeItem'Tag, Owned => False));
    end Create_Child;
 
    Add_Child_Bind : Runtime.Method_Cache;
@@ -1342,7 +1368,7 @@ package body Godot.TreeItem is
    procedure Add_Child (Self : Godot.TreeItem.TreeItem; Child : Godot.TreeItem.TreeItem'Class) is
       Child_Argument : aliased constant System.Address := Godot.Handle (Child);
    begin
-      Runtime.Call (Add_Child_Bind, "TreeItem", "add_child", 1819951137, Godot.Handle (Self),
+      Runtime.Call (Add_Child_Bind, "TreeItem", "add_child", 1819951137, Runtime.Not_Null (Godot.Handle (Self)),
          [Child_Argument'Address], System.Null_Address);
    end Add_Child;
 
@@ -1351,7 +1377,7 @@ package body Godot.TreeItem is
    procedure Remove_Child (Self : Godot.TreeItem.TreeItem; Child : Godot.TreeItem.TreeItem'Class) is
       Child_Argument : aliased constant System.Address := Godot.Handle (Child);
    begin
-      Runtime.Call (Remove_Child_Bind, "TreeItem", "remove_child", 1819951137, Godot.Handle (Self),
+      Runtime.Call (Remove_Child_Bind, "TreeItem", "remove_child", 1819951137, Runtime.Not_Null (Godot.Handle (Self)),
          [Child_Argument'Address], System.Null_Address);
    end Remove_Child;
 
@@ -1360,9 +1386,9 @@ package body Godot.TreeItem is
    function Get_Tree (Self : Godot.TreeItem.TreeItem) return Godot.Tree.Tree'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Tree_Bind, "TreeItem", "get_tree", 2243340556, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
-      return Godot.Tree.Tree'Class (Runtime.Wrap (Result, Godot.Tree.Tree'Tag, Counted => False, Owned => True));
+      Runtime.Call (Get_Tree_Bind, "TreeItem", "get_tree", 2243340556, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Tree.Tree'Class (Runtime.Wrap (Result, Godot.Tree.Tree'Tag, Owned => False));
    end Get_Tree;
 
    Get_Next_Bind : Runtime.Method_Cache;
@@ -1370,10 +1396,9 @@ package body Godot.TreeItem is
    function Get_Next (Self : Godot.TreeItem.TreeItem) return Godot.TreeItem.TreeItem'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Next_Bind, "TreeItem", "get_next", 1514277247, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
-      return Godot.TreeItem.TreeItem'Class (Runtime.Wrap (Result, Godot.TreeItem.TreeItem'Tag, Counted => False,
-         Owned => True));
+      Runtime.Call (Get_Next_Bind, "TreeItem", "get_next", 1514277247, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.TreeItem.TreeItem'Class (Runtime.Wrap (Result, Godot.TreeItem.TreeItem'Tag, Owned => False));
    end Get_Next;
 
    Get_Prev_Bind : Runtime.Method_Cache;
@@ -1381,10 +1406,9 @@ package body Godot.TreeItem is
    function Get_Prev (Self : Godot.TreeItem.TreeItem) return Godot.TreeItem.TreeItem'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Prev_Bind, "TreeItem", "get_prev", 2768121250, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
-      return Godot.TreeItem.TreeItem'Class (Runtime.Wrap (Result, Godot.TreeItem.TreeItem'Tag, Counted => False,
-         Owned => True));
+      Runtime.Call (Get_Prev_Bind, "TreeItem", "get_prev", 2768121250, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.TreeItem.TreeItem'Class (Runtime.Wrap (Result, Godot.TreeItem.TreeItem'Tag, Owned => False));
    end Get_Prev;
 
    Get_Parent_Bind : Runtime.Method_Cache;
@@ -1392,10 +1416,9 @@ package body Godot.TreeItem is
    function Get_Parent (Self : Godot.TreeItem.TreeItem) return Godot.TreeItem.TreeItem'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Parent_Bind, "TreeItem", "get_parent", 1514277247, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
-      return Godot.TreeItem.TreeItem'Class (Runtime.Wrap (Result, Godot.TreeItem.TreeItem'Tag, Counted => False,
-         Owned => True));
+      Runtime.Call (Get_Parent_Bind, "TreeItem", "get_parent", 1514277247, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.TreeItem.TreeItem'Class (Runtime.Wrap (Result, Godot.TreeItem.TreeItem'Tag, Owned => False));
    end Get_Parent;
 
    Get_First_Child_Bind : Runtime.Method_Cache;
@@ -1403,10 +1426,9 @@ package body Godot.TreeItem is
    function Get_First_Child (Self : Godot.TreeItem.TreeItem) return Godot.TreeItem.TreeItem'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_First_Child_Bind, "TreeItem", "get_first_child", 1514277247, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.TreeItem.TreeItem'Class (Runtime.Wrap (Result, Godot.TreeItem.TreeItem'Tag, Counted => False,
-         Owned => True));
+      Runtime.Call (Get_First_Child_Bind, "TreeItem", "get_first_child", 1514277247,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.TreeItem.TreeItem'Class (Runtime.Wrap (Result, Godot.TreeItem.TreeItem'Tag, Owned => False));
    end Get_First_Child;
 
    Get_Next_In_Tree_Bind : Runtime.Method_Cache;
@@ -1417,10 +1439,9 @@ package body Godot.TreeItem is
       Wrap_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Wrap);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Next_In_Tree_Bind, "TreeItem", "get_next_in_tree", 1666920593, Godot.Handle (Self),
-         [Wrap_Argument'Address], Result'Address);
-      return Godot.TreeItem.TreeItem'Class (Runtime.Wrap (Result, Godot.TreeItem.TreeItem'Tag, Counted => False,
-         Owned => True));
+      Runtime.Call (Get_Next_In_Tree_Bind, "TreeItem", "get_next_in_tree", 1666920593,
+         Runtime.Not_Null (Godot.Handle (Self)), [Wrap_Argument'Address], Result'Address);
+      return Godot.TreeItem.TreeItem'Class (Runtime.Wrap (Result, Godot.TreeItem.TreeItem'Tag, Owned => False));
    end Get_Next_In_Tree;
 
    Get_Prev_In_Tree_Bind : Runtime.Method_Cache;
@@ -1431,10 +1452,9 @@ package body Godot.TreeItem is
       Wrap_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Wrap);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Prev_In_Tree_Bind, "TreeItem", "get_prev_in_tree", 1666920593, Godot.Handle (Self),
-         [Wrap_Argument'Address], Result'Address);
-      return Godot.TreeItem.TreeItem'Class (Runtime.Wrap (Result, Godot.TreeItem.TreeItem'Tag, Counted => False,
-         Owned => True));
+      Runtime.Call (Get_Prev_In_Tree_Bind, "TreeItem", "get_prev_in_tree", 1666920593,
+         Runtime.Not_Null (Godot.Handle (Self)), [Wrap_Argument'Address], Result'Address);
+      return Godot.TreeItem.TreeItem'Class (Runtime.Wrap (Result, Godot.TreeItem.TreeItem'Tag, Owned => False));
    end Get_Prev_In_Tree;
 
    Get_Next_Visible_Bind : Runtime.Method_Cache;
@@ -1445,10 +1465,9 @@ package body Godot.TreeItem is
       Wrap_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Wrap);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Next_Visible_Bind, "TreeItem", "get_next_visible", 1666920593, Godot.Handle (Self),
-         [Wrap_Argument'Address], Result'Address);
-      return Godot.TreeItem.TreeItem'Class (Runtime.Wrap (Result, Godot.TreeItem.TreeItem'Tag, Counted => False,
-         Owned => True));
+      Runtime.Call (Get_Next_Visible_Bind, "TreeItem", "get_next_visible", 1666920593,
+         Runtime.Not_Null (Godot.Handle (Self)), [Wrap_Argument'Address], Result'Address);
+      return Godot.TreeItem.TreeItem'Class (Runtime.Wrap (Result, Godot.TreeItem.TreeItem'Tag, Owned => False));
    end Get_Next_Visible;
 
    Get_Prev_Visible_Bind : Runtime.Method_Cache;
@@ -1459,10 +1478,9 @@ package body Godot.TreeItem is
       Wrap_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Wrap);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Prev_Visible_Bind, "TreeItem", "get_prev_visible", 1666920593, Godot.Handle (Self),
-         [Wrap_Argument'Address], Result'Address);
-      return Godot.TreeItem.TreeItem'Class (Runtime.Wrap (Result, Godot.TreeItem.TreeItem'Tag, Counted => False,
-         Owned => True));
+      Runtime.Call (Get_Prev_Visible_Bind, "TreeItem", "get_prev_visible", 1666920593,
+         Runtime.Not_Null (Godot.Handle (Self)), [Wrap_Argument'Address], Result'Address);
+      return Godot.TreeItem.TreeItem'Class (Runtime.Wrap (Result, Godot.TreeItem.TreeItem'Tag, Owned => False));
    end Get_Prev_Visible;
 
    Get_Child_Bind : Runtime.Method_Cache;
@@ -1471,10 +1489,9 @@ package body Godot.TreeItem is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Child_Bind, "TreeItem", "get_child", 306700752, Godot.Handle (Self), [Index_Argument'Address],
-         Result'Address);
-      return Godot.TreeItem.TreeItem'Class (Runtime.Wrap (Result, Godot.TreeItem.TreeItem'Tag, Counted => False,
-         Owned => True));
+      Runtime.Call (Get_Child_Bind, "TreeItem", "get_child", 306700752, Runtime.Not_Null (Godot.Handle (Self)),
+         [Index_Argument'Address], Result'Address);
+      return Godot.TreeItem.TreeItem'Class (Runtime.Wrap (Result, Godot.TreeItem.TreeItem'Tag, Owned => False));
    end Get_Child;
 
    Get_Child_Count_Bind : Runtime.Method_Cache;
@@ -1482,8 +1499,8 @@ package body Godot.TreeItem is
    function Get_Child_Count (Self : Godot.TreeItem.TreeItem) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Child_Count_Bind, "TreeItem", "get_child_count", 2455072627, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Child_Count_Bind, "TreeItem", "get_child_count", 2455072627,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Child_Count;
 
@@ -1492,7 +1509,7 @@ package body Godot.TreeItem is
    function Get_Children (Self : Godot.TreeItem.TreeItem) return Godot.GArray is
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Children_Bind, "TreeItem", "get_children", 2915620761, Godot.Handle (Self),
+      Runtime.Call (Get_Children_Bind, "TreeItem", "get_children", 2915620761, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Children;
@@ -1502,8 +1519,8 @@ package body Godot.TreeItem is
    function Get_Index (Self : Godot.TreeItem.TreeItem) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Index_Bind, "TreeItem", "get_index", 2455072627, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Index_Bind, "TreeItem", "get_index", 2455072627, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Index;
 
@@ -1512,7 +1529,7 @@ package body Godot.TreeItem is
    procedure Move_Before (Self : Godot.TreeItem.TreeItem; Item : Godot.TreeItem.TreeItem'Class) is
       Item_Argument : aliased constant System.Address := Godot.Handle (Item);
    begin
-      Runtime.Call (Move_Before_Bind, "TreeItem", "move_before", 1819951137, Godot.Handle (Self),
+      Runtime.Call (Move_Before_Bind, "TreeItem", "move_before", 1819951137, Runtime.Not_Null (Godot.Handle (Self)),
          [Item_Argument'Address], System.Null_Address);
    end Move_Before;
 
@@ -1521,7 +1538,7 @@ package body Godot.TreeItem is
    procedure Move_After (Self : Godot.TreeItem.TreeItem; Item : Godot.TreeItem.TreeItem'Class) is
       Item_Argument : aliased constant System.Address := Godot.Handle (Item);
    begin
-      Runtime.Call (Move_After_Bind, "TreeItem", "move_after", 1819951137, Godot.Handle (Self),
+      Runtime.Call (Move_After_Bind, "TreeItem", "move_after", 1819951137, Runtime.Not_Null (Godot.Handle (Self)),
          [Item_Argument'Address], System.Null_Address);
    end Move_After;
 
@@ -1534,8 +1551,8 @@ package body Godot.TreeItem is
       Variants : constant Godot.Variant_Array := Godot.Variant_Array'[Godot.To_Variant (Method)] & Arguments;
       Result : aliased Godot.Variant;
    begin
-      Runtime.Call_Vararg (Call_Recursive_Bind, "TreeItem", "call_recursive", 2866548813, Godot.Handle (Self),
-         Godot.Addresses (Variants), Result.Value.Native'Address);
+      Runtime.Call_Vararg (Call_Recursive_Bind, "TreeItem", "call_recursive", 2866548813,
+         Runtime.Not_Null (Godot.Handle (Self)), Godot.Addresses (Variants), Result.Value.Native'Address);
    end Call_Recursive;
 
    package body Extension is
@@ -1552,6 +1569,15 @@ package body Godot.TreeItem is
          return Conversions.To_Address (Instance);
       end New_Instance;
 
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
+
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
       begin
@@ -1564,8 +1590,167 @@ package body Godot.TreeItem is
       begin
          Class := Registry.New_Class (Name, "TreeItem", New_Instance'Unrestricted_Access,
            Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -1574,7 +1759,7 @@ package body Godot.TreeItem is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("TreeItem", Godot.TreeItem.TreeItem'Tag, Make'Access);
+      Runtime.Register_Class ("TreeItem", Godot.TreeItem.TreeItem'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.TextServer;
@@ -33,15 +34,15 @@ package body Godot.Button is
 
    function Create return Button'Class is
    begin
-      return Button'Class (Runtime.Construct_Object ("Button", Button'Tag, Counted => False));
+      return Button'Class (Runtime.Construct_Object ("Button", Button'Tag));
    end Create;
 
    Set_Text_Bind : Runtime.Method_Cache;
 
    procedure Set_Text (Self : Godot.Button.Button; Text : Godot.GString) is
    begin
-      Runtime.Call (Set_Text_Bind, "Button", "set_text", 83702148, Godot.Handle (Self), [Text.Value.Native'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Text_Bind, "Button", "set_text", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
+         [Text.Value.Native'Address], System.Null_Address);
    end Set_Text;
 
    Get_Text_Bind : Runtime.Method_Cache;
@@ -49,8 +50,8 @@ package body Godot.Button is
    function Get_Text (Self : Godot.Button.Button) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Text_Bind, "Button", "get_text", 201670096, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Text_Bind, "Button", "get_text", 201670096, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Text;
 
@@ -63,7 +64,7 @@ package body Godot.Button is
         Godot.TextServer.OverrunBehavior'Enum_Rep (Overrun_Behavior);
    begin
       Runtime.Call (Set_Text_Overrun_Behavior_Bind, "Button", "set_text_overrun_behavior", 1008890932,
-         Godot.Handle (Self), [Overrun_Behavior_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Overrun_Behavior_Argument'Address], System.Null_Address);
    end Set_Text_Overrun_Behavior;
 
    Get_Text_Overrun_Behavior_Bind : Runtime.Method_Cache;
@@ -72,7 +73,7 @@ package body Godot.Button is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Text_Overrun_Behavior_Bind, "Button", "get_text_overrun_behavior", 3779142101,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.OverrunBehavior'Enum_Val (Result);
    end Get_Text_Overrun_Behavior;
 
@@ -82,8 +83,8 @@ package body Godot.Button is
       Autowrap_Mode_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.TextServer.AutowrapMode'Enum_Rep (Autowrap_Mode);
    begin
-      Runtime.Call (Set_Autowrap_Mode_Bind, "Button", "set_autowrap_mode", 3289138044, Godot.Handle (Self),
-         [Autowrap_Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Autowrap_Mode_Bind, "Button", "set_autowrap_mode", 3289138044,
+         Runtime.Not_Null (Godot.Handle (Self)), [Autowrap_Mode_Argument'Address], System.Null_Address);
    end Set_Autowrap_Mode;
 
    Get_Autowrap_Mode_Bind : Runtime.Method_Cache;
@@ -91,8 +92,8 @@ package body Godot.Button is
    function Get_Autowrap_Mode (Self : Godot.Button.Button) return Godot.TextServer.AutowrapMode is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Autowrap_Mode_Bind, "Button", "get_autowrap_mode", 1549071663, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Autowrap_Mode_Bind, "Button", "get_autowrap_mode", 1549071663,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.AutowrapMode'Enum_Val (Result);
    end Get_Autowrap_Mode;
 
@@ -105,7 +106,7 @@ package body Godot.Button is
         Runtime.To_Integer_64 (Interfaces.Unsigned_64 (Autowrap_Trim_Flags));
    begin
       Runtime.Call (Set_Autowrap_Trim_Flags_Bind, "Button", "set_autowrap_trim_flags", 2809697122,
-         Godot.Handle (Self), [Autowrap_Trim_Flags_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Autowrap_Trim_Flags_Argument'Address], System.Null_Address);
    end Set_Autowrap_Trim_Flags;
 
    Get_Autowrap_Trim_Flags_Bind : Runtime.Method_Cache;
@@ -114,7 +115,7 @@ package body Godot.Button is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Autowrap_Trim_Flags_Bind, "Button", "get_autowrap_trim_flags", 2340632602,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.LineBreakFlag (Runtime.To_Unsigned_64 (Result));
    end Get_Autowrap_Trim_Flags;
 
@@ -123,8 +124,8 @@ package body Godot.Button is
    procedure Set_Text_Direction (Self : Godot.Button.Button; Direction : Godot.Control.TextDirection) is
       Direction_Argument : aliased constant Interfaces.Integer_64 := Godot.Control.TextDirection'Enum_Rep (Direction);
    begin
-      Runtime.Call (Set_Text_Direction_Bind, "Button", "set_text_direction", 119160795, Godot.Handle (Self),
-         [Direction_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Text_Direction_Bind, "Button", "set_text_direction", 119160795,
+         Runtime.Not_Null (Godot.Handle (Self)), [Direction_Argument'Address], System.Null_Address);
    end Set_Text_Direction;
 
    Get_Text_Direction_Bind : Runtime.Method_Cache;
@@ -132,8 +133,8 @@ package body Godot.Button is
    function Get_Text_Direction (Self : Godot.Button.Button) return Godot.Control.TextDirection is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Text_Direction_Bind, "Button", "get_text_direction", 797257663, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Text_Direction_Bind, "Button", "get_text_direction", 797257663,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Control.TextDirection'Enum_Val (Result);
    end Get_Text_Direction;
 
@@ -141,7 +142,7 @@ package body Godot.Button is
 
    procedure Set_Language (Self : Godot.Button.Button; Language : Godot.GString) is
    begin
-      Runtime.Call (Set_Language_Bind, "Button", "set_language", 83702148, Godot.Handle (Self),
+      Runtime.Call (Set_Language_Bind, "Button", "set_language", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
          [Language.Value.Native'Address], System.Null_Address);
    end Set_Language;
 
@@ -150,8 +151,8 @@ package body Godot.Button is
    function Get_Language (Self : Godot.Button.Button) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Language_Bind, "Button", "get_language", 201670096, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Language_Bind, "Button", "get_language", 201670096, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Language;
 
@@ -160,8 +161,8 @@ package body Godot.Button is
    procedure Set_Button_Icon (Self : Godot.Button.Button; Texture : Godot.Texture2D.Texture2D'Class) is
       Texture_Argument : aliased constant System.Address := Godot.Handle (Texture);
    begin
-      Runtime.Call (Set_Button_Icon_Bind, "Button", "set_button_icon", 4051416890, Godot.Handle (Self),
-         [Texture_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Button_Icon_Bind, "Button", "set_button_icon", 4051416890,
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address], System.Null_Address);
    end Set_Button_Icon;
 
    Get_Button_Icon_Bind : Runtime.Method_Cache;
@@ -169,10 +170,9 @@ package body Godot.Button is
    function Get_Button_Icon (Self : Godot.Button.Button) return Godot.Texture2D.Texture2D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Button_Icon_Bind, "Button", "get_button_icon", 3635182373, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Button_Icon_Bind, "Button", "get_button_icon", 3635182373,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Button_Icon;
 
    Set_Flat_Bind : Runtime.Method_Cache;
@@ -180,8 +180,8 @@ package body Godot.Button is
    procedure Set_Flat (Self : Godot.Button.Button; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Flat_Bind, "Button", "set_flat", 2586408642, Godot.Handle (Self), [Enabled_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Flat_Bind, "Button", "set_flat", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
+         [Enabled_Argument'Address], System.Null_Address);
    end Set_Flat;
 
    Is_Flat_Bind : Runtime.Method_Cache;
@@ -189,8 +189,8 @@ package body Godot.Button is
    function Is_Flat (Self : Godot.Button.Button) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Flat_Bind, "Button", "is_flat", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Is_Flat_Bind, "Button", "is_flat", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Flat;
 
@@ -199,7 +199,7 @@ package body Godot.Button is
    procedure Set_Clip_Text (Self : Godot.Button.Button; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Clip_Text_Bind, "Button", "set_clip_text", 2586408642, Godot.Handle (Self),
+      Runtime.Call (Set_Clip_Text_Bind, "Button", "set_clip_text", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
          [Enabled_Argument'Address], System.Null_Address);
    end Set_Clip_Text;
 
@@ -208,7 +208,7 @@ package body Godot.Button is
    function Get_Clip_Text (Self : Godot.Button.Button) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Clip_Text_Bind, "Button", "get_clip_text", 36873697, Godot.Handle (Self),
+      Runtime.Call (Get_Clip_Text_Bind, "Button", "get_clip_text", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Clip_Text;
@@ -219,8 +219,8 @@ package body Godot.Button is
       Alignment_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.Global_Scope.HorizontalAlignment'Enum_Rep (Alignment);
    begin
-      Runtime.Call (Set_Text_Alignment_Bind, "Button", "set_text_alignment", 2312603777, Godot.Handle (Self),
-         [Alignment_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Text_Alignment_Bind, "Button", "set_text_alignment", 2312603777,
+         Runtime.Not_Null (Godot.Handle (Self)), [Alignment_Argument'Address], System.Null_Address);
    end Set_Text_Alignment;
 
    Get_Text_Alignment_Bind : Runtime.Method_Cache;
@@ -228,8 +228,8 @@ package body Godot.Button is
    function Get_Text_Alignment (Self : Godot.Button.Button) return Godot.Global_Scope.HorizontalAlignment is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Text_Alignment_Bind, "Button", "get_text_alignment", 341400642, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Text_Alignment_Bind, "Button", "get_text_alignment", 341400642,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Global_Scope.HorizontalAlignment'Enum_Val (Result);
    end Get_Text_Alignment;
 
@@ -239,8 +239,8 @@ package body Godot.Button is
       Icon_Alignment_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.Global_Scope.HorizontalAlignment'Enum_Rep (Icon_Alignment);
    begin
-      Runtime.Call (Set_Icon_Alignment_Bind, "Button", "set_icon_alignment", 2312603777, Godot.Handle (Self),
-         [Icon_Alignment_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Icon_Alignment_Bind, "Button", "set_icon_alignment", 2312603777,
+         Runtime.Not_Null (Godot.Handle (Self)), [Icon_Alignment_Argument'Address], System.Null_Address);
    end Set_Icon_Alignment;
 
    Get_Icon_Alignment_Bind : Runtime.Method_Cache;
@@ -248,8 +248,8 @@ package body Godot.Button is
    function Get_Icon_Alignment (Self : Godot.Button.Button) return Godot.Global_Scope.HorizontalAlignment is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Icon_Alignment_Bind, "Button", "get_icon_alignment", 341400642, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Icon_Alignment_Bind, "Button", "get_icon_alignment", 341400642,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Global_Scope.HorizontalAlignment'Enum_Val (Result);
    end Get_Icon_Alignment;
 
@@ -262,7 +262,7 @@ package body Godot.Button is
         Godot.Global_Scope.VerticalAlignment'Enum_Rep (Vertical_Icon_Alignment);
    begin
       Runtime.Call (Set_Vertical_Icon_Alignment_Bind, "Button", "set_vertical_icon_alignment", 1796458609,
-         Godot.Handle (Self), [Vertical_Icon_Alignment_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Vertical_Icon_Alignment_Argument'Address], System.Null_Address);
    end Set_Vertical_Icon_Alignment;
 
    Get_Vertical_Icon_Alignment_Bind : Runtime.Method_Cache;
@@ -271,7 +271,7 @@ package body Godot.Button is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Vertical_Icon_Alignment_Bind, "Button", "get_vertical_icon_alignment", 3274884059,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Global_Scope.VerticalAlignment'Enum_Val (Result);
    end Get_Vertical_Icon_Alignment;
 
@@ -280,8 +280,8 @@ package body Godot.Button is
    procedure Set_Expand_Icon (Self : Godot.Button.Button; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Expand_Icon_Bind, "Button", "set_expand_icon", 2586408642, Godot.Handle (Self),
-         [Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Expand_Icon_Bind, "Button", "set_expand_icon", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Expand_Icon;
 
    Is_Expand_Icon_Bind : Runtime.Method_Cache;
@@ -289,7 +289,7 @@ package body Godot.Button is
    function Is_Expand_Icon (Self : Godot.Button.Button) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Expand_Icon_Bind, "Button", "is_expand_icon", 36873697, Godot.Handle (Self),
+      Runtime.Call (Is_Expand_Icon_Bind, "Button", "is_expand_icon", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Expand_Icon;
@@ -307,6 +307,15 @@ package body Godot.Button is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -625,8 +634,167 @@ package body Godot.Button is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -635,7 +803,7 @@ package body Godot.Button is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("Button", Godot.Button.Button'Tag, Make'Access);
+      Runtime.Register_Class ("Button", Godot.Button.Button'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

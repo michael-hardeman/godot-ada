@@ -36,7 +36,7 @@ package body Godot.Virtuals.EditorDock is
          return;
       end if;
       Callback (Self, Godot.ConfigFile.ConfigFile'Class (Runtime.Wrap (Config_Value, Godot.ConfigFile.ConfigFile'Tag,
-        Counted => True, Owned => False)), Godot.GString_At (Registry.Argument (Arguments, 2)));
+        Owned => False)), Godot.GString_At (Registry.Argument (Arguments, 2)));
    end Save_Layout_To_Config;
 
    procedure Load_Layout_From_Config (Instance, Arguments, Result : System.Address) is
@@ -48,7 +48,7 @@ package body Godot.Virtuals.EditorDock is
          return;
       end if;
       Callback (Self, Godot.ConfigFile.ConfigFile'Class (Runtime.Wrap (Config_Value, Godot.ConfigFile.ConfigFile'Tag,
-        Counted => True, Owned => False)), Godot.GString_At (Registry.Argument (Arguments, 2)));
+        Owned => False)), Godot.GString_At (Registry.Argument (Arguments, 2)));
    end Load_Layout_From_Config;
 
    procedure Update_Layout (Instance, Arguments, Result : System.Address) is

@@ -3,6 +3,7 @@
 
 with Godot.AudioListener2D;
 with Godot.AudioListener3D;
+with Godot.Callables;
 with Godot.Camera2D;
 with Godot.Camera3D;
 with Godot.Control;
@@ -39,7 +40,7 @@ package body Godot.Viewport is
    procedure Set_World_2d (Self : Godot.Viewport.Viewport; World_2d : Godot.World2D.World2D'Class) is
       World_2d_Argument : aliased constant System.Address := Godot.Handle (World_2d);
    begin
-      Runtime.Call (Set_World_2d_Bind, "Viewport", "set_world_2d", 2736080068, Godot.Handle (Self),
+      Runtime.Call (Set_World_2d_Bind, "Viewport", "set_world_2d", 2736080068, Runtime.Not_Null (Godot.Handle (Self)),
          [World_2d_Argument'Address], System.Null_Address);
    end Set_World_2d;
 
@@ -48,10 +49,9 @@ package body Godot.Viewport is
    function Get_World_2d (Self : Godot.Viewport.Viewport) return Godot.World2D.World2D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_World_2d_Bind, "Viewport", "get_world_2d", 2339128592, Godot.Handle (Self),
+      Runtime.Call (Get_World_2d_Bind, "Viewport", "get_world_2d", 2339128592, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.World2D.World2D'Class (Runtime.Wrap (Result, Godot.World2D.World2D'Tag, Counted => True,
-         Owned => True));
+      return Godot.World2D.World2D'Class (Runtime.Wrap (Result, Godot.World2D.World2D'Tag, Owned => True));
    end Get_World_2d;
 
    Find_World_2d_Bind : Runtime.Method_Cache;
@@ -59,10 +59,9 @@ package body Godot.Viewport is
    function Find_World_2d (Self : Godot.Viewport.Viewport) return Godot.World2D.World2D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Find_World_2d_Bind, "Viewport", "find_world_2d", 2339128592, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.World2D.World2D'Class (Runtime.Wrap (Result, Godot.World2D.World2D'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Find_World_2d_Bind, "Viewport", "find_world_2d", 2339128592,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.World2D.World2D'Class (Runtime.Wrap (Result, Godot.World2D.World2D'Tag, Owned => True));
    end Find_World_2d;
 
    Set_Canvas_Transform_Bind : Runtime.Method_Cache;
@@ -70,8 +69,8 @@ package body Godot.Viewport is
    procedure Set_Canvas_Transform (Self : Godot.Viewport.Viewport; Xform : Godot.Transform2D) is
       Xform_Argument : aliased constant Godot.Transform2D := Xform;
    begin
-      Runtime.Call (Set_Canvas_Transform_Bind, "Viewport", "set_canvas_transform", 2761652528, Godot.Handle (Self),
-         [Xform_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Canvas_Transform_Bind, "Viewport", "set_canvas_transform", 2761652528,
+         Runtime.Not_Null (Godot.Handle (Self)), [Xform_Argument'Address], System.Null_Address);
    end Set_Canvas_Transform;
 
    Get_Canvas_Transform_Bind : Runtime.Method_Cache;
@@ -79,8 +78,8 @@ package body Godot.Viewport is
    function Get_Canvas_Transform (Self : Godot.Viewport.Viewport) return Godot.Transform2D is
       Result : aliased Godot.Transform2D;
    begin
-      Runtime.Call (Get_Canvas_Transform_Bind, "Viewport", "get_canvas_transform", 3814499831, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Canvas_Transform_Bind, "Viewport", "get_canvas_transform", 3814499831,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Canvas_Transform;
 
@@ -90,7 +89,7 @@ package body Godot.Viewport is
       Xform_Argument : aliased constant Godot.Transform2D := Xform;
    begin
       Runtime.Call (Set_Global_Canvas_Transform_Bind, "Viewport", "set_global_canvas_transform", 2761652528,
-         Godot.Handle (Self), [Xform_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Xform_Argument'Address], System.Null_Address);
    end Set_Global_Canvas_Transform;
 
    Get_Global_Canvas_Transform_Bind : Runtime.Method_Cache;
@@ -99,7 +98,7 @@ package body Godot.Viewport is
       Result : aliased Godot.Transform2D;
    begin
       Runtime.Call (Get_Global_Canvas_Transform_Bind, "Viewport", "get_global_canvas_transform", 3814499831,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Global_Canvas_Transform;
 
@@ -108,8 +107,8 @@ package body Godot.Viewport is
    function Get_Stretch_Transform (Self : Godot.Viewport.Viewport) return Godot.Transform2D is
       Result : aliased Godot.Transform2D;
    begin
-      Runtime.Call (Get_Stretch_Transform_Bind, "Viewport", "get_stretch_transform", 3814499831, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Stretch_Transform_Bind, "Viewport", "get_stretch_transform", 3814499831,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Stretch_Transform;
 
@@ -118,8 +117,8 @@ package body Godot.Viewport is
    function Get_Final_Transform (Self : Godot.Viewport.Viewport) return Godot.Transform2D is
       Result : aliased Godot.Transform2D;
    begin
-      Runtime.Call (Get_Final_Transform_Bind, "Viewport", "get_final_transform", 3814499831, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Final_Transform_Bind, "Viewport", "get_final_transform", 3814499831,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Final_Transform;
 
@@ -128,8 +127,8 @@ package body Godot.Viewport is
    function Get_Screen_Transform (Self : Godot.Viewport.Viewport) return Godot.Transform2D is
       Result : aliased Godot.Transform2D;
    begin
-      Runtime.Call (Get_Screen_Transform_Bind, "Viewport", "get_screen_transform", 3814499831, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Screen_Transform_Bind, "Viewport", "get_screen_transform", 3814499831,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Screen_Transform;
 
@@ -138,8 +137,8 @@ package body Godot.Viewport is
    function Get_Visible_Rect (Self : Godot.Viewport.Viewport) return Godot.Rect2 is
       Result : aliased Godot.Rect2;
    begin
-      Runtime.Call (Get_Visible_Rect_Bind, "Viewport", "get_visible_rect", 1639390495, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Visible_Rect_Bind, "Viewport", "get_visible_rect", 1639390495,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Visible_Rect;
 
@@ -149,7 +148,7 @@ package body Godot.Viewport is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Transparent_Background_Bind, "Viewport", "set_transparent_background", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Transparent_Background;
 
    Has_Transparent_Background_Bind : Runtime.Method_Cache;
@@ -158,7 +157,7 @@ package body Godot.Viewport is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Has_Transparent_Background_Bind, "Viewport", "has_transparent_background", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Has_Transparent_Background;
 
@@ -167,8 +166,8 @@ package body Godot.Viewport is
    procedure Set_Use_Hdr_2d (Self : Godot.Viewport.Viewport; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Use_Hdr_2d_Bind, "Viewport", "set_use_hdr_2d", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Use_Hdr_2d_Bind, "Viewport", "set_use_hdr_2d", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Use_Hdr_2d;
 
    Is_Using_Hdr_2d_Bind : Runtime.Method_Cache;
@@ -176,8 +175,8 @@ package body Godot.Viewport is
    function Is_Using_Hdr_2d (Self : Godot.Viewport.Viewport) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Using_Hdr_2d_Bind, "Viewport", "is_using_hdr_2d", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Using_Hdr_2d_Bind, "Viewport", "is_using_hdr_2d", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Using_Hdr_2d;
 
@@ -186,7 +185,7 @@ package body Godot.Viewport is
    procedure Set_Msaa_2d (Self : Godot.Viewport.Viewport; Msaa_Value : Godot.Viewport.MSAA) is
       Msaa_Value_Argument : aliased constant Interfaces.Integer_64 := Godot.Viewport.MSAA'Enum_Rep (Msaa_Value);
    begin
-      Runtime.Call (Set_Msaa_2d_Bind, "Viewport", "set_msaa_2d", 3330258708, Godot.Handle (Self),
+      Runtime.Call (Set_Msaa_2d_Bind, "Viewport", "set_msaa_2d", 3330258708, Runtime.Not_Null (Godot.Handle (Self)),
          [Msaa_Value_Argument'Address], System.Null_Address);
    end Set_Msaa_2d;
 
@@ -195,7 +194,7 @@ package body Godot.Viewport is
    function Get_Msaa_2d (Self : Godot.Viewport.Viewport) return Godot.Viewport.MSAA is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Msaa_2d_Bind, "Viewport", "get_msaa_2d", 2542055527, Godot.Handle (Self),
+      Runtime.Call (Get_Msaa_2d_Bind, "Viewport", "get_msaa_2d", 2542055527, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Viewport.MSAA'Enum_Val (Result);
    end Get_Msaa_2d;
@@ -205,7 +204,7 @@ package body Godot.Viewport is
    procedure Set_Msaa_3d (Self : Godot.Viewport.Viewport; Msaa_Value : Godot.Viewport.MSAA) is
       Msaa_Value_Argument : aliased constant Interfaces.Integer_64 := Godot.Viewport.MSAA'Enum_Rep (Msaa_Value);
    begin
-      Runtime.Call (Set_Msaa_3d_Bind, "Viewport", "set_msaa_3d", 3330258708, Godot.Handle (Self),
+      Runtime.Call (Set_Msaa_3d_Bind, "Viewport", "set_msaa_3d", 3330258708, Runtime.Not_Null (Godot.Handle (Self)),
          [Msaa_Value_Argument'Address], System.Null_Address);
    end Set_Msaa_3d;
 
@@ -214,7 +213,7 @@ package body Godot.Viewport is
    function Get_Msaa_3d (Self : Godot.Viewport.Viewport) return Godot.Viewport.MSAA is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Msaa_3d_Bind, "Viewport", "get_msaa_3d", 2542055527, Godot.Handle (Self),
+      Runtime.Call (Get_Msaa_3d_Bind, "Viewport", "get_msaa_3d", 2542055527, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Viewport.MSAA'Enum_Val (Result);
    end Get_Msaa_3d;
@@ -225,8 +224,8 @@ package body Godot.Viewport is
       Screen_Space_Aa_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.Viewport.ScreenSpaceAA'Enum_Rep (Screen_Space_Aa);
    begin
-      Runtime.Call (Set_Screen_Space_Aa_Bind, "Viewport", "set_screen_space_aa", 3544169389, Godot.Handle (Self),
-         [Screen_Space_Aa_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Screen_Space_Aa_Bind, "Viewport", "set_screen_space_aa", 3544169389,
+         Runtime.Not_Null (Godot.Handle (Self)), [Screen_Space_Aa_Argument'Address], System.Null_Address);
    end Set_Screen_Space_Aa;
 
    Get_Screen_Space_Aa_Bind : Runtime.Method_Cache;
@@ -234,8 +233,8 @@ package body Godot.Viewport is
    function Get_Screen_Space_Aa (Self : Godot.Viewport.Viewport) return Godot.Viewport.ScreenSpaceAA is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Screen_Space_Aa_Bind, "Viewport", "get_screen_space_aa", 1390814124, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Screen_Space_Aa_Bind, "Viewport", "get_screen_space_aa", 1390814124,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Viewport.ScreenSpaceAA'Enum_Val (Result);
    end Get_Screen_Space_Aa;
 
@@ -244,7 +243,7 @@ package body Godot.Viewport is
    procedure Set_Use_Taa (Self : Godot.Viewport.Viewport; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Use_Taa_Bind, "Viewport", "set_use_taa", 2586408642, Godot.Handle (Self),
+      Runtime.Call (Set_Use_Taa_Bind, "Viewport", "set_use_taa", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
          [Enable_Argument'Address], System.Null_Address);
    end Set_Use_Taa;
 
@@ -253,7 +252,7 @@ package body Godot.Viewport is
    function Is_Using_Taa (Self : Godot.Viewport.Viewport) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Using_Taa_Bind, "Viewport", "is_using_taa", 36873697, Godot.Handle (Self),
+      Runtime.Call (Is_Using_Taa_Bind, "Viewport", "is_using_taa", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Using_Taa;
@@ -263,8 +262,8 @@ package body Godot.Viewport is
    procedure Set_Use_Debanding (Self : Godot.Viewport.Viewport; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Use_Debanding_Bind, "Viewport", "set_use_debanding", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Use_Debanding_Bind, "Viewport", "set_use_debanding", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Use_Debanding;
 
    Is_Using_Debanding_Bind : Runtime.Method_Cache;
@@ -272,8 +271,8 @@ package body Godot.Viewport is
    function Is_Using_Debanding (Self : Godot.Viewport.Viewport) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Using_Debanding_Bind, "Viewport", "is_using_debanding", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Using_Debanding_Bind, "Viewport", "is_using_debanding", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Using_Debanding;
 
@@ -283,7 +282,7 @@ package body Godot.Viewport is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Use_Occlusion_Culling_Bind, "Viewport", "set_use_occlusion_culling", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Use_Occlusion_Culling;
 
    Is_Using_Occlusion_Culling_Bind : Runtime.Method_Cache;
@@ -292,7 +291,7 @@ package body Godot.Viewport is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Using_Occlusion_Culling_Bind, "Viewport", "is_using_occlusion_culling", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Using_Occlusion_Culling;
 
@@ -301,8 +300,8 @@ package body Godot.Viewport is
    procedure Set_Debug_Draw (Self : Godot.Viewport.Viewport; Debug_Draw : Godot.Viewport.DebugDraw) is
       Debug_Draw_Argument : aliased constant Interfaces.Integer_64 := Godot.Viewport.DebugDraw'Enum_Rep (Debug_Draw);
    begin
-      Runtime.Call (Set_Debug_Draw_Bind, "Viewport", "set_debug_draw", 1970246205, Godot.Handle (Self),
-         [Debug_Draw_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Debug_Draw_Bind, "Viewport", "set_debug_draw", 1970246205,
+         Runtime.Not_Null (Godot.Handle (Self)), [Debug_Draw_Argument'Address], System.Null_Address);
    end Set_Debug_Draw;
 
    Get_Debug_Draw_Bind : Runtime.Method_Cache;
@@ -310,8 +309,8 @@ package body Godot.Viewport is
    function Get_Debug_Draw (Self : Godot.Viewport.Viewport) return Godot.Viewport.DebugDraw is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Debug_Draw_Bind, "Viewport", "get_debug_draw", 579191299, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Debug_Draw_Bind, "Viewport", "get_debug_draw", 579191299,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Viewport.DebugDraw'Enum_Val (Result);
    end Get_Debug_Draw;
 
@@ -320,8 +319,8 @@ package body Godot.Viewport is
    procedure Set_Use_Oversampling (Self : Godot.Viewport.Viewport; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Use_Oversampling_Bind, "Viewport", "set_use_oversampling", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Use_Oversampling_Bind, "Viewport", "set_use_oversampling", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Use_Oversampling;
 
    Is_Using_Oversampling_Bind : Runtime.Method_Cache;
@@ -329,8 +328,8 @@ package body Godot.Viewport is
    function Is_Using_Oversampling (Self : Godot.Viewport.Viewport) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Using_Oversampling_Bind, "Viewport", "is_using_oversampling", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Using_Oversampling_Bind, "Viewport", "is_using_oversampling", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Using_Oversampling;
 
@@ -340,7 +339,7 @@ package body Godot.Viewport is
       Oversampling_Argument : aliased constant Long_Float := Long_Float (Oversampling);
    begin
       Runtime.Call (Set_Oversampling_Override_Bind, "Viewport", "set_oversampling_override", 373806689,
-         Godot.Handle (Self), [Oversampling_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Oversampling_Argument'Address], System.Null_Address);
    end Set_Oversampling_Override;
 
    Get_Oversampling_Override_Bind : Runtime.Method_Cache;
@@ -349,7 +348,7 @@ package body Godot.Viewport is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Oversampling_Override_Bind, "Viewport", "get_oversampling_override", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Oversampling_Override;
 
@@ -358,8 +357,8 @@ package body Godot.Viewport is
    function Get_Oversampling (Self : Godot.Viewport.Viewport) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Oversampling_Bind, "Viewport", "get_oversampling", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Oversampling_Bind, "Viewport", "get_oversampling", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Oversampling;
 
@@ -374,8 +373,8 @@ package body Godot.Viewport is
       Info_Argument : aliased constant Interfaces.Integer_64 := Godot.Viewport.RenderInfo'Enum_Rep (Info);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Render_Info_Bind, "Viewport", "get_render_info", 481977019, Godot.Handle (Self),
-         [Type_Value_Argument'Address, Info_Argument'Address], Result'Address);
+      Runtime.Call (Get_Render_Info_Bind, "Viewport", "get_render_info", 481977019,
+         Runtime.Not_Null (Godot.Handle (Self)), [Type_Value_Argument'Address, Info_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Render_Info;
 
@@ -384,10 +383,10 @@ package body Godot.Viewport is
    function Get_Texture (Self : Godot.Viewport.Viewport) return Godot.ViewportTexture.ViewportTexture'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Texture_Bind, "Viewport", "get_texture", 1746695840, Godot.Handle (Self),
+      Runtime.Call (Get_Texture_Bind, "Viewport", "get_texture", 1746695840, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.ViewportTexture.ViewportTexture'Class (Runtime.Wrap (Result,
-         Godot.ViewportTexture.ViewportTexture'Tag, Counted => True, Owned => True));
+         Godot.ViewportTexture.ViewportTexture'Tag, Owned => True));
    end Get_Texture;
 
    Set_Physics_Object_Picking_Bind : Runtime.Method_Cache;
@@ -396,7 +395,7 @@ package body Godot.Viewport is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Physics_Object_Picking_Bind, "Viewport", "set_physics_object_picking", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Physics_Object_Picking;
 
    Get_Physics_Object_Picking_Bind : Runtime.Method_Cache;
@@ -405,7 +404,7 @@ package body Godot.Viewport is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Physics_Object_Picking_Bind, "Viewport", "get_physics_object_picking", 2240911060,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Physics_Object_Picking;
 
@@ -415,7 +414,7 @@ package body Godot.Viewport is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Physics_Object_Picking_Sort_Bind, "Viewport", "set_physics_object_picking_sort", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Physics_Object_Picking_Sort;
 
    Get_Physics_Object_Picking_Sort_Bind : Runtime.Method_Cache;
@@ -424,7 +423,7 @@ package body Godot.Viewport is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Physics_Object_Picking_Sort_Bind, "Viewport", "get_physics_object_picking_sort", 2240911060,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Physics_Object_Picking_Sort;
 
@@ -434,7 +433,7 @@ package body Godot.Viewport is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Physics_Object_Picking_First_Only_Bind, "Viewport", "set_physics_object_picking_first_only",
-         2586408642, Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Physics_Object_Picking_First_Only;
 
    Get_Physics_Object_Picking_First_Only_Bind : Runtime.Method_Cache;
@@ -443,7 +442,7 @@ package body Godot.Viewport is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Physics_Object_Picking_First_Only_Bind, "Viewport", "get_physics_object_picking_first_only",
-         2240911060, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         2240911060, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Physics_Object_Picking_First_Only;
 
@@ -452,8 +451,8 @@ package body Godot.Viewport is
    function Get_Viewport_Rid (Self : Godot.Viewport.Viewport) return Godot.RID is
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Get_Viewport_Rid_Bind, "Viewport", "get_viewport_rid", 2944877500, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Viewport_Rid_Bind, "Viewport", "get_viewport_rid", 2944877500,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Viewport_Rid;
 
@@ -461,8 +460,8 @@ package body Godot.Viewport is
 
    procedure Push_Text_Input (Self : Godot.Viewport.Viewport; Text : Godot.GString) is
    begin
-      Runtime.Call (Push_Text_Input_Bind, "Viewport", "push_text_input", 83702148, Godot.Handle (Self),
-         [Text.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Push_Text_Input_Bind, "Viewport", "push_text_input", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Text.Value.Native'Address], System.Null_Address);
    end Push_Text_Input;
 
    Push_Input_Bind : Runtime.Method_Cache;
@@ -474,7 +473,7 @@ package body Godot.Viewport is
       Event_Argument : aliased constant System.Address := Godot.Handle (Event);
       In_Local_Coords_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (In_Local_Coords);
    begin
-      Runtime.Call (Push_Input_Bind, "Viewport", "push_input", 3644664830, Godot.Handle (Self),
+      Runtime.Call (Push_Input_Bind, "Viewport", "push_input", 3644664830, Runtime.Not_Null (Godot.Handle (Self)),
          [Event_Argument'Address, In_Local_Coords_Argument'Address], System.Null_Address);
    end Push_Input;
 
@@ -487,24 +486,25 @@ package body Godot.Viewport is
       Event_Argument : aliased constant System.Address := Godot.Handle (Event);
       In_Local_Coords_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (In_Local_Coords);
    begin
-      Runtime.Call (Push_Unhandled_Input_Bind, "Viewport", "push_unhandled_input", 3644664830, Godot.Handle (Self),
-         [Event_Argument'Address, In_Local_Coords_Argument'Address], System.Null_Address);
+      Runtime.Call (Push_Unhandled_Input_Bind, "Viewport", "push_unhandled_input", 3644664830,
+         Runtime.Not_Null (Godot.Handle (Self)), [Event_Argument'Address, In_Local_Coords_Argument'Address],
+         System.Null_Address);
    end Push_Unhandled_Input;
 
    Notify_Mouse_Entered_Bind : Runtime.Method_Cache;
 
    procedure Notify_Mouse_Entered (Self : Godot.Viewport.Viewport) is
    begin
-      Runtime.Call (Notify_Mouse_Entered_Bind, "Viewport", "notify_mouse_entered", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Notify_Mouse_Entered_Bind, "Viewport", "notify_mouse_entered", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Notify_Mouse_Entered;
 
    Notify_Mouse_Exited_Bind : Runtime.Method_Cache;
 
    procedure Notify_Mouse_Exited (Self : Godot.Viewport.Viewport) is
    begin
-      Runtime.Call (Notify_Mouse_Exited_Bind, "Viewport", "notify_mouse_exited", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Notify_Mouse_Exited_Bind, "Viewport", "notify_mouse_exited", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Notify_Mouse_Exited;
 
    Get_Mouse_Position_Bind : Runtime.Method_Cache;
@@ -512,8 +512,8 @@ package body Godot.Viewport is
    function Get_Mouse_Position (Self : Godot.Viewport.Viewport) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Mouse_Position_Bind, "Viewport", "get_mouse_position", 3341600327, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Mouse_Position_Bind, "Viewport", "get_mouse_position", 3341600327,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Mouse_Position;
 
@@ -522,7 +522,7 @@ package body Godot.Viewport is
    procedure Warp_Mouse (Self : Godot.Viewport.Viewport; Position : Godot.Vector2) is
       Position_Argument : aliased constant Godot.Vector2 := Position;
    begin
-      Runtime.Call (Warp_Mouse_Bind, "Viewport", "warp_mouse", 743155724, Godot.Handle (Self),
+      Runtime.Call (Warp_Mouse_Bind, "Viewport", "warp_mouse", 743155724, Runtime.Not_Null (Godot.Handle (Self)),
          [Position_Argument'Address], System.Null_Address);
    end Warp_Mouse;
 
@@ -531,15 +531,15 @@ package body Godot.Viewport is
    procedure Update_Mouse_Cursor_State (Self : Godot.Viewport.Viewport) is
    begin
       Runtime.Call (Update_Mouse_Cursor_State_Bind, "Viewport", "update_mouse_cursor_state", 3218959716,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Update_Mouse_Cursor_State;
 
    Gui_Cancel_Drag_Bind : Runtime.Method_Cache;
 
    procedure Gui_Cancel_Drag (Self : Godot.Viewport.Viewport) is
    begin
-      Runtime.Call (Gui_Cancel_Drag_Bind, "Viewport", "gui_cancel_drag", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Gui_Cancel_Drag_Bind, "Viewport", "gui_cancel_drag", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Gui_Cancel_Drag;
 
    Gui_Get_Drag_Data_Bind : Runtime.Method_Cache;
@@ -547,8 +547,8 @@ package body Godot.Viewport is
    function Gui_Get_Drag_Data (Self : Godot.Viewport.Viewport) return Godot.Variant is
       Result : aliased Godot.Variant;
    begin
-      Runtime.Call (Gui_Get_Drag_Data_Bind, "Viewport", "gui_get_drag_data", 1214101251, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Gui_Get_Drag_Data_Bind, "Viewport", "gui_get_drag_data", 1214101251,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Gui_Get_Drag_Data;
 
@@ -558,7 +558,7 @@ package body Godot.Viewport is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Gui_Get_Drag_Description_Bind, "Viewport", "gui_get_drag_description", 201670096,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Gui_Get_Drag_Description;
 
@@ -567,7 +567,7 @@ package body Godot.Viewport is
    procedure Gui_Set_Drag_Description (Self : Godot.Viewport.Viewport; Description : Godot.GString) is
    begin
       Runtime.Call (Gui_Set_Drag_Description_Bind, "Viewport", "gui_set_drag_description", 83702148,
-         Godot.Handle (Self), [Description.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Description.Value.Native'Address], System.Null_Address);
    end Gui_Set_Drag_Description;
 
    Gui_Is_Dragging_Bind : Runtime.Method_Cache;
@@ -575,8 +575,8 @@ package body Godot.Viewport is
    function Gui_Is_Dragging (Self : Godot.Viewport.Viewport) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Gui_Is_Dragging_Bind, "Viewport", "gui_is_dragging", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Gui_Is_Dragging_Bind, "Viewport", "gui_is_dragging", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Gui_Is_Dragging;
 
@@ -585,8 +585,8 @@ package body Godot.Viewport is
    function Gui_Is_Drag_Successful (Self : Godot.Viewport.Viewport) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Gui_Is_Drag_Successful_Bind, "Viewport", "gui_is_drag_successful", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Gui_Is_Drag_Successful_Bind, "Viewport", "gui_is_drag_successful", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Gui_Is_Drag_Successful;
 
@@ -594,8 +594,8 @@ package body Godot.Viewport is
 
    procedure Gui_Release_Focus (Self : Godot.Viewport.Viewport) is
    begin
-      Runtime.Call (Gui_Release_Focus_Bind, "Viewport", "gui_release_focus", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Gui_Release_Focus_Bind, "Viewport", "gui_release_focus", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Gui_Release_Focus;
 
    Gui_Get_Focus_Owner_Bind : Runtime.Method_Cache;
@@ -603,10 +603,9 @@ package body Godot.Viewport is
    function Gui_Get_Focus_Owner (Self : Godot.Viewport.Viewport) return Godot.Control.Control'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Gui_Get_Focus_Owner_Bind, "Viewport", "gui_get_focus_owner", 2783021301, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Control.Control'Class (Runtime.Wrap (Result, Godot.Control.Control'Tag, Counted => False,
-         Owned => True));
+      Runtime.Call (Gui_Get_Focus_Owner_Bind, "Viewport", "gui_get_focus_owner", 2783021301,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Control.Control'Class (Runtime.Wrap (Result, Godot.Control.Control'Tag, Owned => False));
    end Gui_Get_Focus_Owner;
 
    Gui_Get_Hovered_Control_Bind : Runtime.Method_Cache;
@@ -615,9 +614,8 @@ package body Godot.Viewport is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Gui_Get_Hovered_Control_Bind, "Viewport", "gui_get_hovered_control", 2783021301,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Control.Control'Class (Runtime.Wrap (Result, Godot.Control.Control'Tag, Counted => False,
-         Owned => True));
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Control.Control'Class (Runtime.Wrap (Result, Godot.Control.Control'Tag, Owned => False));
    end Gui_Get_Hovered_Control;
 
    Set_Disable_Input_Bind : Runtime.Method_Cache;
@@ -625,8 +623,8 @@ package body Godot.Viewport is
    procedure Set_Disable_Input (Self : Godot.Viewport.Viewport; Disable : Boolean) is
       Disable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Disable);
    begin
-      Runtime.Call (Set_Disable_Input_Bind, "Viewport", "set_disable_input", 2586408642, Godot.Handle (Self),
-         [Disable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Disable_Input_Bind, "Viewport", "set_disable_input", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Disable_Argument'Address], System.Null_Address);
    end Set_Disable_Input;
 
    Is_Input_Disabled_Bind : Runtime.Method_Cache;
@@ -634,8 +632,8 @@ package body Godot.Viewport is
    function Is_Input_Disabled (Self : Godot.Viewport.Viewport) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Input_Disabled_Bind, "Viewport", "is_input_disabled", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Input_Disabled_Bind, "Viewport", "is_input_disabled", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Input_Disabled;
 
@@ -645,7 +643,7 @@ package body Godot.Viewport is
       Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Size);
    begin
       Runtime.Call (Set_Positional_Shadow_Atlas_Size_Bind, "Viewport", "set_positional_shadow_atlas_size", 1286410249,
-         Godot.Handle (Self), [Size_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Size_Argument'Address], System.Null_Address);
    end Set_Positional_Shadow_Atlas_Size;
 
    Get_Positional_Shadow_Atlas_Size_Bind : Runtime.Method_Cache;
@@ -654,7 +652,7 @@ package body Godot.Viewport is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Positional_Shadow_Atlas_Size_Bind, "Viewport", "get_positional_shadow_atlas_size", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Positional_Shadow_Atlas_Size;
 
@@ -664,7 +662,7 @@ package body Godot.Viewport is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Positional_Shadow_Atlas_16_Bits_Bind, "Viewport", "set_positional_shadow_atlas_16_bits",
-         2586408642, Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Positional_Shadow_Atlas_16_Bits;
 
    Get_Positional_Shadow_Atlas_16_Bits_Bind : Runtime.Method_Cache;
@@ -673,7 +671,7 @@ package body Godot.Viewport is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Positional_Shadow_Atlas_16_Bits_Bind, "Viewport", "get_positional_shadow_atlas_16_bits",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Positional_Shadow_Atlas_16_Bits;
 
@@ -683,7 +681,7 @@ package body Godot.Viewport is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Snap_Controls_To_Pixels_Bind, "Viewport", "set_snap_controls_to_pixels", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Snap_Controls_To_Pixels;
 
    Is_Snap_Controls_To_Pixels_Enabled_Bind : Runtime.Method_Cache;
@@ -692,7 +690,7 @@ package body Godot.Viewport is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Snap_Controls_To_Pixels_Enabled_Bind, "Viewport", "is_snap_controls_to_pixels_enabled",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Snap_Controls_To_Pixels_Enabled;
 
@@ -702,7 +700,7 @@ package body Godot.Viewport is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Snap_2d_Transforms_To_Pixel_Bind, "Viewport", "set_snap_2d_transforms_to_pixel", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Snap_2d_Transforms_To_Pixel;
 
    Is_Snap_2d_Transforms_To_Pixel_Enabled_Bind : Runtime.Method_Cache;
@@ -711,7 +709,7 @@ package body Godot.Viewport is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Snap_2d_Transforms_To_Pixel_Enabled_Bind, "Viewport", "is_snap_2d_transforms_to_pixel_enabled",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Snap_2d_Transforms_To_Pixel_Enabled;
 
@@ -721,7 +719,7 @@ package body Godot.Viewport is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Snap_2d_Vertices_To_Pixel_Bind, "Viewport", "set_snap_2d_vertices_to_pixel", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Snap_2d_Vertices_To_Pixel;
 
    Is_Snap_2d_Vertices_To_Pixel_Enabled_Bind : Runtime.Method_Cache;
@@ -730,7 +728,7 @@ package body Godot.Viewport is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Snap_2d_Vertices_To_Pixel_Enabled_Bind, "Viewport", "is_snap_2d_vertices_to_pixel_enabled",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Snap_2d_Vertices_To_Pixel_Enabled;
 
@@ -745,8 +743,8 @@ package body Godot.Viewport is
         Godot.Viewport.PositionalShadowAtlasQuadrantSubdiv'Enum_Rep (Subdiv);
    begin
       Runtime.Call (Set_Positional_Shadow_Atlas_Quadrant_Subdiv_Bind, "Viewport",
-         "set_positional_shadow_atlas_quadrant_subdiv", 2596956071, Godot.Handle (Self), [Quadrant_Argument'Address,
-         Subdiv_Argument'Address], System.Null_Address);
+         "set_positional_shadow_atlas_quadrant_subdiv", 2596956071, Runtime.Not_Null (Godot.Handle (Self)),
+         [Quadrant_Argument'Address, Subdiv_Argument'Address], System.Null_Address);
    end Set_Positional_Shadow_Atlas_Quadrant_Subdiv;
 
    Get_Positional_Shadow_Atlas_Quadrant_Subdiv_Bind : Runtime.Method_Cache;
@@ -758,8 +756,8 @@ package body Godot.Viewport is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Positional_Shadow_Atlas_Quadrant_Subdiv_Bind, "Viewport",
-         "get_positional_shadow_atlas_quadrant_subdiv", 2676778355, Godot.Handle (Self), [Quadrant_Argument'Address],
-         Result'Address);
+         "get_positional_shadow_atlas_quadrant_subdiv", 2676778355, Runtime.Not_Null (Godot.Handle (Self)),
+         [Quadrant_Argument'Address], Result'Address);
       return Godot.Viewport.PositionalShadowAtlasQuadrantSubdiv'Enum_Val (Result);
    end Get_Positional_Shadow_Atlas_Quadrant_Subdiv;
 
@@ -767,8 +765,8 @@ package body Godot.Viewport is
 
    procedure Set_Input_As_Handled (Self : Godot.Viewport.Viewport) is
    begin
-      Runtime.Call (Set_Input_As_Handled_Bind, "Viewport", "set_input_as_handled", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Set_Input_As_Handled_Bind, "Viewport", "set_input_as_handled", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Set_Input_As_Handled;
 
    Is_Input_Handled_Bind : Runtime.Method_Cache;
@@ -776,8 +774,8 @@ package body Godot.Viewport is
    function Is_Input_Handled (Self : Godot.Viewport.Viewport) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Input_Handled_Bind, "Viewport", "is_input_handled", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Input_Handled_Bind, "Viewport", "is_input_handled", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Input_Handled;
 
@@ -787,7 +785,7 @@ package body Godot.Viewport is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Handle_Input_Locally_Bind, "Viewport", "set_handle_input_locally", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Handle_Input_Locally;
 
    Is_Handling_Input_Locally_Bind : Runtime.Method_Cache;
@@ -796,7 +794,7 @@ package body Godot.Viewport is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Handling_Input_Locally_Bind, "Viewport", "is_handling_input_locally", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Handling_Input_Locally;
 
@@ -809,7 +807,7 @@ package body Godot.Viewport is
         Godot.Viewport.DefaultCanvasItemTextureFilter'Enum_Rep (Mode);
    begin
       Runtime.Call (Set_Default_Canvas_Item_Texture_Filter_Bind, "Viewport", "set_default_canvas_item_texture_filter",
-         2815160100, Godot.Handle (Self), [Mode_Argument'Address], System.Null_Address);
+         2815160100, Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Default_Canvas_Item_Texture_Filter;
 
    Get_Default_Canvas_Item_Texture_Filter_Bind : Runtime.Method_Cache;
@@ -819,7 +817,7 @@ package body Godot.Viewport is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Default_Canvas_Item_Texture_Filter_Bind, "Viewport", "get_default_canvas_item_texture_filter",
-         896601198, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         896601198, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Viewport.DefaultCanvasItemTextureFilter'Enum_Val (Result);
    end Get_Default_Canvas_Item_Texture_Filter;
 
@@ -829,7 +827,7 @@ package body Godot.Viewport is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Embedding_Subwindows_Bind, "Viewport", "set_embedding_subwindows", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Embedding_Subwindows;
 
    Is_Embedding_Subwindows_Bind : Runtime.Method_Cache;
@@ -838,7 +836,7 @@ package body Godot.Viewport is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Embedding_Subwindows_Bind, "Viewport", "is_embedding_subwindows", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Embedding_Subwindows;
 
@@ -848,7 +846,7 @@ package body Godot.Viewport is
       Result : aliased Godot.GArray;
    begin
       Runtime.Call (Get_Embedded_Subwindows_Bind, "Viewport", "get_embedded_subwindows", 3995934104,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Embedded_Subwindows;
 
@@ -857,8 +855,8 @@ package body Godot.Viewport is
    procedure Set_Drag_Threshold (Self : Godot.Viewport.Viewport; Threshold : Integer) is
       Threshold_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Threshold);
    begin
-      Runtime.Call (Set_Drag_Threshold_Bind, "Viewport", "set_drag_threshold", 1286410249, Godot.Handle (Self),
-         [Threshold_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Drag_Threshold_Bind, "Viewport", "set_drag_threshold", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Threshold_Argument'Address], System.Null_Address);
    end Set_Drag_Threshold;
 
    Get_Drag_Threshold_Bind : Runtime.Method_Cache;
@@ -866,8 +864,8 @@ package body Godot.Viewport is
    function Get_Drag_Threshold (Self : Godot.Viewport.Viewport) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Drag_Threshold_Bind, "Viewport", "get_drag_threshold", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Drag_Threshold_Bind, "Viewport", "get_drag_threshold", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Drag_Threshold;
 
@@ -876,8 +874,8 @@ package body Godot.Viewport is
    procedure Set_Canvas_Cull_Mask (Self : Godot.Viewport.Viewport; Mask : Interfaces.Unsigned_32) is
       Mask_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Mask);
    begin
-      Runtime.Call (Set_Canvas_Cull_Mask_Bind, "Viewport", "set_canvas_cull_mask", 1286410249, Godot.Handle (Self),
-         [Mask_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Canvas_Cull_Mask_Bind, "Viewport", "set_canvas_cull_mask", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mask_Argument'Address], System.Null_Address);
    end Set_Canvas_Cull_Mask;
 
    Get_Canvas_Cull_Mask_Bind : Runtime.Method_Cache;
@@ -885,8 +883,8 @@ package body Godot.Viewport is
    function Get_Canvas_Cull_Mask (Self : Godot.Viewport.Viewport) return Interfaces.Unsigned_32 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Canvas_Cull_Mask_Bind, "Viewport", "get_canvas_cull_mask", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Canvas_Cull_Mask_Bind, "Viewport", "get_canvas_cull_mask", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Canvas_Cull_Mask;
 
@@ -900,7 +898,8 @@ package body Godot.Viewport is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Canvas_Cull_Mask_Bit_Bind, "Viewport", "set_canvas_cull_mask_bit", 300928843,
-         Godot.Handle (Self), [Layer_Argument'Address, Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address, Enable_Argument'Address],
+         System.Null_Address);
    end Set_Canvas_Cull_Mask_Bit;
 
    Get_Canvas_Cull_Mask_Bit_Bind : Runtime.Method_Cache;
@@ -910,7 +909,7 @@ package body Godot.Viewport is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Canvas_Cull_Mask_Bit_Bind, "Viewport", "get_canvas_cull_mask_bit", 1116898809,
-         Godot.Handle (Self), [Layer_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address], Result'Address);
       return Result /= 0;
    end Get_Canvas_Cull_Mask_Bit;
 
@@ -923,7 +922,7 @@ package body Godot.Viewport is
         Godot.Viewport.DefaultCanvasItemTextureRepeat'Enum_Rep (Mode);
    begin
       Runtime.Call (Set_Default_Canvas_Item_Texture_Repeat_Bind, "Viewport", "set_default_canvas_item_texture_repeat",
-         1658513413, Godot.Handle (Self), [Mode_Argument'Address], System.Null_Address);
+         1658513413, Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Default_Canvas_Item_Texture_Repeat;
 
    Get_Default_Canvas_Item_Texture_Repeat_Bind : Runtime.Method_Cache;
@@ -933,7 +932,7 @@ package body Godot.Viewport is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Default_Canvas_Item_Texture_Repeat_Bind, "Viewport", "get_default_canvas_item_texture_repeat",
-         4049774160, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         4049774160, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Viewport.DefaultCanvasItemTextureRepeat'Enum_Val (Result);
    end Get_Default_Canvas_Item_Texture_Repeat;
 
@@ -942,8 +941,8 @@ package body Godot.Viewport is
    procedure Set_Sdf_Oversize (Self : Godot.Viewport.Viewport; Oversize : Godot.Viewport.SDFOversize) is
       Oversize_Argument : aliased constant Interfaces.Integer_64 := Godot.Viewport.SDFOversize'Enum_Rep (Oversize);
    begin
-      Runtime.Call (Set_Sdf_Oversize_Bind, "Viewport", "set_sdf_oversize", 2574159017, Godot.Handle (Self),
-         [Oversize_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Sdf_Oversize_Bind, "Viewport", "set_sdf_oversize", 2574159017,
+         Runtime.Not_Null (Godot.Handle (Self)), [Oversize_Argument'Address], System.Null_Address);
    end Set_Sdf_Oversize;
 
    Get_Sdf_Oversize_Bind : Runtime.Method_Cache;
@@ -951,8 +950,8 @@ package body Godot.Viewport is
    function Get_Sdf_Oversize (Self : Godot.Viewport.Viewport) return Godot.Viewport.SDFOversize is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Sdf_Oversize_Bind, "Viewport", "get_sdf_oversize", 2631427510, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Sdf_Oversize_Bind, "Viewport", "get_sdf_oversize", 2631427510,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Viewport.SDFOversize'Enum_Val (Result);
    end Get_Sdf_Oversize;
 
@@ -961,8 +960,8 @@ package body Godot.Viewport is
    procedure Set_Sdf_Scale (Self : Godot.Viewport.Viewport; Scale : Godot.Viewport.SDFScale) is
       Scale_Argument : aliased constant Interfaces.Integer_64 := Godot.Viewport.SDFScale'Enum_Rep (Scale);
    begin
-      Runtime.Call (Set_Sdf_Scale_Bind, "Viewport", "set_sdf_scale", 1402773951, Godot.Handle (Self),
-         [Scale_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Sdf_Scale_Bind, "Viewport", "set_sdf_scale", 1402773951,
+         Runtime.Not_Null (Godot.Handle (Self)), [Scale_Argument'Address], System.Null_Address);
    end Set_Sdf_Scale;
 
    Get_Sdf_Scale_Bind : Runtime.Method_Cache;
@@ -970,8 +969,8 @@ package body Godot.Viewport is
    function Get_Sdf_Scale (Self : Godot.Viewport.Viewport) return Godot.Viewport.SDFScale is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Sdf_Scale_Bind, "Viewport", "get_sdf_scale", 3162688184, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Sdf_Scale_Bind, "Viewport", "get_sdf_scale", 3162688184,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Viewport.SDFScale'Enum_Val (Result);
    end Get_Sdf_Scale;
 
@@ -980,8 +979,8 @@ package body Godot.Viewport is
    procedure Set_Mesh_Lod_Threshold (Self : Godot.Viewport.Viewport; Pixels : Float) is
       Pixels_Argument : aliased constant Long_Float := Long_Float (Pixels);
    begin
-      Runtime.Call (Set_Mesh_Lod_Threshold_Bind, "Viewport", "set_mesh_lod_threshold", 373806689, Godot.Handle (Self),
-         [Pixels_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Mesh_Lod_Threshold_Bind, "Viewport", "set_mesh_lod_threshold", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Pixels_Argument'Address], System.Null_Address);
    end Set_Mesh_Lod_Threshold;
 
    Get_Mesh_Lod_Threshold_Bind : Runtime.Method_Cache;
@@ -990,7 +989,7 @@ package body Godot.Viewport is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Mesh_Lod_Threshold_Bind, "Viewport", "get_mesh_lod_threshold", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Mesh_Lod_Threshold;
 
@@ -1000,7 +999,7 @@ package body Godot.Viewport is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_As_Audio_Listener_2d_Bind, "Viewport", "set_as_audio_listener_2d", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_As_Audio_Listener_2d;
 
    Is_Audio_Listener_2d_Bind : Runtime.Method_Cache;
@@ -1008,8 +1007,8 @@ package body Godot.Viewport is
    function Is_Audio_Listener_2d (Self : Godot.Viewport.Viewport) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Audio_Listener_2d_Bind, "Viewport", "is_audio_listener_2d", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Audio_Listener_2d_Bind, "Viewport", "is_audio_listener_2d", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Audio_Listener_2d;
 
@@ -1018,10 +1017,10 @@ package body Godot.Viewport is
    function Get_Audio_Listener_2d (Self : Godot.Viewport.Viewport) return Godot.AudioListener2D.AudioListener2D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Audio_Listener_2d_Bind, "Viewport", "get_audio_listener_2d", 1840977180, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Audio_Listener_2d_Bind, "Viewport", "get_audio_listener_2d", 1840977180,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.AudioListener2D.AudioListener2D'Class (Runtime.Wrap (Result,
-         Godot.AudioListener2D.AudioListener2D'Tag, Counted => False, Owned => True));
+         Godot.AudioListener2D.AudioListener2D'Tag, Owned => False));
    end Get_Audio_Listener_2d;
 
    Get_Camera_2d_Bind : Runtime.Method_Cache;
@@ -1029,10 +1028,9 @@ package body Godot.Viewport is
    function Get_Camera_2d (Self : Godot.Viewport.Viewport) return Godot.Camera2D.Camera2D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Camera_2d_Bind, "Viewport", "get_camera_2d", 3551466917, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Camera2D.Camera2D'Class (Runtime.Wrap (Result, Godot.Camera2D.Camera2D'Tag, Counted => False,
-         Owned => True));
+      Runtime.Call (Get_Camera_2d_Bind, "Viewport", "get_camera_2d", 3551466917,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Camera2D.Camera2D'Class (Runtime.Wrap (Result, Godot.Camera2D.Camera2D'Tag, Owned => False));
    end Get_Camera_2d;
 
    Set_World_3d_Bind : Runtime.Method_Cache;
@@ -1040,7 +1038,7 @@ package body Godot.Viewport is
    procedure Set_World_3d (Self : Godot.Viewport.Viewport; World_3d : Godot.World3D.World3D'Class) is
       World_3d_Argument : aliased constant System.Address := Godot.Handle (World_3d);
    begin
-      Runtime.Call (Set_World_3d_Bind, "Viewport", "set_world_3d", 1400875337, Godot.Handle (Self),
+      Runtime.Call (Set_World_3d_Bind, "Viewport", "set_world_3d", 1400875337, Runtime.Not_Null (Godot.Handle (Self)),
          [World_3d_Argument'Address], System.Null_Address);
    end Set_World_3d;
 
@@ -1049,10 +1047,9 @@ package body Godot.Viewport is
    function Get_World_3d (Self : Godot.Viewport.Viewport) return Godot.World3D.World3D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_World_3d_Bind, "Viewport", "get_world_3d", 317588385, Godot.Handle (Self),
+      Runtime.Call (Get_World_3d_Bind, "Viewport", "get_world_3d", 317588385, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.World3D.World3D'Class (Runtime.Wrap (Result, Godot.World3D.World3D'Tag, Counted => True,
-         Owned => True));
+      return Godot.World3D.World3D'Class (Runtime.Wrap (Result, Godot.World3D.World3D'Tag, Owned => True));
    end Get_World_3d;
 
    Find_World_3d_Bind : Runtime.Method_Cache;
@@ -1060,10 +1057,9 @@ package body Godot.Viewport is
    function Find_World_3d (Self : Godot.Viewport.Viewport) return Godot.World3D.World3D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Find_World_3d_Bind, "Viewport", "find_world_3d", 317588385, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.World3D.World3D'Class (Runtime.Wrap (Result, Godot.World3D.World3D'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Find_World_3d_Bind, "Viewport", "find_world_3d", 317588385,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.World3D.World3D'Class (Runtime.Wrap (Result, Godot.World3D.World3D'Tag, Owned => True));
    end Find_World_3d;
 
    Set_Use_Own_World_3d_Bind : Runtime.Method_Cache;
@@ -1071,8 +1067,8 @@ package body Godot.Viewport is
    procedure Set_Use_Own_World_3d (Self : Godot.Viewport.Viewport; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Use_Own_World_3d_Bind, "Viewport", "set_use_own_world_3d", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Use_Own_World_3d_Bind, "Viewport", "set_use_own_world_3d", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Use_Own_World_3d;
 
    Is_Using_Own_World_3d_Bind : Runtime.Method_Cache;
@@ -1080,8 +1076,8 @@ package body Godot.Viewport is
    function Is_Using_Own_World_3d (Self : Godot.Viewport.Viewport) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Using_Own_World_3d_Bind, "Viewport", "is_using_own_world_3d", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Using_Own_World_3d_Bind, "Viewport", "is_using_own_world_3d", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Using_Own_World_3d;
 
@@ -1090,10 +1086,10 @@ package body Godot.Viewport is
    function Get_Audio_Listener_3d (Self : Godot.Viewport.Viewport) return Godot.AudioListener3D.AudioListener3D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Audio_Listener_3d_Bind, "Viewport", "get_audio_listener_3d", 3472246991, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Audio_Listener_3d_Bind, "Viewport", "get_audio_listener_3d", 3472246991,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.AudioListener3D.AudioListener3D'Class (Runtime.Wrap (Result,
-         Godot.AudioListener3D.AudioListener3D'Tag, Counted => False, Owned => True));
+         Godot.AudioListener3D.AudioListener3D'Tag, Owned => False));
    end Get_Audio_Listener_3d;
 
    Get_Camera_3d_Bind : Runtime.Method_Cache;
@@ -1101,10 +1097,9 @@ package body Godot.Viewport is
    function Get_Camera_3d (Self : Godot.Viewport.Viewport) return Godot.Camera3D.Camera3D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Camera_3d_Bind, "Viewport", "get_camera_3d", 2285090890, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Camera3D.Camera3D'Class (Runtime.Wrap (Result, Godot.Camera3D.Camera3D'Tag, Counted => False,
-         Owned => True));
+      Runtime.Call (Get_Camera_3d_Bind, "Viewport", "get_camera_3d", 2285090890,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Camera3D.Camera3D'Class (Runtime.Wrap (Result, Godot.Camera3D.Camera3D'Tag, Owned => False));
    end Get_Camera_3d;
 
    Set_As_Audio_Listener_3d_Bind : Runtime.Method_Cache;
@@ -1113,7 +1108,7 @@ package body Godot.Viewport is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_As_Audio_Listener_3d_Bind, "Viewport", "set_as_audio_listener_3d", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_As_Audio_Listener_3d;
 
    Is_Audio_Listener_3d_Bind : Runtime.Method_Cache;
@@ -1121,8 +1116,8 @@ package body Godot.Viewport is
    function Is_Audio_Listener_3d (Self : Godot.Viewport.Viewport) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Audio_Listener_3d_Bind, "Viewport", "is_audio_listener_3d", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Audio_Listener_3d_Bind, "Viewport", "is_audio_listener_3d", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Audio_Listener_3d;
 
@@ -1131,8 +1126,8 @@ package body Godot.Viewport is
    procedure Set_Disable_3d (Self : Godot.Viewport.Viewport; Disable : Boolean) is
       Disable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Disable);
    begin
-      Runtime.Call (Set_Disable_3d_Bind, "Viewport", "set_disable_3d", 2586408642, Godot.Handle (Self),
-         [Disable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Disable_3d_Bind, "Viewport", "set_disable_3d", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Disable_Argument'Address], System.Null_Address);
    end Set_Disable_3d;
 
    Is_3d_Disabled_Bind : Runtime.Method_Cache;
@@ -1140,8 +1135,8 @@ package body Godot.Viewport is
    function Is_3d_Disabled (Self : Godot.Viewport.Viewport) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_3d_Disabled_Bind, "Viewport", "is_3d_disabled", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_3d_Disabled_Bind, "Viewport", "is_3d_disabled", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_3d_Disabled;
 
@@ -1150,7 +1145,7 @@ package body Godot.Viewport is
    procedure Set_Use_Xr (Self : Godot.Viewport.Viewport; Use_Value : Boolean) is
       Use_Value_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Use_Value);
    begin
-      Runtime.Call (Set_Use_Xr_Bind, "Viewport", "set_use_xr", 2586408642, Godot.Handle (Self),
+      Runtime.Call (Set_Use_Xr_Bind, "Viewport", "set_use_xr", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
          [Use_Value_Argument'Address], System.Null_Address);
    end Set_Use_Xr;
 
@@ -1159,8 +1154,8 @@ package body Godot.Viewport is
    function Is_Using_Xr (Self : Godot.Viewport.Viewport) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Using_Xr_Bind, "Viewport", "is_using_xr", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Is_Using_Xr_Bind, "Viewport", "is_using_xr", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Using_Xr;
 
@@ -1170,8 +1165,8 @@ package body Godot.Viewport is
       Scaling_3d_Mode_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.Viewport.Scaling3DMode'Enum_Rep (Scaling_3d_Mode);
    begin
-      Runtime.Call (Set_Scaling_3d_Mode_Bind, "Viewport", "set_scaling_3d_mode", 1531597597, Godot.Handle (Self),
-         [Scaling_3d_Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Scaling_3d_Mode_Bind, "Viewport", "set_scaling_3d_mode", 1531597597,
+         Runtime.Not_Null (Godot.Handle (Self)), [Scaling_3d_Mode_Argument'Address], System.Null_Address);
    end Set_Scaling_3d_Mode;
 
    Get_Scaling_3d_Mode_Bind : Runtime.Method_Cache;
@@ -1179,8 +1174,8 @@ package body Godot.Viewport is
    function Get_Scaling_3d_Mode (Self : Godot.Viewport.Viewport) return Godot.Viewport.Scaling3DMode is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Scaling_3d_Mode_Bind, "Viewport", "get_scaling_3d_mode", 2597660574, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Scaling_3d_Mode_Bind, "Viewport", "get_scaling_3d_mode", 2597660574,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Viewport.Scaling3DMode'Enum_Val (Result);
    end Get_Scaling_3d_Mode;
 
@@ -1189,8 +1184,8 @@ package body Godot.Viewport is
    procedure Set_Scaling_3d_Scale (Self : Godot.Viewport.Viewport; Scale : Float) is
       Scale_Argument : aliased constant Long_Float := Long_Float (Scale);
    begin
-      Runtime.Call (Set_Scaling_3d_Scale_Bind, "Viewport", "set_scaling_3d_scale", 373806689, Godot.Handle (Self),
-         [Scale_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Scaling_3d_Scale_Bind, "Viewport", "set_scaling_3d_scale", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Scale_Argument'Address], System.Null_Address);
    end Set_Scaling_3d_Scale;
 
    Get_Scaling_3d_Scale_Bind : Runtime.Method_Cache;
@@ -1198,8 +1193,8 @@ package body Godot.Viewport is
    function Get_Scaling_3d_Scale (Self : Godot.Viewport.Viewport) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Scaling_3d_Scale_Bind, "Viewport", "get_scaling_3d_scale", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Scaling_3d_Scale_Bind, "Viewport", "get_scaling_3d_scale", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Scaling_3d_Scale;
 
@@ -1208,8 +1203,8 @@ package body Godot.Viewport is
    procedure Set_Fsr_Sharpness (Self : Godot.Viewport.Viewport; Fsr_Sharpness : Float) is
       Fsr_Sharpness_Argument : aliased constant Long_Float := Long_Float (Fsr_Sharpness);
    begin
-      Runtime.Call (Set_Fsr_Sharpness_Bind, "Viewport", "set_fsr_sharpness", 373806689, Godot.Handle (Self),
-         [Fsr_Sharpness_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Fsr_Sharpness_Bind, "Viewport", "set_fsr_sharpness", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Fsr_Sharpness_Argument'Address], System.Null_Address);
    end Set_Fsr_Sharpness;
 
    Get_Fsr_Sharpness_Bind : Runtime.Method_Cache;
@@ -1217,8 +1212,8 @@ package body Godot.Viewport is
    function Get_Fsr_Sharpness (Self : Godot.Viewport.Viewport) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Fsr_Sharpness_Bind, "Viewport", "get_fsr_sharpness", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Fsr_Sharpness_Bind, "Viewport", "get_fsr_sharpness", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Fsr_Sharpness;
 
@@ -1228,7 +1223,7 @@ package body Godot.Viewport is
       Texture_Mipmap_Bias_Argument : aliased constant Long_Float := Long_Float (Texture_Mipmap_Bias);
    begin
       Runtime.Call (Set_Texture_Mipmap_Bias_Bind, "Viewport", "set_texture_mipmap_bias", 373806689,
-         Godot.Handle (Self), [Texture_Mipmap_Bias_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Mipmap_Bias_Argument'Address], System.Null_Address);
    end Set_Texture_Mipmap_Bias;
 
    Get_Texture_Mipmap_Bias_Bind : Runtime.Method_Cache;
@@ -1237,7 +1232,7 @@ package body Godot.Viewport is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Texture_Mipmap_Bias_Bind, "Viewport", "get_texture_mipmap_bias", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Texture_Mipmap_Bias;
 
@@ -1250,7 +1245,7 @@ package body Godot.Viewport is
         Godot.Viewport.AnisotropicFiltering'Enum_Rep (Anisotropic_Filtering_Level);
    begin
       Runtime.Call (Set_Anisotropic_Filtering_Level_Bind, "Viewport", "set_anisotropic_filtering_level", 3445583046,
-         Godot.Handle (Self), [Anisotropic_Filtering_Level_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Anisotropic_Filtering_Level_Argument'Address], System.Null_Address);
    end Set_Anisotropic_Filtering_Level;
 
    Get_Anisotropic_Filtering_Level_Bind : Runtime.Method_Cache;
@@ -1260,7 +1255,7 @@ package body Godot.Viewport is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Anisotropic_Filtering_Level_Bind, "Viewport", "get_anisotropic_filtering_level", 3991528932,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Viewport.AnisotropicFiltering'Enum_Val (Result);
    end Get_Anisotropic_Filtering_Level;
 
@@ -1269,7 +1264,7 @@ package body Godot.Viewport is
    procedure Set_Vrs_Mode (Self : Godot.Viewport.Viewport; Mode : Godot.Viewport.VRSMode) is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.Viewport.VRSMode'Enum_Rep (Mode);
    begin
-      Runtime.Call (Set_Vrs_Mode_Bind, "Viewport", "set_vrs_mode", 2749867817, Godot.Handle (Self),
+      Runtime.Call (Set_Vrs_Mode_Bind, "Viewport", "set_vrs_mode", 2749867817, Runtime.Not_Null (Godot.Handle (Self)),
          [Mode_Argument'Address], System.Null_Address);
    end Set_Vrs_Mode;
 
@@ -1278,7 +1273,7 @@ package body Godot.Viewport is
    function Get_Vrs_Mode (Self : Godot.Viewport.Viewport) return Godot.Viewport.VRSMode is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Vrs_Mode_Bind, "Viewport", "get_vrs_mode", 349660525, Godot.Handle (Self),
+      Runtime.Call (Get_Vrs_Mode_Bind, "Viewport", "get_vrs_mode", 349660525, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Viewport.VRSMode'Enum_Val (Result);
    end Get_Vrs_Mode;
@@ -1288,8 +1283,8 @@ package body Godot.Viewport is
    procedure Set_Vrs_Update_Mode (Self : Godot.Viewport.Viewport; Mode : Godot.Viewport.VRSUpdateMode) is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.Viewport.VRSUpdateMode'Enum_Rep (Mode);
    begin
-      Runtime.Call (Set_Vrs_Update_Mode_Bind, "Viewport", "set_vrs_update_mode", 3182412319, Godot.Handle (Self),
-         [Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Vrs_Update_Mode_Bind, "Viewport", "set_vrs_update_mode", 3182412319,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Vrs_Update_Mode;
 
    Get_Vrs_Update_Mode_Bind : Runtime.Method_Cache;
@@ -1297,8 +1292,8 @@ package body Godot.Viewport is
    function Get_Vrs_Update_Mode (Self : Godot.Viewport.Viewport) return Godot.Viewport.VRSUpdateMode is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Vrs_Update_Mode_Bind, "Viewport", "get_vrs_update_mode", 2255951583, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Vrs_Update_Mode_Bind, "Viewport", "get_vrs_update_mode", 2255951583,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Viewport.VRSUpdateMode'Enum_Val (Result);
    end Get_Vrs_Update_Mode;
 
@@ -1307,8 +1302,8 @@ package body Godot.Viewport is
    procedure Set_Vrs_Texture (Self : Godot.Viewport.Viewport; Texture : Godot.Texture2D.Texture2D'Class) is
       Texture_Argument : aliased constant System.Address := Godot.Handle (Texture);
    begin
-      Runtime.Call (Set_Vrs_Texture_Bind, "Viewport", "set_vrs_texture", 4051416890, Godot.Handle (Self),
-         [Texture_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Vrs_Texture_Bind, "Viewport", "set_vrs_texture", 4051416890,
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address], System.Null_Address);
    end Set_Vrs_Texture;
 
    Get_Vrs_Texture_Bind : Runtime.Method_Cache;
@@ -1316,10 +1311,9 @@ package body Godot.Viewport is
    function Get_Vrs_Texture (Self : Godot.Viewport.Viewport) return Godot.Texture2D.Texture2D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Vrs_Texture_Bind, "Viewport", "get_vrs_texture", 3635182373, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Vrs_Texture_Bind, "Viewport", "get_vrs_texture", 3635182373,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Vrs_Texture;
 
    package body Extension is
@@ -1335,6 +1329,15 @@ package body Godot.Viewport is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -1470,8 +1473,167 @@ package body Godot.Viewport is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -1480,7 +1642,7 @@ package body Godot.Viewport is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("Viewport", Godot.Viewport.Viewport'Tag, Make'Access);
+      Runtime.Register_Class ("Viewport", Godot.Viewport.Viewport'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

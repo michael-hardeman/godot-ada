@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Control;
 with Godot.InputEvent;
 with Godot.NativeMenu;
@@ -33,7 +34,7 @@ package body Godot.PopupMenu is
 
    function Create return PopupMenu'Class is
    begin
-      return PopupMenu'Class (Runtime.Construct_Object ("PopupMenu", PopupMenu'Tag, Counted => False));
+      return PopupMenu'Class (Runtime.Construct_Object ("PopupMenu", PopupMenu'Tag));
    end Create;
 
    Activate_Item_By_Event_Bind : Runtime.Method_Cache;
@@ -47,7 +48,8 @@ package body Godot.PopupMenu is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Activate_Item_By_Event_Bind, "PopupMenu", "activate_item_by_event", 3716412023,
-         Godot.Handle (Self), [Event_Argument'Address, For_Global_Only_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Event_Argument'Address, For_Global_Only_Argument'Address],
+         Result'Address);
       return Result /= 0;
    end Activate_Item_By_Event;
 
@@ -57,7 +59,7 @@ package body Godot.PopupMenu is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Prefer_Native_Menu_Bind, "PopupMenu", "set_prefer_native_menu", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Prefer_Native_Menu;
 
    Is_Prefer_Native_Menu_Bind : Runtime.Method_Cache;
@@ -65,8 +67,8 @@ package body Godot.PopupMenu is
    function Is_Prefer_Native_Menu (Self : Godot.PopupMenu.PopupMenu) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Prefer_Native_Menu_Bind, "PopupMenu", "is_prefer_native_menu", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Prefer_Native_Menu_Bind, "PopupMenu", "is_prefer_native_menu", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Prefer_Native_Menu;
 
@@ -75,8 +77,8 @@ package body Godot.PopupMenu is
    function Is_Native_Menu (Self : Godot.PopupMenu.PopupMenu) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Native_Menu_Bind, "PopupMenu", "is_native_menu", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Native_Menu_Bind, "PopupMenu", "is_native_menu", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Native_Menu;
 
@@ -90,7 +92,7 @@ package body Godot.PopupMenu is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Accel_Argument : aliased constant Interfaces.Integer_64 := Godot.Global_Scope.Key'Enum_Rep (Accel);
    begin
-      Runtime.Call (Add_Item_Bind, "PopupMenu", "add_item", 3674230041, Godot.Handle (Self),
+      Runtime.Call (Add_Item_Bind, "PopupMenu", "add_item", 3674230041, Runtime.Not_Null (Godot.Handle (Self)),
          [Label.Value.Native'Address, Id_Argument'Address, Accel_Argument'Address], System.Null_Address);
    end Add_Item;
 
@@ -106,9 +108,9 @@ package body Godot.PopupMenu is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Accel_Argument : aliased constant Interfaces.Integer_64 := Godot.Global_Scope.Key'Enum_Rep (Accel);
    begin
-      Runtime.Call (Add_Icon_Item_Bind, "PopupMenu", "add_icon_item", 1086190128, Godot.Handle (Self),
-         [Texture_Argument'Address, Label.Value.Native'Address, Id_Argument'Address, Accel_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Add_Icon_Item_Bind, "PopupMenu", "add_icon_item", 1086190128,
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address, Label.Value.Native'Address,
+         Id_Argument'Address, Accel_Argument'Address], System.Null_Address);
    end Add_Icon_Item;
 
    Add_Check_Item_Bind : Runtime.Method_Cache;
@@ -121,8 +123,9 @@ package body Godot.PopupMenu is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Accel_Argument : aliased constant Interfaces.Integer_64 := Godot.Global_Scope.Key'Enum_Rep (Accel);
    begin
-      Runtime.Call (Add_Check_Item_Bind, "PopupMenu", "add_check_item", 3674230041, Godot.Handle (Self),
-         [Label.Value.Native'Address, Id_Argument'Address, Accel_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Check_Item_Bind, "PopupMenu", "add_check_item", 3674230041,
+         Runtime.Not_Null (Godot.Handle (Self)), [Label.Value.Native'Address, Id_Argument'Address,
+         Accel_Argument'Address], System.Null_Address);
    end Add_Check_Item;
 
    Add_Icon_Check_Item_Bind : Runtime.Method_Cache;
@@ -137,9 +140,9 @@ package body Godot.PopupMenu is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Accel_Argument : aliased constant Interfaces.Integer_64 := Godot.Global_Scope.Key'Enum_Rep (Accel);
    begin
-      Runtime.Call (Add_Icon_Check_Item_Bind, "PopupMenu", "add_icon_check_item", 1086190128, Godot.Handle (Self),
-         [Texture_Argument'Address, Label.Value.Native'Address, Id_Argument'Address, Accel_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Add_Icon_Check_Item_Bind, "PopupMenu", "add_icon_check_item", 1086190128,
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address, Label.Value.Native'Address,
+         Id_Argument'Address, Accel_Argument'Address], System.Null_Address);
    end Add_Icon_Check_Item;
 
    Add_Radio_Check_Item_Bind : Runtime.Method_Cache;
@@ -152,8 +155,9 @@ package body Godot.PopupMenu is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Accel_Argument : aliased constant Interfaces.Integer_64 := Godot.Global_Scope.Key'Enum_Rep (Accel);
    begin
-      Runtime.Call (Add_Radio_Check_Item_Bind, "PopupMenu", "add_radio_check_item", 3674230041, Godot.Handle (Self),
-         [Label.Value.Native'Address, Id_Argument'Address, Accel_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Radio_Check_Item_Bind, "PopupMenu", "add_radio_check_item", 3674230041,
+         Runtime.Not_Null (Godot.Handle (Self)), [Label.Value.Native'Address, Id_Argument'Address,
+         Accel_Argument'Address], System.Null_Address);
    end Add_Radio_Check_Item;
 
    Add_Icon_Radio_Check_Item_Bind : Runtime.Method_Cache;
@@ -169,8 +173,8 @@ package body Godot.PopupMenu is
       Accel_Argument : aliased constant Interfaces.Integer_64 := Godot.Global_Scope.Key'Enum_Rep (Accel);
    begin
       Runtime.Call (Add_Icon_Radio_Check_Item_Bind, "PopupMenu", "add_icon_radio_check_item", 1086190128,
-         Godot.Handle (Self), [Texture_Argument'Address, Label.Value.Native'Address, Id_Argument'Address,
-         Accel_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address, Label.Value.Native'Address,
+         Id_Argument'Address, Accel_Argument'Address], System.Null_Address);
    end Add_Icon_Radio_Check_Item;
 
    Add_Multistate_Item_Bind : Runtime.Method_Cache;
@@ -187,9 +191,9 @@ package body Godot.PopupMenu is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Accel_Argument : aliased constant Interfaces.Integer_64 := Godot.Global_Scope.Key'Enum_Rep (Accel);
    begin
-      Runtime.Call (Add_Multistate_Item_Bind, "PopupMenu", "add_multistate_item", 150780458, Godot.Handle (Self),
-         [Label.Value.Native'Address, Max_States_Argument'Address, Default_State_Argument'Address,
-         Id_Argument'Address, Accel_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Multistate_Item_Bind, "PopupMenu", "add_multistate_item", 150780458,
+         Runtime.Not_Null (Godot.Handle (Self)), [Label.Value.Native'Address, Max_States_Argument'Address,
+         Default_State_Argument'Address, Id_Argument'Address, Accel_Argument'Address], System.Null_Address);
    end Add_Multistate_Item;
 
    Add_Shortcut_Bind : Runtime.Method_Cache;
@@ -205,9 +209,9 @@ package body Godot.PopupMenu is
       Global_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Global);
       Allow_Echo_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Allow_Echo);
    begin
-      Runtime.Call (Add_Shortcut_Bind, "PopupMenu", "add_shortcut", 3451850107, Godot.Handle (Self),
-         [Shortcut_Value_Argument'Address, Id_Argument'Address, Global_Argument'Address, Allow_Echo_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Add_Shortcut_Bind, "PopupMenu", "add_shortcut", 3451850107,
+         Runtime.Not_Null (Godot.Handle (Self)), [Shortcut_Value_Argument'Address, Id_Argument'Address,
+         Global_Argument'Address, Allow_Echo_Argument'Address], System.Null_Address);
    end Add_Shortcut;
 
    Add_Icon_Shortcut_Bind : Runtime.Method_Cache;
@@ -225,9 +229,9 @@ package body Godot.PopupMenu is
       Global_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Global);
       Allow_Echo_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Allow_Echo);
    begin
-      Runtime.Call (Add_Icon_Shortcut_Bind, "PopupMenu", "add_icon_shortcut", 2997871092, Godot.Handle (Self),
-         [Texture_Argument'Address, Shortcut_Value_Argument'Address, Id_Argument'Address, Global_Argument'Address,
-         Allow_Echo_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Icon_Shortcut_Bind, "PopupMenu", "add_icon_shortcut", 2997871092,
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address, Shortcut_Value_Argument'Address,
+         Id_Argument'Address, Global_Argument'Address, Allow_Echo_Argument'Address], System.Null_Address);
    end Add_Icon_Shortcut;
 
    Add_Check_Shortcut_Bind : Runtime.Method_Cache;
@@ -241,8 +245,9 @@ package body Godot.PopupMenu is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Global_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Global);
    begin
-      Runtime.Call (Add_Check_Shortcut_Bind, "PopupMenu", "add_check_shortcut", 1642193386, Godot.Handle (Self),
-         [Shortcut_Value_Argument'Address, Id_Argument'Address, Global_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Check_Shortcut_Bind, "PopupMenu", "add_check_shortcut", 1642193386,
+         Runtime.Not_Null (Godot.Handle (Self)), [Shortcut_Value_Argument'Address, Id_Argument'Address,
+         Global_Argument'Address], System.Null_Address);
    end Add_Check_Shortcut;
 
    Add_Icon_Check_Shortcut_Bind : Runtime.Method_Cache;
@@ -259,8 +264,8 @@ package body Godot.PopupMenu is
       Global_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Global);
    begin
       Runtime.Call (Add_Icon_Check_Shortcut_Bind, "PopupMenu", "add_icon_check_shortcut", 3856247530,
-         Godot.Handle (Self), [Texture_Argument'Address, Shortcut_Value_Argument'Address, Id_Argument'Address,
-         Global_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address, Shortcut_Value_Argument'Address,
+         Id_Argument'Address, Global_Argument'Address], System.Null_Address);
    end Add_Icon_Check_Shortcut;
 
    Add_Radio_Check_Shortcut_Bind : Runtime.Method_Cache;
@@ -275,8 +280,8 @@ package body Godot.PopupMenu is
       Global_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Global);
    begin
       Runtime.Call (Add_Radio_Check_Shortcut_Bind, "PopupMenu", "add_radio_check_shortcut", 1642193386,
-         Godot.Handle (Self), [Shortcut_Value_Argument'Address, Id_Argument'Address, Global_Argument'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Shortcut_Value_Argument'Address, Id_Argument'Address,
+         Global_Argument'Address], System.Null_Address);
    end Add_Radio_Check_Shortcut;
 
    Add_Icon_Radio_Check_Shortcut_Bind : Runtime.Method_Cache;
@@ -293,8 +298,8 @@ package body Godot.PopupMenu is
       Global_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Global);
    begin
       Runtime.Call (Add_Icon_Radio_Check_Shortcut_Bind, "PopupMenu", "add_icon_radio_check_shortcut", 3856247530,
-         Godot.Handle (Self), [Texture_Argument'Address, Shortcut_Value_Argument'Address, Id_Argument'Address,
-         Global_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address, Shortcut_Value_Argument'Address,
+         Id_Argument'Address, Global_Argument'Address], System.Null_Address);
    end Add_Icon_Radio_Check_Shortcut;
 
    Add_Submenu_Item_Bind : Runtime.Method_Cache;
@@ -306,8 +311,9 @@ package body Godot.PopupMenu is
       Id      : Integer := -1) is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
    begin
-      Runtime.Call (Add_Submenu_Item_Bind, "PopupMenu", "add_submenu_item", 2979222410, Godot.Handle (Self),
-         [Label.Value.Native'Address, Submenu.Value.Native'Address, Id_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Submenu_Item_Bind, "PopupMenu", "add_submenu_item", 2979222410,
+         Runtime.Not_Null (Godot.Handle (Self)), [Label.Value.Native'Address, Submenu.Value.Native'Address,
+         Id_Argument'Address], System.Null_Address);
    end Add_Submenu_Item;
 
    Add_Submenu_Node_Item_Bind : Runtime.Method_Cache;
@@ -320,8 +326,9 @@ package body Godot.PopupMenu is
       Submenu_Argument : aliased constant System.Address := Godot.Handle (Submenu);
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
    begin
-      Runtime.Call (Add_Submenu_Node_Item_Bind, "PopupMenu", "add_submenu_node_item", 1325455216, Godot.Handle (Self),
-         [Label.Value.Native'Address, Submenu_Argument'Address, Id_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Submenu_Node_Item_Bind, "PopupMenu", "add_submenu_node_item", 1325455216,
+         Runtime.Not_Null (Godot.Handle (Self)), [Label.Value.Native'Address, Submenu_Argument'Address,
+         Id_Argument'Address], System.Null_Address);
    end Add_Submenu_Node_Item;
 
    Set_Item_Text_Bind : Runtime.Method_Cache;
@@ -332,8 +339,9 @@ package body Godot.PopupMenu is
       Text  : Godot.GString) is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
-      Runtime.Call (Set_Item_Text_Bind, "PopupMenu", "set_item_text", 501894301, Godot.Handle (Self),
-         [Index_Argument'Address, Text.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Item_Text_Bind, "PopupMenu", "set_item_text", 501894301,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Text.Value.Native'Address],
+         System.Null_Address);
    end Set_Item_Text;
 
    Set_Item_Text_Direction_Bind : Runtime.Method_Cache;
@@ -346,7 +354,8 @@ package body Godot.PopupMenu is
       Direction_Argument : aliased constant Interfaces.Integer_64 := Godot.Control.TextDirection'Enum_Rep (Direction);
    begin
       Runtime.Call (Set_Item_Text_Direction_Bind, "PopupMenu", "set_item_text_direction", 1707680378,
-         Godot.Handle (Self), [Index_Argument'Address, Direction_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Direction_Argument'Address],
+         System.Null_Address);
    end Set_Item_Text_Direction;
 
    Set_Item_Language_Bind : Runtime.Method_Cache;
@@ -357,8 +366,9 @@ package body Godot.PopupMenu is
       Language : Godot.GString) is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
-      Runtime.Call (Set_Item_Language_Bind, "PopupMenu", "set_item_language", 501894301, Godot.Handle (Self),
-         [Index_Argument'Address, Language.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Item_Language_Bind, "PopupMenu", "set_item_language", 501894301,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Language.Value.Native'Address],
+         System.Null_Address);
    end Set_Item_Language;
 
    Set_Item_Auto_Translate_Mode_Bind : Runtime.Method_Cache;
@@ -371,7 +381,7 @@ package body Godot.PopupMenu is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.Node.AutoTranslateMode'Enum_Rep (Mode);
    begin
       Runtime.Call (Set_Item_Auto_Translate_Mode_Bind, "PopupMenu", "set_item_auto_translate_mode", 287402019,
-         Godot.Handle (Self), [Index_Argument'Address, Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Mode_Argument'Address], System.Null_Address);
    end Set_Item_Auto_Translate_Mode;
 
    Set_Item_Icon_Bind : Runtime.Method_Cache;
@@ -383,8 +393,8 @@ package body Godot.PopupMenu is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Icon_Argument : aliased constant System.Address := Godot.Handle (Icon);
    begin
-      Runtime.Call (Set_Item_Icon_Bind, "PopupMenu", "set_item_icon", 666127730, Godot.Handle (Self),
-         [Index_Argument'Address, Icon_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Item_Icon_Bind, "PopupMenu", "set_item_icon", 666127730,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Icon_Argument'Address], System.Null_Address);
    end Set_Item_Icon;
 
    Set_Item_Icon_Max_Width_Bind : Runtime.Method_Cache;
@@ -397,7 +407,7 @@ package body Godot.PopupMenu is
       Width_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Width);
    begin
       Runtime.Call (Set_Item_Icon_Max_Width_Bind, "PopupMenu", "set_item_icon_max_width", 3937882851,
-         Godot.Handle (Self), [Index_Argument'Address, Width_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Width_Argument'Address], System.Null_Address);
    end Set_Item_Icon_Max_Width;
 
    Set_Item_Icon_Modulate_Bind : Runtime.Method_Cache;
@@ -410,7 +420,8 @@ package body Godot.PopupMenu is
       Modulate_Argument : aliased constant Godot.Color := Modulate;
    begin
       Runtime.Call (Set_Item_Icon_Modulate_Bind, "PopupMenu", "set_item_icon_modulate", 2878471219,
-         Godot.Handle (Self), [Index_Argument'Address, Modulate_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Modulate_Argument'Address],
+         System.Null_Address);
    end Set_Item_Icon_Modulate;
 
    Set_Item_Checked_Bind : Runtime.Method_Cache;
@@ -422,8 +433,9 @@ package body Godot.PopupMenu is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Checked_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Checked);
    begin
-      Runtime.Call (Set_Item_Checked_Bind, "PopupMenu", "set_item_checked", 300928843, Godot.Handle (Self),
-         [Index_Argument'Address, Checked_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Item_Checked_Bind, "PopupMenu", "set_item_checked", 300928843,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Checked_Argument'Address],
+         System.Null_Address);
    end Set_Item_Checked;
 
    Set_Item_Indeterminate_Bind : Runtime.Method_Cache;
@@ -436,7 +448,8 @@ package body Godot.PopupMenu is
       Indeterminate_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Indeterminate);
    begin
       Runtime.Call (Set_Item_Indeterminate_Bind, "PopupMenu", "set_item_indeterminate", 300928843,
-         Godot.Handle (Self), [Index_Argument'Address, Indeterminate_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Indeterminate_Argument'Address],
+         System.Null_Address);
    end Set_Item_Indeterminate;
 
    Set_Item_Id_Bind : Runtime.Method_Cache;
@@ -448,7 +461,7 @@ package body Godot.PopupMenu is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
    begin
-      Runtime.Call (Set_Item_Id_Bind, "PopupMenu", "set_item_id", 3937882851, Godot.Handle (Self),
+      Runtime.Call (Set_Item_Id_Bind, "PopupMenu", "set_item_id", 3937882851, Runtime.Not_Null (Godot.Handle (Self)),
          [Index_Argument'Address, Id_Argument'Address], System.Null_Address);
    end Set_Item_Id;
 
@@ -461,8 +474,8 @@ package body Godot.PopupMenu is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Accel_Argument : aliased constant Interfaces.Integer_64 := Godot.Global_Scope.Key'Enum_Rep (Accel);
    begin
-      Runtime.Call (Set_Item_Accelerator_Bind, "PopupMenu", "set_item_accelerator", 2992817551, Godot.Handle (Self),
-         [Index_Argument'Address, Accel_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Item_Accelerator_Bind, "PopupMenu", "set_item_accelerator", 2992817551,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Accel_Argument'Address], System.Null_Address);
    end Set_Item_Accelerator;
 
    Set_Item_Metadata_Bind : Runtime.Method_Cache;
@@ -473,8 +486,9 @@ package body Godot.PopupMenu is
       Metadata : Godot.Variant) is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
-      Runtime.Call (Set_Item_Metadata_Bind, "PopupMenu", "set_item_metadata", 2152698145, Godot.Handle (Self),
-         [Index_Argument'Address, Metadata.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Item_Metadata_Bind, "PopupMenu", "set_item_metadata", 2152698145,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Metadata.Value.Native'Address],
+         System.Null_Address);
    end Set_Item_Metadata;
 
    Set_Item_Disabled_Bind : Runtime.Method_Cache;
@@ -486,8 +500,9 @@ package body Godot.PopupMenu is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Disabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Disabled);
    begin
-      Runtime.Call (Set_Item_Disabled_Bind, "PopupMenu", "set_item_disabled", 300928843, Godot.Handle (Self),
-         [Index_Argument'Address, Disabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Item_Disabled_Bind, "PopupMenu", "set_item_disabled", 300928843,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Disabled_Argument'Address],
+         System.Null_Address);
    end Set_Item_Disabled;
 
    Set_Item_Submenu_Bind : Runtime.Method_Cache;
@@ -498,8 +513,9 @@ package body Godot.PopupMenu is
       Submenu : Godot.GString) is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
-      Runtime.Call (Set_Item_Submenu_Bind, "PopupMenu", "set_item_submenu", 501894301, Godot.Handle (Self),
-         [Index_Argument'Address, Submenu.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Item_Submenu_Bind, "PopupMenu", "set_item_submenu", 501894301,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Submenu.Value.Native'Address],
+         System.Null_Address);
    end Set_Item_Submenu;
 
    Set_Item_Submenu_Node_Bind : Runtime.Method_Cache;
@@ -511,8 +527,9 @@ package body Godot.PopupMenu is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Submenu_Argument : aliased constant System.Address := Godot.Handle (Submenu);
    begin
-      Runtime.Call (Set_Item_Submenu_Node_Bind, "PopupMenu", "set_item_submenu_node", 1068370740, Godot.Handle (Self),
-         [Index_Argument'Address, Submenu_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Item_Submenu_Node_Bind, "PopupMenu", "set_item_submenu_node", 1068370740,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Submenu_Argument'Address],
+         System.Null_Address);
    end Set_Item_Submenu_Node;
 
    Set_Item_As_Separator_Bind : Runtime.Method_Cache;
@@ -524,8 +541,9 @@ package body Godot.PopupMenu is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Item_As_Separator_Bind, "PopupMenu", "set_item_as_separator", 300928843, Godot.Handle (Self),
-         [Index_Argument'Address, Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Item_As_Separator_Bind, "PopupMenu", "set_item_as_separator", 300928843,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Enable_Argument'Address],
+         System.Null_Address);
    end Set_Item_As_Separator;
 
    Set_Item_As_Checkable_Bind : Runtime.Method_Cache;
@@ -537,8 +555,9 @@ package body Godot.PopupMenu is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Item_As_Checkable_Bind, "PopupMenu", "set_item_as_checkable", 300928843, Godot.Handle (Self),
-         [Index_Argument'Address, Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Item_As_Checkable_Bind, "PopupMenu", "set_item_as_checkable", 300928843,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Enable_Argument'Address],
+         System.Null_Address);
    end Set_Item_As_Checkable;
 
    Set_Item_As_Radio_Checkable_Bind : Runtime.Method_Cache;
@@ -551,7 +570,8 @@ package body Godot.PopupMenu is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Item_As_Radio_Checkable_Bind, "PopupMenu", "set_item_as_radio_checkable", 300928843,
-         Godot.Handle (Self), [Index_Argument'Address, Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Enable_Argument'Address],
+         System.Null_Address);
    end Set_Item_As_Radio_Checkable;
 
    Set_Item_Tooltip_Bind : Runtime.Method_Cache;
@@ -562,8 +582,9 @@ package body Godot.PopupMenu is
       Tooltip : Godot.GString) is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
-      Runtime.Call (Set_Item_Tooltip_Bind, "PopupMenu", "set_item_tooltip", 501894301, Godot.Handle (Self),
-         [Index_Argument'Address, Tooltip.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Item_Tooltip_Bind, "PopupMenu", "set_item_tooltip", 501894301,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Tooltip.Value.Native'Address],
+         System.Null_Address);
    end Set_Item_Tooltip;
 
    Set_Item_Shortcut_Bind : Runtime.Method_Cache;
@@ -577,8 +598,9 @@ package body Godot.PopupMenu is
       Shortcut_Value_Argument : aliased constant System.Address := Godot.Handle (Shortcut_Value);
       Global_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Global);
    begin
-      Runtime.Call (Set_Item_Shortcut_Bind, "PopupMenu", "set_item_shortcut", 825127832, Godot.Handle (Self),
-         [Index_Argument'Address, Shortcut_Value_Argument'Address, Global_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Item_Shortcut_Bind, "PopupMenu", "set_item_shortcut", 825127832,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Shortcut_Value_Argument'Address,
+         Global_Argument'Address], System.Null_Address);
    end Set_Item_Shortcut;
 
    Set_Item_Indent_Bind : Runtime.Method_Cache;
@@ -590,8 +612,9 @@ package body Godot.PopupMenu is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Indent_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Indent);
    begin
-      Runtime.Call (Set_Item_Indent_Bind, "PopupMenu", "set_item_indent", 3937882851, Godot.Handle (Self),
-         [Index_Argument'Address, Indent_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Item_Indent_Bind, "PopupMenu", "set_item_indent", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Indent_Argument'Address],
+         System.Null_Address);
    end Set_Item_Indent;
 
    Set_Item_Multistate_Bind : Runtime.Method_Cache;
@@ -603,8 +626,8 @@ package body Godot.PopupMenu is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       State_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (State);
    begin
-      Runtime.Call (Set_Item_Multistate_Bind, "PopupMenu", "set_item_multistate", 3937882851, Godot.Handle (Self),
-         [Index_Argument'Address, State_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Item_Multistate_Bind, "PopupMenu", "set_item_multistate", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, State_Argument'Address], System.Null_Address);
    end Set_Item_Multistate;
 
    Set_Item_Multistate_Max_Bind : Runtime.Method_Cache;
@@ -617,7 +640,8 @@ package body Godot.PopupMenu is
       Max_States_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Max_States);
    begin
       Runtime.Call (Set_Item_Multistate_Max_Bind, "PopupMenu", "set_item_multistate_max", 3937882851,
-         Godot.Handle (Self), [Index_Argument'Address, Max_States_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Max_States_Argument'Address],
+         System.Null_Address);
    end Set_Item_Multistate_Max;
 
    Set_Item_Shortcut_Disabled_Bind : Runtime.Method_Cache;
@@ -630,7 +654,8 @@ package body Godot.PopupMenu is
       Disabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Disabled);
    begin
       Runtime.Call (Set_Item_Shortcut_Disabled_Bind, "PopupMenu", "set_item_shortcut_disabled", 300928843,
-         Godot.Handle (Self), [Index_Argument'Address, Disabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Disabled_Argument'Address],
+         System.Null_Address);
    end Set_Item_Shortcut_Disabled;
 
    Set_Item_Index_Bind : Runtime.Method_Cache;
@@ -642,8 +667,9 @@ package body Godot.PopupMenu is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Target_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Target_Index);
    begin
-      Runtime.Call (Set_Item_Index_Bind, "PopupMenu", "set_item_index", 3937882851, Godot.Handle (Self),
-         [Index_Argument'Address, Target_Index_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Item_Index_Bind, "PopupMenu", "set_item_index", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Target_Index_Argument'Address],
+         System.Null_Address);
    end Set_Item_Index;
 
    Toggle_Item_Checked_Bind : Runtime.Method_Cache;
@@ -651,8 +677,8 @@ package body Godot.PopupMenu is
    procedure Toggle_Item_Checked (Self : Godot.PopupMenu.PopupMenu; Index : Integer) is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
-      Runtime.Call (Toggle_Item_Checked_Bind, "PopupMenu", "toggle_item_checked", 1286410249, Godot.Handle (Self),
-         [Index_Argument'Address], System.Null_Address);
+      Runtime.Call (Toggle_Item_Checked_Bind, "PopupMenu", "toggle_item_checked", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], System.Null_Address);
    end Toggle_Item_Checked;
 
    Toggle_Item_Multistate_Bind : Runtime.Method_Cache;
@@ -661,7 +687,7 @@ package body Godot.PopupMenu is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
       Runtime.Call (Toggle_Item_Multistate_Bind, "PopupMenu", "toggle_item_multistate", 1286410249,
-         Godot.Handle (Self), [Index_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], System.Null_Address);
    end Toggle_Item_Multistate;
 
    Get_Item_Text_Bind : Runtime.Method_Cache;
@@ -670,8 +696,8 @@ package body Godot.PopupMenu is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Item_Text_Bind, "PopupMenu", "get_item_text", 844755477, Godot.Handle (Self),
-         [Index_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Item_Text_Bind, "PopupMenu", "get_item_text", 844755477,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Item_Text;
 
@@ -684,7 +710,7 @@ package body Godot.PopupMenu is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Item_Text_Direction_Bind, "PopupMenu", "get_item_text_direction", 4235602388,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Godot.Control.TextDirection'Enum_Val (Result);
    end Get_Item_Text_Direction;
 
@@ -694,8 +720,8 @@ package body Godot.PopupMenu is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Item_Language_Bind, "PopupMenu", "get_item_language", 844755477, Godot.Handle (Self),
-         [Index_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Item_Language_Bind, "PopupMenu", "get_item_language", 844755477,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Item_Language;
 
@@ -708,7 +734,7 @@ package body Godot.PopupMenu is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Item_Auto_Translate_Mode_Bind, "PopupMenu", "get_item_auto_translate_mode", 906302372,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Godot.Node.AutoTranslateMode'Enum_Val (Result);
    end Get_Item_Auto_Translate_Mode;
 
@@ -718,10 +744,9 @@ package body Godot.PopupMenu is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Item_Icon_Bind, "PopupMenu", "get_item_icon", 3536238170, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Item_Icon_Bind, "PopupMenu", "get_item_icon", 3536238170,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Item_Icon;
 
    Get_Item_Icon_Max_Width_Bind : Runtime.Method_Cache;
@@ -731,7 +756,7 @@ package body Godot.PopupMenu is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Item_Icon_Max_Width_Bind, "PopupMenu", "get_item_icon_max_width", 923996154,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Item_Icon_Max_Width;
 
@@ -742,7 +767,7 @@ package body Godot.PopupMenu is
       Result : aliased Godot.Color;
    begin
       Runtime.Call (Get_Item_Icon_Modulate_Bind, "PopupMenu", "get_item_icon_modulate", 3457211756,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result;
    end Get_Item_Icon_Modulate;
 
@@ -752,8 +777,8 @@ package body Godot.PopupMenu is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Item_Checked_Bind, "PopupMenu", "is_item_checked", 1116898809, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Is_Item_Checked_Bind, "PopupMenu", "is_item_checked", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Item_Checked;
 
@@ -763,8 +788,8 @@ package body Godot.PopupMenu is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Item_Indeterminate_Bind, "PopupMenu", "is_item_indeterminate", 1116898809, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Is_Item_Indeterminate_Bind, "PopupMenu", "is_item_indeterminate", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Item_Indeterminate;
 
@@ -774,7 +799,7 @@ package body Godot.PopupMenu is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Item_Id_Bind, "PopupMenu", "get_item_id", 923996154, Godot.Handle (Self),
+      Runtime.Call (Get_Item_Id_Bind, "PopupMenu", "get_item_id", 923996154, Runtime.Not_Null (Godot.Handle (Self)),
          [Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Item_Id;
@@ -785,8 +810,8 @@ package body Godot.PopupMenu is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Item_Index_Bind, "PopupMenu", "get_item_index", 923996154, Godot.Handle (Self),
-         [Id_Argument'Address], Result'Address);
+      Runtime.Call (Get_Item_Index_Bind, "PopupMenu", "get_item_index", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Item_Index;
 
@@ -796,8 +821,8 @@ package body Godot.PopupMenu is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Item_Accelerator_Bind, "PopupMenu", "get_item_accelerator", 253789942, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Item_Accelerator_Bind, "PopupMenu", "get_item_accelerator", 253789942,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Godot.Global_Scope.Key'Enum_Val (Result);
    end Get_Item_Accelerator;
 
@@ -807,8 +832,8 @@ package body Godot.PopupMenu is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Godot.Variant;
    begin
-      Runtime.Call (Get_Item_Metadata_Bind, "PopupMenu", "get_item_metadata", 4227898402, Godot.Handle (Self),
-         [Index_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Item_Metadata_Bind, "PopupMenu", "get_item_metadata", 4227898402,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Item_Metadata;
 
@@ -818,8 +843,8 @@ package body Godot.PopupMenu is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Item_Disabled_Bind, "PopupMenu", "is_item_disabled", 1116898809, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Is_Item_Disabled_Bind, "PopupMenu", "is_item_disabled", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Item_Disabled;
 
@@ -829,8 +854,8 @@ package body Godot.PopupMenu is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Item_Submenu_Bind, "PopupMenu", "get_item_submenu", 844755477, Godot.Handle (Self),
-         [Index_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Item_Submenu_Bind, "PopupMenu", "get_item_submenu", 844755477,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Item_Submenu;
 
@@ -842,10 +867,9 @@ package body Godot.PopupMenu is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Item_Submenu_Node_Bind, "PopupMenu", "get_item_submenu_node", 2100501353, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
-      return Godot.PopupMenu.PopupMenu'Class (Runtime.Wrap (Result, Godot.PopupMenu.PopupMenu'Tag, Counted => False,
-         Owned => True));
+      Runtime.Call (Get_Item_Submenu_Node_Bind, "PopupMenu", "get_item_submenu_node", 2100501353,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
+      return Godot.PopupMenu.PopupMenu'Class (Runtime.Wrap (Result, Godot.PopupMenu.PopupMenu'Tag, Owned => False));
    end Get_Item_Submenu_Node;
 
    Is_Item_Separator_Bind : Runtime.Method_Cache;
@@ -854,8 +878,8 @@ package body Godot.PopupMenu is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Item_Separator_Bind, "PopupMenu", "is_item_separator", 1116898809, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Is_Item_Separator_Bind, "PopupMenu", "is_item_separator", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Item_Separator;
 
@@ -865,8 +889,8 @@ package body Godot.PopupMenu is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Item_Checkable_Bind, "PopupMenu", "is_item_checkable", 1116898809, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Is_Item_Checkable_Bind, "PopupMenu", "is_item_checkable", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Item_Checkable;
 
@@ -877,7 +901,7 @@ package body Godot.PopupMenu is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Item_Radio_Checkable_Bind, "PopupMenu", "is_item_radio_checkable", 1116898809,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Item_Radio_Checkable;
 
@@ -888,7 +912,7 @@ package body Godot.PopupMenu is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Item_Shortcut_Disabled_Bind, "PopupMenu", "is_item_shortcut_disabled", 1116898809,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Item_Shortcut_Disabled;
 
@@ -898,8 +922,8 @@ package body Godot.PopupMenu is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Item_Tooltip_Bind, "PopupMenu", "get_item_tooltip", 844755477, Godot.Handle (Self),
-         [Index_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Item_Tooltip_Bind, "PopupMenu", "get_item_tooltip", 844755477,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Item_Tooltip;
 
@@ -911,10 +935,9 @@ package body Godot.PopupMenu is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Item_Shortcut_Bind, "PopupMenu", "get_item_shortcut", 1449483325, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
-      return Godot.Shortcut.Shortcut'Class (Runtime.Wrap (Result, Godot.Shortcut.Shortcut'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Item_Shortcut_Bind, "PopupMenu", "get_item_shortcut", 1449483325,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
+      return Godot.Shortcut.Shortcut'Class (Runtime.Wrap (Result, Godot.Shortcut.Shortcut'Tag, Owned => True));
    end Get_Item_Shortcut;
 
    Get_Item_Indent_Bind : Runtime.Method_Cache;
@@ -923,8 +946,8 @@ package body Godot.PopupMenu is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Item_Indent_Bind, "PopupMenu", "get_item_indent", 923996154, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Item_Indent_Bind, "PopupMenu", "get_item_indent", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Item_Indent;
 
@@ -935,7 +958,7 @@ package body Godot.PopupMenu is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Item_Multistate_Max_Bind, "PopupMenu", "get_item_multistate_max", 923996154,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Item_Multistate_Max;
 
@@ -945,8 +968,8 @@ package body Godot.PopupMenu is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Item_Multistate_Bind, "PopupMenu", "get_item_multistate", 923996154, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Item_Multistate_Bind, "PopupMenu", "get_item_multistate", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Item_Multistate;
 
@@ -955,8 +978,8 @@ package body Godot.PopupMenu is
    procedure Set_Focused_Item (Self : Godot.PopupMenu.PopupMenu; Index : Integer) is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
-      Runtime.Call (Set_Focused_Item_Bind, "PopupMenu", "set_focused_item", 1286410249, Godot.Handle (Self),
-         [Index_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Focused_Item_Bind, "PopupMenu", "set_focused_item", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], System.Null_Address);
    end Set_Focused_Item;
 
    Get_Focused_Item_Bind : Runtime.Method_Cache;
@@ -964,8 +987,8 @@ package body Godot.PopupMenu is
    function Get_Focused_Item (Self : Godot.PopupMenu.PopupMenu) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Focused_Item_Bind, "PopupMenu", "get_focused_item", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Focused_Item_Bind, "PopupMenu", "get_focused_item", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Focused_Item;
 
@@ -974,8 +997,8 @@ package body Godot.PopupMenu is
    procedure Set_Item_Count (Self : Godot.PopupMenu.PopupMenu; Count : Integer) is
       Count_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Count);
    begin
-      Runtime.Call (Set_Item_Count_Bind, "PopupMenu", "set_item_count", 1286410249, Godot.Handle (Self),
-         [Count_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Item_Count_Bind, "PopupMenu", "set_item_count", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Count_Argument'Address], System.Null_Address);
    end Set_Item_Count;
 
    Get_Item_Count_Bind : Runtime.Method_Cache;
@@ -983,8 +1006,8 @@ package body Godot.PopupMenu is
    function Get_Item_Count (Self : Godot.PopupMenu.PopupMenu) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Item_Count_Bind, "PopupMenu", "get_item_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Item_Count_Bind, "PopupMenu", "get_item_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Item_Count;
 
@@ -993,8 +1016,8 @@ package body Godot.PopupMenu is
    procedure Scroll_To_Item (Self : Godot.PopupMenu.PopupMenu; Index : Integer) is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
-      Runtime.Call (Scroll_To_Item_Bind, "PopupMenu", "scroll_to_item", 1286410249, Godot.Handle (Self),
-         [Index_Argument'Address], System.Null_Address);
+      Runtime.Call (Scroll_To_Item_Bind, "PopupMenu", "scroll_to_item", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], System.Null_Address);
    end Scroll_To_Item;
 
    Remove_Item_Bind : Runtime.Method_Cache;
@@ -1002,7 +1025,7 @@ package body Godot.PopupMenu is
    procedure Remove_Item (Self : Godot.PopupMenu.PopupMenu; Index : Integer) is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
-      Runtime.Call (Remove_Item_Bind, "PopupMenu", "remove_item", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Remove_Item_Bind, "PopupMenu", "remove_item", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Index_Argument'Address], System.Null_Address);
    end Remove_Item;
 
@@ -1010,12 +1033,13 @@ package body Godot.PopupMenu is
 
    procedure Add_Separator
      (Self  : Godot.PopupMenu.PopupMenu;
-      Label : Godot.GString := +"";
+      Label : Godot.GString := "";
       Id    : Integer := -1) is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
    begin
-      Runtime.Call (Add_Separator_Bind, "PopupMenu", "add_separator", 2266703459, Godot.Handle (Self),
-         [Label.Value.Native'Address, Id_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Separator_Bind, "PopupMenu", "add_separator", 2266703459,
+         Runtime.Not_Null (Godot.Handle (Self)), [Label.Value.Native'Address, Id_Argument'Address],
+         System.Null_Address);
    end Add_Separator;
 
    Clear_Bind : Runtime.Method_Cache;
@@ -1023,7 +1047,7 @@ package body Godot.PopupMenu is
    procedure Clear (Self : Godot.PopupMenu.PopupMenu; Free_Submenus : Boolean := False) is
       Free_Submenus_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Free_Submenus);
    begin
-      Runtime.Call (Clear_Bind, "PopupMenu", "clear", 107499316, Godot.Handle (Self),
+      Runtime.Call (Clear_Bind, "PopupMenu", "clear", 107499316, Runtime.Not_Null (Godot.Handle (Self)),
          [Free_Submenus_Argument'Address], System.Null_Address);
    end Clear;
 
@@ -1033,7 +1057,7 @@ package body Godot.PopupMenu is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Hide_On_Item_Selection_Bind, "PopupMenu", "set_hide_on_item_selection", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Hide_On_Item_Selection;
 
    Is_Hide_On_Item_Selection_Bind : Runtime.Method_Cache;
@@ -1042,7 +1066,7 @@ package body Godot.PopupMenu is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Hide_On_Item_Selection_Bind, "PopupMenu", "is_hide_on_item_selection", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Hide_On_Item_Selection;
 
@@ -1052,7 +1076,7 @@ package body Godot.PopupMenu is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Hide_On_Checkable_Item_Selection_Bind, "PopupMenu", "set_hide_on_checkable_item_selection",
-         2586408642, Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Hide_On_Checkable_Item_Selection;
 
    Is_Hide_On_Checkable_Item_Selection_Bind : Runtime.Method_Cache;
@@ -1061,7 +1085,7 @@ package body Godot.PopupMenu is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Hide_On_Checkable_Item_Selection_Bind, "PopupMenu", "is_hide_on_checkable_item_selection",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Hide_On_Checkable_Item_Selection;
 
@@ -1071,7 +1095,7 @@ package body Godot.PopupMenu is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Hide_On_State_Item_Selection_Bind, "PopupMenu", "set_hide_on_state_item_selection",
-         2586408642, Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Hide_On_State_Item_Selection;
 
    Is_Hide_On_State_Item_Selection_Bind : Runtime.Method_Cache;
@@ -1080,7 +1104,7 @@ package body Godot.PopupMenu is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Hide_On_State_Item_Selection_Bind, "PopupMenu", "is_hide_on_state_item_selection", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Hide_On_State_Item_Selection;
 
@@ -1090,7 +1114,7 @@ package body Godot.PopupMenu is
       Seconds_Argument : aliased constant Long_Float := Long_Float (Seconds);
    begin
       Runtime.Call (Set_Submenu_Popup_Delay_Bind, "PopupMenu", "set_submenu_popup_delay", 373806689,
-         Godot.Handle (Self), [Seconds_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Seconds_Argument'Address], System.Null_Address);
    end Set_Submenu_Popup_Delay;
 
    Get_Submenu_Popup_Delay_Bind : Runtime.Method_Cache;
@@ -1099,7 +1123,7 @@ package body Godot.PopupMenu is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Submenu_Popup_Delay_Bind, "PopupMenu", "get_submenu_popup_delay", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Submenu_Popup_Delay;
 
@@ -1108,8 +1132,8 @@ package body Godot.PopupMenu is
    procedure Set_Allow_Search (Self : Godot.PopupMenu.PopupMenu; Allow : Boolean) is
       Allow_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Allow);
    begin
-      Runtime.Call (Set_Allow_Search_Bind, "PopupMenu", "set_allow_search", 2586408642, Godot.Handle (Self),
-         [Allow_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Allow_Search_Bind, "PopupMenu", "set_allow_search", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Allow_Argument'Address], System.Null_Address);
    end Set_Allow_Search;
 
    Get_Allow_Search_Bind : Runtime.Method_Cache;
@@ -1117,8 +1141,8 @@ package body Godot.PopupMenu is
    function Get_Allow_Search (Self : Godot.PopupMenu.PopupMenu) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Allow_Search_Bind, "PopupMenu", "get_allow_search", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Allow_Search_Bind, "PopupMenu", "get_allow_search", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Allow_Search;
 
@@ -1127,8 +1151,8 @@ package body Godot.PopupMenu is
    function Is_System_Menu (Self : Godot.PopupMenu.PopupMenu) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_System_Menu_Bind, "PopupMenu", "is_system_menu", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_System_Menu_Bind, "PopupMenu", "is_system_menu", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_System_Menu;
 
@@ -1138,8 +1162,8 @@ package body Godot.PopupMenu is
       System_Menu_Id_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.NativeMenu.SystemMenus'Enum_Rep (System_Menu_Id);
    begin
-      Runtime.Call (Set_System_Menu_Bind, "PopupMenu", "set_system_menu", 600639674, Godot.Handle (Self),
-         [System_Menu_Id_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_System_Menu_Bind, "PopupMenu", "set_system_menu", 600639674,
+         Runtime.Not_Null (Godot.Handle (Self)), [System_Menu_Id_Argument'Address], System.Null_Address);
    end Set_System_Menu;
 
    Get_System_Menu_Bind : Runtime.Method_Cache;
@@ -1147,8 +1171,8 @@ package body Godot.PopupMenu is
    function Get_System_Menu (Self : Godot.PopupMenu.PopupMenu) return Godot.NativeMenu.SystemMenus is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_System_Menu_Bind, "PopupMenu", "get_system_menu", 1222557358, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_System_Menu_Bind, "PopupMenu", "get_system_menu", 1222557358,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.NativeMenu.SystemMenus'Enum_Val (Result);
    end Get_System_Menu;
 
@@ -1158,7 +1182,7 @@ package body Godot.PopupMenu is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Search_Bar_Enabled_Bind, "PopupMenu", "set_search_bar_enabled", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Search_Bar_Enabled;
 
    Is_Search_Bar_Enabled_Bind : Runtime.Method_Cache;
@@ -1166,8 +1190,8 @@ package body Godot.PopupMenu is
    function Is_Search_Bar_Enabled (Self : Godot.PopupMenu.PopupMenu) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Search_Bar_Enabled_Bind, "PopupMenu", "is_search_bar_enabled", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Search_Bar_Enabled_Bind, "PopupMenu", "is_search_bar_enabled", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Search_Bar_Enabled;
 
@@ -1177,7 +1201,7 @@ package body Godot.PopupMenu is
       Count_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Count);
    begin
       Runtime.Call (Set_Search_Bar_Min_Item_Count_Bind, "PopupMenu", "set_search_bar_min_item_count", 1286410249,
-         Godot.Handle (Self), [Count_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Count_Argument'Address], System.Null_Address);
    end Set_Search_Bar_Min_Item_Count;
 
    Get_Search_Bar_Min_Item_Count_Bind : Runtime.Method_Cache;
@@ -1186,7 +1210,7 @@ package body Godot.PopupMenu is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Search_Bar_Min_Item_Count_Bind, "PopupMenu", "get_search_bar_min_item_count", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Search_Bar_Min_Item_Count;
 
@@ -1196,7 +1220,7 @@ package body Godot.PopupMenu is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Search_Bar_Fuzzy_Search_Enabled_Bind, "PopupMenu", "set_search_bar_fuzzy_search_enabled",
-         2586408642, Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Search_Bar_Fuzzy_Search_Enabled;
 
    Is_Search_Bar_Fuzzy_Search_Enabled_Bind : Runtime.Method_Cache;
@@ -1205,7 +1229,7 @@ package body Godot.PopupMenu is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Search_Bar_Fuzzy_Search_Enabled_Bind, "PopupMenu", "is_search_bar_fuzzy_search_enabled",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Search_Bar_Fuzzy_Search_Enabled;
 
@@ -1215,8 +1239,8 @@ package body Godot.PopupMenu is
       Max_Misses_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Max_Misses);
    begin
       Runtime.Call (Set_Search_Bar_Fuzzy_Search_Max_Misses_Bind, "PopupMenu",
-         "set_search_bar_fuzzy_search_max_misses", 1286410249, Godot.Handle (Self), [Max_Misses_Argument'Address],
-         System.Null_Address);
+         "set_search_bar_fuzzy_search_max_misses", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
+         [Max_Misses_Argument'Address], System.Null_Address);
    end Set_Search_Bar_Fuzzy_Search_Max_Misses;
 
    Get_Search_Bar_Fuzzy_Search_Max_Misses_Bind : Runtime.Method_Cache;
@@ -1225,8 +1249,8 @@ package body Godot.PopupMenu is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Search_Bar_Fuzzy_Search_Max_Misses_Bind, "PopupMenu",
-         "get_search_bar_fuzzy_search_max_misses", 3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+         "get_search_bar_fuzzy_search_max_misses", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Search_Bar_Fuzzy_Search_Max_Misses;
 
@@ -1235,8 +1259,8 @@ package body Godot.PopupMenu is
    procedure Set_Shrink_Height (Self : Godot.PopupMenu.PopupMenu; Shrink : Boolean) is
       Shrink_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Shrink);
    begin
-      Runtime.Call (Set_Shrink_Height_Bind, "PopupMenu", "set_shrink_height", 2586408642, Godot.Handle (Self),
-         [Shrink_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Shrink_Height_Bind, "PopupMenu", "set_shrink_height", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Shrink_Argument'Address], System.Null_Address);
    end Set_Shrink_Height;
 
    Get_Shrink_Height_Bind : Runtime.Method_Cache;
@@ -1244,8 +1268,8 @@ package body Godot.PopupMenu is
    function Get_Shrink_Height (Self : Godot.PopupMenu.PopupMenu) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Shrink_Height_Bind, "PopupMenu", "get_shrink_height", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Shrink_Height_Bind, "PopupMenu", "get_shrink_height", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Shrink_Height;
 
@@ -1254,8 +1278,8 @@ package body Godot.PopupMenu is
    procedure Set_Shrink_Width (Self : Godot.PopupMenu.PopupMenu; Shrink : Boolean) is
       Shrink_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Shrink);
    begin
-      Runtime.Call (Set_Shrink_Width_Bind, "PopupMenu", "set_shrink_width", 2586408642, Godot.Handle (Self),
-         [Shrink_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Shrink_Width_Bind, "PopupMenu", "set_shrink_width", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Shrink_Argument'Address], System.Null_Address);
    end Set_Shrink_Width;
 
    Get_Shrink_Width_Bind : Runtime.Method_Cache;
@@ -1263,8 +1287,8 @@ package body Godot.PopupMenu is
    function Get_Shrink_Width (Self : Godot.PopupMenu.PopupMenu) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Shrink_Width_Bind, "PopupMenu", "get_shrink_width", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Shrink_Width_Bind, "PopupMenu", "get_shrink_width", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Shrink_Width;
 
@@ -1281,6 +1305,15 @@ package body Godot.PopupMenu is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -1427,8 +1460,167 @@ package body Godot.PopupMenu is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -1437,7 +1629,7 @@ package body Godot.PopupMenu is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("PopupMenu", Godot.PopupMenu.PopupMenu'Tag, Make'Access);
+      Runtime.Register_Class ("PopupMenu", Godot.PopupMenu.PopupMenu'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

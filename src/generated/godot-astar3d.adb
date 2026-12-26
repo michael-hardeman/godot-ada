@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with Godot.Virtuals;
 with Interfaces;
@@ -27,7 +28,7 @@ package body Godot.AStar3D is
 
    function Create return AStar3D'Class is
    begin
-      return AStar3D'Class (Runtime.Construct_Object ("AStar3D", AStar3D'Tag, Counted => True));
+      return AStar3D'Class (Runtime.Construct_Object ("AStar3D", AStar3D'Tag));
    end Create;
 
    Get_Available_Point_Id_Bind : Runtime.Method_Cache;
@@ -35,8 +36,8 @@ package body Godot.AStar3D is
    function Get_Available_Point_Id (Self : Godot.AStar3D.AStar3D) return Long_Long_Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Available_Point_Id_Bind, "AStar3D", "get_available_point_id", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Available_Point_Id_Bind, "AStar3D", "get_available_point_id", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Long_Long_Integer (Result);
    end Get_Available_Point_Id;
 
@@ -51,8 +52,8 @@ package body Godot.AStar3D is
       Position_Argument : aliased constant Godot.Vector3 := Position;
       Weight_Scale_Argument : aliased constant Long_Float := Long_Float (Weight_Scale);
    begin
-      Runtime.Call (Add_Point_Bind, "AStar3D", "add_point", 1038703438, Godot.Handle (Self), [Id_Argument'Address,
-         Position_Argument'Address, Weight_Scale_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Point_Bind, "AStar3D", "add_point", 1038703438, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address, Position_Argument'Address, Weight_Scale_Argument'Address], System.Null_Address);
    end Add_Point;
 
    Get_Point_Position_Bind : Runtime.Method_Cache;
@@ -61,8 +62,8 @@ package body Godot.AStar3D is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Point_Position_Bind, "AStar3D", "get_point_position", 711720468, Godot.Handle (Self),
-         [Id_Argument'Address], Result'Address);
+      Runtime.Call (Get_Point_Position_Bind, "AStar3D", "get_point_position", 711720468,
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address], Result'Address);
       return Result;
    end Get_Point_Position;
 
@@ -75,8 +76,8 @@ package body Godot.AStar3D is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Position_Argument : aliased constant Godot.Vector3 := Position;
    begin
-      Runtime.Call (Set_Point_Position_Bind, "AStar3D", "set_point_position", 1530502735, Godot.Handle (Self),
-         [Id_Argument'Address, Position_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Point_Position_Bind, "AStar3D", "set_point_position", 1530502735,
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Position_Argument'Address], System.Null_Address);
    end Set_Point_Position;
 
    Get_Point_Weight_Scale_Bind : Runtime.Method_Cache;
@@ -85,8 +86,8 @@ package body Godot.AStar3D is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Point_Weight_Scale_Bind, "AStar3D", "get_point_weight_scale", 2339986948, Godot.Handle (Self),
-         [Id_Argument'Address], Result'Address);
+      Runtime.Call (Get_Point_Weight_Scale_Bind, "AStar3D", "get_point_weight_scale", 2339986948,
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address], Result'Address);
       return Float (Result);
    end Get_Point_Weight_Scale;
 
@@ -99,8 +100,9 @@ package body Godot.AStar3D is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Weight_Scale_Argument : aliased constant Long_Float := Long_Float (Weight_Scale);
    begin
-      Runtime.Call (Set_Point_Weight_Scale_Bind, "AStar3D", "set_point_weight_scale", 1602489585, Godot.Handle (Self),
-         [Id_Argument'Address, Weight_Scale_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Point_Weight_Scale_Bind, "AStar3D", "set_point_weight_scale", 1602489585,
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Weight_Scale_Argument'Address],
+         System.Null_Address);
    end Set_Point_Weight_Scale;
 
    Remove_Point_Bind : Runtime.Method_Cache;
@@ -108,7 +110,7 @@ package body Godot.AStar3D is
    procedure Remove_Point (Self : Godot.AStar3D.AStar3D; Id : Long_Long_Integer) is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
    begin
-      Runtime.Call (Remove_Point_Bind, "AStar3D", "remove_point", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Remove_Point_Bind, "AStar3D", "remove_point", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Id_Argument'Address], System.Null_Address);
    end Remove_Point;
 
@@ -118,8 +120,8 @@ package body Godot.AStar3D is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Point_Bind, "AStar3D", "has_point", 1116898809, Godot.Handle (Self), [Id_Argument'Address],
-         Result'Address);
+      Runtime.Call (Has_Point_Bind, "AStar3D", "has_point", 1116898809, Runtime.Not_Null (Godot.Handle (Self)),
+         [Id_Argument'Address], Result'Address);
       return Result /= 0;
    end Has_Point;
 
@@ -131,8 +133,8 @@ package body Godot.AStar3D is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Result : aliased Godot.PackedInt64Array;
    begin
-      Runtime.Call (Get_Point_Connections_Bind, "AStar3D", "get_point_connections", 2865087369, Godot.Handle (Self),
-         [Id_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Point_Connections_Bind, "AStar3D", "get_point_connections", 2865087369,
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Point_Connections;
 
@@ -141,8 +143,8 @@ package body Godot.AStar3D is
    function Get_Point_Ids (Self : Godot.AStar3D.AStar3D) return Godot.PackedInt64Array is
       Result : aliased Godot.PackedInt64Array;
    begin
-      Runtime.Call (Get_Point_Ids_Bind, "AStar3D", "get_point_ids", 3851388692, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Point_Ids_Bind, "AStar3D", "get_point_ids", 3851388692,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Point_Ids;
 
@@ -155,8 +157,8 @@ package body Godot.AStar3D is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Disabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Disabled);
    begin
-      Runtime.Call (Set_Point_Disabled_Bind, "AStar3D", "set_point_disabled", 972357352, Godot.Handle (Self),
-         [Id_Argument'Address, Disabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Point_Disabled_Bind, "AStar3D", "set_point_disabled", 972357352,
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Disabled_Argument'Address], System.Null_Address);
    end Set_Point_Disabled;
 
    Is_Point_Disabled_Bind : Runtime.Method_Cache;
@@ -165,8 +167,8 @@ package body Godot.AStar3D is
       Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Id);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Point_Disabled_Bind, "AStar3D", "is_point_disabled", 1116898809, Godot.Handle (Self),
-         [Id_Argument'Address], Result'Address);
+      Runtime.Call (Is_Point_Disabled_Bind, "AStar3D", "is_point_disabled", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Point_Disabled;
 
@@ -176,7 +178,7 @@ package body Godot.AStar3D is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Neighbor_Filter_Enabled_Bind, "AStar3D", "set_neighbor_filter_enabled", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Neighbor_Filter_Enabled;
 
    Is_Neighbor_Filter_Enabled_Bind : Runtime.Method_Cache;
@@ -185,7 +187,7 @@ package body Godot.AStar3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Neighbor_Filter_Enabled_Bind, "AStar3D", "is_neighbor_filter_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Neighbor_Filter_Enabled;
 
@@ -200,8 +202,9 @@ package body Godot.AStar3D is
       To_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Id);
       Bidirectional_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Bidirectional);
    begin
-      Runtime.Call (Connect_Points_Bind, "AStar3D", "connect_points", 3710494224, Godot.Handle (Self),
-         [Id_Argument'Address, To_Id_Argument'Address, Bidirectional_Argument'Address], System.Null_Address);
+      Runtime.Call (Connect_Points_Bind, "AStar3D", "connect_points", 3710494224,
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, To_Id_Argument'Address,
+         Bidirectional_Argument'Address], System.Null_Address);
    end Connect_Points;
 
    Disconnect_Points_Bind : Runtime.Method_Cache;
@@ -215,8 +218,9 @@ package body Godot.AStar3D is
       To_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Id);
       Bidirectional_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Bidirectional);
    begin
-      Runtime.Call (Disconnect_Points_Bind, "AStar3D", "disconnect_points", 3710494224, Godot.Handle (Self),
-         [Id_Argument'Address, To_Id_Argument'Address, Bidirectional_Argument'Address], System.Null_Address);
+      Runtime.Call (Disconnect_Points_Bind, "AStar3D", "disconnect_points", 3710494224,
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, To_Id_Argument'Address,
+         Bidirectional_Argument'Address], System.Null_Address);
    end Disconnect_Points;
 
    Are_Points_Connected_Bind : Runtime.Method_Cache;
@@ -231,8 +235,9 @@ package body Godot.AStar3D is
       Bidirectional_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Bidirectional);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Are_Points_Connected_Bind, "AStar3D", "are_points_connected", 2288175859, Godot.Handle (Self),
-         [Id_Argument'Address, To_Id_Argument'Address, Bidirectional_Argument'Address], Result'Address);
+      Runtime.Call (Are_Points_Connected_Bind, "AStar3D", "are_points_connected", 2288175859,
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, To_Id_Argument'Address,
+         Bidirectional_Argument'Address], Result'Address);
       return Result /= 0;
    end Are_Points_Connected;
 
@@ -241,8 +246,8 @@ package body Godot.AStar3D is
    function Get_Point_Count (Self : Godot.AStar3D.AStar3D) return Long_Long_Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Point_Count_Bind, "AStar3D", "get_point_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Point_Count_Bind, "AStar3D", "get_point_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Long_Long_Integer (Result);
    end Get_Point_Count;
 
@@ -251,8 +256,8 @@ package body Godot.AStar3D is
    function Get_Point_Capacity (Self : Godot.AStar3D.AStar3D) return Long_Long_Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Point_Capacity_Bind, "AStar3D", "get_point_capacity", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Point_Capacity_Bind, "AStar3D", "get_point_capacity", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Long_Long_Integer (Result);
    end Get_Point_Capacity;
 
@@ -261,16 +266,16 @@ package body Godot.AStar3D is
    procedure Reserve_Space (Self : Godot.AStar3D.AStar3D; Num_Nodes : Long_Long_Integer) is
       Num_Nodes_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Num_Nodes);
    begin
-      Runtime.Call (Reserve_Space_Bind, "AStar3D", "reserve_space", 1286410249, Godot.Handle (Self),
-         [Num_Nodes_Argument'Address], System.Null_Address);
+      Runtime.Call (Reserve_Space_Bind, "AStar3D", "reserve_space", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Num_Nodes_Argument'Address], System.Null_Address);
    end Reserve_Space;
 
    Clear_Bind : Runtime.Method_Cache;
 
    procedure Clear (Self : Godot.AStar3D.AStar3D) is
    begin
-      Runtime.Call (Clear_Bind, "AStar3D", "clear", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Clear_Bind, "AStar3D", "clear", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear;
 
    Get_Closest_Point_Bind : Runtime.Method_Cache;
@@ -283,8 +288,9 @@ package body Godot.AStar3D is
       Include_Disabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Include_Disabled);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Closest_Point_Bind, "AStar3D", "get_closest_point", 3241074317, Godot.Handle (Self),
-         [To_Position_Argument'Address, Include_Disabled_Argument'Address], Result'Address);
+      Runtime.Call (Get_Closest_Point_Bind, "AStar3D", "get_closest_point", 3241074317,
+         Runtime.Not_Null (Godot.Handle (Self)), [To_Position_Argument'Address, Include_Disabled_Argument'Address],
+         Result'Address);
       return Long_Long_Integer (Result);
    end Get_Closest_Point;
 
@@ -297,7 +303,7 @@ package body Godot.AStar3D is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Closest_Position_In_Segment_Bind, "AStar3D", "get_closest_position_in_segment", 192990374,
-         Godot.Handle (Self), [To_Position_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [To_Position_Argument'Address], Result'Address);
       return Result;
    end Get_Closest_Position_In_Segment;
 
@@ -313,9 +319,9 @@ package body Godot.AStar3D is
       Allow_Partial_Path_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Allow_Partial_Path);
       Result : aliased Godot.PackedVector3Array;
    begin
-      Runtime.Call (Get_Point_Path_Bind, "AStar3D", "get_point_path", 1562654675, Godot.Handle (Self),
-         [From_Id_Argument'Address, To_Id_Argument'Address, Allow_Partial_Path_Argument'Address],
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Point_Path_Bind, "AStar3D", "get_point_path", 1562654675,
+         Runtime.Not_Null (Godot.Handle (Self)), [From_Id_Argument'Address, To_Id_Argument'Address,
+         Allow_Partial_Path_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Point_Path;
 
@@ -331,7 +337,7 @@ package body Godot.AStar3D is
       Allow_Partial_Path_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Allow_Partial_Path);
       Result : aliased Godot.PackedInt64Array;
    begin
-      Runtime.Call (Get_Id_Path_Bind, "AStar3D", "get_id_path", 3136199648, Godot.Handle (Self),
+      Runtime.Call (Get_Id_Path_Bind, "AStar3D", "get_id_path", 3136199648, Runtime.Not_Null (Godot.Handle (Self)),
          [From_Id_Argument'Address, To_Id_Argument'Address, Allow_Partial_Path_Argument'Address],
          Result.Value.Native'Address);
       return Result;
@@ -350,6 +356,15 @@ package body Godot.AStar3D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -401,8 +416,167 @@ package body Godot.AStar3D is
          if Compute_Cost /= null then
             Registry.Add_Virtual (Class, "_compute_cost", Compute_Cost_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -411,7 +585,7 @@ package body Godot.AStar3D is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("AStar3D", Godot.AStar3D.AStar3D'Tag, Make'Access);
+      Runtime.Register_Class ("AStar3D", Godot.AStar3D.AStar3D'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

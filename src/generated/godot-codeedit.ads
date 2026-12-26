@@ -1,8 +1,10 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Global_Scope;
 with Godot.Node;
 with Godot.Object;
+with Godot.Signals;
 with Godot.TextEdit;
 limited with Godot.InputEvent;
 limited with Godot.Resource;
@@ -64,8 +66,10 @@ package Godot.CodeEdit is
 
    function Is_Auto_Indent_Enabled (Self : Godot.CodeEdit.CodeEdit) return Boolean;
 
+   --  Godot types: Prefixes is Array[String].
    procedure Set_Auto_Indent_Prefixes (Self : Godot.CodeEdit.CodeEdit; Prefixes : Godot.GArray);
 
+   --  Godot types: the result is Array[String].
    function Get_Auto_Indent_Prefixes (Self : Godot.CodeEdit.CodeEdit) return Godot.GArray;
 
    procedure Do_Indent (Self : Godot.CodeEdit.CodeEdit);
@@ -189,6 +193,7 @@ package Godot.CodeEdit is
 
    function Is_Line_Folded (Self : Godot.CodeEdit.CodeEdit; Line : Integer) return Boolean;
 
+   --  Godot types: the result is Array[int].
    function Get_Folded_Lines (Self : Godot.CodeEdit.CodeEdit) return Godot.GArray;
 
    procedure Create_Code_Region (Self : Godot.CodeEdit.CodeEdit);
@@ -199,8 +204,8 @@ package Godot.CodeEdit is
 
    procedure Set_Code_Region_Tags
      (Self      : Godot.CodeEdit.CodeEdit;
-      Start     : Godot.GString := +"region";
-      End_Value : Godot.GString := +"endregion");
+      Start     : Godot.GString := "region";
+      End_Value : Godot.GString := "endregion");
 
    function Is_Line_Code_Region_Start (Self : Godot.CodeEdit.CodeEdit; Line : Integer) return Boolean;
 
@@ -216,10 +221,12 @@ package Godot.CodeEdit is
 
    function Has_String_Delimiter (Self : Godot.CodeEdit.CodeEdit; Start_Key : Godot.GString) return Boolean;
 
+   --  Godot types: String_Delimiters is Array[String].
    procedure Set_String_Delimiters (Self : Godot.CodeEdit.CodeEdit; String_Delimiters : Godot.GArray);
 
    procedure Clear_String_Delimiters (Self : Godot.CodeEdit.CodeEdit);
 
+   --  Godot types: the result is Array[String].
    function Get_String_Delimiters (Self : Godot.CodeEdit.CodeEdit) return Godot.GArray;
 
    function Is_In_String
@@ -237,10 +244,12 @@ package Godot.CodeEdit is
 
    function Has_Comment_Delimiter (Self : Godot.CodeEdit.CodeEdit; Start_Key : Godot.GString) return Boolean;
 
+   --  Godot types: Comment_Delimiters is Array[String].
    procedure Set_Comment_Delimiters (Self : Godot.CodeEdit.CodeEdit; Comment_Delimiters : Godot.GArray);
 
    procedure Clear_Comment_Delimiters (Self : Godot.CodeEdit.CodeEdit);
 
+   --  Godot types: the result is Array[String].
    function Get_Comment_Delimiters (Self : Godot.CodeEdit.CodeEdit) return Godot.GArray;
 
    function Is_In_Comment
@@ -280,8 +289,19 @@ package Godot.CodeEdit is
       Value        : Godot.Variant := Godot.NIL;
       Location     : Integer := 1024);
 
+   --  Add_Code_Completion_Option with Icon at its default.
+   procedure Add_Code_Completion_Option
+     (Self         : Godot.CodeEdit.CodeEdit;
+      Type_Value   : Godot.CodeEdit.CodeCompletionKind;
+      Display_Text : Godot.GString;
+      Insert_Text  : Godot.GString;
+      Text_Color   : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
+      Value        : Godot.Variant := Godot.NIL;
+      Location     : Integer := 1024);
+
    procedure Update_Code_Completion_Options (Self : Godot.CodeEdit.CodeEdit; Force : Boolean);
 
+   --  Godot types: the result is Array[Dictionary].
    function Get_Code_Completion_Options (Self : Godot.CodeEdit.CodeEdit) return Godot.GArray;
 
    function Get_Code_Completion_Option (Self : Godot.CodeEdit.CodeEdit; Index : Integer) return Godot.Dictionary;
@@ -298,12 +318,16 @@ package Godot.CodeEdit is
 
    function Is_Code_Completion_Enabled (Self : Godot.CodeEdit.CodeEdit) return Boolean;
 
+   --  Godot types: Prefixes is Array[String].
    procedure Set_Code_Completion_Prefixes (Self : Godot.CodeEdit.CodeEdit; Prefixes : Godot.GArray);
 
+   --  Godot types: the result is Array[String].
    function Get_Code_Completion_Prefixes (Self : Godot.CodeEdit.CodeEdit) return Godot.GArray;
 
+   --  Godot types: Guideline_Columns is Array[int].
    procedure Set_Line_Length_Guidelines (Self : Godot.CodeEdit.CodeEdit; Guideline_Columns : Godot.GArray);
 
+   --  Godot types: the result is Array[int].
    function Get_Line_Length_Guidelines (Self : Godot.CodeEdit.CodeEdit) return Godot.GArray;
 
    procedure Set_Symbol_Lookup_On_Click_Enabled (Self : Godot.CodeEdit.CodeEdit; Enable : Boolean);
@@ -329,7 +353,7 @@ package Godot.CodeEdit is
 
    procedure Delete_Lines (Self : Godot.CodeEdit.CodeEdit);
 
-   procedure Join_Lines (Self : Godot.CodeEdit.CodeEdit; Line_Ending : Godot.GString := +" ");
+   procedure Join_Lines (Self : Godot.CodeEdit.CodeEdit; Line_Ending : Godot.GString := " ");
 
    procedure Duplicate_Selection (Self : Godot.CodeEdit.CodeEdit);
 
@@ -337,12 +361,15 @@ package Godot.CodeEdit is
 
    --  Make Extended, an Ada type derived from CodeEdit, a new Godot class named Name. Give the procedures that
    --  override Godot's virtual methods (Ready => My_Ready'Access...); leave out the others. Instantiate at
-   --  library level, and call Register when your library initializes at the Scene level.
+   --  library level, and call Register when your library initializes at the Scene level (on the main thread).
    --  Runs_In_Editor: run the class's code in the editor too, as GDScript's @tool does.
    generic
       type Extended is new Godot.CodeEdit.CodeEdit with private;
       Name : Standard.String;
       Runs_In_Editor : Boolean := False;
+      --  Every notification the object receives, as _notification in GDScript: What is one of the
+      --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
+      Notification : access procedure (Self : in out Extended; What : Integer) := null;
       Confirm_Code_Completion :
         access procedure
           (Self    : in out Extended;
@@ -501,7 +528,55 @@ package Godot.CodeEdit is
 
       procedure Register;
 
-      --  The Ada object of Item, or null if Item is not an instance of this class.
+      --  Add a signal to the class, as the signal keyword in GDScript. Call after Register.
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS);
+
+      type Method is access procedure (Self : in out Extended; Arguments : Godot.Variant_Array);
+
+      --  A Callable running Call on Self, for Connect and anything else taking a Callable. It is tied to
+      --  Self: when Self's engine object is freed, Godot disconnects it from every signal.
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable;
+
+      --  Add Call as the method Method_Name of the class, for GDScript, Object.Call, signals connected in the
+      --  editor and AnimationPlayer method tracks. Arguments name and type its arguments (TYPE_NIL: any
+      --  Variant); Godot refuses a call with another number of arguments, or with one it cannot convert to
+      --  the declared type. Call after Register.
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS);
+
+      type Function_Method is access procedure
+        (Self : in out Extended; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      --  The same for a method giving a value of type Result (TYPE_NIL: any Variant), which Call sets.
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL);
+
+      type Getter is access function (Self : Extended) return Godot.Variant;
+      type Setter is access procedure (Self : in out Extended; Value : Godot.Variant);
+
+      --  Add the property Property of type Kind, read by Get and written by Set (null: read-only), as
+      --  @export does in GDScript. It is registered with the methods get_<Property> and set_<Property>. The
+      --  inspector shows it and scenes save it, as Usage says; Hint and Hint_String refine how the editor
+      --  edits it (PROPERTY_HINT_RANGE with "0,100,1" for @export_range (0, 100, 1)). Call after Register.
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT);
+
+      --  The Ada object of Item, or null if Item is not an instance of this class. It lives as long as the
+      --  engine object: use it only while a wrapper such as Item keeps that alive, and not once another
+      --  thread may have freed the object.
       function Get (Item : Godot.Wrapper'Class) return access Extended;
 
    end Extension;

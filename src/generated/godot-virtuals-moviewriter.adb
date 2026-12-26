@@ -100,8 +100,8 @@ package body Godot.Virtuals.MovieWriter is
       declare
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Godot.Global_Scope.Error := Callback (Self,
-           Godot.Image.Image'Class (Runtime.Wrap (Frame_Image_Value, Godot.Image.Image'Tag, Counted => True,
-           Owned => False)), Audio_Frame_Block_Value);
+           Godot.Image.Image'Class (Runtime.Wrap (Frame_Image_Value, Godot.Image.Image'Tag, Owned => False)),
+           Audio_Frame_Block_Value);
       begin
          Stored := Godot.Global_Scope.Error'Enum_Rep (Value);
       end;

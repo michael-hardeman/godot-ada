@@ -2,6 +2,7 @@
 --  Regenerate with: make generate
 
 with Godot.ButtonGroup;
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Shortcut;
@@ -33,15 +34,15 @@ package body Godot.BaseButton is
 
    function Create return BaseButton'Class is
    begin
-      return BaseButton'Class (Runtime.Construct_Object ("BaseButton", BaseButton'Tag, Counted => False));
+      return BaseButton'Class (Runtime.Construct_Object ("BaseButton", BaseButton'Tag));
    end Create;
 
    Press_Bind : Runtime.Method_Cache;
 
    procedure Press (Self : Godot.BaseButton.BaseButton) is
    begin
-      Runtime.Call (Press_Bind, "BaseButton", "press", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Press_Bind, "BaseButton", "press", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Press;
 
    Set_Pressed_Bind : Runtime.Method_Cache;
@@ -49,7 +50,7 @@ package body Godot.BaseButton is
    procedure Set_Pressed (Self : Godot.BaseButton.BaseButton; Pressed : Boolean) is
       Pressed_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Pressed);
    begin
-      Runtime.Call (Set_Pressed_Bind, "BaseButton", "set_pressed", 2586408642, Godot.Handle (Self),
+      Runtime.Call (Set_Pressed_Bind, "BaseButton", "set_pressed", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
          [Pressed_Argument'Address], System.Null_Address);
    end Set_Pressed;
 
@@ -59,7 +60,7 @@ package body Godot.BaseButton is
       Pressed_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Pressed);
    begin
       Runtime.Call (Set_Pressed_No_Signal_Bind, "BaseButton", "set_pressed_no_signal", 2586408642,
-         Godot.Handle (Self), [Pressed_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Pressed_Argument'Address], System.Null_Address);
    end Set_Pressed_No_Signal;
 
    Is_Pressed_Bind : Runtime.Method_Cache;
@@ -67,8 +68,8 @@ package body Godot.BaseButton is
    function Is_Pressed (Self : Godot.BaseButton.BaseButton) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Pressed_Bind, "BaseButton", "is_pressed", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Is_Pressed_Bind, "BaseButton", "is_pressed", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Pressed;
 
@@ -77,8 +78,8 @@ package body Godot.BaseButton is
    function Is_Hovered (Self : Godot.BaseButton.BaseButton) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Hovered_Bind, "BaseButton", "is_hovered", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Is_Hovered_Bind, "BaseButton", "is_hovered", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Hovered;
 
@@ -87,8 +88,8 @@ package body Godot.BaseButton is
    procedure Set_Toggle_Mode (Self : Godot.BaseButton.BaseButton; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Toggle_Mode_Bind, "BaseButton", "set_toggle_mode", 2586408642, Godot.Handle (Self),
-         [Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Toggle_Mode_Bind, "BaseButton", "set_toggle_mode", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Toggle_Mode;
 
    Is_Toggle_Mode_Bind : Runtime.Method_Cache;
@@ -96,8 +97,8 @@ package body Godot.BaseButton is
    function Is_Toggle_Mode (Self : Godot.BaseButton.BaseButton) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Toggle_Mode_Bind, "BaseButton", "is_toggle_mode", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Toggle_Mode_Bind, "BaseButton", "is_toggle_mode", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Toggle_Mode;
 
@@ -107,7 +108,7 @@ package body Godot.BaseButton is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Shortcut_In_Tooltip_Bind, "BaseButton", "set_shortcut_in_tooltip", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Shortcut_In_Tooltip;
 
    Is_Shortcut_In_Tooltip_Enabled_Bind : Runtime.Method_Cache;
@@ -116,7 +117,7 @@ package body Godot.BaseButton is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Shortcut_In_Tooltip_Enabled_Bind, "BaseButton", "is_shortcut_in_tooltip_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Shortcut_In_Tooltip_Enabled;
 
@@ -125,8 +126,8 @@ package body Godot.BaseButton is
    procedure Set_Disabled (Self : Godot.BaseButton.BaseButton; Disabled : Boolean) is
       Disabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Disabled);
    begin
-      Runtime.Call (Set_Disabled_Bind, "BaseButton", "set_disabled", 2586408642, Godot.Handle (Self),
-         [Disabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Disabled_Bind, "BaseButton", "set_disabled", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Disabled_Argument'Address], System.Null_Address);
    end Set_Disabled;
 
    Is_Disabled_Bind : Runtime.Method_Cache;
@@ -134,7 +135,7 @@ package body Godot.BaseButton is
    function Is_Disabled (Self : Godot.BaseButton.BaseButton) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Disabled_Bind, "BaseButton", "is_disabled", 36873697, Godot.Handle (Self),
+      Runtime.Call (Is_Disabled_Bind, "BaseButton", "is_disabled", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Disabled;
@@ -144,8 +145,8 @@ package body Godot.BaseButton is
    procedure Set_Action_Mode (Self : Godot.BaseButton.BaseButton; Mode : Godot.BaseButton.ActionMode) is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.BaseButton.ActionMode'Enum_Rep (Mode);
    begin
-      Runtime.Call (Set_Action_Mode_Bind, "BaseButton", "set_action_mode", 1985162088, Godot.Handle (Self),
-         [Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Action_Mode_Bind, "BaseButton", "set_action_mode", 1985162088,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Action_Mode;
 
    Get_Action_Mode_Bind : Runtime.Method_Cache;
@@ -153,8 +154,8 @@ package body Godot.BaseButton is
    function Get_Action_Mode (Self : Godot.BaseButton.BaseButton) return Godot.BaseButton.ActionMode is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Action_Mode_Bind, "BaseButton", "get_action_mode", 2589712189, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Action_Mode_Bind, "BaseButton", "get_action_mode", 2589712189,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.BaseButton.ActionMode'Enum_Val (Result);
    end Get_Action_Mode;
 
@@ -163,8 +164,8 @@ package body Godot.BaseButton is
    procedure Set_Button_Mask (Self : Godot.BaseButton.BaseButton; Mask : Godot.Global_Scope.MouseButtonMask) is
       Mask_Argument : aliased constant Interfaces.Integer_64 := Runtime.To_Integer_64 (Interfaces.Unsigned_64 (Mask));
    begin
-      Runtime.Call (Set_Button_Mask_Bind, "BaseButton", "set_button_mask", 3950145251, Godot.Handle (Self),
-         [Mask_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Button_Mask_Bind, "BaseButton", "set_button_mask", 3950145251,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mask_Argument'Address], System.Null_Address);
    end Set_Button_Mask;
 
    Get_Button_Mask_Bind : Runtime.Method_Cache;
@@ -172,8 +173,8 @@ package body Godot.BaseButton is
    function Get_Button_Mask (Self : Godot.BaseButton.BaseButton) return Godot.Global_Scope.MouseButtonMask is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Button_Mask_Bind, "BaseButton", "get_button_mask", 2512161324, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Button_Mask_Bind, "BaseButton", "get_button_mask", 2512161324,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Global_Scope.MouseButtonMask (Runtime.To_Unsigned_64 (Result));
    end Get_Button_Mask;
 
@@ -182,8 +183,8 @@ package body Godot.BaseButton is
    function Get_Draw_Mode (Self : Godot.BaseButton.BaseButton) return Godot.BaseButton.DrawMode is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Draw_Mode_Bind, "BaseButton", "get_draw_mode", 2492721305, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Draw_Mode_Bind, "BaseButton", "get_draw_mode", 2492721305,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.BaseButton.DrawMode'Enum_Val (Result);
    end Get_Draw_Mode;
 
@@ -193,7 +194,7 @@ package body Godot.BaseButton is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Keep_Pressed_Outside_Bind, "BaseButton", "set_keep_pressed_outside", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Keep_Pressed_Outside;
 
    Is_Keep_Pressed_Outside_Bind : Runtime.Method_Cache;
@@ -202,7 +203,7 @@ package body Godot.BaseButton is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Keep_Pressed_Outside_Bind, "BaseButton", "is_keep_pressed_outside", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Keep_Pressed_Outside;
 
@@ -212,7 +213,7 @@ package body Godot.BaseButton is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Shortcut_Feedback_Bind, "BaseButton", "set_shortcut_feedback", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Shortcut_Feedback;
 
    Is_Shortcut_Feedback_Bind : Runtime.Method_Cache;
@@ -220,8 +221,8 @@ package body Godot.BaseButton is
    function Is_Shortcut_Feedback (Self : Godot.BaseButton.BaseButton) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Shortcut_Feedback_Bind, "BaseButton", "is_shortcut_feedback", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Shortcut_Feedback_Bind, "BaseButton", "is_shortcut_feedback", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Shortcut_Feedback;
 
@@ -230,8 +231,8 @@ package body Godot.BaseButton is
    procedure Set_Shortcut (Self : Godot.BaseButton.BaseButton; Shortcut_Value : Godot.Shortcut.Shortcut'Class) is
       Shortcut_Value_Argument : aliased constant System.Address := Godot.Handle (Shortcut_Value);
    begin
-      Runtime.Call (Set_Shortcut_Bind, "BaseButton", "set_shortcut", 857163497, Godot.Handle (Self),
-         [Shortcut_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Shortcut_Bind, "BaseButton", "set_shortcut", 857163497,
+         Runtime.Not_Null (Godot.Handle (Self)), [Shortcut_Value_Argument'Address], System.Null_Address);
    end Set_Shortcut;
 
    Get_Shortcut_Bind : Runtime.Method_Cache;
@@ -239,10 +240,9 @@ package body Godot.BaseButton is
    function Get_Shortcut (Self : Godot.BaseButton.BaseButton) return Godot.Shortcut.Shortcut'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Shortcut_Bind, "BaseButton", "get_shortcut", 3415666916, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Shortcut.Shortcut'Class (Runtime.Wrap (Result, Godot.Shortcut.Shortcut'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Shortcut_Bind, "BaseButton", "get_shortcut", 3415666916,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Shortcut.Shortcut'Class (Runtime.Wrap (Result, Godot.Shortcut.Shortcut'Tag, Owned => True));
    end Get_Shortcut;
 
    Set_Button_Group_Bind : Runtime.Method_Cache;
@@ -252,8 +252,8 @@ package body Godot.BaseButton is
       Button_Group : Godot.ButtonGroup.ButtonGroup'Class) is
       Button_Group_Argument : aliased constant System.Address := Godot.Handle (Button_Group);
    begin
-      Runtime.Call (Set_Button_Group_Bind, "BaseButton", "set_button_group", 1794463739, Godot.Handle (Self),
-         [Button_Group_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Button_Group_Bind, "BaseButton", "set_button_group", 1794463739,
+         Runtime.Not_Null (Godot.Handle (Self)), [Button_Group_Argument'Address], System.Null_Address);
    end Set_Button_Group;
 
    Get_Button_Group_Bind : Runtime.Method_Cache;
@@ -261,10 +261,10 @@ package body Godot.BaseButton is
    function Get_Button_Group (Self : Godot.BaseButton.BaseButton) return Godot.ButtonGroup.ButtonGroup'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Button_Group_Bind, "BaseButton", "get_button_group", 281644053, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Button_Group_Bind, "BaseButton", "get_button_group", 281644053,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.ButtonGroup.ButtonGroup'Class (Runtime.Wrap (Result, Godot.ButtonGroup.ButtonGroup'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end Get_Button_Group;
 
    package body Extension is
@@ -280,6 +280,15 @@ package body Godot.BaseButton is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -598,8 +607,167 @@ package body Godot.BaseButton is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -608,7 +776,7 @@ package body Godot.BaseButton is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("BaseButton", Godot.BaseButton.BaseButton'Tag, Make'Access);
+      Runtime.Register_Class ("BaseButton", Godot.BaseButton.BaseButton'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

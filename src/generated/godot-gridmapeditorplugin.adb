@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Camera3D;
 with Godot.ConfigFile;
 with Godot.Control;
@@ -34,8 +35,7 @@ package body Godot.GridMapEditorPlugin is
 
    function Create return GridMapEditorPlugin'Class is
    begin
-      return GridMapEditorPlugin'Class (Runtime.Construct_Object ("GridMapEditorPlugin", GridMapEditorPlugin'Tag,
-        Counted => False));
+      return GridMapEditorPlugin'Class (Runtime.Construct_Object ("GridMapEditorPlugin", GridMapEditorPlugin'Tag));
    end Create;
 
    Get_Current_Grid_Map_Bind : Runtime.Method_Cache;
@@ -45,9 +45,8 @@ package body Godot.GridMapEditorPlugin is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Current_Grid_Map_Bind, "GridMapEditorPlugin", "get_current_grid_map", 1184264483,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.GridMap.GridMap'Class (Runtime.Wrap (Result, Godot.GridMap.GridMap'Tag, Counted => False,
-         Owned => True));
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.GridMap.GridMap'Class (Runtime.Wrap (Result, Godot.GridMap.GridMap'Tag, Owned => False));
    end Get_Current_Grid_Map;
 
    Set_Selection_Bind : Runtime.Method_Cache;
@@ -59,16 +58,17 @@ package body Godot.GridMapEditorPlugin is
       Begin_Value_Argument : aliased constant Godot.Vector3i := Begin_Value;
       End_Value_Argument : aliased constant Godot.Vector3i := End_Value;
    begin
-      Runtime.Call (Set_Selection_Bind, "GridMapEditorPlugin", "set_selection", 3659408297, Godot.Handle (Self),
-         [Begin_Value_Argument'Address, End_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Selection_Bind, "GridMapEditorPlugin", "set_selection", 3659408297,
+         Runtime.Not_Null (Godot.Handle (Self)), [Begin_Value_Argument'Address, End_Value_Argument'Address],
+         System.Null_Address);
    end Set_Selection;
 
    Clear_Selection_Bind : Runtime.Method_Cache;
 
    procedure Clear_Selection (Self : Godot.GridMapEditorPlugin.GridMapEditorPlugin) is
    begin
-      Runtime.Call (Clear_Selection_Bind, "GridMapEditorPlugin", "clear_selection", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Clear_Selection_Bind, "GridMapEditorPlugin", "clear_selection", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear_Selection;
 
    Get_Selection_Bind : Runtime.Method_Cache;
@@ -76,8 +76,8 @@ package body Godot.GridMapEditorPlugin is
    function Get_Selection (Self : Godot.GridMapEditorPlugin.GridMapEditorPlugin) return Godot.AABB is
       Result : aliased Godot.AABB;
    begin
-      Runtime.Call (Get_Selection_Bind, "GridMapEditorPlugin", "get_selection", 1068685055, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Selection_Bind, "GridMapEditorPlugin", "get_selection", 1068685055,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Selection;
 
@@ -86,8 +86,8 @@ package body Godot.GridMapEditorPlugin is
    function Has_Selection (Self : Godot.GridMapEditorPlugin.GridMapEditorPlugin) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Selection_Bind, "GridMapEditorPlugin", "has_selection", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Has_Selection_Bind, "GridMapEditorPlugin", "has_selection", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Has_Selection;
 
@@ -97,7 +97,7 @@ package body Godot.GridMapEditorPlugin is
       Result : aliased Godot.GArray;
    begin
       Runtime.Call (Get_Selected_Cells_Bind, "GridMapEditorPlugin", "get_selected_cells", 3995934104,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Selected_Cells;
 
@@ -107,7 +107,7 @@ package body Godot.GridMapEditorPlugin is
       Item_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Item);
    begin
       Runtime.Call (Set_Selected_Palette_Item_Bind, "GridMapEditorPlugin", "set_selected_palette_item", 998575451,
-         Godot.Handle (Self), [Item_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Item_Argument'Address], System.Null_Address);
    end Set_Selected_Palette_Item;
 
    Get_Selected_Palette_Item_Bind : Runtime.Method_Cache;
@@ -116,7 +116,7 @@ package body Godot.GridMapEditorPlugin is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Selected_Palette_Item_Bind, "GridMapEditorPlugin", "get_selected_palette_item", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Selected_Palette_Item;
 
@@ -133,6 +133,15 @@ package body Godot.GridMapEditorPlugin is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -525,8 +534,167 @@ package body Godot.GridMapEditorPlugin is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -535,7 +703,8 @@ package body Godot.GridMapEditorPlugin is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("GridMapEditorPlugin", Godot.GridMapEditorPlugin.GridMapEditorPlugin'Tag, Make'Access);
+      Runtime.Register_Class ("GridMapEditorPlugin", Godot.GridMapEditorPlugin.GridMapEditorPlugin'Tag, Make'Access,
+        Counted => False);
    end Register;
 
 begin

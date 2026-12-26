@@ -1,8 +1,7 @@
 --  What the generated packages call to reach the engine: cached lookups of methods, constructors and operators, and
 --  the wrapping of engine objects in Ada tagged types. Not for users.
 --
---  shortcut: the caches and the class registry are not protected; call Godot from the main thread, or add a lock when
---  a game needs worker threads that call into Godot.Wrap.
+--  Safe to call from any thread Godot calls the extension on.
 with Ada.Exceptions;
 with Ada.Tags;
 with Interfaces;
@@ -167,6 +166,9 @@ private package Godot.Runtime is
 
    procedure Destroy_Object (Object : System.Address);
 
+   --  Object, or Godot_Error if it is null: the engine crashes on a method call with no object.
+   function Not_Null (Object : System.Address) return System.Address;
+
    --  Send NOTIFICATION_POSTINITIALIZE, which Godot expects right after construction.
    procedure Post_Initialize (Object : System.Address);
    procedure Reference (Object : System.Address);
@@ -175,55 +177,55 @@ private package Godot.Runtime is
    --  Make an Ada wrapper for an engine object. Counted: the wrapper holds a reference (the class is RefCounted).
    type Factory is access function (Handle : System.Address; Counted : Boolean) return Wrapper'Class;
 
-   --  Called by each generated class package as it elaborates.
-   procedure Register_Class (Name : Standard.String; Tag : Ada.Tags.Tag; Make : not null Factory);
+   --  Called by each generated class package as it elaborates. Counted: the class descends from RefCounted.
+   procedure Register_Class (Name : Standard.String; Tag : Ada.Tags.Tag; Make : not null Factory; Counted : Boolean);
 
    --  A new engine object of class Name, wrapped in the Ada type with tag Declared.
-   function Construct_Object (Name : Standard.String; Declared : Ada.Tags.Tag; Counted : Boolean) return Wrapper'Class;
+   function Construct_Object (Name : Standard.String; Declared : Ada.Tags.Tag) return Wrapper'Class;
 
    --  Wrap Object in the Ada type of its engine class, or of its nearest ancestor that has an Ada package in the
-   --  program; Declared is the tag to use when none has. Owned: Godot gave the caller one reference already.
-   function Wrap
-     (Object   : System.Address;
-      Declared : Ada.Tags.Tag;
-      Counted  : Boolean;
-      Owned    : Boolean) return Wrapper'Class;
+   --  program; Declared is the tag to use when none has. The wrapper counts a reference when the object's class,
+   --  not the declared one, is RefCounted. Owned: Godot gave the caller that reference already.
+   function Wrap (Object : System.Address; Declared : Ada.Tags.Tag; Owned : Boolean) return Wrapper'Class;
 
 private
 
+   --  The caches fill on first use, from whichever thread gets there. Their fields are atomic: two threads racing
+   --  both fetch the same pointer from the engine and store it, and no thread sees half a pointer.
+
    type Method_Cache is limited record
-      Bind : Thin.GDExtensionMethodBindPtr := Thin.GDExtensionMethodBindPtr (System.Null_Address);
+      Bind : Thin.GDExtensionMethodBindPtr := Thin.GDExtensionMethodBindPtr (System.Null_Address) with Atomic;
    end record;
 
    type Singleton_Cache is limited record
-      Object : System.Address := System.Null_Address;
+      Object : System.Address := System.Null_Address with Atomic;
    end record;
 
    type Builtin_Method_Cache is limited record
-      Method : Thin.GDExtensionPtrBuiltInMethod;
+      Method : Thin.GDExtensionPtrBuiltInMethod with Atomic;
    end record;
 
    type Utility_Cache is limited record
-      Method : Thin.GDExtensionPtrUtilityFunction;
+      Method : Thin.GDExtensionPtrUtilityFunction with Atomic;
    end record;
 
    type Operator_Cache is limited record
-      Evaluator : Thin.GDExtensionPtrOperatorEvaluator;
+      Evaluator : Thin.GDExtensionPtrOperatorEvaluator with Atomic;
    end record;
 
    type Constructor_Cache is limited record
-      Constructor : Thin.GDExtensionPtrConstructor;
+      Constructor : Thin.GDExtensionPtrConstructor with Atomic;
    end record;
 
    type Lifetime (Of_Type : Variant_Type; Copy_Index : Interfaces.Integer_32; Words : Positive) is limited record
       Default_Constructor : Constructor_Cache;
       Copy_Constructor    : Constructor_Cache;
-      Destructor          : Thin.GDExtensionPtrDestructor;
+      Destructor          : Thin.GDExtensionPtrDestructor with Atomic;
    end record;
 
    type Variant_Conversion_Cache is limited record
-      To_Variant   : Thin.GDExtensionVariantFromTypeConstructorFunc;
-      From_Variant : Thin.GDExtensionTypeFromVariantConstructorFunc;
+      To_Variant   : Thin.GDExtensionVariantFromTypeConstructorFunc with Atomic;
+      From_Variant : Thin.GDExtensionTypeFromVariantConstructorFunc with Atomic;
    end record;
 
 end Godot.Runtime;

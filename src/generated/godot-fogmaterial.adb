@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with Godot.Shader;
 with Godot.Texture3D;
@@ -30,7 +31,7 @@ package body Godot.FogMaterial is
 
    function Create return FogMaterial'Class is
    begin
-      return FogMaterial'Class (Runtime.Construct_Object ("FogMaterial", FogMaterial'Tag, Counted => True));
+      return FogMaterial'Class (Runtime.Construct_Object ("FogMaterial", FogMaterial'Tag));
    end Create;
 
    Set_Density_Bind : Runtime.Method_Cache;
@@ -38,7 +39,7 @@ package body Godot.FogMaterial is
    procedure Set_Density (Self : Godot.FogMaterial.FogMaterial; Density : Float) is
       Density_Argument : aliased constant Long_Float := Long_Float (Density);
    begin
-      Runtime.Call (Set_Density_Bind, "FogMaterial", "set_density", 373806689, Godot.Handle (Self),
+      Runtime.Call (Set_Density_Bind, "FogMaterial", "set_density", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
          [Density_Argument'Address], System.Null_Address);
    end Set_Density;
 
@@ -47,8 +48,8 @@ package body Godot.FogMaterial is
    function Get_Density (Self : Godot.FogMaterial.FogMaterial) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Density_Bind, "FogMaterial", "get_density", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Density_Bind, "FogMaterial", "get_density", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Density;
 
@@ -57,7 +58,7 @@ package body Godot.FogMaterial is
    procedure Set_Albedo (Self : Godot.FogMaterial.FogMaterial; Albedo : Godot.Color) is
       Albedo_Argument : aliased constant Godot.Color := Albedo;
    begin
-      Runtime.Call (Set_Albedo_Bind, "FogMaterial", "set_albedo", 2920490490, Godot.Handle (Self),
+      Runtime.Call (Set_Albedo_Bind, "FogMaterial", "set_albedo", 2920490490, Runtime.Not_Null (Godot.Handle (Self)),
          [Albedo_Argument'Address], System.Null_Address);
    end Set_Albedo;
 
@@ -66,7 +67,7 @@ package body Godot.FogMaterial is
    function Get_Albedo (Self : Godot.FogMaterial.FogMaterial) return Godot.Color is
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Albedo_Bind, "FogMaterial", "get_albedo", 3444240500, Godot.Handle (Self),
+      Runtime.Call (Get_Albedo_Bind, "FogMaterial", "get_albedo", 3444240500, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Albedo;
@@ -76,8 +77,8 @@ package body Godot.FogMaterial is
    procedure Set_Emission (Self : Godot.FogMaterial.FogMaterial; Emission : Godot.Color) is
       Emission_Argument : aliased constant Godot.Color := Emission;
    begin
-      Runtime.Call (Set_Emission_Bind, "FogMaterial", "set_emission", 2920490490, Godot.Handle (Self),
-         [Emission_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Emission_Bind, "FogMaterial", "set_emission", 2920490490,
+         Runtime.Not_Null (Godot.Handle (Self)), [Emission_Argument'Address], System.Null_Address);
    end Set_Emission;
 
    Get_Emission_Bind : Runtime.Method_Cache;
@@ -85,8 +86,8 @@ package body Godot.FogMaterial is
    function Get_Emission (Self : Godot.FogMaterial.FogMaterial) return Godot.Color is
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Emission_Bind, "FogMaterial", "get_emission", 3444240500, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Emission_Bind, "FogMaterial", "get_emission", 3444240500,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Emission;
 
@@ -95,8 +96,8 @@ package body Godot.FogMaterial is
    procedure Set_Height_Falloff (Self : Godot.FogMaterial.FogMaterial; Height_Falloff : Float) is
       Height_Falloff_Argument : aliased constant Long_Float := Long_Float (Height_Falloff);
    begin
-      Runtime.Call (Set_Height_Falloff_Bind, "FogMaterial", "set_height_falloff", 373806689, Godot.Handle (Self),
-         [Height_Falloff_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Height_Falloff_Bind, "FogMaterial", "set_height_falloff", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Height_Falloff_Argument'Address], System.Null_Address);
    end Set_Height_Falloff;
 
    Get_Height_Falloff_Bind : Runtime.Method_Cache;
@@ -104,8 +105,8 @@ package body Godot.FogMaterial is
    function Get_Height_Falloff (Self : Godot.FogMaterial.FogMaterial) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Height_Falloff_Bind, "FogMaterial", "get_height_falloff", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Height_Falloff_Bind, "FogMaterial", "get_height_falloff", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Height_Falloff;
 
@@ -114,8 +115,8 @@ package body Godot.FogMaterial is
    procedure Set_Edge_Fade (Self : Godot.FogMaterial.FogMaterial; Edge_Fade : Float) is
       Edge_Fade_Argument : aliased constant Long_Float := Long_Float (Edge_Fade);
    begin
-      Runtime.Call (Set_Edge_Fade_Bind, "FogMaterial", "set_edge_fade", 373806689, Godot.Handle (Self),
-         [Edge_Fade_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Edge_Fade_Bind, "FogMaterial", "set_edge_fade", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Edge_Fade_Argument'Address], System.Null_Address);
    end Set_Edge_Fade;
 
    Get_Edge_Fade_Bind : Runtime.Method_Cache;
@@ -123,8 +124,8 @@ package body Godot.FogMaterial is
    function Get_Edge_Fade (Self : Godot.FogMaterial.FogMaterial) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Edge_Fade_Bind, "FogMaterial", "get_edge_fade", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Edge_Fade_Bind, "FogMaterial", "get_edge_fade", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Edge_Fade;
 
@@ -135,8 +136,8 @@ package body Godot.FogMaterial is
       Density_Texture : Godot.Texture3D.Texture3D'Class) is
       Density_Texture_Argument : aliased constant System.Address := Godot.Handle (Density_Texture);
    begin
-      Runtime.Call (Set_Density_Texture_Bind, "FogMaterial", "set_density_texture", 1188404210, Godot.Handle (Self),
-         [Density_Texture_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Density_Texture_Bind, "FogMaterial", "set_density_texture", 1188404210,
+         Runtime.Not_Null (Godot.Handle (Self)), [Density_Texture_Argument'Address], System.Null_Address);
    end Set_Density_Texture;
 
    Get_Density_Texture_Bind : Runtime.Method_Cache;
@@ -144,10 +145,9 @@ package body Godot.FogMaterial is
    function Get_Density_Texture (Self : Godot.FogMaterial.FogMaterial) return Godot.Texture3D.Texture3D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Density_Texture_Bind, "FogMaterial", "get_density_texture", 373985333, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Texture3D.Texture3D'Class (Runtime.Wrap (Result, Godot.Texture3D.Texture3D'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Density_Texture_Bind, "FogMaterial", "get_density_texture", 373985333,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Texture3D.Texture3D'Class (Runtime.Wrap (Result, Godot.Texture3D.Texture3D'Tag, Owned => True));
    end Get_Density_Texture;
 
    package body Extension is
@@ -163,6 +163,15 @@ package body Godot.FogMaterial is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -256,8 +265,167 @@ package body Godot.FogMaterial is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -266,7 +434,7 @@ package body Godot.FogMaterial is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("FogMaterial", Godot.FogMaterial.FogMaterial'Tag, Make'Access);
+      Runtime.Register_Class ("FogMaterial", Godot.FogMaterial.FogMaterial'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

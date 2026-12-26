@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.KinematicCollision2D;
 with Godot.Runtime;
@@ -31,8 +32,7 @@ package body Godot.CharacterBody2D is
 
    function Create return CharacterBody2D'Class is
    begin
-      return CharacterBody2D'Class (Runtime.Construct_Object ("CharacterBody2D", CharacterBody2D'Tag,
-        Counted => False));
+      return CharacterBody2D'Class (Runtime.Construct_Object ("CharacterBody2D", CharacterBody2D'Tag));
    end Create;
 
    Move_And_Slide_Bind : Runtime.Method_Cache;
@@ -40,8 +40,8 @@ package body Godot.CharacterBody2D is
    function Move_And_Slide (Self : Godot.CharacterBody2D.CharacterBody2D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Move_And_Slide_Bind, "CharacterBody2D", "move_and_slide", 2240911060, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Move_And_Slide_Bind, "CharacterBody2D", "move_and_slide", 2240911060,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Move_And_Slide;
 
@@ -49,8 +49,8 @@ package body Godot.CharacterBody2D is
 
    procedure Apply_Floor_Snap (Self : Godot.CharacterBody2D.CharacterBody2D) is
    begin
-      Runtime.Call (Apply_Floor_Snap_Bind, "CharacterBody2D", "apply_floor_snap", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Apply_Floor_Snap_Bind, "CharacterBody2D", "apply_floor_snap", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Apply_Floor_Snap;
 
    Set_Velocity_Bind : Runtime.Method_Cache;
@@ -58,8 +58,8 @@ package body Godot.CharacterBody2D is
    procedure Set_Velocity (Self : Godot.CharacterBody2D.CharacterBody2D; Velocity : Godot.Vector2) is
       Velocity_Argument : aliased constant Godot.Vector2 := Velocity;
    begin
-      Runtime.Call (Set_Velocity_Bind, "CharacterBody2D", "set_velocity", 743155724, Godot.Handle (Self),
-         [Velocity_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Velocity_Bind, "CharacterBody2D", "set_velocity", 743155724,
+         Runtime.Not_Null (Godot.Handle (Self)), [Velocity_Argument'Address], System.Null_Address);
    end Set_Velocity;
 
    Get_Velocity_Bind : Runtime.Method_Cache;
@@ -67,8 +67,8 @@ package body Godot.CharacterBody2D is
    function Get_Velocity (Self : Godot.CharacterBody2D.CharacterBody2D) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Velocity_Bind, "CharacterBody2D", "get_velocity", 3341600327, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Velocity_Bind, "CharacterBody2D", "get_velocity", 3341600327,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Velocity;
 
@@ -77,8 +77,8 @@ package body Godot.CharacterBody2D is
    procedure Set_Safe_Margin (Self : Godot.CharacterBody2D.CharacterBody2D; Margin : Float) is
       Margin_Argument : aliased constant Long_Float := Long_Float (Margin);
    begin
-      Runtime.Call (Set_Safe_Margin_Bind, "CharacterBody2D", "set_safe_margin", 373806689, Godot.Handle (Self),
-         [Margin_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Safe_Margin_Bind, "CharacterBody2D", "set_safe_margin", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Margin_Argument'Address], System.Null_Address);
    end Set_Safe_Margin;
 
    Get_Safe_Margin_Bind : Runtime.Method_Cache;
@@ -86,8 +86,8 @@ package body Godot.CharacterBody2D is
    function Get_Safe_Margin (Self : Godot.CharacterBody2D.CharacterBody2D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Safe_Margin_Bind, "CharacterBody2D", "get_safe_margin", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Safe_Margin_Bind, "CharacterBody2D", "get_safe_margin", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Safe_Margin;
 
@@ -97,7 +97,7 @@ package body Godot.CharacterBody2D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Floor_Stop_On_Slope_Enabled_Bind, "CharacterBody2D", "is_floor_stop_on_slope_enabled",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Floor_Stop_On_Slope_Enabled;
 
@@ -107,7 +107,7 @@ package body Godot.CharacterBody2D is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Floor_Stop_On_Slope_Enabled_Bind, "CharacterBody2D", "set_floor_stop_on_slope_enabled",
-         2586408642, Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Floor_Stop_On_Slope_Enabled;
 
    Set_Floor_Constant_Speed_Enabled_Bind : Runtime.Method_Cache;
@@ -116,7 +116,7 @@ package body Godot.CharacterBody2D is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Floor_Constant_Speed_Enabled_Bind, "CharacterBody2D", "set_floor_constant_speed_enabled",
-         2586408642, Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Floor_Constant_Speed_Enabled;
 
    Is_Floor_Constant_Speed_Enabled_Bind : Runtime.Method_Cache;
@@ -125,7 +125,7 @@ package body Godot.CharacterBody2D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Floor_Constant_Speed_Enabled_Bind, "CharacterBody2D", "is_floor_constant_speed_enabled",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Floor_Constant_Speed_Enabled;
 
@@ -135,7 +135,7 @@ package body Godot.CharacterBody2D is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Floor_Block_On_Wall_Enabled_Bind, "CharacterBody2D", "set_floor_block_on_wall_enabled",
-         2586408642, Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Floor_Block_On_Wall_Enabled;
 
    Is_Floor_Block_On_Wall_Enabled_Bind : Runtime.Method_Cache;
@@ -144,7 +144,7 @@ package body Godot.CharacterBody2D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Floor_Block_On_Wall_Enabled_Bind, "CharacterBody2D", "is_floor_block_on_wall_enabled",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Floor_Block_On_Wall_Enabled;
 
@@ -154,7 +154,7 @@ package body Godot.CharacterBody2D is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Slide_On_Ceiling_Enabled_Bind, "CharacterBody2D", "set_slide_on_ceiling_enabled", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Slide_On_Ceiling_Enabled;
 
    Is_Slide_On_Ceiling_Enabled_Bind : Runtime.Method_Cache;
@@ -163,7 +163,7 @@ package body Godot.CharacterBody2D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Slide_On_Ceiling_Enabled_Bind, "CharacterBody2D", "is_slide_on_ceiling_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Slide_On_Ceiling_Enabled;
 
@@ -175,7 +175,7 @@ package body Godot.CharacterBody2D is
       Exclude_Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Exclude_Layer);
    begin
       Runtime.Call (Set_Platform_Floor_Layers_Bind, "CharacterBody2D", "set_platform_floor_layers", 1286410249,
-         Godot.Handle (Self), [Exclude_Layer_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Exclude_Layer_Argument'Address], System.Null_Address);
    end Set_Platform_Floor_Layers;
 
    Get_Platform_Floor_Layers_Bind : Runtime.Method_Cache;
@@ -184,7 +184,7 @@ package body Godot.CharacterBody2D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Platform_Floor_Layers_Bind, "CharacterBody2D", "get_platform_floor_layers", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Platform_Floor_Layers;
 
@@ -196,7 +196,7 @@ package body Godot.CharacterBody2D is
       Exclude_Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Exclude_Layer);
    begin
       Runtime.Call (Set_Platform_Wall_Layers_Bind, "CharacterBody2D", "set_platform_wall_layers", 1286410249,
-         Godot.Handle (Self), [Exclude_Layer_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Exclude_Layer_Argument'Address], System.Null_Address);
    end Set_Platform_Wall_Layers;
 
    Get_Platform_Wall_Layers_Bind : Runtime.Method_Cache;
@@ -205,7 +205,7 @@ package body Godot.CharacterBody2D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Platform_Wall_Layers_Bind, "CharacterBody2D", "get_platform_wall_layers", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Platform_Wall_Layers;
 
@@ -214,8 +214,8 @@ package body Godot.CharacterBody2D is
    function Get_Max_Slides (Self : Godot.CharacterBody2D.CharacterBody2D) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Max_Slides_Bind, "CharacterBody2D", "get_max_slides", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Max_Slides_Bind, "CharacterBody2D", "get_max_slides", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Max_Slides;
 
@@ -224,8 +224,8 @@ package body Godot.CharacterBody2D is
    procedure Set_Max_Slides (Self : Godot.CharacterBody2D.CharacterBody2D; Max_Slides : Integer) is
       Max_Slides_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Max_Slides);
    begin
-      Runtime.Call (Set_Max_Slides_Bind, "CharacterBody2D", "set_max_slides", 1286410249, Godot.Handle (Self),
-         [Max_Slides_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Max_Slides_Bind, "CharacterBody2D", "set_max_slides", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Max_Slides_Argument'Address], System.Null_Address);
    end Set_Max_Slides;
 
    Get_Floor_Max_Angle_Bind : Runtime.Method_Cache;
@@ -234,7 +234,7 @@ package body Godot.CharacterBody2D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Floor_Max_Angle_Bind, "CharacterBody2D", "get_floor_max_angle", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Floor_Max_Angle;
 
@@ -244,7 +244,7 @@ package body Godot.CharacterBody2D is
       Radians_Argument : aliased constant Long_Float := Long_Float (Radians);
    begin
       Runtime.Call (Set_Floor_Max_Angle_Bind, "CharacterBody2D", "set_floor_max_angle", 373806689,
-         Godot.Handle (Self), [Radians_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Radians_Argument'Address], System.Null_Address);
    end Set_Floor_Max_Angle;
 
    Get_Floor_Snap_Length_Bind : Runtime.Method_Cache;
@@ -253,7 +253,7 @@ package body Godot.CharacterBody2D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Floor_Snap_Length_Bind, "CharacterBody2D", "get_floor_snap_length", 191475506,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Floor_Snap_Length;
 
@@ -263,7 +263,7 @@ package body Godot.CharacterBody2D is
       Floor_Snap_Length_Argument : aliased constant Long_Float := Long_Float (Floor_Snap_Length);
    begin
       Runtime.Call (Set_Floor_Snap_Length_Bind, "CharacterBody2D", "set_floor_snap_length", 373806689,
-         Godot.Handle (Self), [Floor_Snap_Length_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Floor_Snap_Length_Argument'Address], System.Null_Address);
    end Set_Floor_Snap_Length;
 
    Get_Wall_Min_Slide_Angle_Bind : Runtime.Method_Cache;
@@ -272,7 +272,7 @@ package body Godot.CharacterBody2D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Wall_Min_Slide_Angle_Bind, "CharacterBody2D", "get_wall_min_slide_angle", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Wall_Min_Slide_Angle;
 
@@ -282,7 +282,7 @@ package body Godot.CharacterBody2D is
       Radians_Argument : aliased constant Long_Float := Long_Float (Radians);
    begin
       Runtime.Call (Set_Wall_Min_Slide_Angle_Bind, "CharacterBody2D", "set_wall_min_slide_angle", 373806689,
-         Godot.Handle (Self), [Radians_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Radians_Argument'Address], System.Null_Address);
    end Set_Wall_Min_Slide_Angle;
 
    Get_Up_Direction_Bind : Runtime.Method_Cache;
@@ -290,8 +290,8 @@ package body Godot.CharacterBody2D is
    function Get_Up_Direction (Self : Godot.CharacterBody2D.CharacterBody2D) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Up_Direction_Bind, "CharacterBody2D", "get_up_direction", 3341600327, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Up_Direction_Bind, "CharacterBody2D", "get_up_direction", 3341600327,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Up_Direction;
 
@@ -300,8 +300,8 @@ package body Godot.CharacterBody2D is
    procedure Set_Up_Direction (Self : Godot.CharacterBody2D.CharacterBody2D; Up_Direction : Godot.Vector2) is
       Up_Direction_Argument : aliased constant Godot.Vector2 := Up_Direction;
    begin
-      Runtime.Call (Set_Up_Direction_Bind, "CharacterBody2D", "set_up_direction", 743155724, Godot.Handle (Self),
-         [Up_Direction_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Up_Direction_Bind, "CharacterBody2D", "set_up_direction", 743155724,
+         Runtime.Not_Null (Godot.Handle (Self)), [Up_Direction_Argument'Address], System.Null_Address);
    end Set_Up_Direction;
 
    Set_Motion_Mode_Bind : Runtime.Method_Cache;
@@ -309,8 +309,8 @@ package body Godot.CharacterBody2D is
    procedure Set_Motion_Mode (Self : Godot.CharacterBody2D.CharacterBody2D; Mode : Godot.CharacterBody2D.MotionMode) is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.CharacterBody2D.MotionMode'Enum_Rep (Mode);
    begin
-      Runtime.Call (Set_Motion_Mode_Bind, "CharacterBody2D", "set_motion_mode", 1224392233, Godot.Handle (Self),
-         [Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Motion_Mode_Bind, "CharacterBody2D", "set_motion_mode", 1224392233,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Motion_Mode;
 
    Get_Motion_Mode_Bind : Runtime.Method_Cache;
@@ -318,8 +318,8 @@ package body Godot.CharacterBody2D is
    function Get_Motion_Mode (Self : Godot.CharacterBody2D.CharacterBody2D) return Godot.CharacterBody2D.MotionMode is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Motion_Mode_Bind, "CharacterBody2D", "get_motion_mode", 1160151236, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Motion_Mode_Bind, "CharacterBody2D", "get_motion_mode", 1160151236,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.CharacterBody2D.MotionMode'Enum_Val (Result);
    end Get_Motion_Mode;
 
@@ -332,7 +332,7 @@ package body Godot.CharacterBody2D is
         Godot.CharacterBody2D.PlatformOnLeave'Enum_Rep (On_Leave_Apply_Velocity);
    begin
       Runtime.Call (Set_Platform_On_Leave_Bind, "CharacterBody2D", "set_platform_on_leave", 2423324375,
-         Godot.Handle (Self), [On_Leave_Apply_Velocity_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [On_Leave_Apply_Velocity_Argument'Address], System.Null_Address);
    end Set_Platform_On_Leave;
 
    Get_Platform_On_Leave_Bind : Runtime.Method_Cache;
@@ -342,7 +342,7 @@ package body Godot.CharacterBody2D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Platform_On_Leave_Bind, "CharacterBody2D", "get_platform_on_leave", 4054324341,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.CharacterBody2D.PlatformOnLeave'Enum_Val (Result);
    end Get_Platform_On_Leave;
 
@@ -351,8 +351,8 @@ package body Godot.CharacterBody2D is
    function Is_On_Floor (Self : Godot.CharacterBody2D.CharacterBody2D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_On_Floor_Bind, "CharacterBody2D", "is_on_floor", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_On_Floor_Bind, "CharacterBody2D", "is_on_floor", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_On_Floor;
 
@@ -361,8 +361,8 @@ package body Godot.CharacterBody2D is
    function Is_On_Floor_Only (Self : Godot.CharacterBody2D.CharacterBody2D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_On_Floor_Only_Bind, "CharacterBody2D", "is_on_floor_only", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_On_Floor_Only_Bind, "CharacterBody2D", "is_on_floor_only", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_On_Floor_Only;
 
@@ -371,8 +371,8 @@ package body Godot.CharacterBody2D is
    function Is_On_Ceiling (Self : Godot.CharacterBody2D.CharacterBody2D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_On_Ceiling_Bind, "CharacterBody2D", "is_on_ceiling", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_On_Ceiling_Bind, "CharacterBody2D", "is_on_ceiling", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_On_Ceiling;
 
@@ -381,8 +381,8 @@ package body Godot.CharacterBody2D is
    function Is_On_Ceiling_Only (Self : Godot.CharacterBody2D.CharacterBody2D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_On_Ceiling_Only_Bind, "CharacterBody2D", "is_on_ceiling_only", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_On_Ceiling_Only_Bind, "CharacterBody2D", "is_on_ceiling_only", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_On_Ceiling_Only;
 
@@ -391,8 +391,8 @@ package body Godot.CharacterBody2D is
    function Is_On_Wall (Self : Godot.CharacterBody2D.CharacterBody2D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_On_Wall_Bind, "CharacterBody2D", "is_on_wall", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_On_Wall_Bind, "CharacterBody2D", "is_on_wall", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_On_Wall;
 
@@ -401,8 +401,8 @@ package body Godot.CharacterBody2D is
    function Is_On_Wall_Only (Self : Godot.CharacterBody2D.CharacterBody2D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_On_Wall_Only_Bind, "CharacterBody2D", "is_on_wall_only", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_On_Wall_Only_Bind, "CharacterBody2D", "is_on_wall_only", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_On_Wall_Only;
 
@@ -411,8 +411,8 @@ package body Godot.CharacterBody2D is
    function Get_Floor_Normal (Self : Godot.CharacterBody2D.CharacterBody2D) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Floor_Normal_Bind, "CharacterBody2D", "get_floor_normal", 3341600327, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Floor_Normal_Bind, "CharacterBody2D", "get_floor_normal", 3341600327,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Floor_Normal;
 
@@ -421,8 +421,8 @@ package body Godot.CharacterBody2D is
    function Get_Wall_Normal (Self : Godot.CharacterBody2D.CharacterBody2D) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Wall_Normal_Bind, "CharacterBody2D", "get_wall_normal", 3341600327, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Wall_Normal_Bind, "CharacterBody2D", "get_wall_normal", 3341600327,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Wall_Normal;
 
@@ -431,8 +431,8 @@ package body Godot.CharacterBody2D is
    function Get_Last_Motion (Self : Godot.CharacterBody2D.CharacterBody2D) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Last_Motion_Bind, "CharacterBody2D", "get_last_motion", 3341600327, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Last_Motion_Bind, "CharacterBody2D", "get_last_motion", 3341600327,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Last_Motion;
 
@@ -441,8 +441,8 @@ package body Godot.CharacterBody2D is
    function Get_Position_Delta (Self : Godot.CharacterBody2D.CharacterBody2D) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Position_Delta_Bind, "CharacterBody2D", "get_position_delta", 3341600327, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Position_Delta_Bind, "CharacterBody2D", "get_position_delta", 3341600327,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Position_Delta;
 
@@ -451,8 +451,8 @@ package body Godot.CharacterBody2D is
    function Get_Real_Velocity (Self : Godot.CharacterBody2D.CharacterBody2D) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Real_Velocity_Bind, "CharacterBody2D", "get_real_velocity", 3341600327, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Real_Velocity_Bind, "CharacterBody2D", "get_real_velocity", 3341600327,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Real_Velocity;
 
@@ -464,8 +464,8 @@ package body Godot.CharacterBody2D is
       Up_Direction_Argument : aliased constant Godot.Vector2 := Up_Direction;
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Floor_Angle_Bind, "CharacterBody2D", "get_floor_angle", 2841063350, Godot.Handle (Self),
-         [Up_Direction_Argument'Address], Result'Address);
+      Runtime.Call (Get_Floor_Angle_Bind, "CharacterBody2D", "get_floor_angle", 2841063350,
+         Runtime.Not_Null (Godot.Handle (Self)), [Up_Direction_Argument'Address], Result'Address);
       return Float (Result);
    end Get_Floor_Angle;
 
@@ -475,7 +475,7 @@ package body Godot.CharacterBody2D is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Platform_Velocity_Bind, "CharacterBody2D", "get_platform_velocity", 3341600327,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Platform_Velocity;
 
@@ -485,7 +485,7 @@ package body Godot.CharacterBody2D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Slide_Collision_Count_Bind, "CharacterBody2D", "get_slide_collision_count", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Slide_Collision_Count;
 
@@ -498,9 +498,9 @@ package body Godot.CharacterBody2D is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Slide_Collision_Bind, "CharacterBody2D", "get_slide_collision", 860659811,
-         Godot.Handle (Self), [Slide_Idx_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Slide_Idx_Argument'Address], Result'Address);
       return Godot.KinematicCollision2D.KinematicCollision2D'Class (Runtime.Wrap (Result,
-         Godot.KinematicCollision2D.KinematicCollision2D'Tag, Counted => True, Owned => True));
+         Godot.KinematicCollision2D.KinematicCollision2D'Tag, Owned => True));
    end Get_Slide_Collision;
 
    Get_Last_Slide_Collision_Bind : Runtime.Method_Cache;
@@ -510,9 +510,9 @@ package body Godot.CharacterBody2D is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Last_Slide_Collision_Bind, "CharacterBody2D", "get_last_slide_collision", 2161834755,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.KinematicCollision2D.KinematicCollision2D'Class (Runtime.Wrap (Result,
-         Godot.KinematicCollision2D.KinematicCollision2D'Tag, Counted => True, Owned => True));
+         Godot.KinematicCollision2D.KinematicCollision2D'Tag, Owned => True));
    end Get_Last_Slide_Collision;
 
    package body Extension is
@@ -528,6 +528,15 @@ package body Godot.CharacterBody2D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -722,8 +731,167 @@ package body Godot.CharacterBody2D is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -732,7 +900,8 @@ package body Godot.CharacterBody2D is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("CharacterBody2D", Godot.CharacterBody2D.CharacterBody2D'Tag, Make'Access);
+      Runtime.Register_Class ("CharacterBody2D", Godot.CharacterBody2D.CharacterBody2D'Tag, Make'Access,
+        Counted => False);
    end Register;
 
 begin

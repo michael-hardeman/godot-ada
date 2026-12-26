@@ -2,6 +2,7 @@
 --  Regenerate with: make generate
 
 with Godot.BaseMaterial3D;
+with Godot.Callables;
 with Godot.Font;
 with Godot.InputEvent;
 with Godot.Runtime;
@@ -33,7 +34,7 @@ package body Godot.Label3D is
 
    function Create return Label3D'Class is
    begin
-      return Label3D'Class (Runtime.Construct_Object ("Label3D", Label3D'Tag, Counted => False));
+      return Label3D'Class (Runtime.Construct_Object ("Label3D", Label3D'Tag));
    end Create;
 
    Set_Horizontal_Alignment_Bind : Runtime.Method_Cache;
@@ -45,7 +46,7 @@ package body Godot.Label3D is
         Godot.Global_Scope.HorizontalAlignment'Enum_Rep (Alignment);
    begin
       Runtime.Call (Set_Horizontal_Alignment_Bind, "Label3D", "set_horizontal_alignment", 2312603777,
-         Godot.Handle (Self), [Alignment_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Alignment_Argument'Address], System.Null_Address);
    end Set_Horizontal_Alignment;
 
    Get_Horizontal_Alignment_Bind : Runtime.Method_Cache;
@@ -54,7 +55,7 @@ package body Godot.Label3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Horizontal_Alignment_Bind, "Label3D", "get_horizontal_alignment", 341400642,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Global_Scope.HorizontalAlignment'Enum_Val (Result);
    end Get_Horizontal_Alignment;
 
@@ -64,8 +65,8 @@ package body Godot.Label3D is
       Alignment_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.Global_Scope.VerticalAlignment'Enum_Rep (Alignment);
    begin
-      Runtime.Call (Set_Vertical_Alignment_Bind, "Label3D", "set_vertical_alignment", 1796458609, Godot.Handle (Self),
-         [Alignment_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Vertical_Alignment_Bind, "Label3D", "set_vertical_alignment", 1796458609,
+         Runtime.Not_Null (Godot.Handle (Self)), [Alignment_Argument'Address], System.Null_Address);
    end Set_Vertical_Alignment;
 
    Get_Vertical_Alignment_Bind : Runtime.Method_Cache;
@@ -73,8 +74,8 @@ package body Godot.Label3D is
    function Get_Vertical_Alignment (Self : Godot.Label3D.Label3D) return Godot.Global_Scope.VerticalAlignment is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Vertical_Alignment_Bind, "Label3D", "get_vertical_alignment", 3274884059, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Vertical_Alignment_Bind, "Label3D", "get_vertical_alignment", 3274884059,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Global_Scope.VerticalAlignment'Enum_Val (Result);
    end Get_Vertical_Alignment;
 
@@ -83,7 +84,7 @@ package body Godot.Label3D is
    procedure Set_Modulate (Self : Godot.Label3D.Label3D; Modulate : Godot.Color) is
       Modulate_Argument : aliased constant Godot.Color := Modulate;
    begin
-      Runtime.Call (Set_Modulate_Bind, "Label3D", "set_modulate", 2920490490, Godot.Handle (Self),
+      Runtime.Call (Set_Modulate_Bind, "Label3D", "set_modulate", 2920490490, Runtime.Not_Null (Godot.Handle (Self)),
          [Modulate_Argument'Address], System.Null_Address);
    end Set_Modulate;
 
@@ -92,7 +93,7 @@ package body Godot.Label3D is
    function Get_Modulate (Self : Godot.Label3D.Label3D) return Godot.Color is
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Modulate_Bind, "Label3D", "get_modulate", 3444240500, Godot.Handle (Self),
+      Runtime.Call (Get_Modulate_Bind, "Label3D", "get_modulate", 3444240500, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Modulate;
@@ -102,8 +103,8 @@ package body Godot.Label3D is
    procedure Set_Outline_Modulate (Self : Godot.Label3D.Label3D; Modulate : Godot.Color) is
       Modulate_Argument : aliased constant Godot.Color := Modulate;
    begin
-      Runtime.Call (Set_Outline_Modulate_Bind, "Label3D", "set_outline_modulate", 2920490490, Godot.Handle (Self),
-         [Modulate_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Outline_Modulate_Bind, "Label3D", "set_outline_modulate", 2920490490,
+         Runtime.Not_Null (Godot.Handle (Self)), [Modulate_Argument'Address], System.Null_Address);
    end Set_Outline_Modulate;
 
    Get_Outline_Modulate_Bind : Runtime.Method_Cache;
@@ -111,8 +112,8 @@ package body Godot.Label3D is
    function Get_Outline_Modulate (Self : Godot.Label3D.Label3D) return Godot.Color is
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Outline_Modulate_Bind, "Label3D", "get_outline_modulate", 3444240500, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Outline_Modulate_Bind, "Label3D", "get_outline_modulate", 3444240500,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Outline_Modulate;
 
@@ -120,8 +121,8 @@ package body Godot.Label3D is
 
    procedure Set_Text (Self : Godot.Label3D.Label3D; Text : Godot.GString) is
    begin
-      Runtime.Call (Set_Text_Bind, "Label3D", "set_text", 83702148, Godot.Handle (Self), [Text.Value.Native'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Text_Bind, "Label3D", "set_text", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
+         [Text.Value.Native'Address], System.Null_Address);
    end Set_Text;
 
    Get_Text_Bind : Runtime.Method_Cache;
@@ -129,8 +130,8 @@ package body Godot.Label3D is
    function Get_Text (Self : Godot.Label3D.Label3D) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Text_Bind, "Label3D", "get_text", 201670096, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Text_Bind, "Label3D", "get_text", 201670096, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Text;
 
@@ -140,8 +141,8 @@ package body Godot.Label3D is
       Direction_Value_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.TextServer.Direction'Enum_Rep (Direction_Value);
    begin
-      Runtime.Call (Set_Text_Direction_Bind, "Label3D", "set_text_direction", 1418190634, Godot.Handle (Self),
-         [Direction_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Text_Direction_Bind, "Label3D", "set_text_direction", 1418190634,
+         Runtime.Not_Null (Godot.Handle (Self)), [Direction_Value_Argument'Address], System.Null_Address);
    end Set_Text_Direction;
 
    Get_Text_Direction_Bind : Runtime.Method_Cache;
@@ -149,8 +150,8 @@ package body Godot.Label3D is
    function Get_Text_Direction (Self : Godot.Label3D.Label3D) return Godot.TextServer.Direction is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Text_Direction_Bind, "Label3D", "get_text_direction", 2516697328, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Text_Direction_Bind, "Label3D", "get_text_direction", 2516697328,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.Direction'Enum_Val (Result);
    end Get_Text_Direction;
 
@@ -158,7 +159,7 @@ package body Godot.Label3D is
 
    procedure Set_Language (Self : Godot.Label3D.Label3D; Language : Godot.GString) is
    begin
-      Runtime.Call (Set_Language_Bind, "Label3D", "set_language", 83702148, Godot.Handle (Self),
+      Runtime.Call (Set_Language_Bind, "Label3D", "set_language", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
          [Language.Value.Native'Address], System.Null_Address);
    end Set_Language;
 
@@ -167,7 +168,7 @@ package body Godot.Label3D is
    function Get_Language (Self : Godot.Label3D.Label3D) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Language_Bind, "Label3D", "get_language", 201670096, Godot.Handle (Self),
+      Runtime.Call (Get_Language_Bind, "Label3D", "get_language", 201670096, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Language;
@@ -181,7 +182,7 @@ package body Godot.Label3D is
         Godot.TextServer.StructuredTextParser'Enum_Rep (Parser);
    begin
       Runtime.Call (Set_Structured_Text_Bidi_Override_Bind, "Label3D", "set_structured_text_bidi_override", 55961453,
-         Godot.Handle (Self), [Parser_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Parser_Argument'Address], System.Null_Address);
    end Set_Structured_Text_Bidi_Override;
 
    Get_Structured_Text_Bidi_Override_Bind : Runtime.Method_Cache;
@@ -191,7 +192,7 @@ package body Godot.Label3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Structured_Text_Bidi_Override_Bind, "Label3D", "get_structured_text_bidi_override",
-         3385126229, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         3385126229, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.StructuredTextParser'Enum_Val (Result);
    end Get_Structured_Text_Bidi_Override;
 
@@ -200,8 +201,8 @@ package body Godot.Label3D is
    procedure Set_Structured_Text_Bidi_Override_Options (Self : Godot.Label3D.Label3D; Args : Godot.GArray) is
    begin
       Runtime.Call (Set_Structured_Text_Bidi_Override_Options_Bind, "Label3D",
-         "set_structured_text_bidi_override_options", 381264803, Godot.Handle (Self), [Args.Value.Native'Address],
-         System.Null_Address);
+         "set_structured_text_bidi_override_options", 381264803, Runtime.Not_Null (Godot.Handle (Self)),
+         [Args.Value.Native'Address], System.Null_Address);
    end Set_Structured_Text_Bidi_Override_Options;
 
    Get_Structured_Text_Bidi_Override_Options_Bind : Runtime.Method_Cache;
@@ -210,8 +211,8 @@ package body Godot.Label3D is
       Result : aliased Godot.GArray;
    begin
       Runtime.Call (Get_Structured_Text_Bidi_Override_Options_Bind, "Label3D",
-         "get_structured_text_bidi_override_options", 3995934104, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+         "get_structured_text_bidi_override_options", 3995934104, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Structured_Text_Bidi_Override_Options;
 
@@ -220,8 +221,8 @@ package body Godot.Label3D is
    procedure Set_Uppercase (Self : Godot.Label3D.Label3D; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Uppercase_Bind, "Label3D", "set_uppercase", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Uppercase_Bind, "Label3D", "set_uppercase", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Uppercase;
 
    Is_Uppercase_Bind : Runtime.Method_Cache;
@@ -229,8 +230,8 @@ package body Godot.Label3D is
    function Is_Uppercase (Self : Godot.Label3D.Label3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Uppercase_Bind, "Label3D", "is_uppercase", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Is_Uppercase_Bind, "Label3D", "is_uppercase", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Uppercase;
 
@@ -239,8 +240,8 @@ package body Godot.Label3D is
    procedure Set_Render_Priority (Self : Godot.Label3D.Label3D; Priority : Integer) is
       Priority_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Priority);
    begin
-      Runtime.Call (Set_Render_Priority_Bind, "Label3D", "set_render_priority", 1286410249, Godot.Handle (Self),
-         [Priority_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Render_Priority_Bind, "Label3D", "set_render_priority", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Priority_Argument'Address], System.Null_Address);
    end Set_Render_Priority;
 
    Get_Render_Priority_Bind : Runtime.Method_Cache;
@@ -248,8 +249,8 @@ package body Godot.Label3D is
    function Get_Render_Priority (Self : Godot.Label3D.Label3D) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Render_Priority_Bind, "Label3D", "get_render_priority", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Render_Priority_Bind, "Label3D", "get_render_priority", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Render_Priority;
 
@@ -259,7 +260,7 @@ package body Godot.Label3D is
       Priority_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Priority);
    begin
       Runtime.Call (Set_Outline_Render_Priority_Bind, "Label3D", "set_outline_render_priority", 1286410249,
-         Godot.Handle (Self), [Priority_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Priority_Argument'Address], System.Null_Address);
    end Set_Outline_Render_Priority;
 
    Get_Outline_Render_Priority_Bind : Runtime.Method_Cache;
@@ -268,7 +269,7 @@ package body Godot.Label3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Outline_Render_Priority_Bind, "Label3D", "get_outline_render_priority", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Outline_Render_Priority;
 
@@ -277,7 +278,7 @@ package body Godot.Label3D is
    procedure Set_Font (Self : Godot.Label3D.Label3D; Font_Value : Godot.Font.Font'Class) is
       Font_Value_Argument : aliased constant System.Address := Godot.Handle (Font_Value);
    begin
-      Runtime.Call (Set_Font_Bind, "Label3D", "set_font", 1262170328, Godot.Handle (Self),
+      Runtime.Call (Set_Font_Bind, "Label3D", "set_font", 1262170328, Runtime.Not_Null (Godot.Handle (Self)),
          [Font_Value_Argument'Address], System.Null_Address);
    end Set_Font;
 
@@ -286,9 +287,9 @@ package body Godot.Label3D is
    function Get_Font (Self : Godot.Label3D.Label3D) return Godot.Font.Font'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Font_Bind, "Label3D", "get_font", 3229501585, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
-      return Godot.Font.Font'Class (Runtime.Wrap (Result, Godot.Font.Font'Tag, Counted => True, Owned => True));
+      Runtime.Call (Get_Font_Bind, "Label3D", "get_font", 3229501585, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Font.Font'Class (Runtime.Wrap (Result, Godot.Font.Font'Tag, Owned => True));
    end Get_Font;
 
    Set_Font_Size_Bind : Runtime.Method_Cache;
@@ -296,8 +297,8 @@ package body Godot.Label3D is
    procedure Set_Font_Size (Self : Godot.Label3D.Label3D; Size : Integer) is
       Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Size);
    begin
-      Runtime.Call (Set_Font_Size_Bind, "Label3D", "set_font_size", 1286410249, Godot.Handle (Self),
-         [Size_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Font_Size_Bind, "Label3D", "set_font_size", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Size_Argument'Address], System.Null_Address);
    end Set_Font_Size;
 
    Get_Font_Size_Bind : Runtime.Method_Cache;
@@ -305,8 +306,8 @@ package body Godot.Label3D is
    function Get_Font_Size (Self : Godot.Label3D.Label3D) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Font_Size_Bind, "Label3D", "get_font_size", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Font_Size_Bind, "Label3D", "get_font_size", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Font_Size;
 
@@ -315,8 +316,8 @@ package body Godot.Label3D is
    procedure Set_Outline_Size (Self : Godot.Label3D.Label3D; Outline_Size : Integer) is
       Outline_Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Outline_Size);
    begin
-      Runtime.Call (Set_Outline_Size_Bind, "Label3D", "set_outline_size", 1286410249, Godot.Handle (Self),
-         [Outline_Size_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Outline_Size_Bind, "Label3D", "set_outline_size", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Outline_Size_Argument'Address], System.Null_Address);
    end Set_Outline_Size;
 
    Get_Outline_Size_Bind : Runtime.Method_Cache;
@@ -324,8 +325,8 @@ package body Godot.Label3D is
    function Get_Outline_Size (Self : Godot.Label3D.Label3D) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Outline_Size_Bind, "Label3D", "get_outline_size", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Outline_Size_Bind, "Label3D", "get_outline_size", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Outline_Size;
 
@@ -334,8 +335,8 @@ package body Godot.Label3D is
    procedure Set_Line_Spacing (Self : Godot.Label3D.Label3D; Line_Spacing : Float) is
       Line_Spacing_Argument : aliased constant Long_Float := Long_Float (Line_Spacing);
    begin
-      Runtime.Call (Set_Line_Spacing_Bind, "Label3D", "set_line_spacing", 373806689, Godot.Handle (Self),
-         [Line_Spacing_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Line_Spacing_Bind, "Label3D", "set_line_spacing", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Spacing_Argument'Address], System.Null_Address);
    end Set_Line_Spacing;
 
    Get_Line_Spacing_Bind : Runtime.Method_Cache;
@@ -343,8 +344,8 @@ package body Godot.Label3D is
    function Get_Line_Spacing (Self : Godot.Label3D.Label3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Line_Spacing_Bind, "Label3D", "get_line_spacing", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Line_Spacing_Bind, "Label3D", "get_line_spacing", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Line_Spacing;
 
@@ -354,8 +355,8 @@ package body Godot.Label3D is
       Autowrap_Mode_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.TextServer.AutowrapMode'Enum_Rep (Autowrap_Mode);
    begin
-      Runtime.Call (Set_Autowrap_Mode_Bind, "Label3D", "set_autowrap_mode", 3289138044, Godot.Handle (Self),
-         [Autowrap_Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Autowrap_Mode_Bind, "Label3D", "set_autowrap_mode", 3289138044,
+         Runtime.Not_Null (Godot.Handle (Self)), [Autowrap_Mode_Argument'Address], System.Null_Address);
    end Set_Autowrap_Mode;
 
    Get_Autowrap_Mode_Bind : Runtime.Method_Cache;
@@ -363,8 +364,8 @@ package body Godot.Label3D is
    function Get_Autowrap_Mode (Self : Godot.Label3D.Label3D) return Godot.TextServer.AutowrapMode is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Autowrap_Mode_Bind, "Label3D", "get_autowrap_mode", 1549071663, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Autowrap_Mode_Bind, "Label3D", "get_autowrap_mode", 1549071663,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.AutowrapMode'Enum_Val (Result);
    end Get_Autowrap_Mode;
 
@@ -377,7 +378,7 @@ package body Godot.Label3D is
         Runtime.To_Integer_64 (Interfaces.Unsigned_64 (Autowrap_Trim_Flags));
    begin
       Runtime.Call (Set_Autowrap_Trim_Flags_Bind, "Label3D", "set_autowrap_trim_flags", 2809697122,
-         Godot.Handle (Self), [Autowrap_Trim_Flags_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Autowrap_Trim_Flags_Argument'Address], System.Null_Address);
    end Set_Autowrap_Trim_Flags;
 
    Get_Autowrap_Trim_Flags_Bind : Runtime.Method_Cache;
@@ -386,7 +387,7 @@ package body Godot.Label3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Autowrap_Trim_Flags_Bind, "Label3D", "get_autowrap_trim_flags", 2340632602,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.LineBreakFlag (Runtime.To_Unsigned_64 (Result));
    end Get_Autowrap_Trim_Flags;
 
@@ -399,7 +400,7 @@ package body Godot.Label3D is
         Runtime.To_Integer_64 (Interfaces.Unsigned_64 (Justification_Flags));
    begin
       Runtime.Call (Set_Justification_Flags_Bind, "Label3D", "set_justification_flags", 2877345813,
-         Godot.Handle (Self), [Justification_Flags_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Justification_Flags_Argument'Address], System.Null_Address);
    end Set_Justification_Flags;
 
    Get_Justification_Flags_Bind : Runtime.Method_Cache;
@@ -408,7 +409,7 @@ package body Godot.Label3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Justification_Flags_Bind, "Label3D", "get_justification_flags", 1583363614,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.JustificationFlag (Runtime.To_Unsigned_64 (Result));
    end Get_Justification_Flags;
 
@@ -417,8 +418,8 @@ package body Godot.Label3D is
    procedure Set_Width (Self : Godot.Label3D.Label3D; Width : Float) is
       Width_Argument : aliased constant Long_Float := Long_Float (Width);
    begin
-      Runtime.Call (Set_Width_Bind, "Label3D", "set_width", 373806689, Godot.Handle (Self), [Width_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Width_Bind, "Label3D", "set_width", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
+         [Width_Argument'Address], System.Null_Address);
    end Set_Width;
 
    Get_Width_Bind : Runtime.Method_Cache;
@@ -426,8 +427,8 @@ package body Godot.Label3D is
    function Get_Width (Self : Godot.Label3D.Label3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Width_Bind, "Label3D", "get_width", 1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Width_Bind, "Label3D", "get_width", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Width;
 
@@ -436,8 +437,8 @@ package body Godot.Label3D is
    procedure Set_Pixel_Size (Self : Godot.Label3D.Label3D; Pixel_Size : Float) is
       Pixel_Size_Argument : aliased constant Long_Float := Long_Float (Pixel_Size);
    begin
-      Runtime.Call (Set_Pixel_Size_Bind, "Label3D", "set_pixel_size", 373806689, Godot.Handle (Self),
-         [Pixel_Size_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Pixel_Size_Bind, "Label3D", "set_pixel_size", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Pixel_Size_Argument'Address], System.Null_Address);
    end Set_Pixel_Size;
 
    Get_Pixel_Size_Bind : Runtime.Method_Cache;
@@ -445,8 +446,8 @@ package body Godot.Label3D is
    function Get_Pixel_Size (Self : Godot.Label3D.Label3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Pixel_Size_Bind, "Label3D", "get_pixel_size", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Pixel_Size_Bind, "Label3D", "get_pixel_size", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Pixel_Size;
 
@@ -455,7 +456,7 @@ package body Godot.Label3D is
    procedure Set_Offset (Self : Godot.Label3D.Label3D; Offset : Godot.Vector2) is
       Offset_Argument : aliased constant Godot.Vector2 := Offset;
    begin
-      Runtime.Call (Set_Offset_Bind, "Label3D", "set_offset", 743155724, Godot.Handle (Self),
+      Runtime.Call (Set_Offset_Bind, "Label3D", "set_offset", 743155724, Runtime.Not_Null (Godot.Handle (Self)),
          [Offset_Argument'Address], System.Null_Address);
    end Set_Offset;
 
@@ -464,8 +465,8 @@ package body Godot.Label3D is
    function Get_Offset (Self : Godot.Label3D.Label3D) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Offset_Bind, "Label3D", "get_offset", 3341600327, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Offset_Bind, "Label3D", "get_offset", 3341600327, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Offset;
 
@@ -478,8 +479,9 @@ package body Godot.Label3D is
       Flag_Argument : aliased constant Interfaces.Integer_64 := Godot.Label3D.DrawFlags'Enum_Rep (Flag);
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Draw_Flag_Bind, "Label3D", "set_draw_flag", 1285833066, Godot.Handle (Self),
-         [Flag_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Draw_Flag_Bind, "Label3D", "set_draw_flag", 1285833066,
+         Runtime.Not_Null (Godot.Handle (Self)), [Flag_Argument'Address, Enabled_Argument'Address],
+         System.Null_Address);
    end Set_Draw_Flag;
 
    Get_Draw_Flag_Bind : Runtime.Method_Cache;
@@ -488,7 +490,7 @@ package body Godot.Label3D is
       Flag_Argument : aliased constant Interfaces.Integer_64 := Godot.Label3D.DrawFlags'Enum_Rep (Flag);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Draw_Flag_Bind, "Label3D", "get_draw_flag", 259226453, Godot.Handle (Self),
+      Runtime.Call (Get_Draw_Flag_Bind, "Label3D", "get_draw_flag", 259226453, Runtime.Not_Null (Godot.Handle (Self)),
          [Flag_Argument'Address], Result'Address);
       return Result /= 0;
    end Get_Draw_Flag;
@@ -498,8 +500,8 @@ package body Godot.Label3D is
    procedure Set_Billboard_Mode (Self : Godot.Label3D.Label3D; Mode : Godot.BaseMaterial3D.BillboardMode) is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.BaseMaterial3D.BillboardMode'Enum_Rep (Mode);
    begin
-      Runtime.Call (Set_Billboard_Mode_Bind, "Label3D", "set_billboard_mode", 4202036497, Godot.Handle (Self),
-         [Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Billboard_Mode_Bind, "Label3D", "set_billboard_mode", 4202036497,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Billboard_Mode;
 
    Get_Billboard_Mode_Bind : Runtime.Method_Cache;
@@ -507,8 +509,8 @@ package body Godot.Label3D is
    function Get_Billboard_Mode (Self : Godot.Label3D.Label3D) return Godot.BaseMaterial3D.BillboardMode is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Billboard_Mode_Bind, "Label3D", "get_billboard_mode", 1283840139, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Billboard_Mode_Bind, "Label3D", "get_billboard_mode", 1283840139,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.BaseMaterial3D.BillboardMode'Enum_Val (Result);
    end Get_Billboard_Mode;
 
@@ -517,8 +519,8 @@ package body Godot.Label3D is
    procedure Set_Alpha_Cut_Mode (Self : Godot.Label3D.Label3D; Mode : Godot.Label3D.AlphaCutMode) is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.Label3D.AlphaCutMode'Enum_Rep (Mode);
    begin
-      Runtime.Call (Set_Alpha_Cut_Mode_Bind, "Label3D", "set_alpha_cut_mode", 2549142916, Godot.Handle (Self),
-         [Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Alpha_Cut_Mode_Bind, "Label3D", "set_alpha_cut_mode", 2549142916,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Alpha_Cut_Mode;
 
    Get_Alpha_Cut_Mode_Bind : Runtime.Method_Cache;
@@ -526,8 +528,8 @@ package body Godot.Label3D is
    function Get_Alpha_Cut_Mode (Self : Godot.Label3D.Label3D) return Godot.Label3D.AlphaCutMode is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Alpha_Cut_Mode_Bind, "Label3D", "get_alpha_cut_mode", 219468601, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Alpha_Cut_Mode_Bind, "Label3D", "get_alpha_cut_mode", 219468601,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Label3D.AlphaCutMode'Enum_Val (Result);
    end Get_Alpha_Cut_Mode;
 
@@ -537,7 +539,7 @@ package body Godot.Label3D is
       Threshold_Argument : aliased constant Long_Float := Long_Float (Threshold);
    begin
       Runtime.Call (Set_Alpha_Scissor_Threshold_Bind, "Label3D", "set_alpha_scissor_threshold", 373806689,
-         Godot.Handle (Self), [Threshold_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Threshold_Argument'Address], System.Null_Address);
    end Set_Alpha_Scissor_Threshold;
 
    Get_Alpha_Scissor_Threshold_Bind : Runtime.Method_Cache;
@@ -546,7 +548,7 @@ package body Godot.Label3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Alpha_Scissor_Threshold_Bind, "Label3D", "get_alpha_scissor_threshold", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Alpha_Scissor_Threshold;
 
@@ -555,8 +557,8 @@ package body Godot.Label3D is
    procedure Set_Alpha_Hash_Scale (Self : Godot.Label3D.Label3D; Threshold : Float) is
       Threshold_Argument : aliased constant Long_Float := Long_Float (Threshold);
    begin
-      Runtime.Call (Set_Alpha_Hash_Scale_Bind, "Label3D", "set_alpha_hash_scale", 373806689, Godot.Handle (Self),
-         [Threshold_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Alpha_Hash_Scale_Bind, "Label3D", "set_alpha_hash_scale", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Threshold_Argument'Address], System.Null_Address);
    end Set_Alpha_Hash_Scale;
 
    Get_Alpha_Hash_Scale_Bind : Runtime.Method_Cache;
@@ -564,8 +566,8 @@ package body Godot.Label3D is
    function Get_Alpha_Hash_Scale (Self : Godot.Label3D.Label3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Alpha_Hash_Scale_Bind, "Label3D", "get_alpha_hash_scale", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Alpha_Hash_Scale_Bind, "Label3D", "get_alpha_hash_scale", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Alpha_Hash_Scale;
 
@@ -575,8 +577,8 @@ package body Godot.Label3D is
       Alpha_Aa_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.BaseMaterial3D.AlphaAntiAliasing'Enum_Rep (Alpha_Aa);
    begin
-      Runtime.Call (Set_Alpha_Antialiasing_Bind, "Label3D", "set_alpha_antialiasing", 3212649852, Godot.Handle (Self),
-         [Alpha_Aa_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Alpha_Antialiasing_Bind, "Label3D", "set_alpha_antialiasing", 3212649852,
+         Runtime.Not_Null (Godot.Handle (Self)), [Alpha_Aa_Argument'Address], System.Null_Address);
    end Set_Alpha_Antialiasing;
 
    Get_Alpha_Antialiasing_Bind : Runtime.Method_Cache;
@@ -584,8 +586,8 @@ package body Godot.Label3D is
    function Get_Alpha_Antialiasing (Self : Godot.Label3D.Label3D) return Godot.BaseMaterial3D.AlphaAntiAliasing is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Alpha_Antialiasing_Bind, "Label3D", "get_alpha_antialiasing", 2889939400, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Alpha_Antialiasing_Bind, "Label3D", "get_alpha_antialiasing", 2889939400,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.BaseMaterial3D.AlphaAntiAliasing'Enum_Val (Result);
    end Get_Alpha_Antialiasing;
 
@@ -595,7 +597,7 @@ package body Godot.Label3D is
       Edge_Argument : aliased constant Long_Float := Long_Float (Edge);
    begin
       Runtime.Call (Set_Alpha_Antialiasing_Edge_Bind, "Label3D", "set_alpha_antialiasing_edge", 373806689,
-         Godot.Handle (Self), [Edge_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Edge_Argument'Address], System.Null_Address);
    end Set_Alpha_Antialiasing_Edge;
 
    Get_Alpha_Antialiasing_Edge_Bind : Runtime.Method_Cache;
@@ -604,7 +606,7 @@ package body Godot.Label3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Alpha_Antialiasing_Edge_Bind, "Label3D", "get_alpha_antialiasing_edge", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Alpha_Antialiasing_Edge;
 
@@ -613,8 +615,8 @@ package body Godot.Label3D is
    procedure Set_Texture_Filter (Self : Godot.Label3D.Label3D; Mode : Godot.BaseMaterial3D.TextureFilter) is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.BaseMaterial3D.TextureFilter'Enum_Rep (Mode);
    begin
-      Runtime.Call (Set_Texture_Filter_Bind, "Label3D", "set_texture_filter", 22904437, Godot.Handle (Self),
-         [Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Texture_Filter_Bind, "Label3D", "set_texture_filter", 22904437,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Texture_Filter;
 
    Get_Texture_Filter_Bind : Runtime.Method_Cache;
@@ -622,8 +624,8 @@ package body Godot.Label3D is
    function Get_Texture_Filter (Self : Godot.Label3D.Label3D) return Godot.BaseMaterial3D.TextureFilter is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Texture_Filter_Bind, "Label3D", "get_texture_filter", 3289213076, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Texture_Filter_Bind, "Label3D", "get_texture_filter", 3289213076,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.BaseMaterial3D.TextureFilter'Enum_Val (Result);
    end Get_Texture_Filter;
 
@@ -632,10 +634,10 @@ package body Godot.Label3D is
    function Generate_Triangle_Mesh (Self : Godot.Label3D.Label3D) return Godot.TriangleMesh.TriangleMesh'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Generate_Triangle_Mesh_Bind, "Label3D", "generate_triangle_mesh", 3476533166, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Generate_Triangle_Mesh_Bind, "Label3D", "generate_triangle_mesh", 3476533166,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TriangleMesh.TriangleMesh'Class (Runtime.Wrap (Result, Godot.TriangleMesh.TriangleMesh'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end Generate_Triangle_Mesh;
 
    package body Extension is
@@ -651,6 +653,15 @@ package body Godot.Label3D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -796,8 +807,167 @@ package body Godot.Label3D is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -806,7 +976,7 @@ package body Godot.Label3D is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("Label3D", Godot.Label3D.Label3D'Tag, Make'Access);
+      Runtime.Register_Class ("Label3D", Godot.Label3D.Label3D'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

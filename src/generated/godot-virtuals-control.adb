@@ -189,7 +189,7 @@ package body Godot.Virtuals.Control is
          return;
       end if;
       Godot.Store (Result, Callback (Self, Godot.Node.Node'Class (Runtime.Wrap (Node_Value_Value, Godot.Node.Node'Tag,
-        Counted => False, Owned => False))));
+        Owned => False))));
    end Get_Accessibility_Container_Name;
 
    procedure Gui_Input (Instance, Arguments, Result : System.Address) is
@@ -201,7 +201,7 @@ package body Godot.Virtuals.Control is
          return;
       end if;
       Callback (Self, Godot.InputEvent.InputEvent'Class (Runtime.Wrap (Event_Value, Godot.InputEvent.InputEvent'Tag,
-        Counted => True, Owned => False)));
+        Owned => False)));
    end Gui_Input;
 
 end Godot.Virtuals.Control;

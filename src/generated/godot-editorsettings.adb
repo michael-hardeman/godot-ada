@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Shortcut;
@@ -29,7 +30,7 @@ package body Godot.EditorSettings is
 
    function Create return EditorSettings'Class is
    begin
-      return EditorSettings'Class (Runtime.Construct_Object ("EditorSettings", EditorSettings'Tag, Counted => True));
+      return EditorSettings'Class (Runtime.Construct_Object ("EditorSettings", EditorSettings'Tag));
    end Create;
 
    Has_Setting_Bind : Runtime.Method_Cache;
@@ -37,8 +38,8 @@ package body Godot.EditorSettings is
    function Has_Setting (Self : Godot.EditorSettings.EditorSettings; Name : Godot.GString) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Setting_Bind, "EditorSettings", "has_setting", 3927539163, Godot.Handle (Self),
-         [Name.Value.Native'Address], Result'Address);
+      Runtime.Call (Has_Setting_Bind, "EditorSettings", "has_setting", 3927539163,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Setting;
 
@@ -49,8 +50,9 @@ package body Godot.EditorSettings is
       Name  : Godot.GString;
       Value : Godot.Variant) is
    begin
-      Runtime.Call (Set_Setting_Bind, "EditorSettings", "set_setting", 402577236, Godot.Handle (Self),
-         [Name.Value.Native'Address, Value.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Setting_Bind, "EditorSettings", "set_setting", 402577236,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Value.Value.Native'Address],
+         System.Null_Address);
    end Set_Setting;
 
    Get_Setting_Bind : Runtime.Method_Cache;
@@ -58,8 +60,8 @@ package body Godot.EditorSettings is
    function Get_Setting (Self : Godot.EditorSettings.EditorSettings; Name : Godot.GString) return Godot.Variant is
       Result : aliased Godot.Variant;
    begin
-      Runtime.Call (Get_Setting_Bind, "EditorSettings", "get_setting", 1868160156, Godot.Handle (Self),
-         [Name.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Setting_Bind, "EditorSettings", "get_setting", 1868160156,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Setting;
 
@@ -67,7 +69,7 @@ package body Godot.EditorSettings is
 
    procedure Erase (Self : Godot.EditorSettings.EditorSettings; Property : Godot.GString) is
    begin
-      Runtime.Call (Erase_Bind, "EditorSettings", "erase", 83702148, Godot.Handle (Self),
+      Runtime.Call (Erase_Bind, "EditorSettings", "erase", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
          [Property.Value.Native'Address], System.Null_Address);
    end Erase;
 
@@ -80,16 +82,17 @@ package body Godot.EditorSettings is
       Update_Current : Boolean) is
       Update_Current_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Update_Current);
    begin
-      Runtime.Call (Set_Initial_Value_Bind, "EditorSettings", "set_initial_value", 1529169264, Godot.Handle (Self),
-         [Name.Value.Native'Address, Value.Value.Native'Address, Update_Current_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Initial_Value_Bind, "EditorSettings", "set_initial_value", 1529169264,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Value.Value.Native'Address,
+         Update_Current_Argument'Address], System.Null_Address);
    end Set_Initial_Value;
 
    Add_Property_Info_Bind : Runtime.Method_Cache;
 
    procedure Add_Property_Info (Self : Godot.EditorSettings.EditorSettings; Info : Godot.Dictionary) is
    begin
-      Runtime.Call (Add_Property_Info_Bind, "EditorSettings", "add_property_info", 4155329257, Godot.Handle (Self),
-         [Info.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Add_Property_Info_Bind, "EditorSettings", "add_property_info", 4155329257,
+         Runtime.Not_Null (Godot.Handle (Self)), [Info.Value.Native'Address], System.Null_Address);
    end Add_Property_Info;
 
    Set_Project_Metadata_Bind : Runtime.Method_Cache;
@@ -101,8 +104,8 @@ package body Godot.EditorSettings is
       Data    : Godot.Variant) is
    begin
       Runtime.Call (Set_Project_Metadata_Bind, "EditorSettings", "set_project_metadata", 2504492430,
-         Godot.Handle (Self), [Section.Value.Native'Address, Key.Value.Native'Address, Data.Value.Native'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Section.Value.Native'Address, Key.Value.Native'Address,
+         Data.Value.Native'Address], System.Null_Address);
    end Set_Project_Metadata;
 
    Get_Project_Metadata_Bind : Runtime.Method_Cache;
@@ -115,8 +118,8 @@ package body Godot.EditorSettings is
       Result : aliased Godot.Variant;
    begin
       Runtime.Call (Get_Project_Metadata_Bind, "EditorSettings", "get_project_metadata", 89809366,
-         Godot.Handle (Self), [Section.Value.Native'Address, Key.Value.Native'Address, Default.Value.Native'Address],
-         Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Section.Value.Native'Address, Key.Value.Native'Address,
+         Default.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Project_Metadata;
 
@@ -124,8 +127,8 @@ package body Godot.EditorSettings is
 
    procedure Set_Favorites (Self : Godot.EditorSettings.EditorSettings; Dirs : Godot.PackedStringArray) is
    begin
-      Runtime.Call (Set_Favorites_Bind, "EditorSettings", "set_favorites", 4015028928, Godot.Handle (Self),
-         [Dirs.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Favorites_Bind, "EditorSettings", "set_favorites", 4015028928,
+         Runtime.Not_Null (Godot.Handle (Self)), [Dirs.Value.Native'Address], System.Null_Address);
    end Set_Favorites;
 
    Get_Favorites_Bind : Runtime.Method_Cache;
@@ -133,8 +136,8 @@ package body Godot.EditorSettings is
    function Get_Favorites (Self : Godot.EditorSettings.EditorSettings) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Favorites_Bind, "EditorSettings", "get_favorites", 1139954409, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Favorites_Bind, "EditorSettings", "get_favorites", 1139954409,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Favorites;
 
@@ -142,8 +145,8 @@ package body Godot.EditorSettings is
 
    procedure Set_Recent_Dirs (Self : Godot.EditorSettings.EditorSettings; Dirs : Godot.PackedStringArray) is
    begin
-      Runtime.Call (Set_Recent_Dirs_Bind, "EditorSettings", "set_recent_dirs", 4015028928, Godot.Handle (Self),
-         [Dirs.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Recent_Dirs_Bind, "EditorSettings", "set_recent_dirs", 4015028928,
+         Runtime.Not_Null (Godot.Handle (Self)), [Dirs.Value.Native'Address], System.Null_Address);
    end Set_Recent_Dirs;
 
    Get_Recent_Dirs_Bind : Runtime.Method_Cache;
@@ -151,8 +154,8 @@ package body Godot.EditorSettings is
    function Get_Recent_Dirs (Self : Godot.EditorSettings.EditorSettings) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Recent_Dirs_Bind, "EditorSettings", "get_recent_dirs", 1139954409, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Recent_Dirs_Bind, "EditorSettings", "get_recent_dirs", 1139954409,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Recent_Dirs;
 
@@ -164,7 +167,8 @@ package body Godot.EditorSettings is
       Actions_List : Godot.GArray) is
    begin
       Runtime.Call (Set_Builtin_Action_Override_Bind, "EditorSettings", "set_builtin_action_override", 1209351045,
-         Godot.Handle (Self), [Name.Value.Native'Address, Actions_List.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Actions_List.Value.Native'Address],
+         System.Null_Address);
    end Set_Builtin_Action_Override;
 
    Add_Shortcut_Bind : Runtime.Method_Cache;
@@ -175,16 +179,17 @@ package body Godot.EditorSettings is
       Shortcut_Value : Godot.Shortcut.Shortcut'Class) is
       Shortcut_Value_Argument : aliased constant System.Address := Godot.Handle (Shortcut_Value);
    begin
-      Runtime.Call (Add_Shortcut_Bind, "EditorSettings", "add_shortcut", 4124020929, Godot.Handle (Self),
-         [Path.Value.Native'Address, Shortcut_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Shortcut_Bind, "EditorSettings", "add_shortcut", 4124020929,
+         Runtime.Not_Null (Godot.Handle (Self)), [Path.Value.Native'Address, Shortcut_Value_Argument'Address],
+         System.Null_Address);
    end Add_Shortcut;
 
    Remove_Shortcut_Bind : Runtime.Method_Cache;
 
    procedure Remove_Shortcut (Self : Godot.EditorSettings.EditorSettings; Path : Godot.GString) is
    begin
-      Runtime.Call (Remove_Shortcut_Bind, "EditorSettings", "remove_shortcut", 83702148, Godot.Handle (Self),
-         [Path.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Remove_Shortcut_Bind, "EditorSettings", "remove_shortcut", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Path.Value.Native'Address], System.Null_Address);
    end Remove_Shortcut;
 
    Is_Shortcut_Bind : Runtime.Method_Cache;
@@ -196,8 +201,8 @@ package body Godot.EditorSettings is
       Event_Argument : aliased constant System.Address := Godot.Handle (Event);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Shortcut_Bind, "EditorSettings", "is_shortcut", 699917945, Godot.Handle (Self),
-         [Path.Value.Native'Address, Event_Argument'Address], Result'Address);
+      Runtime.Call (Is_Shortcut_Bind, "EditorSettings", "is_shortcut", 699917945,
+         Runtime.Not_Null (Godot.Handle (Self)), [Path.Value.Native'Address, Event_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Shortcut;
 
@@ -206,8 +211,8 @@ package body Godot.EditorSettings is
    function Has_Shortcut (Self : Godot.EditorSettings.EditorSettings; Path : Godot.GString) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Shortcut_Bind, "EditorSettings", "has_shortcut", 3927539163, Godot.Handle (Self),
-         [Path.Value.Native'Address], Result'Address);
+      Runtime.Call (Has_Shortcut_Bind, "EditorSettings", "has_shortcut", 3927539163,
+         Runtime.Not_Null (Godot.Handle (Self)), [Path.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Shortcut;
 
@@ -218,10 +223,9 @@ package body Godot.EditorSettings is
       Path : Godot.GString) return Godot.Shortcut.Shortcut'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Shortcut_Bind, "EditorSettings", "get_shortcut", 1149070301, Godot.Handle (Self),
-         [Path.Value.Native'Address], Result'Address);
-      return Godot.Shortcut.Shortcut'Class (Runtime.Wrap (Result, Godot.Shortcut.Shortcut'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Shortcut_Bind, "EditorSettings", "get_shortcut", 1149070301,
+         Runtime.Not_Null (Godot.Handle (Self)), [Path.Value.Native'Address], Result'Address);
+      return Godot.Shortcut.Shortcut'Class (Runtime.Wrap (Result, Godot.Shortcut.Shortcut'Tag, Owned => True));
    end Get_Shortcut;
 
    Get_Shortcut_List_Bind : Runtime.Method_Cache;
@@ -229,8 +233,8 @@ package body Godot.EditorSettings is
    function Get_Shortcut_List (Self : Godot.EditorSettings.EditorSettings) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Shortcut_List_Bind, "EditorSettings", "get_shortcut_list", 2981934095, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Shortcut_List_Bind, "EditorSettings", "get_shortcut_list", 2981934095,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Shortcut_List;
 
@@ -242,7 +246,7 @@ package body Godot.EditorSettings is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Check_Changed_Settings_In_Group_Bind, "EditorSettings", "check_changed_settings_in_group",
-         3927539163, Godot.Handle (Self), [Setting_Prefix.Value.Native'Address], Result'Address);
+         3927539163, Runtime.Not_Null (Godot.Handle (Self)), [Setting_Prefix.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Check_Changed_Settings_In_Group;
 
@@ -252,7 +256,7 @@ package body Godot.EditorSettings is
       Result : aliased Godot.PackedStringArray;
    begin
       Runtime.Call (Get_Changed_Settings_Bind, "EditorSettings", "get_changed_settings", 1139954409,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Changed_Settings;
 
@@ -261,7 +265,7 @@ package body Godot.EditorSettings is
    procedure Mark_Setting_Changed (Self : Godot.EditorSettings.EditorSettings; Setting : Godot.GString) is
    begin
       Runtime.Call (Mark_Setting_Changed_Bind, "EditorSettings", "mark_setting_changed", 83702148,
-         Godot.Handle (Self), [Setting.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Setting.Value.Native'Address], System.Null_Address);
    end Mark_Setting_Changed;
 
    package body Extension is
@@ -277,6 +281,15 @@ package body Godot.EditorSettings is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -330,8 +343,167 @@ package body Godot.EditorSettings is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -340,7 +512,7 @@ package body Godot.EditorSettings is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("EditorSettings", Godot.EditorSettings.EditorSettings'Tag, Make'Access);
+      Runtime.Register_Class ("EditorSettings", Godot.EditorSettings.EditorSettings'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

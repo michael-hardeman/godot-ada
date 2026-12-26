@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with System;
 with Ada.Unchecked_Deallocation;
@@ -30,8 +31,7 @@ package body Godot.FileAccess is
    begin
       Runtime.Call (Open_Bind, "FileAccess", "open", 1247358404, System.Null_Address, [Path.Value.Native'Address,
          Flags_Argument'Address], Result'Address);
-      return Godot.FileAccess.FileAccess'Class (Runtime.Wrap (Result, Godot.FileAccess.FileAccess'Tag,
-         Counted => True, Owned => True));
+      return Godot.FileAccess.FileAccess'Class (Runtime.Wrap (Result, Godot.FileAccess.FileAccess'Tag, Owned => True));
    end Open;
 
    Open_Encrypted_Bind : Runtime.Method_Cache;
@@ -47,8 +47,7 @@ package body Godot.FileAccess is
       Runtime.Call (Open_Encrypted_Bind, "FileAccess", "open_encrypted", 788003459, System.Null_Address,
          [Path.Value.Native'Address, Mode_Flags_Argument'Address, Key.Value.Native'Address, Iv.Value.Native'Address],
          Result'Address);
-      return Godot.FileAccess.FileAccess'Class (Runtime.Wrap (Result, Godot.FileAccess.FileAccess'Tag,
-         Counted => True, Owned => True));
+      return Godot.FileAccess.FileAccess'Class (Runtime.Wrap (Result, Godot.FileAccess.FileAccess'Tag, Owned => True));
    end Open_Encrypted;
 
    Open_Encrypted_With_Pass_Bind : Runtime.Method_Cache;
@@ -63,8 +62,7 @@ package body Godot.FileAccess is
       Runtime.Call (Open_Encrypted_With_Pass_Bind, "FileAccess", "open_encrypted_with_pass", 790283377,
          System.Null_Address, [Path.Value.Native'Address, Mode_Flags_Argument'Address, Pass.Value.Native'Address],
          Result'Address);
-      return Godot.FileAccess.FileAccess'Class (Runtime.Wrap (Result, Godot.FileAccess.FileAccess'Tag,
-         Counted => True, Owned => True));
+      return Godot.FileAccess.FileAccess'Class (Runtime.Wrap (Result, Godot.FileAccess.FileAccess'Tag, Owned => True));
    end Open_Encrypted_With_Pass;
 
    Open_Compressed_Bind : Runtime.Method_Cache;
@@ -81,8 +79,7 @@ package body Godot.FileAccess is
    begin
       Runtime.Call (Open_Compressed_Bind, "FileAccess", "open_compressed", 3686439335, System.Null_Address,
          [Path.Value.Native'Address, Mode_Flags_Argument'Address, Compression_Mode_Argument'Address], Result'Address);
-      return Godot.FileAccess.FileAccess'Class (Runtime.Wrap (Result, Godot.FileAccess.FileAccess'Tag,
-         Counted => True, Owned => True));
+      return Godot.FileAccess.FileAccess'Class (Runtime.Wrap (Result, Godot.FileAccess.FileAccess'Tag, Owned => True));
    end Open_Compressed;
 
    Get_Open_Error_Bind : Runtime.Method_Cache;
@@ -95,12 +92,20 @@ package body Godot.FileAccess is
       return Godot.Global_Scope.Error'Enum_Val (Result);
    end Get_Open_Error;
 
+   procedure Get_Open_Error is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Get_Open_Error;
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "FileAccess.get_open_error: " & Status_Of_Call'Image;
+      end if;
+   end Get_Open_Error;
+
    Create_Temp_Bind : Runtime.Method_Cache;
 
    function Create_Temp
      (Mode_Flags : Godot.FileAccess.ModeFlags;
-      Prefix     : Godot.GString := +"";
-      Extension  : Godot.GString := +"";
+      Prefix     : Godot.GString := "";
+      Extension  : Godot.GString := "";
       Keep       : Boolean := False) return Godot.FileAccess.FileAccess'Class is
       Mode_Flags_Argument : aliased constant Interfaces.Integer_64 := Godot.FileAccess.ModeFlags'Enum_Rep (Mode_Flags);
       Keep_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Keep);
@@ -109,8 +114,7 @@ package body Godot.FileAccess is
       Runtime.Call (Create_Temp_Bind, "FileAccess", "create_temp", 171914364, System.Null_Address,
          [Mode_Flags_Argument'Address, Prefix.Value.Native'Address, Extension.Value.Native'Address,
          Keep_Argument'Address], Result'Address);
-      return Godot.FileAccess.FileAccess'Class (Runtime.Wrap (Result, Godot.FileAccess.FileAccess'Tag,
-         Counted => True, Owned => True));
+      return Godot.FileAccess.FileAccess'Class (Runtime.Wrap (Result, Godot.FileAccess.FileAccess'Tag, Owned => True));
    end Create_Temp;
 
    Get_File_As_Bytes_Bind : Runtime.Method_Cache;
@@ -139,17 +143,25 @@ package body Godot.FileAccess is
       Length_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Length);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Resize_Bind, "FileAccess", "resize", 844576869, Godot.Handle (Self), [Length_Argument'Address],
-         Result'Address);
+      Runtime.Call (Resize_Bind, "FileAccess", "resize", 844576869, Runtime.Not_Null (Godot.Handle (Self)),
+         [Length_Argument'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Resize;
+
+   procedure Resize (Self : Godot.FileAccess.FileAccess; Length : Long_Long_Integer) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Resize (Self => Self, Length => Length);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "FileAccess.resize: " & Status_Of_Call'Image;
+      end if;
    end Resize;
 
    Flush_Bind : Runtime.Method_Cache;
 
    procedure Flush (Self : Godot.FileAccess.FileAccess) is
    begin
-      Runtime.Call (Flush_Bind, "FileAccess", "flush", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Flush_Bind, "FileAccess", "flush", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Flush;
 
    Get_Path_Bind : Runtime.Method_Cache;
@@ -157,8 +169,8 @@ package body Godot.FileAccess is
    function Get_Path (Self : Godot.FileAccess.FileAccess) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Path_Bind, "FileAccess", "get_path", 201670096, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Path_Bind, "FileAccess", "get_path", 201670096, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Path;
 
@@ -167,8 +179,8 @@ package body Godot.FileAccess is
    function Get_Path_Absolute (Self : Godot.FileAccess.FileAccess) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Path_Absolute_Bind, "FileAccess", "get_path_absolute", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Path_Absolute_Bind, "FileAccess", "get_path_absolute", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Path_Absolute;
 
@@ -177,8 +189,8 @@ package body Godot.FileAccess is
    function Is_Open (Self : Godot.FileAccess.FileAccess) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Open_Bind, "FileAccess", "is_open", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Is_Open_Bind, "FileAccess", "is_open", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Open;
 
@@ -187,8 +199,8 @@ package body Godot.FileAccess is
    procedure Seek (Self : Godot.FileAccess.FileAccess; Position : Interfaces.Unsigned_64) is
       Position_Argument : aliased constant Interfaces.Integer_64 := Runtime.To_Integer_64 (Position);
    begin
-      Runtime.Call (Seek_Bind, "FileAccess", "seek", 1286410249, Godot.Handle (Self), [Position_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Seek_Bind, "FileAccess", "seek", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
+         [Position_Argument'Address], System.Null_Address);
    end Seek;
 
    Seek_End_Bind : Runtime.Method_Cache;
@@ -196,7 +208,7 @@ package body Godot.FileAccess is
    procedure Seek_End (Self : Godot.FileAccess.FileAccess; Position : Long_Long_Integer := 0) is
       Position_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Position);
    begin
-      Runtime.Call (Seek_End_Bind, "FileAccess", "seek_end", 1995695955, Godot.Handle (Self),
+      Runtime.Call (Seek_End_Bind, "FileAccess", "seek_end", 1995695955, Runtime.Not_Null (Godot.Handle (Self)),
          [Position_Argument'Address], System.Null_Address);
    end Seek_End;
 
@@ -205,8 +217,8 @@ package body Godot.FileAccess is
    function Get_Position (Self : Godot.FileAccess.FileAccess) return Interfaces.Unsigned_64 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Position_Bind, "FileAccess", "get_position", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Position_Bind, "FileAccess", "get_position", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Get_Position;
 
@@ -215,7 +227,7 @@ package body Godot.FileAccess is
    function Get_Length (Self : Godot.FileAccess.FileAccess) return Interfaces.Unsigned_64 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Length_Bind, "FileAccess", "get_length", 3905245786, Godot.Handle (Self),
+      Runtime.Call (Get_Length_Bind, "FileAccess", "get_length", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Get_Length;
@@ -225,7 +237,7 @@ package body Godot.FileAccess is
    function Eof_Reached (Self : Godot.FileAccess.FileAccess) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Eof_Reached_Bind, "FileAccess", "eof_reached", 36873697, Godot.Handle (Self),
+      Runtime.Call (Eof_Reached_Bind, "FileAccess", "eof_reached", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Eof_Reached;
@@ -235,8 +247,8 @@ package body Godot.FileAccess is
    function Get_8 (Self : Godot.FileAccess.FileAccess) return Interfaces.Unsigned_8 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_8_Bind, "FileAccess", "get_8", 3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_8_Bind, "FileAccess", "get_8", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_8 (Result);
    end Get_8;
 
@@ -245,8 +257,8 @@ package body Godot.FileAccess is
    function Get_16 (Self : Godot.FileAccess.FileAccess) return Interfaces.Unsigned_16 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_16_Bind, "FileAccess", "get_16", 3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_16_Bind, "FileAccess", "get_16", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_16 (Result);
    end Get_16;
 
@@ -255,8 +267,8 @@ package body Godot.FileAccess is
    function Get_32 (Self : Godot.FileAccess.FileAccess) return Interfaces.Unsigned_32 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_32_Bind, "FileAccess", "get_32", 3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_32_Bind, "FileAccess", "get_32", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_32;
 
@@ -265,8 +277,8 @@ package body Godot.FileAccess is
    function Get_64 (Self : Godot.FileAccess.FileAccess) return Interfaces.Unsigned_64 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_64_Bind, "FileAccess", "get_64", 3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_64_Bind, "FileAccess", "get_64", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Get_64;
 
@@ -275,8 +287,8 @@ package body Godot.FileAccess is
    function Get_Half (Self : Godot.FileAccess.FileAccess) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Half_Bind, "FileAccess", "get_half", 1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Half_Bind, "FileAccess", "get_half", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Half;
 
@@ -285,8 +297,8 @@ package body Godot.FileAccess is
    function Get_Float (Self : Godot.FileAccess.FileAccess) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Float_Bind, "FileAccess", "get_float", 1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Float_Bind, "FileAccess", "get_float", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Float;
 
@@ -295,7 +307,7 @@ package body Godot.FileAccess is
    function Get_Double (Self : Godot.FileAccess.FileAccess) return Long_Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Double_Bind, "FileAccess", "get_double", 1740695150, Godot.Handle (Self),
+      Runtime.Call (Get_Double_Bind, "FileAccess", "get_double", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Double;
@@ -305,8 +317,8 @@ package body Godot.FileAccess is
    function Get_Real (Self : Godot.FileAccess.FileAccess) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Real_Bind, "FileAccess", "get_real", 1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Real_Bind, "FileAccess", "get_real", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Real;
 
@@ -316,7 +328,7 @@ package body Godot.FileAccess is
       Length_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Length);
       Result : aliased Godot.PackedByteArray;
    begin
-      Runtime.Call (Get_Buffer_Bind, "FileAccess", "get_buffer", 4131300905, Godot.Handle (Self),
+      Runtime.Call (Get_Buffer_Bind, "FileAccess", "get_buffer", 4131300905, Runtime.Not_Null (Godot.Handle (Self)),
          [Length_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Buffer;
@@ -326,8 +338,8 @@ package body Godot.FileAccess is
    function Get_Line (Self : Godot.FileAccess.FileAccess) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Line_Bind, "FileAccess", "get_line", 201670096, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Line_Bind, "FileAccess", "get_line", 201670096, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Line;
 
@@ -335,11 +347,11 @@ package body Godot.FileAccess is
 
    function Get_Csv_Line
      (Self  : Godot.FileAccess.FileAccess;
-      Delim : Godot.GString := +",") return Godot.PackedStringArray is
+      Delim : Godot.GString := ",") return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Csv_Line_Bind, "FileAccess", "get_csv_line", 2358116058, Godot.Handle (Self),
-         [Delim.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Csv_Line_Bind, "FileAccess", "get_csv_line", 2358116058,
+         Runtime.Not_Null (Godot.Handle (Self)), [Delim.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Csv_Line;
 
@@ -348,7 +360,7 @@ package body Godot.FileAccess is
    function Get_As_Text (Self : Godot.FileAccess.FileAccess) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_As_Text_Bind, "FileAccess", "get_as_text", 201670096, Godot.Handle (Self),
+      Runtime.Call (Get_As_Text_Bind, "FileAccess", "get_as_text", 201670096, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_As_Text;
@@ -378,8 +390,8 @@ package body Godot.FileAccess is
    function Is_Big_Endian (Self : Godot.FileAccess.FileAccess) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Big_Endian_Bind, "FileAccess", "is_big_endian", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Big_Endian_Bind, "FileAccess", "is_big_endian", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Big_Endian;
 
@@ -388,8 +400,8 @@ package body Godot.FileAccess is
    procedure Set_Big_Endian (Self : Godot.FileAccess.FileAccess; Big_Endian : Boolean) is
       Big_Endian_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Big_Endian);
    begin
-      Runtime.Call (Set_Big_Endian_Bind, "FileAccess", "set_big_endian", 2586408642, Godot.Handle (Self),
-         [Big_Endian_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Big_Endian_Bind, "FileAccess", "set_big_endian", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Big_Endian_Argument'Address], System.Null_Address);
    end Set_Big_Endian;
 
    Get_Error_Bind : Runtime.Method_Cache;
@@ -397,9 +409,17 @@ package body Godot.FileAccess is
    function Get_Error (Self : Godot.FileAccess.FileAccess) return Godot.Global_Scope.Error is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Error_Bind, "FileAccess", "get_error", 3185525595, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Error_Bind, "FileAccess", "get_error", 3185525595, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Get_Error;
+
+   procedure Get_Error (Self : Godot.FileAccess.FileAccess) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Get_Error (Self => Self);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "FileAccess.get_error: " & Status_Of_Call'Image;
+      end if;
    end Get_Error;
 
    Get_Var_Bind : Runtime.Method_Cache;
@@ -408,7 +428,7 @@ package body Godot.FileAccess is
       Allow_Objects_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Allow_Objects);
       Result : aliased Godot.Variant;
    begin
-      Runtime.Call (Get_Var_Bind, "FileAccess", "get_var", 189129690, Godot.Handle (Self),
+      Runtime.Call (Get_Var_Bind, "FileAccess", "get_var", 189129690, Runtime.Not_Null (Godot.Handle (Self)),
          [Allow_Objects_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Var;
@@ -419,8 +439,8 @@ package body Godot.FileAccess is
       Value_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Value);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Store_8_Bind, "FileAccess", "store_8", 3067735520, Godot.Handle (Self), [Value_Argument'Address],
-         Result'Address);
+      Runtime.Call (Store_8_Bind, "FileAccess", "store_8", 3067735520, Runtime.Not_Null (Godot.Handle (Self)),
+         [Value_Argument'Address], Result'Address);
       return Result /= 0;
    end Store_8;
 
@@ -430,7 +450,7 @@ package body Godot.FileAccess is
       Value_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Value);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Store_16_Bind, "FileAccess", "store_16", 3067735520, Godot.Handle (Self),
+      Runtime.Call (Store_16_Bind, "FileAccess", "store_16", 3067735520, Runtime.Not_Null (Godot.Handle (Self)),
          [Value_Argument'Address], Result'Address);
       return Result /= 0;
    end Store_16;
@@ -441,7 +461,7 @@ package body Godot.FileAccess is
       Value_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Value);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Store_32_Bind, "FileAccess", "store_32", 3067735520, Godot.Handle (Self),
+      Runtime.Call (Store_32_Bind, "FileAccess", "store_32", 3067735520, Runtime.Not_Null (Godot.Handle (Self)),
          [Value_Argument'Address], Result'Address);
       return Result /= 0;
    end Store_32;
@@ -452,7 +472,7 @@ package body Godot.FileAccess is
       Value_Argument : aliased constant Interfaces.Integer_64 := Runtime.To_Integer_64 (Value);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Store_64_Bind, "FileAccess", "store_64", 3067735520, Godot.Handle (Self),
+      Runtime.Call (Store_64_Bind, "FileAccess", "store_64", 3067735520, Runtime.Not_Null (Godot.Handle (Self)),
          [Value_Argument'Address], Result'Address);
       return Result /= 0;
    end Store_64;
@@ -463,7 +483,7 @@ package body Godot.FileAccess is
       Value_Argument : aliased constant Long_Float := Long_Float (Value);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Store_Half_Bind, "FileAccess", "store_half", 330693286, Godot.Handle (Self),
+      Runtime.Call (Store_Half_Bind, "FileAccess", "store_half", 330693286, Runtime.Not_Null (Godot.Handle (Self)),
          [Value_Argument'Address], Result'Address);
       return Result /= 0;
    end Store_Half;
@@ -474,7 +494,7 @@ package body Godot.FileAccess is
       Value_Argument : aliased constant Long_Float := Long_Float (Value);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Store_Float_Bind, "FileAccess", "store_float", 330693286, Godot.Handle (Self),
+      Runtime.Call (Store_Float_Bind, "FileAccess", "store_float", 330693286, Runtime.Not_Null (Godot.Handle (Self)),
          [Value_Argument'Address], Result'Address);
       return Result /= 0;
    end Store_Float;
@@ -485,8 +505,8 @@ package body Godot.FileAccess is
       Value_Argument : aliased constant Long_Float := Value;
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Store_Double_Bind, "FileAccess", "store_double", 330693286, Godot.Handle (Self),
-         [Value_Argument'Address], Result'Address);
+      Runtime.Call (Store_Double_Bind, "FileAccess", "store_double", 330693286,
+         Runtime.Not_Null (Godot.Handle (Self)), [Value_Argument'Address], Result'Address);
       return Result /= 0;
    end Store_Double;
 
@@ -496,7 +516,7 @@ package body Godot.FileAccess is
       Value_Argument : aliased constant Long_Float := Long_Float (Value);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Store_Real_Bind, "FileAccess", "store_real", 330693286, Godot.Handle (Self),
+      Runtime.Call (Store_Real_Bind, "FileAccess", "store_real", 330693286, Runtime.Not_Null (Godot.Handle (Self)),
          [Value_Argument'Address], Result'Address);
       return Result /= 0;
    end Store_Real;
@@ -506,8 +526,8 @@ package body Godot.FileAccess is
    function Store_Buffer (Self : Godot.FileAccess.FileAccess; Buffer : Godot.PackedByteArray) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Store_Buffer_Bind, "FileAccess", "store_buffer", 114037665, Godot.Handle (Self),
-         [Buffer.Value.Native'Address], Result'Address);
+      Runtime.Call (Store_Buffer_Bind, "FileAccess", "store_buffer", 114037665,
+         Runtime.Not_Null (Godot.Handle (Self)), [Buffer.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Store_Buffer;
 
@@ -516,7 +536,7 @@ package body Godot.FileAccess is
    function Store_Line (Self : Godot.FileAccess.FileAccess; Line : Godot.GString) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Store_Line_Bind, "FileAccess", "store_line", 2323990056, Godot.Handle (Self),
+      Runtime.Call (Store_Line_Bind, "FileAccess", "store_line", 2323990056, Runtime.Not_Null (Godot.Handle (Self)),
          [Line.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Store_Line;
@@ -526,11 +546,12 @@ package body Godot.FileAccess is
    function Store_Csv_Line
      (Self   : Godot.FileAccess.FileAccess;
       Values : Godot.PackedStringArray;
-      Delim  : Godot.GString := +",") return Boolean is
+      Delim  : Godot.GString := ",") return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Store_Csv_Line_Bind, "FileAccess", "store_csv_line", 1611473434, Godot.Handle (Self),
-         [Values.Value.Native'Address, Delim.Value.Native'Address], Result'Address);
+      Runtime.Call (Store_Csv_Line_Bind, "FileAccess", "store_csv_line", 1611473434,
+         Runtime.Not_Null (Godot.Handle (Self)), [Values.Value.Native'Address, Delim.Value.Native'Address],
+         Result'Address);
       return Result /= 0;
    end Store_Csv_Line;
 
@@ -539,8 +560,8 @@ package body Godot.FileAccess is
    function Store_String (Self : Godot.FileAccess.FileAccess; String : Godot.GString) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Store_String_Bind, "FileAccess", "store_string", 2323990056, Godot.Handle (Self),
-         [String.Value.Native'Address], Result'Address);
+      Runtime.Call (Store_String_Bind, "FileAccess", "store_string", 2323990056,
+         Runtime.Not_Null (Godot.Handle (Self)), [String.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Store_String;
 
@@ -553,7 +574,7 @@ package body Godot.FileAccess is
       Full_Objects_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Full_Objects);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Store_Var_Bind, "FileAccess", "store_var", 117357437, Godot.Handle (Self),
+      Runtime.Call (Store_Var_Bind, "FileAccess", "store_var", 117357437, Runtime.Not_Null (Godot.Handle (Self)),
          [Value.Value.Native'Address, Full_Objects_Argument'Address], Result'Address);
       return Result /= 0;
    end Store_Var;
@@ -563,8 +584,8 @@ package body Godot.FileAccess is
    function Store_Pascal_String (Self : Godot.FileAccess.FileAccess; String : Godot.GString) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Store_Pascal_String_Bind, "FileAccess", "store_pascal_string", 2323990056, Godot.Handle (Self),
-         [String.Value.Native'Address], Result'Address);
+      Runtime.Call (Store_Pascal_String_Bind, "FileAccess", "store_pascal_string", 2323990056,
+         Runtime.Not_Null (Godot.Handle (Self)), [String.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Store_Pascal_String;
 
@@ -573,8 +594,8 @@ package body Godot.FileAccess is
    function Get_Pascal_String (Self : Godot.FileAccess.FileAccess) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Pascal_String_Bind, "FileAccess", "get_pascal_string", 2841200299, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Pascal_String_Bind, "FileAccess", "get_pascal_string", 2841200299,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Pascal_String;
 
@@ -582,8 +603,8 @@ package body Godot.FileAccess is
 
    procedure Close (Self : Godot.FileAccess.FileAccess) is
    begin
-      Runtime.Call (Close_Bind, "FileAccess", "close", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Close_Bind, "FileAccess", "close", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Close;
 
    File_Exists_Bind : Runtime.Method_Cache;
@@ -650,6 +671,15 @@ package body Godot.FileAccess is
       return Godot.Global_Scope.Error'Enum_Val (Result);
    end Set_Unix_Permissions;
 
+   procedure Set_Unix_Permissions (File : Godot.GString; Permissions : Godot.FileAccess.UnixPermissionFlags) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Set_Unix_Permissions (File => File,
+        Permissions => Permissions);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "FileAccess.set_unix_permissions: " & Status_Of_Call'Image;
+      end if;
+   end Set_Unix_Permissions;
+
    Get_Hidden_Attribute_Bind : Runtime.Method_Cache;
 
    function Get_Hidden_Attribute (File : Godot.GString) return Boolean is
@@ -671,6 +701,14 @@ package body Godot.FileAccess is
       return Godot.Global_Scope.Error'Enum_Val (Result);
    end Set_Hidden_Attribute;
 
+   procedure Set_Hidden_Attribute (File : Godot.GString; Hidden : Boolean) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Set_Hidden_Attribute (File => File, Hidden => Hidden);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "FileAccess.set_hidden_attribute: " & Status_Of_Call'Image;
+      end if;
+   end Set_Hidden_Attribute;
+
    Set_Read_Only_Attribute_Bind : Runtime.Method_Cache;
 
    function Set_Read_Only_Attribute (File : Godot.GString; Ro : Boolean) return Godot.Global_Scope.Error is
@@ -680,6 +718,14 @@ package body Godot.FileAccess is
       Runtime.Call (Set_Read_Only_Attribute_Bind, "FileAccess", "set_read_only_attribute", 2892558115,
          System.Null_Address, [File.Value.Native'Address, Ro_Argument'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Set_Read_Only_Attribute;
+
+   procedure Set_Read_Only_Attribute (File : Godot.GString; Ro : Boolean) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Set_Read_Only_Attribute (File => File, Ro => Ro);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "FileAccess.set_read_only_attribute: " & Status_Of_Call'Image;
+      end if;
    end Set_Read_Only_Attribute;
 
    Get_Read_Only_Attribute_Bind : Runtime.Method_Cache;
@@ -730,6 +776,18 @@ package body Godot.FileAccess is
       return Godot.Global_Scope.Error'Enum_Val (Result);
    end Set_Extended_Attribute;
 
+   procedure Set_Extended_Attribute
+     (File           : Godot.GString;
+      Attribute_Name : Godot.GString;
+      Data           : Godot.PackedByteArray) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Set_Extended_Attribute (File => File,
+        Attribute_Name => Attribute_Name, Data => Data);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "FileAccess.set_extended_attribute: " & Status_Of_Call'Image;
+      end if;
+   end Set_Extended_Attribute;
+
    Set_Extended_Attribute_String_Bind : Runtime.Method_Cache;
 
    function Set_Extended_Attribute_String
@@ -744,6 +802,18 @@ package body Godot.FileAccess is
       return Godot.Global_Scope.Error'Enum_Val (Result);
    end Set_Extended_Attribute_String;
 
+   procedure Set_Extended_Attribute_String
+     (File           : Godot.GString;
+      Attribute_Name : Godot.GString;
+      Data           : Godot.GString) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Set_Extended_Attribute_String (File => File,
+        Attribute_Name => Attribute_Name, Data => Data);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "FileAccess.set_extended_attribute_string: " & Status_Of_Call'Image;
+      end if;
+   end Set_Extended_Attribute_String;
+
    Remove_Extended_Attribute_Bind : Runtime.Method_Cache;
 
    function Remove_Extended_Attribute
@@ -754,6 +824,15 @@ package body Godot.FileAccess is
       Runtime.Call (Remove_Extended_Attribute_Bind, "FileAccess", "remove_extended_attribute", 852856452,
          System.Null_Address, [File.Value.Native'Address, Attribute_Name.Value.Native'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Remove_Extended_Attribute;
+
+   procedure Remove_Extended_Attribute (File : Godot.GString; Attribute_Name : Godot.GString) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Remove_Extended_Attribute (File => File,
+        Attribute_Name => Attribute_Name);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "FileAccess.remove_extended_attribute: " & Status_Of_Call'Image;
+      end if;
    end Remove_Extended_Attribute;
 
    Get_Extended_Attributes_List_Bind : Runtime.Method_Cache;
@@ -780,6 +859,15 @@ package body Godot.FileAccess is
          return Conversions.To_Address (Instance);
       end New_Instance;
 
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
+
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
       begin
@@ -792,8 +880,167 @@ package body Godot.FileAccess is
       begin
          Class := Registry.New_Class (Name, "FileAccess", New_Instance'Unrestricted_Access,
            Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -802,7 +1049,7 @@ package body Godot.FileAccess is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("FileAccess", Godot.FileAccess.FileAccess'Tag, Make'Access);
+      Runtime.Register_Class ("FileAccess", Godot.FileAccess.FileAccess'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

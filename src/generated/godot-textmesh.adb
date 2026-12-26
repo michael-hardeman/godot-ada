@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Font;
 with Godot.Material;
 with Godot.Runtime;
@@ -31,7 +32,7 @@ package body Godot.TextMesh is
 
    function Create return TextMesh'Class is
    begin
-      return TextMesh'Class (Runtime.Construct_Object ("TextMesh", TextMesh'Tag, Counted => True));
+      return TextMesh'Class (Runtime.Construct_Object ("TextMesh", TextMesh'Tag));
    end Create;
 
    Set_Horizontal_Alignment_Bind : Runtime.Method_Cache;
@@ -43,7 +44,7 @@ package body Godot.TextMesh is
         Godot.Global_Scope.HorizontalAlignment'Enum_Rep (Alignment);
    begin
       Runtime.Call (Set_Horizontal_Alignment_Bind, "TextMesh", "set_horizontal_alignment", 2312603777,
-         Godot.Handle (Self), [Alignment_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Alignment_Argument'Address], System.Null_Address);
    end Set_Horizontal_Alignment;
 
    Get_Horizontal_Alignment_Bind : Runtime.Method_Cache;
@@ -52,7 +53,7 @@ package body Godot.TextMesh is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Horizontal_Alignment_Bind, "TextMesh", "get_horizontal_alignment", 341400642,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Global_Scope.HorizontalAlignment'Enum_Val (Result);
    end Get_Horizontal_Alignment;
 
@@ -65,7 +66,7 @@ package body Godot.TextMesh is
         Godot.Global_Scope.VerticalAlignment'Enum_Rep (Alignment);
    begin
       Runtime.Call (Set_Vertical_Alignment_Bind, "TextMesh", "set_vertical_alignment", 1796458609,
-         Godot.Handle (Self), [Alignment_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Alignment_Argument'Address], System.Null_Address);
    end Set_Vertical_Alignment;
 
    Get_Vertical_Alignment_Bind : Runtime.Method_Cache;
@@ -74,7 +75,7 @@ package body Godot.TextMesh is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Vertical_Alignment_Bind, "TextMesh", "get_vertical_alignment", 3274884059,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Global_Scope.VerticalAlignment'Enum_Val (Result);
    end Get_Vertical_Alignment;
 
@@ -82,8 +83,8 @@ package body Godot.TextMesh is
 
    procedure Set_Text (Self : Godot.TextMesh.TextMesh; Text : Godot.GString) is
    begin
-      Runtime.Call (Set_Text_Bind, "TextMesh", "set_text", 83702148, Godot.Handle (Self), [Text.Value.Native'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Text_Bind, "TextMesh", "set_text", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
+         [Text.Value.Native'Address], System.Null_Address);
    end Set_Text;
 
    Get_Text_Bind : Runtime.Method_Cache;
@@ -91,8 +92,8 @@ package body Godot.TextMesh is
    function Get_Text (Self : Godot.TextMesh.TextMesh) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Text_Bind, "TextMesh", "get_text", 201670096, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Text_Bind, "TextMesh", "get_text", 201670096, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Text;
 
@@ -101,7 +102,7 @@ package body Godot.TextMesh is
    procedure Set_Font (Self : Godot.TextMesh.TextMesh; Font_Value : Godot.Font.Font'Class) is
       Font_Value_Argument : aliased constant System.Address := Godot.Handle (Font_Value);
    begin
-      Runtime.Call (Set_Font_Bind, "TextMesh", "set_font", 1262170328, Godot.Handle (Self),
+      Runtime.Call (Set_Font_Bind, "TextMesh", "set_font", 1262170328, Runtime.Not_Null (Godot.Handle (Self)),
          [Font_Value_Argument'Address], System.Null_Address);
    end Set_Font;
 
@@ -110,9 +111,9 @@ package body Godot.TextMesh is
    function Get_Font (Self : Godot.TextMesh.TextMesh) return Godot.Font.Font'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Font_Bind, "TextMesh", "get_font", 3229501585, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
-      return Godot.Font.Font'Class (Runtime.Wrap (Result, Godot.Font.Font'Tag, Counted => True, Owned => True));
+      Runtime.Call (Get_Font_Bind, "TextMesh", "get_font", 3229501585, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Font.Font'Class (Runtime.Wrap (Result, Godot.Font.Font'Tag, Owned => True));
    end Get_Font;
 
    Set_Font_Size_Bind : Runtime.Method_Cache;
@@ -120,8 +121,8 @@ package body Godot.TextMesh is
    procedure Set_Font_Size (Self : Godot.TextMesh.TextMesh; Font_Size : Integer) is
       Font_Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Font_Size);
    begin
-      Runtime.Call (Set_Font_Size_Bind, "TextMesh", "set_font_size", 1286410249, Godot.Handle (Self),
-         [Font_Size_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Font_Size_Bind, "TextMesh", "set_font_size", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Font_Size_Argument'Address], System.Null_Address);
    end Set_Font_Size;
 
    Get_Font_Size_Bind : Runtime.Method_Cache;
@@ -129,8 +130,8 @@ package body Godot.TextMesh is
    function Get_Font_Size (Self : Godot.TextMesh.TextMesh) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Font_Size_Bind, "TextMesh", "get_font_size", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Font_Size_Bind, "TextMesh", "get_font_size", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Font_Size;
 
@@ -139,8 +140,8 @@ package body Godot.TextMesh is
    procedure Set_Line_Spacing (Self : Godot.TextMesh.TextMesh; Line_Spacing : Float) is
       Line_Spacing_Argument : aliased constant Long_Float := Long_Float (Line_Spacing);
    begin
-      Runtime.Call (Set_Line_Spacing_Bind, "TextMesh", "set_line_spacing", 373806689, Godot.Handle (Self),
-         [Line_Spacing_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Line_Spacing_Bind, "TextMesh", "set_line_spacing", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Spacing_Argument'Address], System.Null_Address);
    end Set_Line_Spacing;
 
    Get_Line_Spacing_Bind : Runtime.Method_Cache;
@@ -148,8 +149,8 @@ package body Godot.TextMesh is
    function Get_Line_Spacing (Self : Godot.TextMesh.TextMesh) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Line_Spacing_Bind, "TextMesh", "get_line_spacing", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Line_Spacing_Bind, "TextMesh", "get_line_spacing", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Line_Spacing;
 
@@ -159,8 +160,8 @@ package body Godot.TextMesh is
       Autowrap_Mode_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.TextServer.AutowrapMode'Enum_Rep (Autowrap_Mode);
    begin
-      Runtime.Call (Set_Autowrap_Mode_Bind, "TextMesh", "set_autowrap_mode", 3289138044, Godot.Handle (Self),
-         [Autowrap_Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Autowrap_Mode_Bind, "TextMesh", "set_autowrap_mode", 3289138044,
+         Runtime.Not_Null (Godot.Handle (Self)), [Autowrap_Mode_Argument'Address], System.Null_Address);
    end Set_Autowrap_Mode;
 
    Get_Autowrap_Mode_Bind : Runtime.Method_Cache;
@@ -168,8 +169,8 @@ package body Godot.TextMesh is
    function Get_Autowrap_Mode (Self : Godot.TextMesh.TextMesh) return Godot.TextServer.AutowrapMode is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Autowrap_Mode_Bind, "TextMesh", "get_autowrap_mode", 1549071663, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Autowrap_Mode_Bind, "TextMesh", "get_autowrap_mode", 1549071663,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.AutowrapMode'Enum_Val (Result);
    end Get_Autowrap_Mode;
 
@@ -182,7 +183,7 @@ package body Godot.TextMesh is
         Runtime.To_Integer_64 (Interfaces.Unsigned_64 (Justification_Flags));
    begin
       Runtime.Call (Set_Justification_Flags_Bind, "TextMesh", "set_justification_flags", 2877345813,
-         Godot.Handle (Self), [Justification_Flags_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Justification_Flags_Argument'Address], System.Null_Address);
    end Set_Justification_Flags;
 
    Get_Justification_Flags_Bind : Runtime.Method_Cache;
@@ -191,7 +192,7 @@ package body Godot.TextMesh is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Justification_Flags_Bind, "TextMesh", "get_justification_flags", 1583363614,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.JustificationFlag (Runtime.To_Unsigned_64 (Result));
    end Get_Justification_Flags;
 
@@ -200,8 +201,8 @@ package body Godot.TextMesh is
    procedure Set_Depth (Self : Godot.TextMesh.TextMesh; Depth : Float) is
       Depth_Argument : aliased constant Long_Float := Long_Float (Depth);
    begin
-      Runtime.Call (Set_Depth_Bind, "TextMesh", "set_depth", 373806689, Godot.Handle (Self), [Depth_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Depth_Bind, "TextMesh", "set_depth", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
+         [Depth_Argument'Address], System.Null_Address);
    end Set_Depth;
 
    Get_Depth_Bind : Runtime.Method_Cache;
@@ -209,8 +210,8 @@ package body Godot.TextMesh is
    function Get_Depth (Self : Godot.TextMesh.TextMesh) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Depth_Bind, "TextMesh", "get_depth", 1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Depth_Bind, "TextMesh", "get_depth", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Depth;
 
@@ -219,8 +220,8 @@ package body Godot.TextMesh is
    procedure Set_Width (Self : Godot.TextMesh.TextMesh; Width : Float) is
       Width_Argument : aliased constant Long_Float := Long_Float (Width);
    begin
-      Runtime.Call (Set_Width_Bind, "TextMesh", "set_width", 373806689, Godot.Handle (Self), [Width_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Width_Bind, "TextMesh", "set_width", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
+         [Width_Argument'Address], System.Null_Address);
    end Set_Width;
 
    Get_Width_Bind : Runtime.Method_Cache;
@@ -228,8 +229,8 @@ package body Godot.TextMesh is
    function Get_Width (Self : Godot.TextMesh.TextMesh) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Width_Bind, "TextMesh", "get_width", 1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Width_Bind, "TextMesh", "get_width", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Width;
 
@@ -238,8 +239,8 @@ package body Godot.TextMesh is
    procedure Set_Pixel_Size (Self : Godot.TextMesh.TextMesh; Pixel_Size : Float) is
       Pixel_Size_Argument : aliased constant Long_Float := Long_Float (Pixel_Size);
    begin
-      Runtime.Call (Set_Pixel_Size_Bind, "TextMesh", "set_pixel_size", 373806689, Godot.Handle (Self),
-         [Pixel_Size_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Pixel_Size_Bind, "TextMesh", "set_pixel_size", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Pixel_Size_Argument'Address], System.Null_Address);
    end Set_Pixel_Size;
 
    Get_Pixel_Size_Bind : Runtime.Method_Cache;
@@ -247,8 +248,8 @@ package body Godot.TextMesh is
    function Get_Pixel_Size (Self : Godot.TextMesh.TextMesh) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Pixel_Size_Bind, "TextMesh", "get_pixel_size", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Pixel_Size_Bind, "TextMesh", "get_pixel_size", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Pixel_Size;
 
@@ -257,7 +258,7 @@ package body Godot.TextMesh is
    procedure Set_Offset (Self : Godot.TextMesh.TextMesh; Offset : Godot.Vector2) is
       Offset_Argument : aliased constant Godot.Vector2 := Offset;
    begin
-      Runtime.Call (Set_Offset_Bind, "TextMesh", "set_offset", 743155724, Godot.Handle (Self),
+      Runtime.Call (Set_Offset_Bind, "TextMesh", "set_offset", 743155724, Runtime.Not_Null (Godot.Handle (Self)),
          [Offset_Argument'Address], System.Null_Address);
    end Set_Offset;
 
@@ -266,8 +267,8 @@ package body Godot.TextMesh is
    function Get_Offset (Self : Godot.TextMesh.TextMesh) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Offset_Bind, "TextMesh", "get_offset", 3341600327, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Offset_Bind, "TextMesh", "get_offset", 3341600327, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Offset;
 
@@ -276,8 +277,8 @@ package body Godot.TextMesh is
    procedure Set_Curve_Step (Self : Godot.TextMesh.TextMesh; Curve_Step : Float) is
       Curve_Step_Argument : aliased constant Long_Float := Long_Float (Curve_Step);
    begin
-      Runtime.Call (Set_Curve_Step_Bind, "TextMesh", "set_curve_step", 373806689, Godot.Handle (Self),
-         [Curve_Step_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Curve_Step_Bind, "TextMesh", "set_curve_step", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Curve_Step_Argument'Address], System.Null_Address);
    end Set_Curve_Step;
 
    Get_Curve_Step_Bind : Runtime.Method_Cache;
@@ -285,8 +286,8 @@ package body Godot.TextMesh is
    function Get_Curve_Step (Self : Godot.TextMesh.TextMesh) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Curve_Step_Bind, "TextMesh", "get_curve_step", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Curve_Step_Bind, "TextMesh", "get_curve_step", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Curve_Step;
 
@@ -296,8 +297,8 @@ package body Godot.TextMesh is
       Direction_Value_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.TextServer.Direction'Enum_Rep (Direction_Value);
    begin
-      Runtime.Call (Set_Text_Direction_Bind, "TextMesh", "set_text_direction", 1418190634, Godot.Handle (Self),
-         [Direction_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Text_Direction_Bind, "TextMesh", "set_text_direction", 1418190634,
+         Runtime.Not_Null (Godot.Handle (Self)), [Direction_Value_Argument'Address], System.Null_Address);
    end Set_Text_Direction;
 
    Get_Text_Direction_Bind : Runtime.Method_Cache;
@@ -305,8 +306,8 @@ package body Godot.TextMesh is
    function Get_Text_Direction (Self : Godot.TextMesh.TextMesh) return Godot.TextServer.Direction is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Text_Direction_Bind, "TextMesh", "get_text_direction", 2516697328, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Text_Direction_Bind, "TextMesh", "get_text_direction", 2516697328,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.Direction'Enum_Val (Result);
    end Get_Text_Direction;
 
@@ -314,7 +315,7 @@ package body Godot.TextMesh is
 
    procedure Set_Language (Self : Godot.TextMesh.TextMesh; Language : Godot.GString) is
    begin
-      Runtime.Call (Set_Language_Bind, "TextMesh", "set_language", 83702148, Godot.Handle (Self),
+      Runtime.Call (Set_Language_Bind, "TextMesh", "set_language", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
          [Language.Value.Native'Address], System.Null_Address);
    end Set_Language;
 
@@ -323,7 +324,7 @@ package body Godot.TextMesh is
    function Get_Language (Self : Godot.TextMesh.TextMesh) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Language_Bind, "TextMesh", "get_language", 201670096, Godot.Handle (Self),
+      Runtime.Call (Get_Language_Bind, "TextMesh", "get_language", 201670096, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Language;
@@ -337,7 +338,7 @@ package body Godot.TextMesh is
         Godot.TextServer.StructuredTextParser'Enum_Rep (Parser);
    begin
       Runtime.Call (Set_Structured_Text_Bidi_Override_Bind, "TextMesh", "set_structured_text_bidi_override", 55961453,
-         Godot.Handle (Self), [Parser_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Parser_Argument'Address], System.Null_Address);
    end Set_Structured_Text_Bidi_Override;
 
    Get_Structured_Text_Bidi_Override_Bind : Runtime.Method_Cache;
@@ -347,7 +348,7 @@ package body Godot.TextMesh is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Structured_Text_Bidi_Override_Bind, "TextMesh", "get_structured_text_bidi_override",
-         3385126229, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         3385126229, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.StructuredTextParser'Enum_Val (Result);
    end Get_Structured_Text_Bidi_Override;
 
@@ -356,8 +357,8 @@ package body Godot.TextMesh is
    procedure Set_Structured_Text_Bidi_Override_Options (Self : Godot.TextMesh.TextMesh; Args : Godot.GArray) is
    begin
       Runtime.Call (Set_Structured_Text_Bidi_Override_Options_Bind, "TextMesh",
-         "set_structured_text_bidi_override_options", 381264803, Godot.Handle (Self), [Args.Value.Native'Address],
-         System.Null_Address);
+         "set_structured_text_bidi_override_options", 381264803, Runtime.Not_Null (Godot.Handle (Self)),
+         [Args.Value.Native'Address], System.Null_Address);
    end Set_Structured_Text_Bidi_Override_Options;
 
    Get_Structured_Text_Bidi_Override_Options_Bind : Runtime.Method_Cache;
@@ -366,8 +367,8 @@ package body Godot.TextMesh is
       Result : aliased Godot.GArray;
    begin
       Runtime.Call (Get_Structured_Text_Bidi_Override_Options_Bind, "TextMesh",
-         "get_structured_text_bidi_override_options", 3995934104, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+         "get_structured_text_bidi_override_options", 3995934104, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Structured_Text_Bidi_Override_Options;
 
@@ -376,8 +377,8 @@ package body Godot.TextMesh is
    procedure Set_Uppercase (Self : Godot.TextMesh.TextMesh; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Uppercase_Bind, "TextMesh", "set_uppercase", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Uppercase_Bind, "TextMesh", "set_uppercase", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Uppercase;
 
    Is_Uppercase_Bind : Runtime.Method_Cache;
@@ -385,7 +386,7 @@ package body Godot.TextMesh is
    function Is_Uppercase (Self : Godot.TextMesh.TextMesh) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Uppercase_Bind, "TextMesh", "is_uppercase", 36873697, Godot.Handle (Self),
+      Runtime.Call (Is_Uppercase_Bind, "TextMesh", "is_uppercase", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Uppercase;
@@ -403,6 +404,15 @@ package body Godot.TextMesh is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -620,8 +630,167 @@ package body Godot.TextMesh is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -630,7 +799,7 @@ package body Godot.TextMesh is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("TextMesh", Godot.TextMesh.TextMesh'Tag, Make'Access);
+      Runtime.Register_Class ("TextMesh", Godot.TextMesh.TextMesh'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

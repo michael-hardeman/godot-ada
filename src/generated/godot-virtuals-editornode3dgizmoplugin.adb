@@ -26,7 +26,7 @@ package body Godot.Virtuals.EditorNode3DGizmoPlugin is
       declare
          Stored : Interfaces.Unsigned_8 with Import, Address => Result;
          Value  : constant Boolean := Callback (Self, Godot.Node3D.Node3D'Class (Runtime.Wrap (For_Node_3d_Value,
-           Godot.Node3D.Node3D'Tag, Counted => False, Owned => False)));
+           Godot.Node3D.Node3D'Tag, Owned => False)));
       begin
          Stored := Boolean'Pos (Value);
       end;
@@ -43,8 +43,7 @@ package body Godot.Virtuals.EditorNode3DGizmoPlugin is
       declare
          Stored : System.Address with Import, Address => Result;
          Value  : constant Godot.EditorNode3DGizmo.EditorNode3DGizmo'Class := Callback (Self,
-           Godot.Node3D.Node3D'Class (Runtime.Wrap (For_Node_3d_Value, Godot.Node3D.Node3D'Tag, Counted => False,
-           Owned => False)));
+           Godot.Node3D.Node3D'Class (Runtime.Wrap (For_Node_3d_Value, Godot.Node3D.Node3D'Tag, Owned => False)));
       begin
          Stored := Godot.Handle (Value);
          if Stored /= System.Null_Address then
@@ -132,7 +131,7 @@ package body Godot.Virtuals.EditorNode3DGizmoPlugin is
          return;
       end if;
       Callback (Self, Godot.EditorNode3DGizmo.EditorNode3DGizmo'Class (Runtime.Wrap (Gizmo_Value,
-        Godot.EditorNode3DGizmo.EditorNode3DGizmo'Tag, Counted => True, Owned => False)));
+        Godot.EditorNode3DGizmo.EditorNode3DGizmo'Tag, Owned => False)));
    end Redraw;
 
    procedure Get_Handle_Name (Instance, Arguments, Result : System.Address) is
@@ -146,7 +145,7 @@ package body Godot.Virtuals.EditorNode3DGizmoPlugin is
          return;
       end if;
       Godot.Store (Result, Callback (Self, Godot.EditorNode3DGizmo.EditorNode3DGizmo'Class (Runtime.Wrap (Gizmo_Value,
-        Godot.EditorNode3DGizmo.EditorNode3DGizmo'Tag, Counted => True, Owned => False)), Integer (Handle_Id_Value),
+        Godot.EditorNode3DGizmo.EditorNode3DGizmo'Tag, Owned => False)), Integer (Handle_Id_Value),
         Secondary_Value /= 0));
    end Get_Handle_Name;
 
@@ -164,7 +163,7 @@ package body Godot.Virtuals.EditorNode3DGizmoPlugin is
          Stored : Interfaces.Unsigned_8 with Import, Address => Result;
          Value  : constant Boolean := Callback (Self,
            Godot.EditorNode3DGizmo.EditorNode3DGizmo'Class (Runtime.Wrap (Gizmo_Value,
-           Godot.EditorNode3DGizmo.EditorNode3DGizmo'Tag, Counted => True, Owned => False)), Integer (Handle_Id_Value),
+           Godot.EditorNode3DGizmo.EditorNode3DGizmo'Tag, Owned => False)), Integer (Handle_Id_Value),
            Secondary_Value /= 0);
       begin
          Stored := Boolean'Pos (Value);
@@ -182,7 +181,7 @@ package body Godot.Virtuals.EditorNode3DGizmoPlugin is
          return;
       end if;
       Godot.Store (Result, Callback (Self, Godot.EditorNode3DGizmo.EditorNode3DGizmo'Class (Runtime.Wrap (Gizmo_Value,
-        Godot.EditorNode3DGizmo.EditorNode3DGizmo'Tag, Counted => True, Owned => False)), Integer (Handle_Id_Value),
+        Godot.EditorNode3DGizmo.EditorNode3DGizmo'Tag, Owned => False)), Integer (Handle_Id_Value),
         Secondary_Value /= 0));
    end Get_Handle_Value;
 
@@ -197,7 +196,7 @@ package body Godot.Virtuals.EditorNode3DGizmoPlugin is
          return;
       end if;
       Callback (Self, Godot.EditorNode3DGizmo.EditorNode3DGizmo'Class (Runtime.Wrap (Gizmo_Value,
-        Godot.EditorNode3DGizmo.EditorNode3DGizmo'Tag, Counted => True, Owned => False)), Integer (Handle_Id_Value),
+        Godot.EditorNode3DGizmo.EditorNode3DGizmo'Tag, Owned => False)), Integer (Handle_Id_Value),
         Secondary_Value /= 0);
    end Begin_Handle_Action;
 
@@ -214,9 +213,9 @@ package body Godot.Virtuals.EditorNode3DGizmoPlugin is
          return;
       end if;
       Callback (Self, Godot.EditorNode3DGizmo.EditorNode3DGizmo'Class (Runtime.Wrap (Gizmo_Value,
-        Godot.EditorNode3DGizmo.EditorNode3DGizmo'Tag, Counted => True, Owned => False)), Integer (Handle_Id_Value),
+        Godot.EditorNode3DGizmo.EditorNode3DGizmo'Tag, Owned => False)), Integer (Handle_Id_Value),
         Secondary_Value /= 0, Godot.Camera3D.Camera3D'Class (Runtime.Wrap (Camera_Value, Godot.Camera3D.Camera3D'Tag,
-        Counted => False, Owned => False)), Screen_Pos_Value);
+        Owned => False)), Screen_Pos_Value);
    end Set_Handle;
 
    procedure Commit_Handle (Instance, Arguments, Result : System.Address) is
@@ -231,7 +230,7 @@ package body Godot.Virtuals.EditorNode3DGizmoPlugin is
          return;
       end if;
       Callback (Self, Godot.EditorNode3DGizmo.EditorNode3DGizmo'Class (Runtime.Wrap (Gizmo_Value,
-        Godot.EditorNode3DGizmo.EditorNode3DGizmo'Tag, Counted => True, Owned => False)), Integer (Handle_Id_Value),
+        Godot.EditorNode3DGizmo.EditorNode3DGizmo'Tag, Owned => False)), Integer (Handle_Id_Value),
         Secondary_Value /= 0, Godot.Variant_At (Registry.Argument (Arguments, 4)), Cancel_Value /= 0);
    end Commit_Handle;
 
@@ -249,9 +248,9 @@ package body Godot.Virtuals.EditorNode3DGizmoPlugin is
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Integer := Callback (Self,
            Godot.EditorNode3DGizmo.EditorNode3DGizmo'Class (Runtime.Wrap (Gizmo_Value,
-           Godot.EditorNode3DGizmo.EditorNode3DGizmo'Tag, Counted => True, Owned => False)),
-           Godot.Camera3D.Camera3D'Class (Runtime.Wrap (Camera_Value, Godot.Camera3D.Camera3D'Tag, Counted => False,
-           Owned => False)), Screen_Pos_Value);
+           Godot.EditorNode3DGizmo.EditorNode3DGizmo'Tag, Owned => False)),
+           Godot.Camera3D.Camera3D'Class (Runtime.Wrap (Camera_Value, Godot.Camera3D.Camera3D'Tag, Owned => False)),
+           Screen_Pos_Value);
       begin
          Stored := Interfaces.Integer_64 (Value);
       end;
@@ -267,9 +266,9 @@ package body Godot.Virtuals.EditorNode3DGizmoPlugin is
          return;
       end if;
       Godot.Store (Result, Callback (Self, Godot.EditorNode3DGizmo.EditorNode3DGizmo'Class (Runtime.Wrap (Gizmo_Value,
-        Godot.EditorNode3DGizmo.EditorNode3DGizmo'Tag, Counted => True, Owned => False)),
-        Godot.Camera3D.Camera3D'Class (Runtime.Wrap (Camera_Value, Godot.Camera3D.Camera3D'Tag, Counted => False,
-        Owned => False)), Godot.GArray_At (Registry.Argument (Arguments, 3))));
+        Godot.EditorNode3DGizmo.EditorNode3DGizmo'Tag, Owned => False)),
+        Godot.Camera3D.Camera3D'Class (Runtime.Wrap (Camera_Value, Godot.Camera3D.Camera3D'Tag, Owned => False)),
+        Godot.GArray_At (Registry.Argument (Arguments, 3))));
    end Subgizmos_Intersect_Frustum;
 
    procedure Get_Subgizmo_Transform (Instance, Arguments, Result : System.Address) is
@@ -285,8 +284,7 @@ package body Godot.Virtuals.EditorNode3DGizmoPlugin is
          Stored : Godot.Transform3D with Import, Address => Result;
          Value  : constant Godot.Transform3D := Callback (Self,
            Godot.EditorNode3DGizmo.EditorNode3DGizmo'Class (Runtime.Wrap (Gizmo_Value,
-           Godot.EditorNode3DGizmo.EditorNode3DGizmo'Tag, Counted => True, Owned => False)),
-           Integer (Subgizmo_Id_Value));
+           Godot.EditorNode3DGizmo.EditorNode3DGizmo'Tag, Owned => False)), Integer (Subgizmo_Id_Value));
       begin
          Stored := Value;
       end;
@@ -303,8 +301,7 @@ package body Godot.Virtuals.EditorNode3DGizmoPlugin is
          return;
       end if;
       Callback (Self, Godot.EditorNode3DGizmo.EditorNode3DGizmo'Class (Runtime.Wrap (Gizmo_Value,
-        Godot.EditorNode3DGizmo.EditorNode3DGizmo'Tag, Counted => True, Owned => False)), Integer (Subgizmo_Id_Value),
-        Transform_Value);
+        Godot.EditorNode3DGizmo.EditorNode3DGizmo'Tag, Owned => False)), Integer (Subgizmo_Id_Value), Transform_Value);
    end Set_Subgizmo_Transform;
 
    procedure Commit_Subgizmos (Instance, Arguments, Result : System.Address) is
@@ -317,7 +314,7 @@ package body Godot.Virtuals.EditorNode3DGizmoPlugin is
          return;
       end if;
       Callback (Self, Godot.EditorNode3DGizmo.EditorNode3DGizmo'Class (Runtime.Wrap (Gizmo_Value,
-        Godot.EditorNode3DGizmo.EditorNode3DGizmo'Tag, Counted => True, Owned => False)),
+        Godot.EditorNode3DGizmo.EditorNode3DGizmo'Tag, Owned => False)),
         Godot.PackedInt32Array_At (Registry.Argument (Arguments, 2)), Godot.GArray_At (Registry.Argument (Arguments,
         3)), Cancel_Value /= 0);
    end Commit_Subgizmos;

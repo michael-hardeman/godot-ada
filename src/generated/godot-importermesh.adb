@@ -2,6 +2,7 @@
 --  Regenerate with: make generate
 
 with Godot.ArrayMesh;
+with Godot.Callables;
 with Godot.Material;
 with Godot.Mesh;
 with Godot.Runtime;
@@ -29,7 +30,7 @@ package body Godot.ImporterMesh is
 
    function Create return ImporterMesh'Class is
    begin
-      return ImporterMesh'Class (Runtime.Construct_Object ("ImporterMesh", ImporterMesh'Tag, Counted => True));
+      return ImporterMesh'Class (Runtime.Construct_Object ("ImporterMesh", ImporterMesh'Tag));
    end Create;
 
    Merge_Importer_Meshes_Bind : Runtime.Method_Cache;
@@ -45,15 +46,15 @@ package body Godot.ImporterMesh is
          System.Null_Address, [Importer_Meshes.Value.Native'Address, Relative_Transforms.Value.Native'Address,
          Deduplicate_Surfaces_Argument'Address], Result'Address);
       return Godot.ImporterMesh.ImporterMesh'Class (Runtime.Wrap (Result, Godot.ImporterMesh.ImporterMesh'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end Merge_Importer_Meshes;
 
    Add_Blend_Shape_Bind : Runtime.Method_Cache;
 
    procedure Add_Blend_Shape (Self : Godot.ImporterMesh.ImporterMesh; Name : Godot.GString) is
    begin
-      Runtime.Call (Add_Blend_Shape_Bind, "ImporterMesh", "add_blend_shape", 83702148, Godot.Handle (Self),
-         [Name.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Add_Blend_Shape_Bind, "ImporterMesh", "add_blend_shape", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], System.Null_Address);
    end Add_Blend_Shape;
 
    Get_Blend_Shape_Count_Bind : Runtime.Method_Cache;
@@ -62,7 +63,7 @@ package body Godot.ImporterMesh is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Blend_Shape_Count_Bind, "ImporterMesh", "get_blend_shape_count", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Blend_Shape_Count;
 
@@ -74,8 +75,8 @@ package body Godot.ImporterMesh is
       Blend_Shape_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Blend_Shape_Idx);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Blend_Shape_Name_Bind, "ImporterMesh", "get_blend_shape_name", 844755477, Godot.Handle (Self),
-         [Blend_Shape_Idx_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Blend_Shape_Name_Bind, "ImporterMesh", "get_blend_shape_name", 844755477,
+         Runtime.Not_Null (Godot.Handle (Self)), [Blend_Shape_Idx_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Blend_Shape_Name;
 
@@ -84,8 +85,8 @@ package body Godot.ImporterMesh is
    procedure Set_Blend_Shape_Mode (Self : Godot.ImporterMesh.ImporterMesh; Mode : Godot.Mesh.BlendShapeMode) is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.Mesh.BlendShapeMode'Enum_Rep (Mode);
    begin
-      Runtime.Call (Set_Blend_Shape_Mode_Bind, "ImporterMesh", "set_blend_shape_mode", 227983991, Godot.Handle (Self),
-         [Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Blend_Shape_Mode_Bind, "ImporterMesh", "set_blend_shape_mode", 227983991,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Blend_Shape_Mode;
 
    Get_Blend_Shape_Mode_Bind : Runtime.Method_Cache;
@@ -93,8 +94,8 @@ package body Godot.ImporterMesh is
    function Get_Blend_Shape_Mode (Self : Godot.ImporterMesh.ImporterMesh) return Godot.Mesh.BlendShapeMode is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Blend_Shape_Mode_Bind, "ImporterMesh", "get_blend_shape_mode", 836485024, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Blend_Shape_Mode_Bind, "ImporterMesh", "get_blend_shape_mode", 836485024,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Mesh.BlendShapeMode'Enum_Val (Result);
    end Get_Blend_Shape_Mode;
 
@@ -104,19 +105,37 @@ package body Godot.ImporterMesh is
      (Self           : Godot.ImporterMesh.ImporterMesh;
       Primitive      : Godot.Mesh.PrimitiveType;
       Arrays         : Godot.GArray;
-      Blend_Shapes   : Godot.GArray;
+      Blend_Shapes   : Godot.GArray := Godot.Empty;
       Lods           : Godot.Dictionary := Godot.Empty;
       Material_Value : Godot.Material.Material'Class;
-      Name           : Godot.GString := +"";
+      Name           : Godot.GString := "";
       Flags          : Interfaces.Unsigned_64 := 0) is
       Primitive_Argument : aliased constant Interfaces.Integer_64 := Godot.Mesh.PrimitiveType'Enum_Rep (Primitive);
       Material_Value_Argument : aliased constant System.Address := Godot.Handle (Material_Value);
       Flags_Argument : aliased constant Interfaces.Integer_64 := Runtime.To_Integer_64 (Flags);
    begin
-      Runtime.Call (Add_Surface_Bind, "ImporterMesh", "add_surface", 1740448849, Godot.Handle (Self),
-         [Primitive_Argument'Address, Arrays.Value.Native'Address, Blend_Shapes.Value.Native'Address,
-         Lods.Value.Native'Address, Material_Value_Argument'Address, Name.Value.Native'Address,
-         Flags_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Surface_Bind, "ImporterMesh", "add_surface", 1740448849,
+         Runtime.Not_Null (Godot.Handle (Self)), [Primitive_Argument'Address, Arrays.Value.Native'Address,
+         Blend_Shapes.Value.Native'Address, Lods.Value.Native'Address, Material_Value_Argument'Address,
+         Name.Value.Native'Address, Flags_Argument'Address], System.Null_Address);
+   end Add_Surface;
+
+   procedure Add_Surface
+     (Self         : Godot.ImporterMesh.ImporterMesh;
+      Primitive    : Godot.Mesh.PrimitiveType;
+      Arrays       : Godot.GArray;
+      Blend_Shapes : Godot.GArray := Godot.Empty;
+      Lods         : Godot.Dictionary := Godot.Empty;
+      Name         : Godot.GString := "";
+      Flags        : Interfaces.Unsigned_64 := 0) is
+      Primitive_Argument : aliased constant Interfaces.Integer_64 := Godot.Mesh.PrimitiveType'Enum_Rep (Primitive);
+      Material_Value_Argument : aliased constant System.Address := System.Null_Address;
+      Flags_Argument : aliased constant Interfaces.Integer_64 := Runtime.To_Integer_64 (Flags);
+   begin
+      Runtime.Call (Add_Surface_Bind, "ImporterMesh", "add_surface", 1740448849,
+         Runtime.Not_Null (Godot.Handle (Self)), [Primitive_Argument'Address, Arrays.Value.Native'Address,
+         Blend_Shapes.Value.Native'Address, Lods.Value.Native'Address, Material_Value_Argument'Address,
+         Name.Value.Native'Address, Flags_Argument'Address], System.Null_Address);
    end Add_Surface;
 
    Get_Surface_Count_Bind : Runtime.Method_Cache;
@@ -124,8 +143,8 @@ package body Godot.ImporterMesh is
    function Get_Surface_Count (Self : Godot.ImporterMesh.ImporterMesh) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Surface_Count_Bind, "ImporterMesh", "get_surface_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Surface_Count_Bind, "ImporterMesh", "get_surface_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Surface_Count;
 
@@ -138,7 +157,7 @@ package body Godot.ImporterMesh is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Surface_Primitive_Type_Bind, "ImporterMesh", "get_surface_primitive_type", 3552571330,
-         Godot.Handle (Self), [Surface_Idx_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Surface_Idx_Argument'Address], Result'Address);
       return Godot.Mesh.PrimitiveType'Enum_Val (Result);
    end Get_Surface_Primitive_Type;
 
@@ -148,8 +167,8 @@ package body Godot.ImporterMesh is
       Surface_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Surface_Idx);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Surface_Name_Bind, "ImporterMesh", "get_surface_name", 844755477, Godot.Handle (Self),
-         [Surface_Idx_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Surface_Name_Bind, "ImporterMesh", "get_surface_name", 844755477,
+         Runtime.Not_Null (Godot.Handle (Self)), [Surface_Idx_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Surface_Name;
 
@@ -159,8 +178,8 @@ package body Godot.ImporterMesh is
       Surface_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Surface_Idx);
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Surface_Arrays_Bind, "ImporterMesh", "get_surface_arrays", 663333327, Godot.Handle (Self),
-         [Surface_Idx_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Surface_Arrays_Bind, "ImporterMesh", "get_surface_arrays", 663333327,
+         Runtime.Not_Null (Godot.Handle (Self)), [Surface_Idx_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Surface_Arrays;
 
@@ -175,7 +194,7 @@ package body Godot.ImporterMesh is
       Result : aliased Godot.GArray;
    begin
       Runtime.Call (Get_Surface_Blend_Shape_Arrays_Bind, "ImporterMesh", "get_surface_blend_shape_arrays", 2345056839,
-         Godot.Handle (Self), [Surface_Idx_Argument'Address, Blend_Shape_Idx_Argument'Address],
+         Runtime.Not_Null (Godot.Handle (Self)), [Surface_Idx_Argument'Address, Blend_Shape_Idx_Argument'Address],
          Result.Value.Native'Address);
       return Result;
    end Get_Surface_Blend_Shape_Arrays;
@@ -187,7 +206,7 @@ package body Godot.ImporterMesh is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Surface_Lod_Count_Bind, "ImporterMesh", "get_surface_lod_count", 923996154,
-         Godot.Handle (Self), [Surface_Idx_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Surface_Idx_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Surface_Lod_Count;
 
@@ -202,7 +221,8 @@ package body Godot.ImporterMesh is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Surface_Lod_Size_Bind, "ImporterMesh", "get_surface_lod_size", 3085491603,
-         Godot.Handle (Self), [Surface_Idx_Argument'Address, Lod_Idx_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Surface_Idx_Argument'Address, Lod_Idx_Argument'Address],
+         Result'Address);
       return Float (Result);
    end Get_Surface_Lod_Size;
 
@@ -217,7 +237,8 @@ package body Godot.ImporterMesh is
       Result : aliased Godot.PackedInt32Array;
    begin
       Runtime.Call (Get_Surface_Lod_Indices_Bind, "ImporterMesh", "get_surface_lod_indices", 1265128013,
-         Godot.Handle (Self), [Surface_Idx_Argument'Address, Lod_Idx_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Surface_Idx_Argument'Address, Lod_Idx_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Get_Surface_Lod_Indices;
 
@@ -230,9 +251,8 @@ package body Godot.ImporterMesh is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Surface_Material_Bind, "ImporterMesh", "get_surface_material", 2897466400,
-         Godot.Handle (Self), [Surface_Idx_Argument'Address], Result'Address);
-      return Godot.Material.Material'Class (Runtime.Wrap (Result, Godot.Material.Material'Tag, Counted => True,
-         Owned => True));
+         Runtime.Not_Null (Godot.Handle (Self)), [Surface_Idx_Argument'Address], Result'Address);
+      return Godot.Material.Material'Class (Runtime.Wrap (Result, Godot.Material.Material'Tag, Owned => True));
    end Get_Surface_Material;
 
    Get_Surface_Format_Bind : Runtime.Method_Cache;
@@ -243,8 +263,8 @@ package body Godot.ImporterMesh is
       Surface_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Surface_Idx);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Surface_Format_Bind, "ImporterMesh", "get_surface_format", 923996154, Godot.Handle (Self),
-         [Surface_Idx_Argument'Address], Result'Address);
+      Runtime.Call (Get_Surface_Format_Bind, "ImporterMesh", "get_surface_format", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Surface_Idx_Argument'Address], Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Get_Surface_Format;
 
@@ -256,8 +276,9 @@ package body Godot.ImporterMesh is
       Name        : Godot.GString) is
       Surface_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Surface_Idx);
    begin
-      Runtime.Call (Set_Surface_Name_Bind, "ImporterMesh", "set_surface_name", 501894301, Godot.Handle (Self),
-         [Surface_Idx_Argument'Address, Name.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Surface_Name_Bind, "ImporterMesh", "set_surface_name", 501894301,
+         Runtime.Not_Null (Godot.Handle (Self)), [Surface_Idx_Argument'Address, Name.Value.Native'Address],
+         System.Null_Address);
    end Set_Surface_Name;
 
    Set_Surface_Material_Bind : Runtime.Method_Cache;
@@ -270,7 +291,8 @@ package body Godot.ImporterMesh is
       Material_Value_Argument : aliased constant System.Address := Godot.Handle (Material_Value);
    begin
       Runtime.Call (Set_Surface_Material_Bind, "ImporterMesh", "set_surface_material", 3671737478,
-         Godot.Handle (Self), [Surface_Idx_Argument'Address, Material_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Surface_Idx_Argument'Address, Material_Value_Argument'Address],
+         System.Null_Address);
    end Set_Surface_Material;
 
    Generate_Lods_Bind : Runtime.Method_Cache;
@@ -283,9 +305,9 @@ package body Godot.ImporterMesh is
       Normal_Merge_Angle_Argument : aliased constant Long_Float := Long_Float (Normal_Merge_Angle);
       Normal_Split_Angle_Argument : aliased constant Long_Float := Long_Float (Normal_Split_Angle);
    begin
-      Runtime.Call (Generate_Lods_Bind, "ImporterMesh", "generate_lods", 2491878677, Godot.Handle (Self),
-         [Normal_Merge_Angle_Argument'Address, Normal_Split_Angle_Argument'Address,
-         Bone_Transform_Array.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Generate_Lods_Bind, "ImporterMesh", "generate_lods", 2491878677,
+         Runtime.Not_Null (Godot.Handle (Self)), [Normal_Merge_Angle_Argument'Address,
+         Normal_Split_Angle_Argument'Address, Bone_Transform_Array.Value.Native'Address], System.Null_Address);
    end Generate_Lods;
 
    Get_Mesh_Bind : Runtime.Method_Cache;
@@ -296,10 +318,18 @@ package body Godot.ImporterMesh is
       Base_Mesh_Argument : aliased constant System.Address := Godot.Handle (Base_Mesh);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Mesh_Bind, "ImporterMesh", "get_mesh", 1457573577, Godot.Handle (Self),
+      Runtime.Call (Get_Mesh_Bind, "ImporterMesh", "get_mesh", 1457573577, Runtime.Not_Null (Godot.Handle (Self)),
          [Base_Mesh_Argument'Address], Result'Address);
-      return Godot.ArrayMesh.ArrayMesh'Class (Runtime.Wrap (Result, Godot.ArrayMesh.ArrayMesh'Tag, Counted => True,
-         Owned => True));
+      return Godot.ArrayMesh.ArrayMesh'Class (Runtime.Wrap (Result, Godot.ArrayMesh.ArrayMesh'Tag, Owned => True));
+   end Get_Mesh;
+
+   function Get_Mesh (Self : Godot.ImporterMesh.ImporterMesh) return Godot.ArrayMesh.ArrayMesh'Class is
+      Base_Mesh_Argument : aliased constant System.Address := System.Null_Address;
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Get_Mesh_Bind, "ImporterMesh", "get_mesh", 1457573577, Runtime.Not_Null (Godot.Handle (Self)),
+         [Base_Mesh_Argument'Address], Result'Address);
+      return Godot.ArrayMesh.ArrayMesh'Class (Runtime.Wrap (Result, Godot.ArrayMesh.ArrayMesh'Tag, Owned => True));
    end Get_Mesh;
 
    From_Mesh_Bind : Runtime.Method_Cache;
@@ -311,15 +341,15 @@ package body Godot.ImporterMesh is
       Runtime.Call (From_Mesh_Bind, "ImporterMesh", "from_mesh", 283226343, System.Null_Address,
          [Mesh_Value_Argument'Address], Result'Address);
       return Godot.ImporterMesh.ImporterMesh'Class (Runtime.Wrap (Result, Godot.ImporterMesh.ImporterMesh'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end From_Mesh;
 
    Clear_Bind : Runtime.Method_Cache;
 
    procedure Clear (Self : Godot.ImporterMesh.ImporterMesh) is
    begin
-      Runtime.Call (Clear_Bind, "ImporterMesh", "clear", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Clear_Bind, "ImporterMesh", "clear", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear;
 
    Set_Lightmap_Size_Hint_Bind : Runtime.Method_Cache;
@@ -328,7 +358,7 @@ package body Godot.ImporterMesh is
       Size_Argument : aliased constant Godot.Vector2i := Size;
    begin
       Runtime.Call (Set_Lightmap_Size_Hint_Bind, "ImporterMesh", "set_lightmap_size_hint", 1130785943,
-         Godot.Handle (Self), [Size_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Size_Argument'Address], System.Null_Address);
    end Set_Lightmap_Size_Hint;
 
    Get_Lightmap_Size_Hint_Bind : Runtime.Method_Cache;
@@ -337,7 +367,7 @@ package body Godot.ImporterMesh is
       Result : aliased Godot.Vector2i;
    begin
       Runtime.Call (Get_Lightmap_Size_Hint_Bind, "ImporterMesh", "get_lightmap_size_hint", 3690982128,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Lightmap_Size_Hint;
 
@@ -354,6 +384,15 @@ package body Godot.ImporterMesh is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -407,8 +446,167 @@ package body Godot.ImporterMesh is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -417,7 +615,7 @@ package body Godot.ImporterMesh is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("ImporterMesh", Godot.ImporterMesh.ImporterMesh'Tag, Make'Access);
+      Runtime.Register_Class ("ImporterMesh", Godot.ImporterMesh.ImporterMesh'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

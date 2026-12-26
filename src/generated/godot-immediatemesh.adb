@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Material;
 with Godot.Runtime;
 with Godot.Virtuals;
@@ -28,7 +29,7 @@ package body Godot.ImmediateMesh is
 
    function Create return ImmediateMesh'Class is
    begin
-      return ImmediateMesh'Class (Runtime.Construct_Object ("ImmediateMesh", ImmediateMesh'Tag, Counted => True));
+      return ImmediateMesh'Class (Runtime.Construct_Object ("ImmediateMesh", ImmediateMesh'Tag));
    end Create;
 
    Surface_Begin_Bind : Runtime.Method_Cache;
@@ -40,8 +41,18 @@ package body Godot.ImmediateMesh is
       Primitive_Argument : aliased constant Interfaces.Integer_64 := Godot.Mesh.PrimitiveType'Enum_Rep (Primitive);
       Material_Value_Argument : aliased constant System.Address := Godot.Handle (Material_Value);
    begin
-      Runtime.Call (Surface_Begin_Bind, "ImmediateMesh", "surface_begin", 2794442543, Godot.Handle (Self),
-         [Primitive_Argument'Address, Material_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Surface_Begin_Bind, "ImmediateMesh", "surface_begin", 2794442543,
+         Runtime.Not_Null (Godot.Handle (Self)), [Primitive_Argument'Address, Material_Value_Argument'Address],
+         System.Null_Address);
+   end Surface_Begin;
+
+   procedure Surface_Begin (Self : Godot.ImmediateMesh.ImmediateMesh; Primitive : Godot.Mesh.PrimitiveType) is
+      Primitive_Argument : aliased constant Interfaces.Integer_64 := Godot.Mesh.PrimitiveType'Enum_Rep (Primitive);
+      Material_Value_Argument : aliased constant System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Surface_Begin_Bind, "ImmediateMesh", "surface_begin", 2794442543,
+         Runtime.Not_Null (Godot.Handle (Self)), [Primitive_Argument'Address, Material_Value_Argument'Address],
+         System.Null_Address);
    end Surface_Begin;
 
    Surface_Set_Color_Bind : Runtime.Method_Cache;
@@ -49,8 +60,8 @@ package body Godot.ImmediateMesh is
    procedure Surface_Set_Color (Self : Godot.ImmediateMesh.ImmediateMesh; Color_Value : Godot.Color) is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
-      Runtime.Call (Surface_Set_Color_Bind, "ImmediateMesh", "surface_set_color", 2920490490, Godot.Handle (Self),
-         [Color_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Surface_Set_Color_Bind, "ImmediateMesh", "surface_set_color", 2920490490,
+         Runtime.Not_Null (Godot.Handle (Self)), [Color_Value_Argument'Address], System.Null_Address);
    end Surface_Set_Color;
 
    Surface_Set_Normal_Bind : Runtime.Method_Cache;
@@ -58,8 +69,8 @@ package body Godot.ImmediateMesh is
    procedure Surface_Set_Normal (Self : Godot.ImmediateMesh.ImmediateMesh; Normal : Godot.Vector3) is
       Normal_Argument : aliased constant Godot.Vector3 := Normal;
    begin
-      Runtime.Call (Surface_Set_Normal_Bind, "ImmediateMesh", "surface_set_normal", 3460891852, Godot.Handle (Self),
-         [Normal_Argument'Address], System.Null_Address);
+      Runtime.Call (Surface_Set_Normal_Bind, "ImmediateMesh", "surface_set_normal", 3460891852,
+         Runtime.Not_Null (Godot.Handle (Self)), [Normal_Argument'Address], System.Null_Address);
    end Surface_Set_Normal;
 
    Surface_Set_Tangent_Bind : Runtime.Method_Cache;
@@ -67,8 +78,8 @@ package body Godot.ImmediateMesh is
    procedure Surface_Set_Tangent (Self : Godot.ImmediateMesh.ImmediateMesh; Tangent : Godot.Plane) is
       Tangent_Argument : aliased constant Godot.Plane := Tangent;
    begin
-      Runtime.Call (Surface_Set_Tangent_Bind, "ImmediateMesh", "surface_set_tangent", 3505987427, Godot.Handle (Self),
-         [Tangent_Argument'Address], System.Null_Address);
+      Runtime.Call (Surface_Set_Tangent_Bind, "ImmediateMesh", "surface_set_tangent", 3505987427,
+         Runtime.Not_Null (Godot.Handle (Self)), [Tangent_Argument'Address], System.Null_Address);
    end Surface_Set_Tangent;
 
    Surface_Set_Uv_Bind : Runtime.Method_Cache;
@@ -76,8 +87,8 @@ package body Godot.ImmediateMesh is
    procedure Surface_Set_Uv (Self : Godot.ImmediateMesh.ImmediateMesh; Uv : Godot.Vector2) is
       Uv_Argument : aliased constant Godot.Vector2 := Uv;
    begin
-      Runtime.Call (Surface_Set_Uv_Bind, "ImmediateMesh", "surface_set_uv", 743155724, Godot.Handle (Self),
-         [Uv_Argument'Address], System.Null_Address);
+      Runtime.Call (Surface_Set_Uv_Bind, "ImmediateMesh", "surface_set_uv", 743155724,
+         Runtime.Not_Null (Godot.Handle (Self)), [Uv_Argument'Address], System.Null_Address);
    end Surface_Set_Uv;
 
    Surface_Set_Uv_2_Bind : Runtime.Method_Cache;
@@ -85,8 +96,8 @@ package body Godot.ImmediateMesh is
    procedure Surface_Set_Uv_2 (Self : Godot.ImmediateMesh.ImmediateMesh; Uv_2 : Godot.Vector2) is
       Uv_2_Argument : aliased constant Godot.Vector2 := Uv_2;
    begin
-      Runtime.Call (Surface_Set_Uv_2_Bind, "ImmediateMesh", "surface_set_uv2", 743155724, Godot.Handle (Self),
-         [Uv_2_Argument'Address], System.Null_Address);
+      Runtime.Call (Surface_Set_Uv_2_Bind, "ImmediateMesh", "surface_set_uv2", 743155724,
+         Runtime.Not_Null (Godot.Handle (Self)), [Uv_2_Argument'Address], System.Null_Address);
    end Surface_Set_Uv_2;
 
    Surface_Add_Vertex_Bind : Runtime.Method_Cache;
@@ -94,8 +105,8 @@ package body Godot.ImmediateMesh is
    procedure Surface_Add_Vertex (Self : Godot.ImmediateMesh.ImmediateMesh; Vertex : Godot.Vector3) is
       Vertex_Argument : aliased constant Godot.Vector3 := Vertex;
    begin
-      Runtime.Call (Surface_Add_Vertex_Bind, "ImmediateMesh", "surface_add_vertex", 3460891852, Godot.Handle (Self),
-         [Vertex_Argument'Address], System.Null_Address);
+      Runtime.Call (Surface_Add_Vertex_Bind, "ImmediateMesh", "surface_add_vertex", 3460891852,
+         Runtime.Not_Null (Godot.Handle (Self)), [Vertex_Argument'Address], System.Null_Address);
    end Surface_Add_Vertex;
 
    Surface_Add_Vertex_2d_Bind : Runtime.Method_Cache;
@@ -104,23 +115,23 @@ package body Godot.ImmediateMesh is
       Vertex_Argument : aliased constant Godot.Vector2 := Vertex;
    begin
       Runtime.Call (Surface_Add_Vertex_2d_Bind, "ImmediateMesh", "surface_add_vertex_2d", 743155724,
-         Godot.Handle (Self), [Vertex_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Vertex_Argument'Address], System.Null_Address);
    end Surface_Add_Vertex_2d;
 
    Surface_End_Bind : Runtime.Method_Cache;
 
    procedure Surface_End (Self : Godot.ImmediateMesh.ImmediateMesh) is
    begin
-      Runtime.Call (Surface_End_Bind, "ImmediateMesh", "surface_end", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Surface_End_Bind, "ImmediateMesh", "surface_end", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Surface_End;
 
    Clear_Surfaces_Bind : Runtime.Method_Cache;
 
    procedure Clear_Surfaces (Self : Godot.ImmediateMesh.ImmediateMesh) is
    begin
-      Runtime.Call (Clear_Surfaces_Bind, "ImmediateMesh", "clear_surfaces", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Clear_Surfaces_Bind, "ImmediateMesh", "clear_surfaces", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear_Surfaces;
 
    package body Extension is
@@ -136,6 +147,15 @@ package body Godot.ImmediateMesh is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -343,8 +363,167 @@ package body Godot.ImmediateMesh is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -353,7 +532,7 @@ package body Godot.ImmediateMesh is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("ImmediateMesh", Godot.ImmediateMesh.ImmediateMesh'Tag, Make'Access);
+      Runtime.Register_Class ("ImmediateMesh", Godot.ImmediateMesh.ImmediateMesh'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

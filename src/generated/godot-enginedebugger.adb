@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.EngineProfiler;
 with Godot.Runtime;
 with Godot.ScriptLanguage;
@@ -30,12 +31,12 @@ package body Godot.EngineDebugger is
    function Singleton return EngineDebugger is
    begin
       return EngineDebugger (Runtime.Wrap (Runtime.Singleton (Singleton_Object, "EngineDebugger"), EngineDebugger'Tag,
-        Counted => False, Owned => False));
+        Owned => False));
    end Singleton;
 
    function Create return EngineDebugger'Class is
    begin
-      return EngineDebugger'Class (Runtime.Construct_Object ("EngineDebugger", EngineDebugger'Tag, Counted => False));
+      return EngineDebugger'Class (Runtime.Construct_Object ("EngineDebugger", EngineDebugger'Tag));
    end Create;
 
    Is_Active_Bind : Runtime.Method_Cache;
@@ -43,7 +44,7 @@ package body Godot.EngineDebugger is
    function Is_Active (Self : Godot.EngineDebugger.EngineDebugger) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Active_Bind, "EngineDebugger", "is_active", 2240911060, Godot.Handle (Self),
+      Runtime.Call (Is_Active_Bind, "EngineDebugger", "is_active", 2240911060, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Active;
@@ -56,8 +57,9 @@ package body Godot.EngineDebugger is
       Profiler : Godot.EngineProfiler.EngineProfiler'Class) is
       Profiler_Argument : aliased constant System.Address := Godot.Handle (Profiler);
    begin
-      Runtime.Call (Register_Profiler_Bind, "EngineDebugger", "register_profiler", 3651669560, Godot.Handle (Self),
-         [Name.Value.Native'Address, Profiler_Argument'Address], System.Null_Address);
+      Runtime.Call (Register_Profiler_Bind, "EngineDebugger", "register_profiler", 3651669560,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Profiler_Argument'Address],
+         System.Null_Address);
    end Register_Profiler;
 
    Unregister_Profiler_Bind : Runtime.Method_Cache;
@@ -65,7 +67,7 @@ package body Godot.EngineDebugger is
    procedure Unregister_Profiler (Self : Godot.EngineDebugger.EngineDebugger; Name : Godot.StringName) is
    begin
       Runtime.Call (Unregister_Profiler_Bind, "EngineDebugger", "unregister_profiler", 3304788590,
-         Godot.Handle (Self), [Name.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], System.Null_Address);
    end Unregister_Profiler;
 
    Is_Profiling_Bind : Runtime.Method_Cache;
@@ -73,8 +75,8 @@ package body Godot.EngineDebugger is
    function Is_Profiling (Self : Godot.EngineDebugger.EngineDebugger; Name : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Profiling_Bind, "EngineDebugger", "is_profiling", 2041966384, Godot.Handle (Self),
-         [Name.Value.Native'Address], Result'Address);
+      Runtime.Call (Is_Profiling_Bind, "EngineDebugger", "is_profiling", 2041966384,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Is_Profiling;
 
@@ -83,8 +85,8 @@ package body Godot.EngineDebugger is
    function Has_Profiler (Self : Godot.EngineDebugger.EngineDebugger; Name : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Profiler_Bind, "EngineDebugger", "has_profiler", 2041966384, Godot.Handle (Self),
-         [Name.Value.Native'Address], Result'Address);
+      Runtime.Call (Has_Profiler_Bind, "EngineDebugger", "has_profiler", 2041966384,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Profiler;
 
@@ -96,7 +98,8 @@ package body Godot.EngineDebugger is
       Data : Godot.GArray) is
    begin
       Runtime.Call (Profiler_Add_Frame_Data_Bind, "EngineDebugger", "profiler_add_frame_data", 1895267858,
-         Godot.Handle (Self), [Name.Value.Native'Address, Data.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Data.Value.Native'Address],
+         System.Null_Address);
    end Profiler_Add_Frame_Data;
 
    Profiler_Enable_Bind : Runtime.Method_Cache;
@@ -108,8 +111,9 @@ package body Godot.EngineDebugger is
       Arguments : Godot.GArray := Godot.Empty) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Profiler_Enable_Bind, "EngineDebugger", "profiler_enable", 3192561009, Godot.Handle (Self),
-         [Name.Value.Native'Address, Enable_Argument'Address, Arguments.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Profiler_Enable_Bind, "EngineDebugger", "profiler_enable", 3192561009,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Enable_Argument'Address,
+         Arguments.Value.Native'Address], System.Null_Address);
    end Profiler_Enable;
 
    Register_Message_Capture_Bind : Runtime.Method_Cache;
@@ -120,7 +124,8 @@ package body Godot.EngineDebugger is
       Callable_Value : Godot.Callable) is
    begin
       Runtime.Call (Register_Message_Capture_Bind, "EngineDebugger", "register_message_capture", 1874754934,
-         Godot.Handle (Self), [Name.Value.Native'Address, Callable_Value.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Callable_Value.Value.Native'Address],
+         System.Null_Address);
    end Register_Message_Capture;
 
    Unregister_Message_Capture_Bind : Runtime.Method_Cache;
@@ -128,7 +133,7 @@ package body Godot.EngineDebugger is
    procedure Unregister_Message_Capture (Self : Godot.EngineDebugger.EngineDebugger; Name : Godot.StringName) is
    begin
       Runtime.Call (Unregister_Message_Capture_Bind, "EngineDebugger", "unregister_message_capture", 3304788590,
-         Godot.Handle (Self), [Name.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], System.Null_Address);
    end Unregister_Message_Capture;
 
    Has_Capture_Bind : Runtime.Method_Cache;
@@ -136,8 +141,8 @@ package body Godot.EngineDebugger is
    function Has_Capture (Self : Godot.EngineDebugger.EngineDebugger; Name : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Capture_Bind, "EngineDebugger", "has_capture", 2041966384, Godot.Handle (Self),
-         [Name.Value.Native'Address], Result'Address);
+      Runtime.Call (Has_Capture_Bind, "EngineDebugger", "has_capture", 2041966384,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Capture;
 
@@ -145,7 +150,7 @@ package body Godot.EngineDebugger is
 
    procedure Line_Poll (Self : Godot.EngineDebugger.EngineDebugger) is
    begin
-      Runtime.Call (Line_Poll_Bind, "EngineDebugger", "line_poll", 3218959716, Godot.Handle (Self),
+      Runtime.Call (Line_Poll_Bind, "EngineDebugger", "line_poll", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, System.Null_Address);
    end Line_Poll;
 
@@ -156,8 +161,9 @@ package body Godot.EngineDebugger is
       Message : Godot.GString;
       Data    : Godot.GArray) is
    begin
-      Runtime.Call (Send_Message_Bind, "EngineDebugger", "send_message", 1209351045, Godot.Handle (Self),
-         [Message.Value.Native'Address, Data.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Send_Message_Bind, "EngineDebugger", "send_message", 1209351045,
+         Runtime.Not_Null (Godot.Handle (Self)), [Message.Value.Native'Address, Data.Value.Native'Address],
+         System.Null_Address);
    end Send_Message;
 
    Debug_Bind : Runtime.Method_Cache;
@@ -169,7 +175,7 @@ package body Godot.EngineDebugger is
       Can_Continue_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Can_Continue);
       Is_Error_Breakpoint_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Is_Error_Breakpoint);
    begin
-      Runtime.Call (Debug_Bind, "EngineDebugger", "debug", 2751962654, Godot.Handle (Self),
+      Runtime.Call (Debug_Bind, "EngineDebugger", "debug", 2751962654, Runtime.Not_Null (Godot.Handle (Self)),
          [Can_Continue_Argument'Address, Is_Error_Breakpoint_Argument'Address], System.Null_Address);
    end Debug;
 
@@ -184,9 +190,9 @@ package body Godot.EngineDebugger is
       Can_Continue_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Can_Continue);
       Is_Error_Breakpoint_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Is_Error_Breakpoint);
    begin
-      Runtime.Call (Script_Debug_Bind, "EngineDebugger", "script_debug", 2442343672, Godot.Handle (Self),
-         [Language_Argument'Address, Can_Continue_Argument'Address, Is_Error_Breakpoint_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Script_Debug_Bind, "EngineDebugger", "script_debug", 2442343672,
+         Runtime.Not_Null (Godot.Handle (Self)), [Language_Argument'Address, Can_Continue_Argument'Address,
+         Is_Error_Breakpoint_Argument'Address], System.Null_Address);
    end Script_Debug;
 
    Set_Lines_Left_Bind : Runtime.Method_Cache;
@@ -194,8 +200,8 @@ package body Godot.EngineDebugger is
    procedure Set_Lines_Left (Self : Godot.EngineDebugger.EngineDebugger; Lines : Integer) is
       Lines_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Lines);
    begin
-      Runtime.Call (Set_Lines_Left_Bind, "EngineDebugger", "set_lines_left", 1286410249, Godot.Handle (Self),
-         [Lines_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Lines_Left_Bind, "EngineDebugger", "set_lines_left", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Lines_Argument'Address], System.Null_Address);
    end Set_Lines_Left;
 
    Get_Lines_Left_Bind : Runtime.Method_Cache;
@@ -203,8 +209,8 @@ package body Godot.EngineDebugger is
    function Get_Lines_Left (Self : Godot.EngineDebugger.EngineDebugger) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Lines_Left_Bind, "EngineDebugger", "get_lines_left", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Lines_Left_Bind, "EngineDebugger", "get_lines_left", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Lines_Left;
 
@@ -213,7 +219,7 @@ package body Godot.EngineDebugger is
    procedure Set_Depth (Self : Godot.EngineDebugger.EngineDebugger; Depth : Integer) is
       Depth_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Depth);
    begin
-      Runtime.Call (Set_Depth_Bind, "EngineDebugger", "set_depth", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Set_Depth_Bind, "EngineDebugger", "set_depth", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Depth_Argument'Address], System.Null_Address);
    end Set_Depth;
 
@@ -222,7 +228,7 @@ package body Godot.EngineDebugger is
    function Get_Depth (Self : Godot.EngineDebugger.EngineDebugger) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Depth_Bind, "EngineDebugger", "get_depth", 3905245786, Godot.Handle (Self),
+      Runtime.Call (Get_Depth_Bind, "EngineDebugger", "get_depth", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Depth;
@@ -236,8 +242,8 @@ package body Godot.EngineDebugger is
       Line_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Line);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Breakpoint_Bind, "EngineDebugger", "is_breakpoint", 921227809, Godot.Handle (Self),
-         [Line_Argument'Address, Source.Value.Native'Address], Result'Address);
+      Runtime.Call (Is_Breakpoint_Bind, "EngineDebugger", "is_breakpoint", 921227809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address, Source.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Is_Breakpoint;
 
@@ -247,7 +253,7 @@ package body Godot.EngineDebugger is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Skipping_Breakpoints_Bind, "EngineDebugger", "is_skipping_breakpoints", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Skipping_Breakpoints;
 
@@ -259,8 +265,9 @@ package body Godot.EngineDebugger is
       Source : Godot.StringName) is
       Line_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Line);
    begin
-      Runtime.Call (Insert_Breakpoint_Bind, "EngineDebugger", "insert_breakpoint", 3780747571, Godot.Handle (Self),
-         [Line_Argument'Address, Source.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Insert_Breakpoint_Bind, "EngineDebugger", "insert_breakpoint", 3780747571,
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address, Source.Value.Native'Address],
+         System.Null_Address);
    end Insert_Breakpoint;
 
    Remove_Breakpoint_Bind : Runtime.Method_Cache;
@@ -271,16 +278,139 @@ package body Godot.EngineDebugger is
       Source : Godot.StringName) is
       Line_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Line);
    begin
-      Runtime.Call (Remove_Breakpoint_Bind, "EngineDebugger", "remove_breakpoint", 3780747571, Godot.Handle (Self),
-         [Line_Argument'Address, Source.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Remove_Breakpoint_Bind, "EngineDebugger", "remove_breakpoint", 3780747571,
+         Runtime.Not_Null (Godot.Handle (Self)), [Line_Argument'Address, Source.Value.Native'Address],
+         System.Null_Address);
    end Remove_Breakpoint;
 
    Clear_Breakpoints_Bind : Runtime.Method_Cache;
 
    procedure Clear_Breakpoints (Self : Godot.EngineDebugger.EngineDebugger) is
    begin
-      Runtime.Call (Clear_Breakpoints_Bind, "EngineDebugger", "clear_breakpoints", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Clear_Breakpoints_Bind, "EngineDebugger", "clear_breakpoints", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
+   end Clear_Breakpoints;
+
+   function Is_Active return Boolean is
+   begin
+      return Is_Active (Singleton);
+   end Is_Active;
+
+   procedure Register_Profiler (Name : Godot.StringName; Profiler : Godot.EngineProfiler.EngineProfiler'Class) is
+   begin
+      Register_Profiler (Singleton, Name => Name, Profiler => Profiler);
+   end Register_Profiler;
+
+   procedure Unregister_Profiler (Name : Godot.StringName) is
+   begin
+      Unregister_Profiler (Singleton, Name => Name);
+   end Unregister_Profiler;
+
+   function Is_Profiling (Name : Godot.StringName) return Boolean is
+   begin
+      return Is_Profiling (Singleton, Name => Name);
+   end Is_Profiling;
+
+   function Has_Profiler (Name : Godot.StringName) return Boolean is
+   begin
+      return Has_Profiler (Singleton, Name => Name);
+   end Has_Profiler;
+
+   procedure Profiler_Add_Frame_Data (Name : Godot.StringName; Data : Godot.GArray) is
+   begin
+      Profiler_Add_Frame_Data (Singleton, Name => Name, Data => Data);
+   end Profiler_Add_Frame_Data;
+
+   procedure Profiler_Enable
+     (Name      : Godot.StringName;
+      Enable    : Boolean;
+      Arguments : Godot.GArray := Godot.Empty) is
+   begin
+      Profiler_Enable (Singleton, Name => Name, Enable => Enable, Arguments => Arguments);
+   end Profiler_Enable;
+
+   procedure Register_Message_Capture (Name : Godot.StringName; Callable_Value : Godot.Callable) is
+   begin
+      Register_Message_Capture (Singleton, Name => Name, Callable_Value => Callable_Value);
+   end Register_Message_Capture;
+
+   procedure Unregister_Message_Capture (Name : Godot.StringName) is
+   begin
+      Unregister_Message_Capture (Singleton, Name => Name);
+   end Unregister_Message_Capture;
+
+   function Has_Capture (Name : Godot.StringName) return Boolean is
+   begin
+      return Has_Capture (Singleton, Name => Name);
+   end Has_Capture;
+
+   procedure Line_Poll is
+   begin
+      Line_Poll (Singleton);
+   end Line_Poll;
+
+   procedure Send_Message (Message : Godot.GString; Data : Godot.GArray) is
+   begin
+      Send_Message (Singleton, Message => Message, Data => Data);
+   end Send_Message;
+
+   procedure Debug (Can_Continue : Boolean := True; Is_Error_Breakpoint : Boolean := False) is
+   begin
+      Debug (Singleton, Can_Continue => Can_Continue, Is_Error_Breakpoint => Is_Error_Breakpoint);
+   end Debug;
+
+   procedure Script_Debug
+     (Language            : Godot.ScriptLanguage.ScriptLanguage'Class;
+      Can_Continue        : Boolean := True;
+      Is_Error_Breakpoint : Boolean := False) is
+   begin
+      Script_Debug (Singleton, Language => Language, Can_Continue => Can_Continue,
+        Is_Error_Breakpoint => Is_Error_Breakpoint);
+   end Script_Debug;
+
+   procedure Set_Lines_Left (Lines : Integer) is
+   begin
+      Set_Lines_Left (Singleton, Lines => Lines);
+   end Set_Lines_Left;
+
+   function Get_Lines_Left return Integer is
+   begin
+      return Get_Lines_Left (Singleton);
+   end Get_Lines_Left;
+
+   procedure Set_Depth (Depth : Integer) is
+   begin
+      Set_Depth (Singleton, Depth => Depth);
+   end Set_Depth;
+
+   function Get_Depth return Integer is
+   begin
+      return Get_Depth (Singleton);
+   end Get_Depth;
+
+   function Is_Breakpoint (Line : Integer; Source : Godot.StringName) return Boolean is
+   begin
+      return Is_Breakpoint (Singleton, Line => Line, Source => Source);
+   end Is_Breakpoint;
+
+   function Is_Skipping_Breakpoints return Boolean is
+   begin
+      return Is_Skipping_Breakpoints (Singleton);
+   end Is_Skipping_Breakpoints;
+
+   procedure Insert_Breakpoint (Line : Integer; Source : Godot.StringName) is
+   begin
+      Insert_Breakpoint (Singleton, Line => Line, Source => Source);
+   end Insert_Breakpoint;
+
+   procedure Remove_Breakpoint (Line : Integer; Source : Godot.StringName) is
+   begin
+      Remove_Breakpoint (Singleton, Line => Line, Source => Source);
+   end Remove_Breakpoint;
+
+   procedure Clear_Breakpoints is
+   begin
+      Clear_Breakpoints (Singleton);
    end Clear_Breakpoints;
 
    package body Extension is
@@ -297,6 +427,15 @@ package body Godot.EngineDebugger is
          return Conversions.To_Address (Instance);
       end New_Instance;
 
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
+
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
       begin
@@ -309,8 +448,167 @@ package body Godot.EngineDebugger is
       begin
          Class := Registry.New_Class (Name, "EngineDebugger", New_Instance'Unrestricted_Access,
            Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -319,7 +617,7 @@ package body Godot.EngineDebugger is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("EngineDebugger", Godot.EngineDebugger.EngineDebugger'Tag, Make'Access);
+      Runtime.Register_Class ("EngineDebugger", Godot.EngineDebugger.EngineDebugger'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

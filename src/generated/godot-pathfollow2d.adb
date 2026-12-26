@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Virtuals;
@@ -29,7 +30,7 @@ package body Godot.PathFollow2D is
 
    function Create return PathFollow2D'Class is
    begin
-      return PathFollow2D'Class (Runtime.Construct_Object ("PathFollow2D", PathFollow2D'Tag, Counted => False));
+      return PathFollow2D'Class (Runtime.Construct_Object ("PathFollow2D", PathFollow2D'Tag));
    end Create;
 
    Set_Progress_Bind : Runtime.Method_Cache;
@@ -37,8 +38,8 @@ package body Godot.PathFollow2D is
    procedure Set_Progress (Self : Godot.PathFollow2D.PathFollow2D; Progress : Float) is
       Progress_Argument : aliased constant Long_Float := Long_Float (Progress);
    begin
-      Runtime.Call (Set_Progress_Bind, "PathFollow2D", "set_progress", 373806689, Godot.Handle (Self),
-         [Progress_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Progress_Bind, "PathFollow2D", "set_progress", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Progress_Argument'Address], System.Null_Address);
    end Set_Progress;
 
    Get_Progress_Bind : Runtime.Method_Cache;
@@ -46,8 +47,8 @@ package body Godot.PathFollow2D is
    function Get_Progress (Self : Godot.PathFollow2D.PathFollow2D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Progress_Bind, "PathFollow2D", "get_progress", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Progress_Bind, "PathFollow2D", "get_progress", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Progress;
 
@@ -56,8 +57,8 @@ package body Godot.PathFollow2D is
    procedure Set_H_Offset (Self : Godot.PathFollow2D.PathFollow2D; H_Offset : Float) is
       H_Offset_Argument : aliased constant Long_Float := Long_Float (H_Offset);
    begin
-      Runtime.Call (Set_H_Offset_Bind, "PathFollow2D", "set_h_offset", 373806689, Godot.Handle (Self),
-         [H_Offset_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_H_Offset_Bind, "PathFollow2D", "set_h_offset", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [H_Offset_Argument'Address], System.Null_Address);
    end Set_H_Offset;
 
    Get_H_Offset_Bind : Runtime.Method_Cache;
@@ -65,8 +66,8 @@ package body Godot.PathFollow2D is
    function Get_H_Offset (Self : Godot.PathFollow2D.PathFollow2D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_H_Offset_Bind, "PathFollow2D", "get_h_offset", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_H_Offset_Bind, "PathFollow2D", "get_h_offset", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_H_Offset;
 
@@ -75,8 +76,8 @@ package body Godot.PathFollow2D is
    procedure Set_V_Offset (Self : Godot.PathFollow2D.PathFollow2D; V_Offset : Float) is
       V_Offset_Argument : aliased constant Long_Float := Long_Float (V_Offset);
    begin
-      Runtime.Call (Set_V_Offset_Bind, "PathFollow2D", "set_v_offset", 373806689, Godot.Handle (Self),
-         [V_Offset_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_V_Offset_Bind, "PathFollow2D", "set_v_offset", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [V_Offset_Argument'Address], System.Null_Address);
    end Set_V_Offset;
 
    Get_V_Offset_Bind : Runtime.Method_Cache;
@@ -84,8 +85,8 @@ package body Godot.PathFollow2D is
    function Get_V_Offset (Self : Godot.PathFollow2D.PathFollow2D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_V_Offset_Bind, "PathFollow2D", "get_v_offset", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_V_Offset_Bind, "PathFollow2D", "get_v_offset", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_V_Offset;
 
@@ -94,8 +95,8 @@ package body Godot.PathFollow2D is
    procedure Set_Progress_Ratio (Self : Godot.PathFollow2D.PathFollow2D; Ratio : Float) is
       Ratio_Argument : aliased constant Long_Float := Long_Float (Ratio);
    begin
-      Runtime.Call (Set_Progress_Ratio_Bind, "PathFollow2D", "set_progress_ratio", 373806689, Godot.Handle (Self),
-         [Ratio_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Progress_Ratio_Bind, "PathFollow2D", "set_progress_ratio", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Ratio_Argument'Address], System.Null_Address);
    end Set_Progress_Ratio;
 
    Get_Progress_Ratio_Bind : Runtime.Method_Cache;
@@ -103,8 +104,8 @@ package body Godot.PathFollow2D is
    function Get_Progress_Ratio (Self : Godot.PathFollow2D.PathFollow2D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Progress_Ratio_Bind, "PathFollow2D", "get_progress_ratio", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Progress_Ratio_Bind, "PathFollow2D", "get_progress_ratio", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Progress_Ratio;
 
@@ -113,8 +114,8 @@ package body Godot.PathFollow2D is
    procedure Set_Rotates (Self : Godot.PathFollow2D.PathFollow2D; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Rotates_Bind, "PathFollow2D", "set_rotates", 2586408642, Godot.Handle (Self),
-         [Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Rotates_Bind, "PathFollow2D", "set_rotates", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Rotates;
 
    Is_Rotating_Bind : Runtime.Method_Cache;
@@ -122,7 +123,7 @@ package body Godot.PathFollow2D is
    function Is_Rotating (Self : Godot.PathFollow2D.PathFollow2D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Rotating_Bind, "PathFollow2D", "is_rotating", 36873697, Godot.Handle (Self),
+      Runtime.Call (Is_Rotating_Bind, "PathFollow2D", "is_rotating", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Rotating;
@@ -133,7 +134,7 @@ package body Godot.PathFollow2D is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Cubic_Interpolation_Bind, "PathFollow2D", "set_cubic_interpolation", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Cubic_Interpolation;
 
    Get_Cubic_Interpolation_Bind : Runtime.Method_Cache;
@@ -142,7 +143,7 @@ package body Godot.PathFollow2D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Cubic_Interpolation_Bind, "PathFollow2D", "get_cubic_interpolation", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Cubic_Interpolation;
 
@@ -151,7 +152,7 @@ package body Godot.PathFollow2D is
    procedure Set_Loop (Self : Godot.PathFollow2D.PathFollow2D; Loop_Value : Boolean) is
       Loop_Value_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Loop_Value);
    begin
-      Runtime.Call (Set_Loop_Bind, "PathFollow2D", "set_loop", 2586408642, Godot.Handle (Self),
+      Runtime.Call (Set_Loop_Bind, "PathFollow2D", "set_loop", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
          [Loop_Value_Argument'Address], System.Null_Address);
    end Set_Loop;
 
@@ -160,8 +161,8 @@ package body Godot.PathFollow2D is
    function Has_Loop (Self : Godot.PathFollow2D.PathFollow2D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Loop_Bind, "PathFollow2D", "has_loop", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Has_Loop_Bind, "PathFollow2D", "has_loop", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Has_Loop;
 
@@ -178,6 +179,15 @@ package body Godot.PathFollow2D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -322,8 +332,167 @@ package body Godot.PathFollow2D is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -332,7 +501,7 @@ package body Godot.PathFollow2D is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("PathFollow2D", Godot.PathFollow2D.PathFollow2D'Tag, Make'Access);
+      Runtime.Register_Class ("PathFollow2D", Godot.PathFollow2D.PathFollow2D'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

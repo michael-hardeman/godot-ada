@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Skeleton3D;
@@ -31,7 +32,7 @@ package body Godot.ConvertTransformModifier3D is
    function Create return ConvertTransformModifier3D'Class is
    begin
       return ConvertTransformModifier3D'Class (Runtime.Construct_Object ("ConvertTransformModifier3D",
-        ConvertTransformModifier3D'Tag, Counted => False));
+        ConvertTransformModifier3D'Tag));
    end Create;
 
    Set_Apply_Transform_Mode_Bind : Runtime.Method_Cache;
@@ -45,8 +46,8 @@ package body Godot.ConvertTransformModifier3D is
         Godot.ConvertTransformModifier3D.TransformMode'Enum_Rep (Transform_Mode);
    begin
       Runtime.Call (Set_Apply_Transform_Mode_Bind, "ConvertTransformModifier3D", "set_apply_transform_mode",
-         1386463405, Godot.Handle (Self), [Index_Argument'Address, Transform_Mode_Argument'Address],
-         System.Null_Address);
+         1386463405, Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address,
+         Transform_Mode_Argument'Address], System.Null_Address);
    end Set_Apply_Transform_Mode;
 
    Get_Apply_Transform_Mode_Bind : Runtime.Method_Cache;
@@ -58,7 +59,7 @@ package body Godot.ConvertTransformModifier3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Apply_Transform_Mode_Bind, "ConvertTransformModifier3D", "get_apply_transform_mode",
-         3234663511, Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         3234663511, Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Godot.ConvertTransformModifier3D.TransformMode'Enum_Val (Result);
    end Get_Apply_Transform_Mode;
 
@@ -72,7 +73,7 @@ package body Godot.ConvertTransformModifier3D is
       Axis_Argument : aliased constant Interfaces.Integer_64 := Godot.Vector3_Axis'Enum_Rep (Axis);
    begin
       Runtime.Call (Set_Apply_Axis_Bind, "ConvertTransformModifier3D", "set_apply_axis", 776736805,
-         Godot.Handle (Self), [Index_Argument'Address, Axis_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Axis_Argument'Address], System.Null_Address);
    end Set_Apply_Axis;
 
    Get_Apply_Axis_Bind : Runtime.Method_Cache;
@@ -84,7 +85,7 @@ package body Godot.ConvertTransformModifier3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Apply_Axis_Bind, "ConvertTransformModifier3D", "get_apply_axis", 4131134770,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Godot.Vector3_Axis'Enum_Val (Result);
    end Get_Apply_Axis;
 
@@ -98,7 +99,8 @@ package body Godot.ConvertTransformModifier3D is
       Range_Min_Argument : aliased constant Long_Float := Long_Float (Range_Min);
    begin
       Runtime.Call (Set_Apply_Range_Min_Bind, "ConvertTransformModifier3D", "set_apply_range_min", 1602489585,
-         Godot.Handle (Self), [Index_Argument'Address, Range_Min_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Range_Min_Argument'Address],
+         System.Null_Address);
    end Set_Apply_Range_Min;
 
    Get_Apply_Range_Min_Bind : Runtime.Method_Cache;
@@ -110,7 +112,7 @@ package body Godot.ConvertTransformModifier3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Apply_Range_Min_Bind, "ConvertTransformModifier3D", "get_apply_range_min", 2339986948,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Float (Result);
    end Get_Apply_Range_Min;
 
@@ -124,7 +126,8 @@ package body Godot.ConvertTransformModifier3D is
       Range_Max_Argument : aliased constant Long_Float := Long_Float (Range_Max);
    begin
       Runtime.Call (Set_Apply_Range_Max_Bind, "ConvertTransformModifier3D", "set_apply_range_max", 1602489585,
-         Godot.Handle (Self), [Index_Argument'Address, Range_Max_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Range_Max_Argument'Address],
+         System.Null_Address);
    end Set_Apply_Range_Max;
 
    Get_Apply_Range_Max_Bind : Runtime.Method_Cache;
@@ -136,7 +139,7 @@ package body Godot.ConvertTransformModifier3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Apply_Range_Max_Bind, "ConvertTransformModifier3D", "get_apply_range_max", 2339986948,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Float (Result);
    end Get_Apply_Range_Max;
 
@@ -151,8 +154,8 @@ package body Godot.ConvertTransformModifier3D is
         Godot.ConvertTransformModifier3D.TransformMode'Enum_Rep (Transform_Mode);
    begin
       Runtime.Call (Set_Reference_Transform_Mode_Bind, "ConvertTransformModifier3D", "set_reference_transform_mode",
-         1386463405, Godot.Handle (Self), [Index_Argument'Address, Transform_Mode_Argument'Address],
-         System.Null_Address);
+         1386463405, Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address,
+         Transform_Mode_Argument'Address], System.Null_Address);
    end Set_Reference_Transform_Mode;
 
    Get_Reference_Transform_Mode_Bind : Runtime.Method_Cache;
@@ -164,7 +167,7 @@ package body Godot.ConvertTransformModifier3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Reference_Transform_Mode_Bind, "ConvertTransformModifier3D", "get_reference_transform_mode",
-         3234663511, Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         3234663511, Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Godot.ConvertTransformModifier3D.TransformMode'Enum_Val (Result);
    end Get_Reference_Transform_Mode;
 
@@ -178,7 +181,7 @@ package body Godot.ConvertTransformModifier3D is
       Axis_Argument : aliased constant Interfaces.Integer_64 := Godot.Vector3_Axis'Enum_Rep (Axis);
    begin
       Runtime.Call (Set_Reference_Axis_Bind, "ConvertTransformModifier3D", "set_reference_axis", 776736805,
-         Godot.Handle (Self), [Index_Argument'Address, Axis_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Axis_Argument'Address], System.Null_Address);
    end Set_Reference_Axis;
 
    Get_Reference_Axis_Bind : Runtime.Method_Cache;
@@ -190,7 +193,7 @@ package body Godot.ConvertTransformModifier3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Reference_Axis_Bind, "ConvertTransformModifier3D", "get_reference_axis", 4131134770,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Godot.Vector3_Axis'Enum_Val (Result);
    end Get_Reference_Axis;
 
@@ -204,7 +207,8 @@ package body Godot.ConvertTransformModifier3D is
       Range_Min_Argument : aliased constant Long_Float := Long_Float (Range_Min);
    begin
       Runtime.Call (Set_Reference_Range_Min_Bind, "ConvertTransformModifier3D", "set_reference_range_min", 1602489585,
-         Godot.Handle (Self), [Index_Argument'Address, Range_Min_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Range_Min_Argument'Address],
+         System.Null_Address);
    end Set_Reference_Range_Min;
 
    Get_Reference_Range_Min_Bind : Runtime.Method_Cache;
@@ -216,7 +220,7 @@ package body Godot.ConvertTransformModifier3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Reference_Range_Min_Bind, "ConvertTransformModifier3D", "get_reference_range_min", 2339986948,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Float (Result);
    end Get_Reference_Range_Min;
 
@@ -230,7 +234,8 @@ package body Godot.ConvertTransformModifier3D is
       Range_Max_Argument : aliased constant Long_Float := Long_Float (Range_Max);
    begin
       Runtime.Call (Set_Reference_Range_Max_Bind, "ConvertTransformModifier3D", "set_reference_range_max", 1602489585,
-         Godot.Handle (Self), [Index_Argument'Address, Range_Max_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Range_Max_Argument'Address],
+         System.Null_Address);
    end Set_Reference_Range_Max;
 
    Get_Reference_Range_Max_Bind : Runtime.Method_Cache;
@@ -242,7 +247,7 @@ package body Godot.ConvertTransformModifier3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Reference_Range_Max_Bind, "ConvertTransformModifier3D", "get_reference_range_max", 2339986948,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Float (Result);
    end Get_Reference_Range_Max;
 
@@ -255,8 +260,9 @@ package body Godot.ConvertTransformModifier3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Global_Bind, "ConvertTransformModifier3D", "set_global", 300928843, Godot.Handle (Self),
-         [Index_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Global_Bind, "ConvertTransformModifier3D", "set_global", 300928843,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Enabled_Argument'Address],
+         System.Null_Address);
    end Set_Global;
 
    Is_Global_Bind : Runtime.Method_Cache;
@@ -267,8 +273,8 @@ package body Godot.ConvertTransformModifier3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Global_Bind, "ConvertTransformModifier3D", "is_global", 1116898809, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Is_Global_Bind, "ConvertTransformModifier3D", "is_global", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Global;
 
@@ -281,8 +287,9 @@ package body Godot.ConvertTransformModifier3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Relative_Bind, "ConvertTransformModifier3D", "set_relative", 300928843, Godot.Handle (Self),
-         [Index_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Relative_Bind, "ConvertTransformModifier3D", "set_relative", 300928843,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Enabled_Argument'Address],
+         System.Null_Address);
    end Set_Relative;
 
    Is_Relative_Bind : Runtime.Method_Cache;
@@ -293,8 +300,8 @@ package body Godot.ConvertTransformModifier3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Relative_Bind, "ConvertTransformModifier3D", "is_relative", 1116898809, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Is_Relative_Bind, "ConvertTransformModifier3D", "is_relative", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Relative;
 
@@ -307,8 +314,9 @@ package body Godot.ConvertTransformModifier3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Additive_Bind, "ConvertTransformModifier3D", "set_additive", 300928843, Godot.Handle (Self),
-         [Index_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Additive_Bind, "ConvertTransformModifier3D", "set_additive", 300928843,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Enabled_Argument'Address],
+         System.Null_Address);
    end Set_Additive;
 
    Is_Additive_Bind : Runtime.Method_Cache;
@@ -319,8 +327,8 @@ package body Godot.ConvertTransformModifier3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Additive_Bind, "ConvertTransformModifier3D", "is_additive", 1116898809, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Is_Additive_Bind, "ConvertTransformModifier3D", "is_additive", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Additive;
 
@@ -337,6 +345,15 @@ package body Godot.ConvertTransformModifier3D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -512,8 +529,167 @@ package body Godot.ConvertTransformModifier3D is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -523,7 +699,7 @@ package body Godot.ConvertTransformModifier3D is
    procedure Register is
    begin
       Runtime.Register_Class ("ConvertTransformModifier3D",
-        Godot.ConvertTransformModifier3D.ConvertTransformModifier3D'Tag, Make'Access);
+        Godot.ConvertTransformModifier3D.ConvertTransformModifier3D'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

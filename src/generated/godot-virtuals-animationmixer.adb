@@ -27,7 +27,7 @@ package body Godot.Virtuals.AnimationMixer is
          return;
       end if;
       Godot.Store (Result, Callback (Self, Godot.Animation.Animation'Class (Runtime.Wrap (Animation_Value_Value,
-        Godot.Animation.Animation'Tag, Counted => True, Owned => False)), Integer (Track_Value),
+        Godot.Animation.Animation'Tag, Owned => False)), Integer (Track_Value),
         Godot.Variant_At (Registry.Argument (Arguments, 3)), Runtime.To_Unsigned_64 (Object_Id_Value),
         Integer (Object_Sub_Idx_Value)));
    end Post_Process_Key_Value;

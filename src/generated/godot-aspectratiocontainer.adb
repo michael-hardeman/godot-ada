@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Virtuals;
@@ -31,8 +32,7 @@ package body Godot.AspectRatioContainer is
 
    function Create return AspectRatioContainer'Class is
    begin
-      return AspectRatioContainer'Class (Runtime.Construct_Object ("AspectRatioContainer", AspectRatioContainer'Tag,
-        Counted => False));
+      return AspectRatioContainer'Class (Runtime.Construct_Object ("AspectRatioContainer", AspectRatioContainer'Tag));
    end Create;
 
    Set_Ratio_Bind : Runtime.Method_Cache;
@@ -40,8 +40,8 @@ package body Godot.AspectRatioContainer is
    procedure Set_Ratio (Self : Godot.AspectRatioContainer.AspectRatioContainer; Ratio : Float) is
       Ratio_Argument : aliased constant Long_Float := Long_Float (Ratio);
    begin
-      Runtime.Call (Set_Ratio_Bind, "AspectRatioContainer", "set_ratio", 373806689, Godot.Handle (Self),
-         [Ratio_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Ratio_Bind, "AspectRatioContainer", "set_ratio", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Ratio_Argument'Address], System.Null_Address);
    end Set_Ratio;
 
    Get_Ratio_Bind : Runtime.Method_Cache;
@@ -49,8 +49,8 @@ package body Godot.AspectRatioContainer is
    function Get_Ratio (Self : Godot.AspectRatioContainer.AspectRatioContainer) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Ratio_Bind, "AspectRatioContainer", "get_ratio", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Ratio_Bind, "AspectRatioContainer", "get_ratio", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Ratio;
 
@@ -63,7 +63,7 @@ package body Godot.AspectRatioContainer is
         Godot.AspectRatioContainer.StretchMode'Enum_Rep (Stretch_Mode);
    begin
       Runtime.Call (Set_Stretch_Mode_Bind, "AspectRatioContainer", "set_stretch_mode", 1876743467,
-         Godot.Handle (Self), [Stretch_Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Stretch_Mode_Argument'Address], System.Null_Address);
    end Set_Stretch_Mode;
 
    Get_Stretch_Mode_Bind : Runtime.Method_Cache;
@@ -73,7 +73,7 @@ package body Godot.AspectRatioContainer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Stretch_Mode_Bind, "AspectRatioContainer", "get_stretch_mode", 3416449033,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.AspectRatioContainer.StretchMode'Enum_Val (Result);
    end Get_Stretch_Mode;
 
@@ -86,7 +86,7 @@ package body Godot.AspectRatioContainer is
         Godot.AspectRatioContainer.AlignmentMode'Enum_Rep (Alignment_Horizontal);
    begin
       Runtime.Call (Set_Alignment_Horizontal_Bind, "AspectRatioContainer", "set_alignment_horizontal", 2147829016,
-         Godot.Handle (Self), [Alignment_Horizontal_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Alignment_Horizontal_Argument'Address], System.Null_Address);
    end Set_Alignment_Horizontal;
 
    Get_Alignment_Horizontal_Bind : Runtime.Method_Cache;
@@ -96,7 +96,7 @@ package body Godot.AspectRatioContainer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Alignment_Horizontal_Bind, "AspectRatioContainer", "get_alignment_horizontal", 3838875429,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.AspectRatioContainer.AlignmentMode'Enum_Val (Result);
    end Get_Alignment_Horizontal;
 
@@ -109,7 +109,7 @@ package body Godot.AspectRatioContainer is
         Godot.AspectRatioContainer.AlignmentMode'Enum_Rep (Alignment_Vertical);
    begin
       Runtime.Call (Set_Alignment_Vertical_Bind, "AspectRatioContainer", "set_alignment_vertical", 2147829016,
-         Godot.Handle (Self), [Alignment_Vertical_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Alignment_Vertical_Argument'Address], System.Null_Address);
    end Set_Alignment_Vertical;
 
    Get_Alignment_Vertical_Bind : Runtime.Method_Cache;
@@ -119,7 +119,7 @@ package body Godot.AspectRatioContainer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Alignment_Vertical_Bind, "AspectRatioContainer", "get_alignment_vertical", 3838875429,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.AspectRatioContainer.AlignmentMode'Enum_Val (Result);
    end Get_Alignment_Vertical;
 
@@ -136,6 +136,15 @@ package body Godot.AspectRatioContainer is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -457,8 +466,167 @@ package body Godot.AspectRatioContainer is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -467,7 +635,8 @@ package body Godot.AspectRatioContainer is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("AspectRatioContainer", Godot.AspectRatioContainer.AspectRatioContainer'Tag, Make'Access);
+      Runtime.Register_Class ("AspectRatioContainer", Godot.AspectRatioContainer.AspectRatioContainer'Tag, Make'Access,
+        Counted => False);
    end Register;
 
 begin

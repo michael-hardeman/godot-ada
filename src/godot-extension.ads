@@ -1,3 +1,12 @@
+--  Leave fault signals to Godot's crash handler, which prints a backtrace and notifies the scene (NOTIFICATION_CRASH).
+--  The GNAT runtime would otherwise take them over for the whole process and turn a crash in the engine into an Ada
+--  exception unwinding through C++ frames. The cost: an Ada stack overflow crashes instead of raising Storage_Error.
+pragma Interrupt_State (Name => SIGSEGV, State => System);
+pragma Interrupt_State (Name => SIGBUS, State => System);
+pragma Interrupt_State (Name => SIGFPE, State => System);
+pragma Interrupt_State (Name => SIGILL, State => System);
+pragma Interrupt_State (Name => SIGABRT, State => System);
+
 --  The entry point Godot calls when it loads your library, and the hooks you register for each initialization level.
 --
 --  In your .gdextension file:
@@ -15,6 +24,17 @@
 --     end My_Game;
 --
 --  Initialize is called once per level as the engine starts; register your classes at the Scene level.
+--
+--  Threads. Godot may call your code from its worker threads: Process of nodes in a Sub Thread process group,
+--  threaded resource loading, WorkerThreadPool tasks, physics on its own thread. The bindings are safe to use from
+--  any of them. What stays yours:
+--  * Data your Ada objects share between threads: protect it, as in any Ada program (protected objects, atomics).
+--  * Registering classes and signals: do it in Initialize, which runs on the main thread.
+--  * The Ada object Extension.Get returns lives as long as its engine object. Use it only while a wrapper keeps the
+--    object alive, and not once another thread may have freed the object.
+--  * Each Godot thread that enters Ada keeps a small GNAT record (its secondary stack and exception state) until the
+--    program exits. Godot's own threads are few and long-lived; a game that starts threads of its own and calls Ada
+--    from each should reuse them.
 private with Godot.Thin;
 
 package Godot.Extension is

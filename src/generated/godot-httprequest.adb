@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.HTTPClient;
 with Godot.InputEvent;
 with Godot.Runtime;
@@ -30,7 +31,7 @@ package body Godot.HTTPRequest is
 
    function Create return HTTPRequest'Class is
    begin
-      return HTTPRequest'Class (Runtime.Construct_Object ("HTTPRequest", HTTPRequest'Tag, Counted => False));
+      return HTTPRequest'Class (Runtime.Construct_Object ("HTTPRequest", HTTPRequest'Tag));
    end Create;
 
    Request_Bind : Runtime.Method_Cache;
@@ -40,14 +41,55 @@ package body Godot.HTTPRequest is
       Url            : Godot.GString;
       Custom_Headers : Godot.PackedStringArray := Godot.Empty;
       Method_Value   : Godot.HTTPClient.Method;
-      Request_Data   : Godot.GString := +"") return Godot.Global_Scope.Error is
+      Request_Data   : Godot.GString := "") return Godot.Global_Scope.Error is
       Method_Value_Argument : aliased constant Interfaces.Integer_64 := Godot.HTTPClient.Method'Enum_Rep (Method_Value);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Request_Bind, "HTTPRequest", "request", 3215244323, Godot.Handle (Self),
+      Runtime.Call (Request_Bind, "HTTPRequest", "request", 3215244323, Runtime.Not_Null (Godot.Handle (Self)),
          [Url.Value.Native'Address, Custom_Headers.Value.Native'Address, Method_Value_Argument'Address,
          Request_Data.Value.Native'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Request;
+
+   procedure Request
+     (Self           : Godot.HTTPRequest.HTTPRequest;
+      Url            : Godot.GString;
+      Custom_Headers : Godot.PackedStringArray := Godot.Empty;
+      Method_Value   : Godot.HTTPClient.Method;
+      Request_Data   : Godot.GString := "") is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Request (Self => Self, Url => Url,
+        Custom_Headers => Custom_Headers, Method_Value => Method_Value, Request_Data => Request_Data);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "HTTPRequest.request: " & Status_Of_Call'Image;
+      end if;
+   end Request;
+
+   function Request
+     (Self           : Godot.HTTPRequest.HTTPRequest;
+      Url            : Godot.GString;
+      Custom_Headers : Godot.PackedStringArray := Godot.Empty;
+      Request_Data   : Godot.GString := "") return Godot.Global_Scope.Error is
+      Method_Value_Argument : aliased constant Interfaces.Integer_64 := 0;
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Request_Bind, "HTTPRequest", "request", 3215244323, Runtime.Not_Null (Godot.Handle (Self)),
+         [Url.Value.Native'Address, Custom_Headers.Value.Native'Address, Method_Value_Argument'Address,
+         Request_Data.Value.Native'Address], Result'Address);
+      return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Request;
+
+   procedure Request
+     (Self           : Godot.HTTPRequest.HTTPRequest;
+      Url            : Godot.GString;
+      Custom_Headers : Godot.PackedStringArray := Godot.Empty;
+      Request_Data   : Godot.GString := "") is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Request (Self => Self, Url => Url,
+        Custom_Headers => Custom_Headers, Request_Data => Request_Data);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "HTTPRequest.request: " & Status_Of_Call'Image;
+      end if;
    end Request;
 
    Request_Raw_Bind : Runtime.Method_Cache;
@@ -61,18 +103,59 @@ package body Godot.HTTPRequest is
       Method_Value_Argument : aliased constant Interfaces.Integer_64 := Godot.HTTPClient.Method'Enum_Rep (Method_Value);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Request_Raw_Bind, "HTTPRequest", "request_raw", 2714829993, Godot.Handle (Self),
-         [Url.Value.Native'Address, Custom_Headers.Value.Native'Address, Method_Value_Argument'Address,
-         Request_Data_Raw.Value.Native'Address], Result'Address);
+      Runtime.Call (Request_Raw_Bind, "HTTPRequest", "request_raw", 2714829993,
+         Runtime.Not_Null (Godot.Handle (Self)), [Url.Value.Native'Address, Custom_Headers.Value.Native'Address,
+         Method_Value_Argument'Address, Request_Data_Raw.Value.Native'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Request_Raw;
+
+   procedure Request_Raw
+     (Self             : Godot.HTTPRequest.HTTPRequest;
+      Url              : Godot.GString;
+      Custom_Headers   : Godot.PackedStringArray := Godot.Empty;
+      Method_Value     : Godot.HTTPClient.Method;
+      Request_Data_Raw : Godot.PackedByteArray := Godot.Empty) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Request_Raw (Self => Self, Url => Url,
+        Custom_Headers => Custom_Headers, Method_Value => Method_Value, Request_Data_Raw => Request_Data_Raw);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "HTTPRequest.request_raw: " & Status_Of_Call'Image;
+      end if;
+   end Request_Raw;
+
+   function Request_Raw
+     (Self             : Godot.HTTPRequest.HTTPRequest;
+      Url              : Godot.GString;
+      Custom_Headers   : Godot.PackedStringArray := Godot.Empty;
+      Request_Data_Raw : Godot.PackedByteArray := Godot.Empty) return Godot.Global_Scope.Error is
+      Method_Value_Argument : aliased constant Interfaces.Integer_64 := 0;
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Request_Raw_Bind, "HTTPRequest", "request_raw", 2714829993,
+         Runtime.Not_Null (Godot.Handle (Self)), [Url.Value.Native'Address, Custom_Headers.Value.Native'Address,
+         Method_Value_Argument'Address, Request_Data_Raw.Value.Native'Address], Result'Address);
+      return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Request_Raw;
+
+   procedure Request_Raw
+     (Self             : Godot.HTTPRequest.HTTPRequest;
+      Url              : Godot.GString;
+      Custom_Headers   : Godot.PackedStringArray := Godot.Empty;
+      Request_Data_Raw : Godot.PackedByteArray := Godot.Empty) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Request_Raw (Self => Self, Url => Url,
+        Custom_Headers => Custom_Headers, Request_Data_Raw => Request_Data_Raw);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "HTTPRequest.request_raw: " & Status_Of_Call'Image;
+      end if;
    end Request_Raw;
 
    Cancel_Request_Bind : Runtime.Method_Cache;
 
    procedure Cancel_Request (Self : Godot.HTTPRequest.HTTPRequest) is
    begin
-      Runtime.Call (Cancel_Request_Bind, "HTTPRequest", "cancel_request", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Cancel_Request_Bind, "HTTPRequest", "cancel_request", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Cancel_Request;
 
    Set_Tls_Options_Bind : Runtime.Method_Cache;
@@ -82,8 +165,8 @@ package body Godot.HTTPRequest is
       Client_Options : Godot.TLSOptions.TLSOptions'Class) is
       Client_Options_Argument : aliased constant System.Address := Godot.Handle (Client_Options);
    begin
-      Runtime.Call (Set_Tls_Options_Bind, "HTTPRequest", "set_tls_options", 2210231844, Godot.Handle (Self),
-         [Client_Options_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Tls_Options_Bind, "HTTPRequest", "set_tls_options", 2210231844,
+         Runtime.Not_Null (Godot.Handle (Self)), [Client_Options_Argument'Address], System.Null_Address);
    end Set_Tls_Options;
 
    Get_Http_Client_Status_Bind : Runtime.Method_Cache;
@@ -92,7 +175,7 @@ package body Godot.HTTPRequest is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Http_Client_Status_Bind, "HTTPRequest", "get_http_client_status", 1426656811,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.HTTPClient.Status'Enum_Val (Result);
    end Get_Http_Client_Status;
 
@@ -101,8 +184,8 @@ package body Godot.HTTPRequest is
    procedure Set_Use_Threads (Self : Godot.HTTPRequest.HTTPRequest; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Use_Threads_Bind, "HTTPRequest", "set_use_threads", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Use_Threads_Bind, "HTTPRequest", "set_use_threads", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Use_Threads;
 
    Is_Using_Threads_Bind : Runtime.Method_Cache;
@@ -110,8 +193,8 @@ package body Godot.HTTPRequest is
    function Is_Using_Threads (Self : Godot.HTTPRequest.HTTPRequest) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Using_Threads_Bind, "HTTPRequest", "is_using_threads", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Using_Threads_Bind, "HTTPRequest", "is_using_threads", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Using_Threads;
 
@@ -120,8 +203,8 @@ package body Godot.HTTPRequest is
    procedure Set_Accept_Gzip (Self : Godot.HTTPRequest.HTTPRequest; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Accept_Gzip_Bind, "HTTPRequest", "set_accept_gzip", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Accept_Gzip_Bind, "HTTPRequest", "set_accept_gzip", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Accept_Gzip;
 
    Is_Accepting_Gzip_Bind : Runtime.Method_Cache;
@@ -129,8 +212,8 @@ package body Godot.HTTPRequest is
    function Is_Accepting_Gzip (Self : Godot.HTTPRequest.HTTPRequest) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Accepting_Gzip_Bind, "HTTPRequest", "is_accepting_gzip", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Accepting_Gzip_Bind, "HTTPRequest", "is_accepting_gzip", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Accepting_Gzip;
 
@@ -139,8 +222,8 @@ package body Godot.HTTPRequest is
    procedure Set_Body_Size_Limit (Self : Godot.HTTPRequest.HTTPRequest; Bytes : Integer) is
       Bytes_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bytes);
    begin
-      Runtime.Call (Set_Body_Size_Limit_Bind, "HTTPRequest", "set_body_size_limit", 1286410249, Godot.Handle (Self),
-         [Bytes_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Body_Size_Limit_Bind, "HTTPRequest", "set_body_size_limit", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bytes_Argument'Address], System.Null_Address);
    end Set_Body_Size_Limit;
 
    Get_Body_Size_Limit_Bind : Runtime.Method_Cache;
@@ -148,8 +231,8 @@ package body Godot.HTTPRequest is
    function Get_Body_Size_Limit (Self : Godot.HTTPRequest.HTTPRequest) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Body_Size_Limit_Bind, "HTTPRequest", "get_body_size_limit", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Body_Size_Limit_Bind, "HTTPRequest", "get_body_size_limit", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Body_Size_Limit;
 
@@ -158,8 +241,8 @@ package body Godot.HTTPRequest is
    procedure Set_Max_Redirects (Self : Godot.HTTPRequest.HTTPRequest; Amount : Integer) is
       Amount_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Amount);
    begin
-      Runtime.Call (Set_Max_Redirects_Bind, "HTTPRequest", "set_max_redirects", 1286410249, Godot.Handle (Self),
-         [Amount_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Max_Redirects_Bind, "HTTPRequest", "set_max_redirects", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Amount_Argument'Address], System.Null_Address);
    end Set_Max_Redirects;
 
    Get_Max_Redirects_Bind : Runtime.Method_Cache;
@@ -167,8 +250,8 @@ package body Godot.HTTPRequest is
    function Get_Max_Redirects (Self : Godot.HTTPRequest.HTTPRequest) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Max_Redirects_Bind, "HTTPRequest", "get_max_redirects", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Max_Redirects_Bind, "HTTPRequest", "get_max_redirects", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Max_Redirects;
 
@@ -176,8 +259,8 @@ package body Godot.HTTPRequest is
 
    procedure Set_Download_File (Self : Godot.HTTPRequest.HTTPRequest; Path : Godot.GString) is
    begin
-      Runtime.Call (Set_Download_File_Bind, "HTTPRequest", "set_download_file", 83702148, Godot.Handle (Self),
-         [Path.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Download_File_Bind, "HTTPRequest", "set_download_file", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Path.Value.Native'Address], System.Null_Address);
    end Set_Download_File;
 
    Get_Download_File_Bind : Runtime.Method_Cache;
@@ -185,8 +268,8 @@ package body Godot.HTTPRequest is
    function Get_Download_File (Self : Godot.HTTPRequest.HTTPRequest) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Download_File_Bind, "HTTPRequest", "get_download_file", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Download_File_Bind, "HTTPRequest", "get_download_file", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Download_File;
 
@@ -196,7 +279,7 @@ package body Godot.HTTPRequest is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Keep_Partial_Download_Bind, "HTTPRequest", "set_keep_partial_download", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Keep_Partial_Download;
 
    Is_Keeping_Partial_Download_Bind : Runtime.Method_Cache;
@@ -205,7 +288,7 @@ package body Godot.HTTPRequest is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Keeping_Partial_Download_Bind, "HTTPRequest", "is_keeping_partial_download", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Keeping_Partial_Download;
 
@@ -215,7 +298,7 @@ package body Godot.HTTPRequest is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Append_To_Download_File_Bind, "HTTPRequest", "set_append_to_download_file", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Append_To_Download_File;
 
    Is_Appending_To_Download_File_Bind : Runtime.Method_Cache;
@@ -224,7 +307,7 @@ package body Godot.HTTPRequest is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Appending_To_Download_File_Bind, "HTTPRequest", "is_appending_to_download_file", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Appending_To_Download_File;
 
@@ -233,8 +316,8 @@ package body Godot.HTTPRequest is
    function Get_Downloaded_Bytes (Self : Godot.HTTPRequest.HTTPRequest) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Downloaded_Bytes_Bind, "HTTPRequest", "get_downloaded_bytes", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Downloaded_Bytes_Bind, "HTTPRequest", "get_downloaded_bytes", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Downloaded_Bytes;
 
@@ -243,8 +326,8 @@ package body Godot.HTTPRequest is
    function Get_Body_Size (Self : Godot.HTTPRequest.HTTPRequest) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Body_Size_Bind, "HTTPRequest", "get_body_size", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Body_Size_Bind, "HTTPRequest", "get_body_size", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Body_Size;
 
@@ -253,7 +336,7 @@ package body Godot.HTTPRequest is
    procedure Set_Timeout (Self : Godot.HTTPRequest.HTTPRequest; Timeout : Long_Float) is
       Timeout_Argument : aliased constant Long_Float := Timeout;
    begin
-      Runtime.Call (Set_Timeout_Bind, "HTTPRequest", "set_timeout", 373806689, Godot.Handle (Self),
+      Runtime.Call (Set_Timeout_Bind, "HTTPRequest", "set_timeout", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
          [Timeout_Argument'Address], System.Null_Address);
    end Set_Timeout;
 
@@ -262,7 +345,7 @@ package body Godot.HTTPRequest is
    function Get_Timeout (Self : Godot.HTTPRequest.HTTPRequest) return Long_Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Timeout_Bind, "HTTPRequest", "get_timeout", 191475506, Godot.Handle (Self),
+      Runtime.Call (Get_Timeout_Bind, "HTTPRequest", "get_timeout", 191475506, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Timeout;
@@ -273,7 +356,7 @@ package body Godot.HTTPRequest is
       Chunk_Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Chunk_Size);
    begin
       Runtime.Call (Set_Download_Chunk_Size_Bind, "HTTPRequest", "set_download_chunk_size", 1286410249,
-         Godot.Handle (Self), [Chunk_Size_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Chunk_Size_Argument'Address], System.Null_Address);
    end Set_Download_Chunk_Size;
 
    Get_Download_Chunk_Size_Bind : Runtime.Method_Cache;
@@ -282,7 +365,7 @@ package body Godot.HTTPRequest is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Download_Chunk_Size_Bind, "HTTPRequest", "get_download_chunk_size", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Download_Chunk_Size;
 
@@ -294,8 +377,9 @@ package body Godot.HTTPRequest is
       Port : Integer) is
       Port_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Port);
    begin
-      Runtime.Call (Set_Http_Proxy_Bind, "HTTPRequest", "set_http_proxy", 2956805083, Godot.Handle (Self),
-         [Host.Value.Native'Address, Port_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Http_Proxy_Bind, "HTTPRequest", "set_http_proxy", 2956805083,
+         Runtime.Not_Null (Godot.Handle (Self)), [Host.Value.Native'Address, Port_Argument'Address],
+         System.Null_Address);
    end Set_Http_Proxy;
 
    Set_Https_Proxy_Bind : Runtime.Method_Cache;
@@ -306,8 +390,9 @@ package body Godot.HTTPRequest is
       Port : Integer) is
       Port_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Port);
    begin
-      Runtime.Call (Set_Https_Proxy_Bind, "HTTPRequest", "set_https_proxy", 2956805083, Godot.Handle (Self),
-         [Host.Value.Native'Address, Port_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Https_Proxy_Bind, "HTTPRequest", "set_https_proxy", 2956805083,
+         Runtime.Not_Null (Godot.Handle (Self)), [Host.Value.Native'Address, Port_Argument'Address],
+         System.Null_Address);
    end Set_Https_Proxy;
 
    package body Extension is
@@ -323,6 +408,15 @@ package body Godot.HTTPRequest is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -458,8 +552,167 @@ package body Godot.HTTPRequest is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -468,7 +721,7 @@ package body Godot.HTTPRequest is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("HTTPRequest", Godot.HTTPRequest.HTTPRequest'Tag, Make'Access);
+      Runtime.Register_Class ("HTTPRequest", Godot.HTTPRequest.HTTPRequest'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

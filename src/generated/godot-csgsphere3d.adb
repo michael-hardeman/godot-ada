@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Material;
 with Godot.Runtime;
@@ -30,7 +31,7 @@ package body Godot.CSGSphere3D is
 
    function Create return CSGSphere3D'Class is
    begin
-      return CSGSphere3D'Class (Runtime.Construct_Object ("CSGSphere3D", CSGSphere3D'Tag, Counted => False));
+      return CSGSphere3D'Class (Runtime.Construct_Object ("CSGSphere3D", CSGSphere3D'Tag));
    end Create;
 
    Set_Radius_Bind : Runtime.Method_Cache;
@@ -38,7 +39,7 @@ package body Godot.CSGSphere3D is
    procedure Set_Radius (Self : Godot.CSGSphere3D.CSGSphere3D; Radius : Float) is
       Radius_Argument : aliased constant Long_Float := Long_Float (Radius);
    begin
-      Runtime.Call (Set_Radius_Bind, "CSGSphere3D", "set_radius", 373806689, Godot.Handle (Self),
+      Runtime.Call (Set_Radius_Bind, "CSGSphere3D", "set_radius", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
          [Radius_Argument'Address], System.Null_Address);
    end Set_Radius;
 
@@ -47,7 +48,7 @@ package body Godot.CSGSphere3D is
    function Get_Radius (Self : Godot.CSGSphere3D.CSGSphere3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Radius_Bind, "CSGSphere3D", "get_radius", 1740695150, Godot.Handle (Self),
+      Runtime.Call (Get_Radius_Bind, "CSGSphere3D", "get_radius", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Radius;
@@ -57,8 +58,8 @@ package body Godot.CSGSphere3D is
    procedure Set_Radial_Segments (Self : Godot.CSGSphere3D.CSGSphere3D; Radial_Segments : Integer) is
       Radial_Segments_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Radial_Segments);
    begin
-      Runtime.Call (Set_Radial_Segments_Bind, "CSGSphere3D", "set_radial_segments", 1286410249, Godot.Handle (Self),
-         [Radial_Segments_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Radial_Segments_Bind, "CSGSphere3D", "set_radial_segments", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Radial_Segments_Argument'Address], System.Null_Address);
    end Set_Radial_Segments;
 
    Get_Radial_Segments_Bind : Runtime.Method_Cache;
@@ -66,8 +67,8 @@ package body Godot.CSGSphere3D is
    function Get_Radial_Segments (Self : Godot.CSGSphere3D.CSGSphere3D) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Radial_Segments_Bind, "CSGSphere3D", "get_radial_segments", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Radial_Segments_Bind, "CSGSphere3D", "get_radial_segments", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Radial_Segments;
 
@@ -76,7 +77,7 @@ package body Godot.CSGSphere3D is
    procedure Set_Rings (Self : Godot.CSGSphere3D.CSGSphere3D; Rings : Integer) is
       Rings_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Rings);
    begin
-      Runtime.Call (Set_Rings_Bind, "CSGSphere3D", "set_rings", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Set_Rings_Bind, "CSGSphere3D", "set_rings", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Rings_Argument'Address], System.Null_Address);
    end Set_Rings;
 
@@ -85,8 +86,8 @@ package body Godot.CSGSphere3D is
    function Get_Rings (Self : Godot.CSGSphere3D.CSGSphere3D) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Rings_Bind, "CSGSphere3D", "get_rings", 3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Rings_Bind, "CSGSphere3D", "get_rings", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Rings;
 
@@ -95,8 +96,8 @@ package body Godot.CSGSphere3D is
    procedure Set_Smooth_Faces (Self : Godot.CSGSphere3D.CSGSphere3D; Smooth_Faces : Boolean) is
       Smooth_Faces_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Smooth_Faces);
    begin
-      Runtime.Call (Set_Smooth_Faces_Bind, "CSGSphere3D", "set_smooth_faces", 2586408642, Godot.Handle (Self),
-         [Smooth_Faces_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Smooth_Faces_Bind, "CSGSphere3D", "set_smooth_faces", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Smooth_Faces_Argument'Address], System.Null_Address);
    end Set_Smooth_Faces;
 
    Get_Smooth_Faces_Bind : Runtime.Method_Cache;
@@ -104,8 +105,8 @@ package body Godot.CSGSphere3D is
    function Get_Smooth_Faces (Self : Godot.CSGSphere3D.CSGSphere3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Smooth_Faces_Bind, "CSGSphere3D", "get_smooth_faces", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Smooth_Faces_Bind, "CSGSphere3D", "get_smooth_faces", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Smooth_Faces;
 
@@ -114,8 +115,8 @@ package body Godot.CSGSphere3D is
    procedure Set_Material (Self : Godot.CSGSphere3D.CSGSphere3D; Material_Value : Godot.Material.Material'Class) is
       Material_Value_Argument : aliased constant System.Address := Godot.Handle (Material_Value);
    begin
-      Runtime.Call (Set_Material_Bind, "CSGSphere3D", "set_material", 2757459619, Godot.Handle (Self),
-         [Material_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Material_Bind, "CSGSphere3D", "set_material", 2757459619,
+         Runtime.Not_Null (Godot.Handle (Self)), [Material_Value_Argument'Address], System.Null_Address);
    end Set_Material;
 
    Get_Material_Bind : Runtime.Method_Cache;
@@ -123,10 +124,9 @@ package body Godot.CSGSphere3D is
    function Get_Material (Self : Godot.CSGSphere3D.CSGSphere3D) return Godot.Material.Material'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Material_Bind, "CSGSphere3D", "get_material", 5934680, Godot.Handle (Self),
+      Runtime.Call (Get_Material_Bind, "CSGSphere3D", "get_material", 5934680, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Material.Material'Class (Runtime.Wrap (Result, Godot.Material.Material'Tag, Counted => True,
-         Owned => True));
+      return Godot.Material.Material'Class (Runtime.Wrap (Result, Godot.Material.Material'Tag, Owned => True));
    end Get_Material;
 
    package body Extension is
@@ -142,6 +142,15 @@ package body Godot.CSGSphere3D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -287,8 +296,167 @@ package body Godot.CSGSphere3D is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -297,7 +465,7 @@ package body Godot.CSGSphere3D is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("CSGSphere3D", Godot.CSGSphere3D.CSGSphere3D'Tag, Make'Access);
+      Runtime.Register_Class ("CSGSphere3D", Godot.CSGSphere3D.CSGSphere3D'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

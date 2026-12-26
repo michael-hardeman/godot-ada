@@ -2,6 +2,7 @@
 --  Regenerate with: make generate
 
 with Godot.BitMap;
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Texture2D;
@@ -33,7 +34,7 @@ package body Godot.TextureButton is
 
    function Create return TextureButton'Class is
    begin
-      return TextureButton'Class (Runtime.Construct_Object ("TextureButton", TextureButton'Tag, Counted => False));
+      return TextureButton'Class (Runtime.Construct_Object ("TextureButton", TextureButton'Tag));
    end Create;
 
    Set_Texture_Normal_Bind : Runtime.Method_Cache;
@@ -41,8 +42,8 @@ package body Godot.TextureButton is
    procedure Set_Texture_Normal (Self : Godot.TextureButton.TextureButton; Texture : Godot.Texture2D.Texture2D'Class) is
       Texture_Argument : aliased constant System.Address := Godot.Handle (Texture);
    begin
-      Runtime.Call (Set_Texture_Normal_Bind, "TextureButton", "set_texture_normal", 4051416890, Godot.Handle (Self),
-         [Texture_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Texture_Normal_Bind, "TextureButton", "set_texture_normal", 4051416890,
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address], System.Null_Address);
    end Set_Texture_Normal;
 
    Set_Texture_Pressed_Bind : Runtime.Method_Cache;
@@ -52,8 +53,8 @@ package body Godot.TextureButton is
       Texture : Godot.Texture2D.Texture2D'Class) is
       Texture_Argument : aliased constant System.Address := Godot.Handle (Texture);
    begin
-      Runtime.Call (Set_Texture_Pressed_Bind, "TextureButton", "set_texture_pressed", 4051416890, Godot.Handle (Self),
-         [Texture_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Texture_Pressed_Bind, "TextureButton", "set_texture_pressed", 4051416890,
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address], System.Null_Address);
    end Set_Texture_Pressed;
 
    Set_Texture_Hover_Bind : Runtime.Method_Cache;
@@ -61,8 +62,8 @@ package body Godot.TextureButton is
    procedure Set_Texture_Hover (Self : Godot.TextureButton.TextureButton; Texture : Godot.Texture2D.Texture2D'Class) is
       Texture_Argument : aliased constant System.Address := Godot.Handle (Texture);
    begin
-      Runtime.Call (Set_Texture_Hover_Bind, "TextureButton", "set_texture_hover", 4051416890, Godot.Handle (Self),
-         [Texture_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Texture_Hover_Bind, "TextureButton", "set_texture_hover", 4051416890,
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address], System.Null_Address);
    end Set_Texture_Hover;
 
    Set_Texture_Disabled_Bind : Runtime.Method_Cache;
@@ -73,7 +74,7 @@ package body Godot.TextureButton is
       Texture_Argument : aliased constant System.Address := Godot.Handle (Texture);
    begin
       Runtime.Call (Set_Texture_Disabled_Bind, "TextureButton", "set_texture_disabled", 4051416890,
-         Godot.Handle (Self), [Texture_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address], System.Null_Address);
    end Set_Texture_Disabled;
 
    Set_Texture_Focused_Bind : Runtime.Method_Cache;
@@ -83,8 +84,8 @@ package body Godot.TextureButton is
       Texture : Godot.Texture2D.Texture2D'Class) is
       Texture_Argument : aliased constant System.Address := Godot.Handle (Texture);
    begin
-      Runtime.Call (Set_Texture_Focused_Bind, "TextureButton", "set_texture_focused", 4051416890, Godot.Handle (Self),
-         [Texture_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Texture_Focused_Bind, "TextureButton", "set_texture_focused", 4051416890,
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address], System.Null_Address);
    end Set_Texture_Focused;
 
    Set_Click_Mask_Bind : Runtime.Method_Cache;
@@ -92,8 +93,8 @@ package body Godot.TextureButton is
    procedure Set_Click_Mask (Self : Godot.TextureButton.TextureButton; Mask : Godot.BitMap.BitMap'Class) is
       Mask_Argument : aliased constant System.Address := Godot.Handle (Mask);
    begin
-      Runtime.Call (Set_Click_Mask_Bind, "TextureButton", "set_click_mask", 698588216, Godot.Handle (Self),
-         [Mask_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Click_Mask_Bind, "TextureButton", "set_click_mask", 698588216,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mask_Argument'Address], System.Null_Address);
    end Set_Click_Mask;
 
    Set_Ignore_Texture_Size_Bind : Runtime.Method_Cache;
@@ -102,7 +103,7 @@ package body Godot.TextureButton is
       Ignore_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Ignore);
    begin
       Runtime.Call (Set_Ignore_Texture_Size_Bind, "TextureButton", "set_ignore_texture_size", 2586408642,
-         Godot.Handle (Self), [Ignore_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Ignore_Argument'Address], System.Null_Address);
    end Set_Ignore_Texture_Size;
 
    Set_Stretch_Mode_Bind : Runtime.Method_Cache;
@@ -110,8 +111,8 @@ package body Godot.TextureButton is
    procedure Set_Stretch_Mode (Self : Godot.TextureButton.TextureButton; Mode : Godot.TextureButton.StretchMode) is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.TextureButton.StretchMode'Enum_Rep (Mode);
    begin
-      Runtime.Call (Set_Stretch_Mode_Bind, "TextureButton", "set_stretch_mode", 252530840, Godot.Handle (Self),
-         [Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Stretch_Mode_Bind, "TextureButton", "set_stretch_mode", 252530840,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Stretch_Mode;
 
    Set_Flip_H_Bind : Runtime.Method_Cache;
@@ -119,8 +120,8 @@ package body Godot.TextureButton is
    procedure Set_Flip_H (Self : Godot.TextureButton.TextureButton; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Flip_H_Bind, "TextureButton", "set_flip_h", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Flip_H_Bind, "TextureButton", "set_flip_h", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Flip_H;
 
    Is_Flipped_H_Bind : Runtime.Method_Cache;
@@ -128,8 +129,8 @@ package body Godot.TextureButton is
    function Is_Flipped_H (Self : Godot.TextureButton.TextureButton) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Flipped_H_Bind, "TextureButton", "is_flipped_h", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Flipped_H_Bind, "TextureButton", "is_flipped_h", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Flipped_H;
 
@@ -138,8 +139,8 @@ package body Godot.TextureButton is
    procedure Set_Flip_V (Self : Godot.TextureButton.TextureButton; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Flip_V_Bind, "TextureButton", "set_flip_v", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Flip_V_Bind, "TextureButton", "set_flip_v", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Flip_V;
 
    Is_Flipped_V_Bind : Runtime.Method_Cache;
@@ -147,8 +148,8 @@ package body Godot.TextureButton is
    function Is_Flipped_V (Self : Godot.TextureButton.TextureButton) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Flipped_V_Bind, "TextureButton", "is_flipped_v", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Flipped_V_Bind, "TextureButton", "is_flipped_v", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Flipped_V;
 
@@ -157,10 +158,9 @@ package body Godot.TextureButton is
    function Get_Texture_Normal (Self : Godot.TextureButton.TextureButton) return Godot.Texture2D.Texture2D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Texture_Normal_Bind, "TextureButton", "get_texture_normal", 3635182373, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Texture_Normal_Bind, "TextureButton", "get_texture_normal", 3635182373,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Texture_Normal;
 
    Get_Texture_Pressed_Bind : Runtime.Method_Cache;
@@ -168,10 +168,9 @@ package body Godot.TextureButton is
    function Get_Texture_Pressed (Self : Godot.TextureButton.TextureButton) return Godot.Texture2D.Texture2D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Texture_Pressed_Bind, "TextureButton", "get_texture_pressed", 3635182373, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Texture_Pressed_Bind, "TextureButton", "get_texture_pressed", 3635182373,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Texture_Pressed;
 
    Get_Texture_Hover_Bind : Runtime.Method_Cache;
@@ -179,10 +178,9 @@ package body Godot.TextureButton is
    function Get_Texture_Hover (Self : Godot.TextureButton.TextureButton) return Godot.Texture2D.Texture2D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Texture_Hover_Bind, "TextureButton", "get_texture_hover", 3635182373, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Texture_Hover_Bind, "TextureButton", "get_texture_hover", 3635182373,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Texture_Hover;
 
    Get_Texture_Disabled_Bind : Runtime.Method_Cache;
@@ -191,9 +189,8 @@ package body Godot.TextureButton is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Texture_Disabled_Bind, "TextureButton", "get_texture_disabled", 3635182373,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Texture_Disabled;
 
    Get_Texture_Focused_Bind : Runtime.Method_Cache;
@@ -201,10 +198,9 @@ package body Godot.TextureButton is
    function Get_Texture_Focused (Self : Godot.TextureButton.TextureButton) return Godot.Texture2D.Texture2D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Texture_Focused_Bind, "TextureButton", "get_texture_focused", 3635182373, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Texture_Focused_Bind, "TextureButton", "get_texture_focused", 3635182373,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Texture_Focused;
 
    Get_Click_Mask_Bind : Runtime.Method_Cache;
@@ -212,9 +208,9 @@ package body Godot.TextureButton is
    function Get_Click_Mask (Self : Godot.TextureButton.TextureButton) return Godot.BitMap.BitMap'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Click_Mask_Bind, "TextureButton", "get_click_mask", 2459671998, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.BitMap.BitMap'Class (Runtime.Wrap (Result, Godot.BitMap.BitMap'Tag, Counted => True, Owned => True));
+      Runtime.Call (Get_Click_Mask_Bind, "TextureButton", "get_click_mask", 2459671998,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.BitMap.BitMap'Class (Runtime.Wrap (Result, Godot.BitMap.BitMap'Tag, Owned => True));
    end Get_Click_Mask;
 
    Get_Ignore_Texture_Size_Bind : Runtime.Method_Cache;
@@ -223,7 +219,7 @@ package body Godot.TextureButton is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Ignore_Texture_Size_Bind, "TextureButton", "get_ignore_texture_size", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Ignore_Texture_Size;
 
@@ -232,8 +228,8 @@ package body Godot.TextureButton is
    function Get_Stretch_Mode (Self : Godot.TextureButton.TextureButton) return Godot.TextureButton.StretchMode is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Stretch_Mode_Bind, "TextureButton", "get_stretch_mode", 33815122, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Stretch_Mode_Bind, "TextureButton", "get_stretch_mode", 33815122,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextureButton.StretchMode'Enum_Val (Result);
    end Get_Stretch_Mode;
 
@@ -250,6 +246,15 @@ package body Godot.TextureButton is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -568,8 +573,167 @@ package body Godot.TextureButton is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -578,7 +742,7 @@ package body Godot.TextureButton is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("TextureButton", Godot.TextureButton.TextureButton'Tag, Make'Access);
+      Runtime.Register_Class ("TextureButton", Godot.TextureButton.TextureButton'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

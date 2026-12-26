@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with Godot.Texture2D;
 with Godot.Virtuals;
@@ -28,15 +29,15 @@ package body Godot.SpriteFrames is
 
    function Create return SpriteFrames'Class is
    begin
-      return SpriteFrames'Class (Runtime.Construct_Object ("SpriteFrames", SpriteFrames'Tag, Counted => True));
+      return SpriteFrames'Class (Runtime.Construct_Object ("SpriteFrames", SpriteFrames'Tag));
    end Create;
 
    Add_Animation_Bind : Runtime.Method_Cache;
 
    procedure Add_Animation (Self : Godot.SpriteFrames.SpriteFrames; Anim : Godot.StringName) is
    begin
-      Runtime.Call (Add_Animation_Bind, "SpriteFrames", "add_animation", 3304788590, Godot.Handle (Self),
-         [Anim.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Add_Animation_Bind, "SpriteFrames", "add_animation", 3304788590,
+         Runtime.Not_Null (Godot.Handle (Self)), [Anim.Value.Native'Address], System.Null_Address);
    end Add_Animation;
 
    Has_Animation_Bind : Runtime.Method_Cache;
@@ -44,8 +45,8 @@ package body Godot.SpriteFrames is
    function Has_Animation (Self : Godot.SpriteFrames.SpriteFrames; Anim : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Animation_Bind, "SpriteFrames", "has_animation", 2619796661, Godot.Handle (Self),
-         [Anim.Value.Native'Address], Result'Address);
+      Runtime.Call (Has_Animation_Bind, "SpriteFrames", "has_animation", 2619796661,
+         Runtime.Not_Null (Godot.Handle (Self)), [Anim.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Animation;
 
@@ -56,16 +57,17 @@ package body Godot.SpriteFrames is
       Anim_From : Godot.StringName;
       Anim_To   : Godot.StringName) is
    begin
-      Runtime.Call (Duplicate_Animation_Bind, "SpriteFrames", "duplicate_animation", 3740211285, Godot.Handle (Self),
-         [Anim_From.Value.Native'Address, Anim_To.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Duplicate_Animation_Bind, "SpriteFrames", "duplicate_animation", 3740211285,
+         Runtime.Not_Null (Godot.Handle (Self)), [Anim_From.Value.Native'Address, Anim_To.Value.Native'Address],
+         System.Null_Address);
    end Duplicate_Animation;
 
    Remove_Animation_Bind : Runtime.Method_Cache;
 
    procedure Remove_Animation (Self : Godot.SpriteFrames.SpriteFrames; Anim : Godot.StringName) is
    begin
-      Runtime.Call (Remove_Animation_Bind, "SpriteFrames", "remove_animation", 3304788590, Godot.Handle (Self),
-         [Anim.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Remove_Animation_Bind, "SpriteFrames", "remove_animation", 3304788590,
+         Runtime.Not_Null (Godot.Handle (Self)), [Anim.Value.Native'Address], System.Null_Address);
    end Remove_Animation;
 
    Rename_Animation_Bind : Runtime.Method_Cache;
@@ -75,8 +77,9 @@ package body Godot.SpriteFrames is
       Anim    : Godot.StringName;
       Newname : Godot.StringName) is
    begin
-      Runtime.Call (Rename_Animation_Bind, "SpriteFrames", "rename_animation", 3740211285, Godot.Handle (Self),
-         [Anim.Value.Native'Address, Newname.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Rename_Animation_Bind, "SpriteFrames", "rename_animation", 3740211285,
+         Runtime.Not_Null (Godot.Handle (Self)), [Anim.Value.Native'Address, Newname.Value.Native'Address],
+         System.Null_Address);
    end Rename_Animation;
 
    Get_Animation_Names_Bind : Runtime.Method_Cache;
@@ -84,8 +87,8 @@ package body Godot.SpriteFrames is
    function Get_Animation_Names (Self : Godot.SpriteFrames.SpriteFrames) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Animation_Names_Bind, "SpriteFrames", "get_animation_names", 1139954409, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Animation_Names_Bind, "SpriteFrames", "get_animation_names", 1139954409,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Animation_Names;
 
@@ -97,8 +100,9 @@ package body Godot.SpriteFrames is
       Fps  : Long_Float) is
       Fps_Argument : aliased constant Long_Float := Fps;
    begin
-      Runtime.Call (Set_Animation_Speed_Bind, "SpriteFrames", "set_animation_speed", 4135858297, Godot.Handle (Self),
-         [Anim.Value.Native'Address, Fps_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Animation_Speed_Bind, "SpriteFrames", "set_animation_speed", 4135858297,
+         Runtime.Not_Null (Godot.Handle (Self)), [Anim.Value.Native'Address, Fps_Argument'Address],
+         System.Null_Address);
    end Set_Animation_Speed;
 
    Get_Animation_Speed_Bind : Runtime.Method_Cache;
@@ -106,8 +110,8 @@ package body Godot.SpriteFrames is
    function Get_Animation_Speed (Self : Godot.SpriteFrames.SpriteFrames; Anim : Godot.StringName) return Long_Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Animation_Speed_Bind, "SpriteFrames", "get_animation_speed", 2349060816, Godot.Handle (Self),
-         [Anim.Value.Native'Address], Result'Address);
+      Runtime.Call (Get_Animation_Speed_Bind, "SpriteFrames", "get_animation_speed", 2349060816,
+         Runtime.Not_Null (Godot.Handle (Self)), [Anim.Value.Native'Address], Result'Address);
       return Result;
    end Get_Animation_Speed;
 
@@ -119,8 +123,9 @@ package body Godot.SpriteFrames is
       Loop_Value : Boolean) is
       Loop_Value_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Loop_Value);
    begin
-      Runtime.Call (Set_Animation_Loop_Bind, "SpriteFrames", "set_animation_loop", 2524380260, Godot.Handle (Self),
-         [Anim.Value.Native'Address, Loop_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Animation_Loop_Bind, "SpriteFrames", "set_animation_loop", 2524380260,
+         Runtime.Not_Null (Godot.Handle (Self)), [Anim.Value.Native'Address, Loop_Value_Argument'Address],
+         System.Null_Address);
    end Set_Animation_Loop;
 
    Get_Animation_Loop_Bind : Runtime.Method_Cache;
@@ -128,8 +133,8 @@ package body Godot.SpriteFrames is
    function Get_Animation_Loop (Self : Godot.SpriteFrames.SpriteFrames; Anim : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Animation_Loop_Bind, "SpriteFrames", "get_animation_loop", 2619796661, Godot.Handle (Self),
-         [Anim.Value.Native'Address], Result'Address);
+      Runtime.Call (Get_Animation_Loop_Bind, "SpriteFrames", "get_animation_loop", 2619796661,
+         Runtime.Not_Null (Godot.Handle (Self)), [Anim.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Get_Animation_Loop;
 
@@ -142,7 +147,8 @@ package body Godot.SpriteFrames is
       Loop_Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.SpriteFrames.LoopMode'Enum_Rep (Loop_Mode);
    begin
       Runtime.Call (Set_Animation_Loop_Mode_Bind, "SpriteFrames", "set_animation_loop_mode", 918068248,
-         Godot.Handle (Self), [Anim.Value.Native'Address, Loop_Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Anim.Value.Native'Address, Loop_Mode_Argument'Address],
+         System.Null_Address);
    end Set_Animation_Loop_Mode;
 
    Get_Animation_Loop_Mode_Bind : Runtime.Method_Cache;
@@ -153,7 +159,7 @@ package body Godot.SpriteFrames is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Animation_Loop_Mode_Bind, "SpriteFrames", "get_animation_loop_mode", 3606360228,
-         Godot.Handle (Self), [Anim.Value.Native'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Anim.Value.Native'Address], Result'Address);
       return Godot.SpriteFrames.LoopMode'Enum_Val (Result);
    end Get_Animation_Loop_Mode;
 
@@ -169,7 +175,7 @@ package body Godot.SpriteFrames is
       Duration_Argument : aliased constant Long_Float := Long_Float (Duration);
       At_Position_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (At_Position);
    begin
-      Runtime.Call (Add_Frame_Bind, "SpriteFrames", "add_frame", 1351332740, Godot.Handle (Self),
+      Runtime.Call (Add_Frame_Bind, "SpriteFrames", "add_frame", 1351332740, Runtime.Not_Null (Godot.Handle (Self)),
          [Anim.Value.Native'Address, Texture_Argument'Address, Duration_Argument'Address,
          At_Position_Argument'Address], System.Null_Address);
    end Add_Frame;
@@ -186,7 +192,7 @@ package body Godot.SpriteFrames is
       Texture_Argument : aliased constant System.Address := Godot.Handle (Texture);
       Duration_Argument : aliased constant Long_Float := Long_Float (Duration);
    begin
-      Runtime.Call (Set_Frame_Bind, "SpriteFrames", "set_frame", 56804795, Godot.Handle (Self),
+      Runtime.Call (Set_Frame_Bind, "SpriteFrames", "set_frame", 56804795, Runtime.Not_Null (Godot.Handle (Self)),
          [Anim.Value.Native'Address, Idx_Argument'Address, Texture_Argument'Address, Duration_Argument'Address],
          System.Null_Address);
    end Set_Frame;
@@ -199,8 +205,9 @@ package body Godot.SpriteFrames is
       Idx  : Integer) is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
    begin
-      Runtime.Call (Remove_Frame_Bind, "SpriteFrames", "remove_frame", 2415702435, Godot.Handle (Self),
-         [Anim.Value.Native'Address, Idx_Argument'Address], System.Null_Address);
+      Runtime.Call (Remove_Frame_Bind, "SpriteFrames", "remove_frame", 2415702435,
+         Runtime.Not_Null (Godot.Handle (Self)), [Anim.Value.Native'Address, Idx_Argument'Address],
+         System.Null_Address);
    end Remove_Frame;
 
    Get_Frame_Count_Bind : Runtime.Method_Cache;
@@ -208,8 +215,8 @@ package body Godot.SpriteFrames is
    function Get_Frame_Count (Self : Godot.SpriteFrames.SpriteFrames; Anim : Godot.StringName) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Frame_Count_Bind, "SpriteFrames", "get_frame_count", 2458036349, Godot.Handle (Self),
-         [Anim.Value.Native'Address], Result'Address);
+      Runtime.Call (Get_Frame_Count_Bind, "SpriteFrames", "get_frame_count", 2458036349,
+         Runtime.Not_Null (Godot.Handle (Self)), [Anim.Value.Native'Address], Result'Address);
       return Integer (Result);
    end Get_Frame_Count;
 
@@ -222,10 +229,9 @@ package body Godot.SpriteFrames is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Frame_Texture_Bind, "SpriteFrames", "get_frame_texture", 2900517879, Godot.Handle (Self),
-         [Anim.Value.Native'Address, Idx_Argument'Address], Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Frame_Texture_Bind, "SpriteFrames", "get_frame_texture", 2900517879,
+         Runtime.Not_Null (Godot.Handle (Self)), [Anim.Value.Native'Address, Idx_Argument'Address], Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Frame_Texture;
 
    Get_Frame_Duration_Bind : Runtime.Method_Cache;
@@ -237,8 +243,8 @@ package body Godot.SpriteFrames is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Frame_Duration_Bind, "SpriteFrames", "get_frame_duration", 1129309260, Godot.Handle (Self),
-         [Anim.Value.Native'Address, Idx_Argument'Address], Result'Address);
+      Runtime.Call (Get_Frame_Duration_Bind, "SpriteFrames", "get_frame_duration", 1129309260,
+         Runtime.Not_Null (Godot.Handle (Self)), [Anim.Value.Native'Address, Idx_Argument'Address], Result'Address);
       return Float (Result);
    end Get_Frame_Duration;
 
@@ -246,15 +252,15 @@ package body Godot.SpriteFrames is
 
    procedure Clear (Self : Godot.SpriteFrames.SpriteFrames; Anim : Godot.StringName) is
    begin
-      Runtime.Call (Clear_Bind, "SpriteFrames", "clear", 3304788590, Godot.Handle (Self), [Anim.Value.Native'Address],
-         System.Null_Address);
+      Runtime.Call (Clear_Bind, "SpriteFrames", "clear", 3304788590, Runtime.Not_Null (Godot.Handle (Self)),
+         [Anim.Value.Native'Address], System.Null_Address);
    end Clear;
 
    Clear_All_Bind : Runtime.Method_Cache;
 
    procedure Clear_All (Self : Godot.SpriteFrames.SpriteFrames) is
    begin
-      Runtime.Call (Clear_All_Bind, "SpriteFrames", "clear_all", 3218959716, Godot.Handle (Self),
+      Runtime.Call (Clear_All_Bind, "SpriteFrames", "clear_all", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear_All;
 
@@ -271,6 +277,15 @@ package body Godot.SpriteFrames is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -324,8 +339,167 @@ package body Godot.SpriteFrames is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -334,7 +508,7 @@ package body Godot.SpriteFrames is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("SpriteFrames", Godot.SpriteFrames.SpriteFrames'Tag, Make'Access);
+      Runtime.Register_Class ("SpriteFrames", Godot.SpriteFrames.SpriteFrames'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

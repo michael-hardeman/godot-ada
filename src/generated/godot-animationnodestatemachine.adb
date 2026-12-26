@@ -2,6 +2,7 @@
 --  Regenerate with: make generate
 
 with Godot.AnimationNodeStateMachineTransition;
+with Godot.Callables;
 with Godot.Runtime;
 with Godot.Virtuals;
 with Interfaces;
@@ -30,7 +31,7 @@ package body Godot.AnimationNodeStateMachine is
    function Create return AnimationNodeStateMachine'Class is
    begin
       return AnimationNodeStateMachine'Class (Runtime.Construct_Object ("AnimationNodeStateMachine",
-        AnimationNodeStateMachine'Tag, Counted => True));
+        AnimationNodeStateMachine'Tag));
    end Create;
 
    Add_Node_Bind : Runtime.Method_Cache;
@@ -43,8 +44,9 @@ package body Godot.AnimationNodeStateMachine is
       Node_Argument : aliased constant System.Address := Godot.Handle (Node);
       Position_Argument : aliased constant Godot.Vector2 := Position;
    begin
-      Runtime.Call (Add_Node_Bind, "AnimationNodeStateMachine", "add_node", 1980270704, Godot.Handle (Self),
-         [Name.Value.Native'Address, Node_Argument'Address, Position_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Node_Bind, "AnimationNodeStateMachine", "add_node", 1980270704,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Node_Argument'Address,
+         Position_Argument'Address], System.Null_Address);
    end Add_Node;
 
    Replace_Node_Bind : Runtime.Method_Cache;
@@ -55,8 +57,9 @@ package body Godot.AnimationNodeStateMachine is
       Node : Godot.AnimationNode.AnimationNode'Class) is
       Node_Argument : aliased constant System.Address := Godot.Handle (Node);
    begin
-      Runtime.Call (Replace_Node_Bind, "AnimationNodeStateMachine", "replace_node", 2559412862, Godot.Handle (Self),
-         [Name.Value.Native'Address, Node_Argument'Address], System.Null_Address);
+      Runtime.Call (Replace_Node_Bind, "AnimationNodeStateMachine", "replace_node", 2559412862,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Node_Argument'Address],
+         System.Null_Address);
    end Replace_Node;
 
    Get_Node_Bind : Runtime.Method_Cache;
@@ -66,18 +69,18 @@ package body Godot.AnimationNodeStateMachine is
       Name : Godot.StringName) return Godot.AnimationNode.AnimationNode'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Node_Bind, "AnimationNodeStateMachine", "get_node", 625644256, Godot.Handle (Self),
-         [Name.Value.Native'Address], Result'Address);
+      Runtime.Call (Get_Node_Bind, "AnimationNodeStateMachine", "get_node", 625644256,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], Result'Address);
       return Godot.AnimationNode.AnimationNode'Class (Runtime.Wrap (Result, Godot.AnimationNode.AnimationNode'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end Get_Node;
 
    Remove_Node_Bind : Runtime.Method_Cache;
 
    procedure Remove_Node (Self : Godot.AnimationNodeStateMachine.AnimationNodeStateMachine; Name : Godot.StringName) is
    begin
-      Runtime.Call (Remove_Node_Bind, "AnimationNodeStateMachine", "remove_node", 3304788590, Godot.Handle (Self),
-         [Name.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Remove_Node_Bind, "AnimationNodeStateMachine", "remove_node", 3304788590,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], System.Null_Address);
    end Remove_Node;
 
    Rename_Node_Bind : Runtime.Method_Cache;
@@ -87,8 +90,9 @@ package body Godot.AnimationNodeStateMachine is
       Name     : Godot.StringName;
       New_Name : Godot.StringName) is
    begin
-      Runtime.Call (Rename_Node_Bind, "AnimationNodeStateMachine", "rename_node", 3740211285, Godot.Handle (Self),
-         [Name.Value.Native'Address, New_Name.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Rename_Node_Bind, "AnimationNodeStateMachine", "rename_node", 3740211285,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, New_Name.Value.Native'Address],
+         System.Null_Address);
    end Rename_Node;
 
    Has_Node_Bind : Runtime.Method_Cache;
@@ -98,8 +102,8 @@ package body Godot.AnimationNodeStateMachine is
       Name : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Node_Bind, "AnimationNodeStateMachine", "has_node", 2619796661, Godot.Handle (Self),
-         [Name.Value.Native'Address], Result'Address);
+      Runtime.Call (Has_Node_Bind, "AnimationNodeStateMachine", "has_node", 2619796661,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Node;
 
@@ -111,8 +115,8 @@ package body Godot.AnimationNodeStateMachine is
       Node_Argument : aliased constant System.Address := Godot.Handle (Node);
       Result : aliased Godot.StringName;
    begin
-      Runtime.Call (Get_Node_Name_Bind, "AnimationNodeStateMachine", "get_node_name", 739213945, Godot.Handle (Self),
-         [Node_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Node_Name_Bind, "AnimationNodeStateMachine", "get_node_name", 739213945,
+         Runtime.Not_Null (Godot.Handle (Self)), [Node_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Node_Name;
 
@@ -121,8 +125,8 @@ package body Godot.AnimationNodeStateMachine is
    function Get_Node_List (Self : Godot.AnimationNodeStateMachine.AnimationNodeStateMachine) return Godot.GArray is
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Node_List_Bind, "AnimationNodeStateMachine", "get_node_list", 3995934104, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Node_List_Bind, "AnimationNodeStateMachine", "get_node_list", 3995934104,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Node_List;
 
@@ -135,7 +139,8 @@ package body Godot.AnimationNodeStateMachine is
       Position_Argument : aliased constant Godot.Vector2 := Position;
    begin
       Runtime.Call (Set_Node_Position_Bind, "AnimationNodeStateMachine", "set_node_position", 1999414630,
-         Godot.Handle (Self), [Name.Value.Native'Address, Position_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Position_Argument'Address],
+         System.Null_Address);
    end Set_Node_Position;
 
    Get_Node_Position_Bind : Runtime.Method_Cache;
@@ -146,7 +151,7 @@ package body Godot.AnimationNodeStateMachine is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Node_Position_Bind, "AnimationNodeStateMachine", "get_node_position", 3100822709,
-         Godot.Handle (Self), [Name.Value.Native'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], Result'Address);
       return Result;
    end Get_Node_Position;
 
@@ -159,7 +164,7 @@ package body Godot.AnimationNodeStateMachine is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Has_Transition_Bind, "AnimationNodeStateMachine", "has_transition", 471820014,
-         Godot.Handle (Self), [From.Value.Native'Address, To.Value.Native'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [From.Value.Native'Address, To.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Transition;
 
@@ -173,8 +178,8 @@ package body Godot.AnimationNodeStateMachine is
       Transition_Argument : aliased constant System.Address := Godot.Handle (Transition);
    begin
       Runtime.Call (Add_Transition_Bind, "AnimationNodeStateMachine", "add_transition", 795486887,
-         Godot.Handle (Self), [From.Value.Native'Address, To.Value.Native'Address, Transition_Argument'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [From.Value.Native'Address, To.Value.Native'Address,
+         Transition_Argument'Address], System.Null_Address);
    end Add_Transition;
 
    Get_Transition_Bind : Runtime.Method_Cache;
@@ -186,10 +191,9 @@ package body Godot.AnimationNodeStateMachine is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Transition_Bind, "AnimationNodeStateMachine", "get_transition", 4192381260,
-         Godot.Handle (Self), [Idx_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result'Address);
       return Godot.AnimationNodeStateMachineTransition.AnimationNodeStateMachineTransition'Class (Runtime.Wrap (Result,
-        Godot.AnimationNodeStateMachineTransition.AnimationNodeStateMachineTransition'Tag, Counted => True,
-        Owned => True));
+        Godot.AnimationNodeStateMachineTransition.AnimationNodeStateMachineTransition'Tag, Owned => True));
    end Get_Transition;
 
    Get_Transition_From_Bind : Runtime.Method_Cache;
@@ -201,7 +205,7 @@ package body Godot.AnimationNodeStateMachine is
       Result : aliased Godot.StringName;
    begin
       Runtime.Call (Get_Transition_From_Bind, "AnimationNodeStateMachine", "get_transition_from", 659327637,
-         Godot.Handle (Self), [Idx_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Transition_From;
 
@@ -214,7 +218,7 @@ package body Godot.AnimationNodeStateMachine is
       Result : aliased Godot.StringName;
    begin
       Runtime.Call (Get_Transition_To_Bind, "AnimationNodeStateMachine", "get_transition_to", 659327637,
-         Godot.Handle (Self), [Idx_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Transition_To;
 
@@ -224,7 +228,7 @@ package body Godot.AnimationNodeStateMachine is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Transition_Count_Bind, "AnimationNodeStateMachine", "get_transition_count", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Transition_Count;
 
@@ -236,7 +240,7 @@ package body Godot.AnimationNodeStateMachine is
       Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Idx);
    begin
       Runtime.Call (Remove_Transition_By_Index_Bind, "AnimationNodeStateMachine", "remove_transition_by_index",
-         1286410249, Godot.Handle (Self), [Idx_Argument'Address], System.Null_Address);
+         1286410249, Runtime.Not_Null (Godot.Handle (Self)), [Idx_Argument'Address], System.Null_Address);
    end Remove_Transition_By_Index;
 
    Remove_Transition_Bind : Runtime.Method_Cache;
@@ -247,7 +251,8 @@ package body Godot.AnimationNodeStateMachine is
       To   : Godot.StringName) is
    begin
       Runtime.Call (Remove_Transition_Bind, "AnimationNodeStateMachine", "remove_transition", 3740211285,
-         Godot.Handle (Self), [From.Value.Native'Address, To.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [From.Value.Native'Address, To.Value.Native'Address],
+         System.Null_Address);
    end Remove_Transition;
 
    Set_Graph_Offset_Bind : Runtime.Method_Cache;
@@ -258,7 +263,7 @@ package body Godot.AnimationNodeStateMachine is
       Offset_Argument : aliased constant Godot.Vector2 := Offset;
    begin
       Runtime.Call (Set_Graph_Offset_Bind, "AnimationNodeStateMachine", "set_graph_offset", 743155724,
-         Godot.Handle (Self), [Offset_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Offset_Argument'Address], System.Null_Address);
    end Set_Graph_Offset;
 
    Get_Graph_Offset_Bind : Runtime.Method_Cache;
@@ -267,7 +272,7 @@ package body Godot.AnimationNodeStateMachine is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Graph_Offset_Bind, "AnimationNodeStateMachine", "get_graph_offset", 3341600327,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Graph_Offset;
 
@@ -280,7 +285,7 @@ package body Godot.AnimationNodeStateMachine is
         Godot.AnimationNodeStateMachine.StateMachineType'Enum_Rep (State_Machine_Type);
    begin
       Runtime.Call (Set_State_Machine_Type_Bind, "AnimationNodeStateMachine", "set_state_machine_type", 2584759088,
-         Godot.Handle (Self), [State_Machine_Type_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [State_Machine_Type_Argument'Address], System.Null_Address);
    end Set_State_Machine_Type;
 
    Get_State_Machine_Type_Bind : Runtime.Method_Cache;
@@ -291,7 +296,7 @@ package body Godot.AnimationNodeStateMachine is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_State_Machine_Type_Bind, "AnimationNodeStateMachine", "get_state_machine_type", 1140726469,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.AnimationNodeStateMachine.StateMachineType'Enum_Val (Result);
    end Get_State_Machine_Type;
 
@@ -303,7 +308,7 @@ package body Godot.AnimationNodeStateMachine is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Allow_Transition_To_Self_Bind, "AnimationNodeStateMachine", "set_allow_transition_to_self",
-         2586408642, Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Allow_Transition_To_Self;
 
    Is_Allow_Transition_To_Self_Bind : Runtime.Method_Cache;
@@ -313,7 +318,7 @@ package body Godot.AnimationNodeStateMachine is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Allow_Transition_To_Self_Bind, "AnimationNodeStateMachine", "is_allow_transition_to_self",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Allow_Transition_To_Self;
 
@@ -323,7 +328,7 @@ package body Godot.AnimationNodeStateMachine is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Reset_Ends_Bind, "AnimationNodeStateMachine", "set_reset_ends", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Reset_Ends;
 
    Are_Ends_Reset_Bind : Runtime.Method_Cache;
@@ -331,8 +336,8 @@ package body Godot.AnimationNodeStateMachine is
    function Are_Ends_Reset (Self : Godot.AnimationNodeStateMachine.AnimationNodeStateMachine) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Are_Ends_Reset_Bind, "AnimationNodeStateMachine", "are_ends_reset", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Are_Ends_Reset_Bind, "AnimationNodeStateMachine", "are_ends_reset", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Are_Ends_Reset;
 
@@ -349,6 +354,15 @@ package body Godot.AnimationNodeStateMachine is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -490,8 +504,167 @@ package body Godot.AnimationNodeStateMachine is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -501,7 +674,7 @@ package body Godot.AnimationNodeStateMachine is
    procedure Register is
    begin
       Runtime.Register_Class ("AnimationNodeStateMachine",
-        Godot.AnimationNodeStateMachine.AnimationNodeStateMachine'Tag, Make'Access);
+        Godot.AnimationNodeStateMachine.AnimationNodeStateMachine'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

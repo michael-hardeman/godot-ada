@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.LineEdit;
 with Godot.Runtime;
@@ -32,7 +33,7 @@ package body Godot.SpinBox is
 
    function Create return SpinBox'Class is
    begin
-      return SpinBox'Class (Runtime.Construct_Object ("SpinBox", SpinBox'Tag, Counted => False));
+      return SpinBox'Class (Runtime.Construct_Object ("SpinBox", SpinBox'Tag));
    end Create;
 
    Set_Horizontal_Alignment_Bind : Runtime.Method_Cache;
@@ -44,7 +45,7 @@ package body Godot.SpinBox is
         Godot.Global_Scope.HorizontalAlignment'Enum_Rep (Alignment);
    begin
       Runtime.Call (Set_Horizontal_Alignment_Bind, "SpinBox", "set_horizontal_alignment", 2312603777,
-         Godot.Handle (Self), [Alignment_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Alignment_Argument'Address], System.Null_Address);
    end Set_Horizontal_Alignment;
 
    Get_Horizontal_Alignment_Bind : Runtime.Method_Cache;
@@ -53,7 +54,7 @@ package body Godot.SpinBox is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Horizontal_Alignment_Bind, "SpinBox", "get_horizontal_alignment", 341400642,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Global_Scope.HorizontalAlignment'Enum_Val (Result);
    end Get_Horizontal_Alignment;
 
@@ -61,7 +62,7 @@ package body Godot.SpinBox is
 
    procedure Set_Format (Self : Godot.SpinBox.SpinBox; Format : Godot.GString) is
    begin
-      Runtime.Call (Set_Format_Bind, "SpinBox", "set_format", 83702148, Godot.Handle (Self),
+      Runtime.Call (Set_Format_Bind, "SpinBox", "set_format", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
          [Format.Value.Native'Address], System.Null_Address);
    end Set_Format;
 
@@ -70,8 +71,8 @@ package body Godot.SpinBox is
    function Get_Format (Self : Godot.SpinBox.SpinBox) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Format_Bind, "SpinBox", "get_format", 201670096, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Format_Bind, "SpinBox", "get_format", 201670096, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Format;
 
@@ -79,8 +80,8 @@ package body Godot.SpinBox is
 
    procedure Set_Plural_Format (Self : Godot.SpinBox.SpinBox; Format : Godot.GString) is
    begin
-      Runtime.Call (Set_Plural_Format_Bind, "SpinBox", "set_plural_format", 83702148, Godot.Handle (Self),
-         [Format.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Plural_Format_Bind, "SpinBox", "set_plural_format", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Format.Value.Native'Address], System.Null_Address);
    end Set_Plural_Format;
 
    Get_Plural_Format_Bind : Runtime.Method_Cache;
@@ -88,8 +89,8 @@ package body Godot.SpinBox is
    function Get_Plural_Format (Self : Godot.SpinBox.SpinBox) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Plural_Format_Bind, "SpinBox", "get_plural_format", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Plural_Format_Bind, "SpinBox", "get_plural_format", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Plural_Format;
 
@@ -99,7 +100,7 @@ package body Godot.SpinBox is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.Node.AutoTranslateMode'Enum_Rep (Mode);
    begin
       Runtime.Call (Set_Format_Auto_Translate_Mode_Bind, "SpinBox", "set_format_auto_translate_mode", 776149714,
-         Godot.Handle (Self), [Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Format_Auto_Translate_Mode;
 
    Get_Format_Auto_Translate_Mode_Bind : Runtime.Method_Cache;
@@ -108,7 +109,7 @@ package body Godot.SpinBox is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Format_Auto_Translate_Mode_Bind, "SpinBox", "get_format_auto_translate_mode", 2498906432,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Node.AutoTranslateMode'Enum_Val (Result);
    end Get_Format_Auto_Translate_Mode;
 
@@ -116,7 +117,7 @@ package body Godot.SpinBox is
 
    procedure Set_Suffix (Self : Godot.SpinBox.SpinBox; Suffix : Godot.GString) is
    begin
-      Runtime.Call (Set_Suffix_Bind, "SpinBox", "set_suffix", 83702148, Godot.Handle (Self),
+      Runtime.Call (Set_Suffix_Bind, "SpinBox", "set_suffix", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
          [Suffix.Value.Native'Address], System.Null_Address);
    end Set_Suffix;
 
@@ -125,8 +126,8 @@ package body Godot.SpinBox is
    function Get_Suffix (Self : Godot.SpinBox.SpinBox) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Suffix_Bind, "SpinBox", "get_suffix", 201670096, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Suffix_Bind, "SpinBox", "get_suffix", 201670096, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Suffix;
 
@@ -134,7 +135,7 @@ package body Godot.SpinBox is
 
    procedure Set_Prefix (Self : Godot.SpinBox.SpinBox; Prefix : Godot.GString) is
    begin
-      Runtime.Call (Set_Prefix_Bind, "SpinBox", "set_prefix", 83702148, Godot.Handle (Self),
+      Runtime.Call (Set_Prefix_Bind, "SpinBox", "set_prefix", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
          [Prefix.Value.Native'Address], System.Null_Address);
    end Set_Prefix;
 
@@ -143,8 +144,8 @@ package body Godot.SpinBox is
    function Get_Prefix (Self : Godot.SpinBox.SpinBox) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Prefix_Bind, "SpinBox", "get_prefix", 201670096, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Prefix_Bind, "SpinBox", "get_prefix", 201670096, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Prefix;
 
@@ -153,7 +154,7 @@ package body Godot.SpinBox is
    procedure Set_Editable (Self : Godot.SpinBox.SpinBox; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Editable_Bind, "SpinBox", "set_editable", 2586408642, Godot.Handle (Self),
+      Runtime.Call (Set_Editable_Bind, "SpinBox", "set_editable", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
          [Enabled_Argument'Address], System.Null_Address);
    end Set_Editable;
 
@@ -162,8 +163,8 @@ package body Godot.SpinBox is
    procedure Set_Custom_Arrow_Step (Self : Godot.SpinBox.SpinBox; Arrow_Step : Long_Float) is
       Arrow_Step_Argument : aliased constant Long_Float := Arrow_Step;
    begin
-      Runtime.Call (Set_Custom_Arrow_Step_Bind, "SpinBox", "set_custom_arrow_step", 373806689, Godot.Handle (Self),
-         [Arrow_Step_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Custom_Arrow_Step_Bind, "SpinBox", "set_custom_arrow_step", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Arrow_Step_Argument'Address], System.Null_Address);
    end Set_Custom_Arrow_Step;
 
    Get_Custom_Arrow_Step_Bind : Runtime.Method_Cache;
@@ -171,8 +172,8 @@ package body Godot.SpinBox is
    function Get_Custom_Arrow_Step (Self : Godot.SpinBox.SpinBox) return Long_Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Custom_Arrow_Step_Bind, "SpinBox", "get_custom_arrow_step", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Custom_Arrow_Step_Bind, "SpinBox", "get_custom_arrow_step", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Custom_Arrow_Step;
 
@@ -181,8 +182,8 @@ package body Godot.SpinBox is
    procedure Set_Custom_Arrow_Round (Self : Godot.SpinBox.SpinBox; Round : Boolean) is
       Round_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Round);
    begin
-      Runtime.Call (Set_Custom_Arrow_Round_Bind, "SpinBox", "set_custom_arrow_round", 2586408642, Godot.Handle (Self),
-         [Round_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Custom_Arrow_Round_Bind, "SpinBox", "set_custom_arrow_round", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Round_Argument'Address], System.Null_Address);
    end Set_Custom_Arrow_Round;
 
    Is_Custom_Arrow_Rounding_Bind : Runtime.Method_Cache;
@@ -191,7 +192,7 @@ package body Godot.SpinBox is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Custom_Arrow_Rounding_Bind, "SpinBox", "is_custom_arrow_rounding", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Custom_Arrow_Rounding;
 
@@ -200,8 +201,8 @@ package body Godot.SpinBox is
    function Is_Editable (Self : Godot.SpinBox.SpinBox) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Editable_Bind, "SpinBox", "is_editable", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Is_Editable_Bind, "SpinBox", "is_editable", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Editable;
 
@@ -211,7 +212,7 @@ package body Godot.SpinBox is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Update_On_Text_Changed_Bind, "SpinBox", "set_update_on_text_changed", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Update_On_Text_Changed;
 
    Get_Update_On_Text_Changed_Bind : Runtime.Method_Cache;
@@ -220,7 +221,7 @@ package body Godot.SpinBox is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Update_On_Text_Changed_Bind, "SpinBox", "get_update_on_text_changed", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Update_On_Text_Changed;
 
@@ -230,7 +231,7 @@ package body Godot.SpinBox is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Select_All_On_Focus_Bind, "SpinBox", "set_select_all_on_focus", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Select_All_On_Focus;
 
    Is_Select_All_On_Focus_Bind : Runtime.Method_Cache;
@@ -238,8 +239,8 @@ package body Godot.SpinBox is
    function Is_Select_All_On_Focus (Self : Godot.SpinBox.SpinBox) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Select_All_On_Focus_Bind, "SpinBox", "is_select_all_on_focus", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Select_All_On_Focus_Bind, "SpinBox", "is_select_all_on_focus", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Select_All_On_Focus;
 
@@ -247,8 +248,8 @@ package body Godot.SpinBox is
 
    procedure Apply (Self : Godot.SpinBox.SpinBox) is
    begin
-      Runtime.Call (Apply_Bind, "SpinBox", "apply", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Apply_Bind, "SpinBox", "apply", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Apply;
 
    Get_Line_Edit_Bind : Runtime.Method_Cache;
@@ -256,10 +257,9 @@ package body Godot.SpinBox is
    function Get_Line_Edit (Self : Godot.SpinBox.SpinBox) return Godot.LineEdit.LineEdit'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Line_Edit_Bind, "SpinBox", "get_line_edit", 4071694264, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.LineEdit.LineEdit'Class (Runtime.Wrap (Result, Godot.LineEdit.LineEdit'Tag, Counted => False,
-         Owned => True));
+      Runtime.Call (Get_Line_Edit_Bind, "SpinBox", "get_line_edit", 4071694264,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.LineEdit.LineEdit'Class (Runtime.Wrap (Result, Godot.LineEdit.LineEdit'Tag, Owned => False));
    end Get_Line_Edit;
 
    package body Extension is
@@ -275,6 +275,15 @@ package body Godot.SpinBox is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -584,8 +593,167 @@ package body Godot.SpinBox is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -594,7 +762,7 @@ package body Godot.SpinBox is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("SpinBox", Godot.SpinBox.SpinBox'Tag, Make'Access);
+      Runtime.Register_Class ("SpinBox", Godot.SpinBox.SpinBox'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

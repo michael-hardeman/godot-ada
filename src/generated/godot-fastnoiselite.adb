@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with Godot.Virtuals;
 with Interfaces;
@@ -27,7 +28,7 @@ package body Godot.FastNoiseLite is
 
    function Create return FastNoiseLite'Class is
    begin
-      return FastNoiseLite'Class (Runtime.Construct_Object ("FastNoiseLite", FastNoiseLite'Tag, Counted => True));
+      return FastNoiseLite'Class (Runtime.Construct_Object ("FastNoiseLite", FastNoiseLite'Tag));
    end Create;
 
    Set_Noise_Type_Bind : Runtime.Method_Cache;
@@ -36,8 +37,8 @@ package body Godot.FastNoiseLite is
       Type_Value_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.FastNoiseLite.NoiseType'Enum_Rep (Type_Value);
    begin
-      Runtime.Call (Set_Noise_Type_Bind, "FastNoiseLite", "set_noise_type", 2624461392, Godot.Handle (Self),
-         [Type_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Noise_Type_Bind, "FastNoiseLite", "set_noise_type", 2624461392,
+         Runtime.Not_Null (Godot.Handle (Self)), [Type_Value_Argument'Address], System.Null_Address);
    end Set_Noise_Type;
 
    Get_Noise_Type_Bind : Runtime.Method_Cache;
@@ -45,8 +46,8 @@ package body Godot.FastNoiseLite is
    function Get_Noise_Type (Self : Godot.FastNoiseLite.FastNoiseLite) return Godot.FastNoiseLite.NoiseType is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Noise_Type_Bind, "FastNoiseLite", "get_noise_type", 1458108610, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Noise_Type_Bind, "FastNoiseLite", "get_noise_type", 1458108610,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.FastNoiseLite.NoiseType'Enum_Val (Result);
    end Get_Noise_Type;
 
@@ -55,7 +56,7 @@ package body Godot.FastNoiseLite is
    procedure Set_Seed (Self : Godot.FastNoiseLite.FastNoiseLite; Seed : Integer) is
       Seed_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Seed);
    begin
-      Runtime.Call (Set_Seed_Bind, "FastNoiseLite", "set_seed", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Set_Seed_Bind, "FastNoiseLite", "set_seed", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Seed_Argument'Address], System.Null_Address);
    end Set_Seed;
 
@@ -64,8 +65,8 @@ package body Godot.FastNoiseLite is
    function Get_Seed (Self : Godot.FastNoiseLite.FastNoiseLite) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Seed_Bind, "FastNoiseLite", "get_seed", 3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Seed_Bind, "FastNoiseLite", "get_seed", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Seed;
 
@@ -74,8 +75,8 @@ package body Godot.FastNoiseLite is
    procedure Set_Frequency (Self : Godot.FastNoiseLite.FastNoiseLite; Freq : Float) is
       Freq_Argument : aliased constant Long_Float := Long_Float (Freq);
    begin
-      Runtime.Call (Set_Frequency_Bind, "FastNoiseLite", "set_frequency", 373806689, Godot.Handle (Self),
-         [Freq_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Frequency_Bind, "FastNoiseLite", "set_frequency", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Freq_Argument'Address], System.Null_Address);
    end Set_Frequency;
 
    Get_Frequency_Bind : Runtime.Method_Cache;
@@ -83,8 +84,8 @@ package body Godot.FastNoiseLite is
    function Get_Frequency (Self : Godot.FastNoiseLite.FastNoiseLite) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Frequency_Bind, "FastNoiseLite", "get_frequency", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Frequency_Bind, "FastNoiseLite", "get_frequency", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Frequency;
 
@@ -93,8 +94,8 @@ package body Godot.FastNoiseLite is
    procedure Set_Offset (Self : Godot.FastNoiseLite.FastNoiseLite; Offset : Godot.Vector3) is
       Offset_Argument : aliased constant Godot.Vector3 := Offset;
    begin
-      Runtime.Call (Set_Offset_Bind, "FastNoiseLite", "set_offset", 3460891852, Godot.Handle (Self),
-         [Offset_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Offset_Bind, "FastNoiseLite", "set_offset", 3460891852,
+         Runtime.Not_Null (Godot.Handle (Self)), [Offset_Argument'Address], System.Null_Address);
    end Set_Offset;
 
    Get_Offset_Bind : Runtime.Method_Cache;
@@ -102,8 +103,8 @@ package body Godot.FastNoiseLite is
    function Get_Offset (Self : Godot.FastNoiseLite.FastNoiseLite) return Godot.Vector3 is
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Get_Offset_Bind, "FastNoiseLite", "get_offset", 3360562783, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Offset_Bind, "FastNoiseLite", "get_offset", 3360562783,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Offset;
 
@@ -115,8 +116,8 @@ package body Godot.FastNoiseLite is
       Type_Value_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.FastNoiseLite.FractalType'Enum_Rep (Type_Value);
    begin
-      Runtime.Call (Set_Fractal_Type_Bind, "FastNoiseLite", "set_fractal_type", 4132731174, Godot.Handle (Self),
-         [Type_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Fractal_Type_Bind, "FastNoiseLite", "set_fractal_type", 4132731174,
+         Runtime.Not_Null (Godot.Handle (Self)), [Type_Value_Argument'Address], System.Null_Address);
    end Set_Fractal_Type;
 
    Get_Fractal_Type_Bind : Runtime.Method_Cache;
@@ -124,8 +125,8 @@ package body Godot.FastNoiseLite is
    function Get_Fractal_Type (Self : Godot.FastNoiseLite.FastNoiseLite) return Godot.FastNoiseLite.FractalType is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Fractal_Type_Bind, "FastNoiseLite", "get_fractal_type", 1036889279, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Fractal_Type_Bind, "FastNoiseLite", "get_fractal_type", 1036889279,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.FastNoiseLite.FractalType'Enum_Val (Result);
    end Get_Fractal_Type;
 
@@ -134,8 +135,8 @@ package body Godot.FastNoiseLite is
    procedure Set_Fractal_Octaves (Self : Godot.FastNoiseLite.FastNoiseLite; Octave_Count : Integer) is
       Octave_Count_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Octave_Count);
    begin
-      Runtime.Call (Set_Fractal_Octaves_Bind, "FastNoiseLite", "set_fractal_octaves", 1286410249, Godot.Handle (Self),
-         [Octave_Count_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Fractal_Octaves_Bind, "FastNoiseLite", "set_fractal_octaves", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Octave_Count_Argument'Address], System.Null_Address);
    end Set_Fractal_Octaves;
 
    Get_Fractal_Octaves_Bind : Runtime.Method_Cache;
@@ -143,8 +144,8 @@ package body Godot.FastNoiseLite is
    function Get_Fractal_Octaves (Self : Godot.FastNoiseLite.FastNoiseLite) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Fractal_Octaves_Bind, "FastNoiseLite", "get_fractal_octaves", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Fractal_Octaves_Bind, "FastNoiseLite", "get_fractal_octaves", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Fractal_Octaves;
 
@@ -154,7 +155,7 @@ package body Godot.FastNoiseLite is
       Lacunarity_Argument : aliased constant Long_Float := Long_Float (Lacunarity);
    begin
       Runtime.Call (Set_Fractal_Lacunarity_Bind, "FastNoiseLite", "set_fractal_lacunarity", 373806689,
-         Godot.Handle (Self), [Lacunarity_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Lacunarity_Argument'Address], System.Null_Address);
    end Set_Fractal_Lacunarity;
 
    Get_Fractal_Lacunarity_Bind : Runtime.Method_Cache;
@@ -163,7 +164,7 @@ package body Godot.FastNoiseLite is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Fractal_Lacunarity_Bind, "FastNoiseLite", "get_fractal_lacunarity", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Fractal_Lacunarity;
 
@@ -172,8 +173,8 @@ package body Godot.FastNoiseLite is
    procedure Set_Fractal_Gain (Self : Godot.FastNoiseLite.FastNoiseLite; Gain : Float) is
       Gain_Argument : aliased constant Long_Float := Long_Float (Gain);
    begin
-      Runtime.Call (Set_Fractal_Gain_Bind, "FastNoiseLite", "set_fractal_gain", 373806689, Godot.Handle (Self),
-         [Gain_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Fractal_Gain_Bind, "FastNoiseLite", "set_fractal_gain", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Gain_Argument'Address], System.Null_Address);
    end Set_Fractal_Gain;
 
    Get_Fractal_Gain_Bind : Runtime.Method_Cache;
@@ -181,8 +182,8 @@ package body Godot.FastNoiseLite is
    function Get_Fractal_Gain (Self : Godot.FastNoiseLite.FastNoiseLite) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Fractal_Gain_Bind, "FastNoiseLite", "get_fractal_gain", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Fractal_Gain_Bind, "FastNoiseLite", "get_fractal_gain", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Fractal_Gain;
 
@@ -192,7 +193,7 @@ package body Godot.FastNoiseLite is
       Weighted_Strength_Argument : aliased constant Long_Float := Long_Float (Weighted_Strength);
    begin
       Runtime.Call (Set_Fractal_Weighted_Strength_Bind, "FastNoiseLite", "set_fractal_weighted_strength", 373806689,
-         Godot.Handle (Self), [Weighted_Strength_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Weighted_Strength_Argument'Address], System.Null_Address);
    end Set_Fractal_Weighted_Strength;
 
    Get_Fractal_Weighted_Strength_Bind : Runtime.Method_Cache;
@@ -201,7 +202,7 @@ package body Godot.FastNoiseLite is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Fractal_Weighted_Strength_Bind, "FastNoiseLite", "get_fractal_weighted_strength", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Fractal_Weighted_Strength;
 
@@ -211,7 +212,7 @@ package body Godot.FastNoiseLite is
       Ping_Pong_Strength_Argument : aliased constant Long_Float := Long_Float (Ping_Pong_Strength);
    begin
       Runtime.Call (Set_Fractal_Ping_Pong_Strength_Bind, "FastNoiseLite", "set_fractal_ping_pong_strength", 373806689,
-         Godot.Handle (Self), [Ping_Pong_Strength_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Ping_Pong_Strength_Argument'Address], System.Null_Address);
    end Set_Fractal_Ping_Pong_Strength;
 
    Get_Fractal_Ping_Pong_Strength_Bind : Runtime.Method_Cache;
@@ -220,7 +221,7 @@ package body Godot.FastNoiseLite is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Fractal_Ping_Pong_Strength_Bind, "FastNoiseLite", "get_fractal_ping_pong_strength",
-         1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         1740695150, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Fractal_Ping_Pong_Strength;
 
@@ -233,7 +234,7 @@ package body Godot.FastNoiseLite is
         Godot.FastNoiseLite.CellularDistanceFunction'Enum_Rep (Func);
    begin
       Runtime.Call (Set_Cellular_Distance_Function_Bind, "FastNoiseLite", "set_cellular_distance_function",
-         1006013267, Godot.Handle (Self), [Func_Argument'Address], System.Null_Address);
+         1006013267, Runtime.Not_Null (Godot.Handle (Self)), [Func_Argument'Address], System.Null_Address);
    end Set_Cellular_Distance_Function;
 
    Get_Cellular_Distance_Function_Bind : Runtime.Method_Cache;
@@ -243,7 +244,7 @@ package body Godot.FastNoiseLite is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Cellular_Distance_Function_Bind, "FastNoiseLite", "get_cellular_distance_function",
-         2021274088, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         2021274088, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.FastNoiseLite.CellularDistanceFunction'Enum_Val (Result);
    end Get_Cellular_Distance_Function;
 
@@ -252,8 +253,8 @@ package body Godot.FastNoiseLite is
    procedure Set_Cellular_Jitter (Self : Godot.FastNoiseLite.FastNoiseLite; Jitter : Float) is
       Jitter_Argument : aliased constant Long_Float := Long_Float (Jitter);
    begin
-      Runtime.Call (Set_Cellular_Jitter_Bind, "FastNoiseLite", "set_cellular_jitter", 373806689, Godot.Handle (Self),
-         [Jitter_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Cellular_Jitter_Bind, "FastNoiseLite", "set_cellular_jitter", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Jitter_Argument'Address], System.Null_Address);
    end Set_Cellular_Jitter;
 
    Get_Cellular_Jitter_Bind : Runtime.Method_Cache;
@@ -261,8 +262,8 @@ package body Godot.FastNoiseLite is
    function Get_Cellular_Jitter (Self : Godot.FastNoiseLite.FastNoiseLite) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Cellular_Jitter_Bind, "FastNoiseLite", "get_cellular_jitter", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Cellular_Jitter_Bind, "FastNoiseLite", "get_cellular_jitter", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Cellular_Jitter;
 
@@ -274,7 +275,7 @@ package body Godot.FastNoiseLite is
       Ret_Argument : aliased constant Interfaces.Integer_64 := Godot.FastNoiseLite.CellularReturnType'Enum_Rep (Ret);
    begin
       Runtime.Call (Set_Cellular_Return_Type_Bind, "FastNoiseLite", "set_cellular_return_type", 2654169698,
-         Godot.Handle (Self), [Ret_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Ret_Argument'Address], System.Null_Address);
    end Set_Cellular_Return_Type;
 
    Get_Cellular_Return_Type_Bind : Runtime.Method_Cache;
@@ -284,7 +285,7 @@ package body Godot.FastNoiseLite is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Cellular_Return_Type_Bind, "FastNoiseLite", "get_cellular_return_type", 3699796343,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.FastNoiseLite.CellularReturnType'Enum_Val (Result);
    end Get_Cellular_Return_Type;
 
@@ -294,7 +295,7 @@ package body Godot.FastNoiseLite is
       Domain_Warp_Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Domain_Warp_Enabled);
    begin
       Runtime.Call (Set_Domain_Warp_Enabled_Bind, "FastNoiseLite", "set_domain_warp_enabled", 2586408642,
-         Godot.Handle (Self), [Domain_Warp_Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Domain_Warp_Enabled_Argument'Address], System.Null_Address);
    end Set_Domain_Warp_Enabled;
 
    Is_Domain_Warp_Enabled_Bind : Runtime.Method_Cache;
@@ -303,7 +304,7 @@ package body Godot.FastNoiseLite is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Domain_Warp_Enabled_Bind, "FastNoiseLite", "is_domain_warp_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Domain_Warp_Enabled;
 
@@ -316,7 +317,7 @@ package body Godot.FastNoiseLite is
         Godot.FastNoiseLite.DomainWarpType'Enum_Rep (Domain_Warp_Type);
    begin
       Runtime.Call (Set_Domain_Warp_Type_Bind, "FastNoiseLite", "set_domain_warp_type", 3629692980,
-         Godot.Handle (Self), [Domain_Warp_Type_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Domain_Warp_Type_Argument'Address], System.Null_Address);
    end Set_Domain_Warp_Type;
 
    Get_Domain_Warp_Type_Bind : Runtime.Method_Cache;
@@ -325,7 +326,7 @@ package body Godot.FastNoiseLite is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Domain_Warp_Type_Bind, "FastNoiseLite", "get_domain_warp_type", 2980162020,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.FastNoiseLite.DomainWarpType'Enum_Val (Result);
    end Get_Domain_Warp_Type;
 
@@ -335,7 +336,7 @@ package body Godot.FastNoiseLite is
       Domain_Warp_Amplitude_Argument : aliased constant Long_Float := Long_Float (Domain_Warp_Amplitude);
    begin
       Runtime.Call (Set_Domain_Warp_Amplitude_Bind, "FastNoiseLite", "set_domain_warp_amplitude", 373806689,
-         Godot.Handle (Self), [Domain_Warp_Amplitude_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Domain_Warp_Amplitude_Argument'Address], System.Null_Address);
    end Set_Domain_Warp_Amplitude;
 
    Get_Domain_Warp_Amplitude_Bind : Runtime.Method_Cache;
@@ -344,7 +345,7 @@ package body Godot.FastNoiseLite is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Domain_Warp_Amplitude_Bind, "FastNoiseLite", "get_domain_warp_amplitude", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Domain_Warp_Amplitude;
 
@@ -354,7 +355,7 @@ package body Godot.FastNoiseLite is
       Domain_Warp_Frequency_Argument : aliased constant Long_Float := Long_Float (Domain_Warp_Frequency);
    begin
       Runtime.Call (Set_Domain_Warp_Frequency_Bind, "FastNoiseLite", "set_domain_warp_frequency", 373806689,
-         Godot.Handle (Self), [Domain_Warp_Frequency_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Domain_Warp_Frequency_Argument'Address], System.Null_Address);
    end Set_Domain_Warp_Frequency;
 
    Get_Domain_Warp_Frequency_Bind : Runtime.Method_Cache;
@@ -363,7 +364,7 @@ package body Godot.FastNoiseLite is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Domain_Warp_Frequency_Bind, "FastNoiseLite", "get_domain_warp_frequency", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Domain_Warp_Frequency;
 
@@ -376,7 +377,7 @@ package body Godot.FastNoiseLite is
         Godot.FastNoiseLite.DomainWarpFractalType'Enum_Rep (Domain_Warp_Fractal_Type);
    begin
       Runtime.Call (Set_Domain_Warp_Fractal_Type_Bind, "FastNoiseLite", "set_domain_warp_fractal_type", 3999408287,
-         Godot.Handle (Self), [Domain_Warp_Fractal_Type_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Domain_Warp_Fractal_Type_Argument'Address], System.Null_Address);
    end Set_Domain_Warp_Fractal_Type;
 
    Get_Domain_Warp_Fractal_Type_Bind : Runtime.Method_Cache;
@@ -386,7 +387,7 @@ package body Godot.FastNoiseLite is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Domain_Warp_Fractal_Type_Bind, "FastNoiseLite", "get_domain_warp_fractal_type", 407716934,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.FastNoiseLite.DomainWarpFractalType'Enum_Val (Result);
    end Get_Domain_Warp_Fractal_Type;
 
@@ -399,7 +400,8 @@ package body Godot.FastNoiseLite is
         Interfaces.Integer_64 (Domain_Warp_Octave_Count);
    begin
       Runtime.Call (Set_Domain_Warp_Fractal_Octaves_Bind, "FastNoiseLite", "set_domain_warp_fractal_octaves",
-         1286410249, Godot.Handle (Self), [Domain_Warp_Octave_Count_Argument'Address], System.Null_Address);
+         1286410249, Runtime.Not_Null (Godot.Handle (Self)), [Domain_Warp_Octave_Count_Argument'Address],
+         System.Null_Address);
    end Set_Domain_Warp_Fractal_Octaves;
 
    Get_Domain_Warp_Fractal_Octaves_Bind : Runtime.Method_Cache;
@@ -408,7 +410,7 @@ package body Godot.FastNoiseLite is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Domain_Warp_Fractal_Octaves_Bind, "FastNoiseLite", "get_domain_warp_fractal_octaves",
-         3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         3905245786, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Domain_Warp_Fractal_Octaves;
 
@@ -420,7 +422,8 @@ package body Godot.FastNoiseLite is
       Domain_Warp_Lacunarity_Argument : aliased constant Long_Float := Long_Float (Domain_Warp_Lacunarity);
    begin
       Runtime.Call (Set_Domain_Warp_Fractal_Lacunarity_Bind, "FastNoiseLite", "set_domain_warp_fractal_lacunarity",
-         373806689, Godot.Handle (Self), [Domain_Warp_Lacunarity_Argument'Address], System.Null_Address);
+         373806689, Runtime.Not_Null (Godot.Handle (Self)), [Domain_Warp_Lacunarity_Argument'Address],
+         System.Null_Address);
    end Set_Domain_Warp_Fractal_Lacunarity;
 
    Get_Domain_Warp_Fractal_Lacunarity_Bind : Runtime.Method_Cache;
@@ -429,7 +432,7 @@ package body Godot.FastNoiseLite is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Domain_Warp_Fractal_Lacunarity_Bind, "FastNoiseLite", "get_domain_warp_fractal_lacunarity",
-         1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         1740695150, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Domain_Warp_Fractal_Lacunarity;
 
@@ -439,7 +442,7 @@ package body Godot.FastNoiseLite is
       Domain_Warp_Gain_Argument : aliased constant Long_Float := Long_Float (Domain_Warp_Gain);
    begin
       Runtime.Call (Set_Domain_Warp_Fractal_Gain_Bind, "FastNoiseLite", "set_domain_warp_fractal_gain", 373806689,
-         Godot.Handle (Self), [Domain_Warp_Gain_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Domain_Warp_Gain_Argument'Address], System.Null_Address);
    end Set_Domain_Warp_Fractal_Gain;
 
    Get_Domain_Warp_Fractal_Gain_Bind : Runtime.Method_Cache;
@@ -448,7 +451,7 @@ package body Godot.FastNoiseLite is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Domain_Warp_Fractal_Gain_Bind, "FastNoiseLite", "get_domain_warp_fractal_gain", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Domain_Warp_Fractal_Gain;
 
@@ -465,6 +468,15 @@ package body Godot.FastNoiseLite is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -518,8 +530,167 @@ package body Godot.FastNoiseLite is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -528,7 +699,7 @@ package body Godot.FastNoiseLite is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("FastNoiseLite", Godot.FastNoiseLite.FastNoiseLite'Tag, Make'Access);
+      Runtime.Register_Class ("FastNoiseLite", Godot.FastNoiseLite.FastNoiseLite'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

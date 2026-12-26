@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.CameraAttributes;
 with Godot.Compositor;
 with Godot.Environment;
@@ -30,7 +31,7 @@ package body Godot.Camera3D is
 
    function Create return Camera3D'Class is
    begin
-      return Camera3D'Class (Runtime.Construct_Object ("Camera3D", Camera3D'Tag, Counted => False));
+      return Camera3D'Class (Runtime.Construct_Object ("Camera3D", Camera3D'Tag));
    end Create;
 
    Project_Ray_Normal_Bind : Runtime.Method_Cache;
@@ -39,8 +40,8 @@ package body Godot.Camera3D is
       Screen_Point_Argument : aliased constant Godot.Vector2 := Screen_Point;
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Project_Ray_Normal_Bind, "Camera3D", "project_ray_normal", 1718073306, Godot.Handle (Self),
-         [Screen_Point_Argument'Address], Result'Address);
+      Runtime.Call (Project_Ray_Normal_Bind, "Camera3D", "project_ray_normal", 1718073306,
+         Runtime.Not_Null (Godot.Handle (Self)), [Screen_Point_Argument'Address], Result'Address);
       return Result;
    end Project_Ray_Normal;
 
@@ -53,7 +54,7 @@ package body Godot.Camera3D is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Project_Local_Ray_Normal_Bind, "Camera3D", "project_local_ray_normal", 1718073306,
-         Godot.Handle (Self), [Screen_Point_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Screen_Point_Argument'Address], Result'Address);
       return Result;
    end Project_Local_Ray_Normal;
 
@@ -63,8 +64,8 @@ package body Godot.Camera3D is
       Screen_Point_Argument : aliased constant Godot.Vector2 := Screen_Point;
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Project_Ray_Origin_Bind, "Camera3D", "project_ray_origin", 1718073306, Godot.Handle (Self),
-         [Screen_Point_Argument'Address], Result'Address);
+      Runtime.Call (Project_Ray_Origin_Bind, "Camera3D", "project_ray_origin", 1718073306,
+         Runtime.Not_Null (Godot.Handle (Self)), [Screen_Point_Argument'Address], Result'Address);
       return Result;
    end Project_Ray_Origin;
 
@@ -74,8 +75,8 @@ package body Godot.Camera3D is
       World_Point_Argument : aliased constant Godot.Vector3 := World_Point;
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Unproject_Position_Bind, "Camera3D", "unproject_position", 3758901831, Godot.Handle (Self),
-         [World_Point_Argument'Address], Result'Address);
+      Runtime.Call (Unproject_Position_Bind, "Camera3D", "unproject_position", 3758901831,
+         Runtime.Not_Null (Godot.Handle (Self)), [World_Point_Argument'Address], Result'Address);
       return Result;
    end Unproject_Position;
 
@@ -85,8 +86,8 @@ package body Godot.Camera3D is
       World_Point_Argument : aliased constant Godot.Vector3 := World_Point;
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Position_Behind_Bind, "Camera3D", "is_position_behind", 3108956480, Godot.Handle (Self),
-         [World_Point_Argument'Address], Result'Address);
+      Runtime.Call (Is_Position_Behind_Bind, "Camera3D", "is_position_behind", 3108956480,
+         Runtime.Not_Null (Godot.Handle (Self)), [World_Point_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Position_Behind;
 
@@ -100,8 +101,9 @@ package body Godot.Camera3D is
       Z_Depth_Argument : aliased constant Long_Float := Long_Float (Z_Depth);
       Result : aliased Godot.Vector3;
    begin
-      Runtime.Call (Project_Position_Bind, "Camera3D", "project_position", 2171975744, Godot.Handle (Self),
-         [Screen_Point_Argument'Address, Z_Depth_Argument'Address], Result'Address);
+      Runtime.Call (Project_Position_Bind, "Camera3D", "project_position", 2171975744,
+         Runtime.Not_Null (Godot.Handle (Self)), [Screen_Point_Argument'Address, Z_Depth_Argument'Address],
+         Result'Address);
       return Result;
    end Project_Position;
 
@@ -116,8 +118,9 @@ package body Godot.Camera3D is
       Z_Near_Argument : aliased constant Long_Float := Long_Float (Z_Near);
       Z_Far_Argument : aliased constant Long_Float := Long_Float (Z_Far);
    begin
-      Runtime.Call (Set_Perspective_Bind, "Camera3D", "set_perspective", 2385087082, Godot.Handle (Self),
-         [Fov_Argument'Address, Z_Near_Argument'Address, Z_Far_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Perspective_Bind, "Camera3D", "set_perspective", 2385087082,
+         Runtime.Not_Null (Godot.Handle (Self)), [Fov_Argument'Address, Z_Near_Argument'Address,
+         Z_Far_Argument'Address], System.Null_Address);
    end Set_Perspective;
 
    Set_Orthogonal_Bind : Runtime.Method_Cache;
@@ -131,8 +134,9 @@ package body Godot.Camera3D is
       Z_Near_Argument : aliased constant Long_Float := Long_Float (Z_Near);
       Z_Far_Argument : aliased constant Long_Float := Long_Float (Z_Far);
    begin
-      Runtime.Call (Set_Orthogonal_Bind, "Camera3D", "set_orthogonal", 2385087082, Godot.Handle (Self),
-         [Size_Argument'Address, Z_Near_Argument'Address, Z_Far_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Orthogonal_Bind, "Camera3D", "set_orthogonal", 2385087082,
+         Runtime.Not_Null (Godot.Handle (Self)), [Size_Argument'Address, Z_Near_Argument'Address,
+         Z_Far_Argument'Address], System.Null_Address);
    end Set_Orthogonal;
 
    Set_Frustum_Bind : Runtime.Method_Cache;
@@ -148,7 +152,7 @@ package body Godot.Camera3D is
       Z_Near_Argument : aliased constant Long_Float := Long_Float (Z_Near);
       Z_Far_Argument : aliased constant Long_Float := Long_Float (Z_Far);
    begin
-      Runtime.Call (Set_Frustum_Bind, "Camera3D", "set_frustum", 354890663, Godot.Handle (Self),
+      Runtime.Call (Set_Frustum_Bind, "Camera3D", "set_frustum", 354890663, Runtime.Not_Null (Godot.Handle (Self)),
          [Size_Argument'Address, Offset_Argument'Address, Z_Near_Argument'Address, Z_Far_Argument'Address],
          System.Null_Address);
    end Set_Frustum;
@@ -157,7 +161,7 @@ package body Godot.Camera3D is
 
    procedure Make_Current (Self : Godot.Camera3D.Camera3D) is
    begin
-      Runtime.Call (Make_Current_Bind, "Camera3D", "make_current", 3218959716, Godot.Handle (Self),
+      Runtime.Call (Make_Current_Bind, "Camera3D", "make_current", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, System.Null_Address);
    end Make_Current;
 
@@ -166,8 +170,8 @@ package body Godot.Camera3D is
    procedure Clear_Current (Self : Godot.Camera3D.Camera3D; Enable_Next : Boolean := True) is
       Enable_Next_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable_Next);
    begin
-      Runtime.Call (Clear_Current_Bind, "Camera3D", "clear_current", 3216645846, Godot.Handle (Self),
-         [Enable_Next_Argument'Address], System.Null_Address);
+      Runtime.Call (Clear_Current_Bind, "Camera3D", "clear_current", 3216645846,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Next_Argument'Address], System.Null_Address);
    end Clear_Current;
 
    Set_Current_Bind : Runtime.Method_Cache;
@@ -175,7 +179,7 @@ package body Godot.Camera3D is
    procedure Set_Current (Self : Godot.Camera3D.Camera3D; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Current_Bind, "Camera3D", "set_current", 2586408642, Godot.Handle (Self),
+      Runtime.Call (Set_Current_Bind, "Camera3D", "set_current", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
          [Enabled_Argument'Address], System.Null_Address);
    end Set_Current;
 
@@ -184,8 +188,8 @@ package body Godot.Camera3D is
    function Is_Current (Self : Godot.Camera3D.Camera3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Current_Bind, "Camera3D", "is_current", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Is_Current_Bind, "Camera3D", "is_current", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Current;
 
@@ -194,8 +198,8 @@ package body Godot.Camera3D is
    function Get_Camera_Transform (Self : Godot.Camera3D.Camera3D) return Godot.Transform3D is
       Result : aliased Godot.Transform3D;
    begin
-      Runtime.Call (Get_Camera_Transform_Bind, "Camera3D", "get_camera_transform", 3229777777, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Camera_Transform_Bind, "Camera3D", "get_camera_transform", 3229777777,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Camera_Transform;
 
@@ -204,8 +208,8 @@ package body Godot.Camera3D is
    function Get_Camera_Projection (Self : Godot.Camera3D.Camera3D) return Godot.Projection is
       Result : aliased Godot.Projection;
    begin
-      Runtime.Call (Get_Camera_Projection_Bind, "Camera3D", "get_camera_projection", 2910717950, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Camera_Projection_Bind, "Camera3D", "get_camera_projection", 2910717950,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Camera_Projection;
 
@@ -214,8 +218,8 @@ package body Godot.Camera3D is
    function Get_Fov (Self : Godot.Camera3D.Camera3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Fov_Bind, "Camera3D", "get_fov", 1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Fov_Bind, "Camera3D", "get_fov", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Fov;
 
@@ -224,8 +228,8 @@ package body Godot.Camera3D is
    function Get_Frustum_Offset (Self : Godot.Camera3D.Camera3D) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Frustum_Offset_Bind, "Camera3D", "get_frustum_offset", 3341600327, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Frustum_Offset_Bind, "Camera3D", "get_frustum_offset", 3341600327,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Frustum_Offset;
 
@@ -234,8 +238,8 @@ package body Godot.Camera3D is
    function Get_Size (Self : Godot.Camera3D.Camera3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Size_Bind, "Camera3D", "get_size", 1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Size_Bind, "Camera3D", "get_size", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Size;
 
@@ -244,8 +248,8 @@ package body Godot.Camera3D is
    function Get_Far (Self : Godot.Camera3D.Camera3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Far_Bind, "Camera3D", "get_far", 1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Far_Bind, "Camera3D", "get_far", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Far;
 
@@ -254,8 +258,8 @@ package body Godot.Camera3D is
    function Get_Near (Self : Godot.Camera3D.Camera3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Near_Bind, "Camera3D", "get_near", 1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Near_Bind, "Camera3D", "get_near", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Near;
 
@@ -264,8 +268,8 @@ package body Godot.Camera3D is
    procedure Set_Fov (Self : Godot.Camera3D.Camera3D; Fov : Float) is
       Fov_Argument : aliased constant Long_Float := Long_Float (Fov);
    begin
-      Runtime.Call (Set_Fov_Bind, "Camera3D", "set_fov", 373806689, Godot.Handle (Self), [Fov_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Fov_Bind, "Camera3D", "set_fov", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
+         [Fov_Argument'Address], System.Null_Address);
    end Set_Fov;
 
    Set_Frustum_Offset_Bind : Runtime.Method_Cache;
@@ -273,8 +277,8 @@ package body Godot.Camera3D is
    procedure Set_Frustum_Offset (Self : Godot.Camera3D.Camera3D; Offset : Godot.Vector2) is
       Offset_Argument : aliased constant Godot.Vector2 := Offset;
    begin
-      Runtime.Call (Set_Frustum_Offset_Bind, "Camera3D", "set_frustum_offset", 743155724, Godot.Handle (Self),
-         [Offset_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Frustum_Offset_Bind, "Camera3D", "set_frustum_offset", 743155724,
+         Runtime.Not_Null (Godot.Handle (Self)), [Offset_Argument'Address], System.Null_Address);
    end Set_Frustum_Offset;
 
    Set_Size_Bind : Runtime.Method_Cache;
@@ -282,8 +286,8 @@ package body Godot.Camera3D is
    procedure Set_Size (Self : Godot.Camera3D.Camera3D; Size : Float) is
       Size_Argument : aliased constant Long_Float := Long_Float (Size);
    begin
-      Runtime.Call (Set_Size_Bind, "Camera3D", "set_size", 373806689, Godot.Handle (Self), [Size_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Size_Bind, "Camera3D", "set_size", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
+         [Size_Argument'Address], System.Null_Address);
    end Set_Size;
 
    Set_Far_Bind : Runtime.Method_Cache;
@@ -291,8 +295,8 @@ package body Godot.Camera3D is
    procedure Set_Far (Self : Godot.Camera3D.Camera3D; Far : Float) is
       Far_Argument : aliased constant Long_Float := Long_Float (Far);
    begin
-      Runtime.Call (Set_Far_Bind, "Camera3D", "set_far", 373806689, Godot.Handle (Self), [Far_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Far_Bind, "Camera3D", "set_far", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
+         [Far_Argument'Address], System.Null_Address);
    end Set_Far;
 
    Set_Near_Bind : Runtime.Method_Cache;
@@ -300,8 +304,8 @@ package body Godot.Camera3D is
    procedure Set_Near (Self : Godot.Camera3D.Camera3D; Near : Float) is
       Near_Argument : aliased constant Long_Float := Long_Float (Near);
    begin
-      Runtime.Call (Set_Near_Bind, "Camera3D", "set_near", 373806689, Godot.Handle (Self), [Near_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Near_Bind, "Camera3D", "set_near", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
+         [Near_Argument'Address], System.Null_Address);
    end Set_Near;
 
    Get_Projection_Bind : Runtime.Method_Cache;
@@ -309,8 +313,8 @@ package body Godot.Camera3D is
    function Get_Projection (Self : Godot.Camera3D.Camera3D) return Godot.Camera3D.ProjectionType is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Projection_Bind, "Camera3D", "get_projection", 2624185235, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Projection_Bind, "Camera3D", "get_projection", 2624185235,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Camera3D.ProjectionType'Enum_Val (Result);
    end Get_Projection;
 
@@ -319,8 +323,8 @@ package body Godot.Camera3D is
    procedure Set_Projection (Self : Godot.Camera3D.Camera3D; Mode : Godot.Camera3D.ProjectionType) is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.Camera3D.ProjectionType'Enum_Rep (Mode);
    begin
-      Runtime.Call (Set_Projection_Bind, "Camera3D", "set_projection", 4218540108, Godot.Handle (Self),
-         [Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Projection_Bind, "Camera3D", "set_projection", 4218540108,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Projection;
 
    Set_H_Offset_Bind : Runtime.Method_Cache;
@@ -328,7 +332,7 @@ package body Godot.Camera3D is
    procedure Set_H_Offset (Self : Godot.Camera3D.Camera3D; Offset : Float) is
       Offset_Argument : aliased constant Long_Float := Long_Float (Offset);
    begin
-      Runtime.Call (Set_H_Offset_Bind, "Camera3D", "set_h_offset", 373806689, Godot.Handle (Self),
+      Runtime.Call (Set_H_Offset_Bind, "Camera3D", "set_h_offset", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
          [Offset_Argument'Address], System.Null_Address);
    end Set_H_Offset;
 
@@ -337,7 +341,7 @@ package body Godot.Camera3D is
    function Get_H_Offset (Self : Godot.Camera3D.Camera3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_H_Offset_Bind, "Camera3D", "get_h_offset", 1740695150, Godot.Handle (Self),
+      Runtime.Call (Get_H_Offset_Bind, "Camera3D", "get_h_offset", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_H_Offset;
@@ -347,7 +351,7 @@ package body Godot.Camera3D is
    procedure Set_V_Offset (Self : Godot.Camera3D.Camera3D; Offset : Float) is
       Offset_Argument : aliased constant Long_Float := Long_Float (Offset);
    begin
-      Runtime.Call (Set_V_Offset_Bind, "Camera3D", "set_v_offset", 373806689, Godot.Handle (Self),
+      Runtime.Call (Set_V_Offset_Bind, "Camera3D", "set_v_offset", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
          [Offset_Argument'Address], System.Null_Address);
    end Set_V_Offset;
 
@@ -356,7 +360,7 @@ package body Godot.Camera3D is
    function Get_V_Offset (Self : Godot.Camera3D.Camera3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_V_Offset_Bind, "Camera3D", "get_v_offset", 1740695150, Godot.Handle (Self),
+      Runtime.Call (Get_V_Offset_Bind, "Camera3D", "get_v_offset", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_V_Offset;
@@ -366,8 +370,8 @@ package body Godot.Camera3D is
    procedure Set_Cull_Mask (Self : Godot.Camera3D.Camera3D; Mask : Interfaces.Unsigned_32) is
       Mask_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Mask);
    begin
-      Runtime.Call (Set_Cull_Mask_Bind, "Camera3D", "set_cull_mask", 1286410249, Godot.Handle (Self),
-         [Mask_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Cull_Mask_Bind, "Camera3D", "set_cull_mask", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mask_Argument'Address], System.Null_Address);
    end Set_Cull_Mask;
 
    Get_Cull_Mask_Bind : Runtime.Method_Cache;
@@ -375,8 +379,8 @@ package body Godot.Camera3D is
    function Get_Cull_Mask (Self : Godot.Camera3D.Camera3D) return Interfaces.Unsigned_32 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Cull_Mask_Bind, "Camera3D", "get_cull_mask", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Cull_Mask_Bind, "Camera3D", "get_cull_mask", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Cull_Mask;
 
@@ -385,8 +389,8 @@ package body Godot.Camera3D is
    procedure Set_Environment (Self : Godot.Camera3D.Camera3D; Env : Godot.Environment.Environment'Class) is
       Env_Argument : aliased constant System.Address := Godot.Handle (Env);
    begin
-      Runtime.Call (Set_Environment_Bind, "Camera3D", "set_environment", 4143518816, Godot.Handle (Self),
-         [Env_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Environment_Bind, "Camera3D", "set_environment", 4143518816,
+         Runtime.Not_Null (Godot.Handle (Self)), [Env_Argument'Address], System.Null_Address);
    end Set_Environment;
 
    Get_Environment_Bind : Runtime.Method_Cache;
@@ -394,10 +398,10 @@ package body Godot.Camera3D is
    function Get_Environment (Self : Godot.Camera3D.Camera3D) return Godot.Environment.Environment'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Environment_Bind, "Camera3D", "get_environment", 3082064660, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Environment_Bind, "Camera3D", "get_environment", 3082064660,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Environment.Environment'Class (Runtime.Wrap (Result, Godot.Environment.Environment'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end Get_Environment;
 
    Set_Attributes_Bind : Runtime.Method_Cache;
@@ -405,8 +409,8 @@ package body Godot.Camera3D is
    procedure Set_Attributes (Self : Godot.Camera3D.Camera3D; Env : Godot.CameraAttributes.CameraAttributes'Class) is
       Env_Argument : aliased constant System.Address := Godot.Handle (Env);
    begin
-      Runtime.Call (Set_Attributes_Bind, "Camera3D", "set_attributes", 2817810567, Godot.Handle (Self),
-         [Env_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Attributes_Bind, "Camera3D", "set_attributes", 2817810567,
+         Runtime.Not_Null (Godot.Handle (Self)), [Env_Argument'Address], System.Null_Address);
    end Set_Attributes;
 
    Get_Attributes_Bind : Runtime.Method_Cache;
@@ -414,10 +418,10 @@ package body Godot.Camera3D is
    function Get_Attributes (Self : Godot.Camera3D.Camera3D) return Godot.CameraAttributes.CameraAttributes'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Attributes_Bind, "Camera3D", "get_attributes", 3921283215, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Attributes_Bind, "Camera3D", "get_attributes", 3921283215,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.CameraAttributes.CameraAttributes'Class (Runtime.Wrap (Result,
-         Godot.CameraAttributes.CameraAttributes'Tag, Counted => True, Owned => True));
+         Godot.CameraAttributes.CameraAttributes'Tag, Owned => True));
    end Get_Attributes;
 
    Set_Compositor_Bind : Runtime.Method_Cache;
@@ -425,8 +429,8 @@ package body Godot.Camera3D is
    procedure Set_Compositor (Self : Godot.Camera3D.Camera3D; Compositor_Value : Godot.Compositor.Compositor'Class) is
       Compositor_Value_Argument : aliased constant System.Address := Godot.Handle (Compositor_Value);
    begin
-      Runtime.Call (Set_Compositor_Bind, "Camera3D", "set_compositor", 1586754307, Godot.Handle (Self),
-         [Compositor_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Compositor_Bind, "Camera3D", "set_compositor", 1586754307,
+         Runtime.Not_Null (Godot.Handle (Self)), [Compositor_Value_Argument'Address], System.Null_Address);
    end Set_Compositor;
 
    Get_Compositor_Bind : Runtime.Method_Cache;
@@ -434,10 +438,9 @@ package body Godot.Camera3D is
    function Get_Compositor (Self : Godot.Camera3D.Camera3D) return Godot.Compositor.Compositor'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Compositor_Bind, "Camera3D", "get_compositor", 3647707413, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Compositor.Compositor'Class (Runtime.Wrap (Result, Godot.Compositor.Compositor'Tag,
-         Counted => True, Owned => True));
+      Runtime.Call (Get_Compositor_Bind, "Camera3D", "get_compositor", 3647707413,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Compositor.Compositor'Class (Runtime.Wrap (Result, Godot.Compositor.Compositor'Tag, Owned => True));
    end Get_Compositor;
 
    Set_Keep_Aspect_Mode_Bind : Runtime.Method_Cache;
@@ -445,8 +448,8 @@ package body Godot.Camera3D is
    procedure Set_Keep_Aspect_Mode (Self : Godot.Camera3D.Camera3D; Mode : Godot.Camera3D.KeepAspect) is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.Camera3D.KeepAspect'Enum_Rep (Mode);
    begin
-      Runtime.Call (Set_Keep_Aspect_Mode_Bind, "Camera3D", "set_keep_aspect_mode", 1740651252, Godot.Handle (Self),
-         [Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Keep_Aspect_Mode_Bind, "Camera3D", "set_keep_aspect_mode", 1740651252,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Keep_Aspect_Mode;
 
    Get_Keep_Aspect_Mode_Bind : Runtime.Method_Cache;
@@ -454,8 +457,8 @@ package body Godot.Camera3D is
    function Get_Keep_Aspect_Mode (Self : Godot.Camera3D.Camera3D) return Godot.Camera3D.KeepAspect is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Keep_Aspect_Mode_Bind, "Camera3D", "get_keep_aspect_mode", 2790278316, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Keep_Aspect_Mode_Bind, "Camera3D", "get_keep_aspect_mode", 2790278316,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Camera3D.KeepAspect'Enum_Val (Result);
    end Get_Keep_Aspect_Mode;
 
@@ -464,8 +467,8 @@ package body Godot.Camera3D is
    procedure Set_Doppler_Tracking (Self : Godot.Camera3D.Camera3D; Mode : Godot.Camera3D.DopplerTracking) is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.Camera3D.DopplerTracking'Enum_Rep (Mode);
    begin
-      Runtime.Call (Set_Doppler_Tracking_Bind, "Camera3D", "set_doppler_tracking", 3109431270, Godot.Handle (Self),
-         [Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Doppler_Tracking_Bind, "Camera3D", "set_doppler_tracking", 3109431270,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Doppler_Tracking;
 
    Get_Doppler_Tracking_Bind : Runtime.Method_Cache;
@@ -473,8 +476,8 @@ package body Godot.Camera3D is
    function Get_Doppler_Tracking (Self : Godot.Camera3D.Camera3D) return Godot.Camera3D.DopplerTracking is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Doppler_Tracking_Bind, "Camera3D", "get_doppler_tracking", 1584483649, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Doppler_Tracking_Bind, "Camera3D", "get_doppler_tracking", 1584483649,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Camera3D.DopplerTracking'Enum_Val (Result);
    end Get_Doppler_Tracking;
 
@@ -483,7 +486,7 @@ package body Godot.Camera3D is
    function Get_Frustum (Self : Godot.Camera3D.Camera3D) return Godot.GArray is
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Frustum_Bind, "Camera3D", "get_frustum", 3995934104, Godot.Handle (Self),
+      Runtime.Call (Get_Frustum_Bind, "Camera3D", "get_frustum", 3995934104, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Frustum;
@@ -495,7 +498,7 @@ package body Godot.Camera3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Position_In_Frustum_Bind, "Camera3D", "is_position_in_frustum", 3108956480,
-         Godot.Handle (Self), [World_Point_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [World_Point_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Position_In_Frustum;
 
@@ -504,8 +507,8 @@ package body Godot.Camera3D is
    function Get_Camera_Rid (Self : Godot.Camera3D.Camera3D) return Godot.RID is
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Get_Camera_Rid_Bind, "Camera3D", "get_camera_rid", 2944877500, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Camera_Rid_Bind, "Camera3D", "get_camera_rid", 2944877500,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Camera_Rid;
 
@@ -514,8 +517,8 @@ package body Godot.Camera3D is
    function Get_Pyramid_Shape_Rid (Self : Godot.Camera3D.Camera3D) return Godot.RID is
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Get_Pyramid_Shape_Rid_Bind, "Camera3D", "get_pyramid_shape_rid", 529393457, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Pyramid_Shape_Rid_Bind, "Camera3D", "get_pyramid_shape_rid", 529393457,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Pyramid_Shape_Rid;
 
@@ -528,8 +531,9 @@ package body Godot.Camera3D is
       Layer_Number_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer_Number);
       Value_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Value);
    begin
-      Runtime.Call (Set_Cull_Mask_Value_Bind, "Camera3D", "set_cull_mask_value", 300928843, Godot.Handle (Self),
-         [Layer_Number_Argument'Address, Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Cull_Mask_Value_Bind, "Camera3D", "set_cull_mask_value", 300928843,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Number_Argument'Address, Value_Argument'Address],
+         System.Null_Address);
    end Set_Cull_Mask_Value;
 
    Get_Cull_Mask_Value_Bind : Runtime.Method_Cache;
@@ -538,8 +542,8 @@ package body Godot.Camera3D is
       Layer_Number_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer_Number);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Cull_Mask_Value_Bind, "Camera3D", "get_cull_mask_value", 1116898809, Godot.Handle (Self),
-         [Layer_Number_Argument'Address], Result'Address);
+      Runtime.Call (Get_Cull_Mask_Value_Bind, "Camera3D", "get_cull_mask_value", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Number_Argument'Address], Result'Address);
       return Result /= 0;
    end Get_Cull_Mask_Value;
 
@@ -556,6 +560,15 @@ package body Godot.Camera3D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -691,8 +704,167 @@ package body Godot.Camera3D is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -701,7 +873,7 @@ package body Godot.Camera3D is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("Camera3D", Godot.Camera3D.Camera3D'Tag, Make'Access);
+      Runtime.Register_Class ("Camera3D", Godot.Camera3D.Camera3D'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

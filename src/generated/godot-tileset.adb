@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.PhysicsMaterial;
 with Godot.Runtime;
 with Godot.TileMapPattern;
@@ -29,7 +30,7 @@ package body Godot.TileSet is
 
    function Create return TileSet'Class is
    begin
-      return TileSet'Class (Runtime.Construct_Object ("TileSet", TileSet'Tag, Counted => True));
+      return TileSet'Class (Runtime.Construct_Object ("TileSet", TileSet'Tag));
    end Create;
 
    Get_Next_Source_Id_Bind : Runtime.Method_Cache;
@@ -37,8 +38,8 @@ package body Godot.TileSet is
    function Get_Next_Source_Id (Self : Godot.TileSet.TileSet) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Next_Source_Id_Bind, "TileSet", "get_next_source_id", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Next_Source_Id_Bind, "TileSet", "get_next_source_id", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Next_Source_Id;
 
@@ -53,7 +54,7 @@ package body Godot.TileSet is
         Interfaces.Integer_64 (Atlas_Source_Id_Override);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Add_Source_Bind, "TileSet", "add_source", 1059186179, Godot.Handle (Self),
+      Runtime.Call (Add_Source_Bind, "TileSet", "add_source", 1059186179, Runtime.Not_Null (Godot.Handle (Self)),
          [Source_Argument'Address, Atlas_Source_Id_Override_Argument'Address], Result'Address);
       return Integer (Result);
    end Add_Source;
@@ -63,8 +64,8 @@ package body Godot.TileSet is
    procedure Remove_Source (Self : Godot.TileSet.TileSet; Source_Id : Integer) is
       Source_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Source_Id);
    begin
-      Runtime.Call (Remove_Source_Bind, "TileSet", "remove_source", 1286410249, Godot.Handle (Self),
-         [Source_Id_Argument'Address], System.Null_Address);
+      Runtime.Call (Remove_Source_Bind, "TileSet", "remove_source", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Source_Id_Argument'Address], System.Null_Address);
    end Remove_Source;
 
    Set_Source_Id_Bind : Runtime.Method_Cache;
@@ -76,8 +77,9 @@ package body Godot.TileSet is
       Source_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Source_Id);
       New_Source_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (New_Source_Id);
    begin
-      Runtime.Call (Set_Source_Id_Bind, "TileSet", "set_source_id", 3937882851, Godot.Handle (Self),
-         [Source_Id_Argument'Address, New_Source_Id_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Source_Id_Bind, "TileSet", "set_source_id", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [Source_Id_Argument'Address, New_Source_Id_Argument'Address],
+         System.Null_Address);
    end Set_Source_Id;
 
    Get_Source_Count_Bind : Runtime.Method_Cache;
@@ -85,8 +87,8 @@ package body Godot.TileSet is
    function Get_Source_Count (Self : Godot.TileSet.TileSet) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Source_Count_Bind, "TileSet", "get_source_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Source_Count_Bind, "TileSet", "get_source_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Source_Count;
 
@@ -96,7 +98,7 @@ package body Godot.TileSet is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Source_Id_Bind, "TileSet", "get_source_id", 923996154, Godot.Handle (Self),
+      Runtime.Call (Get_Source_Id_Bind, "TileSet", "get_source_id", 923996154, Runtime.Not_Null (Godot.Handle (Self)),
          [Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Source_Id;
@@ -107,7 +109,7 @@ package body Godot.TileSet is
       Source_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Source_Id);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Source_Bind, "TileSet", "has_source", 1116898809, Godot.Handle (Self),
+      Runtime.Call (Has_Source_Bind, "TileSet", "has_source", 1116898809, Runtime.Not_Null (Godot.Handle (Self)),
          [Source_Id_Argument'Address], Result'Address);
       return Result /= 0;
    end Has_Source;
@@ -120,10 +122,10 @@ package body Godot.TileSet is
       Source_Id_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Source_Id);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Source_Bind, "TileSet", "get_source", 1763540252, Godot.Handle (Self),
+      Runtime.Call (Get_Source_Bind, "TileSet", "get_source", 1763540252, Runtime.Not_Null (Godot.Handle (Self)),
          [Source_Id_Argument'Address], Result'Address);
       return Godot.TileSetSource.TileSetSource'Class (Runtime.Wrap (Result, Godot.TileSetSource.TileSetSource'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end Get_Source;
 
    Set_Tile_Shape_Bind : Runtime.Method_Cache;
@@ -131,8 +133,8 @@ package body Godot.TileSet is
    procedure Set_Tile_Shape (Self : Godot.TileSet.TileSet; Shape : Godot.TileSet.TileShape) is
       Shape_Argument : aliased constant Interfaces.Integer_64 := Godot.TileSet.TileShape'Enum_Rep (Shape);
    begin
-      Runtime.Call (Set_Tile_Shape_Bind, "TileSet", "set_tile_shape", 2131427112, Godot.Handle (Self),
-         [Shape_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Tile_Shape_Bind, "TileSet", "set_tile_shape", 2131427112,
+         Runtime.Not_Null (Godot.Handle (Self)), [Shape_Argument'Address], System.Null_Address);
    end Set_Tile_Shape;
 
    Get_Tile_Shape_Bind : Runtime.Method_Cache;
@@ -140,8 +142,8 @@ package body Godot.TileSet is
    function Get_Tile_Shape (Self : Godot.TileSet.TileSet) return Godot.TileSet.TileShape is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Tile_Shape_Bind, "TileSet", "get_tile_shape", 716918169, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Tile_Shape_Bind, "TileSet", "get_tile_shape", 716918169,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TileSet.TileShape'Enum_Val (Result);
    end Get_Tile_Shape;
 
@@ -150,8 +152,8 @@ package body Godot.TileSet is
    procedure Set_Tile_Layout (Self : Godot.TileSet.TileSet; Layout : Godot.TileSet.TileLayout) is
       Layout_Argument : aliased constant Interfaces.Integer_64 := Godot.TileSet.TileLayout'Enum_Rep (Layout);
    begin
-      Runtime.Call (Set_Tile_Layout_Bind, "TileSet", "set_tile_layout", 1071216679, Godot.Handle (Self),
-         [Layout_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Tile_Layout_Bind, "TileSet", "set_tile_layout", 1071216679,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layout_Argument'Address], System.Null_Address);
    end Set_Tile_Layout;
 
    Get_Tile_Layout_Bind : Runtime.Method_Cache;
@@ -159,8 +161,8 @@ package body Godot.TileSet is
    function Get_Tile_Layout (Self : Godot.TileSet.TileSet) return Godot.TileSet.TileLayout is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Tile_Layout_Bind, "TileSet", "get_tile_layout", 194628839, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Tile_Layout_Bind, "TileSet", "get_tile_layout", 194628839,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TileSet.TileLayout'Enum_Val (Result);
    end Get_Tile_Layout;
 
@@ -169,8 +171,8 @@ package body Godot.TileSet is
    procedure Set_Tile_Offset_Axis (Self : Godot.TileSet.TileSet; Alignment : Godot.TileSet.TileOffsetAxis) is
       Alignment_Argument : aliased constant Interfaces.Integer_64 := Godot.TileSet.TileOffsetAxis'Enum_Rep (Alignment);
    begin
-      Runtime.Call (Set_Tile_Offset_Axis_Bind, "TileSet", "set_tile_offset_axis", 3300198521, Godot.Handle (Self),
-         [Alignment_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Tile_Offset_Axis_Bind, "TileSet", "set_tile_offset_axis", 3300198521,
+         Runtime.Not_Null (Godot.Handle (Self)), [Alignment_Argument'Address], System.Null_Address);
    end Set_Tile_Offset_Axis;
 
    Get_Tile_Offset_Axis_Bind : Runtime.Method_Cache;
@@ -178,8 +180,8 @@ package body Godot.TileSet is
    function Get_Tile_Offset_Axis (Self : Godot.TileSet.TileSet) return Godot.TileSet.TileOffsetAxis is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Tile_Offset_Axis_Bind, "TileSet", "get_tile_offset_axis", 762494114, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Tile_Offset_Axis_Bind, "TileSet", "get_tile_offset_axis", 762494114,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TileSet.TileOffsetAxis'Enum_Val (Result);
    end Get_Tile_Offset_Axis;
 
@@ -188,8 +190,8 @@ package body Godot.TileSet is
    procedure Set_Tile_Size (Self : Godot.TileSet.TileSet; Size : Godot.Vector2i) is
       Size_Argument : aliased constant Godot.Vector2i := Size;
    begin
-      Runtime.Call (Set_Tile_Size_Bind, "TileSet", "set_tile_size", 1130785943, Godot.Handle (Self),
-         [Size_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Tile_Size_Bind, "TileSet", "set_tile_size", 1130785943,
+         Runtime.Not_Null (Godot.Handle (Self)), [Size_Argument'Address], System.Null_Address);
    end Set_Tile_Size;
 
    Get_Tile_Size_Bind : Runtime.Method_Cache;
@@ -197,8 +199,8 @@ package body Godot.TileSet is
    function Get_Tile_Size (Self : Godot.TileSet.TileSet) return Godot.Vector2i is
       Result : aliased Godot.Vector2i;
    begin
-      Runtime.Call (Get_Tile_Size_Bind, "TileSet", "get_tile_size", 3690982128, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Tile_Size_Bind, "TileSet", "get_tile_size", 3690982128,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Tile_Size;
 
@@ -207,8 +209,8 @@ package body Godot.TileSet is
    procedure Set_Uv_Clipping (Self : Godot.TileSet.TileSet; Uv_Clipping : Boolean) is
       Uv_Clipping_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Uv_Clipping);
    begin
-      Runtime.Call (Set_Uv_Clipping_Bind, "TileSet", "set_uv_clipping", 2586408642, Godot.Handle (Self),
-         [Uv_Clipping_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Uv_Clipping_Bind, "TileSet", "set_uv_clipping", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Uv_Clipping_Argument'Address], System.Null_Address);
    end Set_Uv_Clipping;
 
    Is_Uv_Clipping_Bind : Runtime.Method_Cache;
@@ -216,8 +218,8 @@ package body Godot.TileSet is
    function Is_Uv_Clipping (Self : Godot.TileSet.TileSet) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Uv_Clipping_Bind, "TileSet", "is_uv_clipping", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Uv_Clipping_Bind, "TileSet", "is_uv_clipping", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Uv_Clipping;
 
@@ -227,7 +229,7 @@ package body Godot.TileSet is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Occlusion_Layers_Count_Bind, "TileSet", "get_occlusion_layers_count", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Occlusion_Layers_Count;
 
@@ -236,8 +238,8 @@ package body Godot.TileSet is
    procedure Add_Occlusion_Layer (Self : Godot.TileSet.TileSet; To_Position : Integer := -1) is
       To_Position_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Position);
    begin
-      Runtime.Call (Add_Occlusion_Layer_Bind, "TileSet", "add_occlusion_layer", 1025054187, Godot.Handle (Self),
-         [To_Position_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Occlusion_Layer_Bind, "TileSet", "add_occlusion_layer", 1025054187,
+         Runtime.Not_Null (Godot.Handle (Self)), [To_Position_Argument'Address], System.Null_Address);
    end Add_Occlusion_Layer;
 
    Move_Occlusion_Layer_Bind : Runtime.Method_Cache;
@@ -249,8 +251,9 @@ package body Godot.TileSet is
       Layer_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer_Index);
       To_Position_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Position);
    begin
-      Runtime.Call (Move_Occlusion_Layer_Bind, "TileSet", "move_occlusion_layer", 3937882851, Godot.Handle (Self),
-         [Layer_Index_Argument'Address, To_Position_Argument'Address], System.Null_Address);
+      Runtime.Call (Move_Occlusion_Layer_Bind, "TileSet", "move_occlusion_layer", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Index_Argument'Address, To_Position_Argument'Address],
+         System.Null_Address);
    end Move_Occlusion_Layer;
 
    Remove_Occlusion_Layer_Bind : Runtime.Method_Cache;
@@ -258,8 +261,8 @@ package body Godot.TileSet is
    procedure Remove_Occlusion_Layer (Self : Godot.TileSet.TileSet; Layer_Index : Integer) is
       Layer_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer_Index);
    begin
-      Runtime.Call (Remove_Occlusion_Layer_Bind, "TileSet", "remove_occlusion_layer", 1286410249, Godot.Handle (Self),
-         [Layer_Index_Argument'Address], System.Null_Address);
+      Runtime.Call (Remove_Occlusion_Layer_Bind, "TileSet", "remove_occlusion_layer", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Index_Argument'Address], System.Null_Address);
    end Remove_Occlusion_Layer;
 
    Set_Occlusion_Layer_Light_Mask_Bind : Runtime.Method_Cache;
@@ -272,7 +275,8 @@ package body Godot.TileSet is
       Light_Mask_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Light_Mask);
    begin
       Runtime.Call (Set_Occlusion_Layer_Light_Mask_Bind, "TileSet", "set_occlusion_layer_light_mask", 3937882851,
-         Godot.Handle (Self), [Layer_Index_Argument'Address, Light_Mask_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Index_Argument'Address, Light_Mask_Argument'Address],
+         System.Null_Address);
    end Set_Occlusion_Layer_Light_Mask;
 
    Get_Occlusion_Layer_Light_Mask_Bind : Runtime.Method_Cache;
@@ -282,7 +286,7 @@ package body Godot.TileSet is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Occlusion_Layer_Light_Mask_Bind, "TileSet", "get_occlusion_layer_light_mask", 923996154,
-         Godot.Handle (Self), [Layer_Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Occlusion_Layer_Light_Mask;
 
@@ -296,7 +300,8 @@ package body Godot.TileSet is
       Sdf_Collision_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Sdf_Collision);
    begin
       Runtime.Call (Set_Occlusion_Layer_Sdf_Collision_Bind, "TileSet", "set_occlusion_layer_sdf_collision", 300928843,
-         Godot.Handle (Self), [Layer_Index_Argument'Address, Sdf_Collision_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Index_Argument'Address, Sdf_Collision_Argument'Address],
+         System.Null_Address);
    end Set_Occlusion_Layer_Sdf_Collision;
 
    Get_Occlusion_Layer_Sdf_Collision_Bind : Runtime.Method_Cache;
@@ -306,7 +311,7 @@ package body Godot.TileSet is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Occlusion_Layer_Sdf_Collision_Bind, "TileSet", "get_occlusion_layer_sdf_collision",
-         1116898809, Godot.Handle (Self), [Layer_Index_Argument'Address], Result'Address);
+         1116898809, Runtime.Not_Null (Godot.Handle (Self)), [Layer_Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Get_Occlusion_Layer_Sdf_Collision;
 
@@ -316,7 +321,7 @@ package body Godot.TileSet is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Physics_Layers_Count_Bind, "TileSet", "get_physics_layers_count", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Physics_Layers_Count;
 
@@ -325,8 +330,8 @@ package body Godot.TileSet is
    procedure Add_Physics_Layer (Self : Godot.TileSet.TileSet; To_Position : Integer := -1) is
       To_Position_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Position);
    begin
-      Runtime.Call (Add_Physics_Layer_Bind, "TileSet", "add_physics_layer", 1025054187, Godot.Handle (Self),
-         [To_Position_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Physics_Layer_Bind, "TileSet", "add_physics_layer", 1025054187,
+         Runtime.Not_Null (Godot.Handle (Self)), [To_Position_Argument'Address], System.Null_Address);
    end Add_Physics_Layer;
 
    Move_Physics_Layer_Bind : Runtime.Method_Cache;
@@ -338,8 +343,9 @@ package body Godot.TileSet is
       Layer_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer_Index);
       To_Position_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Position);
    begin
-      Runtime.Call (Move_Physics_Layer_Bind, "TileSet", "move_physics_layer", 3937882851, Godot.Handle (Self),
-         [Layer_Index_Argument'Address, To_Position_Argument'Address], System.Null_Address);
+      Runtime.Call (Move_Physics_Layer_Bind, "TileSet", "move_physics_layer", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Index_Argument'Address, To_Position_Argument'Address],
+         System.Null_Address);
    end Move_Physics_Layer;
 
    Remove_Physics_Layer_Bind : Runtime.Method_Cache;
@@ -347,8 +353,8 @@ package body Godot.TileSet is
    procedure Remove_Physics_Layer (Self : Godot.TileSet.TileSet; Layer_Index : Integer) is
       Layer_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer_Index);
    begin
-      Runtime.Call (Remove_Physics_Layer_Bind, "TileSet", "remove_physics_layer", 1286410249, Godot.Handle (Self),
-         [Layer_Index_Argument'Address], System.Null_Address);
+      Runtime.Call (Remove_Physics_Layer_Bind, "TileSet", "remove_physics_layer", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Index_Argument'Address], System.Null_Address);
    end Remove_Physics_Layer;
 
    Set_Physics_Layer_Collision_Layer_Bind : Runtime.Method_Cache;
@@ -361,7 +367,8 @@ package body Godot.TileSet is
       Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer);
    begin
       Runtime.Call (Set_Physics_Layer_Collision_Layer_Bind, "TileSet", "set_physics_layer_collision_layer",
-         3937882851, Godot.Handle (Self), [Layer_Index_Argument'Address, Layer_Argument'Address], System.Null_Address);
+         3937882851, Runtime.Not_Null (Godot.Handle (Self)), [Layer_Index_Argument'Address, Layer_Argument'Address],
+         System.Null_Address);
    end Set_Physics_Layer_Collision_Layer;
 
    Get_Physics_Layer_Collision_Layer_Bind : Runtime.Method_Cache;
@@ -373,7 +380,7 @@ package body Godot.TileSet is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Physics_Layer_Collision_Layer_Bind, "TileSet", "get_physics_layer_collision_layer", 923996154,
-         Godot.Handle (Self), [Layer_Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Index_Argument'Address], Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Physics_Layer_Collision_Layer;
 
@@ -387,7 +394,8 @@ package body Godot.TileSet is
       Mask_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Mask);
    begin
       Runtime.Call (Set_Physics_Layer_Collision_Mask_Bind, "TileSet", "set_physics_layer_collision_mask", 3937882851,
-         Godot.Handle (Self), [Layer_Index_Argument'Address, Mask_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Index_Argument'Address, Mask_Argument'Address],
+         System.Null_Address);
    end Set_Physics_Layer_Collision_Mask;
 
    Get_Physics_Layer_Collision_Mask_Bind : Runtime.Method_Cache;
@@ -399,7 +407,7 @@ package body Godot.TileSet is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Physics_Layer_Collision_Mask_Bind, "TileSet", "get_physics_layer_collision_mask", 923996154,
-         Godot.Handle (Self), [Layer_Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Index_Argument'Address], Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Physics_Layer_Collision_Mask;
 
@@ -413,8 +421,8 @@ package body Godot.TileSet is
       Priority_Argument : aliased constant Long_Float := Long_Float (Priority);
    begin
       Runtime.Call (Set_Physics_Layer_Collision_Priority_Bind, "TileSet", "set_physics_layer_collision_priority",
-         1602489585, Godot.Handle (Self), [Layer_Index_Argument'Address, Priority_Argument'Address],
-         System.Null_Address);
+         1602489585, Runtime.Not_Null (Godot.Handle (Self)), [Layer_Index_Argument'Address,
+         Priority_Argument'Address], System.Null_Address);
    end Set_Physics_Layer_Collision_Priority;
 
    Get_Physics_Layer_Collision_Priority_Bind : Runtime.Method_Cache;
@@ -424,7 +432,7 @@ package body Godot.TileSet is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Physics_Layer_Collision_Priority_Bind, "TileSet", "get_physics_layer_collision_priority",
-         2339986948, Godot.Handle (Self), [Layer_Index_Argument'Address], Result'Address);
+         2339986948, Runtime.Not_Null (Godot.Handle (Self)), [Layer_Index_Argument'Address], Result'Address);
       return Float (Result);
    end Get_Physics_Layer_Collision_Priority;
 
@@ -438,8 +446,8 @@ package body Godot.TileSet is
       Physics_Material_Argument : aliased constant System.Address := Godot.Handle (Physics_Material);
    begin
       Runtime.Call (Set_Physics_Layer_Physics_Material_Bind, "TileSet", "set_physics_layer_physics_material",
-         1018687357, Godot.Handle (Self), [Layer_Index_Argument'Address, Physics_Material_Argument'Address],
-         System.Null_Address);
+         1018687357, Runtime.Not_Null (Godot.Handle (Self)), [Layer_Index_Argument'Address,
+         Physics_Material_Argument'Address], System.Null_Address);
    end Set_Physics_Layer_Physics_Material;
 
    Get_Physics_Layer_Physics_Material_Bind : Runtime.Method_Cache;
@@ -451,9 +459,9 @@ package body Godot.TileSet is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Physics_Layer_Physics_Material_Bind, "TileSet", "get_physics_layer_physics_material",
-         788318639, Godot.Handle (Self), [Layer_Index_Argument'Address], Result'Address);
+         788318639, Runtime.Not_Null (Godot.Handle (Self)), [Layer_Index_Argument'Address], Result'Address);
       return Godot.PhysicsMaterial.PhysicsMaterial'Class (Runtime.Wrap (Result,
-         Godot.PhysicsMaterial.PhysicsMaterial'Tag, Counted => True, Owned => True));
+         Godot.PhysicsMaterial.PhysicsMaterial'Tag, Owned => True));
    end Get_Physics_Layer_Physics_Material;
 
    Get_Terrain_Sets_Count_Bind : Runtime.Method_Cache;
@@ -461,8 +469,8 @@ package body Godot.TileSet is
    function Get_Terrain_Sets_Count (Self : Godot.TileSet.TileSet) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Terrain_Sets_Count_Bind, "TileSet", "get_terrain_sets_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Terrain_Sets_Count_Bind, "TileSet", "get_terrain_sets_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Terrain_Sets_Count;
 
@@ -471,8 +479,8 @@ package body Godot.TileSet is
    procedure Add_Terrain_Set (Self : Godot.TileSet.TileSet; To_Position : Integer := -1) is
       To_Position_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Position);
    begin
-      Runtime.Call (Add_Terrain_Set_Bind, "TileSet", "add_terrain_set", 1025054187, Godot.Handle (Self),
-         [To_Position_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Terrain_Set_Bind, "TileSet", "add_terrain_set", 1025054187,
+         Runtime.Not_Null (Godot.Handle (Self)), [To_Position_Argument'Address], System.Null_Address);
    end Add_Terrain_Set;
 
    Move_Terrain_Set_Bind : Runtime.Method_Cache;
@@ -484,8 +492,9 @@ package body Godot.TileSet is
       Terrain_Set_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Terrain_Set);
       To_Position_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Position);
    begin
-      Runtime.Call (Move_Terrain_Set_Bind, "TileSet", "move_terrain_set", 3937882851, Godot.Handle (Self),
-         [Terrain_Set_Argument'Address, To_Position_Argument'Address], System.Null_Address);
+      Runtime.Call (Move_Terrain_Set_Bind, "TileSet", "move_terrain_set", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [Terrain_Set_Argument'Address, To_Position_Argument'Address],
+         System.Null_Address);
    end Move_Terrain_Set;
 
    Remove_Terrain_Set_Bind : Runtime.Method_Cache;
@@ -493,8 +502,8 @@ package body Godot.TileSet is
    procedure Remove_Terrain_Set (Self : Godot.TileSet.TileSet; Terrain_Set : Integer) is
       Terrain_Set_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Terrain_Set);
    begin
-      Runtime.Call (Remove_Terrain_Set_Bind, "TileSet", "remove_terrain_set", 1286410249, Godot.Handle (Self),
-         [Terrain_Set_Argument'Address], System.Null_Address);
+      Runtime.Call (Remove_Terrain_Set_Bind, "TileSet", "remove_terrain_set", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Terrain_Set_Argument'Address], System.Null_Address);
    end Remove_Terrain_Set;
 
    Set_Terrain_Set_Mode_Bind : Runtime.Method_Cache;
@@ -506,8 +515,9 @@ package body Godot.TileSet is
       Terrain_Set_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Terrain_Set);
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.TileSet.TerrainMode'Enum_Rep (Mode);
    begin
-      Runtime.Call (Set_Terrain_Set_Mode_Bind, "TileSet", "set_terrain_set_mode", 3943003916, Godot.Handle (Self),
-         [Terrain_Set_Argument'Address, Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Terrain_Set_Mode_Bind, "TileSet", "set_terrain_set_mode", 3943003916,
+         Runtime.Not_Null (Godot.Handle (Self)), [Terrain_Set_Argument'Address, Mode_Argument'Address],
+         System.Null_Address);
    end Set_Terrain_Set_Mode;
 
    Get_Terrain_Set_Mode_Bind : Runtime.Method_Cache;
@@ -518,8 +528,8 @@ package body Godot.TileSet is
       Terrain_Set_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Terrain_Set);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Terrain_Set_Mode_Bind, "TileSet", "get_terrain_set_mode", 2084469411, Godot.Handle (Self),
-         [Terrain_Set_Argument'Address], Result'Address);
+      Runtime.Call (Get_Terrain_Set_Mode_Bind, "TileSet", "get_terrain_set_mode", 2084469411,
+         Runtime.Not_Null (Godot.Handle (Self)), [Terrain_Set_Argument'Address], Result'Address);
       return Godot.TileSet.TerrainMode'Enum_Val (Result);
    end Get_Terrain_Set_Mode;
 
@@ -529,8 +539,8 @@ package body Godot.TileSet is
       Terrain_Set_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Terrain_Set);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Terrains_Count_Bind, "TileSet", "get_terrains_count", 923996154, Godot.Handle (Self),
-         [Terrain_Set_Argument'Address], Result'Address);
+      Runtime.Call (Get_Terrains_Count_Bind, "TileSet", "get_terrains_count", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Terrain_Set_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Terrains_Count;
 
@@ -543,7 +553,7 @@ package body Godot.TileSet is
       Terrain_Set_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Terrain_Set);
       To_Position_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Position);
    begin
-      Runtime.Call (Add_Terrain_Bind, "TileSet", "add_terrain", 1230568737, Godot.Handle (Self),
+      Runtime.Call (Add_Terrain_Bind, "TileSet", "add_terrain", 1230568737, Runtime.Not_Null (Godot.Handle (Self)),
          [Terrain_Set_Argument'Address, To_Position_Argument'Address], System.Null_Address);
    end Add_Terrain;
 
@@ -558,7 +568,7 @@ package body Godot.TileSet is
       Terrain_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Terrain_Index);
       To_Position_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Position);
    begin
-      Runtime.Call (Move_Terrain_Bind, "TileSet", "move_terrain", 1649997291, Godot.Handle (Self),
+      Runtime.Call (Move_Terrain_Bind, "TileSet", "move_terrain", 1649997291, Runtime.Not_Null (Godot.Handle (Self)),
          [Terrain_Set_Argument'Address, Terrain_Index_Argument'Address, To_Position_Argument'Address],
          System.Null_Address);
    end Move_Terrain;
@@ -572,8 +582,9 @@ package body Godot.TileSet is
       Terrain_Set_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Terrain_Set);
       Terrain_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Terrain_Index);
    begin
-      Runtime.Call (Remove_Terrain_Bind, "TileSet", "remove_terrain", 3937882851, Godot.Handle (Self),
-         [Terrain_Set_Argument'Address, Terrain_Index_Argument'Address], System.Null_Address);
+      Runtime.Call (Remove_Terrain_Bind, "TileSet", "remove_terrain", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [Terrain_Set_Argument'Address, Terrain_Index_Argument'Address],
+         System.Null_Address);
    end Remove_Terrain;
 
    Clear_Terrains_Bind : Runtime.Method_Cache;
@@ -581,8 +592,8 @@ package body Godot.TileSet is
    procedure Clear_Terrains (Self : Godot.TileSet.TileSet; Terrain_Set : Integer) is
       Terrain_Set_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Terrain_Set);
    begin
-      Runtime.Call (Clear_Terrains_Bind, "TileSet", "clear_terrains", 1286410249, Godot.Handle (Self),
-         [Terrain_Set_Argument'Address], System.Null_Address);
+      Runtime.Call (Clear_Terrains_Bind, "TileSet", "clear_terrains", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Terrain_Set_Argument'Address], System.Null_Address);
    end Clear_Terrains;
 
    Set_Terrain_Name_Bind : Runtime.Method_Cache;
@@ -595,9 +606,9 @@ package body Godot.TileSet is
       Terrain_Set_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Terrain_Set);
       Terrain_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Terrain_Index);
    begin
-      Runtime.Call (Set_Terrain_Name_Bind, "TileSet", "set_terrain_name", 2285447957, Godot.Handle (Self),
-         [Terrain_Set_Argument'Address, Terrain_Index_Argument'Address, Name.Value.Native'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Terrain_Name_Bind, "TileSet", "set_terrain_name", 2285447957,
+         Runtime.Not_Null (Godot.Handle (Self)), [Terrain_Set_Argument'Address, Terrain_Index_Argument'Address,
+         Name.Value.Native'Address], System.Null_Address);
    end Set_Terrain_Name;
 
    Get_Terrain_Name_Bind : Runtime.Method_Cache;
@@ -610,8 +621,9 @@ package body Godot.TileSet is
       Terrain_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Terrain_Index);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Terrain_Name_Bind, "TileSet", "get_terrain_name", 1391810591, Godot.Handle (Self),
-         [Terrain_Set_Argument'Address, Terrain_Index_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Terrain_Name_Bind, "TileSet", "get_terrain_name", 1391810591,
+         Runtime.Not_Null (Godot.Handle (Self)), [Terrain_Set_Argument'Address, Terrain_Index_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Get_Terrain_Name;
 
@@ -626,9 +638,9 @@ package body Godot.TileSet is
       Terrain_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Terrain_Index);
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
-      Runtime.Call (Set_Terrain_Color_Bind, "TileSet", "set_terrain_color", 3733378741, Godot.Handle (Self),
-         [Terrain_Set_Argument'Address, Terrain_Index_Argument'Address, Color_Value_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Terrain_Color_Bind, "TileSet", "set_terrain_color", 3733378741,
+         Runtime.Not_Null (Godot.Handle (Self)), [Terrain_Set_Argument'Address, Terrain_Index_Argument'Address,
+         Color_Value_Argument'Address], System.Null_Address);
    end Set_Terrain_Color;
 
    Get_Terrain_Color_Bind : Runtime.Method_Cache;
@@ -641,8 +653,9 @@ package body Godot.TileSet is
       Terrain_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Terrain_Index);
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Terrain_Color_Bind, "TileSet", "get_terrain_color", 2165839948, Godot.Handle (Self),
-         [Terrain_Set_Argument'Address, Terrain_Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Terrain_Color_Bind, "TileSet", "get_terrain_color", 2165839948,
+         Runtime.Not_Null (Godot.Handle (Self)), [Terrain_Set_Argument'Address, Terrain_Index_Argument'Address],
+         Result'Address);
       return Result;
    end Get_Terrain_Color;
 
@@ -652,7 +665,7 @@ package body Godot.TileSet is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Navigation_Layers_Count_Bind, "TileSet", "get_navigation_layers_count", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Navigation_Layers_Count;
 
@@ -661,8 +674,8 @@ package body Godot.TileSet is
    procedure Add_Navigation_Layer (Self : Godot.TileSet.TileSet; To_Position : Integer := -1) is
       To_Position_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Position);
    begin
-      Runtime.Call (Add_Navigation_Layer_Bind, "TileSet", "add_navigation_layer", 1025054187, Godot.Handle (Self),
-         [To_Position_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Navigation_Layer_Bind, "TileSet", "add_navigation_layer", 1025054187,
+         Runtime.Not_Null (Godot.Handle (Self)), [To_Position_Argument'Address], System.Null_Address);
    end Add_Navigation_Layer;
 
    Move_Navigation_Layer_Bind : Runtime.Method_Cache;
@@ -674,8 +687,9 @@ package body Godot.TileSet is
       Layer_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer_Index);
       To_Position_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Position);
    begin
-      Runtime.Call (Move_Navigation_Layer_Bind, "TileSet", "move_navigation_layer", 3937882851, Godot.Handle (Self),
-         [Layer_Index_Argument'Address, To_Position_Argument'Address], System.Null_Address);
+      Runtime.Call (Move_Navigation_Layer_Bind, "TileSet", "move_navigation_layer", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Index_Argument'Address, To_Position_Argument'Address],
+         System.Null_Address);
    end Move_Navigation_Layer;
 
    Remove_Navigation_Layer_Bind : Runtime.Method_Cache;
@@ -684,7 +698,7 @@ package body Godot.TileSet is
       Layer_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer_Index);
    begin
       Runtime.Call (Remove_Navigation_Layer_Bind, "TileSet", "remove_navigation_layer", 1286410249,
-         Godot.Handle (Self), [Layer_Index_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Index_Argument'Address], System.Null_Address);
    end Remove_Navigation_Layer;
 
    Set_Navigation_Layer_Layers_Bind : Runtime.Method_Cache;
@@ -697,7 +711,8 @@ package body Godot.TileSet is
       Layers_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layers);
    begin
       Runtime.Call (Set_Navigation_Layer_Layers_Bind, "TileSet", "set_navigation_layer_layers", 3937882851,
-         Godot.Handle (Self), [Layer_Index_Argument'Address, Layers_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Index_Argument'Address, Layers_Argument'Address],
+         System.Null_Address);
    end Set_Navigation_Layer_Layers;
 
    Get_Navigation_Layer_Layers_Bind : Runtime.Method_Cache;
@@ -709,7 +724,7 @@ package body Godot.TileSet is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Navigation_Layer_Layers_Bind, "TileSet", "get_navigation_layer_layers", 923996154,
-         Godot.Handle (Self), [Layer_Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Index_Argument'Address], Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Navigation_Layer_Layers;
 
@@ -725,8 +740,8 @@ package body Godot.TileSet is
       Value_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Value);
    begin
       Runtime.Call (Set_Navigation_Layer_Layer_Value_Bind, "TileSet", "set_navigation_layer_layer_value", 1383440665,
-         Godot.Handle (Self), [Layer_Index_Argument'Address, Layer_Number_Argument'Address, Value_Argument'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Index_Argument'Address, Layer_Number_Argument'Address,
+         Value_Argument'Address], System.Null_Address);
    end Set_Navigation_Layer_Layer_Value;
 
    Get_Navigation_Layer_Layer_Value_Bind : Runtime.Method_Cache;
@@ -740,7 +755,8 @@ package body Godot.TileSet is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Navigation_Layer_Layer_Value_Bind, "TileSet", "get_navigation_layer_layer_value", 2522259332,
-         Godot.Handle (Self), [Layer_Index_Argument'Address, Layer_Number_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Index_Argument'Address, Layer_Number_Argument'Address],
+         Result'Address);
       return Result /= 0;
    end Get_Navigation_Layer_Layer_Value;
 
@@ -750,7 +766,7 @@ package body Godot.TileSet is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Custom_Data_Layers_Count_Bind, "TileSet", "get_custom_data_layers_count", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Custom_Data_Layers_Count;
 
@@ -759,8 +775,8 @@ package body Godot.TileSet is
    procedure Add_Custom_Data_Layer (Self : Godot.TileSet.TileSet; To_Position : Integer := -1) is
       To_Position_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Position);
    begin
-      Runtime.Call (Add_Custom_Data_Layer_Bind, "TileSet", "add_custom_data_layer", 1025054187, Godot.Handle (Self),
-         [To_Position_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Custom_Data_Layer_Bind, "TileSet", "add_custom_data_layer", 1025054187,
+         Runtime.Not_Null (Godot.Handle (Self)), [To_Position_Argument'Address], System.Null_Address);
    end Add_Custom_Data_Layer;
 
    Move_Custom_Data_Layer_Bind : Runtime.Method_Cache;
@@ -772,8 +788,9 @@ package body Godot.TileSet is
       Layer_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer_Index);
       To_Position_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Position);
    begin
-      Runtime.Call (Move_Custom_Data_Layer_Bind, "TileSet", "move_custom_data_layer", 3937882851, Godot.Handle (Self),
-         [Layer_Index_Argument'Address, To_Position_Argument'Address], System.Null_Address);
+      Runtime.Call (Move_Custom_Data_Layer_Bind, "TileSet", "move_custom_data_layer", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Index_Argument'Address, To_Position_Argument'Address],
+         System.Null_Address);
    end Move_Custom_Data_Layer;
 
    Remove_Custom_Data_Layer_Bind : Runtime.Method_Cache;
@@ -782,7 +799,7 @@ package body Godot.TileSet is
       Layer_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer_Index);
    begin
       Runtime.Call (Remove_Custom_Data_Layer_Bind, "TileSet", "remove_custom_data_layer", 1286410249,
-         Godot.Handle (Self), [Layer_Index_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Index_Argument'Address], System.Null_Address);
    end Remove_Custom_Data_Layer;
 
    Get_Custom_Data_Layer_By_Name_Bind : Runtime.Method_Cache;
@@ -791,7 +808,7 @@ package body Godot.TileSet is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Custom_Data_Layer_By_Name_Bind, "TileSet", "get_custom_data_layer_by_name", 1321353865,
-         Godot.Handle (Self), [Layer_Name.Value.Native'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Name.Value.Native'Address], Result'Address);
       return Integer (Result);
    end Get_Custom_Data_Layer_By_Name;
 
@@ -804,7 +821,8 @@ package body Godot.TileSet is
       Layer_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer_Index);
    begin
       Runtime.Call (Set_Custom_Data_Layer_Name_Bind, "TileSet", "set_custom_data_layer_name", 501894301,
-         Godot.Handle (Self), [Layer_Index_Argument'Address, Layer_Name.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Index_Argument'Address, Layer_Name.Value.Native'Address],
+         System.Null_Address);
    end Set_Custom_Data_Layer_Name;
 
    Has_Custom_Data_Layer_By_Name_Bind : Runtime.Method_Cache;
@@ -813,7 +831,7 @@ package body Godot.TileSet is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Has_Custom_Data_Layer_By_Name_Bind, "TileSet", "has_custom_data_layer_by_name", 3927539163,
-         Godot.Handle (Self), [Layer_Name.Value.Native'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Name.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Custom_Data_Layer_By_Name;
 
@@ -824,7 +842,7 @@ package body Godot.TileSet is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Get_Custom_Data_Layer_Name_Bind, "TileSet", "get_custom_data_layer_name", 844755477,
-         Godot.Handle (Self), [Layer_Index_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Index_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Custom_Data_Layer_Name;
 
@@ -838,7 +856,8 @@ package body Godot.TileSet is
       Layer_Type_Argument : aliased constant Interfaces.Integer_64 := Godot.Variant_Type'Enum_Rep (Layer_Type);
    begin
       Runtime.Call (Set_Custom_Data_Layer_Type_Bind, "TileSet", "set_custom_data_layer_type", 3492912874,
-         Godot.Handle (Self), [Layer_Index_Argument'Address, Layer_Type_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Index_Argument'Address, Layer_Type_Argument'Address],
+         System.Null_Address);
    end Set_Custom_Data_Layer_Type;
 
    Get_Custom_Data_Layer_Type_Bind : Runtime.Method_Cache;
@@ -850,7 +869,7 @@ package body Godot.TileSet is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Custom_Data_Layer_Type_Bind, "TileSet", "get_custom_data_layer_type", 2990820875,
-         Godot.Handle (Self), [Layer_Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Index_Argument'Address], Result'Address);
       return Godot.Variant_Type'Enum_Val (Result);
    end Get_Custom_Data_Layer_Type;
 
@@ -864,7 +883,8 @@ package body Godot.TileSet is
       Source_To_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Source_To);
    begin
       Runtime.Call (Set_Source_Level_Tile_Proxy_Bind, "TileSet", "set_source_level_tile_proxy", 3937882851,
-         Godot.Handle (Self), [Source_From_Argument'Address, Source_To_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Source_From_Argument'Address, Source_To_Argument'Address],
+         System.Null_Address);
    end Set_Source_Level_Tile_Proxy;
 
    Get_Source_Level_Tile_Proxy_Bind : Runtime.Method_Cache;
@@ -874,7 +894,7 @@ package body Godot.TileSet is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Source_Level_Tile_Proxy_Bind, "TileSet", "get_source_level_tile_proxy", 3744713108,
-         Godot.Handle (Self), [Source_From_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Source_From_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Source_Level_Tile_Proxy;
 
@@ -885,7 +905,7 @@ package body Godot.TileSet is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Has_Source_Level_Tile_Proxy_Bind, "TileSet", "has_source_level_tile_proxy", 3067735520,
-         Godot.Handle (Self), [Source_From_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Source_From_Argument'Address], Result'Address);
       return Result /= 0;
    end Has_Source_Level_Tile_Proxy;
 
@@ -895,7 +915,7 @@ package body Godot.TileSet is
       Source_From_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Source_From);
    begin
       Runtime.Call (Remove_Source_Level_Tile_Proxy_Bind, "TileSet", "remove_source_level_tile_proxy", 1286410249,
-         Godot.Handle (Self), [Source_From_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Source_From_Argument'Address], System.Null_Address);
    end Remove_Source_Level_Tile_Proxy;
 
    Set_Coords_Level_Tile_Proxy_Bind : Runtime.Method_Cache;
@@ -912,8 +932,8 @@ package body Godot.TileSet is
       Coords_To_Argument : aliased constant Godot.Vector2i := Coords_To;
    begin
       Runtime.Call (Set_Coords_Level_Tile_Proxy_Bind, "TileSet", "set_coords_level_tile_proxy", 1769939278,
-         Godot.Handle (Self), [Source_From_Argument'Address, Coords_From_Argument'Address, Source_To_Argument'Address,
-         Coords_To_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Source_From_Argument'Address, Coords_From_Argument'Address,
+         Source_To_Argument'Address, Coords_To_Argument'Address], System.Null_Address);
    end Set_Coords_Level_Tile_Proxy;
 
    Get_Coords_Level_Tile_Proxy_Bind : Runtime.Method_Cache;
@@ -927,7 +947,7 @@ package body Godot.TileSet is
       Result : aliased Godot.GArray;
    begin
       Runtime.Call (Get_Coords_Level_Tile_Proxy_Bind, "TileSet", "get_coords_level_tile_proxy", 2856536371,
-         Godot.Handle (Self), [Source_From_Argument'Address, Coords_From_Argument'Address],
+         Runtime.Not_Null (Godot.Handle (Self)), [Source_From_Argument'Address, Coords_From_Argument'Address],
          Result.Value.Native'Address);
       return Result;
    end Get_Coords_Level_Tile_Proxy;
@@ -943,7 +963,8 @@ package body Godot.TileSet is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Has_Coords_Level_Tile_Proxy_Bind, "TileSet", "has_coords_level_tile_proxy", 3957903770,
-         Godot.Handle (Self), [Source_From_Argument'Address, Coords_From_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Source_From_Argument'Address, Coords_From_Argument'Address],
+         Result'Address);
       return Result /= 0;
    end Has_Coords_Level_Tile_Proxy;
 
@@ -957,7 +978,8 @@ package body Godot.TileSet is
       Coords_From_Argument : aliased constant Godot.Vector2i := Coords_From;
    begin
       Runtime.Call (Remove_Coords_Level_Tile_Proxy_Bind, "TileSet", "remove_coords_level_tile_proxy", 2311374912,
-         Godot.Handle (Self), [Source_From_Argument'Address, Coords_From_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Source_From_Argument'Address, Coords_From_Argument'Address],
+         System.Null_Address);
    end Remove_Coords_Level_Tile_Proxy;
 
    Set_Alternative_Level_Tile_Proxy_Bind : Runtime.Method_Cache;
@@ -978,7 +1000,7 @@ package body Godot.TileSet is
       Alternative_To_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Alternative_To);
    begin
       Runtime.Call (Set_Alternative_Level_Tile_Proxy_Bind, "TileSet", "set_alternative_level_tile_proxy", 3862385460,
-         Godot.Handle (Self), [Source_From_Argument'Address, Coords_From_Argument'Address,
+         Runtime.Not_Null (Godot.Handle (Self)), [Source_From_Argument'Address, Coords_From_Argument'Address,
          Alternative_From_Argument'Address, Source_To_Argument'Address, Coords_To_Argument'Address,
          Alternative_To_Argument'Address], System.Null_Address);
    end Set_Alternative_Level_Tile_Proxy;
@@ -996,7 +1018,7 @@ package body Godot.TileSet is
       Result : aliased Godot.GArray;
    begin
       Runtime.Call (Get_Alternative_Level_Tile_Proxy_Bind, "TileSet", "get_alternative_level_tile_proxy", 2303761075,
-         Godot.Handle (Self), [Source_From_Argument'Address, Coords_From_Argument'Address,
+         Runtime.Not_Null (Godot.Handle (Self)), [Source_From_Argument'Address, Coords_From_Argument'Address,
          Alternative_From_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Alternative_Level_Tile_Proxy;
@@ -1014,7 +1036,7 @@ package body Godot.TileSet is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Has_Alternative_Level_Tile_Proxy_Bind, "TileSet", "has_alternative_level_tile_proxy", 180086755,
-         Godot.Handle (Self), [Source_From_Argument'Address, Coords_From_Argument'Address,
+         Runtime.Not_Null (Godot.Handle (Self)), [Source_From_Argument'Address, Coords_From_Argument'Address,
          Alternative_From_Argument'Address], Result'Address);
       return Result /= 0;
    end Has_Alternative_Level_Tile_Proxy;
@@ -1031,8 +1053,8 @@ package body Godot.TileSet is
       Alternative_From_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Alternative_From);
    begin
       Runtime.Call (Remove_Alternative_Level_Tile_Proxy_Bind, "TileSet", "remove_alternative_level_tile_proxy",
-         2328951467, Godot.Handle (Self), [Source_From_Argument'Address, Coords_From_Argument'Address,
-         Alternative_From_Argument'Address], System.Null_Address);
+         2328951467, Runtime.Not_Null (Godot.Handle (Self)), [Source_From_Argument'Address,
+         Coords_From_Argument'Address, Alternative_From_Argument'Address], System.Null_Address);
    end Remove_Alternative_Level_Tile_Proxy;
 
    Map_Tile_Proxy_Bind : Runtime.Method_Cache;
@@ -1047,9 +1069,9 @@ package body Godot.TileSet is
       Alternative_From_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Alternative_From);
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Map_Tile_Proxy_Bind, "TileSet", "map_tile_proxy", 4267935328, Godot.Handle (Self),
-         [Source_From_Argument'Address, Coords_From_Argument'Address, Alternative_From_Argument'Address],
-         Result.Value.Native'Address);
+      Runtime.Call (Map_Tile_Proxy_Bind, "TileSet", "map_tile_proxy", 4267935328,
+         Runtime.Not_Null (Godot.Handle (Self)), [Source_From_Argument'Address, Coords_From_Argument'Address,
+         Alternative_From_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Map_Tile_Proxy;
 
@@ -1058,15 +1080,15 @@ package body Godot.TileSet is
    procedure Cleanup_Invalid_Tile_Proxies (Self : Godot.TileSet.TileSet) is
    begin
       Runtime.Call (Cleanup_Invalid_Tile_Proxies_Bind, "TileSet", "cleanup_invalid_tile_proxies", 3218959716,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Cleanup_Invalid_Tile_Proxies;
 
    Clear_Tile_Proxies_Bind : Runtime.Method_Cache;
 
    procedure Clear_Tile_Proxies (Self : Godot.TileSet.TileSet) is
    begin
-      Runtime.Call (Clear_Tile_Proxies_Bind, "TileSet", "clear_tile_proxies", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Clear_Tile_Proxies_Bind, "TileSet", "clear_tile_proxies", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear_Tile_Proxies;
 
    Add_Pattern_Bind : Runtime.Method_Cache;
@@ -1079,7 +1101,7 @@ package body Godot.TileSet is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Add_Pattern_Bind, "TileSet", "add_pattern", 763712015, Godot.Handle (Self),
+      Runtime.Call (Add_Pattern_Bind, "TileSet", "add_pattern", 763712015, Runtime.Not_Null (Godot.Handle (Self)),
          [Pattern_Argument'Address, Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Add_Pattern;
@@ -1092,10 +1114,10 @@ package body Godot.TileSet is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Pattern_Bind, "TileSet", "get_pattern", 4207737510, Godot.Handle (Self),
+      Runtime.Call (Get_Pattern_Bind, "TileSet", "get_pattern", 4207737510, Runtime.Not_Null (Godot.Handle (Self)),
          [Index_Argument'Address], Result'Address);
       return Godot.TileMapPattern.TileMapPattern'Class (Runtime.Wrap (Result, Godot.TileMapPattern.TileMapPattern'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end Get_Pattern;
 
    Remove_Pattern_Bind : Runtime.Method_Cache;
@@ -1103,8 +1125,8 @@ package body Godot.TileSet is
    procedure Remove_Pattern (Self : Godot.TileSet.TileSet; Index : Integer) is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
-      Runtime.Call (Remove_Pattern_Bind, "TileSet", "remove_pattern", 1286410249, Godot.Handle (Self),
-         [Index_Argument'Address], System.Null_Address);
+      Runtime.Call (Remove_Pattern_Bind, "TileSet", "remove_pattern", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], System.Null_Address);
    end Remove_Pattern;
 
    Get_Patterns_Count_Bind : Runtime.Method_Cache;
@@ -1112,8 +1134,8 @@ package body Godot.TileSet is
    function Get_Patterns_Count (Self : Godot.TileSet.TileSet) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Patterns_Count_Bind, "TileSet", "get_patterns_count", 2455072627, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Patterns_Count_Bind, "TileSet", "get_patterns_count", 2455072627,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Patterns_Count;
 
@@ -1130,6 +1152,15 @@ package body Godot.TileSet is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -1183,8 +1214,167 @@ package body Godot.TileSet is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -1193,7 +1383,7 @@ package body Godot.TileSet is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("TileSet", Godot.TileSet.TileSet'Tag, Make'Access);
+      Runtime.Register_Class ("TileSet", Godot.TileSet.TileSet'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

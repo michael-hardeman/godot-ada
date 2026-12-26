@@ -2,6 +2,7 @@
 --  Regenerate with: make generate
 
 with Godot.Animation;
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Tween;
@@ -30,8 +31,7 @@ package body Godot.AnimationPlayer is
 
    function Create return AnimationPlayer'Class is
    begin
-      return AnimationPlayer'Class (Runtime.Construct_Object ("AnimationPlayer", AnimationPlayer'Tag,
-        Counted => False));
+      return AnimationPlayer'Class (Runtime.Construct_Object ("AnimationPlayer", AnimationPlayer'Tag));
    end Create;
 
    Animation_Set_Next_Bind : Runtime.Method_Cache;
@@ -41,8 +41,9 @@ package body Godot.AnimationPlayer is
       Animation_From : Godot.StringName;
       Animation_To   : Godot.StringName) is
    begin
-      Runtime.Call (Animation_Set_Next_Bind, "AnimationPlayer", "animation_set_next", 3740211285, Godot.Handle (Self),
-         [Animation_From.Value.Native'Address, Animation_To.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Animation_Set_Next_Bind, "AnimationPlayer", "animation_set_next", 3740211285,
+         Runtime.Not_Null (Godot.Handle (Self)), [Animation_From.Value.Native'Address,
+         Animation_To.Value.Native'Address], System.Null_Address);
    end Animation_Set_Next;
 
    Animation_Get_Next_Bind : Runtime.Method_Cache;
@@ -52,8 +53,8 @@ package body Godot.AnimationPlayer is
       Animation_From : Godot.StringName) return Godot.StringName is
       Result : aliased Godot.StringName;
    begin
-      Runtime.Call (Animation_Get_Next_Bind, "AnimationPlayer", "animation_get_next", 1965194235, Godot.Handle (Self),
-         [Animation_From.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Animation_Get_Next_Bind, "AnimationPlayer", "animation_get_next", 1965194235,
+         Runtime.Not_Null (Godot.Handle (Self)), [Animation_From.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Animation_Get_Next;
 
@@ -66,9 +67,9 @@ package body Godot.AnimationPlayer is
       Sec            : Long_Float) is
       Sec_Argument : aliased constant Long_Float := Sec;
    begin
-      Runtime.Call (Set_Blend_Time_Bind, "AnimationPlayer", "set_blend_time", 3231131886, Godot.Handle (Self),
-         [Animation_From.Value.Native'Address, Animation_To.Value.Native'Address, Sec_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Blend_Time_Bind, "AnimationPlayer", "set_blend_time", 3231131886,
+         Runtime.Not_Null (Godot.Handle (Self)), [Animation_From.Value.Native'Address,
+         Animation_To.Value.Native'Address, Sec_Argument'Address], System.Null_Address);
    end Set_Blend_Time;
 
    Get_Blend_Time_Bind : Runtime.Method_Cache;
@@ -79,8 +80,9 @@ package body Godot.AnimationPlayer is
       Animation_To   : Godot.StringName) return Long_Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Blend_Time_Bind, "AnimationPlayer", "get_blend_time", 1958752504, Godot.Handle (Self),
-         [Animation_From.Value.Native'Address, Animation_To.Value.Native'Address], Result'Address);
+      Runtime.Call (Get_Blend_Time_Bind, "AnimationPlayer", "get_blend_time", 1958752504,
+         Runtime.Not_Null (Godot.Handle (Self)), [Animation_From.Value.Native'Address,
+         Animation_To.Value.Native'Address], Result'Address);
       return Result;
    end Get_Blend_Time;
 
@@ -90,7 +92,7 @@ package body Godot.AnimationPlayer is
       Sec_Argument : aliased constant Long_Float := Sec;
    begin
       Runtime.Call (Set_Default_Blend_Time_Bind, "AnimationPlayer", "set_default_blend_time", 373806689,
-         Godot.Handle (Self), [Sec_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Sec_Argument'Address], System.Null_Address);
    end Set_Default_Blend_Time;
 
    Get_Default_Blend_Time_Bind : Runtime.Method_Cache;
@@ -99,7 +101,7 @@ package body Godot.AnimationPlayer is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Default_Blend_Time_Bind, "AnimationPlayer", "get_default_blend_time", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Default_Blend_Time;
 
@@ -108,8 +110,8 @@ package body Godot.AnimationPlayer is
    procedure Set_Auto_Capture (Self : Godot.AnimationPlayer.AnimationPlayer; Auto_Capture : Boolean) is
       Auto_Capture_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Auto_Capture);
    begin
-      Runtime.Call (Set_Auto_Capture_Bind, "AnimationPlayer", "set_auto_capture", 2586408642, Godot.Handle (Self),
-         [Auto_Capture_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Auto_Capture_Bind, "AnimationPlayer", "set_auto_capture", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Auto_Capture_Argument'Address], System.Null_Address);
    end Set_Auto_Capture;
 
    Is_Auto_Capture_Bind : Runtime.Method_Cache;
@@ -117,8 +119,8 @@ package body Godot.AnimationPlayer is
    function Is_Auto_Capture (Self : Godot.AnimationPlayer.AnimationPlayer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Auto_Capture_Bind, "AnimationPlayer", "is_auto_capture", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Auto_Capture_Bind, "AnimationPlayer", "is_auto_capture", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Auto_Capture;
 
@@ -130,7 +132,7 @@ package body Godot.AnimationPlayer is
       Auto_Capture_Duration_Argument : aliased constant Long_Float := Auto_Capture_Duration;
    begin
       Runtime.Call (Set_Auto_Capture_Duration_Bind, "AnimationPlayer", "set_auto_capture_duration", 373806689,
-         Godot.Handle (Self), [Auto_Capture_Duration_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Auto_Capture_Duration_Argument'Address], System.Null_Address);
    end Set_Auto_Capture_Duration;
 
    Get_Auto_Capture_Duration_Bind : Runtime.Method_Cache;
@@ -139,7 +141,7 @@ package body Godot.AnimationPlayer is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Auto_Capture_Duration_Bind, "AnimationPlayer", "get_auto_capture_duration", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Auto_Capture_Duration;
 
@@ -152,7 +154,8 @@ package body Godot.AnimationPlayer is
         Godot.Tween.TransitionType'Enum_Rep (Auto_Capture_Transition_Type);
    begin
       Runtime.Call (Set_Auto_Capture_Transition_Type_Bind, "AnimationPlayer", "set_auto_capture_transition_type",
-         1058637742, Godot.Handle (Self), [Auto_Capture_Transition_Type_Argument'Address], System.Null_Address);
+         1058637742, Runtime.Not_Null (Godot.Handle (Self)), [Auto_Capture_Transition_Type_Argument'Address],
+         System.Null_Address);
    end Set_Auto_Capture_Transition_Type;
 
    Get_Auto_Capture_Transition_Type_Bind : Runtime.Method_Cache;
@@ -162,7 +165,7 @@ package body Godot.AnimationPlayer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Auto_Capture_Transition_Type_Bind, "AnimationPlayer", "get_auto_capture_transition_type",
-         3842314528, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         3842314528, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Tween.TransitionType'Enum_Val (Result);
    end Get_Auto_Capture_Transition_Type;
 
@@ -175,7 +178,7 @@ package body Godot.AnimationPlayer is
         Godot.Tween.EaseType'Enum_Rep (Auto_Capture_Ease_Type);
    begin
       Runtime.Call (Set_Auto_Capture_Ease_Type_Bind, "AnimationPlayer", "set_auto_capture_ease_type", 1208105857,
-         Godot.Handle (Self), [Auto_Capture_Ease_Type_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Auto_Capture_Ease_Type_Argument'Address], System.Null_Address);
    end Set_Auto_Capture_Ease_Type;
 
    Get_Auto_Capture_Ease_Type_Bind : Runtime.Method_Cache;
@@ -184,7 +187,7 @@ package body Godot.AnimationPlayer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Auto_Capture_Ease_Type_Bind, "AnimationPlayer", "get_auto_capture_ease_type", 631880200,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Tween.EaseType'Enum_Val (Result);
    end Get_Auto_Capture_Ease_Type;
 
@@ -192,7 +195,7 @@ package body Godot.AnimationPlayer is
 
    procedure Play
      (Self         : Godot.AnimationPlayer.AnimationPlayer;
-      Name         : Godot.StringName := +"";
+      Name         : Godot.StringName := "";
       Custom_Blend : Long_Float := -1.0;
       Custom_Speed : Float := 1.0;
       From_End     : Boolean := False) is
@@ -200,17 +203,18 @@ package body Godot.AnimationPlayer is
       Custom_Speed_Argument : aliased constant Long_Float := Long_Float (Custom_Speed);
       From_End_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (From_End);
    begin
-      Runtime.Call (Play_Bind, "AnimationPlayer", "play", 3118260607, Godot.Handle (Self), [Name.Value.Native'Address,
-         Custom_Blend_Argument'Address, Custom_Speed_Argument'Address, From_End_Argument'Address], System.Null_Address);
+      Runtime.Call (Play_Bind, "AnimationPlayer", "play", 3118260607, Runtime.Not_Null (Godot.Handle (Self)),
+         [Name.Value.Native'Address, Custom_Blend_Argument'Address, Custom_Speed_Argument'Address,
+         From_End_Argument'Address], System.Null_Address);
    end Play;
 
    Play_Section_With_Markers_Bind : Runtime.Method_Cache;
 
    procedure Play_Section_With_Markers
      (Self         : Godot.AnimationPlayer.AnimationPlayer;
-      Name         : Godot.StringName := +"";
-      Start_Marker : Godot.StringName := +"";
-      End_Marker   : Godot.StringName := +"";
+      Name         : Godot.StringName := "";
+      Start_Marker : Godot.StringName := "";
+      End_Marker   : Godot.StringName := "";
       Custom_Blend : Long_Float := -1.0;
       Custom_Speed : Float := 1.0;
       From_End     : Boolean := False) is
@@ -219,7 +223,7 @@ package body Godot.AnimationPlayer is
       From_End_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (From_End);
    begin
       Runtime.Call (Play_Section_With_Markers_Bind, "AnimationPlayer", "play_section_with_markers", 1421431412,
-         Godot.Handle (Self), [Name.Value.Native'Address, Start_Marker.Value.Native'Address,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Start_Marker.Value.Native'Address,
          End_Marker.Value.Native'Address, Custom_Blend_Argument'Address, Custom_Speed_Argument'Address,
          From_End_Argument'Address], System.Null_Address);
    end Play_Section_With_Markers;
@@ -228,7 +232,7 @@ package body Godot.AnimationPlayer is
 
    procedure Play_Section
      (Self         : Godot.AnimationPlayer.AnimationPlayer;
-      Name         : Godot.StringName := +"";
+      Name         : Godot.StringName := "";
       Start_Time   : Long_Float := -1.0;
       End_Time     : Long_Float := -1.0;
       Custom_Blend : Long_Float := -1.0;
@@ -240,44 +244,46 @@ package body Godot.AnimationPlayer is
       Custom_Speed_Argument : aliased constant Long_Float := Long_Float (Custom_Speed);
       From_End_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (From_End);
    begin
-      Runtime.Call (Play_Section_Bind, "AnimationPlayer", "play_section", 284774635, Godot.Handle (Self),
-         [Name.Value.Native'Address, Start_Time_Argument'Address, End_Time_Argument'Address,
-         Custom_Blend_Argument'Address, Custom_Speed_Argument'Address, From_End_Argument'Address], System.Null_Address);
+      Runtime.Call (Play_Section_Bind, "AnimationPlayer", "play_section", 284774635,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Start_Time_Argument'Address,
+         End_Time_Argument'Address, Custom_Blend_Argument'Address, Custom_Speed_Argument'Address,
+         From_End_Argument'Address], System.Null_Address);
    end Play_Section;
 
    Play_Backwards_Bind : Runtime.Method_Cache;
 
    procedure Play_Backwards
      (Self         : Godot.AnimationPlayer.AnimationPlayer;
-      Name         : Godot.StringName := +"";
+      Name         : Godot.StringName := "";
       Custom_Blend : Long_Float := -1.0) is
       Custom_Blend_Argument : aliased constant Long_Float := Custom_Blend;
    begin
-      Runtime.Call (Play_Backwards_Bind, "AnimationPlayer", "play_backwards", 2787282401, Godot.Handle (Self),
-         [Name.Value.Native'Address, Custom_Blend_Argument'Address], System.Null_Address);
+      Runtime.Call (Play_Backwards_Bind, "AnimationPlayer", "play_backwards", 2787282401,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Custom_Blend_Argument'Address],
+         System.Null_Address);
    end Play_Backwards;
 
    Play_Section_With_Markers_Backwards_Bind : Runtime.Method_Cache;
 
    procedure Play_Section_With_Markers_Backwards
      (Self         : Godot.AnimationPlayer.AnimationPlayer;
-      Name         : Godot.StringName := +"";
-      Start_Marker : Godot.StringName := +"";
-      End_Marker   : Godot.StringName := +"";
+      Name         : Godot.StringName := "";
+      Start_Marker : Godot.StringName := "";
+      End_Marker   : Godot.StringName := "";
       Custom_Blend : Long_Float := -1.0) is
       Custom_Blend_Argument : aliased constant Long_Float := Custom_Blend;
    begin
       Runtime.Call (Play_Section_With_Markers_Backwards_Bind, "AnimationPlayer",
-         "play_section_with_markers_backwards", 910195100, Godot.Handle (Self), [Name.Value.Native'Address,
-         Start_Marker.Value.Native'Address, End_Marker.Value.Native'Address, Custom_Blend_Argument'Address],
-         System.Null_Address);
+         "play_section_with_markers_backwards", 910195100, Runtime.Not_Null (Godot.Handle (Self)),
+         [Name.Value.Native'Address, Start_Marker.Value.Native'Address, End_Marker.Value.Native'Address,
+         Custom_Blend_Argument'Address], System.Null_Address);
    end Play_Section_With_Markers_Backwards;
 
    Play_Section_Backwards_Bind : Runtime.Method_Cache;
 
    procedure Play_Section_Backwards
      (Self         : Godot.AnimationPlayer.AnimationPlayer;
-      Name         : Godot.StringName := +"";
+      Name         : Godot.StringName := "";
       Start_Time   : Long_Float := -1.0;
       End_Time     : Long_Float := -1.0;
       Custom_Blend : Long_Float := -1.0) is
@@ -286,15 +292,15 @@ package body Godot.AnimationPlayer is
       Custom_Blend_Argument : aliased constant Long_Float := Custom_Blend;
    begin
       Runtime.Call (Play_Section_Backwards_Bind, "AnimationPlayer", "play_section_backwards", 831955981,
-         Godot.Handle (Self), [Name.Value.Native'Address, Start_Time_Argument'Address, End_Time_Argument'Address,
-         Custom_Blend_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Start_Time_Argument'Address,
+         End_Time_Argument'Address, Custom_Blend_Argument'Address], System.Null_Address);
    end Play_Section_Backwards;
 
    Play_With_Capture_Bind : Runtime.Method_Cache;
 
    procedure Play_With_Capture
      (Self         : Godot.AnimationPlayer.AnimationPlayer;
-      Name         : Godot.StringName := +"";
+      Name         : Godot.StringName := "";
       Duration     : Long_Float := -1.0;
       Custom_Blend : Long_Float := -1.0;
       Custom_Speed : Float := 1.0;
@@ -308,18 +314,38 @@ package body Godot.AnimationPlayer is
       Trans_Type_Argument : aliased constant Interfaces.Integer_64 := Godot.Tween.TransitionType'Enum_Rep (Trans_Type);
       Ease_Type_Argument : aliased constant Interfaces.Integer_64 := Godot.Tween.EaseType'Enum_Rep (Ease_Type);
    begin
-      Runtime.Call (Play_With_Capture_Bind, "AnimationPlayer", "play_with_capture", 1572969103, Godot.Handle (Self),
-         [Name.Value.Native'Address, Duration_Argument'Address, Custom_Blend_Argument'Address,
-         Custom_Speed_Argument'Address, From_End_Argument'Address, Trans_Type_Argument'Address,
-         Ease_Type_Argument'Address], System.Null_Address);
+      Runtime.Call (Play_With_Capture_Bind, "AnimationPlayer", "play_with_capture", 1572969103,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Duration_Argument'Address,
+         Custom_Blend_Argument'Address, Custom_Speed_Argument'Address, From_End_Argument'Address,
+         Trans_Type_Argument'Address, Ease_Type_Argument'Address], System.Null_Address);
+   end Play_With_Capture;
+
+   procedure Play_With_Capture
+     (Self         : Godot.AnimationPlayer.AnimationPlayer;
+      Name         : Godot.StringName := "";
+      Duration     : Long_Float := -1.0;
+      Custom_Blend : Long_Float := -1.0;
+      Custom_Speed : Float := 1.0;
+      From_End     : Boolean := False) is
+      Duration_Argument : aliased constant Long_Float := Duration;
+      Custom_Blend_Argument : aliased constant Long_Float := Custom_Blend;
+      Custom_Speed_Argument : aliased constant Long_Float := Long_Float (Custom_Speed);
+      From_End_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (From_End);
+      Trans_Type_Argument : aliased constant Interfaces.Integer_64 := 0;
+      Ease_Type_Argument : aliased constant Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Play_With_Capture_Bind, "AnimationPlayer", "play_with_capture", 1572969103,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Duration_Argument'Address,
+         Custom_Blend_Argument'Address, Custom_Speed_Argument'Address, From_End_Argument'Address,
+         Trans_Type_Argument'Address, Ease_Type_Argument'Address], System.Null_Address);
    end Play_With_Capture;
 
    Pause_Bind : Runtime.Method_Cache;
 
    procedure Pause (Self : Godot.AnimationPlayer.AnimationPlayer) is
    begin
-      Runtime.Call (Pause_Bind, "AnimationPlayer", "pause", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Pause_Bind, "AnimationPlayer", "pause", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Pause;
 
    Stop_Bind : Runtime.Method_Cache;
@@ -327,7 +353,7 @@ package body Godot.AnimationPlayer is
    procedure Stop (Self : Godot.AnimationPlayer.AnimationPlayer; Keep_State : Boolean := False) is
       Keep_State_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Keep_State);
    begin
-      Runtime.Call (Stop_Bind, "AnimationPlayer", "stop", 107499316, Godot.Handle (Self),
+      Runtime.Call (Stop_Bind, "AnimationPlayer", "stop", 107499316, Runtime.Not_Null (Godot.Handle (Self)),
          [Keep_State_Argument'Address], System.Null_Address);
    end Stop;
 
@@ -336,8 +362,8 @@ package body Godot.AnimationPlayer is
    function Is_Playing (Self : Godot.AnimationPlayer.AnimationPlayer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Playing_Bind, "AnimationPlayer", "is_playing", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Playing_Bind, "AnimationPlayer", "is_playing", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Playing;
 
@@ -346,8 +372,8 @@ package body Godot.AnimationPlayer is
    function Is_Animation_Active (Self : Godot.AnimationPlayer.AnimationPlayer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Animation_Active_Bind, "AnimationPlayer", "is_animation_active", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Animation_Active_Bind, "AnimationPlayer", "is_animation_active", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Animation_Active;
 
@@ -356,7 +382,7 @@ package body Godot.AnimationPlayer is
    procedure Set_Current_Animation (Self : Godot.AnimationPlayer.AnimationPlayer; Animation : Godot.StringName) is
    begin
       Runtime.Call (Set_Current_Animation_Bind, "AnimationPlayer", "set_current_animation", 3304788590,
-         Godot.Handle (Self), [Animation.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Animation.Value.Native'Address], System.Null_Address);
    end Set_Current_Animation;
 
    Get_Current_Animation_Bind : Runtime.Method_Cache;
@@ -365,7 +391,7 @@ package body Godot.AnimationPlayer is
       Result : aliased Godot.StringName;
    begin
       Runtime.Call (Get_Current_Animation_Bind, "AnimationPlayer", "get_current_animation", 2002593661,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Current_Animation;
 
@@ -374,7 +400,7 @@ package body Godot.AnimationPlayer is
    procedure Set_Assigned_Animation (Self : Godot.AnimationPlayer.AnimationPlayer; Animation : Godot.StringName) is
    begin
       Runtime.Call (Set_Assigned_Animation_Bind, "AnimationPlayer", "set_assigned_animation", 3304788590,
-         Godot.Handle (Self), [Animation.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Animation.Value.Native'Address], System.Null_Address);
    end Set_Assigned_Animation;
 
    Get_Assigned_Animation_Bind : Runtime.Method_Cache;
@@ -383,7 +409,7 @@ package body Godot.AnimationPlayer is
       Result : aliased Godot.StringName;
    begin
       Runtime.Call (Get_Assigned_Animation_Bind, "AnimationPlayer", "get_assigned_animation", 2002593661,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Assigned_Animation;
 
@@ -391,7 +417,7 @@ package body Godot.AnimationPlayer is
 
    procedure Queue (Self : Godot.AnimationPlayer.AnimationPlayer; Name : Godot.StringName) is
    begin
-      Runtime.Call (Queue_Bind, "AnimationPlayer", "queue", 3304788590, Godot.Handle (Self),
+      Runtime.Call (Queue_Bind, "AnimationPlayer", "queue", 3304788590, Runtime.Not_Null (Godot.Handle (Self)),
          [Name.Value.Native'Address], System.Null_Address);
    end Queue;
 
@@ -400,8 +426,8 @@ package body Godot.AnimationPlayer is
    function Get_Queue (Self : Godot.AnimationPlayer.AnimationPlayer) return Godot.GArray is
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Queue_Bind, "AnimationPlayer", "get_queue", 2915620761, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Queue_Bind, "AnimationPlayer", "get_queue", 2915620761,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Queue;
 
@@ -409,8 +435,8 @@ package body Godot.AnimationPlayer is
 
    procedure Clear_Queue (Self : Godot.AnimationPlayer.AnimationPlayer) is
    begin
-      Runtime.Call (Clear_Queue_Bind, "AnimationPlayer", "clear_queue", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Clear_Queue_Bind, "AnimationPlayer", "clear_queue", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear_Queue;
 
    Set_Speed_Scale_Bind : Runtime.Method_Cache;
@@ -418,8 +444,8 @@ package body Godot.AnimationPlayer is
    procedure Set_Speed_Scale (Self : Godot.AnimationPlayer.AnimationPlayer; Speed : Float) is
       Speed_Argument : aliased constant Long_Float := Long_Float (Speed);
    begin
-      Runtime.Call (Set_Speed_Scale_Bind, "AnimationPlayer", "set_speed_scale", 373806689, Godot.Handle (Self),
-         [Speed_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Speed_Scale_Bind, "AnimationPlayer", "set_speed_scale", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Speed_Argument'Address], System.Null_Address);
    end Set_Speed_Scale;
 
    Get_Speed_Scale_Bind : Runtime.Method_Cache;
@@ -427,8 +453,8 @@ package body Godot.AnimationPlayer is
    function Get_Speed_Scale (Self : Godot.AnimationPlayer.AnimationPlayer) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Speed_Scale_Bind, "AnimationPlayer", "get_speed_scale", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Speed_Scale_Bind, "AnimationPlayer", "get_speed_scale", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Speed_Scale;
 
@@ -437,8 +463,8 @@ package body Godot.AnimationPlayer is
    function Get_Playing_Speed (Self : Godot.AnimationPlayer.AnimationPlayer) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Playing_Speed_Bind, "AnimationPlayer", "get_playing_speed", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Playing_Speed_Bind, "AnimationPlayer", "get_playing_speed", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Playing_Speed;
 
@@ -446,8 +472,8 @@ package body Godot.AnimationPlayer is
 
    procedure Set_Autoplay (Self : Godot.AnimationPlayer.AnimationPlayer; Name : Godot.StringName) is
    begin
-      Runtime.Call (Set_Autoplay_Bind, "AnimationPlayer", "set_autoplay", 3304788590, Godot.Handle (Self),
-         [Name.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Autoplay_Bind, "AnimationPlayer", "set_autoplay", 3304788590,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], System.Null_Address);
    end Set_Autoplay;
 
    Get_Autoplay_Bind : Runtime.Method_Cache;
@@ -455,8 +481,8 @@ package body Godot.AnimationPlayer is
    function Get_Autoplay (Self : Godot.AnimationPlayer.AnimationPlayer) return Godot.StringName is
       Result : aliased Godot.StringName;
    begin
-      Runtime.Call (Get_Autoplay_Bind, "AnimationPlayer", "get_autoplay", 2002593661, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Autoplay_Bind, "AnimationPlayer", "get_autoplay", 2002593661,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Autoplay;
 
@@ -466,7 +492,7 @@ package body Godot.AnimationPlayer is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Movie_Quit_On_Finish_Enabled_Bind, "AnimationPlayer", "set_movie_quit_on_finish_enabled",
-         2586408642, Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Movie_Quit_On_Finish_Enabled;
 
    Is_Movie_Quit_On_Finish_Enabled_Bind : Runtime.Method_Cache;
@@ -475,7 +501,7 @@ package body Godot.AnimationPlayer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Movie_Quit_On_Finish_Enabled_Bind, "AnimationPlayer", "is_movie_quit_on_finish_enabled",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Movie_Quit_On_Finish_Enabled;
 
@@ -485,7 +511,7 @@ package body Godot.AnimationPlayer is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Clear_Cache_On_Stop_Enabled_Bind, "AnimationPlayer", "set_clear_cache_on_stop_enabled",
-         2586408642, Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Clear_Cache_On_Stop_Enabled;
 
    Is_Clear_Cache_On_Stop_Enabled_Bind : Runtime.Method_Cache;
@@ -494,7 +520,7 @@ package body Godot.AnimationPlayer is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Clear_Cache_On_Stop_Enabled_Bind, "AnimationPlayer", "is_clear_cache_on_stop_enabled",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Clear_Cache_On_Stop_Enabled;
 
@@ -504,7 +530,7 @@ package body Godot.AnimationPlayer is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Current_Animation_Position_Bind, "AnimationPlayer", "get_current_animation_position",
-         1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         1740695150, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Current_Animation_Position;
 
@@ -514,7 +540,7 @@ package body Godot.AnimationPlayer is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Current_Animation_Length_Bind, "AnimationPlayer", "get_current_animation_length", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Current_Animation_Length;
 
@@ -522,11 +548,11 @@ package body Godot.AnimationPlayer is
 
    procedure Set_Section_With_Markers
      (Self         : Godot.AnimationPlayer.AnimationPlayer;
-      Start_Marker : Godot.StringName := +"";
-      End_Marker   : Godot.StringName := +"") is
+      Start_Marker : Godot.StringName := "";
+      End_Marker   : Godot.StringName := "") is
    begin
       Runtime.Call (Set_Section_With_Markers_Bind, "AnimationPlayer", "set_section_with_markers", 794792241,
-         Godot.Handle (Self), [Start_Marker.Value.Native'Address, End_Marker.Value.Native'Address],
+         Runtime.Not_Null (Godot.Handle (Self)), [Start_Marker.Value.Native'Address, End_Marker.Value.Native'Address],
          System.Null_Address);
    end Set_Section_With_Markers;
 
@@ -539,16 +565,17 @@ package body Godot.AnimationPlayer is
       Start_Time_Argument : aliased constant Long_Float := Start_Time;
       End_Time_Argument : aliased constant Long_Float := End_Time;
    begin
-      Runtime.Call (Set_Section_Bind, "AnimationPlayer", "set_section", 3749779719, Godot.Handle (Self),
-         [Start_Time_Argument'Address, End_Time_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Section_Bind, "AnimationPlayer", "set_section", 3749779719,
+         Runtime.Not_Null (Godot.Handle (Self)), [Start_Time_Argument'Address, End_Time_Argument'Address],
+         System.Null_Address);
    end Set_Section;
 
    Reset_Section_Bind : Runtime.Method_Cache;
 
    procedure Reset_Section (Self : Godot.AnimationPlayer.AnimationPlayer) is
    begin
-      Runtime.Call (Reset_Section_Bind, "AnimationPlayer", "reset_section", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Reset_Section_Bind, "AnimationPlayer", "reset_section", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Reset_Section;
 
    Get_Section_Start_Time_Bind : Runtime.Method_Cache;
@@ -557,7 +584,7 @@ package body Godot.AnimationPlayer is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Section_Start_Time_Bind, "AnimationPlayer", "get_section_start_time", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Section_Start_Time;
 
@@ -567,7 +594,7 @@ package body Godot.AnimationPlayer is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Section_End_Time_Bind, "AnimationPlayer", "get_section_end_time", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Section_End_Time;
 
@@ -576,8 +603,8 @@ package body Godot.AnimationPlayer is
    function Has_Section (Self : Godot.AnimationPlayer.AnimationPlayer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Section_Bind, "AnimationPlayer", "has_section", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Has_Section_Bind, "AnimationPlayer", "has_section", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Has_Section;
 
@@ -592,8 +619,8 @@ package body Godot.AnimationPlayer is
       Update_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Update);
       Update_Only_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Update_Only);
    begin
-      Runtime.Call (Seek_Bind, "AnimationPlayer", "seek", 1807872683, Godot.Handle (Self), [Seconds_Argument'Address,
-         Update_Argument'Address, Update_Only_Argument'Address], System.Null_Address);
+      Runtime.Call (Seek_Bind, "AnimationPlayer", "seek", 1807872683, Runtime.Not_Null (Godot.Handle (Self)),
+         [Seconds_Argument'Address, Update_Argument'Address, Update_Only_Argument'Address], System.Null_Address);
    end Seek;
 
    Set_Process_Callback_Bind : Runtime.Method_Cache;
@@ -605,7 +632,7 @@ package body Godot.AnimationPlayer is
         Godot.AnimationPlayer.AnimationProcessCallback'Enum_Rep (Mode);
    begin
       Runtime.Call (Set_Process_Callback_Bind, "AnimationPlayer", "set_process_callback", 1663839457,
-         Godot.Handle (Self), [Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Process_Callback;
 
    Get_Process_Callback_Bind : Runtime.Method_Cache;
@@ -615,7 +642,7 @@ package body Godot.AnimationPlayer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Process_Callback_Bind, "AnimationPlayer", "get_process_callback", 4207496604,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.AnimationPlayer.AnimationProcessCallback'Enum_Val (Result);
    end Get_Process_Callback;
 
@@ -628,7 +655,7 @@ package body Godot.AnimationPlayer is
         Godot.AnimationPlayer.AnimationMethodCallMode'Enum_Rep (Mode);
    begin
       Runtime.Call (Set_Method_Call_Mode_Bind, "AnimationPlayer", "set_method_call_mode", 3413514846,
-         Godot.Handle (Self), [Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Method_Call_Mode;
 
    Get_Method_Call_Mode_Bind : Runtime.Method_Cache;
@@ -638,7 +665,7 @@ package body Godot.AnimationPlayer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Method_Call_Mode_Bind, "AnimationPlayer", "get_method_call_mode", 3583380054,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.AnimationPlayer.AnimationMethodCallMode'Enum_Val (Result);
    end Get_Method_Call_Mode;
 
@@ -646,7 +673,7 @@ package body Godot.AnimationPlayer is
 
    procedure Set_Root (Self : Godot.AnimationPlayer.AnimationPlayer; Path : Godot.NodePath) is
    begin
-      Runtime.Call (Set_Root_Bind, "AnimationPlayer", "set_root", 1348162250, Godot.Handle (Self),
+      Runtime.Call (Set_Root_Bind, "AnimationPlayer", "set_root", 1348162250, Runtime.Not_Null (Godot.Handle (Self)),
          [Path.Value.Native'Address], System.Null_Address);
    end Set_Root;
 
@@ -655,7 +682,7 @@ package body Godot.AnimationPlayer is
    function Get_Root (Self : Godot.AnimationPlayer.AnimationPlayer) return Godot.NodePath is
       Result : aliased Godot.NodePath;
    begin
-      Runtime.Call (Get_Root_Bind, "AnimationPlayer", "get_root", 4075236667, Godot.Handle (Self),
+      Runtime.Call (Get_Root_Bind, "AnimationPlayer", "get_root", 4075236667, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Root;
@@ -673,6 +700,15 @@ package body Godot.AnimationPlayer is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -823,8 +859,167 @@ package body Godot.AnimationPlayer is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -833,7 +1028,8 @@ package body Godot.AnimationPlayer is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("AnimationPlayer", Godot.AnimationPlayer.AnimationPlayer'Tag, Make'Access);
+      Runtime.Register_Class ("AnimationPlayer", Godot.AnimationPlayer.AnimationPlayer'Tag, Make'Access,
+        Counted => False);
    end Register;
 
 begin

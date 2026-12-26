@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with System;
 with Ada.Unchecked_Deallocation;
@@ -24,7 +25,7 @@ package body Godot.Object is
 
    function Create return Object'Class is
    begin
-      return Object'Class (Runtime.Construct_Object ("Object", Object'Tag, Counted => False));
+      return Object'Class (Runtime.Construct_Object ("Object", Object'Tag));
    end Create;
 
    procedure Free (Self : Godot.Object.Object'Class) is
@@ -37,8 +38,8 @@ package body Godot.Object is
    function Get_Class (Self : Godot.Object.Object) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Class_Bind, "Object", "get_class", 201670096, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Class_Bind, "Object", "get_class", 201670096, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Class;
 
@@ -47,7 +48,7 @@ package body Godot.Object is
    function Is_Class (Self : Godot.Object.Object; Class : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Class_Bind, "Object", "is_class", 2619796661, Godot.Handle (Self),
+      Runtime.Call (Is_Class_Bind, "Object", "is_class", 2619796661, Runtime.Not_Null (Godot.Handle (Self)),
          [Class.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Is_Class;
@@ -59,8 +60,8 @@ package body Godot.Object is
       Property : Godot.StringName;
       Value    : Godot.Variant) is
    begin
-      Runtime.Call (Set_Bind, "Object", "set", 3776071444, Godot.Handle (Self), [Property.Value.Native'Address,
-         Value.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Bind, "Object", "set", 3776071444, Runtime.Not_Null (Godot.Handle (Self)),
+         [Property.Value.Native'Address, Value.Value.Native'Address], System.Null_Address);
    end Set;
 
    Get_Bind : Runtime.Method_Cache;
@@ -68,8 +69,8 @@ package body Godot.Object is
    function Get (Self : Godot.Object.Object; Property : Godot.StringName) return Godot.Variant is
       Result : aliased Godot.Variant;
    begin
-      Runtime.Call (Get_Bind, "Object", "get", 2760726917, Godot.Handle (Self), [Property.Value.Native'Address],
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Bind, "Object", "get", 2760726917, Runtime.Not_Null (Godot.Handle (Self)),
+         [Property.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get;
 
@@ -80,7 +81,7 @@ package body Godot.Object is
       Property_Path : Godot.NodePath;
       Value         : Godot.Variant) is
    begin
-      Runtime.Call (Set_Indexed_Bind, "Object", "set_indexed", 3500910842, Godot.Handle (Self),
+      Runtime.Call (Set_Indexed_Bind, "Object", "set_indexed", 3500910842, Runtime.Not_Null (Godot.Handle (Self)),
          [Property_Path.Value.Native'Address, Value.Value.Native'Address], System.Null_Address);
    end Set_Indexed;
 
@@ -89,7 +90,7 @@ package body Godot.Object is
    function Get_Indexed (Self : Godot.Object.Object; Property_Path : Godot.NodePath) return Godot.Variant is
       Result : aliased Godot.Variant;
    begin
-      Runtime.Call (Get_Indexed_Bind, "Object", "get_indexed", 4006125091, Godot.Handle (Self),
+      Runtime.Call (Get_Indexed_Bind, "Object", "get_indexed", 4006125091, Runtime.Not_Null (Godot.Handle (Self)),
          [Property_Path.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Indexed;
@@ -99,8 +100,8 @@ package body Godot.Object is
    function Get_Property_List (Self : Godot.Object.Object) return Godot.GArray is
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Property_List_Bind, "Object", "get_property_list", 3995934104, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Property_List_Bind, "Object", "get_property_list", 3995934104,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Property_List;
 
@@ -109,8 +110,8 @@ package body Godot.Object is
    function Get_Method_List (Self : Godot.Object.Object) return Godot.GArray is
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Method_List_Bind, "Object", "get_method_list", 3995934104, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Method_List_Bind, "Object", "get_method_list", 3995934104,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Method_List;
 
@@ -119,8 +120,8 @@ package body Godot.Object is
    function Property_Can_Revert (Self : Godot.Object.Object; Property : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Property_Can_Revert_Bind, "Object", "property_can_revert", 2619796661, Godot.Handle (Self),
-         [Property.Value.Native'Address], Result'Address);
+      Runtime.Call (Property_Can_Revert_Bind, "Object", "property_can_revert", 2619796661,
+         Runtime.Not_Null (Godot.Handle (Self)), [Property.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Property_Can_Revert;
 
@@ -129,8 +130,8 @@ package body Godot.Object is
    function Property_Get_Revert (Self : Godot.Object.Object; Property : Godot.StringName) return Godot.Variant is
       Result : aliased Godot.Variant;
    begin
-      Runtime.Call (Property_Get_Revert_Bind, "Object", "property_get_revert", 2760726917, Godot.Handle (Self),
-         [Property.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Property_Get_Revert_Bind, "Object", "property_get_revert", 2760726917,
+         Runtime.Not_Null (Godot.Handle (Self)), [Property.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Property_Get_Revert;
 
@@ -143,7 +144,7 @@ package body Godot.Object is
       What_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (What);
       Reversed_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Reversed);
    begin
-      Runtime.Call (Notification_Bind, "Object", "notification", 4023243586, Godot.Handle (Self),
+      Runtime.Call (Notification_Bind, "Object", "notification", 4023243586, Runtime.Not_Null (Godot.Handle (Self)),
          [What_Argument'Address, Reversed_Argument'Address], System.Null_Address);
    end Notification;
 
@@ -152,8 +153,8 @@ package body Godot.Object is
    function To_String (Self : Godot.Object.Object) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (To_String_Bind, "Object", "to_string", 2841200299, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (To_String_Bind, "Object", "to_string", 2841200299, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end To_String;
 
@@ -162,8 +163,8 @@ package body Godot.Object is
    function Get_Instance_Id (Self : Godot.Object.Object) return Interfaces.Unsigned_64 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Instance_Id_Bind, "Object", "get_instance_id", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Instance_Id_Bind, "Object", "get_instance_id", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Get_Instance_Id;
 
@@ -171,7 +172,7 @@ package body Godot.Object is
 
    procedure Set_Script (Self : Godot.Object.Object; Script : Godot.Variant) is
    begin
-      Runtime.Call (Set_Script_Bind, "Object", "set_script", 1114965689, Godot.Handle (Self),
+      Runtime.Call (Set_Script_Bind, "Object", "set_script", 1114965689, Runtime.Not_Null (Godot.Handle (Self)),
          [Script.Value.Native'Address], System.Null_Address);
    end Set_Script;
 
@@ -180,8 +181,8 @@ package body Godot.Object is
    function Get_Script (Self : Godot.Object.Object) return Godot.Variant is
       Result : aliased Godot.Variant;
    begin
-      Runtime.Call (Get_Script_Bind, "Object", "get_script", 1214101251, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Script_Bind, "Object", "get_script", 1214101251, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Script;
 
@@ -192,15 +193,15 @@ package body Godot.Object is
       Name  : Godot.StringName;
       Value : Godot.Variant) is
    begin
-      Runtime.Call (Set_Meta_Bind, "Object", "set_meta", 3776071444, Godot.Handle (Self), [Name.Value.Native'Address,
-         Value.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Meta_Bind, "Object", "set_meta", 3776071444, Runtime.Not_Null (Godot.Handle (Self)),
+         [Name.Value.Native'Address, Value.Value.Native'Address], System.Null_Address);
    end Set_Meta;
 
    Remove_Meta_Bind : Runtime.Method_Cache;
 
    procedure Remove_Meta (Self : Godot.Object.Object; Name : Godot.StringName) is
    begin
-      Runtime.Call (Remove_Meta_Bind, "Object", "remove_meta", 3304788590, Godot.Handle (Self),
+      Runtime.Call (Remove_Meta_Bind, "Object", "remove_meta", 3304788590, Runtime.Not_Null (Godot.Handle (Self)),
          [Name.Value.Native'Address], System.Null_Address);
    end Remove_Meta;
 
@@ -212,8 +213,8 @@ package body Godot.Object is
       Default : Godot.Variant := Godot.NIL) return Godot.Variant is
       Result : aliased Godot.Variant;
    begin
-      Runtime.Call (Get_Meta_Bind, "Object", "get_meta", 3990617847, Godot.Handle (Self), [Name.Value.Native'Address,
-         Default.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Meta_Bind, "Object", "get_meta", 3990617847, Runtime.Not_Null (Godot.Handle (Self)),
+         [Name.Value.Native'Address, Default.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Meta;
 
@@ -222,8 +223,8 @@ package body Godot.Object is
    function Has_Meta (Self : Godot.Object.Object; Name : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Meta_Bind, "Object", "has_meta", 2619796661, Godot.Handle (Self), [Name.Value.Native'Address],
-         Result'Address);
+      Runtime.Call (Has_Meta_Bind, "Object", "has_meta", 2619796661, Runtime.Not_Null (Godot.Handle (Self)),
+         [Name.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Meta;
 
@@ -232,7 +233,7 @@ package body Godot.Object is
    function Get_Meta_List (Self : Godot.Object.Object) return Godot.GArray is
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Meta_List_Bind, "Object", "get_meta_list", 3995934104, Godot.Handle (Self),
+      Runtime.Call (Get_Meta_List_Bind, "Object", "get_meta_list", 3995934104, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Meta_List;
@@ -244,8 +245,9 @@ package body Godot.Object is
       Signal    : Godot.GString;
       Arguments : Godot.GArray := Godot.Empty) is
    begin
-      Runtime.Call (Add_User_Signal_Bind, "Object", "add_user_signal", 85656714, Godot.Handle (Self),
-         [Signal.Value.Native'Address, Arguments.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Add_User_Signal_Bind, "Object", "add_user_signal", 85656714,
+         Runtime.Not_Null (Godot.Handle (Self)), [Signal.Value.Native'Address, Arguments.Value.Native'Address],
+         System.Null_Address);
    end Add_User_Signal;
 
    Has_User_Signal_Bind : Runtime.Method_Cache;
@@ -253,8 +255,8 @@ package body Godot.Object is
    function Has_User_Signal (Self : Godot.Object.Object; Signal : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_User_Signal_Bind, "Object", "has_user_signal", 2619796661, Godot.Handle (Self),
-         [Signal.Value.Native'Address], Result'Address);
+      Runtime.Call (Has_User_Signal_Bind, "Object", "has_user_signal", 2619796661,
+         Runtime.Not_Null (Godot.Handle (Self)), [Signal.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_User_Signal;
 
@@ -262,8 +264,8 @@ package body Godot.Object is
 
    procedure Remove_User_Signal (Self : Godot.Object.Object; Signal : Godot.StringName) is
    begin
-      Runtime.Call (Remove_User_Signal_Bind, "Object", "remove_user_signal", 3304788590, Godot.Handle (Self),
-         [Signal.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Remove_User_Signal_Bind, "Object", "remove_user_signal", 3304788590,
+         Runtime.Not_Null (Godot.Handle (Self)), [Signal.Value.Native'Address], System.Null_Address);
    end Remove_User_Signal;
 
    Emit_Signal_Bind : Runtime.Method_Cache;
@@ -275,9 +277,21 @@ package body Godot.Object is
       Variants : constant Godot.Variant_Array := Godot.Variant_Array'[Godot.To_Variant (Signal)] & Arguments;
       Result : aliased Godot.Variant;
    begin
-      Runtime.Call_Vararg (Emit_Signal_Bind, "Object", "emit_signal", 4047867050, Godot.Handle (Self),
-         Godot.Addresses (Variants), Result.Value.Native'Address);
+      Runtime.Call_Vararg (Emit_Signal_Bind, "Object", "emit_signal", 4047867050,
+         Runtime.Not_Null (Godot.Handle (Self)), Godot.Addresses (Variants), Result.Value.Native'Address);
       return Godot.Global_Scope.Error'Enum_Val (Godot.To_Integer (Result));
+   end Emit_Signal;
+
+   procedure Emit_Signal
+     (Self      : Godot.Object.Object;
+      Signal    : Godot.StringName;
+      Arguments : Godot.Variant_Array := Godot.NO_VARIANTS) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Emit_Signal (Self => Self, Signal => Signal,
+        Arguments => Arguments);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "Object.emit_signal: " & Status_Of_Call'Image;
+      end if;
    end Emit_Signal;
 
    Call_Bind : Runtime.Method_Cache;
@@ -289,8 +303,8 @@ package body Godot.Object is
       Variants : constant Godot.Variant_Array := Godot.Variant_Array'[Godot.To_Variant (Method)] & Arguments;
       Result : aliased Godot.Variant;
    begin
-      Runtime.Call_Vararg (Call_Bind, "Object", "call", 3400424181, Godot.Handle (Self), Godot.Addresses (Variants),
-         Result.Value.Native'Address);
+      Runtime.Call_Vararg (Call_Bind, "Object", "call", 3400424181, Runtime.Not_Null (Godot.Handle (Self)),
+         Godot.Addresses (Variants), Result.Value.Native'Address);
       return Result;
    end Call;
 
@@ -303,8 +317,8 @@ package body Godot.Object is
       Variants : constant Godot.Variant_Array := Godot.Variant_Array'[Godot.To_Variant (Method)] & Arguments;
       Result : aliased Godot.Variant;
    begin
-      Runtime.Call_Vararg (Call_Deferred_Bind, "Object", "call_deferred", 3400424181, Godot.Handle (Self),
-         Godot.Addresses (Variants), Result.Value.Native'Address);
+      Runtime.Call_Vararg (Call_Deferred_Bind, "Object", "call_deferred", 3400424181,
+         Runtime.Not_Null (Godot.Handle (Self)), Godot.Addresses (Variants), Result.Value.Native'Address);
       return Result;
    end Call_Deferred;
 
@@ -315,7 +329,7 @@ package body Godot.Object is
       Property : Godot.StringName;
       Value    : Godot.Variant) is
    begin
-      Runtime.Call (Set_Deferred_Bind, "Object", "set_deferred", 3776071444, Godot.Handle (Self),
+      Runtime.Call (Set_Deferred_Bind, "Object", "set_deferred", 3776071444, Runtime.Not_Null (Godot.Handle (Self)),
          [Property.Value.Native'Address, Value.Value.Native'Address], System.Null_Address);
    end Set_Deferred;
 
@@ -327,8 +341,8 @@ package body Godot.Object is
       Arg_Array : Godot.GArray) return Godot.Variant is
       Result : aliased Godot.Variant;
    begin
-      Runtime.Call (Callv_Bind, "Object", "callv", 1260104456, Godot.Handle (Self), [Method.Value.Native'Address,
-         Arg_Array.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Callv_Bind, "Object", "callv", 1260104456, Runtime.Not_Null (Godot.Handle (Self)),
+         [Method.Value.Native'Address, Arg_Array.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Callv;
 
@@ -337,7 +351,7 @@ package body Godot.Object is
    function Has_Method (Self : Godot.Object.Object; Method : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Method_Bind, "Object", "has_method", 2619796661, Godot.Handle (Self),
+      Runtime.Call (Has_Method_Bind, "Object", "has_method", 2619796661, Runtime.Not_Null (Godot.Handle (Self)),
          [Method.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Method;
@@ -348,7 +362,7 @@ package body Godot.Object is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Method_Argument_Count_Bind, "Object", "get_method_argument_count", 2458036349,
-         Godot.Handle (Self), [Method.Value.Native'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Method.Value.Native'Address], Result'Address);
       return Integer (Result);
    end Get_Method_Argument_Count;
 
@@ -357,7 +371,7 @@ package body Godot.Object is
    function Has_Signal (Self : Godot.Object.Object; Signal : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Signal_Bind, "Object", "has_signal", 2619796661, Godot.Handle (Self),
+      Runtime.Call (Has_Signal_Bind, "Object", "has_signal", 2619796661, Runtime.Not_Null (Godot.Handle (Self)),
          [Signal.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Signal;
@@ -367,8 +381,8 @@ package body Godot.Object is
    function Get_Signal_List (Self : Godot.Object.Object) return Godot.GArray is
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Signal_List_Bind, "Object", "get_signal_list", 3995934104, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Signal_List_Bind, "Object", "get_signal_list", 3995934104,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Signal_List;
 
@@ -378,7 +392,7 @@ package body Godot.Object is
       Result : aliased Godot.GArray;
    begin
       Runtime.Call (Get_Signal_Connection_List_Bind, "Object", "get_signal_connection_list", 3147814860,
-         Godot.Handle (Self), [Signal.Value.Native'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Signal.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Signal_Connection_List;
 
@@ -388,7 +402,7 @@ package body Godot.Object is
       Result : aliased Godot.GArray;
    begin
       Runtime.Call (Get_Incoming_Connections_Bind, "Object", "get_incoming_connections", 3995934104,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Incoming_Connections;
 
@@ -402,9 +416,22 @@ package body Godot.Object is
       Flags_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Flags);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Connect_Bind, "Object", "connect", 1518946055, Godot.Handle (Self), [Signal.Value.Native'Address,
-         Callable_Value.Value.Native'Address, Flags_Argument'Address], Result'Address);
+      Runtime.Call (Connect_Bind, "Object", "connect", 1518946055, Runtime.Not_Null (Godot.Handle (Self)),
+         [Signal.Value.Native'Address, Callable_Value.Value.Native'Address, Flags_Argument'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Connect;
+
+   procedure Connect
+     (Self           : Godot.Object.Object;
+      Signal         : Godot.StringName;
+      Callable_Value : Godot.Callable;
+      Flags          : Interfaces.Unsigned_32 := 0) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Connect (Self => Self, Signal => Signal,
+        Callable_Value => Callable_Value, Flags => Flags);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "Object.connect: " & Status_Of_Call'Image;
+      end if;
    end Connect;
 
    Disconnect_Bind : Runtime.Method_Cache;
@@ -414,7 +441,7 @@ package body Godot.Object is
       Signal         : Godot.StringName;
       Callable_Value : Godot.Callable) is
    begin
-      Runtime.Call (Disconnect_Bind, "Object", "disconnect", 1874754934, Godot.Handle (Self),
+      Runtime.Call (Disconnect_Bind, "Object", "disconnect", 1874754934, Runtime.Not_Null (Godot.Handle (Self)),
          [Signal.Value.Native'Address, Callable_Value.Value.Native'Address], System.Null_Address);
    end Disconnect;
 
@@ -426,7 +453,7 @@ package body Godot.Object is
       Callable_Value : Godot.Callable) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Connected_Bind, "Object", "is_connected", 768136979, Godot.Handle (Self),
+      Runtime.Call (Is_Connected_Bind, "Object", "is_connected", 768136979, Runtime.Not_Null (Godot.Handle (Self)),
          [Signal.Value.Native'Address, Callable_Value.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Is_Connected;
@@ -436,8 +463,8 @@ package body Godot.Object is
    function Has_Connections (Self : Godot.Object.Object; Signal : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Connections_Bind, "Object", "has_connections", 2619796661, Godot.Handle (Self),
-         [Signal.Value.Native'Address], Result'Address);
+      Runtime.Call (Has_Connections_Bind, "Object", "has_connections", 2619796661,
+         Runtime.Not_Null (Godot.Handle (Self)), [Signal.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Connections;
 
@@ -446,8 +473,8 @@ package body Godot.Object is
    procedure Set_Block_Signals (Self : Godot.Object.Object; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Block_Signals_Bind, "Object", "set_block_signals", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Block_Signals_Bind, "Object", "set_block_signals", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Block_Signals;
 
    Is_Blocking_Signals_Bind : Runtime.Method_Cache;
@@ -455,8 +482,8 @@ package body Godot.Object is
    function Is_Blocking_Signals (Self : Godot.Object.Object) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Blocking_Signals_Bind, "Object", "is_blocking_signals", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Blocking_Signals_Bind, "Object", "is_blocking_signals", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Blocking_Signals;
 
@@ -465,7 +492,7 @@ package body Godot.Object is
    procedure Notify_Property_List_Changed (Self : Godot.Object.Object) is
    begin
       Runtime.Call (Notify_Property_List_Changed_Bind, "Object", "notify_property_list_changed", 3218959716,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Notify_Property_List_Changed;
 
    Set_Message_Translation_Bind : Runtime.Method_Cache;
@@ -474,7 +501,7 @@ package body Godot.Object is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Message_Translation_Bind, "Object", "set_message_translation", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Message_Translation;
 
    Can_Translate_Messages_Bind : Runtime.Method_Cache;
@@ -482,8 +509,8 @@ package body Godot.Object is
    function Can_Translate_Messages (Self : Godot.Object.Object) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Can_Translate_Messages_Bind, "Object", "can_translate_messages", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Can_Translate_Messages_Bind, "Object", "can_translate_messages", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Can_Translate_Messages;
 
@@ -492,11 +519,11 @@ package body Godot.Object is
    function Tr
      (Self    : Godot.Object.Object;
       Message : Godot.StringName;
-      Context : Godot.StringName := +"") return Godot.GString is
+      Context : Godot.StringName := "") return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Tr_Bind, "Object", "tr", 1195764410, Godot.Handle (Self), [Message.Value.Native'Address,
-         Context.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Tr_Bind, "Object", "tr", 1195764410, Runtime.Not_Null (Godot.Handle (Self)),
+         [Message.Value.Native'Address, Context.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Tr;
 
@@ -507,13 +534,13 @@ package body Godot.Object is
       Message        : Godot.StringName;
       Plural_Message : Godot.StringName;
       N              : Integer;
-      Context        : Godot.StringName := +"") return Godot.GString is
+      Context        : Godot.StringName := "") return Godot.GString is
       N_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (N);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Tr_N_Bind, "Object", "tr_n", 162698058, Godot.Handle (Self), [Message.Value.Native'Address,
-         Plural_Message.Value.Native'Address, N_Argument'Address, Context.Value.Native'Address],
-         Result.Value.Native'Address);
+      Runtime.Call (Tr_N_Bind, "Object", "tr_n", 162698058, Runtime.Not_Null (Godot.Handle (Self)),
+         [Message.Value.Native'Address, Plural_Message.Value.Native'Address, N_Argument'Address,
+         Context.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Tr_N;
 
@@ -522,8 +549,8 @@ package body Godot.Object is
    function Get_Translation_Domain (Self : Godot.Object.Object) return Godot.StringName is
       Result : aliased Godot.StringName;
    begin
-      Runtime.Call (Get_Translation_Domain_Bind, "Object", "get_translation_domain", 2002593661, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Translation_Domain_Bind, "Object", "get_translation_domain", 2002593661,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Translation_Domain;
 
@@ -531,8 +558,8 @@ package body Godot.Object is
 
    procedure Set_Translation_Domain (Self : Godot.Object.Object; Domain : Godot.StringName) is
    begin
-      Runtime.Call (Set_Translation_Domain_Bind, "Object", "set_translation_domain", 3304788590, Godot.Handle (Self),
-         [Domain.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Translation_Domain_Bind, "Object", "set_translation_domain", 3304788590,
+         Runtime.Not_Null (Godot.Handle (Self)), [Domain.Value.Native'Address], System.Null_Address);
    end Set_Translation_Domain;
 
    Is_Queued_For_Deletion_Bind : Runtime.Method_Cache;
@@ -540,8 +567,8 @@ package body Godot.Object is
    function Is_Queued_For_Deletion (Self : Godot.Object.Object) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Queued_For_Deletion_Bind, "Object", "is_queued_for_deletion", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Queued_For_Deletion_Bind, "Object", "is_queued_for_deletion", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Queued_For_Deletion;
 
@@ -549,8 +576,8 @@ package body Godot.Object is
 
    procedure Cancel_Free (Self : Godot.Object.Object) is
    begin
-      Runtime.Call (Cancel_Free_Bind, "Object", "cancel_free", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Cancel_Free_Bind, "Object", "cancel_free", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Cancel_Free;
 
    package body Extension is
@@ -567,6 +594,15 @@ package body Godot.Object is
          return Conversions.To_Address (Instance);
       end New_Instance;
 
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
+
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
       begin
@@ -579,8 +615,167 @@ package body Godot.Object is
       begin
          Class := Registry.New_Class (Name, "Object", New_Instance'Unrestricted_Access,
            Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -589,7 +784,7 @@ package body Godot.Object is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("Object", Godot.Object.Object'Tag, Make'Access);
+      Runtime.Register_Class ("Object", Godot.Object.Object'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

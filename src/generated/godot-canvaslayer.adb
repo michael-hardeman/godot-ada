@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Virtuals;
@@ -28,7 +29,7 @@ package body Godot.CanvasLayer is
 
    function Create return CanvasLayer'Class is
    begin
-      return CanvasLayer'Class (Runtime.Construct_Object ("CanvasLayer", CanvasLayer'Tag, Counted => False));
+      return CanvasLayer'Class (Runtime.Construct_Object ("CanvasLayer", CanvasLayer'Tag));
    end Create;
 
    Set_Layer_Bind : Runtime.Method_Cache;
@@ -36,7 +37,7 @@ package body Godot.CanvasLayer is
    procedure Set_Layer (Self : Godot.CanvasLayer.CanvasLayer; Layer : Integer) is
       Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer);
    begin
-      Runtime.Call (Set_Layer_Bind, "CanvasLayer", "set_layer", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Set_Layer_Bind, "CanvasLayer", "set_layer", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Layer_Argument'Address], System.Null_Address);
    end Set_Layer;
 
@@ -45,8 +46,8 @@ package body Godot.CanvasLayer is
    function Get_Layer (Self : Godot.CanvasLayer.CanvasLayer) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Layer_Bind, "CanvasLayer", "get_layer", 3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Layer_Bind, "CanvasLayer", "get_layer", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Layer;
 
@@ -55,8 +56,8 @@ package body Godot.CanvasLayer is
    procedure Set_Visible (Self : Godot.CanvasLayer.CanvasLayer; Visible : Boolean) is
       Visible_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Visible);
    begin
-      Runtime.Call (Set_Visible_Bind, "CanvasLayer", "set_visible", 2586408642, Godot.Handle (Self),
-         [Visible_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Visible_Bind, "CanvasLayer", "set_visible", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Visible_Argument'Address], System.Null_Address);
    end Set_Visible;
 
    Is_Visible_Bind : Runtime.Method_Cache;
@@ -64,8 +65,8 @@ package body Godot.CanvasLayer is
    function Is_Visible (Self : Godot.CanvasLayer.CanvasLayer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Visible_Bind, "CanvasLayer", "is_visible", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Is_Visible_Bind, "CanvasLayer", "is_visible", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Visible;
 
@@ -73,16 +74,16 @@ package body Godot.CanvasLayer is
 
    procedure Show (Self : Godot.CanvasLayer.CanvasLayer) is
    begin
-      Runtime.Call (Show_Bind, "CanvasLayer", "show", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Show_Bind, "CanvasLayer", "show", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Show;
 
    Hide_Bind : Runtime.Method_Cache;
 
    procedure Hide (Self : Godot.CanvasLayer.CanvasLayer) is
    begin
-      Runtime.Call (Hide_Bind, "CanvasLayer", "hide", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Hide_Bind, "CanvasLayer", "hide", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Hide;
 
    Set_Transform_Bind : Runtime.Method_Cache;
@@ -90,8 +91,8 @@ package body Godot.CanvasLayer is
    procedure Set_Transform (Self : Godot.CanvasLayer.CanvasLayer; Transform : Godot.Transform2D) is
       Transform_Argument : aliased constant Godot.Transform2D := Transform;
    begin
-      Runtime.Call (Set_Transform_Bind, "CanvasLayer", "set_transform", 2761652528, Godot.Handle (Self),
-         [Transform_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Transform_Bind, "CanvasLayer", "set_transform", 2761652528,
+         Runtime.Not_Null (Godot.Handle (Self)), [Transform_Argument'Address], System.Null_Address);
    end Set_Transform;
 
    Get_Transform_Bind : Runtime.Method_Cache;
@@ -99,8 +100,8 @@ package body Godot.CanvasLayer is
    function Get_Transform (Self : Godot.CanvasLayer.CanvasLayer) return Godot.Transform2D is
       Result : aliased Godot.Transform2D;
    begin
-      Runtime.Call (Get_Transform_Bind, "CanvasLayer", "get_transform", 3814499831, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Transform_Bind, "CanvasLayer", "get_transform", 3814499831,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Transform;
 
@@ -109,8 +110,8 @@ package body Godot.CanvasLayer is
    function Get_Final_Transform (Self : Godot.CanvasLayer.CanvasLayer) return Godot.Transform2D is
       Result : aliased Godot.Transform2D;
    begin
-      Runtime.Call (Get_Final_Transform_Bind, "CanvasLayer", "get_final_transform", 3814499831, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Final_Transform_Bind, "CanvasLayer", "get_final_transform", 3814499831,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Final_Transform;
 
@@ -119,7 +120,7 @@ package body Godot.CanvasLayer is
    procedure Set_Offset (Self : Godot.CanvasLayer.CanvasLayer; Offset : Godot.Vector2) is
       Offset_Argument : aliased constant Godot.Vector2 := Offset;
    begin
-      Runtime.Call (Set_Offset_Bind, "CanvasLayer", "set_offset", 743155724, Godot.Handle (Self),
+      Runtime.Call (Set_Offset_Bind, "CanvasLayer", "set_offset", 743155724, Runtime.Not_Null (Godot.Handle (Self)),
          [Offset_Argument'Address], System.Null_Address);
    end Set_Offset;
 
@@ -128,7 +129,7 @@ package body Godot.CanvasLayer is
    function Get_Offset (Self : Godot.CanvasLayer.CanvasLayer) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Offset_Bind, "CanvasLayer", "get_offset", 3341600327, Godot.Handle (Self),
+      Runtime.Call (Get_Offset_Bind, "CanvasLayer", "get_offset", 3341600327, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Offset;
@@ -138,8 +139,8 @@ package body Godot.CanvasLayer is
    procedure Set_Rotation (Self : Godot.CanvasLayer.CanvasLayer; Radians : Float) is
       Radians_Argument : aliased constant Long_Float := Long_Float (Radians);
    begin
-      Runtime.Call (Set_Rotation_Bind, "CanvasLayer", "set_rotation", 373806689, Godot.Handle (Self),
-         [Radians_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Rotation_Bind, "CanvasLayer", "set_rotation", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Radians_Argument'Address], System.Null_Address);
    end Set_Rotation;
 
    Get_Rotation_Bind : Runtime.Method_Cache;
@@ -147,8 +148,8 @@ package body Godot.CanvasLayer is
    function Get_Rotation (Self : Godot.CanvasLayer.CanvasLayer) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Rotation_Bind, "CanvasLayer", "get_rotation", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Rotation_Bind, "CanvasLayer", "get_rotation", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Rotation;
 
@@ -157,7 +158,7 @@ package body Godot.CanvasLayer is
    procedure Set_Scale (Self : Godot.CanvasLayer.CanvasLayer; Scale : Godot.Vector2) is
       Scale_Argument : aliased constant Godot.Vector2 := Scale;
    begin
-      Runtime.Call (Set_Scale_Bind, "CanvasLayer", "set_scale", 743155724, Godot.Handle (Self),
+      Runtime.Call (Set_Scale_Bind, "CanvasLayer", "set_scale", 743155724, Runtime.Not_Null (Godot.Handle (Self)),
          [Scale_Argument'Address], System.Null_Address);
    end Set_Scale;
 
@@ -166,8 +167,8 @@ package body Godot.CanvasLayer is
    function Get_Scale (Self : Godot.CanvasLayer.CanvasLayer) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Scale_Bind, "CanvasLayer", "get_scale", 3341600327, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Scale_Bind, "CanvasLayer", "get_scale", 3341600327, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Scale;
 
@@ -176,8 +177,8 @@ package body Godot.CanvasLayer is
    procedure Set_Follow_Viewport (Self : Godot.CanvasLayer.CanvasLayer; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Follow_Viewport_Bind, "CanvasLayer", "set_follow_viewport", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Follow_Viewport_Bind, "CanvasLayer", "set_follow_viewport", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Follow_Viewport;
 
    Is_Following_Viewport_Bind : Runtime.Method_Cache;
@@ -185,8 +186,8 @@ package body Godot.CanvasLayer is
    function Is_Following_Viewport (Self : Godot.CanvasLayer.CanvasLayer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Following_Viewport_Bind, "CanvasLayer", "is_following_viewport", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Following_Viewport_Bind, "CanvasLayer", "is_following_viewport", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Following_Viewport;
 
@@ -196,7 +197,7 @@ package body Godot.CanvasLayer is
       Scale_Argument : aliased constant Long_Float := Long_Float (Scale);
    begin
       Runtime.Call (Set_Follow_Viewport_Scale_Bind, "CanvasLayer", "set_follow_viewport_scale", 373806689,
-         Godot.Handle (Self), [Scale_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Scale_Argument'Address], System.Null_Address);
    end Set_Follow_Viewport_Scale;
 
    Get_Follow_Viewport_Scale_Bind : Runtime.Method_Cache;
@@ -205,7 +206,7 @@ package body Godot.CanvasLayer is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Follow_Viewport_Scale_Bind, "CanvasLayer", "get_follow_viewport_scale", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Follow_Viewport_Scale;
 
@@ -214,8 +215,8 @@ package body Godot.CanvasLayer is
    procedure Set_Custom_Viewport (Self : Godot.CanvasLayer.CanvasLayer; Viewport : Godot.Node.Node'Class) is
       Viewport_Argument : aliased constant System.Address := Godot.Handle (Viewport);
    begin
-      Runtime.Call (Set_Custom_Viewport_Bind, "CanvasLayer", "set_custom_viewport", 1078189570, Godot.Handle (Self),
-         [Viewport_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Custom_Viewport_Bind, "CanvasLayer", "set_custom_viewport", 1078189570,
+         Runtime.Not_Null (Godot.Handle (Self)), [Viewport_Argument'Address], System.Null_Address);
    end Set_Custom_Viewport;
 
    Get_Custom_Viewport_Bind : Runtime.Method_Cache;
@@ -223,9 +224,9 @@ package body Godot.CanvasLayer is
    function Get_Custom_Viewport (Self : Godot.CanvasLayer.CanvasLayer) return Godot.Node.Node'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Custom_Viewport_Bind, "CanvasLayer", "get_custom_viewport", 3160264692, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Node.Node'Class (Runtime.Wrap (Result, Godot.Node.Node'Tag, Counted => False, Owned => True));
+      Runtime.Call (Get_Custom_Viewport_Bind, "CanvasLayer", "get_custom_viewport", 3160264692,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Node.Node'Class (Runtime.Wrap (Result, Godot.Node.Node'Tag, Owned => False));
    end Get_Custom_Viewport;
 
    Get_Canvas_Bind : Runtime.Method_Cache;
@@ -233,7 +234,7 @@ package body Godot.CanvasLayer is
    function Get_Canvas (Self : Godot.CanvasLayer.CanvasLayer) return Godot.RID is
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Get_Canvas_Bind, "CanvasLayer", "get_canvas", 2944877500, Godot.Handle (Self),
+      Runtime.Call (Get_Canvas_Bind, "CanvasLayer", "get_canvas", 2944877500, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Canvas;
@@ -251,6 +252,15 @@ package body Godot.CanvasLayer is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -386,8 +396,167 @@ package body Godot.CanvasLayer is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -396,7 +565,7 @@ package body Godot.CanvasLayer is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("CanvasLayer", Godot.CanvasLayer.CanvasLayer'Tag, Make'Access);
+      Runtime.Register_Class ("CanvasLayer", Godot.CanvasLayer.CanvasLayer'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

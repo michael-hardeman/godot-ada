@@ -2,6 +2,7 @@
 --  Regenerate with: make generate
 
 with Godot.AudioStream;
+with Godot.Callables;
 with Godot.Font;
 with Godot.Runtime;
 with Godot.StyleBox;
@@ -31,7 +32,7 @@ package body Godot.Theme is
 
    function Create return Theme'Class is
    begin
-      return Theme'Class (Runtime.Construct_Object ("Theme", Theme'Tag, Counted => True));
+      return Theme'Class (Runtime.Construct_Object ("Theme", Theme'Tag));
    end Create;
 
    Set_Icon_Bind : Runtime.Method_Cache;
@@ -43,8 +44,8 @@ package body Godot.Theme is
       Texture    : Godot.Texture2D.Texture2D'Class) is
       Texture_Argument : aliased constant System.Address := Godot.Handle (Texture);
    begin
-      Runtime.Call (Set_Icon_Bind, "Theme", "set_icon", 2188371082, Godot.Handle (Self), [Name.Value.Native'Address,
-         Theme_Type.Value.Native'Address, Texture_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Icon_Bind, "Theme", "set_icon", 2188371082, Runtime.Not_Null (Godot.Handle (Self)),
+         [Name.Value.Native'Address, Theme_Type.Value.Native'Address, Texture_Argument'Address], System.Null_Address);
    end Set_Icon;
 
    Get_Icon_Bind : Runtime.Method_Cache;
@@ -55,10 +56,9 @@ package body Godot.Theme is
       Theme_Type : Godot.StringName) return Godot.Texture2D.Texture2D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Icon_Bind, "Theme", "get_icon", 934555193, Godot.Handle (Self), [Name.Value.Native'Address,
-         Theme_Type.Value.Native'Address], Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Icon_Bind, "Theme", "get_icon", 934555193, Runtime.Not_Null (Godot.Handle (Self)),
+         [Name.Value.Native'Address, Theme_Type.Value.Native'Address], Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Icon;
 
    Has_Icon_Bind : Runtime.Method_Cache;
@@ -69,8 +69,8 @@ package body Godot.Theme is
       Theme_Type : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Icon_Bind, "Theme", "has_icon", 471820014, Godot.Handle (Self), [Name.Value.Native'Address,
-         Theme_Type.Value.Native'Address], Result'Address);
+      Runtime.Call (Has_Icon_Bind, "Theme", "has_icon", 471820014, Runtime.Not_Null (Godot.Handle (Self)),
+         [Name.Value.Native'Address, Theme_Type.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Icon;
 
@@ -82,7 +82,7 @@ package body Godot.Theme is
       Name       : Godot.StringName;
       Theme_Type : Godot.StringName) is
    begin
-      Runtime.Call (Rename_Icon_Bind, "Theme", "rename_icon", 642128662, Godot.Handle (Self),
+      Runtime.Call (Rename_Icon_Bind, "Theme", "rename_icon", 642128662, Runtime.Not_Null (Godot.Handle (Self)),
          [Old_Name.Value.Native'Address, Name.Value.Native'Address, Theme_Type.Value.Native'Address],
          System.Null_Address);
    end Rename_Icon;
@@ -94,7 +94,7 @@ package body Godot.Theme is
       Name       : Godot.StringName;
       Theme_Type : Godot.StringName) is
    begin
-      Runtime.Call (Clear_Icon_Bind, "Theme", "clear_icon", 3740211285, Godot.Handle (Self),
+      Runtime.Call (Clear_Icon_Bind, "Theme", "clear_icon", 3740211285, Runtime.Not_Null (Godot.Handle (Self)),
          [Name.Value.Native'Address, Theme_Type.Value.Native'Address], System.Null_Address);
    end Clear_Icon;
 
@@ -103,7 +103,7 @@ package body Godot.Theme is
    function Get_Icon_List (Self : Godot.Theme.Theme; Theme_Type : Godot.GString) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Icon_List_Bind, "Theme", "get_icon_list", 4291131558, Godot.Handle (Self),
+      Runtime.Call (Get_Icon_List_Bind, "Theme", "get_icon_list", 4291131558, Runtime.Not_Null (Godot.Handle (Self)),
          [Theme_Type.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Icon_List;
@@ -113,8 +113,8 @@ package body Godot.Theme is
    function Get_Icon_Type_List (Self : Godot.Theme.Theme) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Icon_Type_List_Bind, "Theme", "get_icon_type_list", 1139954409, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Icon_Type_List_Bind, "Theme", "get_icon_type_list", 1139954409,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Icon_Type_List;
 
@@ -127,7 +127,7 @@ package body Godot.Theme is
       Texture    : Godot.StyleBox.StyleBox'Class) is
       Texture_Argument : aliased constant System.Address := Godot.Handle (Texture);
    begin
-      Runtime.Call (Set_Stylebox_Bind, "Theme", "set_stylebox", 2075907568, Godot.Handle (Self),
+      Runtime.Call (Set_Stylebox_Bind, "Theme", "set_stylebox", 2075907568, Runtime.Not_Null (Godot.Handle (Self)),
          [Name.Value.Native'Address, Theme_Type.Value.Native'Address, Texture_Argument'Address], System.Null_Address);
    end Set_Stylebox;
 
@@ -139,10 +139,9 @@ package body Godot.Theme is
       Theme_Type : Godot.StringName) return Godot.StyleBox.StyleBox'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Stylebox_Bind, "Theme", "get_stylebox", 3405608165, Godot.Handle (Self),
+      Runtime.Call (Get_Stylebox_Bind, "Theme", "get_stylebox", 3405608165, Runtime.Not_Null (Godot.Handle (Self)),
          [Name.Value.Native'Address, Theme_Type.Value.Native'Address], Result'Address);
-      return Godot.StyleBox.StyleBox'Class (Runtime.Wrap (Result, Godot.StyleBox.StyleBox'Tag, Counted => True,
-         Owned => True));
+      return Godot.StyleBox.StyleBox'Class (Runtime.Wrap (Result, Godot.StyleBox.StyleBox'Tag, Owned => True));
    end Get_Stylebox;
 
    Has_Stylebox_Bind : Runtime.Method_Cache;
@@ -153,7 +152,7 @@ package body Godot.Theme is
       Theme_Type : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Stylebox_Bind, "Theme", "has_stylebox", 471820014, Godot.Handle (Self),
+      Runtime.Call (Has_Stylebox_Bind, "Theme", "has_stylebox", 471820014, Runtime.Not_Null (Godot.Handle (Self)),
          [Name.Value.Native'Address, Theme_Type.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Stylebox;
@@ -166,9 +165,9 @@ package body Godot.Theme is
       Name       : Godot.StringName;
       Theme_Type : Godot.StringName) is
    begin
-      Runtime.Call (Rename_Stylebox_Bind, "Theme", "rename_stylebox", 642128662, Godot.Handle (Self),
-         [Old_Name.Value.Native'Address, Name.Value.Native'Address, Theme_Type.Value.Native'Address],
-         System.Null_Address);
+      Runtime.Call (Rename_Stylebox_Bind, "Theme", "rename_stylebox", 642128662,
+         Runtime.Not_Null (Godot.Handle (Self)), [Old_Name.Value.Native'Address, Name.Value.Native'Address,
+         Theme_Type.Value.Native'Address], System.Null_Address);
    end Rename_Stylebox;
 
    Clear_Stylebox_Bind : Runtime.Method_Cache;
@@ -178,8 +177,9 @@ package body Godot.Theme is
       Name       : Godot.StringName;
       Theme_Type : Godot.StringName) is
    begin
-      Runtime.Call (Clear_Stylebox_Bind, "Theme", "clear_stylebox", 3740211285, Godot.Handle (Self),
-         [Name.Value.Native'Address, Theme_Type.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Clear_Stylebox_Bind, "Theme", "clear_stylebox", 3740211285,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Theme_Type.Value.Native'Address],
+         System.Null_Address);
    end Clear_Stylebox;
 
    Get_Stylebox_List_Bind : Runtime.Method_Cache;
@@ -187,8 +187,8 @@ package body Godot.Theme is
    function Get_Stylebox_List (Self : Godot.Theme.Theme; Theme_Type : Godot.GString) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Stylebox_List_Bind, "Theme", "get_stylebox_list", 4291131558, Godot.Handle (Self),
-         [Theme_Type.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Stylebox_List_Bind, "Theme", "get_stylebox_list", 4291131558,
+         Runtime.Not_Null (Godot.Handle (Self)), [Theme_Type.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Stylebox_List;
 
@@ -197,8 +197,8 @@ package body Godot.Theme is
    function Get_Stylebox_Type_List (Self : Godot.Theme.Theme) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Stylebox_Type_List_Bind, "Theme", "get_stylebox_type_list", 1139954409, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Stylebox_Type_List_Bind, "Theme", "get_stylebox_type_list", 1139954409,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Stylebox_Type_List;
 
@@ -211,8 +211,9 @@ package body Godot.Theme is
       Font_Value : Godot.Font.Font'Class) is
       Font_Value_Argument : aliased constant System.Address := Godot.Handle (Font_Value);
    begin
-      Runtime.Call (Set_Font_Bind, "Theme", "set_font", 177292320, Godot.Handle (Self), [Name.Value.Native'Address,
-         Theme_Type.Value.Native'Address, Font_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Font_Bind, "Theme", "set_font", 177292320, Runtime.Not_Null (Godot.Handle (Self)),
+         [Name.Value.Native'Address, Theme_Type.Value.Native'Address, Font_Value_Argument'Address],
+         System.Null_Address);
    end Set_Font;
 
    Get_Font_Bind : Runtime.Method_Cache;
@@ -223,9 +224,9 @@ package body Godot.Theme is
       Theme_Type : Godot.StringName) return Godot.Font.Font'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Font_Bind, "Theme", "get_font", 3445063586, Godot.Handle (Self), [Name.Value.Native'Address,
-         Theme_Type.Value.Native'Address], Result'Address);
-      return Godot.Font.Font'Class (Runtime.Wrap (Result, Godot.Font.Font'Tag, Counted => True, Owned => True));
+      Runtime.Call (Get_Font_Bind, "Theme", "get_font", 3445063586, Runtime.Not_Null (Godot.Handle (Self)),
+         [Name.Value.Native'Address, Theme_Type.Value.Native'Address], Result'Address);
+      return Godot.Font.Font'Class (Runtime.Wrap (Result, Godot.Font.Font'Tag, Owned => True));
    end Get_Font;
 
    Has_Font_Bind : Runtime.Method_Cache;
@@ -236,8 +237,8 @@ package body Godot.Theme is
       Theme_Type : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Font_Bind, "Theme", "has_font", 471820014, Godot.Handle (Self), [Name.Value.Native'Address,
-         Theme_Type.Value.Native'Address], Result'Address);
+      Runtime.Call (Has_Font_Bind, "Theme", "has_font", 471820014, Runtime.Not_Null (Godot.Handle (Self)),
+         [Name.Value.Native'Address, Theme_Type.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Font;
 
@@ -249,7 +250,7 @@ package body Godot.Theme is
       Name       : Godot.StringName;
       Theme_Type : Godot.StringName) is
    begin
-      Runtime.Call (Rename_Font_Bind, "Theme", "rename_font", 642128662, Godot.Handle (Self),
+      Runtime.Call (Rename_Font_Bind, "Theme", "rename_font", 642128662, Runtime.Not_Null (Godot.Handle (Self)),
          [Old_Name.Value.Native'Address, Name.Value.Native'Address, Theme_Type.Value.Native'Address],
          System.Null_Address);
    end Rename_Font;
@@ -261,7 +262,7 @@ package body Godot.Theme is
       Name       : Godot.StringName;
       Theme_Type : Godot.StringName) is
    begin
-      Runtime.Call (Clear_Font_Bind, "Theme", "clear_font", 3740211285, Godot.Handle (Self),
+      Runtime.Call (Clear_Font_Bind, "Theme", "clear_font", 3740211285, Runtime.Not_Null (Godot.Handle (Self)),
          [Name.Value.Native'Address, Theme_Type.Value.Native'Address], System.Null_Address);
    end Clear_Font;
 
@@ -270,7 +271,7 @@ package body Godot.Theme is
    function Get_Font_List (Self : Godot.Theme.Theme; Theme_Type : Godot.GString) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Font_List_Bind, "Theme", "get_font_list", 4291131558, Godot.Handle (Self),
+      Runtime.Call (Get_Font_List_Bind, "Theme", "get_font_list", 4291131558, Runtime.Not_Null (Godot.Handle (Self)),
          [Theme_Type.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Font_List;
@@ -280,8 +281,8 @@ package body Godot.Theme is
    function Get_Font_Type_List (Self : Godot.Theme.Theme) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Font_Type_List_Bind, "Theme", "get_font_type_list", 1139954409, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Font_Type_List_Bind, "Theme", "get_font_type_list", 1139954409,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Font_Type_List;
 
@@ -294,7 +295,7 @@ package body Godot.Theme is
       Font_Size  : Integer) is
       Font_Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Font_Size);
    begin
-      Runtime.Call (Set_Font_Size_Bind, "Theme", "set_font_size", 281601298, Godot.Handle (Self),
+      Runtime.Call (Set_Font_Size_Bind, "Theme", "set_font_size", 281601298, Runtime.Not_Null (Godot.Handle (Self)),
          [Name.Value.Native'Address, Theme_Type.Value.Native'Address, Font_Size_Argument'Address], System.Null_Address);
    end Set_Font_Size;
 
@@ -306,7 +307,7 @@ package body Godot.Theme is
       Theme_Type : Godot.StringName) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Font_Size_Bind, "Theme", "get_font_size", 2419549490, Godot.Handle (Self),
+      Runtime.Call (Get_Font_Size_Bind, "Theme", "get_font_size", 2419549490, Runtime.Not_Null (Godot.Handle (Self)),
          [Name.Value.Native'Address, Theme_Type.Value.Native'Address], Result'Address);
       return Integer (Result);
    end Get_Font_Size;
@@ -319,7 +320,7 @@ package body Godot.Theme is
       Theme_Type : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Font_Size_Bind, "Theme", "has_font_size", 471820014, Godot.Handle (Self),
+      Runtime.Call (Has_Font_Size_Bind, "Theme", "has_font_size", 471820014, Runtime.Not_Null (Godot.Handle (Self)),
          [Name.Value.Native'Address, Theme_Type.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Font_Size;
@@ -332,9 +333,9 @@ package body Godot.Theme is
       Name       : Godot.StringName;
       Theme_Type : Godot.StringName) is
    begin
-      Runtime.Call (Rename_Font_Size_Bind, "Theme", "rename_font_size", 642128662, Godot.Handle (Self),
-         [Old_Name.Value.Native'Address, Name.Value.Native'Address, Theme_Type.Value.Native'Address],
-         System.Null_Address);
+      Runtime.Call (Rename_Font_Size_Bind, "Theme", "rename_font_size", 642128662,
+         Runtime.Not_Null (Godot.Handle (Self)), [Old_Name.Value.Native'Address, Name.Value.Native'Address,
+         Theme_Type.Value.Native'Address], System.Null_Address);
    end Rename_Font_Size;
 
    Clear_Font_Size_Bind : Runtime.Method_Cache;
@@ -344,8 +345,9 @@ package body Godot.Theme is
       Name       : Godot.StringName;
       Theme_Type : Godot.StringName) is
    begin
-      Runtime.Call (Clear_Font_Size_Bind, "Theme", "clear_font_size", 3740211285, Godot.Handle (Self),
-         [Name.Value.Native'Address, Theme_Type.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Clear_Font_Size_Bind, "Theme", "clear_font_size", 3740211285,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Theme_Type.Value.Native'Address],
+         System.Null_Address);
    end Clear_Font_Size;
 
    Get_Font_Size_List_Bind : Runtime.Method_Cache;
@@ -353,8 +355,8 @@ package body Godot.Theme is
    function Get_Font_Size_List (Self : Godot.Theme.Theme; Theme_Type : Godot.GString) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Font_Size_List_Bind, "Theme", "get_font_size_list", 4291131558, Godot.Handle (Self),
-         [Theme_Type.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Font_Size_List_Bind, "Theme", "get_font_size_list", 4291131558,
+         Runtime.Not_Null (Godot.Handle (Self)), [Theme_Type.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Font_Size_List;
 
@@ -363,8 +365,8 @@ package body Godot.Theme is
    function Get_Font_Size_Type_List (Self : Godot.Theme.Theme) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Font_Size_Type_List_Bind, "Theme", "get_font_size_type_list", 1139954409, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Font_Size_Type_List_Bind, "Theme", "get_font_size_type_list", 1139954409,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Font_Size_Type_List;
 
@@ -377,8 +379,9 @@ package body Godot.Theme is
       Color_Value : Godot.Color) is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
-      Runtime.Call (Set_Color_Bind, "Theme", "set_color", 4111215154, Godot.Handle (Self), [Name.Value.Native'Address,
-         Theme_Type.Value.Native'Address, Color_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Color_Bind, "Theme", "set_color", 4111215154, Runtime.Not_Null (Godot.Handle (Self)),
+         [Name.Value.Native'Address, Theme_Type.Value.Native'Address, Color_Value_Argument'Address],
+         System.Null_Address);
    end Set_Color;
 
    Get_Color_Bind : Runtime.Method_Cache;
@@ -389,8 +392,8 @@ package body Godot.Theme is
       Theme_Type : Godot.StringName) return Godot.Color is
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Color_Bind, "Theme", "get_color", 2015923404, Godot.Handle (Self), [Name.Value.Native'Address,
-         Theme_Type.Value.Native'Address], Result'Address);
+      Runtime.Call (Get_Color_Bind, "Theme", "get_color", 2015923404, Runtime.Not_Null (Godot.Handle (Self)),
+         [Name.Value.Native'Address, Theme_Type.Value.Native'Address], Result'Address);
       return Result;
    end Get_Color;
 
@@ -402,8 +405,8 @@ package body Godot.Theme is
       Theme_Type : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Color_Bind, "Theme", "has_color", 471820014, Godot.Handle (Self), [Name.Value.Native'Address,
-         Theme_Type.Value.Native'Address], Result'Address);
+      Runtime.Call (Has_Color_Bind, "Theme", "has_color", 471820014, Runtime.Not_Null (Godot.Handle (Self)),
+         [Name.Value.Native'Address, Theme_Type.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Color;
 
@@ -415,7 +418,7 @@ package body Godot.Theme is
       Name       : Godot.StringName;
       Theme_Type : Godot.StringName) is
    begin
-      Runtime.Call (Rename_Color_Bind, "Theme", "rename_color", 642128662, Godot.Handle (Self),
+      Runtime.Call (Rename_Color_Bind, "Theme", "rename_color", 642128662, Runtime.Not_Null (Godot.Handle (Self)),
          [Old_Name.Value.Native'Address, Name.Value.Native'Address, Theme_Type.Value.Native'Address],
          System.Null_Address);
    end Rename_Color;
@@ -427,7 +430,7 @@ package body Godot.Theme is
       Name       : Godot.StringName;
       Theme_Type : Godot.StringName) is
    begin
-      Runtime.Call (Clear_Color_Bind, "Theme", "clear_color", 3740211285, Godot.Handle (Self),
+      Runtime.Call (Clear_Color_Bind, "Theme", "clear_color", 3740211285, Runtime.Not_Null (Godot.Handle (Self)),
          [Name.Value.Native'Address, Theme_Type.Value.Native'Address], System.Null_Address);
    end Clear_Color;
 
@@ -436,8 +439,8 @@ package body Godot.Theme is
    function Get_Color_List (Self : Godot.Theme.Theme; Theme_Type : Godot.GString) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Color_List_Bind, "Theme", "get_color_list", 4291131558, Godot.Handle (Self),
-         [Theme_Type.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Color_List_Bind, "Theme", "get_color_list", 4291131558,
+         Runtime.Not_Null (Godot.Handle (Self)), [Theme_Type.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Color_List;
 
@@ -446,8 +449,8 @@ package body Godot.Theme is
    function Get_Color_Type_List (Self : Godot.Theme.Theme) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Color_Type_List_Bind, "Theme", "get_color_type_list", 1139954409, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Color_Type_List_Bind, "Theme", "get_color_type_list", 1139954409,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Color_Type_List;
 
@@ -460,7 +463,7 @@ package body Godot.Theme is
       Constant_Value : Integer) is
       Constant_Value_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Constant_Value);
    begin
-      Runtime.Call (Set_Constant_Bind, "Theme", "set_constant", 281601298, Godot.Handle (Self),
+      Runtime.Call (Set_Constant_Bind, "Theme", "set_constant", 281601298, Runtime.Not_Null (Godot.Handle (Self)),
          [Name.Value.Native'Address, Theme_Type.Value.Native'Address, Constant_Value_Argument'Address],
          System.Null_Address);
    end Set_Constant;
@@ -473,7 +476,7 @@ package body Godot.Theme is
       Theme_Type : Godot.StringName) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Constant_Bind, "Theme", "get_constant", 2419549490, Godot.Handle (Self),
+      Runtime.Call (Get_Constant_Bind, "Theme", "get_constant", 2419549490, Runtime.Not_Null (Godot.Handle (Self)),
          [Name.Value.Native'Address, Theme_Type.Value.Native'Address], Result'Address);
       return Integer (Result);
    end Get_Constant;
@@ -486,7 +489,7 @@ package body Godot.Theme is
       Theme_Type : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Constant_Bind, "Theme", "has_constant", 471820014, Godot.Handle (Self),
+      Runtime.Call (Has_Constant_Bind, "Theme", "has_constant", 471820014, Runtime.Not_Null (Godot.Handle (Self)),
          [Name.Value.Native'Address, Theme_Type.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Constant;
@@ -499,9 +502,9 @@ package body Godot.Theme is
       Name       : Godot.StringName;
       Theme_Type : Godot.StringName) is
    begin
-      Runtime.Call (Rename_Constant_Bind, "Theme", "rename_constant", 642128662, Godot.Handle (Self),
-         [Old_Name.Value.Native'Address, Name.Value.Native'Address, Theme_Type.Value.Native'Address],
-         System.Null_Address);
+      Runtime.Call (Rename_Constant_Bind, "Theme", "rename_constant", 642128662,
+         Runtime.Not_Null (Godot.Handle (Self)), [Old_Name.Value.Native'Address, Name.Value.Native'Address,
+         Theme_Type.Value.Native'Address], System.Null_Address);
    end Rename_Constant;
 
    Clear_Constant_Bind : Runtime.Method_Cache;
@@ -511,8 +514,9 @@ package body Godot.Theme is
       Name       : Godot.StringName;
       Theme_Type : Godot.StringName) is
    begin
-      Runtime.Call (Clear_Constant_Bind, "Theme", "clear_constant", 3740211285, Godot.Handle (Self),
-         [Name.Value.Native'Address, Theme_Type.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Clear_Constant_Bind, "Theme", "clear_constant", 3740211285,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Theme_Type.Value.Native'Address],
+         System.Null_Address);
    end Clear_Constant;
 
    Get_Constant_List_Bind : Runtime.Method_Cache;
@@ -520,8 +524,8 @@ package body Godot.Theme is
    function Get_Constant_List (Self : Godot.Theme.Theme; Theme_Type : Godot.GString) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Constant_List_Bind, "Theme", "get_constant_list", 4291131558, Godot.Handle (Self),
-         [Theme_Type.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Constant_List_Bind, "Theme", "get_constant_list", 4291131558,
+         Runtime.Not_Null (Godot.Handle (Self)), [Theme_Type.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Constant_List;
 
@@ -530,8 +534,8 @@ package body Godot.Theme is
    function Get_Constant_Type_List (Self : Godot.Theme.Theme) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Constant_Type_List_Bind, "Theme", "get_constant_type_list", 1139954409, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Constant_Type_List_Bind, "Theme", "get_constant_type_list", 1139954409,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Constant_Type_List;
 
@@ -544,8 +548,8 @@ package body Godot.Theme is
       Sound      : Godot.AudioStream.AudioStream'Class) is
       Sound_Argument : aliased constant System.Address := Godot.Handle (Sound);
    begin
-      Runtime.Call (Set_Sound_Bind, "Theme", "set_sound", 2577918927, Godot.Handle (Self), [Name.Value.Native'Address,
-         Theme_Type.Value.Native'Address, Sound_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Sound_Bind, "Theme", "set_sound", 2577918927, Runtime.Not_Null (Godot.Handle (Self)),
+         [Name.Value.Native'Address, Theme_Type.Value.Native'Address, Sound_Argument'Address], System.Null_Address);
    end Set_Sound;
 
    Get_Sound_Bind : Runtime.Method_Cache;
@@ -556,10 +560,10 @@ package body Godot.Theme is
       Theme_Type : Godot.StringName) return Godot.AudioStream.AudioStream'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Sound_Bind, "Theme", "get_sound", 1175136407, Godot.Handle (Self), [Name.Value.Native'Address,
-         Theme_Type.Value.Native'Address], Result'Address);
+      Runtime.Call (Get_Sound_Bind, "Theme", "get_sound", 1175136407, Runtime.Not_Null (Godot.Handle (Self)),
+         [Name.Value.Native'Address, Theme_Type.Value.Native'Address], Result'Address);
       return Godot.AudioStream.AudioStream'Class (Runtime.Wrap (Result, Godot.AudioStream.AudioStream'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end Get_Sound;
 
    Has_Sound_Bind : Runtime.Method_Cache;
@@ -570,8 +574,8 @@ package body Godot.Theme is
       Theme_Type : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Sound_Bind, "Theme", "has_sound", 471820014, Godot.Handle (Self), [Name.Value.Native'Address,
-         Theme_Type.Value.Native'Address], Result'Address);
+      Runtime.Call (Has_Sound_Bind, "Theme", "has_sound", 471820014, Runtime.Not_Null (Godot.Handle (Self)),
+         [Name.Value.Native'Address, Theme_Type.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Sound;
 
@@ -583,7 +587,7 @@ package body Godot.Theme is
       Name       : Godot.StringName;
       Theme_Type : Godot.StringName) is
    begin
-      Runtime.Call (Rename_Sound_Bind, "Theme", "rename_sound", 642128662, Godot.Handle (Self),
+      Runtime.Call (Rename_Sound_Bind, "Theme", "rename_sound", 642128662, Runtime.Not_Null (Godot.Handle (Self)),
          [Old_Name.Value.Native'Address, Name.Value.Native'Address, Theme_Type.Value.Native'Address],
          System.Null_Address);
    end Rename_Sound;
@@ -595,7 +599,7 @@ package body Godot.Theme is
       Name       : Godot.StringName;
       Theme_Type : Godot.StringName) is
    begin
-      Runtime.Call (Clear_Sound_Bind, "Theme", "clear_sound", 3740211285, Godot.Handle (Self),
+      Runtime.Call (Clear_Sound_Bind, "Theme", "clear_sound", 3740211285, Runtime.Not_Null (Godot.Handle (Self)),
          [Name.Value.Native'Address, Theme_Type.Value.Native'Address], System.Null_Address);
    end Clear_Sound;
 
@@ -604,8 +608,8 @@ package body Godot.Theme is
    function Get_Sound_List (Self : Godot.Theme.Theme; Theme_Type : Godot.GString) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Sound_List_Bind, "Theme", "get_sound_list", 4291131558, Godot.Handle (Self),
-         [Theme_Type.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Sound_List_Bind, "Theme", "get_sound_list", 4291131558,
+         Runtime.Not_Null (Godot.Handle (Self)), [Theme_Type.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Sound_List;
 
@@ -614,8 +618,8 @@ package body Godot.Theme is
    function Get_Sound_Type_List (Self : Godot.Theme.Theme) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Sound_Type_List_Bind, "Theme", "get_sound_type_list", 1139954409, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Sound_Type_List_Bind, "Theme", "get_sound_type_list", 1139954409,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Sound_Type_List;
 
@@ -624,8 +628,8 @@ package body Godot.Theme is
    procedure Set_Default_Base_Scale (Self : Godot.Theme.Theme; Base_Scale : Float) is
       Base_Scale_Argument : aliased constant Long_Float := Long_Float (Base_Scale);
    begin
-      Runtime.Call (Set_Default_Base_Scale_Bind, "Theme", "set_default_base_scale", 373806689, Godot.Handle (Self),
-         [Base_Scale_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Default_Base_Scale_Bind, "Theme", "set_default_base_scale", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Base_Scale_Argument'Address], System.Null_Address);
    end Set_Default_Base_Scale;
 
    Get_Default_Base_Scale_Bind : Runtime.Method_Cache;
@@ -633,8 +637,8 @@ package body Godot.Theme is
    function Get_Default_Base_Scale (Self : Godot.Theme.Theme) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Default_Base_Scale_Bind, "Theme", "get_default_base_scale", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Default_Base_Scale_Bind, "Theme", "get_default_base_scale", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Default_Base_Scale;
 
@@ -643,8 +647,8 @@ package body Godot.Theme is
    function Has_Default_Base_Scale (Self : Godot.Theme.Theme) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Default_Base_Scale_Bind, "Theme", "has_default_base_scale", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Has_Default_Base_Scale_Bind, "Theme", "has_default_base_scale", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Has_Default_Base_Scale;
 
@@ -653,8 +657,8 @@ package body Godot.Theme is
    procedure Set_Default_Font (Self : Godot.Theme.Theme; Font_Value : Godot.Font.Font'Class) is
       Font_Value_Argument : aliased constant System.Address := Godot.Handle (Font_Value);
    begin
-      Runtime.Call (Set_Default_Font_Bind, "Theme", "set_default_font", 1262170328, Godot.Handle (Self),
-         [Font_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Default_Font_Bind, "Theme", "set_default_font", 1262170328,
+         Runtime.Not_Null (Godot.Handle (Self)), [Font_Value_Argument'Address], System.Null_Address);
    end Set_Default_Font;
 
    Get_Default_Font_Bind : Runtime.Method_Cache;
@@ -662,9 +666,9 @@ package body Godot.Theme is
    function Get_Default_Font (Self : Godot.Theme.Theme) return Godot.Font.Font'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Default_Font_Bind, "Theme", "get_default_font", 3229501585, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Font.Font'Class (Runtime.Wrap (Result, Godot.Font.Font'Tag, Counted => True, Owned => True));
+      Runtime.Call (Get_Default_Font_Bind, "Theme", "get_default_font", 3229501585,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Font.Font'Class (Runtime.Wrap (Result, Godot.Font.Font'Tag, Owned => True));
    end Get_Default_Font;
 
    Has_Default_Font_Bind : Runtime.Method_Cache;
@@ -672,8 +676,8 @@ package body Godot.Theme is
    function Has_Default_Font (Self : Godot.Theme.Theme) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Default_Font_Bind, "Theme", "has_default_font", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Has_Default_Font_Bind, "Theme", "has_default_font", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Has_Default_Font;
 
@@ -682,8 +686,8 @@ package body Godot.Theme is
    procedure Set_Default_Font_Size (Self : Godot.Theme.Theme; Font_Size : Integer) is
       Font_Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Font_Size);
    begin
-      Runtime.Call (Set_Default_Font_Size_Bind, "Theme", "set_default_font_size", 1286410249, Godot.Handle (Self),
-         [Font_Size_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Default_Font_Size_Bind, "Theme", "set_default_font_size", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Font_Size_Argument'Address], System.Null_Address);
    end Set_Default_Font_Size;
 
    Get_Default_Font_Size_Bind : Runtime.Method_Cache;
@@ -691,8 +695,8 @@ package body Godot.Theme is
    function Get_Default_Font_Size (Self : Godot.Theme.Theme) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Default_Font_Size_Bind, "Theme", "get_default_font_size", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Default_Font_Size_Bind, "Theme", "get_default_font_size", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Default_Font_Size;
 
@@ -701,8 +705,8 @@ package body Godot.Theme is
    function Has_Default_Font_Size (Self : Godot.Theme.Theme) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Default_Font_Size_Bind, "Theme", "has_default_font_size", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Has_Default_Font_Size_Bind, "Theme", "has_default_font_size", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Has_Default_Font_Size;
 
@@ -716,9 +720,9 @@ package body Godot.Theme is
       Value      : Godot.Variant) is
       Data_Type_Argument : aliased constant Interfaces.Integer_64 := Godot.Theme.DataType'Enum_Rep (Data_Type);
    begin
-      Runtime.Call (Set_Theme_Item_Bind, "Theme", "set_theme_item", 2492983623, Godot.Handle (Self),
-         [Data_Type_Argument'Address, Name.Value.Native'Address, Theme_Type.Value.Native'Address,
-         Value.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Theme_Item_Bind, "Theme", "set_theme_item", 2492983623,
+         Runtime.Not_Null (Godot.Handle (Self)), [Data_Type_Argument'Address, Name.Value.Native'Address,
+         Theme_Type.Value.Native'Address, Value.Value.Native'Address], System.Null_Address);
    end Set_Theme_Item;
 
    Get_Theme_Item_Bind : Runtime.Method_Cache;
@@ -731,9 +735,9 @@ package body Godot.Theme is
       Data_Type_Argument : aliased constant Interfaces.Integer_64 := Godot.Theme.DataType'Enum_Rep (Data_Type);
       Result : aliased Godot.Variant;
    begin
-      Runtime.Call (Get_Theme_Item_Bind, "Theme", "get_theme_item", 2191024021, Godot.Handle (Self),
-         [Data_Type_Argument'Address, Name.Value.Native'Address, Theme_Type.Value.Native'Address],
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Theme_Item_Bind, "Theme", "get_theme_item", 2191024021,
+         Runtime.Not_Null (Godot.Handle (Self)), [Data_Type_Argument'Address, Name.Value.Native'Address,
+         Theme_Type.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Theme_Item;
 
@@ -747,8 +751,9 @@ package body Godot.Theme is
       Data_Type_Argument : aliased constant Interfaces.Integer_64 := Godot.Theme.DataType'Enum_Rep (Data_Type);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Theme_Item_Bind, "Theme", "has_theme_item", 1739311056, Godot.Handle (Self),
-         [Data_Type_Argument'Address, Name.Value.Native'Address, Theme_Type.Value.Native'Address], Result'Address);
+      Runtime.Call (Has_Theme_Item_Bind, "Theme", "has_theme_item", 1739311056,
+         Runtime.Not_Null (Godot.Handle (Self)), [Data_Type_Argument'Address, Name.Value.Native'Address,
+         Theme_Type.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Theme_Item;
 
@@ -762,9 +767,9 @@ package body Godot.Theme is
       Theme_Type : Godot.StringName) is
       Data_Type_Argument : aliased constant Interfaces.Integer_64 := Godot.Theme.DataType'Enum_Rep (Data_Type);
    begin
-      Runtime.Call (Rename_Theme_Item_Bind, "Theme", "rename_theme_item", 3900867553, Godot.Handle (Self),
-         [Data_Type_Argument'Address, Old_Name.Value.Native'Address, Name.Value.Native'Address,
-         Theme_Type.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Rename_Theme_Item_Bind, "Theme", "rename_theme_item", 3900867553,
+         Runtime.Not_Null (Godot.Handle (Self)), [Data_Type_Argument'Address, Old_Name.Value.Native'Address,
+         Name.Value.Native'Address, Theme_Type.Value.Native'Address], System.Null_Address);
    end Rename_Theme_Item;
 
    Clear_Theme_Item_Bind : Runtime.Method_Cache;
@@ -776,8 +781,9 @@ package body Godot.Theme is
       Theme_Type : Godot.StringName) is
       Data_Type_Argument : aliased constant Interfaces.Integer_64 := Godot.Theme.DataType'Enum_Rep (Data_Type);
    begin
-      Runtime.Call (Clear_Theme_Item_Bind, "Theme", "clear_theme_item", 2965505587, Godot.Handle (Self),
-         [Data_Type_Argument'Address, Name.Value.Native'Address, Theme_Type.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Clear_Theme_Item_Bind, "Theme", "clear_theme_item", 2965505587,
+         Runtime.Not_Null (Godot.Handle (Self)), [Data_Type_Argument'Address, Name.Value.Native'Address,
+         Theme_Type.Value.Native'Address], System.Null_Address);
    end Clear_Theme_Item;
 
    Get_Theme_Item_List_Bind : Runtime.Method_Cache;
@@ -789,8 +795,9 @@ package body Godot.Theme is
       Data_Type_Argument : aliased constant Interfaces.Integer_64 := Godot.Theme.DataType'Enum_Rep (Data_Type);
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Theme_Item_List_Bind, "Theme", "get_theme_item_list", 3726716710, Godot.Handle (Self),
-         [Data_Type_Argument'Address, Theme_Type.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Theme_Item_List_Bind, "Theme", "get_theme_item_list", 3726716710,
+         Runtime.Not_Null (Godot.Handle (Self)), [Data_Type_Argument'Address, Theme_Type.Value.Native'Address],
+         Result.Value.Native'Address);
       return Result;
    end Get_Theme_Item_List;
 
@@ -803,7 +810,7 @@ package body Godot.Theme is
       Result : aliased Godot.PackedStringArray;
    begin
       Runtime.Call (Get_Theme_Item_Type_List_Bind, "Theme", "get_theme_item_type_list", 1316004935,
-         Godot.Handle (Self), [Data_Type_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Data_Type_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Theme_Item_Type_List;
 
@@ -814,8 +821,9 @@ package body Godot.Theme is
       Theme_Type : Godot.StringName;
       Base_Type  : Godot.StringName) is
    begin
-      Runtime.Call (Set_Type_Variation_Bind, "Theme", "set_type_variation", 3740211285, Godot.Handle (Self),
-         [Theme_Type.Value.Native'Address, Base_Type.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Type_Variation_Bind, "Theme", "set_type_variation", 3740211285,
+         Runtime.Not_Null (Godot.Handle (Self)), [Theme_Type.Value.Native'Address, Base_Type.Value.Native'Address],
+         System.Null_Address);
    end Set_Type_Variation;
 
    Is_Type_Variation_Bind : Runtime.Method_Cache;
@@ -826,8 +834,9 @@ package body Godot.Theme is
       Base_Type  : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Type_Variation_Bind, "Theme", "is_type_variation", 471820014, Godot.Handle (Self),
-         [Theme_Type.Value.Native'Address, Base_Type.Value.Native'Address], Result'Address);
+      Runtime.Call (Is_Type_Variation_Bind, "Theme", "is_type_variation", 471820014,
+         Runtime.Not_Null (Godot.Handle (Self)), [Theme_Type.Value.Native'Address, Base_Type.Value.Native'Address],
+         Result'Address);
       return Result /= 0;
    end Is_Type_Variation;
 
@@ -835,8 +844,8 @@ package body Godot.Theme is
 
    procedure Clear_Type_Variation (Self : Godot.Theme.Theme; Theme_Type : Godot.StringName) is
    begin
-      Runtime.Call (Clear_Type_Variation_Bind, "Theme", "clear_type_variation", 3304788590, Godot.Handle (Self),
-         [Theme_Type.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Clear_Type_Variation_Bind, "Theme", "clear_type_variation", 3304788590,
+         Runtime.Not_Null (Godot.Handle (Self)), [Theme_Type.Value.Native'Address], System.Null_Address);
    end Clear_Type_Variation;
 
    Get_Type_Variation_Base_Bind : Runtime.Method_Cache;
@@ -844,8 +853,8 @@ package body Godot.Theme is
    function Get_Type_Variation_Base (Self : Godot.Theme.Theme; Theme_Type : Godot.StringName) return Godot.StringName is
       Result : aliased Godot.StringName;
    begin
-      Runtime.Call (Get_Type_Variation_Base_Bind, "Theme", "get_type_variation_base", 1965194235, Godot.Handle (Self),
-         [Theme_Type.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Type_Variation_Base_Bind, "Theme", "get_type_variation_base", 1965194235,
+         Runtime.Not_Null (Godot.Handle (Self)), [Theme_Type.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Type_Variation_Base;
 
@@ -856,8 +865,8 @@ package body Godot.Theme is
       Base_Type : Godot.StringName) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Type_Variation_List_Bind, "Theme", "get_type_variation_list", 1761182771, Godot.Handle (Self),
-         [Base_Type.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Type_Variation_List_Bind, "Theme", "get_type_variation_list", 1761182771,
+         Runtime.Not_Null (Godot.Handle (Self)), [Base_Type.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Type_Variation_List;
 
@@ -865,7 +874,7 @@ package body Godot.Theme is
 
    procedure Add_Type (Self : Godot.Theme.Theme; Theme_Type : Godot.StringName) is
    begin
-      Runtime.Call (Add_Type_Bind, "Theme", "add_type", 3304788590, Godot.Handle (Self),
+      Runtime.Call (Add_Type_Bind, "Theme", "add_type", 3304788590, Runtime.Not_Null (Godot.Handle (Self)),
          [Theme_Type.Value.Native'Address], System.Null_Address);
    end Add_Type;
 
@@ -873,7 +882,7 @@ package body Godot.Theme is
 
    procedure Remove_Type (Self : Godot.Theme.Theme; Theme_Type : Godot.StringName) is
    begin
-      Runtime.Call (Remove_Type_Bind, "Theme", "remove_type", 3304788590, Godot.Handle (Self),
+      Runtime.Call (Remove_Type_Bind, "Theme", "remove_type", 3304788590, Runtime.Not_Null (Godot.Handle (Self)),
          [Theme_Type.Value.Native'Address], System.Null_Address);
    end Remove_Type;
 
@@ -884,7 +893,7 @@ package body Godot.Theme is
       Old_Theme_Type : Godot.StringName;
       Theme_Type     : Godot.StringName) is
    begin
-      Runtime.Call (Rename_Type_Bind, "Theme", "rename_type", 3740211285, Godot.Handle (Self),
+      Runtime.Call (Rename_Type_Bind, "Theme", "rename_type", 3740211285, Runtime.Not_Null (Godot.Handle (Self)),
          [Old_Theme_Type.Value.Native'Address, Theme_Type.Value.Native'Address], System.Null_Address);
    end Rename_Type;
 
@@ -893,7 +902,7 @@ package body Godot.Theme is
    function Get_Type_List (Self : Godot.Theme.Theme) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Type_List_Bind, "Theme", "get_type_list", 1139954409, Godot.Handle (Self),
+      Runtime.Call (Get_Type_List_Bind, "Theme", "get_type_list", 1139954409, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Type_List;
@@ -903,16 +912,16 @@ package body Godot.Theme is
    procedure Merge_With (Self : Godot.Theme.Theme; Other : Godot.Theme.Theme'Class) is
       Other_Argument : aliased constant System.Address := Godot.Handle (Other);
    begin
-      Runtime.Call (Merge_With_Bind, "Theme", "merge_with", 2326690814, Godot.Handle (Self), [Other_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Merge_With_Bind, "Theme", "merge_with", 2326690814, Runtime.Not_Null (Godot.Handle (Self)),
+         [Other_Argument'Address], System.Null_Address);
    end Merge_With;
 
    Clear_Bind : Runtime.Method_Cache;
 
    procedure Clear (Self : Godot.Theme.Theme) is
    begin
-      Runtime.Call (Clear_Bind, "Theme", "clear", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Clear_Bind, "Theme", "clear", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear;
 
    package body Extension is
@@ -928,6 +937,15 @@ package body Godot.Theme is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -981,8 +999,167 @@ package body Godot.Theme is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -991,7 +1168,7 @@ package body Godot.Theme is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("Theme", Godot.Theme.Theme'Tag, Make'Access);
+      Runtime.Register_Class ("Theme", Godot.Theme.Theme'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

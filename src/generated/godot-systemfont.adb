@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with Godot.TextServer;
 with Godot.Virtuals;
@@ -28,7 +29,7 @@ package body Godot.SystemFont is
 
    function Create return SystemFont'Class is
    begin
-      return SystemFont'Class (Runtime.Construct_Object ("SystemFont", SystemFont'Tag, Counted => True));
+      return SystemFont'Class (Runtime.Construct_Object ("SystemFont", SystemFont'Tag));
    end Create;
 
    Set_Antialiasing_Bind : Runtime.Method_Cache;
@@ -37,8 +38,8 @@ package body Godot.SystemFont is
       Antialiasing_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.TextServer.FontAntialiasing'Enum_Rep (Antialiasing);
    begin
-      Runtime.Call (Set_Antialiasing_Bind, "SystemFont", "set_antialiasing", 1669900, Godot.Handle (Self),
-         [Antialiasing_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Antialiasing_Bind, "SystemFont", "set_antialiasing", 1669900,
+         Runtime.Not_Null (Godot.Handle (Self)), [Antialiasing_Argument'Address], System.Null_Address);
    end Set_Antialiasing;
 
    Get_Antialiasing_Bind : Runtime.Method_Cache;
@@ -46,8 +47,8 @@ package body Godot.SystemFont is
    function Get_Antialiasing (Self : Godot.SystemFont.SystemFont) return Godot.TextServer.FontAntialiasing is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Antialiasing_Bind, "SystemFont", "get_antialiasing", 4262718649, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Antialiasing_Bind, "SystemFont", "get_antialiasing", 4262718649,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.FontAntialiasing'Enum_Val (Result);
    end Get_Antialiasing;
 
@@ -58,7 +59,7 @@ package body Godot.SystemFont is
         Boolean'Pos (Disable_Embedded_Bitmaps);
    begin
       Runtime.Call (Set_Disable_Embedded_Bitmaps_Bind, "SystemFont", "set_disable_embedded_bitmaps", 2586408642,
-         Godot.Handle (Self), [Disable_Embedded_Bitmaps_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Disable_Embedded_Bitmaps_Argument'Address], System.Null_Address);
    end Set_Disable_Embedded_Bitmaps;
 
    Get_Disable_Embedded_Bitmaps_Bind : Runtime.Method_Cache;
@@ -67,7 +68,7 @@ package body Godot.SystemFont is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Disable_Embedded_Bitmaps_Bind, "SystemFont", "get_disable_embedded_bitmaps", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Disable_Embedded_Bitmaps;
 
@@ -76,8 +77,8 @@ package body Godot.SystemFont is
    procedure Set_Generate_Mipmaps (Self : Godot.SystemFont.SystemFont; Generate_Mipmaps : Boolean) is
       Generate_Mipmaps_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Generate_Mipmaps);
    begin
-      Runtime.Call (Set_Generate_Mipmaps_Bind, "SystemFont", "set_generate_mipmaps", 2586408642, Godot.Handle (Self),
-         [Generate_Mipmaps_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Generate_Mipmaps_Bind, "SystemFont", "set_generate_mipmaps", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Generate_Mipmaps_Argument'Address], System.Null_Address);
    end Set_Generate_Mipmaps;
 
    Get_Generate_Mipmaps_Bind : Runtime.Method_Cache;
@@ -85,8 +86,8 @@ package body Godot.SystemFont is
    function Get_Generate_Mipmaps (Self : Godot.SystemFont.SystemFont) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Generate_Mipmaps_Bind, "SystemFont", "get_generate_mipmaps", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Generate_Mipmaps_Bind, "SystemFont", "get_generate_mipmaps", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Generate_Mipmaps;
 
@@ -96,7 +97,7 @@ package body Godot.SystemFont is
       Allow_System_Fallback_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Allow_System_Fallback);
    begin
       Runtime.Call (Set_Allow_System_Fallback_Bind, "SystemFont", "set_allow_system_fallback", 2586408642,
-         Godot.Handle (Self), [Allow_System_Fallback_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Allow_System_Fallback_Argument'Address], System.Null_Address);
    end Set_Allow_System_Fallback;
 
    Is_Allow_System_Fallback_Bind : Runtime.Method_Cache;
@@ -105,7 +106,7 @@ package body Godot.SystemFont is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Allow_System_Fallback_Bind, "SystemFont", "is_allow_system_fallback", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Allow_System_Fallback;
 
@@ -114,8 +115,8 @@ package body Godot.SystemFont is
    procedure Set_Force_Autohinter (Self : Godot.SystemFont.SystemFont; Force_Autohinter : Boolean) is
       Force_Autohinter_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Force_Autohinter);
    begin
-      Runtime.Call (Set_Force_Autohinter_Bind, "SystemFont", "set_force_autohinter", 2586408642, Godot.Handle (Self),
-         [Force_Autohinter_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Force_Autohinter_Bind, "SystemFont", "set_force_autohinter", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Force_Autohinter_Argument'Address], System.Null_Address);
    end Set_Force_Autohinter;
 
    Is_Force_Autohinter_Bind : Runtime.Method_Cache;
@@ -123,8 +124,8 @@ package body Godot.SystemFont is
    function Is_Force_Autohinter (Self : Godot.SystemFont.SystemFont) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Force_Autohinter_Bind, "SystemFont", "is_force_autohinter", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Force_Autohinter_Bind, "SystemFont", "is_force_autohinter", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Force_Autohinter;
 
@@ -134,7 +135,7 @@ package body Godot.SystemFont is
       Modulate_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Modulate);
    begin
       Runtime.Call (Set_Modulate_Color_Glyphs_Bind, "SystemFont", "set_modulate_color_glyphs", 2586408642,
-         Godot.Handle (Self), [Modulate_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Modulate_Argument'Address], System.Null_Address);
    end Set_Modulate_Color_Glyphs;
 
    Is_Modulate_Color_Glyphs_Bind : Runtime.Method_Cache;
@@ -143,7 +144,7 @@ package body Godot.SystemFont is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Modulate_Color_Glyphs_Bind, "SystemFont", "is_modulate_color_glyphs", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Modulate_Color_Glyphs;
 
@@ -153,7 +154,7 @@ package body Godot.SystemFont is
       Hinting_Value_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.TextServer.Hinting'Enum_Rep (Hinting_Value);
    begin
-      Runtime.Call (Set_Hinting_Bind, "SystemFont", "set_hinting", 1827459492, Godot.Handle (Self),
+      Runtime.Call (Set_Hinting_Bind, "SystemFont", "set_hinting", 1827459492, Runtime.Not_Null (Godot.Handle (Self)),
          [Hinting_Value_Argument'Address], System.Null_Address);
    end Set_Hinting;
 
@@ -162,7 +163,7 @@ package body Godot.SystemFont is
    function Get_Hinting (Self : Godot.SystemFont.SystemFont) return Godot.TextServer.Hinting is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Hinting_Bind, "SystemFont", "get_hinting", 3683214614, Godot.Handle (Self),
+      Runtime.Call (Get_Hinting_Bind, "SystemFont", "get_hinting", 3683214614, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.Hinting'Enum_Val (Result);
    end Get_Hinting;
@@ -176,7 +177,7 @@ package body Godot.SystemFont is
         Godot.TextServer.SubpixelPositioning'Enum_Rep (Subpixel_Positioning);
    begin
       Runtime.Call (Set_Subpixel_Positioning_Bind, "SystemFont", "set_subpixel_positioning", 4225742182,
-         Godot.Handle (Self), [Subpixel_Positioning_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Subpixel_Positioning_Argument'Address], System.Null_Address);
    end Set_Subpixel_Positioning;
 
    Get_Subpixel_Positioning_Bind : Runtime.Method_Cache;
@@ -185,7 +186,7 @@ package body Godot.SystemFont is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Subpixel_Positioning_Bind, "SystemFont", "get_subpixel_positioning", 1069238588,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.SubpixelPositioning'Enum_Val (Result);
    end Get_Subpixel_Positioning;
 
@@ -196,7 +197,7 @@ package body Godot.SystemFont is
         Boolean'Pos (Keep_Rounding_Remainders);
    begin
       Runtime.Call (Set_Keep_Rounding_Remainders_Bind, "SystemFont", "set_keep_rounding_remainders", 2586408642,
-         Godot.Handle (Self), [Keep_Rounding_Remainders_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Keep_Rounding_Remainders_Argument'Address], System.Null_Address);
    end Set_Keep_Rounding_Remainders;
 
    Get_Keep_Rounding_Remainders_Bind : Runtime.Method_Cache;
@@ -205,7 +206,7 @@ package body Godot.SystemFont is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Keep_Rounding_Remainders_Bind, "SystemFont", "get_keep_rounding_remainders", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Keep_Rounding_Remainders;
 
@@ -215,8 +216,8 @@ package body Godot.SystemFont is
       Msdf_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Msdf);
    begin
       Runtime.Call (Set_Multichannel_Signed_Distance_Field_Bind, "SystemFont",
-         "set_multichannel_signed_distance_field", 2586408642, Godot.Handle (Self), [Msdf_Argument'Address],
-         System.Null_Address);
+         "set_multichannel_signed_distance_field", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
+         [Msdf_Argument'Address], System.Null_Address);
    end Set_Multichannel_Signed_Distance_Field;
 
    Is_Multichannel_Signed_Distance_Field_Bind : Runtime.Method_Cache;
@@ -225,7 +226,7 @@ package body Godot.SystemFont is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Multichannel_Signed_Distance_Field_Bind, "SystemFont", "is_multichannel_signed_distance_field",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Multichannel_Signed_Distance_Field;
 
@@ -234,8 +235,8 @@ package body Godot.SystemFont is
    procedure Set_Msdf_Pixel_Range (Self : Godot.SystemFont.SystemFont; Msdf_Pixel_Range : Integer) is
       Msdf_Pixel_Range_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Msdf_Pixel_Range);
    begin
-      Runtime.Call (Set_Msdf_Pixel_Range_Bind, "SystemFont", "set_msdf_pixel_range", 1286410249, Godot.Handle (Self),
-         [Msdf_Pixel_Range_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Msdf_Pixel_Range_Bind, "SystemFont", "set_msdf_pixel_range", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Msdf_Pixel_Range_Argument'Address], System.Null_Address);
    end Set_Msdf_Pixel_Range;
 
    Get_Msdf_Pixel_Range_Bind : Runtime.Method_Cache;
@@ -243,8 +244,8 @@ package body Godot.SystemFont is
    function Get_Msdf_Pixel_Range (Self : Godot.SystemFont.SystemFont) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Msdf_Pixel_Range_Bind, "SystemFont", "get_msdf_pixel_range", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Msdf_Pixel_Range_Bind, "SystemFont", "get_msdf_pixel_range", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Msdf_Pixel_Range;
 
@@ -253,8 +254,8 @@ package body Godot.SystemFont is
    procedure Set_Msdf_Size (Self : Godot.SystemFont.SystemFont; Msdf_Size : Integer) is
       Msdf_Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Msdf_Size);
    begin
-      Runtime.Call (Set_Msdf_Size_Bind, "SystemFont", "set_msdf_size", 1286410249, Godot.Handle (Self),
-         [Msdf_Size_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Msdf_Size_Bind, "SystemFont", "set_msdf_size", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Msdf_Size_Argument'Address], System.Null_Address);
    end Set_Msdf_Size;
 
    Get_Msdf_Size_Bind : Runtime.Method_Cache;
@@ -262,8 +263,8 @@ package body Godot.SystemFont is
    function Get_Msdf_Size (Self : Godot.SystemFont.SystemFont) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Msdf_Size_Bind, "SystemFont", "get_msdf_size", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Msdf_Size_Bind, "SystemFont", "get_msdf_size", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Msdf_Size;
 
@@ -272,8 +273,8 @@ package body Godot.SystemFont is
    procedure Set_Oversampling (Self : Godot.SystemFont.SystemFont; Oversampling : Float) is
       Oversampling_Argument : aliased constant Long_Float := Long_Float (Oversampling);
    begin
-      Runtime.Call (Set_Oversampling_Bind, "SystemFont", "set_oversampling", 373806689, Godot.Handle (Self),
-         [Oversampling_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Oversampling_Bind, "SystemFont", "set_oversampling", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Oversampling_Argument'Address], System.Null_Address);
    end Set_Oversampling;
 
    Get_Oversampling_Bind : Runtime.Method_Cache;
@@ -281,8 +282,8 @@ package body Godot.SystemFont is
    function Get_Oversampling (Self : Godot.SystemFont.SystemFont) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Oversampling_Bind, "SystemFont", "get_oversampling", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Oversampling_Bind, "SystemFont", "get_oversampling", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Oversampling;
 
@@ -291,8 +292,8 @@ package body Godot.SystemFont is
    function Get_Font_Names (Self : Godot.SystemFont.SystemFont) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Font_Names_Bind, "SystemFont", "get_font_names", 1139954409, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Font_Names_Bind, "SystemFont", "get_font_names", 1139954409,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Font_Names;
 
@@ -300,8 +301,8 @@ package body Godot.SystemFont is
 
    procedure Set_Font_Names (Self : Godot.SystemFont.SystemFont; Names : Godot.PackedStringArray) is
    begin
-      Runtime.Call (Set_Font_Names_Bind, "SystemFont", "set_font_names", 4015028928, Godot.Handle (Self),
-         [Names.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Font_Names_Bind, "SystemFont", "set_font_names", 4015028928,
+         Runtime.Not_Null (Godot.Handle (Self)), [Names.Value.Native'Address], System.Null_Address);
    end Set_Font_Names;
 
    Get_Font_Italic_Bind : Runtime.Method_Cache;
@@ -309,8 +310,8 @@ package body Godot.SystemFont is
    function Get_Font_Italic (Self : Godot.SystemFont.SystemFont) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Font_Italic_Bind, "SystemFont", "get_font_italic", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Font_Italic_Bind, "SystemFont", "get_font_italic", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Font_Italic;
 
@@ -319,8 +320,8 @@ package body Godot.SystemFont is
    procedure Set_Font_Italic (Self : Godot.SystemFont.SystemFont; Italic : Boolean) is
       Italic_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Italic);
    begin
-      Runtime.Call (Set_Font_Italic_Bind, "SystemFont", "set_font_italic", 2586408642, Godot.Handle (Self),
-         [Italic_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Font_Italic_Bind, "SystemFont", "set_font_italic", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Italic_Argument'Address], System.Null_Address);
    end Set_Font_Italic;
 
    Set_Font_Weight_Bind : Runtime.Method_Cache;
@@ -328,8 +329,8 @@ package body Godot.SystemFont is
    procedure Set_Font_Weight (Self : Godot.SystemFont.SystemFont; Weight : Integer) is
       Weight_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Weight);
    begin
-      Runtime.Call (Set_Font_Weight_Bind, "SystemFont", "set_font_weight", 1286410249, Godot.Handle (Self),
-         [Weight_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Font_Weight_Bind, "SystemFont", "set_font_weight", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Weight_Argument'Address], System.Null_Address);
    end Set_Font_Weight;
 
    Set_Font_Stretch_Bind : Runtime.Method_Cache;
@@ -337,8 +338,8 @@ package body Godot.SystemFont is
    procedure Set_Font_Stretch (Self : Godot.SystemFont.SystemFont; Stretch : Integer) is
       Stretch_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Stretch);
    begin
-      Runtime.Call (Set_Font_Stretch_Bind, "SystemFont", "set_font_stretch", 1286410249, Godot.Handle (Self),
-         [Stretch_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Font_Stretch_Bind, "SystemFont", "set_font_stretch", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Stretch_Argument'Address], System.Null_Address);
    end Set_Font_Stretch;
 
    package body Extension is
@@ -354,6 +355,15 @@ package body Godot.SystemFont is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -407,8 +417,167 @@ package body Godot.SystemFont is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -417,7 +586,7 @@ package body Godot.SystemFont is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("SystemFont", Godot.SystemFont.SystemFont'Tag, Make'Access);
+      Runtime.Register_Class ("SystemFont", Godot.SystemFont.SystemFont'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

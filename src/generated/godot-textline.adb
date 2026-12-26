@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Font;
 with Godot.Runtime;
 with Godot.TextServer;
@@ -27,15 +28,15 @@ package body Godot.TextLine is
 
    function Create return TextLine'Class is
    begin
-      return TextLine'Class (Runtime.Construct_Object ("TextLine", TextLine'Tag, Counted => True));
+      return TextLine'Class (Runtime.Construct_Object ("TextLine", TextLine'Tag));
    end Create;
 
    Clear_Bind : Runtime.Method_Cache;
 
    procedure Clear (Self : Godot.TextLine.TextLine) is
    begin
-      Runtime.Call (Clear_Bind, "TextLine", "clear", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Clear_Bind, "TextLine", "clear", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear;
 
    Duplicate_Bind : Runtime.Method_Cache;
@@ -43,10 +44,9 @@ package body Godot.TextLine is
    function Duplicate (Self : Godot.TextLine.TextLine) return Godot.TextLine.TextLine'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Duplicate_Bind, "TextLine", "duplicate", 1912703884, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
-      return Godot.TextLine.TextLine'Class (Runtime.Wrap (Result, Godot.TextLine.TextLine'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Duplicate_Bind, "TextLine", "duplicate", 1912703884, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.TextLine.TextLine'Class (Runtime.Wrap (Result, Godot.TextLine.TextLine'Tag, Owned => True));
    end Duplicate;
 
    Set_Direction_Bind : Runtime.Method_Cache;
@@ -55,8 +55,8 @@ package body Godot.TextLine is
       Direction_Value_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.TextServer.Direction'Enum_Rep (Direction_Value);
    begin
-      Runtime.Call (Set_Direction_Bind, "TextLine", "set_direction", 1418190634, Godot.Handle (Self),
-         [Direction_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Direction_Bind, "TextLine", "set_direction", 1418190634,
+         Runtime.Not_Null (Godot.Handle (Self)), [Direction_Value_Argument'Address], System.Null_Address);
    end Set_Direction;
 
    Get_Direction_Bind : Runtime.Method_Cache;
@@ -64,8 +64,8 @@ package body Godot.TextLine is
    function Get_Direction (Self : Godot.TextLine.TextLine) return Godot.TextServer.Direction is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Direction_Bind, "TextLine", "get_direction", 2516697328, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Direction_Bind, "TextLine", "get_direction", 2516697328,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.Direction'Enum_Val (Result);
    end Get_Direction;
 
@@ -75,7 +75,7 @@ package body Godot.TextLine is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Inferred_Direction_Bind, "TextLine", "get_inferred_direction", 2516697328,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.Direction'Enum_Val (Result);
    end Get_Inferred_Direction;
 
@@ -85,8 +85,8 @@ package body Godot.TextLine is
       Orientation_Value_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.TextServer.Orientation'Enum_Rep (Orientation_Value);
    begin
-      Runtime.Call (Set_Orientation_Bind, "TextLine", "set_orientation", 42823726, Godot.Handle (Self),
-         [Orientation_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Orientation_Bind, "TextLine", "set_orientation", 42823726,
+         Runtime.Not_Null (Godot.Handle (Self)), [Orientation_Value_Argument'Address], System.Null_Address);
    end Set_Orientation;
 
    Get_Orientation_Bind : Runtime.Method_Cache;
@@ -94,8 +94,8 @@ package body Godot.TextLine is
    function Get_Orientation (Self : Godot.TextLine.TextLine) return Godot.TextServer.Orientation is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Orientation_Bind, "TextLine", "get_orientation", 175768116, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Orientation_Bind, "TextLine", "get_orientation", 175768116,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.Orientation'Enum_Val (Result);
    end Get_Orientation;
 
@@ -104,8 +104,8 @@ package body Godot.TextLine is
    procedure Set_Preserve_Invalid (Self : Godot.TextLine.TextLine; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Preserve_Invalid_Bind, "TextLine", "set_preserve_invalid", 2586408642, Godot.Handle (Self),
-         [Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Preserve_Invalid_Bind, "TextLine", "set_preserve_invalid", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Preserve_Invalid;
 
    Get_Preserve_Invalid_Bind : Runtime.Method_Cache;
@@ -113,8 +113,8 @@ package body Godot.TextLine is
    function Get_Preserve_Invalid (Self : Godot.TextLine.TextLine) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Preserve_Invalid_Bind, "TextLine", "get_preserve_invalid", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Preserve_Invalid_Bind, "TextLine", "get_preserve_invalid", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Preserve_Invalid;
 
@@ -123,8 +123,8 @@ package body Godot.TextLine is
    procedure Set_Preserve_Control (Self : Godot.TextLine.TextLine; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Preserve_Control_Bind, "TextLine", "set_preserve_control", 2586408642, Godot.Handle (Self),
-         [Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Preserve_Control_Bind, "TextLine", "set_preserve_control", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Preserve_Control;
 
    Get_Preserve_Control_Bind : Runtime.Method_Cache;
@@ -132,8 +132,8 @@ package body Godot.TextLine is
    function Get_Preserve_Control (Self : Godot.TextLine.TextLine) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Preserve_Control_Bind, "TextLine", "get_preserve_control", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Preserve_Control_Bind, "TextLine", "get_preserve_control", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Preserve_Control;
 
@@ -141,8 +141,8 @@ package body Godot.TextLine is
 
    procedure Set_Bidi_Override (Self : Godot.TextLine.TextLine; Override : Godot.GArray) is
    begin
-      Runtime.Call (Set_Bidi_Override_Bind, "TextLine", "set_bidi_override", 381264803, Godot.Handle (Self),
-         [Override.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Bidi_Override_Bind, "TextLine", "set_bidi_override", 381264803,
+         Runtime.Not_Null (Godot.Handle (Self)), [Override.Value.Native'Address], System.Null_Address);
    end Set_Bidi_Override;
 
    Add_String_Bind : Runtime.Method_Cache;
@@ -152,13 +152,13 @@ package body Godot.TextLine is
       Text       : Godot.GString;
       Font_Value : Godot.Font.Font'Class;
       Font_Size  : Integer;
-      Language   : Godot.GString := +"";
+      Language   : Godot.GString := "";
       Meta       : Godot.Variant := Godot.NIL) return Boolean is
       Font_Value_Argument : aliased constant System.Address := Godot.Handle (Font_Value);
       Font_Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Font_Size);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Add_String_Bind, "TextLine", "add_string", 621426851, Godot.Handle (Self),
+      Runtime.Call (Add_String_Bind, "TextLine", "add_string", 621426851, Runtime.Not_Null (Godot.Handle (Self)),
          [Text.Value.Native'Address, Font_Value_Argument'Address, Font_Size_Argument'Address,
          Language.Value.Native'Address, Meta.Value.Native'Address], Result'Address);
       return Result /= 0;
@@ -180,7 +180,7 @@ package body Godot.TextLine is
       Baseline_Argument : aliased constant Long_Float := Long_Float (Baseline);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Add_Object_Bind, "TextLine", "add_object", 1316529304, Godot.Handle (Self),
+      Runtime.Call (Add_Object_Bind, "TextLine", "add_object", 1316529304, Runtime.Not_Null (Godot.Handle (Self)),
          [Key.Value.Native'Address, Size_Argument'Address, Inline_Align_Argument'Address, Length_Argument'Address,
          Baseline_Argument'Address], Result'Address);
       return Result /= 0;
@@ -200,9 +200,9 @@ package body Godot.TextLine is
       Baseline_Argument : aliased constant Long_Float := Long_Float (Baseline);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Resize_Object_Bind, "TextLine", "resize_object", 2095776372, Godot.Handle (Self),
-         [Key.Value.Native'Address, Size_Argument'Address, Inline_Align_Argument'Address, Baseline_Argument'Address],
-         Result'Address);
+      Runtime.Call (Resize_Object_Bind, "TextLine", "resize_object", 2095776372,
+         Runtime.Not_Null (Godot.Handle (Self)), [Key.Value.Native'Address, Size_Argument'Address,
+         Inline_Align_Argument'Address, Baseline_Argument'Address], Result'Address);
       return Result /= 0;
    end Resize_Object;
 
@@ -211,7 +211,7 @@ package body Godot.TextLine is
    function Has_Object (Self : Godot.TextLine.TextLine; Key : Godot.Variant) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Object_Bind, "TextLine", "has_object", 77467830, Godot.Handle (Self),
+      Runtime.Call (Has_Object_Bind, "TextLine", "has_object", 77467830, Runtime.Not_Null (Godot.Handle (Self)),
          [Key.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Has_Object;
@@ -221,8 +221,8 @@ package body Godot.TextLine is
    procedure Set_Width (Self : Godot.TextLine.TextLine; Width : Float) is
       Width_Argument : aliased constant Long_Float := Long_Float (Width);
    begin
-      Runtime.Call (Set_Width_Bind, "TextLine", "set_width", 373806689, Godot.Handle (Self), [Width_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Set_Width_Bind, "TextLine", "set_width", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
+         [Width_Argument'Address], System.Null_Address);
    end Set_Width;
 
    Get_Width_Bind : Runtime.Method_Cache;
@@ -230,8 +230,8 @@ package body Godot.TextLine is
    function Get_Width (Self : Godot.TextLine.TextLine) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Width_Bind, "TextLine", "get_width", 1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Width_Bind, "TextLine", "get_width", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Width;
 
@@ -244,7 +244,7 @@ package body Godot.TextLine is
         Godot.Global_Scope.HorizontalAlignment'Enum_Rep (Alignment);
    begin
       Runtime.Call (Set_Horizontal_Alignment_Bind, "TextLine", "set_horizontal_alignment", 2312603777,
-         Godot.Handle (Self), [Alignment_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Alignment_Argument'Address], System.Null_Address);
    end Set_Horizontal_Alignment;
 
    Get_Horizontal_Alignment_Bind : Runtime.Method_Cache;
@@ -253,7 +253,7 @@ package body Godot.TextLine is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Horizontal_Alignment_Bind, "TextLine", "get_horizontal_alignment", 341400642,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Global_Scope.HorizontalAlignment'Enum_Val (Result);
    end Get_Horizontal_Alignment;
 
@@ -261,7 +261,7 @@ package body Godot.TextLine is
 
    procedure Tab_Align (Self : Godot.TextLine.TextLine; Tab_Stops : Godot.PackedFloat32Array) is
    begin
-      Runtime.Call (Tab_Align_Bind, "TextLine", "tab_align", 2899603908, Godot.Handle (Self),
+      Runtime.Call (Tab_Align_Bind, "TextLine", "tab_align", 2899603908, Runtime.Not_Null (Godot.Handle (Self)),
          [Tab_Stops.Value.Native'Address], System.Null_Address);
    end Tab_Align;
 
@@ -270,7 +270,7 @@ package body Godot.TextLine is
    procedure Set_Flags (Self : Godot.TextLine.TextLine; Flags : Godot.TextServer.JustificationFlag) is
       Flags_Argument : aliased constant Interfaces.Integer_64 := Runtime.To_Integer_64 (Interfaces.Unsigned_64 (Flags));
    begin
-      Runtime.Call (Set_Flags_Bind, "TextLine", "set_flags", 2877345813, Godot.Handle (Self),
+      Runtime.Call (Set_Flags_Bind, "TextLine", "set_flags", 2877345813, Runtime.Not_Null (Godot.Handle (Self)),
          [Flags_Argument'Address], System.Null_Address);
    end Set_Flags;
 
@@ -279,8 +279,8 @@ package body Godot.TextLine is
    function Get_Flags (Self : Godot.TextLine.TextLine) return Godot.TextServer.JustificationFlag is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Flags_Bind, "TextLine", "get_flags", 1583363614, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Flags_Bind, "TextLine", "get_flags", 1583363614, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.JustificationFlag (Runtime.To_Unsigned_64 (Result));
    end Get_Flags;
 
@@ -293,7 +293,7 @@ package body Godot.TextLine is
         Godot.TextServer.OverrunBehavior'Enum_Rep (Overrun_Behavior);
    begin
       Runtime.Call (Set_Text_Overrun_Behavior_Bind, "TextLine", "set_text_overrun_behavior", 1008890932,
-         Godot.Handle (Self), [Overrun_Behavior_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Overrun_Behavior_Argument'Address], System.Null_Address);
    end Set_Text_Overrun_Behavior;
 
    Get_Text_Overrun_Behavior_Bind : Runtime.Method_Cache;
@@ -302,7 +302,7 @@ package body Godot.TextLine is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Text_Overrun_Behavior_Bind, "TextLine", "get_text_overrun_behavior", 3779142101,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.OverrunBehavior'Enum_Val (Result);
    end Get_Text_Overrun_Behavior;
 
@@ -310,8 +310,8 @@ package body Godot.TextLine is
 
    procedure Set_Ellipsis_Char (Self : Godot.TextLine.TextLine; Char : Godot.GString) is
    begin
-      Runtime.Call (Set_Ellipsis_Char_Bind, "TextLine", "set_ellipsis_char", 83702148, Godot.Handle (Self),
-         [Char.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Ellipsis_Char_Bind, "TextLine", "set_ellipsis_char", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Char.Value.Native'Address], System.Null_Address);
    end Set_Ellipsis_Char;
 
    Get_Ellipsis_Char_Bind : Runtime.Method_Cache;
@@ -319,8 +319,8 @@ package body Godot.TextLine is
    function Get_Ellipsis_Char (Self : Godot.TextLine.TextLine) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Ellipsis_Char_Bind, "TextLine", "get_ellipsis_char", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Ellipsis_Char_Bind, "TextLine", "get_ellipsis_char", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Ellipsis_Char;
 
@@ -329,7 +329,7 @@ package body Godot.TextLine is
    function Get_Objects (Self : Godot.TextLine.TextLine) return Godot.GArray is
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Objects_Bind, "TextLine", "get_objects", 3995934104, Godot.Handle (Self),
+      Runtime.Call (Get_Objects_Bind, "TextLine", "get_objects", 3995934104, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Objects;
@@ -339,8 +339,8 @@ package body Godot.TextLine is
    function Get_Object_Rect (Self : Godot.TextLine.TextLine; Key : Godot.Variant) return Godot.Rect2 is
       Result : aliased Godot.Rect2;
    begin
-      Runtime.Call (Get_Object_Rect_Bind, "TextLine", "get_object_rect", 1742700391, Godot.Handle (Self),
-         [Key.Value.Native'Address], Result'Address);
+      Runtime.Call (Get_Object_Rect_Bind, "TextLine", "get_object_rect", 1742700391,
+         Runtime.Not_Null (Godot.Handle (Self)), [Key.Value.Native'Address], Result'Address);
       return Result;
    end Get_Object_Rect;
 
@@ -349,8 +349,8 @@ package body Godot.TextLine is
    function Get_Size (Self : Godot.TextLine.TextLine) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Size_Bind, "TextLine", "get_size", 3341600327, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Size_Bind, "TextLine", "get_size", 3341600327, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Size;
 
@@ -359,8 +359,8 @@ package body Godot.TextLine is
    function Get_Rid (Self : Godot.TextLine.TextLine) return Godot.RID is
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Get_Rid_Bind, "TextLine", "get_rid", 2944877500, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Rid_Bind, "TextLine", "get_rid", 2944877500, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Rid;
 
@@ -369,8 +369,8 @@ package body Godot.TextLine is
    function Get_Line_Ascent (Self : Godot.TextLine.TextLine) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Line_Ascent_Bind, "TextLine", "get_line_ascent", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Line_Ascent_Bind, "TextLine", "get_line_ascent", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Line_Ascent;
 
@@ -379,8 +379,8 @@ package body Godot.TextLine is
    function Get_Line_Descent (Self : Godot.TextLine.TextLine) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Line_Descent_Bind, "TextLine", "get_line_descent", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Line_Descent_Bind, "TextLine", "get_line_descent", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Line_Descent;
 
@@ -389,8 +389,8 @@ package body Godot.TextLine is
    function Get_Line_Width (Self : Godot.TextLine.TextLine) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Line_Width_Bind, "TextLine", "get_line_width", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Line_Width_Bind, "TextLine", "get_line_width", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Line_Width;
 
@@ -400,7 +400,7 @@ package body Godot.TextLine is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Line_Underline_Position_Bind, "TextLine", "get_line_underline_position", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Line_Underline_Position;
 
@@ -410,7 +410,7 @@ package body Godot.TextLine is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Line_Underline_Thickness_Bind, "TextLine", "get_line_underline_thickness", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Line_Underline_Thickness;
 
@@ -427,8 +427,9 @@ package body Godot.TextLine is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
       Oversampling_Argument : aliased constant Long_Float := Long_Float (Oversampling);
    begin
-      Runtime.Call (Draw_Bind, "TextLine", "draw", 3625105422, Godot.Handle (Self), [Canvas_Argument'Address,
-         Pos_Argument'Address, Color_Value_Argument'Address, Oversampling_Argument'Address], System.Null_Address);
+      Runtime.Call (Draw_Bind, "TextLine", "draw", 3625105422, Runtime.Not_Null (Godot.Handle (Self)),
+         [Canvas_Argument'Address, Pos_Argument'Address, Color_Value_Argument'Address, Oversampling_Argument'Address],
+         System.Null_Address);
    end Draw;
 
    Draw_Outline_Bind : Runtime.Method_Cache;
@@ -446,7 +447,7 @@ package body Godot.TextLine is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
       Oversampling_Argument : aliased constant Long_Float := Long_Float (Oversampling);
    begin
-      Runtime.Call (Draw_Outline_Bind, "TextLine", "draw_outline", 2592177763, Godot.Handle (Self),
+      Runtime.Call (Draw_Outline_Bind, "TextLine", "draw_outline", 2592177763, Runtime.Not_Null (Godot.Handle (Self)),
          [Canvas_Argument'Address, Pos_Argument'Address, Outline_Size_Argument'Address, Color_Value_Argument'Address,
          Oversampling_Argument'Address], System.Null_Address);
    end Draw_Outline;
@@ -457,8 +458,8 @@ package body Godot.TextLine is
       Coords_Argument : aliased constant Long_Float := Long_Float (Coords);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Hit_Test_Bind, "TextLine", "hit_test", 2401831903, Godot.Handle (Self), [Coords_Argument'Address],
-         Result'Address);
+      Runtime.Call (Hit_Test_Bind, "TextLine", "hit_test", 2401831903, Runtime.Not_Null (Godot.Handle (Self)),
+         [Coords_Argument'Address], Result'Address);
       return Integer (Result);
    end Hit_Test;
 
@@ -476,6 +477,15 @@ package body Godot.TextLine is
          return Conversions.To_Address (Instance);
       end New_Instance;
 
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
+
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
       begin
@@ -488,8 +498,167 @@ package body Godot.TextLine is
       begin
          Class := Registry.New_Class (Name, "TextLine", New_Instance'Unrestricted_Access,
            Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -498,7 +667,7 @@ package body Godot.TextLine is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("TextLine", Godot.TextLine.TextLine'Tag, Make'Access);
+      Runtime.Register_Class ("TextLine", Godot.TextLine.TextLine'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

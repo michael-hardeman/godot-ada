@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.HBoxContainer;
 with Godot.InputEvent;
 with Godot.Runtime;
@@ -34,14 +35,14 @@ package body Godot.GraphNode is
 
    function Create return GraphNode'Class is
    begin
-      return GraphNode'Class (Runtime.Construct_Object ("GraphNode", GraphNode'Tag, Counted => False));
+      return GraphNode'Class (Runtime.Construct_Object ("GraphNode", GraphNode'Tag));
    end Create;
 
    Set_Title_Bind : Runtime.Method_Cache;
 
    procedure Set_Title (Self : Godot.GraphNode.GraphNode; Title : Godot.GString) is
    begin
-      Runtime.Call (Set_Title_Bind, "GraphNode", "set_title", 83702148, Godot.Handle (Self),
+      Runtime.Call (Set_Title_Bind, "GraphNode", "set_title", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
          [Title.Value.Native'Address], System.Null_Address);
    end Set_Title;
 
@@ -50,8 +51,8 @@ package body Godot.GraphNode is
    function Get_Title (Self : Godot.GraphNode.GraphNode) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Title_Bind, "GraphNode", "get_title", 201670096, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Title_Bind, "GraphNode", "get_title", 201670096, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Title;
 
@@ -60,10 +61,10 @@ package body Godot.GraphNode is
    function Get_Titlebar_Hbox (Self : Godot.GraphNode.GraphNode) return Godot.HBoxContainer.HBoxContainer'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Titlebar_Hbox_Bind, "GraphNode", "get_titlebar_hbox", 3590609951, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Titlebar_Hbox_Bind, "GraphNode", "get_titlebar_hbox", 3590609951,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.HBoxContainer.HBoxContainer'Class (Runtime.Wrap (Result, Godot.HBoxContainer.HBoxContainer'Tag,
-         Counted => False, Owned => True));
+         Owned => False));
    end Get_Titlebar_Hbox;
 
    Set_Slot_Bind : Runtime.Method_Cache;
@@ -91,7 +92,35 @@ package body Godot.GraphNode is
       Custom_Icon_Right_Argument : aliased constant System.Address := Godot.Handle (Custom_Icon_Right);
       Draw_Stylebox_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Draw_Stylebox);
    begin
-      Runtime.Call (Set_Slot_Bind, "GraphNode", "set_slot", 2873310869, Godot.Handle (Self),
+      Runtime.Call (Set_Slot_Bind, "GraphNode", "set_slot", 2873310869, Runtime.Not_Null (Godot.Handle (Self)),
+         [Slot_Index_Argument'Address, Enable_Left_Port_Argument'Address, Type_Left_Argument'Address,
+         Color_Left_Argument'Address, Enable_Right_Port_Argument'Address, Type_Right_Argument'Address,
+         Color_Right_Argument'Address, Custom_Icon_Left_Argument'Address, Custom_Icon_Right_Argument'Address,
+         Draw_Stylebox_Argument'Address], System.Null_Address);
+   end Set_Slot;
+
+   procedure Set_Slot
+     (Self              : Godot.GraphNode.GraphNode;
+      Slot_Index        : Integer;
+      Enable_Left_Port  : Boolean;
+      Type_Left         : Integer;
+      Color_Left        : Godot.Color;
+      Enable_Right_Port : Boolean;
+      Type_Right        : Integer;
+      Color_Right       : Godot.Color;
+      Draw_Stylebox     : Boolean := True) is
+      Slot_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Slot_Index);
+      Enable_Left_Port_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable_Left_Port);
+      Type_Left_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Type_Left);
+      Color_Left_Argument : aliased constant Godot.Color := Color_Left;
+      Enable_Right_Port_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable_Right_Port);
+      Type_Right_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Type_Right);
+      Color_Right_Argument : aliased constant Godot.Color := Color_Right;
+      Custom_Icon_Left_Argument : aliased constant System.Address := System.Null_Address;
+      Custom_Icon_Right_Argument : aliased constant System.Address := System.Null_Address;
+      Draw_Stylebox_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Draw_Stylebox);
+   begin
+      Runtime.Call (Set_Slot_Bind, "GraphNode", "set_slot", 2873310869, Runtime.Not_Null (Godot.Handle (Self)),
          [Slot_Index_Argument'Address, Enable_Left_Port_Argument'Address, Type_Left_Argument'Address,
          Color_Left_Argument'Address, Enable_Right_Port_Argument'Address, Type_Right_Argument'Address,
          Color_Right_Argument'Address, Custom_Icon_Left_Argument'Address, Custom_Icon_Right_Argument'Address,
@@ -103,7 +132,7 @@ package body Godot.GraphNode is
    procedure Clear_Slot (Self : Godot.GraphNode.GraphNode; Slot_Index : Integer) is
       Slot_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Slot_Index);
    begin
-      Runtime.Call (Clear_Slot_Bind, "GraphNode", "clear_slot", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Clear_Slot_Bind, "GraphNode", "clear_slot", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Slot_Index_Argument'Address], System.Null_Address);
    end Clear_Slot;
 
@@ -111,8 +140,8 @@ package body Godot.GraphNode is
 
    procedure Clear_All_Slots (Self : Godot.GraphNode.GraphNode) is
    begin
-      Runtime.Call (Clear_All_Slots_Bind, "GraphNode", "clear_all_slots", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Clear_All_Slots_Bind, "GraphNode", "clear_all_slots", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear_All_Slots;
 
    Is_Slot_Enabled_Left_Bind : Runtime.Method_Cache;
@@ -121,8 +150,8 @@ package body Godot.GraphNode is
       Slot_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Slot_Index);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Slot_Enabled_Left_Bind, "GraphNode", "is_slot_enabled_left", 1116898809, Godot.Handle (Self),
-         [Slot_Index_Argument'Address], Result'Address);
+      Runtime.Call (Is_Slot_Enabled_Left_Bind, "GraphNode", "is_slot_enabled_left", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Slot_Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Slot_Enabled_Left;
 
@@ -135,8 +164,9 @@ package body Godot.GraphNode is
       Slot_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Slot_Index);
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Slot_Enabled_Left_Bind, "GraphNode", "set_slot_enabled_left", 300928843, Godot.Handle (Self),
-         [Slot_Index_Argument'Address, Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Slot_Enabled_Left_Bind, "GraphNode", "set_slot_enabled_left", 300928843,
+         Runtime.Not_Null (Godot.Handle (Self)), [Slot_Index_Argument'Address, Enable_Argument'Address],
+         System.Null_Address);
    end Set_Slot_Enabled_Left;
 
    Set_Slot_Type_Left_Bind : Runtime.Method_Cache;
@@ -148,8 +178,9 @@ package body Godot.GraphNode is
       Slot_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Slot_Index);
       Type_Value_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Type_Value);
    begin
-      Runtime.Call (Set_Slot_Type_Left_Bind, "GraphNode", "set_slot_type_left", 3937882851, Godot.Handle (Self),
-         [Slot_Index_Argument'Address, Type_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Slot_Type_Left_Bind, "GraphNode", "set_slot_type_left", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [Slot_Index_Argument'Address, Type_Value_Argument'Address],
+         System.Null_Address);
    end Set_Slot_Type_Left;
 
    Get_Slot_Type_Left_Bind : Runtime.Method_Cache;
@@ -158,8 +189,8 @@ package body Godot.GraphNode is
       Slot_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Slot_Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Slot_Type_Left_Bind, "GraphNode", "get_slot_type_left", 923996154, Godot.Handle (Self),
-         [Slot_Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Slot_Type_Left_Bind, "GraphNode", "get_slot_type_left", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Slot_Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Slot_Type_Left;
 
@@ -172,8 +203,9 @@ package body Godot.GraphNode is
       Slot_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Slot_Index);
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
-      Runtime.Call (Set_Slot_Color_Left_Bind, "GraphNode", "set_slot_color_left", 2878471219, Godot.Handle (Self),
-         [Slot_Index_Argument'Address, Color_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Slot_Color_Left_Bind, "GraphNode", "set_slot_color_left", 2878471219,
+         Runtime.Not_Null (Godot.Handle (Self)), [Slot_Index_Argument'Address, Color_Value_Argument'Address],
+         System.Null_Address);
    end Set_Slot_Color_Left;
 
    Get_Slot_Color_Left_Bind : Runtime.Method_Cache;
@@ -182,8 +214,8 @@ package body Godot.GraphNode is
       Slot_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Slot_Index);
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Slot_Color_Left_Bind, "GraphNode", "get_slot_color_left", 3457211756, Godot.Handle (Self),
-         [Slot_Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Slot_Color_Left_Bind, "GraphNode", "get_slot_color_left", 3457211756,
+         Runtime.Not_Null (Godot.Handle (Self)), [Slot_Index_Argument'Address], Result'Address);
       return Result;
    end Get_Slot_Color_Left;
 
@@ -197,7 +229,8 @@ package body Godot.GraphNode is
       Custom_Icon_Argument : aliased constant System.Address := Godot.Handle (Custom_Icon);
    begin
       Runtime.Call (Set_Slot_Custom_Icon_Left_Bind, "GraphNode", "set_slot_custom_icon_left", 666127730,
-         Godot.Handle (Self), [Slot_Index_Argument'Address, Custom_Icon_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Slot_Index_Argument'Address, Custom_Icon_Argument'Address],
+         System.Null_Address);
    end Set_Slot_Custom_Icon_Left;
 
    Get_Slot_Custom_Icon_Left_Bind : Runtime.Method_Cache;
@@ -209,9 +242,8 @@ package body Godot.GraphNode is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Slot_Custom_Icon_Left_Bind, "GraphNode", "get_slot_custom_icon_left", 3536238170,
-         Godot.Handle (Self), [Slot_Index_Argument'Address], Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+         Runtime.Not_Null (Godot.Handle (Self)), [Slot_Index_Argument'Address], Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Slot_Custom_Icon_Left;
 
    Set_Slot_Metadata_Left_Bind : Runtime.Method_Cache;
@@ -223,7 +255,8 @@ package body Godot.GraphNode is
       Slot_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Slot_Index);
    begin
       Runtime.Call (Set_Slot_Metadata_Left_Bind, "GraphNode", "set_slot_metadata_left", 2152698145,
-         Godot.Handle (Self), [Slot_Index_Argument'Address, Value.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Slot_Index_Argument'Address, Value.Value.Native'Address],
+         System.Null_Address);
    end Set_Slot_Metadata_Left;
 
    Get_Slot_Metadata_Left_Bind : Runtime.Method_Cache;
@@ -233,7 +266,7 @@ package body Godot.GraphNode is
       Result : aliased Godot.Variant;
    begin
       Runtime.Call (Get_Slot_Metadata_Left_Bind, "GraphNode", "get_slot_metadata_left", 4227898402,
-         Godot.Handle (Self), [Slot_Index_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Slot_Index_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Slot_Metadata_Left;
 
@@ -243,8 +276,8 @@ package body Godot.GraphNode is
       Slot_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Slot_Index);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Slot_Enabled_Right_Bind, "GraphNode", "is_slot_enabled_right", 1116898809, Godot.Handle (Self),
-         [Slot_Index_Argument'Address], Result'Address);
+      Runtime.Call (Is_Slot_Enabled_Right_Bind, "GraphNode", "is_slot_enabled_right", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Slot_Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Slot_Enabled_Right;
 
@@ -258,7 +291,8 @@ package body Godot.GraphNode is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Slot_Enabled_Right_Bind, "GraphNode", "set_slot_enabled_right", 300928843,
-         Godot.Handle (Self), [Slot_Index_Argument'Address, Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Slot_Index_Argument'Address, Enable_Argument'Address],
+         System.Null_Address);
    end Set_Slot_Enabled_Right;
 
    Set_Slot_Type_Right_Bind : Runtime.Method_Cache;
@@ -270,8 +304,9 @@ package body Godot.GraphNode is
       Slot_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Slot_Index);
       Type_Value_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Type_Value);
    begin
-      Runtime.Call (Set_Slot_Type_Right_Bind, "GraphNode", "set_slot_type_right", 3937882851, Godot.Handle (Self),
-         [Slot_Index_Argument'Address, Type_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Slot_Type_Right_Bind, "GraphNode", "set_slot_type_right", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [Slot_Index_Argument'Address, Type_Value_Argument'Address],
+         System.Null_Address);
    end Set_Slot_Type_Right;
 
    Get_Slot_Type_Right_Bind : Runtime.Method_Cache;
@@ -280,8 +315,8 @@ package body Godot.GraphNode is
       Slot_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Slot_Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Slot_Type_Right_Bind, "GraphNode", "get_slot_type_right", 923996154, Godot.Handle (Self),
-         [Slot_Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Slot_Type_Right_Bind, "GraphNode", "get_slot_type_right", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Slot_Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Slot_Type_Right;
 
@@ -294,8 +329,9 @@ package body Godot.GraphNode is
       Slot_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Slot_Index);
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
-      Runtime.Call (Set_Slot_Color_Right_Bind, "GraphNode", "set_slot_color_right", 2878471219, Godot.Handle (Self),
-         [Slot_Index_Argument'Address, Color_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Slot_Color_Right_Bind, "GraphNode", "set_slot_color_right", 2878471219,
+         Runtime.Not_Null (Godot.Handle (Self)), [Slot_Index_Argument'Address, Color_Value_Argument'Address],
+         System.Null_Address);
    end Set_Slot_Color_Right;
 
    Get_Slot_Color_Right_Bind : Runtime.Method_Cache;
@@ -304,8 +340,8 @@ package body Godot.GraphNode is
       Slot_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Slot_Index);
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Slot_Color_Right_Bind, "GraphNode", "get_slot_color_right", 3457211756, Godot.Handle (Self),
-         [Slot_Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Slot_Color_Right_Bind, "GraphNode", "get_slot_color_right", 3457211756,
+         Runtime.Not_Null (Godot.Handle (Self)), [Slot_Index_Argument'Address], Result'Address);
       return Result;
    end Get_Slot_Color_Right;
 
@@ -319,7 +355,8 @@ package body Godot.GraphNode is
       Custom_Icon_Argument : aliased constant System.Address := Godot.Handle (Custom_Icon);
    begin
       Runtime.Call (Set_Slot_Custom_Icon_Right_Bind, "GraphNode", "set_slot_custom_icon_right", 666127730,
-         Godot.Handle (Self), [Slot_Index_Argument'Address, Custom_Icon_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Slot_Index_Argument'Address, Custom_Icon_Argument'Address],
+         System.Null_Address);
    end Set_Slot_Custom_Icon_Right;
 
    Get_Slot_Custom_Icon_Right_Bind : Runtime.Method_Cache;
@@ -331,9 +368,8 @@ package body Godot.GraphNode is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Slot_Custom_Icon_Right_Bind, "GraphNode", "get_slot_custom_icon_right", 3536238170,
-         Godot.Handle (Self), [Slot_Index_Argument'Address], Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+         Runtime.Not_Null (Godot.Handle (Self)), [Slot_Index_Argument'Address], Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Slot_Custom_Icon_Right;
 
    Set_Slot_Metadata_Right_Bind : Runtime.Method_Cache;
@@ -345,7 +381,8 @@ package body Godot.GraphNode is
       Slot_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Slot_Index);
    begin
       Runtime.Call (Set_Slot_Metadata_Right_Bind, "GraphNode", "set_slot_metadata_right", 2152698145,
-         Godot.Handle (Self), [Slot_Index_Argument'Address, Value.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Slot_Index_Argument'Address, Value.Value.Native'Address],
+         System.Null_Address);
    end Set_Slot_Metadata_Right;
 
    Get_Slot_Metadata_Right_Bind : Runtime.Method_Cache;
@@ -355,7 +392,7 @@ package body Godot.GraphNode is
       Result : aliased Godot.Variant;
    begin
       Runtime.Call (Get_Slot_Metadata_Right_Bind, "GraphNode", "get_slot_metadata_right", 4227898402,
-         Godot.Handle (Self), [Slot_Index_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Slot_Index_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Slot_Metadata_Right;
 
@@ -365,8 +402,8 @@ package body Godot.GraphNode is
       Slot_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Slot_Index);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Slot_Draw_Stylebox_Bind, "GraphNode", "is_slot_draw_stylebox", 1116898809, Godot.Handle (Self),
-         [Slot_Index_Argument'Address], Result'Address);
+      Runtime.Call (Is_Slot_Draw_Stylebox_Bind, "GraphNode", "is_slot_draw_stylebox", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Slot_Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Slot_Draw_Stylebox;
 
@@ -380,7 +417,8 @@ package body Godot.GraphNode is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Slot_Draw_Stylebox_Bind, "GraphNode", "set_slot_draw_stylebox", 300928843,
-         Godot.Handle (Self), [Slot_Index_Argument'Address, Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Slot_Index_Argument'Address, Enable_Argument'Address],
+         System.Null_Address);
    end Set_Slot_Draw_Stylebox;
 
    Set_Ignore_Invalid_Connection_Type_Bind : Runtime.Method_Cache;
@@ -389,7 +427,7 @@ package body Godot.GraphNode is
       Ignore_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Ignore);
    begin
       Runtime.Call (Set_Ignore_Invalid_Connection_Type_Bind, "GraphNode", "set_ignore_invalid_connection_type",
-         2586408642, Godot.Handle (Self), [Ignore_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Ignore_Argument'Address], System.Null_Address);
    end Set_Ignore_Invalid_Connection_Type;
 
    Is_Ignoring_Valid_Connection_Type_Bind : Runtime.Method_Cache;
@@ -398,7 +436,7 @@ package body Godot.GraphNode is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Ignoring_Valid_Connection_Type_Bind, "GraphNode", "is_ignoring_valid_connection_type",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Ignoring_Valid_Connection_Type;
 
@@ -407,8 +445,8 @@ package body Godot.GraphNode is
    procedure Set_Slots_Focus_Mode (Self : Godot.GraphNode.GraphNode; Focus_Mode : Godot.Control.FocusMode) is
       Focus_Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.Control.FocusMode'Enum_Rep (Focus_Mode);
    begin
-      Runtime.Call (Set_Slots_Focus_Mode_Bind, "GraphNode", "set_slots_focus_mode", 3232914922, Godot.Handle (Self),
-         [Focus_Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Slots_Focus_Mode_Bind, "GraphNode", "set_slots_focus_mode", 3232914922,
+         Runtime.Not_Null (Godot.Handle (Self)), [Focus_Mode_Argument'Address], System.Null_Address);
    end Set_Slots_Focus_Mode;
 
    Get_Slots_Focus_Mode_Bind : Runtime.Method_Cache;
@@ -416,8 +454,8 @@ package body Godot.GraphNode is
    function Get_Slots_Focus_Mode (Self : Godot.GraphNode.GraphNode) return Godot.Control.FocusMode is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Slots_Focus_Mode_Bind, "GraphNode", "get_slots_focus_mode", 2132829277, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Slots_Focus_Mode_Bind, "GraphNode", "get_slots_focus_mode", 2132829277,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Control.FocusMode'Enum_Val (Result);
    end Get_Slots_Focus_Mode;
 
@@ -426,8 +464,8 @@ package body Godot.GraphNode is
    function Get_Input_Port_Count (Self : Godot.GraphNode.GraphNode) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Input_Port_Count_Bind, "GraphNode", "get_input_port_count", 2455072627, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Input_Port_Count_Bind, "GraphNode", "get_input_port_count", 2455072627,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Input_Port_Count;
 
@@ -438,7 +476,7 @@ package body Godot.GraphNode is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Input_Port_Position_Bind, "GraphNode", "get_input_port_position", 3114997196,
-         Godot.Handle (Self), [Port_Idx_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Port_Idx_Argument'Address], Result'Address);
       return Result;
    end Get_Input_Port_Position;
 
@@ -448,8 +486,8 @@ package body Godot.GraphNode is
       Port_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Port_Idx);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Input_Port_Type_Bind, "GraphNode", "get_input_port_type", 3744713108, Godot.Handle (Self),
-         [Port_Idx_Argument'Address], Result'Address);
+      Runtime.Call (Get_Input_Port_Type_Bind, "GraphNode", "get_input_port_type", 3744713108,
+         Runtime.Not_Null (Godot.Handle (Self)), [Port_Idx_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Input_Port_Type;
 
@@ -459,8 +497,8 @@ package body Godot.GraphNode is
       Port_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Port_Idx);
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Input_Port_Color_Bind, "GraphNode", "get_input_port_color", 2624840992, Godot.Handle (Self),
-         [Port_Idx_Argument'Address], Result'Address);
+      Runtime.Call (Get_Input_Port_Color_Bind, "GraphNode", "get_input_port_color", 2624840992,
+         Runtime.Not_Null (Godot.Handle (Self)), [Port_Idx_Argument'Address], Result'Address);
       return Result;
    end Get_Input_Port_Color;
 
@@ -470,8 +508,8 @@ package body Godot.GraphNode is
       Port_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Port_Idx);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Input_Port_Slot_Bind, "GraphNode", "get_input_port_slot", 3744713108, Godot.Handle (Self),
-         [Port_Idx_Argument'Address], Result'Address);
+      Runtime.Call (Get_Input_Port_Slot_Bind, "GraphNode", "get_input_port_slot", 3744713108,
+         Runtime.Not_Null (Godot.Handle (Self)), [Port_Idx_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Input_Port_Slot;
 
@@ -480,8 +518,8 @@ package body Godot.GraphNode is
    function Get_Output_Port_Count (Self : Godot.GraphNode.GraphNode) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Output_Port_Count_Bind, "GraphNode", "get_output_port_count", 2455072627, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Output_Port_Count_Bind, "GraphNode", "get_output_port_count", 2455072627,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Output_Port_Count;
 
@@ -492,7 +530,7 @@ package body Godot.GraphNode is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Output_Port_Position_Bind, "GraphNode", "get_output_port_position", 3114997196,
-         Godot.Handle (Self), [Port_Idx_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Port_Idx_Argument'Address], Result'Address);
       return Result;
    end Get_Output_Port_Position;
 
@@ -502,8 +540,8 @@ package body Godot.GraphNode is
       Port_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Port_Idx);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Output_Port_Type_Bind, "GraphNode", "get_output_port_type", 3744713108, Godot.Handle (Self),
-         [Port_Idx_Argument'Address], Result'Address);
+      Runtime.Call (Get_Output_Port_Type_Bind, "GraphNode", "get_output_port_type", 3744713108,
+         Runtime.Not_Null (Godot.Handle (Self)), [Port_Idx_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Output_Port_Type;
 
@@ -513,8 +551,8 @@ package body Godot.GraphNode is
       Port_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Port_Idx);
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Output_Port_Color_Bind, "GraphNode", "get_output_port_color", 2624840992, Godot.Handle (Self),
-         [Port_Idx_Argument'Address], Result'Address);
+      Runtime.Call (Get_Output_Port_Color_Bind, "GraphNode", "get_output_port_color", 2624840992,
+         Runtime.Not_Null (Godot.Handle (Self)), [Port_Idx_Argument'Address], Result'Address);
       return Result;
    end Get_Output_Port_Color;
 
@@ -524,8 +562,8 @@ package body Godot.GraphNode is
       Port_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Port_Idx);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Output_Port_Slot_Bind, "GraphNode", "get_output_port_slot", 3744713108, Godot.Handle (Self),
-         [Port_Idx_Argument'Address], Result'Address);
+      Runtime.Call (Get_Output_Port_Slot_Bind, "GraphNode", "get_output_port_slot", 3744713108,
+         Runtime.Not_Null (Godot.Handle (Self)), [Port_Idx_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Output_Port_Slot;
 
@@ -542,6 +580,15 @@ package body Godot.GraphNode is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -876,8 +923,167 @@ package body Godot.GraphNode is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -886,7 +1092,7 @@ package body Godot.GraphNode is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("GraphNode", Godot.GraphNode.GraphNode'Tag, Make'Access);
+      Runtime.Register_Class ("GraphNode", Godot.GraphNode.GraphNode'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Texture2D;
@@ -32,8 +33,8 @@ package body Godot.Light3D is
    procedure Set_Editor_Only (Self : Godot.Light3D.Light3D; Editor_Only : Boolean) is
       Editor_Only_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Editor_Only);
    begin
-      Runtime.Call (Set_Editor_Only_Bind, "Light3D", "set_editor_only", 2586408642, Godot.Handle (Self),
-         [Editor_Only_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Editor_Only_Bind, "Light3D", "set_editor_only", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Editor_Only_Argument'Address], System.Null_Address);
    end Set_Editor_Only;
 
    Is_Editor_Only_Bind : Runtime.Method_Cache;
@@ -41,8 +42,8 @@ package body Godot.Light3D is
    function Is_Editor_Only (Self : Godot.Light3D.Light3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Editor_Only_Bind, "Light3D", "is_editor_only", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Editor_Only_Bind, "Light3D", "is_editor_only", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Editor_Only;
 
@@ -55,7 +56,7 @@ package body Godot.Light3D is
       Param_Value_Argument : aliased constant Interfaces.Integer_64 := Godot.Light3D.Param'Enum_Rep (Param_Value);
       Value_Argument : aliased constant Long_Float := Long_Float (Value);
    begin
-      Runtime.Call (Set_Param_Bind, "Light3D", "set_param", 1722734213, Godot.Handle (Self),
+      Runtime.Call (Set_Param_Bind, "Light3D", "set_param", 1722734213, Runtime.Not_Null (Godot.Handle (Self)),
          [Param_Value_Argument'Address, Value_Argument'Address], System.Null_Address);
    end Set_Param;
 
@@ -65,7 +66,7 @@ package body Godot.Light3D is
       Param_Value_Argument : aliased constant Interfaces.Integer_64 := Godot.Light3D.Param'Enum_Rep (Param_Value);
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Param_Bind, "Light3D", "get_param", 1844084987, Godot.Handle (Self),
+      Runtime.Call (Get_Param_Bind, "Light3D", "get_param", 1844084987, Runtime.Not_Null (Godot.Handle (Self)),
          [Param_Value_Argument'Address], Result'Address);
       return Float (Result);
    end Get_Param;
@@ -75,7 +76,7 @@ package body Godot.Light3D is
    procedure Set_Shadow (Self : Godot.Light3D.Light3D; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Shadow_Bind, "Light3D", "set_shadow", 2586408642, Godot.Handle (Self),
+      Runtime.Call (Set_Shadow_Bind, "Light3D", "set_shadow", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
          [Enabled_Argument'Address], System.Null_Address);
    end Set_Shadow;
 
@@ -84,8 +85,8 @@ package body Godot.Light3D is
    function Has_Shadow (Self : Godot.Light3D.Light3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Shadow_Bind, "Light3D", "has_shadow", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Has_Shadow_Bind, "Light3D", "has_shadow", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Has_Shadow;
 
@@ -94,7 +95,7 @@ package body Godot.Light3D is
    procedure Set_Negative (Self : Godot.Light3D.Light3D; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Negative_Bind, "Light3D", "set_negative", 2586408642, Godot.Handle (Self),
+      Runtime.Call (Set_Negative_Bind, "Light3D", "set_negative", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
          [Enabled_Argument'Address], System.Null_Address);
    end Set_Negative;
 
@@ -103,8 +104,8 @@ package body Godot.Light3D is
    function Is_Negative (Self : Godot.Light3D.Light3D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Negative_Bind, "Light3D", "is_negative", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Is_Negative_Bind, "Light3D", "is_negative", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Negative;
 
@@ -113,8 +114,8 @@ package body Godot.Light3D is
    procedure Set_Cull_Mask (Self : Godot.Light3D.Light3D; Cull_Mask : Interfaces.Unsigned_32) is
       Cull_Mask_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Cull_Mask);
    begin
-      Runtime.Call (Set_Cull_Mask_Bind, "Light3D", "set_cull_mask", 1286410249, Godot.Handle (Self),
-         [Cull_Mask_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Cull_Mask_Bind, "Light3D", "set_cull_mask", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Cull_Mask_Argument'Address], System.Null_Address);
    end Set_Cull_Mask;
 
    Get_Cull_Mask_Bind : Runtime.Method_Cache;
@@ -122,8 +123,8 @@ package body Godot.Light3D is
    function Get_Cull_Mask (Self : Godot.Light3D.Light3D) return Interfaces.Unsigned_32 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Cull_Mask_Bind, "Light3D", "get_cull_mask", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Cull_Mask_Bind, "Light3D", "get_cull_mask", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Cull_Mask;
 
@@ -133,7 +134,7 @@ package body Godot.Light3D is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Enable_Distance_Fade_Bind, "Light3D", "set_enable_distance_fade", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Enable_Distance_Fade;
 
    Is_Distance_Fade_Enabled_Bind : Runtime.Method_Cache;
@@ -142,7 +143,7 @@ package body Godot.Light3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Distance_Fade_Enabled_Bind, "Light3D", "is_distance_fade_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Distance_Fade_Enabled;
 
@@ -152,7 +153,7 @@ package body Godot.Light3D is
       Distance_Argument : aliased constant Long_Float := Long_Float (Distance);
    begin
       Runtime.Call (Set_Distance_Fade_Begin_Bind, "Light3D", "set_distance_fade_begin", 373806689,
-         Godot.Handle (Self), [Distance_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Distance_Argument'Address], System.Null_Address);
    end Set_Distance_Fade_Begin;
 
    Get_Distance_Fade_Begin_Bind : Runtime.Method_Cache;
@@ -161,7 +162,7 @@ package body Godot.Light3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Distance_Fade_Begin_Bind, "Light3D", "get_distance_fade_begin", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Distance_Fade_Begin;
 
@@ -171,7 +172,7 @@ package body Godot.Light3D is
       Distance_Argument : aliased constant Long_Float := Long_Float (Distance);
    begin
       Runtime.Call (Set_Distance_Fade_Shadow_Bind, "Light3D", "set_distance_fade_shadow", 373806689,
-         Godot.Handle (Self), [Distance_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Distance_Argument'Address], System.Null_Address);
    end Set_Distance_Fade_Shadow;
 
    Get_Distance_Fade_Shadow_Bind : Runtime.Method_Cache;
@@ -180,7 +181,7 @@ package body Godot.Light3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Distance_Fade_Shadow_Bind, "Light3D", "get_distance_fade_shadow", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Distance_Fade_Shadow;
 
@@ -190,7 +191,7 @@ package body Godot.Light3D is
       Distance_Argument : aliased constant Long_Float := Long_Float (Distance);
    begin
       Runtime.Call (Set_Distance_Fade_Length_Bind, "Light3D", "set_distance_fade_length", 373806689,
-         Godot.Handle (Self), [Distance_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Distance_Argument'Address], System.Null_Address);
    end Set_Distance_Fade_Length;
 
    Get_Distance_Fade_Length_Bind : Runtime.Method_Cache;
@@ -199,7 +200,7 @@ package body Godot.Light3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Distance_Fade_Length_Bind, "Light3D", "get_distance_fade_length", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Distance_Fade_Length;
 
@@ -208,7 +209,7 @@ package body Godot.Light3D is
    procedure Set_Color (Self : Godot.Light3D.Light3D; Color_Value : Godot.Color) is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
-      Runtime.Call (Set_Color_Bind, "Light3D", "set_color", 2920490490, Godot.Handle (Self),
+      Runtime.Call (Set_Color_Bind, "Light3D", "set_color", 2920490490, Runtime.Not_Null (Godot.Handle (Self)),
          [Color_Value_Argument'Address], System.Null_Address);
    end Set_Color;
 
@@ -217,8 +218,8 @@ package body Godot.Light3D is
    function Get_Color (Self : Godot.Light3D.Light3D) return Godot.Color is
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Color_Bind, "Light3D", "get_color", 3444240500, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Color_Bind, "Light3D", "get_color", 3444240500, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Color;
 
@@ -228,7 +229,7 @@ package body Godot.Light3D is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Shadow_Reverse_Cull_Face_Bind, "Light3D", "set_shadow_reverse_cull_face", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Shadow_Reverse_Cull_Face;
 
    Get_Shadow_Reverse_Cull_Face_Bind : Runtime.Method_Cache;
@@ -237,7 +238,7 @@ package body Godot.Light3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Shadow_Reverse_Cull_Face_Bind, "Light3D", "get_shadow_reverse_cull_face", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Shadow_Reverse_Cull_Face;
 
@@ -246,8 +247,8 @@ package body Godot.Light3D is
    procedure Set_Shadow_Caster_Mask (Self : Godot.Light3D.Light3D; Caster_Mask : Interfaces.Unsigned_32) is
       Caster_Mask_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Caster_Mask);
    begin
-      Runtime.Call (Set_Shadow_Caster_Mask_Bind, "Light3D", "set_shadow_caster_mask", 1286410249, Godot.Handle (Self),
-         [Caster_Mask_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Shadow_Caster_Mask_Bind, "Light3D", "set_shadow_caster_mask", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Caster_Mask_Argument'Address], System.Null_Address);
    end Set_Shadow_Caster_Mask;
 
    Get_Shadow_Caster_Mask_Bind : Runtime.Method_Cache;
@@ -255,8 +256,8 @@ package body Godot.Light3D is
    function Get_Shadow_Caster_Mask (Self : Godot.Light3D.Light3D) return Interfaces.Unsigned_32 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Shadow_Caster_Mask_Bind, "Light3D", "get_shadow_caster_mask", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Shadow_Caster_Mask_Bind, "Light3D", "get_shadow_caster_mask", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Shadow_Caster_Mask;
 
@@ -266,7 +267,7 @@ package body Godot.Light3D is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Allow_Contact_Shadows_Bind, "Light3D", "set_allow_contact_shadows", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Allow_Contact_Shadows;
 
    Get_Allow_Contact_Shadows_Bind : Runtime.Method_Cache;
@@ -275,7 +276,7 @@ package body Godot.Light3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Allow_Contact_Shadows_Bind, "Light3D", "get_allow_contact_shadows", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Allow_Contact_Shadows;
 
@@ -284,7 +285,7 @@ package body Godot.Light3D is
    procedure Set_Bake_Mode (Self : Godot.Light3D.Light3D; Bake_Mode : Godot.Light3D.BakeMode) is
       Bake_Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.Light3D.BakeMode'Enum_Rep (Bake_Mode);
    begin
-      Runtime.Call (Set_Bake_Mode_Bind, "Light3D", "set_bake_mode", 37739303, Godot.Handle (Self),
+      Runtime.Call (Set_Bake_Mode_Bind, "Light3D", "set_bake_mode", 37739303, Runtime.Not_Null (Godot.Handle (Self)),
          [Bake_Mode_Argument'Address], System.Null_Address);
    end Set_Bake_Mode;
 
@@ -293,7 +294,7 @@ package body Godot.Light3D is
    function Get_Bake_Mode (Self : Godot.Light3D.Light3D) return Godot.Light3D.BakeMode is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Bake_Mode_Bind, "Light3D", "get_bake_mode", 371737608, Godot.Handle (Self),
+      Runtime.Call (Get_Bake_Mode_Bind, "Light3D", "get_bake_mode", 371737608, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Light3D.BakeMode'Enum_Val (Result);
    end Get_Bake_Mode;
@@ -303,8 +304,8 @@ package body Godot.Light3D is
    procedure Set_Projector (Self : Godot.Light3D.Light3D; Projector : Godot.Texture2D.Texture2D'Class) is
       Projector_Argument : aliased constant System.Address := Godot.Handle (Projector);
    begin
-      Runtime.Call (Set_Projector_Bind, "Light3D", "set_projector", 4051416890, Godot.Handle (Self),
-         [Projector_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Projector_Bind, "Light3D", "set_projector", 4051416890,
+         Runtime.Not_Null (Godot.Handle (Self)), [Projector_Argument'Address], System.Null_Address);
    end Set_Projector;
 
    Get_Projector_Bind : Runtime.Method_Cache;
@@ -312,10 +313,9 @@ package body Godot.Light3D is
    function Get_Projector (Self : Godot.Light3D.Light3D) return Godot.Texture2D.Texture2D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Projector_Bind, "Light3D", "get_projector", 3635182373, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Projector_Bind, "Light3D", "get_projector", 3635182373,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Projector;
 
    Set_Temperature_Bind : Runtime.Method_Cache;
@@ -323,8 +323,8 @@ package body Godot.Light3D is
    procedure Set_Temperature (Self : Godot.Light3D.Light3D; Temperature : Float) is
       Temperature_Argument : aliased constant Long_Float := Long_Float (Temperature);
    begin
-      Runtime.Call (Set_Temperature_Bind, "Light3D", "set_temperature", 373806689, Godot.Handle (Self),
-         [Temperature_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Temperature_Bind, "Light3D", "set_temperature", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Temperature_Argument'Address], System.Null_Address);
    end Set_Temperature;
 
    Get_Temperature_Bind : Runtime.Method_Cache;
@@ -332,8 +332,8 @@ package body Godot.Light3D is
    function Get_Temperature (Self : Godot.Light3D.Light3D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Temperature_Bind, "Light3D", "get_temperature", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Temperature_Bind, "Light3D", "get_temperature", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Temperature;
 
@@ -342,8 +342,8 @@ package body Godot.Light3D is
    function Get_Correlated_Color (Self : Godot.Light3D.Light3D) return Godot.Color is
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Correlated_Color_Bind, "Light3D", "get_correlated_color", 3444240500, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Correlated_Color_Bind, "Light3D", "get_correlated_color", 3444240500,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Correlated_Color;
 
@@ -360,6 +360,15 @@ package body Godot.Light3D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -505,8 +514,167 @@ package body Godot.Light3D is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -515,7 +683,7 @@ package body Godot.Light3D is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("Light3D", Godot.Light3D.Light3D'Tag, Make'Access);
+      Runtime.Register_Class ("Light3D", Godot.Light3D.Light3D'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

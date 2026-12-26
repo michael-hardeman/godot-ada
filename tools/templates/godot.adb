@@ -1,3 +1,4 @@
+with Ada.Strings.UTF_Encoding.Wide_Wide_Strings;
 with Godot.Object;
 with Godot.Runtime;
 with Godot.Thin;

@@ -63,10 +63,9 @@ package body Godot.Virtuals.EditorScenePostImportPlugin is
          return;
       end if;
       Callback (Self, Integer (Category_Value), Godot.Node.Node'Class (Runtime.Wrap (Base_Node_Value,
-        Godot.Node.Node'Tag, Counted => False, Owned => False)), Godot.Node.Node'Class (Runtime.Wrap (Node_Value_Value,
-        Godot.Node.Node'Tag, Counted => False, Owned => False)),
-        Godot.Resource.Resource'Class (Runtime.Wrap (Resource_Value_Value, Godot.Resource.Resource'Tag,
-        Counted => True, Owned => False)));
+        Godot.Node.Node'Tag, Owned => False)), Godot.Node.Node'Class (Runtime.Wrap (Node_Value_Value,
+        Godot.Node.Node'Tag, Owned => False)), Godot.Resource.Resource'Class (Runtime.Wrap (Resource_Value_Value,
+        Godot.Resource.Resource'Tag, Owned => False)));
    end Internal_Process;
 
    procedure Get_Import_Options (Instance, Arguments, Result : System.Address) is
@@ -99,8 +98,7 @@ package body Godot.Virtuals.EditorScenePostImportPlugin is
       if Callback = null then
          return;
       end if;
-      Callback (Self, Godot.Node.Node'Class (Runtime.Wrap (Scene_Value, Godot.Node.Node'Tag, Counted => False,
-        Owned => False)));
+      Callback (Self, Godot.Node.Node'Class (Runtime.Wrap (Scene_Value, Godot.Node.Node'Tag, Owned => False)));
    end Pre_Process;
 
    procedure Post_Process (Instance, Arguments, Result : System.Address) is
@@ -111,8 +109,7 @@ package body Godot.Virtuals.EditorScenePostImportPlugin is
       if Callback = null then
          return;
       end if;
-      Callback (Self, Godot.Node.Node'Class (Runtime.Wrap (Scene_Value, Godot.Node.Node'Tag, Counted => False,
-        Owned => False)));
+      Callback (Self, Godot.Node.Node'Class (Runtime.Wrap (Scene_Value, Godot.Node.Node'Tag, Owned => False)));
    end Post_Process;
 
 end Godot.Virtuals.EditorScenePostImportPlugin;

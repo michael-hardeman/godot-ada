@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.RDShaderSPIRV;
 with Godot.Runtime;
 with Godot.Virtuals;
@@ -28,7 +29,7 @@ package body Godot.RDShaderFile is
 
    function Create return RDShaderFile'Class is
    begin
-      return RDShaderFile'Class (Runtime.Construct_Object ("RDShaderFile", RDShaderFile'Tag, Counted => True));
+      return RDShaderFile'Class (Runtime.Construct_Object ("RDShaderFile", RDShaderFile'Tag));
    end Create;
 
    Set_Bytecode_Bind : Runtime.Method_Cache;
@@ -36,24 +37,25 @@ package body Godot.RDShaderFile is
    procedure Set_Bytecode
      (Self     : Godot.RDShaderFile.RDShaderFile;
       Bytecode : Godot.RDShaderSPIRV.RDShaderSPIRV'Class;
-      Version  : Godot.StringName := +"") is
+      Version  : Godot.StringName := "") is
       Bytecode_Argument : aliased constant System.Address := Godot.Handle (Bytecode);
    begin
-      Runtime.Call (Set_Bytecode_Bind, "RDShaderFile", "set_bytecode", 1526857008, Godot.Handle (Self),
-         [Bytecode_Argument'Address, Version.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Bytecode_Bind, "RDShaderFile", "set_bytecode", 1526857008,
+         Runtime.Not_Null (Godot.Handle (Self)), [Bytecode_Argument'Address, Version.Value.Native'Address],
+         System.Null_Address);
    end Set_Bytecode;
 
    Get_Spirv_Bind : Runtime.Method_Cache;
 
    function Get_Spirv
      (Self    : Godot.RDShaderFile.RDShaderFile;
-      Version : Godot.StringName := +"") return Godot.RDShaderSPIRV.RDShaderSPIRV'Class is
+      Version : Godot.StringName := "") return Godot.RDShaderSPIRV.RDShaderSPIRV'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Spirv_Bind, "RDShaderFile", "get_spirv", 2689310080, Godot.Handle (Self),
+      Runtime.Call (Get_Spirv_Bind, "RDShaderFile", "get_spirv", 2689310080, Runtime.Not_Null (Godot.Handle (Self)),
          [Version.Value.Native'Address], Result'Address);
       return Godot.RDShaderSPIRV.RDShaderSPIRV'Class (Runtime.Wrap (Result, Godot.RDShaderSPIRV.RDShaderSPIRV'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end Get_Spirv;
 
    Get_Version_List_Bind : Runtime.Method_Cache;
@@ -61,8 +63,8 @@ package body Godot.RDShaderFile is
    function Get_Version_List (Self : Godot.RDShaderFile.RDShaderFile) return Godot.GArray is
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Version_List_Bind, "RDShaderFile", "get_version_list", 3995934104, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Version_List_Bind, "RDShaderFile", "get_version_list", 3995934104,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Version_List;
 
@@ -70,8 +72,8 @@ package body Godot.RDShaderFile is
 
    procedure Set_Base_Error (Self : Godot.RDShaderFile.RDShaderFile; Error : Godot.GString) is
    begin
-      Runtime.Call (Set_Base_Error_Bind, "RDShaderFile", "set_base_error", 83702148, Godot.Handle (Self),
-         [Error.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Base_Error_Bind, "RDShaderFile", "set_base_error", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Error.Value.Native'Address], System.Null_Address);
    end Set_Base_Error;
 
    Get_Base_Error_Bind : Runtime.Method_Cache;
@@ -79,8 +81,8 @@ package body Godot.RDShaderFile is
    function Get_Base_Error (Self : Godot.RDShaderFile.RDShaderFile) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Base_Error_Bind, "RDShaderFile", "get_base_error", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Base_Error_Bind, "RDShaderFile", "get_base_error", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Base_Error;
 
@@ -97,6 +99,15 @@ package body Godot.RDShaderFile is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -150,8 +161,167 @@ package body Godot.RDShaderFile is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -160,7 +330,7 @@ package body Godot.RDShaderFile is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("RDShaderFile", Godot.RDShaderFile.RDShaderFile'Tag, Make'Access);
+      Runtime.Register_Class ("RDShaderFile", Godot.RDShaderFile.RDShaderFile'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

@@ -95,7 +95,7 @@ package body Godot.Virtuals.ScriptExtension is
       declare
          Stored : Interfaces.Unsigned_8 with Import, Address => Result;
          Value  : constant Boolean := Callback (Self, Godot.Script.Script'Class (Runtime.Wrap (Script_Value_Value,
-           Godot.Script.Script'Tag, Counted => True, Owned => False)));
+           Godot.Script.Script'Tag, Owned => False)));
       begin
          Stored := Boolean'Pos (Value);
       end;
@@ -122,7 +122,7 @@ package body Godot.Virtuals.ScriptExtension is
       declare
          Stored : System.Address with Import, Address => Result;
          Value  : constant System.Address := Callback (Self, Godot.Object.Object'Class (Runtime.Wrap (For_Object_Value,
-           Godot.Object.Object'Tag, Counted => False, Owned => False)));
+           Godot.Object.Object'Tag, Owned => False)));
       begin
          Stored := Value;
       end;
@@ -139,7 +139,7 @@ package body Godot.Virtuals.ScriptExtension is
       declare
          Stored : System.Address with Import, Address => Result;
          Value  : constant System.Address := Callback (Self, Godot.Object.Object'Class (Runtime.Wrap (For_Object_Value,
-           Godot.Object.Object'Tag, Counted => False, Owned => False)));
+           Godot.Object.Object'Tag, Owned => False)));
       begin
          Stored := Value;
       end;
@@ -487,7 +487,7 @@ package body Godot.Virtuals.ScriptExtension is
       declare
          Stored : Interfaces.Unsigned_8 with Import, Address => Result;
          Value  : constant Boolean := Callback (Self, Godot.Object.Object'Class (Runtime.Wrap (Object_Value_Value,
-           Godot.Object.Object'Tag, Counted => False, Owned => False)));
+           Godot.Object.Object'Tag, Owned => False)));
       begin
          Stored := Boolean'Pos (Value);
       end;

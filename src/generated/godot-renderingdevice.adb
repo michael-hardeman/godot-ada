@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.RDPipelineColorBlendState;
 with Godot.RDPipelineDepthStencilState;
 with Godot.RDPipelineMultisampleState;
@@ -42,8 +43,9 @@ package body Godot.RenderingDevice is
       View_Argument : aliased constant System.Address := Godot.Handle (View);
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Texture_Create_Bind, "RenderingDevice", "texture_create", 3709173589, Godot.Handle (Self),
-         [Format_Argument'Address, View_Argument'Address, Data.Value.Native'Address], Result'Address);
+      Runtime.Call (Texture_Create_Bind, "RenderingDevice", "texture_create", 3709173589,
+         Runtime.Not_Null (Godot.Handle (Self)), [Format_Argument'Address, View_Argument'Address,
+         Data.Value.Native'Address], Result'Address);
       return Result;
    end Texture_Create;
 
@@ -58,7 +60,8 @@ package body Godot.RenderingDevice is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Texture_Create_Shared_Bind, "RenderingDevice", "texture_create_shared", 3178156134,
-         Godot.Handle (Self), [View_Argument'Address, With_Texture_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [View_Argument'Address, With_Texture_Argument'Address],
+         Result'Address);
       return Result;
    end Texture_Create_Shared;
 
@@ -84,7 +87,7 @@ package body Godot.RenderingDevice is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Texture_Create_Shared_From_Slice_Bind, "RenderingDevice", "texture_create_shared_from_slice",
-         1274035419, Godot.Handle (Self), [View_Argument'Address, With_Texture_Argument'Address,
+         1274035419, Runtime.Not_Null (Godot.Handle (Self)), [View_Argument'Address, With_Texture_Argument'Address,
          Layer_Argument'Address, Mipmap_Argument'Address, Mipmaps_Argument'Address, Slice_Type_Argument'Address,
          Layers_Argument'Address], Result'Address);
       return Result;
@@ -120,7 +123,7 @@ package body Godot.RenderingDevice is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Texture_Create_From_Extension_Bind, "RenderingDevice", "texture_create_from_extension",
-         3732868568, Godot.Handle (Self), [Type_Value_Argument'Address, Format_Argument'Address,
+         3732868568, Runtime.Not_Null (Godot.Handle (Self)), [Type_Value_Argument'Address, Format_Argument'Address,
          Samples_Argument'Address, Usage_Flags_Argument'Address, Image_Argument'Address, Width_Argument'Address,
          Height_Argument'Address, Depth_Argument'Address, Layers_Argument'Address, Mipmaps_Argument'Address],
          Result'Address);
@@ -138,9 +141,23 @@ package body Godot.RenderingDevice is
       Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Texture_Update_Bind, "RenderingDevice", "texture_update", 1349464008, Godot.Handle (Self),
-         [Texture_Argument'Address, Layer_Argument'Address, Data.Value.Native'Address], Result'Address);
+      Runtime.Call (Texture_Update_Bind, "RenderingDevice", "texture_update", 1349464008,
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address, Layer_Argument'Address,
+         Data.Value.Native'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Texture_Update;
+
+   procedure Texture_Update
+     (Self    : Godot.RenderingDevice.RenderingDevice;
+      Texture : Godot.RID;
+      Layer   : Interfaces.Unsigned_32;
+      Data    : Godot.PackedByteArray) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Texture_Update (Self => Self, Texture => Texture,
+        Layer => Layer, Data => Data);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "RenderingDevice.texture_update: " & Status_Of_Call'Image;
+      end if;
    end Texture_Update;
 
    Texture_Get_Data_Bind : Runtime.Method_Cache;
@@ -153,8 +170,9 @@ package body Godot.RenderingDevice is
       Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer);
       Result : aliased Godot.PackedByteArray;
    begin
-      Runtime.Call (Texture_Get_Data_Bind, "RenderingDevice", "texture_get_data", 1859412099, Godot.Handle (Self),
-         [Texture_Argument'Address, Layer_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Texture_Get_Data_Bind, "RenderingDevice", "texture_get_data", 1859412099,
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address, Layer_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Texture_Get_Data;
 
@@ -170,9 +188,22 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Texture_Get_Data_Async_Bind, "RenderingDevice", "texture_get_data_async", 498832090,
-         Godot.Handle (Self), [Texture_Argument'Address, Layer_Argument'Address, Callback.Value.Native'Address],
-         Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address, Layer_Argument'Address,
+         Callback.Value.Native'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Texture_Get_Data_Async;
+
+   procedure Texture_Get_Data_Async
+     (Self     : Godot.RenderingDevice.RenderingDevice;
+      Texture  : Godot.RID;
+      Layer    : Interfaces.Unsigned_32;
+      Callback : Godot.Callable) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Texture_Get_Data_Async (Self => Self, Texture => Texture,
+        Layer => Layer, Callback => Callback);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "RenderingDevice.texture_get_data_async: " & Status_Of_Call'Image;
+      end if;
    end Texture_Get_Data_Async;
 
    Texture_Is_Format_Supported_For_Usage_Bind : Runtime.Method_Cache;
@@ -187,8 +218,8 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Texture_Is_Format_Supported_For_Usage_Bind, "RenderingDevice",
-         "texture_is_format_supported_for_usage", 2592520478, Godot.Handle (Self), [Format_Argument'Address,
-         Usage_Flags_Argument'Address], Result'Address);
+         "texture_is_format_supported_for_usage", 2592520478, Runtime.Not_Null (Godot.Handle (Self)),
+         [Format_Argument'Address, Usage_Flags_Argument'Address], Result'Address);
       return Result /= 0;
    end Texture_Is_Format_Supported_For_Usage;
 
@@ -198,8 +229,8 @@ package body Godot.RenderingDevice is
       Texture_Argument : aliased constant Godot.RID := Texture;
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Texture_Is_Shared_Bind, "RenderingDevice", "texture_is_shared", 3521089500, Godot.Handle (Self),
-         [Texture_Argument'Address], Result'Address);
+      Runtime.Call (Texture_Is_Shared_Bind, "RenderingDevice", "texture_is_shared", 3521089500,
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address], Result'Address);
       return Result /= 0;
    end Texture_Is_Shared;
 
@@ -209,8 +240,8 @@ package body Godot.RenderingDevice is
       Texture_Argument : aliased constant Godot.RID := Texture;
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Texture_Is_Valid_Bind, "RenderingDevice", "texture_is_valid", 3521089500, Godot.Handle (Self),
-         [Texture_Argument'Address], Result'Address);
+      Runtime.Call (Texture_Is_Valid_Bind, "RenderingDevice", "texture_is_valid", 3521089500,
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address], Result'Address);
       return Result /= 0;
    end Texture_Is_Valid;
 
@@ -224,7 +255,8 @@ package body Godot.RenderingDevice is
       Discardable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Discardable);
    begin
       Runtime.Call (Texture_Set_Discardable_Bind, "RenderingDevice", "texture_set_discardable", 1265174801,
-         Godot.Handle (Self), [Texture_Argument'Address, Discardable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address, Discardable_Argument'Address],
+         System.Null_Address);
    end Texture_Set_Discardable;
 
    Texture_Is_Discardable_Bind : Runtime.Method_Cache;
@@ -234,7 +266,7 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Texture_Is_Discardable_Bind, "RenderingDevice", "texture_is_discardable", 3521089500,
-         Godot.Handle (Self), [Texture_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address], Result'Address);
       return Result /= 0;
    end Texture_Is_Discardable;
 
@@ -262,11 +294,31 @@ package body Godot.RenderingDevice is
       Dst_Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Dst_Layer);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Texture_Copy_Bind, "RenderingDevice", "texture_copy", 2859522160, Godot.Handle (Self),
-         [From_Texture_Argument'Address, To_Texture_Argument'Address, From_Pos_Argument'Address,
-         To_Pos_Argument'Address, Size_Argument'Address, Src_Mipmap_Argument'Address, Dst_Mipmap_Argument'Address,
-         Src_Layer_Argument'Address, Dst_Layer_Argument'Address], Result'Address);
+      Runtime.Call (Texture_Copy_Bind, "RenderingDevice", "texture_copy", 2859522160,
+         Runtime.Not_Null (Godot.Handle (Self)), [From_Texture_Argument'Address, To_Texture_Argument'Address,
+         From_Pos_Argument'Address, To_Pos_Argument'Address, Size_Argument'Address, Src_Mipmap_Argument'Address,
+         Dst_Mipmap_Argument'Address, Src_Layer_Argument'Address, Dst_Layer_Argument'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Texture_Copy;
+
+   procedure Texture_Copy
+     (Self         : Godot.RenderingDevice.RenderingDevice;
+      From_Texture : Godot.RID;
+      To_Texture   : Godot.RID;
+      From_Pos     : Godot.Vector3;
+      To_Pos       : Godot.Vector3;
+      Size         : Godot.Vector3;
+      Src_Mipmap   : Interfaces.Unsigned_32;
+      Dst_Mipmap   : Interfaces.Unsigned_32;
+      Src_Layer    : Interfaces.Unsigned_32;
+      Dst_Layer    : Interfaces.Unsigned_32) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Texture_Copy (Self => Self, From_Texture => From_Texture,
+        To_Texture => To_Texture, From_Pos => From_Pos, To_Pos => To_Pos, Size => Size, Src_Mipmap => Src_Mipmap,
+        Dst_Mipmap => Dst_Mipmap, Src_Layer => Src_Layer, Dst_Layer => Dst_Layer);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "RenderingDevice.texture_copy: " & Status_Of_Call'Image;
+      end if;
    end Texture_Copy;
 
    Texture_Clear_Bind : Runtime.Method_Cache;
@@ -287,10 +339,28 @@ package body Godot.RenderingDevice is
       Layer_Count_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer_Count);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Texture_Clear_Bind, "RenderingDevice", "texture_clear", 3477703247, Godot.Handle (Self),
-         [Texture_Argument'Address, Color_Value_Argument'Address, Base_Mipmap_Argument'Address,
-         Mipmap_Count_Argument'Address, Base_Layer_Argument'Address, Layer_Count_Argument'Address], Result'Address);
+      Runtime.Call (Texture_Clear_Bind, "RenderingDevice", "texture_clear", 3477703247,
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address, Color_Value_Argument'Address,
+         Base_Mipmap_Argument'Address, Mipmap_Count_Argument'Address, Base_Layer_Argument'Address,
+         Layer_Count_Argument'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Texture_Clear;
+
+   procedure Texture_Clear
+     (Self         : Godot.RenderingDevice.RenderingDevice;
+      Texture      : Godot.RID;
+      Color_Value  : Godot.Color;
+      Base_Mipmap  : Interfaces.Unsigned_32;
+      Mipmap_Count : Interfaces.Unsigned_32;
+      Base_Layer   : Interfaces.Unsigned_32;
+      Layer_Count  : Interfaces.Unsigned_32) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Texture_Clear (Self => Self, Texture => Texture,
+        Color_Value => Color_Value, Base_Mipmap => Base_Mipmap, Mipmap_Count => Mipmap_Count, Base_Layer => Base_Layer,
+        Layer_Count => Layer_Count);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "RenderingDevice.texture_clear: " & Status_Of_Call'Image;
+      end if;
    end Texture_Clear;
 
    Texture_Resolve_Multisample_Bind : Runtime.Method_Cache;
@@ -304,8 +374,21 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Texture_Resolve_Multisample_Bind, "RenderingDevice", "texture_resolve_multisample", 3181288260,
-         Godot.Handle (Self), [From_Texture_Argument'Address, To_Texture_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [From_Texture_Argument'Address, To_Texture_Argument'Address],
+         Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Texture_Resolve_Multisample;
+
+   procedure Texture_Resolve_Multisample
+     (Self         : Godot.RenderingDevice.RenderingDevice;
+      From_Texture : Godot.RID;
+      To_Texture   : Godot.RID) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Texture_Resolve_Multisample (Self => Self,
+        From_Texture => From_Texture, To_Texture => To_Texture);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "RenderingDevice.texture_resolve_multisample: " & Status_Of_Call'Image;
+      end if;
    end Texture_Resolve_Multisample;
 
    Texture_Get_Format_Bind : Runtime.Method_Cache;
@@ -316,10 +399,10 @@ package body Godot.RenderingDevice is
       Texture_Argument : aliased constant Godot.RID := Texture;
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Texture_Get_Format_Bind, "RenderingDevice", "texture_get_format", 1374471690, Godot.Handle (Self),
-         [Texture_Argument'Address], Result'Address);
+      Runtime.Call (Texture_Get_Format_Bind, "RenderingDevice", "texture_get_format", 1374471690,
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address], Result'Address);
       return Godot.RDTextureFormat.RDTextureFormat'Class (Runtime.Wrap (Result,
-         Godot.RDTextureFormat.RDTextureFormat'Tag, Counted => True, Owned => True));
+         Godot.RDTextureFormat.RDTextureFormat'Tag, Owned => True));
    end Texture_Get_Format;
 
    Texture_Get_Nearest_Supported_Samples_Bind : Runtime.Method_Cache;
@@ -331,8 +414,8 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Texture_Get_Nearest_Supported_Samples_Bind, "RenderingDevice",
-         "texture_get_nearest_supported_samples", 1603719724, Godot.Handle (Self), [Format_Argument'Address],
-         Result'Address);
+         "texture_get_nearest_supported_samples", 1603719724, Runtime.Not_Null (Godot.Handle (Self)),
+         [Format_Argument'Address], Result'Address);
       return Godot.RenderingDevice.TextureSamples'Enum_Val (Result);
    end Texture_Get_Nearest_Supported_Samples;
 
@@ -345,7 +428,7 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Texture_Get_Native_Handle_Bind, "RenderingDevice", "texture_get_native_handle", 3917799429,
-         Godot.Handle (Self), [Texture_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address], Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Texture_Get_Native_Handle;
 
@@ -359,7 +442,8 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Framebuffer_Format_Create_Bind, "RenderingDevice", "framebuffer_format_create", 697032759,
-         Godot.Handle (Self), [Attachments.Value.Native'Address, View_Count_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Attachments.Value.Native'Address, View_Count_Argument'Address],
+         Result'Address);
       return Long_Long_Integer (Result);
    end Framebuffer_Format_Create;
 
@@ -374,8 +458,8 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Framebuffer_Format_Create_Multipass_Bind, "RenderingDevice",
-         "framebuffer_format_create_multipass", 2647479094, Godot.Handle (Self), [Attachments.Value.Native'Address,
-         Passes.Value.Native'Address, View_Count_Argument'Address], Result'Address);
+         "framebuffer_format_create_multipass", 2647479094, Runtime.Not_Null (Godot.Handle (Self)),
+         [Attachments.Value.Native'Address, Passes.Value.Native'Address, View_Count_Argument'Address], Result'Address);
       return Long_Long_Integer (Result);
    end Framebuffer_Format_Create_Multipass;
 
@@ -390,7 +474,7 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Framebuffer_Format_Create_Empty_Bind, "RenderingDevice", "framebuffer_format_create_empty",
-         555930169, Godot.Handle (Self), [Samples_Argument'Address], Result'Address);
+         555930169, Runtime.Not_Null (Godot.Handle (Self)), [Samples_Argument'Address], Result'Address);
       return Long_Long_Integer (Result);
    end Framebuffer_Format_Create_Empty;
 
@@ -405,8 +489,8 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Framebuffer_Format_Get_Texture_Samples_Bind, "RenderingDevice",
-         "framebuffer_format_get_texture_samples", 4223391010, Godot.Handle (Self), [Format_Argument'Address,
-         Render_Pass_Argument'Address], Result'Address);
+         "framebuffer_format_get_texture_samples", 4223391010, Runtime.Not_Null (Godot.Handle (Self)),
+         [Format_Argument'Address, Render_Pass_Argument'Address], Result'Address);
       return Godot.RenderingDevice.TextureSamples'Enum_Val (Result);
    end Framebuffer_Format_Get_Texture_Samples;
 
@@ -422,9 +506,9 @@ package body Godot.RenderingDevice is
       View_Count_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (View_Count);
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Framebuffer_Create_Bind, "RenderingDevice", "framebuffer_create", 3284231055, Godot.Handle (Self),
-         [Textures.Value.Native'Address, Validate_With_Format_Argument'Address, View_Count_Argument'Address],
-         Result'Address);
+      Runtime.Call (Framebuffer_Create_Bind, "RenderingDevice", "framebuffer_create", 3284231055,
+         Runtime.Not_Null (Godot.Handle (Self)), [Textures.Value.Native'Address,
+         Validate_With_Format_Argument'Address, View_Count_Argument'Address], Result'Address);
       return Result;
    end Framebuffer_Create;
 
@@ -442,7 +526,7 @@ package body Godot.RenderingDevice is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Framebuffer_Create_Multipass_Bind, "RenderingDevice", "framebuffer_create_multipass", 1750306695,
-         Godot.Handle (Self), [Textures.Value.Native'Address, Passes.Value.Native'Address,
+         Runtime.Not_Null (Godot.Handle (Self)), [Textures.Value.Native'Address, Passes.Value.Native'Address,
          Validate_With_Format_Argument'Address, View_Count_Argument'Address], Result'Address);
       return Result;
    end Framebuffer_Create_Multipass;
@@ -462,7 +546,7 @@ package body Godot.RenderingDevice is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Framebuffer_Create_Empty_Bind, "RenderingDevice", "framebuffer_create_empty", 3058360618,
-         Godot.Handle (Self), [Size_Argument'Address, Samples_Argument'Address,
+         Runtime.Not_Null (Godot.Handle (Self)), [Size_Argument'Address, Samples_Argument'Address,
          Validate_With_Format_Argument'Address], Result'Address);
       return Result;
    end Framebuffer_Create_Empty;
@@ -476,7 +560,7 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Framebuffer_Get_Format_Bind, "RenderingDevice", "framebuffer_get_format", 3917799429,
-         Godot.Handle (Self), [Framebuffer_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Framebuffer_Argument'Address], Result'Address);
       return Long_Long_Integer (Result);
    end Framebuffer_Get_Format;
 
@@ -489,7 +573,7 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Framebuffer_Is_Valid_Bind, "RenderingDevice", "framebuffer_is_valid", 4155700596,
-         Godot.Handle (Self), [Framebuffer_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Framebuffer_Argument'Address], Result'Address);
       return Result /= 0;
    end Framebuffer_Is_Valid;
 
@@ -501,8 +585,8 @@ package body Godot.RenderingDevice is
       State_Argument : aliased constant System.Address := Godot.Handle (State);
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Sampler_Create_Bind, "RenderingDevice", "sampler_create", 2327892535, Godot.Handle (Self),
-         [State_Argument'Address], Result'Address);
+      Runtime.Call (Sampler_Create_Bind, "RenderingDevice", "sampler_create", 2327892535,
+         Runtime.Not_Null (Godot.Handle (Self)), [State_Argument'Address], Result'Address);
       return Result;
    end Sampler_Create;
 
@@ -518,8 +602,8 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Sampler_Is_Format_Supported_For_Filter_Bind, "RenderingDevice",
-         "sampler_is_format_supported_for_filter", 2247922238, Godot.Handle (Self), [Format_Argument'Address,
-         Sampler_Filter_Argument'Address], Result'Address);
+         "sampler_is_format_supported_for_filter", 2247922238, Runtime.Not_Null (Godot.Handle (Self)),
+         [Format_Argument'Address, Sampler_Filter_Argument'Address], Result'Address);
       return Result /= 0;
    end Sampler_Is_Format_Supported_For_Filter;
 
@@ -537,7 +621,7 @@ package body Godot.RenderingDevice is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Vertex_Buffer_Create_Bind, "RenderingDevice", "vertex_buffer_create", 2089548973,
-         Godot.Handle (Self), [Size_Bytes_Argument'Address, Data.Value.Native'Address,
+         Runtime.Not_Null (Godot.Handle (Self)), [Size_Bytes_Argument'Address, Data.Value.Native'Address,
          Creation_Bits_Argument'Address], Result'Address);
       return Result;
    end Vertex_Buffer_Create;
@@ -550,7 +634,7 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Vertex_Format_Create_Bind, "RenderingDevice", "vertex_format_create", 1242678479,
-         Godot.Handle (Self), [Vertex_Descriptions.Value.Native'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Vertex_Descriptions.Value.Native'Address], Result'Address);
       return Long_Long_Integer (Result);
    end Vertex_Format_Create;
 
@@ -567,7 +651,7 @@ package body Godot.RenderingDevice is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Vertex_Array_Create_Bind, "RenderingDevice", "vertex_array_create", 3799816279,
-         Godot.Handle (Self), [Vertex_Count_Argument'Address, Vertex_Format_Argument'Address,
+         Runtime.Not_Null (Godot.Handle (Self)), [Vertex_Count_Argument'Address, Vertex_Format_Argument'Address,
          Src_Buffers.Value.Native'Address, Offsets.Value.Native'Address], Result'Address);
       return Result;
    end Vertex_Array_Create;
@@ -591,8 +675,9 @@ package body Godot.RenderingDevice is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Index_Buffer_Create_Bind, "RenderingDevice", "index_buffer_create", 2368684885,
-         Godot.Handle (Self), [Size_Indices_Argument'Address, Format_Argument'Address, Data.Value.Native'Address,
-         Use_Restart_Indices_Argument'Address, Creation_Bits_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Size_Indices_Argument'Address, Format_Argument'Address,
+         Data.Value.Native'Address, Use_Restart_Indices_Argument'Address, Creation_Bits_Argument'Address],
+         Result'Address);
       return Result;
    end Index_Buffer_Create;
 
@@ -608,8 +693,9 @@ package body Godot.RenderingDevice is
       Index_Count_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index_Count);
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Index_Array_Create_Bind, "RenderingDevice", "index_array_create", 2256026069, Godot.Handle (Self),
-         [Index_Buffer_Argument'Address, Index_Offset_Argument'Address, Index_Count_Argument'Address], Result'Address);
+      Runtime.Call (Index_Array_Create_Bind, "RenderingDevice", "index_array_create", 2256026069,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Buffer_Argument'Address, Index_Offset_Argument'Address,
+         Index_Count_Argument'Address], Result'Address);
       return Result;
    end Index_Array_Create;
 
@@ -624,10 +710,10 @@ package body Godot.RenderingDevice is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Shader_Compile_Spirv_From_Source_Bind, "RenderingDevice", "shader_compile_spirv_from_source",
-         1178973306, Godot.Handle (Self), [Shader_Source_Argument'Address, Allow_Cache_Argument'Address],
-         Result'Address);
+         1178973306, Runtime.Not_Null (Godot.Handle (Self)), [Shader_Source_Argument'Address,
+         Allow_Cache_Argument'Address], Result'Address);
       return Godot.RDShaderSPIRV.RDShaderSPIRV'Class (Runtime.Wrap (Result, Godot.RDShaderSPIRV.RDShaderSPIRV'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end Shader_Compile_Spirv_From_Source;
 
    Shader_Compile_Binary_From_Spirv_Bind : Runtime.Method_Cache;
@@ -635,12 +721,12 @@ package body Godot.RenderingDevice is
    function Shader_Compile_Binary_From_Spirv
      (Self       : Godot.RenderingDevice.RenderingDevice;
       Spirv_Data : Godot.RDShaderSPIRV.RDShaderSPIRV'Class;
-      Name       : Godot.GString := +"") return Godot.PackedByteArray is
+      Name       : Godot.GString := "") return Godot.PackedByteArray is
       Spirv_Data_Argument : aliased constant System.Address := Godot.Handle (Spirv_Data);
       Result : aliased Godot.PackedByteArray;
    begin
       Runtime.Call (Shader_Compile_Binary_From_Spirv_Bind, "RenderingDevice", "shader_compile_binary_from_spirv",
-         134910450, Godot.Handle (Self), [Spirv_Data_Argument'Address, Name.Value.Native'Address],
+         134910450, Runtime.Not_Null (Godot.Handle (Self)), [Spirv_Data_Argument'Address, Name.Value.Native'Address],
          Result.Value.Native'Address);
       return Result;
    end Shader_Compile_Binary_From_Spirv;
@@ -650,12 +736,13 @@ package body Godot.RenderingDevice is
    function Shader_Create_From_Spirv
      (Self       : Godot.RenderingDevice.RenderingDevice;
       Spirv_Data : Godot.RDShaderSPIRV.RDShaderSPIRV'Class;
-      Name       : Godot.GString := +"") return Godot.RID is
+      Name       : Godot.GString := "") return Godot.RID is
       Spirv_Data_Argument : aliased constant System.Address := Godot.Handle (Spirv_Data);
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Shader_Create_From_Spirv_Bind, "RenderingDevice", "shader_create_from_spirv", 342949005,
-         Godot.Handle (Self), [Spirv_Data_Argument'Address, Name.Value.Native'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Spirv_Data_Argument'Address, Name.Value.Native'Address],
+         Result'Address);
       return Result;
    end Shader_Create_From_Spirv;
 
@@ -664,12 +751,13 @@ package body Godot.RenderingDevice is
    function Shader_Create_From_Bytecode
      (Self            : Godot.RenderingDevice.RenderingDevice;
       Binary_Data     : Godot.PackedByteArray;
-      Placeholder_Rid : Godot.RID) return Godot.RID is
+      Placeholder_Rid : Godot.RID := Godot.Empty) return Godot.RID is
       Placeholder_Rid_Argument : aliased constant Godot.RID := Placeholder_Rid;
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Shader_Create_From_Bytecode_Bind, "RenderingDevice", "shader_create_from_bytecode", 1687031350,
-         Godot.Handle (Self), [Binary_Data.Value.Native'Address, Placeholder_Rid_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Binary_Data.Value.Native'Address, Placeholder_Rid_Argument'Address],
+         Result'Address);
       return Result;
    end Shader_Create_From_Bytecode;
 
@@ -679,7 +767,7 @@ package body Godot.RenderingDevice is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Shader_Create_Placeholder_Bind, "RenderingDevice", "shader_create_placeholder", 529393457,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Shader_Create_Placeholder;
 
@@ -692,8 +780,8 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Shader_Get_Vertex_Input_Attribute_Mask_Bind, "RenderingDevice",
-         "shader_get_vertex_input_attribute_mask", 3917799429, Godot.Handle (Self), [Shader_Argument'Address],
-         Result'Address);
+         "shader_get_vertex_input_attribute_mask", 3917799429, Runtime.Not_Null (Godot.Handle (Self)),
+         [Shader_Argument'Address], Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Shader_Get_Vertex_Input_Attribute_Mask;
 
@@ -711,7 +799,7 @@ package body Godot.RenderingDevice is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Uniform_Buffer_Create_Bind, "RenderingDevice", "uniform_buffer_create", 2089548973,
-         Godot.Handle (Self), [Size_Bytes_Argument'Address, Data.Value.Native'Address,
+         Runtime.Not_Null (Godot.Handle (Self)), [Size_Bytes_Argument'Address, Data.Value.Native'Address,
          Creation_Bits_Argument'Address], Result'Address);
       return Result;
    end Uniform_Buffer_Create;
@@ -732,8 +820,8 @@ package body Godot.RenderingDevice is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Storage_Buffer_Create_Bind, "RenderingDevice", "storage_buffer_create", 1609052553,
-         Godot.Handle (Self), [Size_Bytes_Argument'Address, Data.Value.Native'Address, Usage_Argument'Address,
-         Creation_Bits_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Size_Bytes_Argument'Address, Data.Value.Native'Address,
+         Usage_Argument'Address, Creation_Bits_Argument'Address], Result'Address);
       return Result;
    end Storage_Buffer_Create;
 
@@ -749,8 +837,8 @@ package body Godot.RenderingDevice is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Texture_Buffer_Create_Bind, "RenderingDevice", "texture_buffer_create", 1470338698,
-         Godot.Handle (Self), [Size_Bytes_Argument'Address, Format_Argument'Address, Data.Value.Native'Address],
-         Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Size_Bytes_Argument'Address, Format_Argument'Address,
+         Data.Value.Native'Address], Result'Address);
       return Result;
    end Texture_Buffer_Create;
 
@@ -765,8 +853,9 @@ package body Godot.RenderingDevice is
       Shader_Set_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Shader_Set);
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Uniform_Set_Create_Bind, "RenderingDevice", "uniform_set_create", 2280795797, Godot.Handle (Self),
-         [Uniforms.Value.Native'Address, Shader_Argument'Address, Shader_Set_Argument'Address], Result'Address);
+      Runtime.Call (Uniform_Set_Create_Bind, "RenderingDevice", "uniform_set_create", 2280795797,
+         Runtime.Not_Null (Godot.Handle (Self)), [Uniforms.Value.Native'Address, Shader_Argument'Address,
+         Shader_Set_Argument'Address], Result'Address);
       return Result;
    end Uniform_Set_Create;
 
@@ -779,7 +868,7 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Uniform_Set_Is_Valid_Bind, "RenderingDevice", "uniform_set_is_valid", 3521089500,
-         Godot.Handle (Self), [Uniform_Set_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Uniform_Set_Argument'Address], Result'Address);
       return Result /= 0;
    end Uniform_Set_Is_Valid;
 
@@ -799,10 +888,25 @@ package body Godot.RenderingDevice is
       Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Size);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Buffer_Copy_Bind, "RenderingDevice", "buffer_copy", 864257779, Godot.Handle (Self),
-         [Src_Buffer_Argument'Address, Dst_Buffer_Argument'Address, Src_Offset_Argument'Address,
-         Dst_Offset_Argument'Address, Size_Argument'Address], Result'Address);
+      Runtime.Call (Buffer_Copy_Bind, "RenderingDevice", "buffer_copy", 864257779,
+         Runtime.Not_Null (Godot.Handle (Self)), [Src_Buffer_Argument'Address, Dst_Buffer_Argument'Address,
+         Src_Offset_Argument'Address, Dst_Offset_Argument'Address, Size_Argument'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Buffer_Copy;
+
+   procedure Buffer_Copy
+     (Self       : Godot.RenderingDevice.RenderingDevice;
+      Src_Buffer : Godot.RID;
+      Dst_Buffer : Godot.RID;
+      Src_Offset : Interfaces.Unsigned_32;
+      Dst_Offset : Interfaces.Unsigned_32;
+      Size       : Interfaces.Unsigned_32) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Buffer_Copy (Self => Self, Src_Buffer => Src_Buffer,
+        Dst_Buffer => Dst_Buffer, Src_Offset => Src_Offset, Dst_Offset => Dst_Offset, Size => Size);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "RenderingDevice.buffer_copy: " & Status_Of_Call'Image;
+      end if;
    end Buffer_Copy;
 
    Buffer_Update_Bind : Runtime.Method_Cache;
@@ -818,10 +922,24 @@ package body Godot.RenderingDevice is
       Size_Bytes_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Size_Bytes);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Buffer_Update_Bind, "RenderingDevice", "buffer_update", 3454956949, Godot.Handle (Self),
-         [Buffer_Argument'Address, Offset_Argument'Address, Size_Bytes_Argument'Address, Data.Value.Native'Address],
-         Result'Address);
+      Runtime.Call (Buffer_Update_Bind, "RenderingDevice", "buffer_update", 3454956949,
+         Runtime.Not_Null (Godot.Handle (Self)), [Buffer_Argument'Address, Offset_Argument'Address,
+         Size_Bytes_Argument'Address, Data.Value.Native'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Buffer_Update;
+
+   procedure Buffer_Update
+     (Self       : Godot.RenderingDevice.RenderingDevice;
+      Buffer     : Godot.RID;
+      Offset     : Interfaces.Unsigned_32;
+      Size_Bytes : Interfaces.Unsigned_32;
+      Data       : Godot.PackedByteArray) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Buffer_Update (Self => Self, Buffer => Buffer,
+        Offset => Offset, Size_Bytes => Size_Bytes, Data => Data);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "RenderingDevice.buffer_update: " & Status_Of_Call'Image;
+      end if;
    end Buffer_Update;
 
    Buffer_Clear_Bind : Runtime.Method_Cache;
@@ -836,9 +954,23 @@ package body Godot.RenderingDevice is
       Size_Bytes_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Size_Bytes);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Buffer_Clear_Bind, "RenderingDevice", "buffer_clear", 2452320800, Godot.Handle (Self),
-         [Buffer_Argument'Address, Offset_Argument'Address, Size_Bytes_Argument'Address], Result'Address);
+      Runtime.Call (Buffer_Clear_Bind, "RenderingDevice", "buffer_clear", 2452320800,
+         Runtime.Not_Null (Godot.Handle (Self)), [Buffer_Argument'Address, Offset_Argument'Address,
+         Size_Bytes_Argument'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Buffer_Clear;
+
+   procedure Buffer_Clear
+     (Self       : Godot.RenderingDevice.RenderingDevice;
+      Buffer     : Godot.RID;
+      Offset     : Interfaces.Unsigned_32;
+      Size_Bytes : Interfaces.Unsigned_32) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Buffer_Clear (Self => Self, Buffer => Buffer,
+        Offset => Offset, Size_Bytes => Size_Bytes);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "RenderingDevice.buffer_clear: " & Status_Of_Call'Image;
+      end if;
    end Buffer_Clear;
 
    Buffer_Get_Data_Bind : Runtime.Method_Cache;
@@ -853,9 +985,9 @@ package body Godot.RenderingDevice is
       Size_Bytes_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Size_Bytes);
       Result : aliased Godot.PackedByteArray;
    begin
-      Runtime.Call (Buffer_Get_Data_Bind, "RenderingDevice", "buffer_get_data", 3101830688, Godot.Handle (Self),
-         [Buffer_Argument'Address, Offset_Bytes_Argument'Address, Size_Bytes_Argument'Address],
-         Result.Value.Native'Address);
+      Runtime.Call (Buffer_Get_Data_Bind, "RenderingDevice", "buffer_get_data", 3101830688,
+         Runtime.Not_Null (Godot.Handle (Self)), [Buffer_Argument'Address, Offset_Bytes_Argument'Address,
+         Size_Bytes_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Buffer_Get_Data;
 
@@ -873,9 +1005,23 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Buffer_Get_Data_Async_Bind, "RenderingDevice", "buffer_get_data_async", 2370287848,
-         Godot.Handle (Self), [Buffer_Argument'Address, Callback.Value.Native'Address, Offset_Bytes_Argument'Address,
-         Size_Bytes_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Buffer_Argument'Address, Callback.Value.Native'Address,
+         Offset_Bytes_Argument'Address, Size_Bytes_Argument'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Buffer_Get_Data_Async;
+
+   procedure Buffer_Get_Data_Async
+     (Self         : Godot.RenderingDevice.RenderingDevice;
+      Buffer       : Godot.RID;
+      Callback     : Godot.Callable;
+      Offset_Bytes : Interfaces.Unsigned_32 := 0;
+      Size_Bytes   : Interfaces.Unsigned_32 := 0) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Buffer_Get_Data_Async (Self => Self, Buffer => Buffer,
+        Callback => Callback, Offset_Bytes => Offset_Bytes, Size_Bytes => Size_Bytes);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "RenderingDevice.buffer_get_data_async: " & Status_Of_Call'Image;
+      end if;
    end Buffer_Get_Data_Async;
 
    Buffer_Get_Device_Address_Bind : Runtime.Method_Cache;
@@ -887,7 +1033,7 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Buffer_Get_Device_Address_Bind, "RenderingDevice", "buffer_get_device_address", 3917799429,
-         Godot.Handle (Self), [Buffer_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Buffer_Argument'Address], Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Buffer_Get_Device_Address;
 
@@ -906,7 +1052,7 @@ package body Godot.RenderingDevice is
       Dynamic_State_Flags      : Godot.RenderingDevice.PipelineDynamicStateFlags :=
         Godot.RenderingDevice.PipelineDynamicStateFlags (0);
       For_Render_Pass          : Interfaces.Unsigned_32 := 0;
-      Specialization_Constants : Godot.GArray) return Godot.RID is
+      Specialization_Constants : Godot.GArray := Godot.Empty) return Godot.RID is
       Shader_Argument : aliased constant Godot.RID := Shader;
       Framebuffer_Format_Argument : aliased constant Interfaces.Integer_64 :=
         Interfaces.Integer_64 (Framebuffer_Format);
@@ -923,7 +1069,7 @@ package body Godot.RenderingDevice is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Render_Pipeline_Create_Bind, "RenderingDevice", "render_pipeline_create", 2385451958,
-         Godot.Handle (Self), [Shader_Argument'Address, Framebuffer_Format_Argument'Address,
+         Runtime.Not_Null (Godot.Handle (Self)), [Shader_Argument'Address, Framebuffer_Format_Argument'Address,
          Vertex_Format_Argument'Address, Primitive_Argument'Address, Rasterization_State_Argument'Address,
          Multisample_State_Argument'Address, Stencil_State_Argument'Address, Color_Blend_State_Argument'Address,
          Dynamic_State_Flags_Argument'Address, For_Render_Pass_Argument'Address,
@@ -940,7 +1086,7 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Render_Pipeline_Is_Valid_Bind, "RenderingDevice", "render_pipeline_is_valid", 3521089500,
-         Godot.Handle (Self), [Render_Pipeline_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Render_Pipeline_Argument'Address], Result'Address);
       return Result /= 0;
    end Render_Pipeline_Is_Valid;
 
@@ -949,12 +1095,13 @@ package body Godot.RenderingDevice is
    function Compute_Pipeline_Create
      (Self                     : Godot.RenderingDevice.RenderingDevice;
       Shader                   : Godot.RID;
-      Specialization_Constants : Godot.GArray) return Godot.RID is
+      Specialization_Constants : Godot.GArray := Godot.Empty) return Godot.RID is
       Shader_Argument : aliased constant Godot.RID := Shader;
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Compute_Pipeline_Create_Bind, "RenderingDevice", "compute_pipeline_create", 1448838280,
-         Godot.Handle (Self), [Shader_Argument'Address, Specialization_Constants.Value.Native'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Shader_Argument'Address,
+         Specialization_Constants.Value.Native'Address], Result'Address);
       return Result;
    end Compute_Pipeline_Create;
 
@@ -967,7 +1114,7 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Compute_Pipeline_Is_Valid_Bind, "RenderingDevice", "compute_pipeline_is_valid", 3521089500,
-         Godot.Handle (Self), [Compute_Pipeline_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Compute_Pipeline_Argument'Address], Result'Address);
       return Result /= 0;
    end Compute_Pipeline_Is_Valid;
 
@@ -984,8 +1131,9 @@ package body Godot.RenderingDevice is
       Result : aliased Godot.RID;
    begin
       Runtime.Call (Raytracing_Pipeline_Create_Bind, "RenderingDevice", "raytracing_pipeline_create", 1489129684,
-         Godot.Handle (Self), [Raygen_Shaders.Value.Native'Address, Miss_Shaders.Value.Native'Address,
-         Hit_Groups.Value.Native'Address, Max_Trace_Recursion_Depth_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Raygen_Shaders.Value.Native'Address,
+         Miss_Shaders.Value.Native'Address, Hit_Groups.Value.Native'Address,
+         Max_Trace_Recursion_Depth_Argument'Address], Result'Address);
       return Result;
    end Raytracing_Pipeline_Create;
 
@@ -998,7 +1146,7 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Raytracing_Pipeline_Is_Valid_Bind, "RenderingDevice", "raytracing_pipeline_is_valid", 3521089500,
-         Godot.Handle (Self), [Raytracing_Pipeline_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Raytracing_Pipeline_Argument'Address], Result'Address);
       return Result /= 0;
    end Raytracing_Pipeline_Is_Valid;
 
@@ -1011,8 +1159,9 @@ package body Godot.RenderingDevice is
       Flags_Argument : aliased constant Interfaces.Integer_64 := Runtime.To_Integer_64 (Interfaces.Unsigned_64 (Flags));
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Blas_Create_Bind, "RenderingDevice", "blas_create", 1010940044, Godot.Handle (Self),
-         [Geometries.Value.Native'Address, Flags_Argument'Address], Result'Address);
+      Runtime.Call (Blas_Create_Bind, "RenderingDevice", "blas_create", 1010940044,
+         Runtime.Not_Null (Godot.Handle (Self)), [Geometries.Value.Native'Address, Flags_Argument'Address],
+         Result'Address);
       return Result;
    end Blas_Create;
 
@@ -1027,8 +1176,9 @@ package body Godot.RenderingDevice is
       Flags_Argument : aliased constant Interfaces.Integer_64 := Runtime.To_Integer_64 (Interfaces.Unsigned_64 (Flags));
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Tlas_Create_Bind, "RenderingDevice", "tlas_create", 592780330, Godot.Handle (Self),
-         [Max_Instance_Count_Argument'Address, Flags_Argument'Address], Result'Address);
+      Runtime.Call (Tlas_Create_Bind, "RenderingDevice", "tlas_create", 592780330,
+         Runtime.Not_Null (Godot.Handle (Self)), [Max_Instance_Count_Argument'Address, Flags_Argument'Address],
+         Result'Address);
       return Result;
    end Tlas_Create;
 
@@ -1040,9 +1190,17 @@ package body Godot.RenderingDevice is
       Blas_Argument : aliased constant Godot.RID := Blas;
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Blas_Build_Bind, "RenderingDevice", "blas_build", 813180755, Godot.Handle (Self),
-         [Blas_Argument'Address], Result'Address);
+      Runtime.Call (Blas_Build_Bind, "RenderingDevice", "blas_build", 813180755,
+         Runtime.Not_Null (Godot.Handle (Self)), [Blas_Argument'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Blas_Build;
+
+   procedure Blas_Build (Self : Godot.RenderingDevice.RenderingDevice; Blas : Godot.RID) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Blas_Build (Self => Self, Blas => Blas);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "RenderingDevice.blas_build: " & Status_Of_Call'Image;
+      end if;
    end Blas_Build;
 
    Tlas_Build_Bind : Runtime.Method_Cache;
@@ -1054,9 +1212,22 @@ package body Godot.RenderingDevice is
       Tlas_Argument : aliased constant Godot.RID := Tlas;
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Tlas_Build_Bind, "RenderingDevice", "tlas_build", 261981775, Godot.Handle (Self),
-         [Tlas_Argument'Address, Instances.Value.Native'Address], Result'Address);
+      Runtime.Call (Tlas_Build_Bind, "RenderingDevice", "tlas_build", 261981775,
+         Runtime.Not_Null (Godot.Handle (Self)), [Tlas_Argument'Address, Instances.Value.Native'Address],
+         Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Tlas_Build;
+
+   procedure Tlas_Build
+     (Self      : Godot.RenderingDevice.RenderingDevice;
+      Tlas      : Godot.RID;
+      Instances : Godot.GArray) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Tlas_Build (Self => Self, Tlas => Tlas,
+        Instances => Instances);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "RenderingDevice.tlas_build: " & Status_Of_Call'Image;
+      end if;
    end Tlas_Build;
 
    Hit_Sbt_Create_Bind : Runtime.Method_Cache;
@@ -1070,8 +1241,9 @@ package body Godot.RenderingDevice is
         Interfaces.Integer_64 (Initial_Hit_Group_Capacity);
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Hit_Sbt_Create_Bind, "RenderingDevice", "hit_sbt_create", 2233757277, Godot.Handle (Self),
-         [Raytracing_Pipeline_Argument'Address, Initial_Hit_Group_Capacity_Argument'Address], Result'Address);
+      Runtime.Call (Hit_Sbt_Create_Bind, "RenderingDevice", "hit_sbt_create", 2233757277,
+         Runtime.Not_Null (Godot.Handle (Self)), [Raytracing_Pipeline_Argument'Address,
+         Initial_Hit_Group_Capacity_Argument'Address], Result'Address);
       return Result;
    end Hit_Sbt_Create;
 
@@ -1086,8 +1258,21 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Hit_Sbt_Set_Pipeline_Bind, "RenderingDevice", "hit_sbt_set_pipeline", 3181288260,
-         Godot.Handle (Self), [Hit_Sbt_Argument'Address, Raytracing_Pipeline_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Hit_Sbt_Argument'Address, Raytracing_Pipeline_Argument'Address],
+         Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Hit_Sbt_Set_Pipeline;
+
+   procedure Hit_Sbt_Set_Pipeline
+     (Self                : Godot.RenderingDevice.RenderingDevice;
+      Hit_Sbt             : Godot.RID;
+      Raytracing_Pipeline : Godot.RID) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Hit_Sbt_Set_Pipeline (Self => Self, Hit_Sbt => Hit_Sbt,
+        Raytracing_Pipeline => Raytracing_Pipeline);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "RenderingDevice.hit_sbt_set_pipeline: " & Status_Of_Call'Image;
+      end if;
    end Hit_Sbt_Set_Pipeline;
 
    Hit_Sbt_Range_Alloc_Bind : Runtime.Method_Cache;
@@ -1101,7 +1286,8 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Hit_Sbt_Range_Alloc_Bind, "RenderingDevice", "hit_sbt_range_alloc", 2722015314,
-         Godot.Handle (Self), [Hit_Sbt_Argument'Address, Hit_Group_Count_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Hit_Sbt_Argument'Address, Hit_Group_Count_Argument'Address],
+         Result'Address);
       return Long_Long_Integer (Result);
    end Hit_Sbt_Range_Alloc;
 
@@ -1115,9 +1301,22 @@ package body Godot.RenderingDevice is
       Range_Value_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Range_Value);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Hit_Sbt_Range_Free_Bind, "RenderingDevice", "hit_sbt_range_free", 3804025326, Godot.Handle (Self),
-         [Hit_Sbt_Argument'Address, Range_Value_Argument'Address], Result'Address);
+      Runtime.Call (Hit_Sbt_Range_Free_Bind, "RenderingDevice", "hit_sbt_range_free", 3804025326,
+         Runtime.Not_Null (Godot.Handle (Self)), [Hit_Sbt_Argument'Address, Range_Value_Argument'Address],
+         Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Hit_Sbt_Range_Free;
+
+   procedure Hit_Sbt_Range_Free
+     (Self        : Godot.RenderingDevice.RenderingDevice;
+      Hit_Sbt     : Godot.RID;
+      Range_Value : Long_Long_Integer) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Hit_Sbt_Range_Free (Self => Self, Hit_Sbt => Hit_Sbt,
+        Range_Value => Range_Value);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "RenderingDevice.hit_sbt_range_free: " & Status_Of_Call'Image;
+      end if;
    end Hit_Sbt_Range_Free;
 
    Hit_Sbt_Range_Update_Bind : Runtime.Method_Cache;
@@ -1134,9 +1333,23 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Hit_Sbt_Range_Update_Bind, "RenderingDevice", "hit_sbt_range_update", 1332346675,
-         Godot.Handle (Self), [Hit_Sbt_Argument'Address, Range_Value_Argument'Address, Offset_Argument'Address,
-         Hit_Group_Indices.Value.Native'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Hit_Sbt_Argument'Address, Range_Value_Argument'Address,
+         Offset_Argument'Address, Hit_Group_Indices.Value.Native'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Hit_Sbt_Range_Update;
+
+   procedure Hit_Sbt_Range_Update
+     (Self              : Godot.RenderingDevice.RenderingDevice;
+      Hit_Sbt           : Godot.RID;
+      Range_Value       : Long_Long_Integer;
+      Offset            : Interfaces.Unsigned_32;
+      Hit_Group_Indices : Godot.PackedInt32Array) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Hit_Sbt_Range_Update (Self => Self, Hit_Sbt => Hit_Sbt,
+        Range_Value => Range_Value, Offset => Offset, Hit_Group_Indices => Hit_Group_Indices);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "RenderingDevice.hit_sbt_range_update: " & Status_Of_Call'Image;
+      end if;
    end Hit_Sbt_Range_Update;
 
    Screen_Get_Width_Bind : Runtime.Method_Cache;
@@ -1145,8 +1358,8 @@ package body Godot.RenderingDevice is
       Screen_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Screen);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Screen_Get_Width_Bind, "RenderingDevice", "screen_get_width", 1591665591, Godot.Handle (Self),
-         [Screen_Argument'Address], Result'Address);
+      Runtime.Call (Screen_Get_Width_Bind, "RenderingDevice", "screen_get_width", 1591665591,
+         Runtime.Not_Null (Godot.Handle (Self)), [Screen_Argument'Address], Result'Address);
       return Integer (Result);
    end Screen_Get_Width;
 
@@ -1156,8 +1369,8 @@ package body Godot.RenderingDevice is
       Screen_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Screen);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Screen_Get_Height_Bind, "RenderingDevice", "screen_get_height", 1591665591, Godot.Handle (Self),
-         [Screen_Argument'Address], Result'Address);
+      Runtime.Call (Screen_Get_Height_Bind, "RenderingDevice", "screen_get_height", 1591665591,
+         Runtime.Not_Null (Godot.Handle (Self)), [Screen_Argument'Address], Result'Address);
       return Integer (Result);
    end Screen_Get_Height;
 
@@ -1170,7 +1383,7 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Screen_Get_Framebuffer_Format_Bind, "RenderingDevice", "screen_get_framebuffer_format",
-         1591665591, Godot.Handle (Self), [Screen_Argument'Address], Result'Address);
+         1591665591, Runtime.Not_Null (Godot.Handle (Self)), [Screen_Argument'Address], Result'Address);
       return Long_Long_Integer (Result);
    end Screen_Get_Framebuffer_Format;
 
@@ -1185,7 +1398,8 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Draw_List_Begin_For_Screen_Bind, "RenderingDevice", "draw_list_begin_for_screen", 3988079995,
-         Godot.Handle (Self), [Screen_Argument'Address, Clear_Color_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Screen_Argument'Address, Clear_Color_Argument'Address],
+         Result'Address);
       return Long_Long_Integer (Result);
    end Draw_List_Begin_For_Screen;
 
@@ -1210,10 +1424,10 @@ package body Godot.RenderingDevice is
       Breadcrumb_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Breadcrumb);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Draw_List_Begin_Bind, "RenderingDevice", "draw_list_begin", 1317926357, Godot.Handle (Self),
-         [Framebuffer_Argument'Address, Draw_Flags_Argument'Address, Clear_Color_Values.Value.Native'Address,
-         Clear_Depth_Value_Argument'Address, Clear_Stencil_Value_Argument'Address, Region_Argument'Address,
-         Breadcrumb_Argument'Address], Result'Address);
+      Runtime.Call (Draw_List_Begin_Bind, "RenderingDevice", "draw_list_begin", 1317926357,
+         Runtime.Not_Null (Godot.Handle (Self)), [Framebuffer_Argument'Address, Draw_Flags_Argument'Address,
+         Clear_Color_Values.Value.Native'Address, Clear_Depth_Value_Argument'Address,
+         Clear_Stencil_Value_Argument'Address, Region_Argument'Address, Breadcrumb_Argument'Address], Result'Address);
       return Long_Long_Integer (Result);
    end Draw_List_Begin;
 
@@ -1231,7 +1445,7 @@ package body Godot.RenderingDevice is
       Clear_Depth          : Float := 1.0;
       Clear_Stencil        : Interfaces.Unsigned_32 := 0;
       Region               : Godot.Rect2 := Godot.Rect2'((0.0, 0.0), (0.0, 0.0));
-      Storage_Textures     : Godot.GArray) return Godot.PackedInt64Array is
+      Storage_Textures     : Godot.GArray := Godot.Empty) return Godot.PackedInt64Array is
       Framebuffer_Argument : aliased constant Godot.RID := Framebuffer;
       Splits_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Splits);
       Initial_Color_Action_Argument : aliased constant Interfaces.Integer_64 :=
@@ -1248,7 +1462,7 @@ package body Godot.RenderingDevice is
       Result : aliased Godot.PackedInt64Array;
    begin
       Runtime.Call (Draw_List_Begin_Split_Bind, "RenderingDevice", "draw_list_begin_split", 2406300660,
-         Godot.Handle (Self), [Framebuffer_Argument'Address, Splits_Argument'Address,
+         Runtime.Not_Null (Godot.Handle (Self)), [Framebuffer_Argument'Address, Splits_Argument'Address,
          Initial_Color_Action_Argument'Address, Final_Color_Action_Argument'Address,
          Initial_Depth_Action_Argument'Address, Final_Depth_Action_Argument'Address,
          Clear_Color_Values.Value.Native'Address, Clear_Depth_Argument'Address, Clear_Stencil_Argument'Address,
@@ -1266,8 +1480,8 @@ package body Godot.RenderingDevice is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
       Runtime.Call (Draw_List_Set_Blend_Constants_Bind, "RenderingDevice", "draw_list_set_blend_constants",
-         2878471219, Godot.Handle (Self), [Draw_List_Argument'Address, Color_Value_Argument'Address],
-         System.Null_Address);
+         2878471219, Runtime.Not_Null (Godot.Handle (Self)), [Draw_List_Argument'Address,
+         Color_Value_Argument'Address], System.Null_Address);
    end Draw_List_Set_Blend_Constants;
 
    Draw_List_Bind_Render_Pipeline_Bind : Runtime.Method_Cache;
@@ -1280,8 +1494,8 @@ package body Godot.RenderingDevice is
       Render_Pipeline_Argument : aliased constant Godot.RID := Render_Pipeline;
    begin
       Runtime.Call (Draw_List_Bind_Render_Pipeline_Bind, "RenderingDevice", "draw_list_bind_render_pipeline",
-         4040184819, Godot.Handle (Self), [Draw_List_Argument'Address, Render_Pipeline_Argument'Address],
-         System.Null_Address);
+         4040184819, Runtime.Not_Null (Godot.Handle (Self)), [Draw_List_Argument'Address,
+         Render_Pipeline_Argument'Address], System.Null_Address);
    end Draw_List_Bind_Render_Pipeline;
 
    Draw_List_Bind_Uniform_Set_Bind : Runtime.Method_Cache;
@@ -1296,8 +1510,8 @@ package body Godot.RenderingDevice is
       Set_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Set_Index);
    begin
       Runtime.Call (Draw_List_Bind_Uniform_Set_Bind, "RenderingDevice", "draw_list_bind_uniform_set", 749655778,
-         Godot.Handle (Self), [Draw_List_Argument'Address, Uniform_Set_Argument'Address, Set_Index_Argument'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Draw_List_Argument'Address, Uniform_Set_Argument'Address,
+         Set_Index_Argument'Address], System.Null_Address);
    end Draw_List_Bind_Uniform_Set;
 
    Draw_List_Bind_Vertex_Array_Bind : Runtime.Method_Cache;
@@ -1310,7 +1524,8 @@ package body Godot.RenderingDevice is
       Vertex_Array_Argument : aliased constant Godot.RID := Vertex_Array;
    begin
       Runtime.Call (Draw_List_Bind_Vertex_Array_Bind, "RenderingDevice", "draw_list_bind_vertex_array", 4040184819,
-         Godot.Handle (Self), [Draw_List_Argument'Address, Vertex_Array_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Draw_List_Argument'Address, Vertex_Array_Argument'Address],
+         System.Null_Address);
    end Draw_List_Bind_Vertex_Array;
 
    Draw_List_Bind_Vertex_Buffers_Format_Bind : Runtime.Method_Cache;
@@ -1327,9 +1542,9 @@ package body Godot.RenderingDevice is
       Vertex_Count_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Vertex_Count);
    begin
       Runtime.Call (Draw_List_Bind_Vertex_Buffers_Format_Bind, "RenderingDevice",
-         "draw_list_bind_vertex_buffers_format", 2008628980, Godot.Handle (Self), [Draw_List_Argument'Address,
-         Vertex_Format_Argument'Address, Vertex_Count_Argument'Address, Vertex_Buffers.Value.Native'Address,
-         Offsets.Value.Native'Address], System.Null_Address);
+         "draw_list_bind_vertex_buffers_format", 2008628980, Runtime.Not_Null (Godot.Handle (Self)),
+         [Draw_List_Argument'Address, Vertex_Format_Argument'Address, Vertex_Count_Argument'Address,
+         Vertex_Buffers.Value.Native'Address, Offsets.Value.Native'Address], System.Null_Address);
    end Draw_List_Bind_Vertex_Buffers_Format;
 
    Draw_List_Bind_Index_Array_Bind : Runtime.Method_Cache;
@@ -1342,7 +1557,8 @@ package body Godot.RenderingDevice is
       Index_Array_Argument : aliased constant Godot.RID := Index_Array;
    begin
       Runtime.Call (Draw_List_Bind_Index_Array_Bind, "RenderingDevice", "draw_list_bind_index_array", 4040184819,
-         Godot.Handle (Self), [Draw_List_Argument'Address, Index_Array_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Draw_List_Argument'Address, Index_Array_Argument'Address],
+         System.Null_Address);
    end Draw_List_Bind_Index_Array;
 
    Draw_List_Set_Push_Constant_Bind : Runtime.Method_Cache;
@@ -1356,8 +1572,8 @@ package body Godot.RenderingDevice is
       Size_Bytes_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Size_Bytes);
    begin
       Runtime.Call (Draw_List_Set_Push_Constant_Bind, "RenderingDevice", "draw_list_set_push_constant", 2772371345,
-         Godot.Handle (Self), [Draw_List_Argument'Address, Buffer.Value.Native'Address, Size_Bytes_Argument'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Draw_List_Argument'Address, Buffer.Value.Native'Address,
+         Size_Bytes_Argument'Address], System.Null_Address);
    end Draw_List_Set_Push_Constant;
 
    Draw_List_Draw_Bind : Runtime.Method_Cache;
@@ -1374,9 +1590,9 @@ package body Godot.RenderingDevice is
       Procedural_Vertex_Count_Argument : aliased constant Interfaces.Integer_64 :=
         Interfaces.Integer_64 (Procedural_Vertex_Count);
    begin
-      Runtime.Call (Draw_List_Draw_Bind, "RenderingDevice", "draw_list_draw", 4230067973, Godot.Handle (Self),
-         [Draw_List_Argument'Address, Use_Indices_Argument'Address, Instances_Argument'Address,
-         Procedural_Vertex_Count_Argument'Address], System.Null_Address);
+      Runtime.Call (Draw_List_Draw_Bind, "RenderingDevice", "draw_list_draw", 4230067973,
+         Runtime.Not_Null (Godot.Handle (Self)), [Draw_List_Argument'Address, Use_Indices_Argument'Address,
+         Instances_Argument'Address, Procedural_Vertex_Count_Argument'Address], System.Null_Address);
    end Draw_List_Draw;
 
    Draw_List_Draw_Indirect_Bind : Runtime.Method_Cache;
@@ -1397,8 +1613,9 @@ package body Godot.RenderingDevice is
       Stride_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Stride);
    begin
       Runtime.Call (Draw_List_Draw_Indirect_Bind, "RenderingDevice", "draw_list_draw_indirect", 1092133571,
-         Godot.Handle (Self), [Draw_List_Argument'Address, Use_Indices_Argument'Address, Buffer_Argument'Address,
-         Offset_Argument'Address, Draw_Count_Argument'Address, Stride_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Draw_List_Argument'Address, Use_Indices_Argument'Address,
+         Buffer_Argument'Address, Offset_Argument'Address, Draw_Count_Argument'Address, Stride_Argument'Address],
+         System.Null_Address);
    end Draw_List_Draw_Indirect;
 
    Draw_List_Enable_Scissor_Bind : Runtime.Method_Cache;
@@ -1411,7 +1628,8 @@ package body Godot.RenderingDevice is
       Rect_Argument : aliased constant Godot.Rect2 := Rect;
    begin
       Runtime.Call (Draw_List_Enable_Scissor_Bind, "RenderingDevice", "draw_list_enable_scissor", 244650101,
-         Godot.Handle (Self), [Draw_List_Argument'Address, Rect_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Draw_List_Argument'Address, Rect_Argument'Address],
+         System.Null_Address);
    end Draw_List_Enable_Scissor;
 
    Draw_List_Disable_Scissor_Bind : Runtime.Method_Cache;
@@ -1420,7 +1638,7 @@ package body Godot.RenderingDevice is
       Draw_List_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Draw_List);
    begin
       Runtime.Call (Draw_List_Disable_Scissor_Bind, "RenderingDevice", "draw_list_disable_scissor", 1286410249,
-         Godot.Handle (Self), [Draw_List_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Draw_List_Argument'Address], System.Null_Address);
    end Draw_List_Disable_Scissor;
 
    Draw_List_Switch_To_Next_Pass_Bind : Runtime.Method_Cache;
@@ -1429,7 +1647,7 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Draw_List_Switch_To_Next_Pass_Bind, "RenderingDevice", "draw_list_switch_to_next_pass",
-         2455072627, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         2455072627, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Long_Long_Integer (Result);
    end Draw_List_Switch_To_Next_Pass;
 
@@ -1442,8 +1660,8 @@ package body Godot.RenderingDevice is
       Result : aliased Godot.PackedInt64Array;
    begin
       Runtime.Call (Draw_List_Switch_To_Next_Pass_Split_Bind, "RenderingDevice",
-         "draw_list_switch_to_next_pass_split", 2865087369, Godot.Handle (Self), [Splits_Argument'Address],
-         Result.Value.Native'Address);
+         "draw_list_switch_to_next_pass_split", 2865087369, Runtime.Not_Null (Godot.Handle (Self)),
+         [Splits_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Draw_List_Switch_To_Next_Pass_Split;
 
@@ -1451,8 +1669,8 @@ package body Godot.RenderingDevice is
 
    procedure Draw_List_End (Self : Godot.RenderingDevice.RenderingDevice) is
    begin
-      Runtime.Call (Draw_List_End_Bind, "RenderingDevice", "draw_list_end", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Draw_List_End_Bind, "RenderingDevice", "draw_list_end", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Draw_List_End;
 
    Compute_List_Begin_Bind : Runtime.Method_Cache;
@@ -1460,8 +1678,8 @@ package body Godot.RenderingDevice is
    function Compute_List_Begin (Self : Godot.RenderingDevice.RenderingDevice) return Long_Long_Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Compute_List_Begin_Bind, "RenderingDevice", "compute_list_begin", 2455072627, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Compute_List_Begin_Bind, "RenderingDevice", "compute_list_begin", 2455072627,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Long_Long_Integer (Result);
    end Compute_List_Begin;
 
@@ -1475,8 +1693,8 @@ package body Godot.RenderingDevice is
       Compute_Pipeline_Argument : aliased constant Godot.RID := Compute_Pipeline;
    begin
       Runtime.Call (Compute_List_Bind_Compute_Pipeline_Bind, "RenderingDevice", "compute_list_bind_compute_pipeline",
-         4040184819, Godot.Handle (Self), [Compute_List_Argument'Address, Compute_Pipeline_Argument'Address],
-         System.Null_Address);
+         4040184819, Runtime.Not_Null (Godot.Handle (Self)), [Compute_List_Argument'Address,
+         Compute_Pipeline_Argument'Address], System.Null_Address);
    end Compute_List_Bind_Compute_Pipeline;
 
    Compute_List_Set_Push_Constant_Bind : Runtime.Method_Cache;
@@ -1490,8 +1708,8 @@ package body Godot.RenderingDevice is
       Size_Bytes_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Size_Bytes);
    begin
       Runtime.Call (Compute_List_Set_Push_Constant_Bind, "RenderingDevice", "compute_list_set_push_constant",
-         2772371345, Godot.Handle (Self), [Compute_List_Argument'Address, Buffer.Value.Native'Address,
-         Size_Bytes_Argument'Address], System.Null_Address);
+         2772371345, Runtime.Not_Null (Godot.Handle (Self)), [Compute_List_Argument'Address,
+         Buffer.Value.Native'Address, Size_Bytes_Argument'Address], System.Null_Address);
    end Compute_List_Set_Push_Constant;
 
    Compute_List_Bind_Uniform_Set_Bind : Runtime.Method_Cache;
@@ -1506,7 +1724,7 @@ package body Godot.RenderingDevice is
       Set_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Set_Index);
    begin
       Runtime.Call (Compute_List_Bind_Uniform_Set_Bind, "RenderingDevice", "compute_list_bind_uniform_set", 749655778,
-         Godot.Handle (Self), [Compute_List_Argument'Address, Uniform_Set_Argument'Address,
+         Runtime.Not_Null (Godot.Handle (Self)), [Compute_List_Argument'Address, Uniform_Set_Argument'Address,
          Set_Index_Argument'Address], System.Null_Address);
    end Compute_List_Bind_Uniform_Set;
 
@@ -1524,8 +1742,8 @@ package body Godot.RenderingDevice is
       Z_Groups_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Z_Groups);
    begin
       Runtime.Call (Compute_List_Dispatch_Bind, "RenderingDevice", "compute_list_dispatch", 4275841770,
-         Godot.Handle (Self), [Compute_List_Argument'Address, X_Groups_Argument'Address, Y_Groups_Argument'Address,
-         Z_Groups_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Compute_List_Argument'Address, X_Groups_Argument'Address,
+         Y_Groups_Argument'Address, Z_Groups_Argument'Address], System.Null_Address);
    end Compute_List_Dispatch;
 
    Compute_List_Dispatch_Indirect_Bind : Runtime.Method_Cache;
@@ -1540,7 +1758,7 @@ package body Godot.RenderingDevice is
       Offset_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Offset);
    begin
       Runtime.Call (Compute_List_Dispatch_Indirect_Bind, "RenderingDevice", "compute_list_dispatch_indirect",
-         749655778, Godot.Handle (Self), [Compute_List_Argument'Address, Buffer_Argument'Address,
+         749655778, Runtime.Not_Null (Godot.Handle (Self)), [Compute_List_Argument'Address, Buffer_Argument'Address,
          Offset_Argument'Address], System.Null_Address);
    end Compute_List_Dispatch_Indirect;
 
@@ -1552,15 +1770,15 @@ package body Godot.RenderingDevice is
       Compute_List_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Compute_List);
    begin
       Runtime.Call (Compute_List_Add_Barrier_Bind, "RenderingDevice", "compute_list_add_barrier", 1286410249,
-         Godot.Handle (Self), [Compute_List_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Compute_List_Argument'Address], System.Null_Address);
    end Compute_List_Add_Barrier;
 
    Compute_List_End_Bind : Runtime.Method_Cache;
 
    procedure Compute_List_End (Self : Godot.RenderingDevice.RenderingDevice) is
    begin
-      Runtime.Call (Compute_List_End_Bind, "RenderingDevice", "compute_list_end", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Compute_List_End_Bind, "RenderingDevice", "compute_list_end", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Compute_List_End;
 
    Raytracing_List_Begin_Bind : Runtime.Method_Cache;
@@ -1569,7 +1787,7 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Raytracing_List_Begin_Bind, "RenderingDevice", "raytracing_list_begin", 2455072627,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Long_Long_Integer (Result);
    end Raytracing_List_Begin;
 
@@ -1583,7 +1801,7 @@ package body Godot.RenderingDevice is
       Raytracing_Pipeline_Argument : aliased constant Godot.RID := Raytracing_Pipeline;
    begin
       Runtime.Call (Raytracing_List_Bind_Raytracing_Pipeline_Bind, "RenderingDevice",
-         "raytracing_list_bind_raytracing_pipeline", 4040184819, Godot.Handle (Self),
+         "raytracing_list_bind_raytracing_pipeline", 4040184819, Runtime.Not_Null (Godot.Handle (Self)),
          [Raytracing_List_Argument'Address, Raytracing_Pipeline_Argument'Address], System.Null_Address);
    end Raytracing_List_Bind_Raytracing_Pipeline;
 
@@ -1598,8 +1816,8 @@ package body Godot.RenderingDevice is
       Size_Bytes_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Size_Bytes);
    begin
       Runtime.Call (Raytracing_List_Set_Push_Constant_Bind, "RenderingDevice", "raytracing_list_set_push_constant",
-         2772371345, Godot.Handle (Self), [Raytracing_List_Argument'Address, Buffer.Value.Native'Address,
-         Size_Bytes_Argument'Address], System.Null_Address);
+         2772371345, Runtime.Not_Null (Godot.Handle (Self)), [Raytracing_List_Argument'Address,
+         Buffer.Value.Native'Address, Size_Bytes_Argument'Address], System.Null_Address);
    end Raytracing_List_Set_Push_Constant;
 
    Raytracing_List_Bind_Uniform_Set_Bind : Runtime.Method_Cache;
@@ -1614,8 +1832,8 @@ package body Godot.RenderingDevice is
       Set_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Set_Index);
    begin
       Runtime.Call (Raytracing_List_Bind_Uniform_Set_Bind, "RenderingDevice", "raytracing_list_bind_uniform_set",
-         749655778, Godot.Handle (Self), [Raytracing_List_Argument'Address, Uniform_Set_Argument'Address,
-         Set_Index_Argument'Address], System.Null_Address);
+         749655778, Runtime.Not_Null (Godot.Handle (Self)), [Raytracing_List_Argument'Address,
+         Uniform_Set_Argument'Address, Set_Index_Argument'Address], System.Null_Address);
    end Raytracing_List_Bind_Uniform_Set;
 
    Raytracing_List_Trace_Rays_Bind : Runtime.Method_Cache;
@@ -1637,9 +1855,9 @@ package body Godot.RenderingDevice is
       Depth_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Depth);
    begin
       Runtime.Call (Raytracing_List_Trace_Rays_Bind, "RenderingDevice", "raytracing_list_trace_rays", 2559472681,
-         Godot.Handle (Self), [Raytracing_List_Argument'Address, Raygen_Shader_Index_Argument'Address,
-         Hit_Sbt_Argument'Address, Width_Argument'Address, Height_Argument'Address, Depth_Argument'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Raytracing_List_Argument'Address,
+         Raygen_Shader_Index_Argument'Address, Hit_Sbt_Argument'Address, Width_Argument'Address,
+         Height_Argument'Address, Depth_Argument'Address], System.Null_Address);
    end Raytracing_List_Trace_Rays;
 
    Raytracing_List_End_Bind : Runtime.Method_Cache;
@@ -1647,7 +1865,7 @@ package body Godot.RenderingDevice is
    procedure Raytracing_List_End (Self : Godot.RenderingDevice.RenderingDevice) is
    begin
       Runtime.Call (Raytracing_List_End_Bind, "RenderingDevice", "raytracing_list_end", 3218959716,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Raytracing_List_End;
 
    Free_Rid_Bind : Runtime.Method_Cache;
@@ -1655,7 +1873,7 @@ package body Godot.RenderingDevice is
    procedure Free_Rid (Self : Godot.RenderingDevice.RenderingDevice; Rid_Value : Godot.RID) is
       Rid_Value_Argument : aliased constant Godot.RID := Rid_Value;
    begin
-      Runtime.Call (Free_Rid_Bind, "RenderingDevice", "free_rid", 2722037293, Godot.Handle (Self),
+      Runtime.Call (Free_Rid_Bind, "RenderingDevice", "free_rid", 2722037293, Runtime.Not_Null (Godot.Handle (Self)),
          [Rid_Value_Argument'Address], System.Null_Address);
    end Free_Rid;
 
@@ -1663,8 +1881,8 @@ package body Godot.RenderingDevice is
 
    procedure Capture_Timestamp (Self : Godot.RenderingDevice.RenderingDevice; Name : Godot.GString) is
    begin
-      Runtime.Call (Capture_Timestamp_Bind, "RenderingDevice", "capture_timestamp", 83702148, Godot.Handle (Self),
-         [Name.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Capture_Timestamp_Bind, "RenderingDevice", "capture_timestamp", 83702148,
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], System.Null_Address);
    end Capture_Timestamp;
 
    Get_Captured_Timestamps_Count_Bind : Runtime.Method_Cache;
@@ -1674,7 +1892,7 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Captured_Timestamps_Count_Bind, "RenderingDevice", "get_captured_timestamps_count",
-         3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         3905245786, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Captured_Timestamps_Count;
 
@@ -1685,7 +1903,7 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Captured_Timestamps_Frame_Bind, "RenderingDevice", "get_captured_timestamps_frame",
-         3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         3905245786, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Get_Captured_Timestamps_Frame;
 
@@ -1698,7 +1916,7 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Captured_Timestamp_Gpu_Time_Bind, "RenderingDevice", "get_captured_timestamp_gpu_time",
-         923996154, Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         923996154, Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Get_Captured_Timestamp_Gpu_Time;
 
@@ -1711,7 +1929,7 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Captured_Timestamp_Cpu_Time_Bind, "RenderingDevice", "get_captured_timestamp_cpu_time",
-         923996154, Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         923996154, Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Get_Captured_Timestamp_Cpu_Time;
 
@@ -1724,7 +1942,7 @@ package body Godot.RenderingDevice is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Get_Captured_Timestamp_Name_Bind, "RenderingDevice", "get_captured_timestamp_name", 844755477,
-         Godot.Handle (Self), [Index_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Captured_Timestamp_Name;
 
@@ -1736,8 +1954,8 @@ package body Godot.RenderingDevice is
       Feature_Argument : aliased constant Interfaces.Integer_64 := Godot.RenderingDevice.Features'Enum_Rep (Feature);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Feature_Bind, "RenderingDevice", "has_feature", 1772728326, Godot.Handle (Self),
-         [Feature_Argument'Address], Result'Address);
+      Runtime.Call (Has_Feature_Bind, "RenderingDevice", "has_feature", 1772728326,
+         Runtime.Not_Null (Godot.Handle (Self)), [Feature_Argument'Address], Result'Address);
       return Result /= 0;
    end Has_Feature;
 
@@ -1750,8 +1968,8 @@ package body Godot.RenderingDevice is
         Godot.RenderingDevice.Limit'Enum_Rep (Limit_Value);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Limit_Get_Bind, "RenderingDevice", "limit_get", 1559202131, Godot.Handle (Self),
-         [Limit_Value_Argument'Address], Result'Address);
+      Runtime.Call (Limit_Get_Bind, "RenderingDevice", "limit_get", 1559202131,
+         Runtime.Not_Null (Godot.Handle (Self)), [Limit_Value_Argument'Address], Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Limit_Get;
 
@@ -1760,8 +1978,8 @@ package body Godot.RenderingDevice is
    function Get_Frame_Delay (Self : Godot.RenderingDevice.RenderingDevice) return Interfaces.Unsigned_32 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Frame_Delay_Bind, "RenderingDevice", "get_frame_delay", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Frame_Delay_Bind, "RenderingDevice", "get_frame_delay", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Frame_Delay;
 
@@ -1769,16 +1987,16 @@ package body Godot.RenderingDevice is
 
    procedure Submit (Self : Godot.RenderingDevice.RenderingDevice) is
    begin
-      Runtime.Call (Submit_Bind, "RenderingDevice", "submit", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Submit_Bind, "RenderingDevice", "submit", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Submit;
 
    Sync_Bind : Runtime.Method_Cache;
 
    procedure Sync (Self : Godot.RenderingDevice.RenderingDevice) is
    begin
-      Runtime.Call (Sync_Bind, "RenderingDevice", "sync", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Sync_Bind, "RenderingDevice", "sync", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Sync;
 
    Barrier_Bind : Runtime.Method_Cache;
@@ -1790,7 +2008,7 @@ package body Godot.RenderingDevice is
       From_Argument : aliased constant Interfaces.Integer_64 := Runtime.To_Integer_64 (Interfaces.Unsigned_64 (From));
       To_Argument : aliased constant Interfaces.Integer_64 := Runtime.To_Integer_64 (Interfaces.Unsigned_64 (To));
    begin
-      Runtime.Call (Barrier_Bind, "RenderingDevice", "barrier", 3718155691, Godot.Handle (Self),
+      Runtime.Call (Barrier_Bind, "RenderingDevice", "barrier", 3718155691, Runtime.Not_Null (Godot.Handle (Self)),
          [From_Argument'Address, To_Argument'Address], System.Null_Address);
    end Barrier;
 
@@ -1798,8 +2016,8 @@ package body Godot.RenderingDevice is
 
    procedure Full_Barrier (Self : Godot.RenderingDevice.RenderingDevice) is
    begin
-      Runtime.Call (Full_Barrier_Bind, "RenderingDevice", "full_barrier", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Full_Barrier_Bind, "RenderingDevice", "full_barrier", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Full_Barrier;
 
    Create_Local_Device_Bind : Runtime.Method_Cache;
@@ -1809,9 +2027,9 @@ package body Godot.RenderingDevice is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Create_Local_Device_Bind, "RenderingDevice", "create_local_device", 2846302423,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.RenderingDevice.RenderingDevice'Class (Runtime.Wrap (Result,
-         Godot.RenderingDevice.RenderingDevice'Tag, Counted => False, Owned => True));
+         Godot.RenderingDevice.RenderingDevice'Tag, Owned => False));
    end Create_Local_Device;
 
    Set_Resource_Name_Bind : Runtime.Method_Cache;
@@ -1822,8 +2040,8 @@ package body Godot.RenderingDevice is
       Name : Godot.GString) is
       Id_Argument : aliased constant Godot.RID := Id;
    begin
-      Runtime.Call (Set_Resource_Name_Bind, "RenderingDevice", "set_resource_name", 2726140452, Godot.Handle (Self),
-         [Id_Argument'Address, Name.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Resource_Name_Bind, "RenderingDevice", "set_resource_name", 2726140452,
+         Runtime.Not_Null (Godot.Handle (Self)), [Id_Argument'Address, Name.Value.Native'Address], System.Null_Address);
    end Set_Resource_Name;
 
    Draw_Command_Begin_Label_Bind : Runtime.Method_Cache;
@@ -1835,7 +2053,8 @@ package body Godot.RenderingDevice is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
       Runtime.Call (Draw_Command_Begin_Label_Bind, "RenderingDevice", "draw_command_begin_label", 1636512886,
-         Godot.Handle (Self), [Name.Value.Native'Address, Color_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Color_Value_Argument'Address],
+         System.Null_Address);
    end Draw_Command_Begin_Label;
 
    Draw_Command_Insert_Label_Bind : Runtime.Method_Cache;
@@ -1847,7 +2066,8 @@ package body Godot.RenderingDevice is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
       Runtime.Call (Draw_Command_Insert_Label_Bind, "RenderingDevice", "draw_command_insert_label", 1636512886,
-         Godot.Handle (Self), [Name.Value.Native'Address, Color_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Color_Value_Argument'Address],
+         System.Null_Address);
    end Draw_Command_Insert_Label;
 
    Draw_Command_End_Label_Bind : Runtime.Method_Cache;
@@ -1855,7 +2075,7 @@ package body Godot.RenderingDevice is
    procedure Draw_Command_End_Label (Self : Godot.RenderingDevice.RenderingDevice) is
    begin
       Runtime.Call (Draw_Command_End_Label_Bind, "RenderingDevice", "draw_command_end_label", 3218959716,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Draw_Command_End_Label;
 
    Get_Device_Vendor_Name_Bind : Runtime.Method_Cache;
@@ -1864,7 +2084,7 @@ package body Godot.RenderingDevice is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Get_Device_Vendor_Name_Bind, "RenderingDevice", "get_device_vendor_name", 201670096,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Device_Vendor_Name;
 
@@ -1873,8 +2093,8 @@ package body Godot.RenderingDevice is
    function Get_Device_Name (Self : Godot.RenderingDevice.RenderingDevice) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Device_Name_Bind, "RenderingDevice", "get_device_name", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Device_Name_Bind, "RenderingDevice", "get_device_name", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Device_Name;
 
@@ -1884,7 +2104,7 @@ package body Godot.RenderingDevice is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Get_Device_Pipeline_Cache_Uuid_Bind, "RenderingDevice", "get_device_pipeline_cache_uuid",
-         201670096, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         201670096, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Device_Pipeline_Cache_Uuid;
 
@@ -1897,8 +2117,8 @@ package body Godot.RenderingDevice is
         Godot.RenderingDevice.MemoryType'Enum_Rep (Type_Value);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Memory_Usage_Bind, "RenderingDevice", "get_memory_usage", 251690689, Godot.Handle (Self),
-         [Type_Value_Argument'Address], Result'Address);
+      Runtime.Call (Get_Memory_Usage_Bind, "RenderingDevice", "get_memory_usage", 251690689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Type_Value_Argument'Address], Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Get_Memory_Usage;
 
@@ -1916,8 +2136,8 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Driver_Resource_Bind, "RenderingDevice", "get_driver_resource", 501815484,
-         Godot.Handle (Self), [Resource_Argument'Address, Rid_Value_Argument'Address, Index_Argument'Address],
-         Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Resource_Argument'Address, Rid_Value_Argument'Address,
+         Index_Argument'Address], Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Get_Driver_Resource;
 
@@ -1926,8 +2146,8 @@ package body Godot.RenderingDevice is
    function Get_Perf_Report (Self : Godot.RenderingDevice.RenderingDevice) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Perf_Report_Bind, "RenderingDevice", "get_perf_report", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Perf_Report_Bind, "RenderingDevice", "get_perf_report", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Perf_Report;
 
@@ -1937,8 +2157,8 @@ package body Godot.RenderingDevice is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Get_Driver_And_Device_Memory_Report_Bind, "RenderingDevice",
-         "get_driver_and_device_memory_report", 201670096, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+         "get_driver_and_device_memory_report", 201670096, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Driver_And_Device_Memory_Report;
 
@@ -1951,7 +2171,7 @@ package body Godot.RenderingDevice is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Get_Tracked_Object_Name_Bind, "RenderingDevice", "get_tracked_object_name", 844755477,
-         Godot.Handle (Self), [Type_Index_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Type_Index_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Tracked_Object_Name;
 
@@ -1962,7 +2182,7 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Tracked_Object_Type_Count_Bind, "RenderingDevice", "get_tracked_object_type_count",
-         3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         3905245786, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Get_Tracked_Object_Type_Count;
 
@@ -1972,7 +2192,7 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Driver_Total_Memory_Bind, "RenderingDevice", "get_driver_total_memory", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Get_Driver_Total_Memory;
 
@@ -1982,7 +2202,7 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Driver_Allocation_Count_Bind, "RenderingDevice", "get_driver_allocation_count", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Get_Driver_Allocation_Count;
 
@@ -1995,7 +2215,7 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Driver_Memory_By_Object_Type_Bind, "RenderingDevice", "get_driver_memory_by_object_type",
-         923996154, Godot.Handle (Self), [Type_Value_Argument'Address], Result'Address);
+         923996154, Runtime.Not_Null (Godot.Handle (Self)), [Type_Value_Argument'Address], Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Get_Driver_Memory_By_Object_Type;
 
@@ -2008,7 +2228,7 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Driver_Allocs_By_Object_Type_Bind, "RenderingDevice", "get_driver_allocs_by_object_type",
-         923996154, Godot.Handle (Self), [Type_Value_Argument'Address], Result'Address);
+         923996154, Runtime.Not_Null (Godot.Handle (Self)), [Type_Value_Argument'Address], Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Get_Driver_Allocs_By_Object_Type;
 
@@ -2018,7 +2238,7 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Device_Total_Memory_Bind, "RenderingDevice", "get_device_total_memory", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Get_Device_Total_Memory;
 
@@ -2028,7 +2248,7 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Device_Allocation_Count_Bind, "RenderingDevice", "get_device_allocation_count", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Get_Device_Allocation_Count;
 
@@ -2041,7 +2261,7 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Device_Memory_By_Object_Type_Bind, "RenderingDevice", "get_device_memory_by_object_type",
-         923996154, Godot.Handle (Self), [Type_Value_Argument'Address], Result'Address);
+         923996154, Runtime.Not_Null (Godot.Handle (Self)), [Type_Value_Argument'Address], Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Get_Device_Memory_By_Object_Type;
 
@@ -2054,7 +2274,7 @@ package body Godot.RenderingDevice is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Device_Allocs_By_Object_Type_Bind, "RenderingDevice", "get_device_allocs_by_object_type",
-         923996154, Godot.Handle (Self), [Type_Value_Argument'Address], Result'Address);
+         923996154, Runtime.Not_Null (Godot.Handle (Self)), [Type_Value_Argument'Address], Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Get_Device_Allocs_By_Object_Type;
 
@@ -2072,6 +2292,15 @@ package body Godot.RenderingDevice is
          return Conversions.To_Address (Instance);
       end New_Instance;
 
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
+
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
       begin
@@ -2084,8 +2313,167 @@ package body Godot.RenderingDevice is
       begin
          Class := Registry.New_Class (Name, "RenderingDevice", New_Instance'Unrestricted_Access,
            Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -2094,7 +2482,8 @@ package body Godot.RenderingDevice is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("RenderingDevice", Godot.RenderingDevice.RenderingDevice'Tag, Make'Access);
+      Runtime.Register_Class ("RenderingDevice", Godot.RenderingDevice.RenderingDevice'Tag, Make'Access,
+        Counted => False);
    end Register;
 
 begin

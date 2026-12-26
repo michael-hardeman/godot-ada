@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with Godot.Virtuals;
 with Interfaces;
@@ -27,8 +28,7 @@ package body Godot.InputEventScreenDrag is
 
    function Create return InputEventScreenDrag'Class is
    begin
-      return InputEventScreenDrag'Class (Runtime.Construct_Object ("InputEventScreenDrag", InputEventScreenDrag'Tag,
-        Counted => True));
+      return InputEventScreenDrag'Class (Runtime.Construct_Object ("InputEventScreenDrag", InputEventScreenDrag'Tag));
    end Create;
 
    Set_Index_Bind : Runtime.Method_Cache;
@@ -36,8 +36,8 @@ package body Godot.InputEventScreenDrag is
    procedure Set_Index (Self : Godot.InputEventScreenDrag.InputEventScreenDrag; Index : Integer) is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
-      Runtime.Call (Set_Index_Bind, "InputEventScreenDrag", "set_index", 1286410249, Godot.Handle (Self),
-         [Index_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Index_Bind, "InputEventScreenDrag", "set_index", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], System.Null_Address);
    end Set_Index;
 
    Get_Index_Bind : Runtime.Method_Cache;
@@ -45,8 +45,8 @@ package body Godot.InputEventScreenDrag is
    function Get_Index (Self : Godot.InputEventScreenDrag.InputEventScreenDrag) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Index_Bind, "InputEventScreenDrag", "get_index", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Index_Bind, "InputEventScreenDrag", "get_index", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Index;
 
@@ -55,8 +55,8 @@ package body Godot.InputEventScreenDrag is
    procedure Set_Tilt (Self : Godot.InputEventScreenDrag.InputEventScreenDrag; Tilt : Godot.Vector2) is
       Tilt_Argument : aliased constant Godot.Vector2 := Tilt;
    begin
-      Runtime.Call (Set_Tilt_Bind, "InputEventScreenDrag", "set_tilt", 743155724, Godot.Handle (Self),
-         [Tilt_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Tilt_Bind, "InputEventScreenDrag", "set_tilt", 743155724,
+         Runtime.Not_Null (Godot.Handle (Self)), [Tilt_Argument'Address], System.Null_Address);
    end Set_Tilt;
 
    Get_Tilt_Bind : Runtime.Method_Cache;
@@ -64,8 +64,8 @@ package body Godot.InputEventScreenDrag is
    function Get_Tilt (Self : Godot.InputEventScreenDrag.InputEventScreenDrag) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Tilt_Bind, "InputEventScreenDrag", "get_tilt", 3341600327, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Tilt_Bind, "InputEventScreenDrag", "get_tilt", 3341600327,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Tilt;
 
@@ -74,8 +74,8 @@ package body Godot.InputEventScreenDrag is
    procedure Set_Pressure (Self : Godot.InputEventScreenDrag.InputEventScreenDrag; Pressure : Float) is
       Pressure_Argument : aliased constant Long_Float := Long_Float (Pressure);
    begin
-      Runtime.Call (Set_Pressure_Bind, "InputEventScreenDrag", "set_pressure", 373806689, Godot.Handle (Self),
-         [Pressure_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Pressure_Bind, "InputEventScreenDrag", "set_pressure", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Pressure_Argument'Address], System.Null_Address);
    end Set_Pressure;
 
    Get_Pressure_Bind : Runtime.Method_Cache;
@@ -83,8 +83,8 @@ package body Godot.InputEventScreenDrag is
    function Get_Pressure (Self : Godot.InputEventScreenDrag.InputEventScreenDrag) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Pressure_Bind, "InputEventScreenDrag", "get_pressure", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Pressure_Bind, "InputEventScreenDrag", "get_pressure", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Pressure;
 
@@ -94,7 +94,7 @@ package body Godot.InputEventScreenDrag is
       Pen_Inverted_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Pen_Inverted);
    begin
       Runtime.Call (Set_Pen_Inverted_Bind, "InputEventScreenDrag", "set_pen_inverted", 2586408642,
-         Godot.Handle (Self), [Pen_Inverted_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Pen_Inverted_Argument'Address], System.Null_Address);
    end Set_Pen_Inverted;
 
    Get_Pen_Inverted_Bind : Runtime.Method_Cache;
@@ -102,8 +102,8 @@ package body Godot.InputEventScreenDrag is
    function Get_Pen_Inverted (Self : Godot.InputEventScreenDrag.InputEventScreenDrag) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Pen_Inverted_Bind, "InputEventScreenDrag", "get_pen_inverted", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Pen_Inverted_Bind, "InputEventScreenDrag", "get_pen_inverted", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Pen_Inverted;
 
@@ -112,8 +112,8 @@ package body Godot.InputEventScreenDrag is
    procedure Set_Position (Self : Godot.InputEventScreenDrag.InputEventScreenDrag; Position : Godot.Vector2) is
       Position_Argument : aliased constant Godot.Vector2 := Position;
    begin
-      Runtime.Call (Set_Position_Bind, "InputEventScreenDrag", "set_position", 743155724, Godot.Handle (Self),
-         [Position_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Position_Bind, "InputEventScreenDrag", "set_position", 743155724,
+         Runtime.Not_Null (Godot.Handle (Self)), [Position_Argument'Address], System.Null_Address);
    end Set_Position;
 
    Get_Position_Bind : Runtime.Method_Cache;
@@ -121,8 +121,8 @@ package body Godot.InputEventScreenDrag is
    function Get_Position (Self : Godot.InputEventScreenDrag.InputEventScreenDrag) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Position_Bind, "InputEventScreenDrag", "get_position", 3341600327, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Position_Bind, "InputEventScreenDrag", "get_position", 3341600327,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Position;
 
@@ -131,8 +131,8 @@ package body Godot.InputEventScreenDrag is
    procedure Set_Relative (Self : Godot.InputEventScreenDrag.InputEventScreenDrag; Relative : Godot.Vector2) is
       Relative_Argument : aliased constant Godot.Vector2 := Relative;
    begin
-      Runtime.Call (Set_Relative_Bind, "InputEventScreenDrag", "set_relative", 743155724, Godot.Handle (Self),
-         [Relative_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Relative_Bind, "InputEventScreenDrag", "set_relative", 743155724,
+         Runtime.Not_Null (Godot.Handle (Self)), [Relative_Argument'Address], System.Null_Address);
    end Set_Relative;
 
    Get_Relative_Bind : Runtime.Method_Cache;
@@ -140,8 +140,8 @@ package body Godot.InputEventScreenDrag is
    function Get_Relative (Self : Godot.InputEventScreenDrag.InputEventScreenDrag) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Relative_Bind, "InputEventScreenDrag", "get_relative", 3341600327, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Relative_Bind, "InputEventScreenDrag", "get_relative", 3341600327,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Relative;
 
@@ -151,7 +151,7 @@ package body Godot.InputEventScreenDrag is
       Relative_Argument : aliased constant Godot.Vector2 := Relative;
    begin
       Runtime.Call (Set_Screen_Relative_Bind, "InputEventScreenDrag", "set_screen_relative", 743155724,
-         Godot.Handle (Self), [Relative_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Relative_Argument'Address], System.Null_Address);
    end Set_Screen_Relative;
 
    Get_Screen_Relative_Bind : Runtime.Method_Cache;
@@ -160,7 +160,7 @@ package body Godot.InputEventScreenDrag is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Screen_Relative_Bind, "InputEventScreenDrag", "get_screen_relative", 3341600327,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Screen_Relative;
 
@@ -169,8 +169,8 @@ package body Godot.InputEventScreenDrag is
    procedure Set_Velocity (Self : Godot.InputEventScreenDrag.InputEventScreenDrag; Velocity : Godot.Vector2) is
       Velocity_Argument : aliased constant Godot.Vector2 := Velocity;
    begin
-      Runtime.Call (Set_Velocity_Bind, "InputEventScreenDrag", "set_velocity", 743155724, Godot.Handle (Self),
-         [Velocity_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Velocity_Bind, "InputEventScreenDrag", "set_velocity", 743155724,
+         Runtime.Not_Null (Godot.Handle (Self)), [Velocity_Argument'Address], System.Null_Address);
    end Set_Velocity;
 
    Get_Velocity_Bind : Runtime.Method_Cache;
@@ -178,8 +178,8 @@ package body Godot.InputEventScreenDrag is
    function Get_Velocity (Self : Godot.InputEventScreenDrag.InputEventScreenDrag) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Velocity_Bind, "InputEventScreenDrag", "get_velocity", 3341600327, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Velocity_Bind, "InputEventScreenDrag", "get_velocity", 3341600327,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Velocity;
 
@@ -189,7 +189,7 @@ package body Godot.InputEventScreenDrag is
       Velocity_Argument : aliased constant Godot.Vector2 := Velocity;
    begin
       Runtime.Call (Set_Screen_Velocity_Bind, "InputEventScreenDrag", "set_screen_velocity", 743155724,
-         Godot.Handle (Self), [Velocity_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Velocity_Argument'Address], System.Null_Address);
    end Set_Screen_Velocity;
 
    Get_Screen_Velocity_Bind : Runtime.Method_Cache;
@@ -198,7 +198,7 @@ package body Godot.InputEventScreenDrag is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Screen_Velocity_Bind, "InputEventScreenDrag", "get_screen_velocity", 3341600327,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Screen_Velocity;
 
@@ -215,6 +215,15 @@ package body Godot.InputEventScreenDrag is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -268,8 +277,167 @@ package body Godot.InputEventScreenDrag is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -278,7 +446,8 @@ package body Godot.InputEventScreenDrag is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("InputEventScreenDrag", Godot.InputEventScreenDrag.InputEventScreenDrag'Tag, Make'Access);
+      Runtime.Register_Class ("InputEventScreenDrag", Godot.InputEventScreenDrag.InputEventScreenDrag'Tag, Make'Access,
+        Counted => True);
    end Register;
 
 begin

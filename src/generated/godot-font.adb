@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with Godot.TextServer;
 with Godot.Virtuals;
@@ -30,7 +31,7 @@ package body Godot.Font is
 
    procedure Set_Fallbacks (Self : Godot.Font.Font; Fallbacks : Godot.GArray) is
    begin
-      Runtime.Call (Set_Fallbacks_Bind, "Font", "set_fallbacks", 381264803, Godot.Handle (Self),
+      Runtime.Call (Set_Fallbacks_Bind, "Font", "set_fallbacks", 381264803, Runtime.Not_Null (Godot.Handle (Self)),
          [Fallbacks.Value.Native'Address], System.Null_Address);
    end Set_Fallbacks;
 
@@ -39,7 +40,7 @@ package body Godot.Font is
    function Get_Fallbacks (Self : Godot.Font.Font) return Godot.GArray is
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Fallbacks_Bind, "Font", "get_fallbacks", 3995934104, Godot.Handle (Self),
+      Runtime.Call (Get_Fallbacks_Bind, "Font", "get_fallbacks", 3995934104, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Fallbacks;
@@ -70,7 +71,7 @@ package body Godot.Font is
       Palette_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Palette_Index);
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Find_Variation_Bind, "Font", "find_variation", 3275867622, Godot.Handle (Self),
+      Runtime.Call (Find_Variation_Bind, "Font", "find_variation", 3275867622, Runtime.Not_Null (Godot.Handle (Self)),
          [Variation_Coordinates.Value.Native'Address, Face_Index_Argument'Address, Strength_Argument'Address,
          Transform_Argument'Address, Spacing_Top_Argument'Address, Spacing_Bottom_Argument'Address,
          Spacing_Space_Argument'Address, Spacing_Glyph_Argument'Address, Baseline_Offset_Argument'Address,
@@ -83,8 +84,8 @@ package body Godot.Font is
    function Get_Rids (Self : Godot.Font.Font) return Godot.GArray is
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Rids_Bind, "Font", "get_rids", 3995934104, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Rids_Bind, "Font", "get_rids", 3995934104, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Rids;
 
@@ -94,7 +95,7 @@ package body Godot.Font is
       Font_Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Font_Size);
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Height_Bind, "Font", "get_height", 378113874, Godot.Handle (Self),
+      Runtime.Call (Get_Height_Bind, "Font", "get_height", 378113874, Runtime.Not_Null (Godot.Handle (Self)),
          [Font_Size_Argument'Address], Result'Address);
       return Float (Result);
    end Get_Height;
@@ -105,7 +106,7 @@ package body Godot.Font is
       Font_Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Font_Size);
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Ascent_Bind, "Font", "get_ascent", 378113874, Godot.Handle (Self),
+      Runtime.Call (Get_Ascent_Bind, "Font", "get_ascent", 378113874, Runtime.Not_Null (Godot.Handle (Self)),
          [Font_Size_Argument'Address], Result'Address);
       return Float (Result);
    end Get_Ascent;
@@ -116,7 +117,7 @@ package body Godot.Font is
       Font_Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Font_Size);
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Descent_Bind, "Font", "get_descent", 378113874, Godot.Handle (Self),
+      Runtime.Call (Get_Descent_Bind, "Font", "get_descent", 378113874, Runtime.Not_Null (Godot.Handle (Self)),
          [Font_Size_Argument'Address], Result'Address);
       return Float (Result);
    end Get_Descent;
@@ -127,8 +128,8 @@ package body Godot.Font is
       Font_Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Font_Size);
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Underline_Position_Bind, "Font", "get_underline_position", 378113874, Godot.Handle (Self),
-         [Font_Size_Argument'Address], Result'Address);
+      Runtime.Call (Get_Underline_Position_Bind, "Font", "get_underline_position", 378113874,
+         Runtime.Not_Null (Godot.Handle (Self)), [Font_Size_Argument'Address], Result'Address);
       return Float (Result);
    end Get_Underline_Position;
 
@@ -138,8 +139,8 @@ package body Godot.Font is
       Font_Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Font_Size);
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Underline_Thickness_Bind, "Font", "get_underline_thickness", 378113874, Godot.Handle (Self),
-         [Font_Size_Argument'Address], Result'Address);
+      Runtime.Call (Get_Underline_Thickness_Bind, "Font", "get_underline_thickness", 378113874,
+         Runtime.Not_Null (Godot.Handle (Self)), [Font_Size_Argument'Address], Result'Address);
       return Float (Result);
    end Get_Underline_Thickness;
 
@@ -148,8 +149,8 @@ package body Godot.Font is
    function Get_Font_Name (Self : Godot.Font.Font) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Font_Name_Bind, "Font", "get_font_name", 201670096, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Font_Name_Bind, "Font", "get_font_name", 201670096, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Font_Name;
 
@@ -158,8 +159,8 @@ package body Godot.Font is
    function Get_Font_Style_Name (Self : Godot.Font.Font) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Font_Style_Name_Bind, "Font", "get_font_style_name", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Font_Style_Name_Bind, "Font", "get_font_style_name", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Font_Style_Name;
 
@@ -168,8 +169,8 @@ package body Godot.Font is
    function Get_Ot_Name_Strings (Self : Godot.Font.Font) return Godot.Dictionary is
       Result : aliased Godot.Dictionary;
    begin
-      Runtime.Call (Get_Ot_Name_Strings_Bind, "Font", "get_ot_name_strings", 3102165223, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Ot_Name_Strings_Bind, "Font", "get_ot_name_strings", 3102165223,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Ot_Name_Strings;
 
@@ -178,7 +179,7 @@ package body Godot.Font is
    function Get_Font_Style (Self : Godot.Font.Font) return Godot.TextServer.FontStyle is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Font_Style_Bind, "Font", "get_font_style", 2520224254, Godot.Handle (Self),
+      Runtime.Call (Get_Font_Style_Bind, "Font", "get_font_style", 2520224254, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextServer.FontStyle (Runtime.To_Unsigned_64 (Result));
    end Get_Font_Style;
@@ -188,8 +189,8 @@ package body Godot.Font is
    function Get_Font_Weight (Self : Godot.Font.Font) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Font_Weight_Bind, "Font", "get_font_weight", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Font_Weight_Bind, "Font", "get_font_weight", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Font_Weight;
 
@@ -198,8 +199,8 @@ package body Godot.Font is
    function Get_Font_Stretch (Self : Godot.Font.Font) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Font_Stretch_Bind, "Font", "get_font_stretch", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Font_Stretch_Bind, "Font", "get_font_stretch", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Font_Stretch;
 
@@ -208,8 +209,8 @@ package body Godot.Font is
    function Get_Palette_Count (Self : Godot.Font.Font) return Long_Long_Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Palette_Count_Bind, "Font", "get_palette_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Palette_Count_Bind, "Font", "get_palette_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Long_Long_Integer (Result);
    end Get_Palette_Count;
 
@@ -219,8 +220,8 @@ package body Godot.Font is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Palette_Name_Bind, "Font", "get_palette_name", 844755477, Godot.Handle (Self),
-         [Index_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Palette_Name_Bind, "Font", "get_palette_name", 844755477,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Palette_Name;
 
@@ -230,8 +231,8 @@ package body Godot.Font is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Godot.PackedColorArray;
    begin
-      Runtime.Call (Get_Palette_Colors_Bind, "Font", "get_palette_colors", 2552048864, Godot.Handle (Self),
-         [Index_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Palette_Colors_Bind, "Font", "get_palette_colors", 2552048864,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Palette_Colors;
 
@@ -241,7 +242,7 @@ package body Godot.Font is
       Spacing_Argument : aliased constant Interfaces.Integer_64 := Godot.TextServer.SpacingType'Enum_Rep (Spacing);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Spacing_Bind, "Font", "get_spacing", 1310880908, Godot.Handle (Self),
+      Runtime.Call (Get_Spacing_Bind, "Font", "get_spacing", 1310880908, Runtime.Not_Null (Godot.Handle (Self)),
          [Spacing_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Spacing;
@@ -251,8 +252,8 @@ package body Godot.Font is
    function Get_Opentype_Features (Self : Godot.Font.Font) return Godot.Dictionary is
       Result : aliased Godot.Dictionary;
    begin
-      Runtime.Call (Get_Opentype_Features_Bind, "Font", "get_opentype_features", 3102165223, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Opentype_Features_Bind, "Font", "get_opentype_features", 3102165223,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Opentype_Features;
 
@@ -265,8 +266,9 @@ package body Godot.Font is
       Single_Line_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Single_Line);
       Multi_Line_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Multi_Line);
    begin
-      Runtime.Call (Set_Cache_Capacity_Bind, "Font", "set_cache_capacity", 3937882851, Godot.Handle (Self),
-         [Single_Line_Argument'Address, Multi_Line_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Cache_Capacity_Bind, "Font", "set_cache_capacity", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [Single_Line_Argument'Address, Multi_Line_Argument'Address],
+         System.Null_Address);
    end Set_Cache_Capacity;
 
    Get_String_Size_Bind : Runtime.Method_Cache;
@@ -292,10 +294,32 @@ package body Godot.Font is
         Godot.TextServer.Orientation'Enum_Rep (Orientation_Value);
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_String_Size_Bind, "Font", "get_string_size", 1868866121, Godot.Handle (Self),
-         [Text.Value.Native'Address, Alignment_Argument'Address, Width_Argument'Address, Font_Size_Argument'Address,
-         Justification_Flags_Argument'Address, Direction_Value_Argument'Address, Orientation_Value_Argument'Address],
-         Result'Address);
+      Runtime.Call (Get_String_Size_Bind, "Font", "get_string_size", 1868866121,
+         Runtime.Not_Null (Godot.Handle (Self)), [Text.Value.Native'Address, Alignment_Argument'Address,
+         Width_Argument'Address, Font_Size_Argument'Address, Justification_Flags_Argument'Address,
+         Direction_Value_Argument'Address, Orientation_Value_Argument'Address], Result'Address);
+      return Result;
+   end Get_String_Size;
+
+   function Get_String_Size
+     (Self      : Godot.Font.Font;
+      Text      : Godot.GString;
+      Alignment : Godot.Global_Scope.HorizontalAlignment := Godot.Global_Scope.HORIZONTAL_ALIGNMENT_LEFT;
+      Width     : Float := -1.0;
+      Font_Size : Integer := 16) return Godot.Vector2 is
+      Alignment_Argument : aliased constant Interfaces.Integer_64 :=
+        Godot.Global_Scope.HorizontalAlignment'Enum_Rep (Alignment);
+      Width_Argument : aliased constant Long_Float := Long_Float (Width);
+      Font_Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Font_Size);
+      Justification_Flags_Argument : aliased constant Interfaces.Integer_64 := 3;
+      Direction_Value_Argument : aliased constant Interfaces.Integer_64 := 0;
+      Orientation_Value_Argument : aliased constant Interfaces.Integer_64 := 0;
+      Result : aliased Godot.Vector2;
+   begin
+      Runtime.Call (Get_String_Size_Bind, "Font", "get_string_size", 1868866121,
+         Runtime.Not_Null (Godot.Handle (Self)), [Text.Value.Native'Address, Alignment_Argument'Address,
+         Width_Argument'Address, Font_Size_Argument'Address, Justification_Flags_Argument'Address,
+         Direction_Value_Argument'Address, Orientation_Value_Argument'Address], Result'Address);
       return Result;
    end Get_String_Size;
 
@@ -328,8 +352,34 @@ package body Godot.Font is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Multiline_String_Size_Bind, "Font", "get_multiline_string_size", 519636710,
-         Godot.Handle (Self), [Text.Value.Native'Address, Alignment_Argument'Address, Width_Argument'Address,
-         Font_Size_Argument'Address, Max_Lines_Argument'Address, Brk_Flags_Argument'Address,
+         Runtime.Not_Null (Godot.Handle (Self)), [Text.Value.Native'Address, Alignment_Argument'Address,
+         Width_Argument'Address, Font_Size_Argument'Address, Max_Lines_Argument'Address, Brk_Flags_Argument'Address,
+         Justification_Flags_Argument'Address, Direction_Value_Argument'Address, Orientation_Value_Argument'Address],
+         Result'Address);
+      return Result;
+   end Get_Multiline_String_Size;
+
+   function Get_Multiline_String_Size
+     (Self      : Godot.Font.Font;
+      Text      : Godot.GString;
+      Alignment : Godot.Global_Scope.HorizontalAlignment := Godot.Global_Scope.HORIZONTAL_ALIGNMENT_LEFT;
+      Width     : Float := -1.0;
+      Font_Size : Integer := 16;
+      Max_Lines : Integer := -1) return Godot.Vector2 is
+      Alignment_Argument : aliased constant Interfaces.Integer_64 :=
+        Godot.Global_Scope.HorizontalAlignment'Enum_Rep (Alignment);
+      Width_Argument : aliased constant Long_Float := Long_Float (Width);
+      Font_Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Font_Size);
+      Max_Lines_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Max_Lines);
+      Brk_Flags_Argument : aliased constant Interfaces.Integer_64 := 3;
+      Justification_Flags_Argument : aliased constant Interfaces.Integer_64 := 3;
+      Direction_Value_Argument : aliased constant Interfaces.Integer_64 := 0;
+      Orientation_Value_Argument : aliased constant Interfaces.Integer_64 := 0;
+      Result : aliased Godot.Vector2;
+   begin
+      Runtime.Call (Get_Multiline_String_Size_Bind, "Font", "get_multiline_string_size", 519636710,
+         Runtime.Not_Null (Godot.Handle (Self)), [Text.Value.Native'Address, Alignment_Argument'Address,
+         Width_Argument'Address, Font_Size_Argument'Address, Max_Lines_Argument'Address, Brk_Flags_Argument'Address,
          Justification_Flags_Argument'Address, Direction_Value_Argument'Address, Orientation_Value_Argument'Address],
          Result'Address);
       return Result;
@@ -365,7 +415,36 @@ package body Godot.Font is
         Godot.TextServer.Orientation'Enum_Rep (Orientation_Value);
       Oversampling_Argument : aliased constant Long_Float := Long_Float (Oversampling);
    begin
-      Runtime.Call (Draw_String_Bind, "Font", "draw_string", 1976686372, Godot.Handle (Self),
+      Runtime.Call (Draw_String_Bind, "Font", "draw_string", 1976686372, Runtime.Not_Null (Godot.Handle (Self)),
+         [Canvas_Item_Argument'Address, Pos_Argument'Address, Text.Value.Native'Address, Alignment_Argument'Address,
+         Width_Argument'Address, Font_Size_Argument'Address, Modulate_Argument'Address,
+         Justification_Flags_Argument'Address, Direction_Value_Argument'Address, Orientation_Value_Argument'Address,
+         Oversampling_Argument'Address], System.Null_Address);
+   end Draw_String;
+
+   procedure Draw_String
+     (Self         : Godot.Font.Font;
+      Canvas_Item  : Godot.RID;
+      Pos          : Godot.Vector2;
+      Text         : Godot.GString;
+      Alignment    : Godot.Global_Scope.HorizontalAlignment := Godot.Global_Scope.HORIZONTAL_ALIGNMENT_LEFT;
+      Width        : Float := -1.0;
+      Font_Size    : Integer := 16;
+      Modulate     : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
+      Oversampling : Float := 0.0) is
+      Canvas_Item_Argument : aliased constant Godot.RID := Canvas_Item;
+      Pos_Argument : aliased constant Godot.Vector2 := Pos;
+      Alignment_Argument : aliased constant Interfaces.Integer_64 :=
+        Godot.Global_Scope.HorizontalAlignment'Enum_Rep (Alignment);
+      Width_Argument : aliased constant Long_Float := Long_Float (Width);
+      Font_Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Font_Size);
+      Modulate_Argument : aliased constant Godot.Color := Modulate;
+      Justification_Flags_Argument : aliased constant Interfaces.Integer_64 := 3;
+      Direction_Value_Argument : aliased constant Interfaces.Integer_64 := 0;
+      Orientation_Value_Argument : aliased constant Interfaces.Integer_64 := 0;
+      Oversampling_Argument : aliased constant Long_Float := Long_Float (Oversampling);
+   begin
+      Runtime.Call (Draw_String_Bind, "Font", "draw_string", 1976686372, Runtime.Not_Null (Godot.Handle (Self)),
          [Canvas_Item_Argument'Address, Pos_Argument'Address, Text.Value.Native'Address, Alignment_Argument'Address,
          Width_Argument'Address, Font_Size_Argument'Address, Modulate_Argument'Address,
          Justification_Flags_Argument'Address, Direction_Value_Argument'Address, Orientation_Value_Argument'Address,
@@ -407,11 +486,45 @@ package body Godot.Font is
         Godot.TextServer.Orientation'Enum_Rep (Orientation_Value);
       Oversampling_Argument : aliased constant Long_Float := Long_Float (Oversampling);
    begin
-      Runtime.Call (Draw_Multiline_String_Bind, "Font", "draw_multiline_string", 2686601589, Godot.Handle (Self),
-         [Canvas_Item_Argument'Address, Pos_Argument'Address, Text.Value.Native'Address, Alignment_Argument'Address,
-         Width_Argument'Address, Font_Size_Argument'Address, Max_Lines_Argument'Address, Modulate_Argument'Address,
-         Brk_Flags_Argument'Address, Justification_Flags_Argument'Address, Direction_Value_Argument'Address,
-         Orientation_Value_Argument'Address, Oversampling_Argument'Address], System.Null_Address);
+      Runtime.Call (Draw_Multiline_String_Bind, "Font", "draw_multiline_string", 2686601589,
+         Runtime.Not_Null (Godot.Handle (Self)), [Canvas_Item_Argument'Address, Pos_Argument'Address,
+         Text.Value.Native'Address, Alignment_Argument'Address, Width_Argument'Address, Font_Size_Argument'Address,
+         Max_Lines_Argument'Address, Modulate_Argument'Address, Brk_Flags_Argument'Address,
+         Justification_Flags_Argument'Address, Direction_Value_Argument'Address, Orientation_Value_Argument'Address,
+         Oversampling_Argument'Address], System.Null_Address);
+   end Draw_Multiline_String;
+
+   procedure Draw_Multiline_String
+     (Self         : Godot.Font.Font;
+      Canvas_Item  : Godot.RID;
+      Pos          : Godot.Vector2;
+      Text         : Godot.GString;
+      Alignment    : Godot.Global_Scope.HorizontalAlignment := Godot.Global_Scope.HORIZONTAL_ALIGNMENT_LEFT;
+      Width        : Float := -1.0;
+      Font_Size    : Integer := 16;
+      Max_Lines    : Integer := -1;
+      Modulate     : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
+      Oversampling : Float := 0.0) is
+      Canvas_Item_Argument : aliased constant Godot.RID := Canvas_Item;
+      Pos_Argument : aliased constant Godot.Vector2 := Pos;
+      Alignment_Argument : aliased constant Interfaces.Integer_64 :=
+        Godot.Global_Scope.HorizontalAlignment'Enum_Rep (Alignment);
+      Width_Argument : aliased constant Long_Float := Long_Float (Width);
+      Font_Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Font_Size);
+      Max_Lines_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Max_Lines);
+      Modulate_Argument : aliased constant Godot.Color := Modulate;
+      Brk_Flags_Argument : aliased constant Interfaces.Integer_64 := 3;
+      Justification_Flags_Argument : aliased constant Interfaces.Integer_64 := 3;
+      Direction_Value_Argument : aliased constant Interfaces.Integer_64 := 0;
+      Orientation_Value_Argument : aliased constant Interfaces.Integer_64 := 0;
+      Oversampling_Argument : aliased constant Long_Float := Long_Float (Oversampling);
+   begin
+      Runtime.Call (Draw_Multiline_String_Bind, "Font", "draw_multiline_string", 2686601589,
+         Runtime.Not_Null (Godot.Handle (Self)), [Canvas_Item_Argument'Address, Pos_Argument'Address,
+         Text.Value.Native'Address, Alignment_Argument'Address, Width_Argument'Address, Font_Size_Argument'Address,
+         Max_Lines_Argument'Address, Modulate_Argument'Address, Brk_Flags_Argument'Address,
+         Justification_Flags_Argument'Address, Direction_Value_Argument'Address, Orientation_Value_Argument'Address,
+         Oversampling_Argument'Address], System.Null_Address);
    end Draw_Multiline_String;
 
    Draw_String_Outline_Bind : Runtime.Method_Cache;
@@ -446,11 +559,44 @@ package body Godot.Font is
         Godot.TextServer.Orientation'Enum_Rep (Orientation_Value);
       Oversampling_Argument : aliased constant Long_Float := Long_Float (Oversampling);
    begin
-      Runtime.Call (Draw_String_Outline_Bind, "Font", "draw_string_outline", 701417663, Godot.Handle (Self),
-         [Canvas_Item_Argument'Address, Pos_Argument'Address, Text.Value.Native'Address, Alignment_Argument'Address,
-         Width_Argument'Address, Font_Size_Argument'Address, Size_Argument'Address, Modulate_Argument'Address,
-         Justification_Flags_Argument'Address, Direction_Value_Argument'Address, Orientation_Value_Argument'Address,
-         Oversampling_Argument'Address], System.Null_Address);
+      Runtime.Call (Draw_String_Outline_Bind, "Font", "draw_string_outline", 701417663,
+         Runtime.Not_Null (Godot.Handle (Self)), [Canvas_Item_Argument'Address, Pos_Argument'Address,
+         Text.Value.Native'Address, Alignment_Argument'Address, Width_Argument'Address, Font_Size_Argument'Address,
+         Size_Argument'Address, Modulate_Argument'Address, Justification_Flags_Argument'Address,
+         Direction_Value_Argument'Address, Orientation_Value_Argument'Address, Oversampling_Argument'Address],
+         System.Null_Address);
+   end Draw_String_Outline;
+
+   procedure Draw_String_Outline
+     (Self         : Godot.Font.Font;
+      Canvas_Item  : Godot.RID;
+      Pos          : Godot.Vector2;
+      Text         : Godot.GString;
+      Alignment    : Godot.Global_Scope.HorizontalAlignment := Godot.Global_Scope.HORIZONTAL_ALIGNMENT_LEFT;
+      Width        : Float := -1.0;
+      Font_Size    : Integer := 16;
+      Size         : Integer := 1;
+      Modulate     : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
+      Oversampling : Float := 0.0) is
+      Canvas_Item_Argument : aliased constant Godot.RID := Canvas_Item;
+      Pos_Argument : aliased constant Godot.Vector2 := Pos;
+      Alignment_Argument : aliased constant Interfaces.Integer_64 :=
+        Godot.Global_Scope.HorizontalAlignment'Enum_Rep (Alignment);
+      Width_Argument : aliased constant Long_Float := Long_Float (Width);
+      Font_Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Font_Size);
+      Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Size);
+      Modulate_Argument : aliased constant Godot.Color := Modulate;
+      Justification_Flags_Argument : aliased constant Interfaces.Integer_64 := 3;
+      Direction_Value_Argument : aliased constant Interfaces.Integer_64 := 0;
+      Orientation_Value_Argument : aliased constant Interfaces.Integer_64 := 0;
+      Oversampling_Argument : aliased constant Long_Float := Long_Float (Oversampling);
+   begin
+      Runtime.Call (Draw_String_Outline_Bind, "Font", "draw_string_outline", 701417663,
+         Runtime.Not_Null (Godot.Handle (Self)), [Canvas_Item_Argument'Address, Pos_Argument'Address,
+         Text.Value.Native'Address, Alignment_Argument'Address, Width_Argument'Address, Font_Size_Argument'Address,
+         Size_Argument'Address, Modulate_Argument'Address, Justification_Flags_Argument'Address,
+         Direction_Value_Argument'Address, Orientation_Value_Argument'Address, Oversampling_Argument'Address],
+         System.Null_Address);
    end Draw_String_Outline;
 
    Draw_Multiline_String_Outline_Bind : Runtime.Method_Cache;
@@ -491,9 +637,44 @@ package body Godot.Font is
       Oversampling_Argument : aliased constant Long_Float := Long_Float (Oversampling);
    begin
       Runtime.Call (Draw_Multiline_String_Outline_Bind, "Font", "draw_multiline_string_outline", 4147839237,
-         Godot.Handle (Self), [Canvas_Item_Argument'Address, Pos_Argument'Address, Text.Value.Native'Address,
-         Alignment_Argument'Address, Width_Argument'Address, Font_Size_Argument'Address, Max_Lines_Argument'Address,
-         Size_Argument'Address, Modulate_Argument'Address, Brk_Flags_Argument'Address,
+         Runtime.Not_Null (Godot.Handle (Self)), [Canvas_Item_Argument'Address, Pos_Argument'Address,
+         Text.Value.Native'Address, Alignment_Argument'Address, Width_Argument'Address, Font_Size_Argument'Address,
+         Max_Lines_Argument'Address, Size_Argument'Address, Modulate_Argument'Address, Brk_Flags_Argument'Address,
+         Justification_Flags_Argument'Address, Direction_Value_Argument'Address, Orientation_Value_Argument'Address,
+         Oversampling_Argument'Address], System.Null_Address);
+   end Draw_Multiline_String_Outline;
+
+   procedure Draw_Multiline_String_Outline
+     (Self         : Godot.Font.Font;
+      Canvas_Item  : Godot.RID;
+      Pos          : Godot.Vector2;
+      Text         : Godot.GString;
+      Alignment    : Godot.Global_Scope.HorizontalAlignment := Godot.Global_Scope.HORIZONTAL_ALIGNMENT_LEFT;
+      Width        : Float := -1.0;
+      Font_Size    : Integer := 16;
+      Max_Lines    : Integer := -1;
+      Size         : Integer := 1;
+      Modulate     : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
+      Oversampling : Float := 0.0) is
+      Canvas_Item_Argument : aliased constant Godot.RID := Canvas_Item;
+      Pos_Argument : aliased constant Godot.Vector2 := Pos;
+      Alignment_Argument : aliased constant Interfaces.Integer_64 :=
+        Godot.Global_Scope.HorizontalAlignment'Enum_Rep (Alignment);
+      Width_Argument : aliased constant Long_Float := Long_Float (Width);
+      Font_Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Font_Size);
+      Max_Lines_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Max_Lines);
+      Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Size);
+      Modulate_Argument : aliased constant Godot.Color := Modulate;
+      Brk_Flags_Argument : aliased constant Interfaces.Integer_64 := 3;
+      Justification_Flags_Argument : aliased constant Interfaces.Integer_64 := 3;
+      Direction_Value_Argument : aliased constant Interfaces.Integer_64 := 0;
+      Orientation_Value_Argument : aliased constant Interfaces.Integer_64 := 0;
+      Oversampling_Argument : aliased constant Long_Float := Long_Float (Oversampling);
+   begin
+      Runtime.Call (Draw_Multiline_String_Outline_Bind, "Font", "draw_multiline_string_outline", 4147839237,
+         Runtime.Not_Null (Godot.Handle (Self)), [Canvas_Item_Argument'Address, Pos_Argument'Address,
+         Text.Value.Native'Address, Alignment_Argument'Address, Width_Argument'Address, Font_Size_Argument'Address,
+         Max_Lines_Argument'Address, Size_Argument'Address, Modulate_Argument'Address, Brk_Flags_Argument'Address,
          Justification_Flags_Argument'Address, Direction_Value_Argument'Address, Orientation_Value_Argument'Address,
          Oversampling_Argument'Address], System.Null_Address);
    end Draw_Multiline_String_Outline;
@@ -508,7 +689,7 @@ package body Godot.Font is
       Font_Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Font_Size);
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Char_Size_Bind, "Font", "get_char_size", 3016396712, Godot.Handle (Self),
+      Runtime.Call (Get_Char_Size_Bind, "Font", "get_char_size", 3016396712, Runtime.Not_Null (Godot.Handle (Self)),
          [Char_Argument'Address, Font_Size_Argument'Address], Result'Address);
       return Result;
    end Get_Char_Size;
@@ -531,7 +712,7 @@ package body Godot.Font is
       Oversampling_Argument : aliased constant Long_Float := Long_Float (Oversampling);
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Draw_Char_Bind, "Font", "draw_char", 3500170256, Godot.Handle (Self),
+      Runtime.Call (Draw_Char_Bind, "Font", "draw_char", 3500170256, Runtime.Not_Null (Godot.Handle (Self)),
          [Canvas_Item_Argument'Address, Pos_Argument'Address, Char_Argument'Address, Font_Size_Argument'Address,
          Modulate_Argument'Address, Oversampling_Argument'Address], Result'Address);
       return Float (Result);
@@ -557,9 +738,10 @@ package body Godot.Font is
       Oversampling_Argument : aliased constant Long_Float := Long_Float (Oversampling);
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Draw_Char_Outline_Bind, "Font", "draw_char_outline", 1684114874, Godot.Handle (Self),
-         [Canvas_Item_Argument'Address, Pos_Argument'Address, Char_Argument'Address, Font_Size_Argument'Address,
-         Size_Argument'Address, Modulate_Argument'Address, Oversampling_Argument'Address], Result'Address);
+      Runtime.Call (Draw_Char_Outline_Bind, "Font", "draw_char_outline", 1684114874,
+         Runtime.Not_Null (Godot.Handle (Self)), [Canvas_Item_Argument'Address, Pos_Argument'Address,
+         Char_Argument'Address, Font_Size_Argument'Address, Size_Argument'Address, Modulate_Argument'Address,
+         Oversampling_Argument'Address], Result'Address);
       return Float (Result);
    end Draw_Char_Outline;
 
@@ -569,8 +751,8 @@ package body Godot.Font is
       Char_Argument : aliased constant Interfaces.Integer_64 := Wide_Wide_Character'Pos (Char);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Char_Bind, "Font", "has_char", 1116898809, Godot.Handle (Self), [Char_Argument'Address],
-         Result'Address);
+      Runtime.Call (Has_Char_Bind, "Font", "has_char", 1116898809, Runtime.Not_Null (Godot.Handle (Self)),
+         [Char_Argument'Address], Result'Address);
       return Result /= 0;
    end Has_Char;
 
@@ -579,8 +761,8 @@ package body Godot.Font is
    function Get_Supported_Chars (Self : Godot.Font.Font) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Supported_Chars_Bind, "Font", "get_supported_chars", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Supported_Chars_Bind, "Font", "get_supported_chars", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Supported_Chars;
 
@@ -589,8 +771,8 @@ package body Godot.Font is
    function Is_Language_Supported (Self : Godot.Font.Font; Language : Godot.GString) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Language_Supported_Bind, "Font", "is_language_supported", 3927539163, Godot.Handle (Self),
-         [Language.Value.Native'Address], Result'Address);
+      Runtime.Call (Is_Language_Supported_Bind, "Font", "is_language_supported", 3927539163,
+         Runtime.Not_Null (Godot.Handle (Self)), [Language.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Is_Language_Supported;
 
@@ -599,8 +781,8 @@ package body Godot.Font is
    function Is_Script_Supported (Self : Godot.Font.Font; Script : Godot.GString) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Script_Supported_Bind, "Font", "is_script_supported", 3927539163, Godot.Handle (Self),
-         [Script.Value.Native'Address], Result'Address);
+      Runtime.Call (Is_Script_Supported_Bind, "Font", "is_script_supported", 3927539163,
+         Runtime.Not_Null (Godot.Handle (Self)), [Script.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Is_Script_Supported;
 
@@ -610,7 +792,7 @@ package body Godot.Font is
       Result : aliased Godot.Dictionary;
    begin
       Runtime.Call (Get_Supported_Feature_List_Bind, "Font", "get_supported_feature_list", 3102165223,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Supported_Feature_List;
 
@@ -620,7 +802,7 @@ package body Godot.Font is
       Result : aliased Godot.Dictionary;
    begin
       Runtime.Call (Get_Supported_Variation_List_Bind, "Font", "get_supported_variation_list", 3102165223,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Supported_Variation_List;
 
@@ -629,7 +811,7 @@ package body Godot.Font is
    function Get_Face_Count (Self : Godot.Font.Font) return Long_Long_Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Face_Count_Bind, "Font", "get_face_count", 3905245786, Godot.Handle (Self),
+      Runtime.Call (Get_Face_Count_Bind, "Font", "get_face_count", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Long_Long_Integer (Result);
    end Get_Face_Count;
@@ -647,6 +829,15 @@ package body Godot.Font is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -700,8 +891,167 @@ package body Godot.Font is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -710,7 +1060,7 @@ package body Godot.Font is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("Font", Godot.Font.Font'Tag, Make'Access);
+      Runtime.Register_Class ("Font", Godot.Font.Font'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

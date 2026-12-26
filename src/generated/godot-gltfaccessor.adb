@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with Godot.Virtuals;
 with Interfaces;
@@ -27,7 +28,7 @@ package body Godot.GLTFAccessor is
 
    function Create return GLTFAccessor'Class is
    begin
-      return GLTFAccessor'Class (Runtime.Construct_Object ("GLTFAccessor", GLTFAccessor'Tag, Counted => True));
+      return GLTFAccessor'Class (Runtime.Construct_Object ("GLTFAccessor", GLTFAccessor'Tag));
    end Create;
 
    From_Dictionary_Bind : Runtime.Method_Cache;
@@ -38,7 +39,7 @@ package body Godot.GLTFAccessor is
       Runtime.Call (From_Dictionary_Bind, "GLTFAccessor", "from_dictionary", 3495091019, System.Null_Address,
          [Dictionary_Value.Value.Native'Address], Result'Address);
       return Godot.GLTFAccessor.GLTFAccessor'Class (Runtime.Wrap (Result, Godot.GLTFAccessor.GLTFAccessor'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end From_Dictionary;
 
    To_Dictionary_Bind : Runtime.Method_Cache;
@@ -46,8 +47,8 @@ package body Godot.GLTFAccessor is
    function To_Dictionary (Self : Godot.GLTFAccessor.GLTFAccessor) return Godot.Dictionary is
       Result : aliased Godot.Dictionary;
    begin
-      Runtime.Call (To_Dictionary_Bind, "GLTFAccessor", "to_dictionary", 3102165223, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (To_Dictionary_Bind, "GLTFAccessor", "to_dictionary", 3102165223,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end To_Dictionary;
 
@@ -56,8 +57,8 @@ package body Godot.GLTFAccessor is
    function Get_Buffer_View (Self : Godot.GLTFAccessor.GLTFAccessor) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Buffer_View_Bind, "GLTFAccessor", "get_buffer_view", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Buffer_View_Bind, "GLTFAccessor", "get_buffer_view", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Buffer_View;
 
@@ -66,8 +67,8 @@ package body Godot.GLTFAccessor is
    procedure Set_Buffer_View (Self : Godot.GLTFAccessor.GLTFAccessor; Buffer_View : Integer) is
       Buffer_View_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Buffer_View);
    begin
-      Runtime.Call (Set_Buffer_View_Bind, "GLTFAccessor", "set_buffer_view", 1286410249, Godot.Handle (Self),
-         [Buffer_View_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Buffer_View_Bind, "GLTFAccessor", "set_buffer_view", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Buffer_View_Argument'Address], System.Null_Address);
    end Set_Buffer_View;
 
    Get_Byte_Offset_Bind : Runtime.Method_Cache;
@@ -75,8 +76,8 @@ package body Godot.GLTFAccessor is
    function Get_Byte_Offset (Self : Godot.GLTFAccessor.GLTFAccessor) return Long_Long_Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Byte_Offset_Bind, "GLTFAccessor", "get_byte_offset", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Byte_Offset_Bind, "GLTFAccessor", "get_byte_offset", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Long_Long_Integer (Result);
    end Get_Byte_Offset;
 
@@ -85,8 +86,8 @@ package body Godot.GLTFAccessor is
    procedure Set_Byte_Offset (Self : Godot.GLTFAccessor.GLTFAccessor; Byte_Offset : Long_Long_Integer) is
       Byte_Offset_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Byte_Offset);
    begin
-      Runtime.Call (Set_Byte_Offset_Bind, "GLTFAccessor", "set_byte_offset", 1286410249, Godot.Handle (Self),
-         [Byte_Offset_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Byte_Offset_Bind, "GLTFAccessor", "set_byte_offset", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Byte_Offset_Argument'Address], System.Null_Address);
    end Set_Byte_Offset;
 
    Get_Component_Type_Bind : Runtime.Method_Cache;
@@ -94,8 +95,8 @@ package body Godot.GLTFAccessor is
    function Get_Component_Type (Self : Godot.GLTFAccessor.GLTFAccessor) return Godot.GLTFAccessor.GLTFComponentType is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Component_Type_Bind, "GLTFAccessor", "get_component_type", 852227802, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Component_Type_Bind, "GLTFAccessor", "get_component_type", 852227802,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.GLTFAccessor.GLTFComponentType'Enum_Val (Result);
    end Get_Component_Type;
 
@@ -107,8 +108,8 @@ package body Godot.GLTFAccessor is
       Component_Type_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.GLTFAccessor.GLTFComponentType'Enum_Rep (Component_Type);
    begin
-      Runtime.Call (Set_Component_Type_Bind, "GLTFAccessor", "set_component_type", 1780020221, Godot.Handle (Self),
-         [Component_Type_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Component_Type_Bind, "GLTFAccessor", "set_component_type", 1780020221,
+         Runtime.Not_Null (Godot.Handle (Self)), [Component_Type_Argument'Address], System.Null_Address);
    end Set_Component_Type;
 
    Get_Normalized_Bind : Runtime.Method_Cache;
@@ -116,8 +117,8 @@ package body Godot.GLTFAccessor is
    function Get_Normalized (Self : Godot.GLTFAccessor.GLTFAccessor) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Normalized_Bind, "GLTFAccessor", "get_normalized", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Normalized_Bind, "GLTFAccessor", "get_normalized", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Normalized;
 
@@ -126,8 +127,8 @@ package body Godot.GLTFAccessor is
    procedure Set_Normalized (Self : Godot.GLTFAccessor.GLTFAccessor; Normalized : Boolean) is
       Normalized_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Normalized);
    begin
-      Runtime.Call (Set_Normalized_Bind, "GLTFAccessor", "set_normalized", 2586408642, Godot.Handle (Self),
-         [Normalized_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Normalized_Bind, "GLTFAccessor", "set_normalized", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Normalized_Argument'Address], System.Null_Address);
    end Set_Normalized;
 
    Get_Count_Bind : Runtime.Method_Cache;
@@ -135,7 +136,7 @@ package body Godot.GLTFAccessor is
    function Get_Count (Self : Godot.GLTFAccessor.GLTFAccessor) return Long_Long_Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Count_Bind, "GLTFAccessor", "get_count", 3905245786, Godot.Handle (Self),
+      Runtime.Call (Get_Count_Bind, "GLTFAccessor", "get_count", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Long_Long_Integer (Result);
    end Get_Count;
@@ -145,7 +146,7 @@ package body Godot.GLTFAccessor is
    procedure Set_Count (Self : Godot.GLTFAccessor.GLTFAccessor; Count : Long_Long_Integer) is
       Count_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Count);
    begin
-      Runtime.Call (Set_Count_Bind, "GLTFAccessor", "set_count", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Set_Count_Bind, "GLTFAccessor", "set_count", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Count_Argument'Address], System.Null_Address);
    end Set_Count;
 
@@ -154,8 +155,8 @@ package body Godot.GLTFAccessor is
    function Get_Accessor_Type (Self : Godot.GLTFAccessor.GLTFAccessor) return Godot.GLTFAccessor.GLTFAccessorType is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Accessor_Type_Bind, "GLTFAccessor", "get_accessor_type", 1998183368, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Accessor_Type_Bind, "GLTFAccessor", "get_accessor_type", 1998183368,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.GLTFAccessor.GLTFAccessorType'Enum_Val (Result);
    end Get_Accessor_Type;
 
@@ -167,8 +168,8 @@ package body Godot.GLTFAccessor is
       Accessor_Type_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.GLTFAccessor.GLTFAccessorType'Enum_Rep (Accessor_Type);
    begin
-      Runtime.Call (Set_Accessor_Type_Bind, "GLTFAccessor", "set_accessor_type", 2347728198, Godot.Handle (Self),
-         [Accessor_Type_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Accessor_Type_Bind, "GLTFAccessor", "set_accessor_type", 2347728198,
+         Runtime.Not_Null (Godot.Handle (Self)), [Accessor_Type_Argument'Address], System.Null_Address);
    end Set_Accessor_Type;
 
    Get_Type_Bind : Runtime.Method_Cache;
@@ -176,8 +177,8 @@ package body Godot.GLTFAccessor is
    function Get_Type (Self : Godot.GLTFAccessor.GLTFAccessor) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Type_Bind, "GLTFAccessor", "get_type", 3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Get_Type_Bind, "GLTFAccessor", "get_type", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Type;
 
@@ -186,7 +187,7 @@ package body Godot.GLTFAccessor is
    procedure Set_Type (Self : Godot.GLTFAccessor.GLTFAccessor; Type_Value : Integer) is
       Type_Value_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Type_Value);
    begin
-      Runtime.Call (Set_Type_Bind, "GLTFAccessor", "set_type", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Set_Type_Bind, "GLTFAccessor", "set_type", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Type_Value_Argument'Address], System.Null_Address);
    end Set_Type;
 
@@ -195,8 +196,8 @@ package body Godot.GLTFAccessor is
    function Get_Min (Self : Godot.GLTFAccessor.GLTFAccessor) return Godot.PackedFloat64Array is
       Result : aliased Godot.PackedFloat64Array;
    begin
-      Runtime.Call (Get_Min_Bind, "GLTFAccessor", "get_min", 547233126, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Min_Bind, "GLTFAccessor", "get_min", 547233126, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Min;
 
@@ -204,7 +205,7 @@ package body Godot.GLTFAccessor is
 
    procedure Set_Min (Self : Godot.GLTFAccessor.GLTFAccessor; Min : Godot.PackedFloat64Array) is
    begin
-      Runtime.Call (Set_Min_Bind, "GLTFAccessor", "set_min", 2576592201, Godot.Handle (Self),
+      Runtime.Call (Set_Min_Bind, "GLTFAccessor", "set_min", 2576592201, Runtime.Not_Null (Godot.Handle (Self)),
          [Min.Value.Native'Address], System.Null_Address);
    end Set_Min;
 
@@ -213,8 +214,8 @@ package body Godot.GLTFAccessor is
    function Get_Max (Self : Godot.GLTFAccessor.GLTFAccessor) return Godot.PackedFloat64Array is
       Result : aliased Godot.PackedFloat64Array;
    begin
-      Runtime.Call (Get_Max_Bind, "GLTFAccessor", "get_max", 547233126, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Max_Bind, "GLTFAccessor", "get_max", 547233126, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Max;
 
@@ -222,7 +223,7 @@ package body Godot.GLTFAccessor is
 
    procedure Set_Max (Self : Godot.GLTFAccessor.GLTFAccessor; Max : Godot.PackedFloat64Array) is
    begin
-      Runtime.Call (Set_Max_Bind, "GLTFAccessor", "set_max", 2576592201, Godot.Handle (Self),
+      Runtime.Call (Set_Max_Bind, "GLTFAccessor", "set_max", 2576592201, Runtime.Not_Null (Godot.Handle (Self)),
          [Max.Value.Native'Address], System.Null_Address);
    end Set_Max;
 
@@ -231,8 +232,8 @@ package body Godot.GLTFAccessor is
    function Get_Sparse_Count (Self : Godot.GLTFAccessor.GLTFAccessor) return Long_Long_Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Sparse_Count_Bind, "GLTFAccessor", "get_sparse_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Sparse_Count_Bind, "GLTFAccessor", "get_sparse_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Long_Long_Integer (Result);
    end Get_Sparse_Count;
 
@@ -241,8 +242,8 @@ package body Godot.GLTFAccessor is
    procedure Set_Sparse_Count (Self : Godot.GLTFAccessor.GLTFAccessor; Sparse_Count : Long_Long_Integer) is
       Sparse_Count_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Sparse_Count);
    begin
-      Runtime.Call (Set_Sparse_Count_Bind, "GLTFAccessor", "set_sparse_count", 1286410249, Godot.Handle (Self),
-         [Sparse_Count_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Sparse_Count_Bind, "GLTFAccessor", "set_sparse_count", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Sparse_Count_Argument'Address], System.Null_Address);
    end Set_Sparse_Count;
 
    Get_Sparse_Indices_Buffer_View_Bind : Runtime.Method_Cache;
@@ -251,7 +252,7 @@ package body Godot.GLTFAccessor is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Sparse_Indices_Buffer_View_Bind, "GLTFAccessor", "get_sparse_indices_buffer_view", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Sparse_Indices_Buffer_View;
 
@@ -264,7 +265,7 @@ package body Godot.GLTFAccessor is
         Interfaces.Integer_64 (Sparse_Indices_Buffer_View);
    begin
       Runtime.Call (Set_Sparse_Indices_Buffer_View_Bind, "GLTFAccessor", "set_sparse_indices_buffer_view", 1286410249,
-         Godot.Handle (Self), [Sparse_Indices_Buffer_View_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Sparse_Indices_Buffer_View_Argument'Address], System.Null_Address);
    end Set_Sparse_Indices_Buffer_View;
 
    Get_Sparse_Indices_Byte_Offset_Bind : Runtime.Method_Cache;
@@ -273,7 +274,7 @@ package body Godot.GLTFAccessor is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Sparse_Indices_Byte_Offset_Bind, "GLTFAccessor", "get_sparse_indices_byte_offset", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Long_Long_Integer (Result);
    end Get_Sparse_Indices_Byte_Offset;
 
@@ -286,7 +287,7 @@ package body Godot.GLTFAccessor is
         Interfaces.Integer_64 (Sparse_Indices_Byte_Offset);
    begin
       Runtime.Call (Set_Sparse_Indices_Byte_Offset_Bind, "GLTFAccessor", "set_sparse_indices_byte_offset", 1286410249,
-         Godot.Handle (Self), [Sparse_Indices_Byte_Offset_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Sparse_Indices_Byte_Offset_Argument'Address], System.Null_Address);
    end Set_Sparse_Indices_Byte_Offset;
 
    Get_Sparse_Indices_Component_Type_Bind : Runtime.Method_Cache;
@@ -296,7 +297,7 @@ package body Godot.GLTFAccessor is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Sparse_Indices_Component_Type_Bind, "GLTFAccessor", "get_sparse_indices_component_type",
-         852227802, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         852227802, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.GLTFAccessor.GLTFComponentType'Enum_Val (Result);
    end Get_Sparse_Indices_Component_Type;
 
@@ -309,7 +310,8 @@ package body Godot.GLTFAccessor is
         Godot.GLTFAccessor.GLTFComponentType'Enum_Rep (Sparse_Indices_Component_Type);
    begin
       Runtime.Call (Set_Sparse_Indices_Component_Type_Bind, "GLTFAccessor", "set_sparse_indices_component_type",
-         1780020221, Godot.Handle (Self), [Sparse_Indices_Component_Type_Argument'Address], System.Null_Address);
+         1780020221, Runtime.Not_Null (Godot.Handle (Self)), [Sparse_Indices_Component_Type_Argument'Address],
+         System.Null_Address);
    end Set_Sparse_Indices_Component_Type;
 
    Get_Sparse_Values_Buffer_View_Bind : Runtime.Method_Cache;
@@ -318,7 +320,7 @@ package body Godot.GLTFAccessor is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Sparse_Values_Buffer_View_Bind, "GLTFAccessor", "get_sparse_values_buffer_view", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Sparse_Values_Buffer_View;
 
@@ -331,7 +333,7 @@ package body Godot.GLTFAccessor is
         Interfaces.Integer_64 (Sparse_Values_Buffer_View);
    begin
       Runtime.Call (Set_Sparse_Values_Buffer_View_Bind, "GLTFAccessor", "set_sparse_values_buffer_view", 1286410249,
-         Godot.Handle (Self), [Sparse_Values_Buffer_View_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Sparse_Values_Buffer_View_Argument'Address], System.Null_Address);
    end Set_Sparse_Values_Buffer_View;
 
    Get_Sparse_Values_Byte_Offset_Bind : Runtime.Method_Cache;
@@ -340,7 +342,7 @@ package body Godot.GLTFAccessor is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Sparse_Values_Byte_Offset_Bind, "GLTFAccessor", "get_sparse_values_byte_offset", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Long_Long_Integer (Result);
    end Get_Sparse_Values_Byte_Offset;
 
@@ -353,7 +355,7 @@ package body Godot.GLTFAccessor is
         Interfaces.Integer_64 (Sparse_Values_Byte_Offset);
    begin
       Runtime.Call (Set_Sparse_Values_Byte_Offset_Bind, "GLTFAccessor", "set_sparse_values_byte_offset", 1286410249,
-         Godot.Handle (Self), [Sparse_Values_Byte_Offset_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Sparse_Values_Byte_Offset_Argument'Address], System.Null_Address);
    end Set_Sparse_Values_Byte_Offset;
 
    package body Extension is
@@ -369,6 +371,15 @@ package body Godot.GLTFAccessor is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -422,8 +433,167 @@ package body Godot.GLTFAccessor is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -432,7 +602,7 @@ package body Godot.GLTFAccessor is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("GLTFAccessor", Godot.GLTFAccessor.GLTFAccessor'Tag, Make'Access);
+      Runtime.Register_Class ("GLTFAccessor", Godot.GLTFAccessor.GLTFAccessor'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

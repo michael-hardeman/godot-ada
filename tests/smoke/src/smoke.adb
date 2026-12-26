@@ -4,7 +4,14 @@ with Godot.Node;
 with Godot.Node2D;
 with Godot.Object;
 with Godot.RefCounted;
+with Godot.Engine;
+with Godot.ItemList;
+with Godot.PhysicsRayQueryParameters2D;
 with Smoke.Mover;
+with Smoke.Results;
+with Smoke.Scripted;
+with Smoke.Signals;
+with Smoke.Threads;
 
 package body Smoke is
 
@@ -20,15 +27,24 @@ package body Smoke is
       end if;
    end Check;
 
+   --  The expected UTF-8 spelled out in bytes, so the checks hold whatever encoding GNAT reads this source in.
+   HELLO : constant String :=
+     "h" & Character'Val (16#C3#) & Character'Val (16#A9#) & "llo w" & Character'Val (16#C3#) & Character'Val (16#B6#)
+     & "rld";
+   HELLO_UPPER : constant String :=
+     "H" & Character'Val (16#C3#) & Character'Val (16#89#) & "LLO W" & Character'Val (16#C3#) & Character'Val (16#96#)
+     & "RLD";
+
    procedure Strings is
-      Text : constant GString := +"héllo wörld";
+      Text : constant GString := "héllo wörld";  --  A literal: with or without -gnatW8.
       Copy : constant GString := Text;
    begin
-      Check (To_String (Text) = "héllo wörld", "UTF-8 round trip: " & To_String (Text));
+      Check (To_String (Text) = HELLO, "UTF-8 literal: " & To_String (Text));
+      Check (To_String (GString'(+HELLO)) = HELLO, "UTF-8 round trip through +");
       Check (Copy = Text, "GString equality after copy");
       Check (Length (Text) = 11, "GString length is" & Length (Text)'Image);
-      Check (To_String (To_Upper (Text)) = "HÉLLO WÖRLD", "To_Upper: " & To_String (To_Upper (Text)));
-      Check (To_String (StringName'(+"name")) = "name", "StringName round trip");
+      Check (To_String (To_Upper (Text)) = HELLO_UPPER, "To_Upper: " & To_String (To_Upper (Text)));
+      Check (To_String (StringName'("name")) = "name", "StringName round trip");
       Check (To_String (GString'(Empty)) = "", "empty GString");
    end Strings;
 
@@ -43,11 +59,13 @@ package body Smoke is
    end Vectors;
 
    procedure Variants is
-      Number : constant Variant := To_Variant (Long_Long_Integer'(42));
-      Text   : constant Variant := To_Variant ("text");
+      Number : constant Variant := 42;
+      Text   : constant Variant := "text";
       Point  : constant Variant := To_Variant (Vector2'(1.0, 2.0));
    begin
       Check (Get_Type (Number) = TYPE_INT, "Variant type of an int");
+      Check (Get_Type (Text) = TYPE_STRING, "a string literal Variant holds a String");
+      Check (To_Float (Variant'(1.5)) = 1.5, "a real literal Variant holds a float");
       Check (To_Integer (Number) = 42, "Variant int round trip");
       Check (To_String (To_GString (Text)) = "text", "Variant string round trip");
       Check (To_Vector2 (Point) = (1.0, 2.0), "Variant Vector2 round trip");
@@ -58,12 +76,12 @@ package body Smoke is
       Item : constant Node2D.Node2D'Class := Node2D.Create;
       Base : constant Node.Node'Class := Item;
    begin
-      Item.Set_Name (+"Smoky");
+      Item.Set_Name ("Smoky");
       Check (To_String (Base.Get_Name) = "Smoky", "Node name round trip");
       Check (To_String (Item.Get_Class) = "Node2D", "class name is " & To_String (Item.Get_Class));
       Item.Set_Position ((X => 1.5, Y => -2.0));
       Check (Item.Get_Position = (1.5, -2.0), "Node2D position round trip");
-      Check (Item.Is_Class (+"CanvasItem"), "Node2D is a CanvasItem");
+      Check (Item.Is_Class ("CanvasItem"), "Node2D is a CanvasItem");
       Object.Free (Item);
 
       declare
@@ -75,10 +93,43 @@ package body Smoke is
       end;
    end Objects;
 
+   --  ItemList.Add_Item defaults its Texture2D icon to null, which Godot.ItemList sees only through a limited view:
+   --  the overload without it passes the null object.
+   procedure Defaults is
+      List  : constant ItemList.ItemList'Class := ItemList.Create;
+      Index : constant Integer := List.Add_Item ("Ada");
+   begin
+      Check (Index = 0 and then List.Get_Item_Count = 1 and then To_String (List.Get_Item_Text (0)) = "Ada",
+             "an overload passes a default the spec cannot name");
+      Object.Free (List);
+   end Defaults;
+
+   --  A GArray passed where Godot declares Array[RID]; the getter gives back an Array typed by the engine.
+   procedure Typed_Arrays is
+      Query : constant PhysicsRayQueryParameters2D.PhysicsRayQueryParameters2D'Class :=
+        PhysicsRayQueryParameters2D.Create;
+      Items : GArray;
+   begin
+      Push_Back (Items, To_Variant (RID'(Empty)));
+      Query.Set_Exclude (Items);
+      Check (Size (Query.Get_Exclude) = 1, "an untyped GArray for an Array[RID]:" & Size (Query.Get_Exclude)'Image);
+      Check (Is_Typed (Query.Get_Exclude) and then Get_Typed_Builtin (Query.Get_Exclude) = TYPE_RID'Enum_Rep,
+             "a returned Array[RID] is typed");
+   end Typed_Arrays;
+
    procedure Initialize (Level : Godot.Extension.Initialization_Level) is
       use type Godot.Extension.Initialization_Level;
    begin
       if Level /= Godot.Extension.Scene then
+         return;
+      end if;
+      Results.Register;
+      Signals.Register;
+      Threads.Worker_Class.Register;
+      Mover.Mover_Class.Register;
+      Scripted.Register;
+      --  In the editor these classes are placeholders that run no Ada code: nothing to check.
+      if Engine.Is_Editor_Hint then
          return;
       end if;
       begin
@@ -86,7 +137,9 @@ package body Smoke is
          Vectors;
          Variants;
          Objects;
-         Mover.Mover_Class.Register;
+         Typed_Arrays;
+         Results.Run;
+         Signals.Run;
       exception
          when Error : others =>
             Check (False, "exception " & Ada.Exceptions.Exception_Information (Error));

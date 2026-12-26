@@ -43,9 +43,9 @@ package body Godot.Virtuals.SkeletonModifier3D is
          return;
       end if;
       Callback (Self, Godot.Skeleton3D.Skeleton3D'Class (Runtime.Wrap (Old_Skeleton_Value,
-        Godot.Skeleton3D.Skeleton3D'Tag, Counted => False, Owned => False)),
+        Godot.Skeleton3D.Skeleton3D'Tag, Owned => False)),
         Godot.Skeleton3D.Skeleton3D'Class (Runtime.Wrap (New_Skeleton_Value, Godot.Skeleton3D.Skeleton3D'Tag,
-        Counted => False, Owned => False)));
+        Owned => False)));
    end Skeleton_Changed;
 
    procedure Validate_Bone_Names (Instance, Arguments, Result : System.Address) is

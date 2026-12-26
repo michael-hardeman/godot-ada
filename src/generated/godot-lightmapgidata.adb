@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with Godot.TextureLayered;
 with Godot.Virtuals;
@@ -28,7 +29,7 @@ package body Godot.LightmapGIData is
 
    function Create return LightmapGIData'Class is
    begin
-      return LightmapGIData'Class (Runtime.Construct_Object ("LightmapGIData", LightmapGIData'Tag, Counted => True));
+      return LightmapGIData'Class (Runtime.Construct_Object ("LightmapGIData", LightmapGIData'Tag));
    end Create;
 
    Set_Lightmap_Textures_Bind : Runtime.Method_Cache;
@@ -36,7 +37,7 @@ package body Godot.LightmapGIData is
    procedure Set_Lightmap_Textures (Self : Godot.LightmapGIData.LightmapGIData; Light_Textures : Godot.GArray) is
    begin
       Runtime.Call (Set_Lightmap_Textures_Bind, "LightmapGIData", "set_lightmap_textures", 381264803,
-         Godot.Handle (Self), [Light_Textures.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Light_Textures.Value.Native'Address], System.Null_Address);
    end Set_Lightmap_Textures;
 
    Get_Lightmap_Textures_Bind : Runtime.Method_Cache;
@@ -45,7 +46,7 @@ package body Godot.LightmapGIData is
       Result : aliased Godot.GArray;
    begin
       Runtime.Call (Get_Lightmap_Textures_Bind, "LightmapGIData", "get_lightmap_textures", 3995934104,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Lightmap_Textures;
 
@@ -54,7 +55,7 @@ package body Godot.LightmapGIData is
    procedure Set_Shadowmask_Textures (Self : Godot.LightmapGIData.LightmapGIData; Shadowmask_Textures : Godot.GArray) is
    begin
       Runtime.Call (Set_Shadowmask_Textures_Bind, "LightmapGIData", "set_shadowmask_textures", 381264803,
-         Godot.Handle (Self), [Shadowmask_Textures.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Shadowmask_Textures.Value.Native'Address], System.Null_Address);
    end Set_Shadowmask_Textures;
 
    Get_Shadowmask_Textures_Bind : Runtime.Method_Cache;
@@ -63,7 +64,7 @@ package body Godot.LightmapGIData is
       Result : aliased Godot.GArray;
    begin
       Runtime.Call (Get_Shadowmask_Textures_Bind, "LightmapGIData", "get_shadowmask_textures", 3995934104,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Shadowmask_Textures;
 
@@ -76,7 +77,7 @@ package body Godot.LightmapGIData is
         Boolean'Pos (Uses_Spherical_Harmonics);
    begin
       Runtime.Call (Set_Uses_Spherical_Harmonics_Bind, "LightmapGIData", "set_uses_spherical_harmonics", 2586408642,
-         Godot.Handle (Self), [Uses_Spherical_Harmonics_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Uses_Spherical_Harmonics_Argument'Address], System.Null_Address);
    end Set_Uses_Spherical_Harmonics;
 
    Is_Using_Spherical_Harmonics_Bind : Runtime.Method_Cache;
@@ -85,7 +86,7 @@ package body Godot.LightmapGIData is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Using_Spherical_Harmonics_Bind, "LightmapGIData", "is_using_spherical_harmonics", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Using_Spherical_Harmonics;
 
@@ -101,7 +102,7 @@ package body Godot.LightmapGIData is
       Slice_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Slice_Index);
       Sub_Instance_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Sub_Instance);
    begin
-      Runtime.Call (Add_User_Bind, "LightmapGIData", "add_user", 4272570515, Godot.Handle (Self),
+      Runtime.Call (Add_User_Bind, "LightmapGIData", "add_user", 4272570515, Runtime.Not_Null (Godot.Handle (Self)),
          [Path.Value.Native'Address, Uv_Scale_Argument'Address, Slice_Index_Argument'Address,
          Sub_Instance_Argument'Address], System.Null_Address);
    end Add_User;
@@ -111,8 +112,8 @@ package body Godot.LightmapGIData is
    function Get_User_Count (Self : Godot.LightmapGIData.LightmapGIData) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_User_Count_Bind, "LightmapGIData", "get_user_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_User_Count_Bind, "LightmapGIData", "get_user_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_User_Count;
 
@@ -122,8 +123,8 @@ package body Godot.LightmapGIData is
       User_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (User_Idx);
       Result : aliased Godot.NodePath;
    begin
-      Runtime.Call (Get_User_Path_Bind, "LightmapGIData", "get_user_path", 408788394, Godot.Handle (Self),
-         [User_Idx_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_User_Path_Bind, "LightmapGIData", "get_user_path", 408788394,
+         Runtime.Not_Null (Godot.Handle (Self)), [User_Idx_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_User_Path;
 
@@ -131,8 +132,8 @@ package body Godot.LightmapGIData is
 
    procedure Clear_Users (Self : Godot.LightmapGIData.LightmapGIData) is
    begin
-      Runtime.Call (Clear_Users_Bind, "LightmapGIData", "clear_users", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Clear_Users_Bind, "LightmapGIData", "clear_users", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear_Users;
 
    Set_Light_Texture_Bind : Runtime.Method_Cache;
@@ -142,8 +143,8 @@ package body Godot.LightmapGIData is
       Light_Texture : Godot.TextureLayered.TextureLayered'Class) is
       Light_Texture_Argument : aliased constant System.Address := Godot.Handle (Light_Texture);
    begin
-      Runtime.Call (Set_Light_Texture_Bind, "LightmapGIData", "set_light_texture", 1278366092, Godot.Handle (Self),
-         [Light_Texture_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Light_Texture_Bind, "LightmapGIData", "set_light_texture", 1278366092,
+         Runtime.Not_Null (Godot.Handle (Self)), [Light_Texture_Argument'Address], System.Null_Address);
    end Set_Light_Texture;
 
    Get_Light_Texture_Bind : Runtime.Method_Cache;
@@ -152,10 +153,10 @@ package body Godot.LightmapGIData is
      (Self : Godot.LightmapGIData.LightmapGIData) return Godot.TextureLayered.TextureLayered'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Light_Texture_Bind, "LightmapGIData", "get_light_texture", 3984243839, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Light_Texture_Bind, "LightmapGIData", "get_light_texture", 3984243839,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.TextureLayered.TextureLayered'Class (Runtime.Wrap (Result, Godot.TextureLayered.TextureLayered'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end Get_Light_Texture;
 
    package body Extension is
@@ -171,6 +172,15 @@ package body Godot.LightmapGIData is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -224,8 +234,167 @@ package body Godot.LightmapGIData is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -234,7 +403,7 @@ package body Godot.LightmapGIData is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("LightmapGIData", Godot.LightmapGIData.LightmapGIData'Tag, Make'Access);
+      Runtime.Register_Class ("LightmapGIData", Godot.LightmapGIData.LightmapGIData'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

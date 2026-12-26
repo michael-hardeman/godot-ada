@@ -27,7 +27,7 @@ package body Godot.Virtuals.RichTextEffect is
          Stored : Interfaces.Unsigned_8 with Import, Address => Result;
          Value  : constant Boolean := Callback (Self,
            Godot.CharFXTransform.CharFXTransform'Class (Runtime.Wrap (Char_Fx_Value,
-           Godot.CharFXTransform.CharFXTransform'Tag, Counted => True, Owned => False)));
+           Godot.CharFXTransform.CharFXTransform'Tag, Owned => False)));
       begin
          Stored := Boolean'Pos (Value);
       end;

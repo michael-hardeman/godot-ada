@@ -1,3 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripted.gd" id="1"]
+
 [node name="Main" type="AdaMover"]
+
+[node name="Scripted" type="AdaScripted" parent="."]
+script = ExtResource("1")
+speed = 42.0

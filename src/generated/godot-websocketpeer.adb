@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with Godot.StreamPeer;
 with Godot.TLSOptions;
@@ -26,7 +27,7 @@ package body Godot.WebSocketPeer is
 
    function Create return WebSocketPeer'Class is
    begin
-      return WebSocketPeer'Class (Runtime.Construct_Object ("WebSocketPeer", WebSocketPeer'Tag, Counted => True));
+      return WebSocketPeer'Class (Runtime.Construct_Object ("WebSocketPeer", WebSocketPeer'Tag));
    end Create;
 
    Connect_To_Url_Bind : Runtime.Method_Cache;
@@ -38,9 +39,42 @@ package body Godot.WebSocketPeer is
       Tls_Client_Options_Argument : aliased constant System.Address := Godot.Handle (Tls_Client_Options);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Connect_To_Url_Bind, "WebSocketPeer", "connect_to_url", 1966198364, Godot.Handle (Self),
-         [Url.Value.Native'Address, Tls_Client_Options_Argument'Address], Result'Address);
+      Runtime.Call (Connect_To_Url_Bind, "WebSocketPeer", "connect_to_url", 1966198364,
+         Runtime.Not_Null (Godot.Handle (Self)), [Url.Value.Native'Address, Tls_Client_Options_Argument'Address],
+         Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Connect_To_Url;
+
+   procedure Connect_To_Url
+     (Self               : Godot.WebSocketPeer.WebSocketPeer;
+      Url                : Godot.GString;
+      Tls_Client_Options : Godot.TLSOptions.TLSOptions'Class) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Connect_To_Url (Self => Self, Url => Url,
+        Tls_Client_Options => Tls_Client_Options);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "WebSocketPeer.connect_to_url: " & Status_Of_Call'Image;
+      end if;
+   end Connect_To_Url;
+
+   function Connect_To_Url
+     (Self : Godot.WebSocketPeer.WebSocketPeer;
+      Url  : Godot.GString) return Godot.Global_Scope.Error is
+      Tls_Client_Options_Argument : aliased constant System.Address := System.Null_Address;
+      Result : aliased Interfaces.Integer_64 := 0;
+   begin
+      Runtime.Call (Connect_To_Url_Bind, "WebSocketPeer", "connect_to_url", 1966198364,
+         Runtime.Not_Null (Godot.Handle (Self)), [Url.Value.Native'Address, Tls_Client_Options_Argument'Address],
+         Result'Address);
+      return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Connect_To_Url;
+
+   procedure Connect_To_Url (Self : Godot.WebSocketPeer.WebSocketPeer; Url : Godot.GString) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Connect_To_Url (Self => Self, Url => Url);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "WebSocketPeer.connect_to_url: " & Status_Of_Call'Image;
+      end if;
    end Connect_To_Url;
 
    Accept_Stream_Bind : Runtime.Method_Cache;
@@ -51,9 +85,17 @@ package body Godot.WebSocketPeer is
       Stream_Argument : aliased constant System.Address := Godot.Handle (Stream);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Accept_Stream_Bind, "WebSocketPeer", "accept_stream", 255125695, Godot.Handle (Self),
-         [Stream_Argument'Address], Result'Address);
+      Runtime.Call (Accept_Stream_Bind, "WebSocketPeer", "accept_stream", 255125695,
+         Runtime.Not_Null (Godot.Handle (Self)), [Stream_Argument'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Accept_Stream;
+
+   procedure Accept_Stream (Self : Godot.WebSocketPeer.WebSocketPeer; Stream : Godot.StreamPeer.StreamPeer'Class) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Accept_Stream (Self => Self, Stream => Stream);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "WebSocketPeer.accept_stream: " & Status_Of_Call'Image;
+      end if;
    end Accept_Stream;
 
    Send_Bind : Runtime.Method_Cache;
@@ -67,9 +109,21 @@ package body Godot.WebSocketPeer is
         Godot.WebSocketPeer.WriteMode'Enum_Rep (Write_Mode);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Send_Bind, "WebSocketPeer", "send", 2780360567, Godot.Handle (Self),
+      Runtime.Call (Send_Bind, "WebSocketPeer", "send", 2780360567, Runtime.Not_Null (Godot.Handle (Self)),
          [Message.Value.Native'Address, Write_Mode_Argument'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Send;
+
+   procedure Send
+     (Self       : Godot.WebSocketPeer.WebSocketPeer;
+      Message    : Godot.PackedByteArray;
+      Write_Mode : Godot.WebSocketPeer.WriteMode := Godot.WebSocketPeer.WRITE_MODE_BINARY) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Send (Self => Self, Message => Message,
+        Write_Mode => Write_Mode);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "WebSocketPeer.send: " & Status_Of_Call'Image;
+      end if;
    end Send;
 
    Send_Text_Bind : Runtime.Method_Cache;
@@ -79,9 +133,17 @@ package body Godot.WebSocketPeer is
       Message : Godot.GString) return Godot.Global_Scope.Error is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Send_Text_Bind, "WebSocketPeer", "send_text", 166001499, Godot.Handle (Self),
+      Runtime.Call (Send_Text_Bind, "WebSocketPeer", "send_text", 166001499, Runtime.Not_Null (Godot.Handle (Self)),
          [Message.Value.Native'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Send_Text;
+
+   procedure Send_Text (Self : Godot.WebSocketPeer.WebSocketPeer; Message : Godot.GString) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Send_Text (Self => Self, Message => Message);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "WebSocketPeer.send_text: " & Status_Of_Call'Image;
+      end if;
    end Send_Text;
 
    Was_String_Packet_Bind : Runtime.Method_Cache;
@@ -89,8 +151,8 @@ package body Godot.WebSocketPeer is
    function Was_String_Packet (Self : Godot.WebSocketPeer.WebSocketPeer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Was_String_Packet_Bind, "WebSocketPeer", "was_string_packet", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Was_String_Packet_Bind, "WebSocketPeer", "was_string_packet", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Was_String_Packet;
 
@@ -98,8 +160,8 @@ package body Godot.WebSocketPeer is
 
    procedure Poll (Self : Godot.WebSocketPeer.WebSocketPeer) is
    begin
-      Runtime.Call (Poll_Bind, "WebSocketPeer", "poll", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Poll_Bind, "WebSocketPeer", "poll", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Poll;
 
    Close_Bind : Runtime.Method_Cache;
@@ -107,11 +169,11 @@ package body Godot.WebSocketPeer is
    procedure Close
      (Self   : Godot.WebSocketPeer.WebSocketPeer;
       Code   : Integer := 1000;
-      Reason : Godot.GString := +"") is
+      Reason : Godot.GString := "") is
       Code_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Code);
    begin
-      Runtime.Call (Close_Bind, "WebSocketPeer", "close", 1047156615, Godot.Handle (Self), [Code_Argument'Address,
-         Reason.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Close_Bind, "WebSocketPeer", "close", 1047156615, Runtime.Not_Null (Godot.Handle (Self)),
+         [Code_Argument'Address, Reason.Value.Native'Address], System.Null_Address);
    end Close;
 
    Get_Connected_Host_Bind : Runtime.Method_Cache;
@@ -119,8 +181,8 @@ package body Godot.WebSocketPeer is
    function Get_Connected_Host (Self : Godot.WebSocketPeer.WebSocketPeer) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Connected_Host_Bind, "WebSocketPeer", "get_connected_host", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Connected_Host_Bind, "WebSocketPeer", "get_connected_host", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Connected_Host;
 
@@ -129,8 +191,8 @@ package body Godot.WebSocketPeer is
    function Get_Connected_Port (Self : Godot.WebSocketPeer.WebSocketPeer) return Interfaces.Unsigned_16 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Connected_Port_Bind, "WebSocketPeer", "get_connected_port", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Connected_Port_Bind, "WebSocketPeer", "get_connected_port", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_16 (Result);
    end Get_Connected_Port;
 
@@ -140,7 +202,7 @@ package body Godot.WebSocketPeer is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Get_Selected_Protocol_Bind, "WebSocketPeer", "get_selected_protocol", 201670096,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Selected_Protocol;
 
@@ -149,8 +211,8 @@ package body Godot.WebSocketPeer is
    function Get_Requested_Url (Self : Godot.WebSocketPeer.WebSocketPeer) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Requested_Url_Bind, "WebSocketPeer", "get_requested_url", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Requested_Url_Bind, "WebSocketPeer", "get_requested_url", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Requested_Url;
 
@@ -159,8 +221,8 @@ package body Godot.WebSocketPeer is
    procedure Set_No_Delay (Self : Godot.WebSocketPeer.WebSocketPeer; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_No_Delay_Bind, "WebSocketPeer", "set_no_delay", 2586408642, Godot.Handle (Self),
-         [Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_No_Delay_Bind, "WebSocketPeer", "set_no_delay", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_No_Delay;
 
    Get_Current_Outbound_Buffered_Amount_Bind : Runtime.Method_Cache;
@@ -169,7 +231,8 @@ package body Godot.WebSocketPeer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Current_Outbound_Buffered_Amount_Bind, "WebSocketPeer",
-         "get_current_outbound_buffered_amount", 3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         "get_current_outbound_buffered_amount", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Current_Outbound_Buffered_Amount;
 
@@ -178,8 +241,8 @@ package body Godot.WebSocketPeer is
    function Get_Ready_State (Self : Godot.WebSocketPeer.WebSocketPeer) return Godot.WebSocketPeer.State is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Ready_State_Bind, "WebSocketPeer", "get_ready_state", 346482985, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Ready_State_Bind, "WebSocketPeer", "get_ready_state", 346482985,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.WebSocketPeer.State'Enum_Val (Result);
    end Get_Ready_State;
 
@@ -188,8 +251,8 @@ package body Godot.WebSocketPeer is
    function Get_Close_Code (Self : Godot.WebSocketPeer.WebSocketPeer) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Close_Code_Bind, "WebSocketPeer", "get_close_code", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Close_Code_Bind, "WebSocketPeer", "get_close_code", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Close_Code;
 
@@ -198,8 +261,8 @@ package body Godot.WebSocketPeer is
    function Get_Close_Reason (Self : Godot.WebSocketPeer.WebSocketPeer) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Close_Reason_Bind, "WebSocketPeer", "get_close_reason", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Close_Reason_Bind, "WebSocketPeer", "get_close_reason", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Close_Reason;
 
@@ -209,7 +272,7 @@ package body Godot.WebSocketPeer is
       Result : aliased Godot.PackedStringArray;
    begin
       Runtime.Call (Get_Supported_Protocols_Bind, "WebSocketPeer", "get_supported_protocols", 1139954409,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Supported_Protocols;
 
@@ -218,7 +281,7 @@ package body Godot.WebSocketPeer is
    procedure Set_Supported_Protocols (Self : Godot.WebSocketPeer.WebSocketPeer; Protocols : Godot.PackedStringArray) is
    begin
       Runtime.Call (Set_Supported_Protocols_Bind, "WebSocketPeer", "set_supported_protocols", 4015028928,
-         Godot.Handle (Self), [Protocols.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Protocols.Value.Native'Address], System.Null_Address);
    end Set_Supported_Protocols;
 
    Get_Handshake_Headers_Bind : Runtime.Method_Cache;
@@ -227,7 +290,7 @@ package body Godot.WebSocketPeer is
       Result : aliased Godot.PackedStringArray;
    begin
       Runtime.Call (Get_Handshake_Headers_Bind, "WebSocketPeer", "get_handshake_headers", 1139954409,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Handshake_Headers;
 
@@ -236,7 +299,7 @@ package body Godot.WebSocketPeer is
    procedure Set_Handshake_Headers (Self : Godot.WebSocketPeer.WebSocketPeer; Protocols : Godot.PackedStringArray) is
    begin
       Runtime.Call (Set_Handshake_Headers_Bind, "WebSocketPeer", "set_handshake_headers", 4015028928,
-         Godot.Handle (Self), [Protocols.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Protocols.Value.Native'Address], System.Null_Address);
    end Set_Handshake_Headers;
 
    Get_Inbound_Buffer_Size_Bind : Runtime.Method_Cache;
@@ -245,7 +308,7 @@ package body Godot.WebSocketPeer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Inbound_Buffer_Size_Bind, "WebSocketPeer", "get_inbound_buffer_size", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Inbound_Buffer_Size;
 
@@ -255,7 +318,7 @@ package body Godot.WebSocketPeer is
       Buffer_Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Buffer_Size);
    begin
       Runtime.Call (Set_Inbound_Buffer_Size_Bind, "WebSocketPeer", "set_inbound_buffer_size", 1286410249,
-         Godot.Handle (Self), [Buffer_Size_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Buffer_Size_Argument'Address], System.Null_Address);
    end Set_Inbound_Buffer_Size;
 
    Get_Outbound_Buffer_Size_Bind : Runtime.Method_Cache;
@@ -264,7 +327,7 @@ package body Godot.WebSocketPeer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Outbound_Buffer_Size_Bind, "WebSocketPeer", "get_outbound_buffer_size", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Outbound_Buffer_Size;
 
@@ -274,7 +337,7 @@ package body Godot.WebSocketPeer is
       Buffer_Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Buffer_Size);
    begin
       Runtime.Call (Set_Outbound_Buffer_Size_Bind, "WebSocketPeer", "set_outbound_buffer_size", 1286410249,
-         Godot.Handle (Self), [Buffer_Size_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Buffer_Size_Argument'Address], System.Null_Address);
    end Set_Outbound_Buffer_Size;
 
    Set_Max_Queued_Packets_Bind : Runtime.Method_Cache;
@@ -283,7 +346,7 @@ package body Godot.WebSocketPeer is
       Buffer_Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Buffer_Size);
    begin
       Runtime.Call (Set_Max_Queued_Packets_Bind, "WebSocketPeer", "set_max_queued_packets", 1286410249,
-         Godot.Handle (Self), [Buffer_Size_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Buffer_Size_Argument'Address], System.Null_Address);
    end Set_Max_Queued_Packets;
 
    Get_Max_Queued_Packets_Bind : Runtime.Method_Cache;
@@ -292,7 +355,7 @@ package body Godot.WebSocketPeer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Max_Queued_Packets_Bind, "WebSocketPeer", "get_max_queued_packets", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Max_Queued_Packets;
 
@@ -302,7 +365,7 @@ package body Godot.WebSocketPeer is
       Interval_Argument : aliased constant Long_Float := Interval;
    begin
       Runtime.Call (Set_Heartbeat_Interval_Bind, "WebSocketPeer", "set_heartbeat_interval", 373806689,
-         Godot.Handle (Self), [Interval_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Interval_Argument'Address], System.Null_Address);
    end Set_Heartbeat_Interval;
 
    Get_Heartbeat_Interval_Bind : Runtime.Method_Cache;
@@ -311,7 +374,7 @@ package body Godot.WebSocketPeer is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Heartbeat_Interval_Bind, "WebSocketPeer", "get_heartbeat_interval", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Heartbeat_Interval;
 
@@ -329,6 +392,15 @@ package body Godot.WebSocketPeer is
          return Conversions.To_Address (Instance);
       end New_Instance;
 
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
+
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
       begin
@@ -341,8 +413,167 @@ package body Godot.WebSocketPeer is
       begin
          Class := Registry.New_Class (Name, "WebSocketPeer", New_Instance'Unrestricted_Access,
            Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -351,7 +582,7 @@ package body Godot.WebSocketPeer is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("WebSocketPeer", Godot.WebSocketPeer.WebSocketPeer'Tag, Make'Access);
+      Runtime.Register_Class ("WebSocketPeer", Godot.WebSocketPeer.WebSocketPeer'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

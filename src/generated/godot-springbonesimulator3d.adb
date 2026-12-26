@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Curve;
 with Godot.InputEvent;
 with Godot.Runtime;
@@ -31,8 +32,8 @@ package body Godot.SpringBoneSimulator3D is
 
    function Create return SpringBoneSimulator3D'Class is
    begin
-      return SpringBoneSimulator3D'Class (Runtime.Construct_Object ("SpringBoneSimulator3D", SpringBoneSimulator3D'Tag,
-        Counted => False));
+      return SpringBoneSimulator3D'Class (Runtime.Construct_Object ("SpringBoneSimulator3D",
+        SpringBoneSimulator3D'Tag));
    end Create;
 
    Set_Root_Bone_Name_Bind : Runtime.Method_Cache;
@@ -44,7 +45,8 @@ package body Godot.SpringBoneSimulator3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
       Runtime.Call (Set_Root_Bone_Name_Bind, "SpringBoneSimulator3D", "set_root_bone_name", 501894301,
-         Godot.Handle (Self), [Index_Argument'Address, Bone_Name.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Bone_Name.Value.Native'Address],
+         System.Null_Address);
    end Set_Root_Bone_Name;
 
    Get_Root_Bone_Name_Bind : Runtime.Method_Cache;
@@ -56,7 +58,7 @@ package body Godot.SpringBoneSimulator3D is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Get_Root_Bone_Name_Bind, "SpringBoneSimulator3D", "get_root_bone_name", 844755477,
-         Godot.Handle (Self), [Index_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Root_Bone_Name;
 
@@ -69,8 +71,8 @@ package body Godot.SpringBoneSimulator3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Bone_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone);
    begin
-      Runtime.Call (Set_Root_Bone_Bind, "SpringBoneSimulator3D", "set_root_bone", 3937882851, Godot.Handle (Self),
-         [Index_Argument'Address, Bone_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Root_Bone_Bind, "SpringBoneSimulator3D", "set_root_bone", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Bone_Argument'Address], System.Null_Address);
    end Set_Root_Bone;
 
    Get_Root_Bone_Bind : Runtime.Method_Cache;
@@ -79,8 +81,8 @@ package body Godot.SpringBoneSimulator3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Root_Bone_Bind, "SpringBoneSimulator3D", "get_root_bone", 923996154, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Root_Bone_Bind, "SpringBoneSimulator3D", "get_root_bone", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Root_Bone;
 
@@ -93,7 +95,8 @@ package body Godot.SpringBoneSimulator3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
       Runtime.Call (Set_End_Bone_Name_Bind, "SpringBoneSimulator3D", "set_end_bone_name", 501894301,
-         Godot.Handle (Self), [Index_Argument'Address, Bone_Name.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Bone_Name.Value.Native'Address],
+         System.Null_Address);
    end Set_End_Bone_Name;
 
    Get_End_Bone_Name_Bind : Runtime.Method_Cache;
@@ -105,7 +108,7 @@ package body Godot.SpringBoneSimulator3D is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Get_End_Bone_Name_Bind, "SpringBoneSimulator3D", "get_end_bone_name", 844755477,
-         Godot.Handle (Self), [Index_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_End_Bone_Name;
 
@@ -118,8 +121,8 @@ package body Godot.SpringBoneSimulator3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Bone_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone);
    begin
-      Runtime.Call (Set_End_Bone_Bind, "SpringBoneSimulator3D", "set_end_bone", 3937882851, Godot.Handle (Self),
-         [Index_Argument'Address, Bone_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_End_Bone_Bind, "SpringBoneSimulator3D", "set_end_bone", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Bone_Argument'Address], System.Null_Address);
    end Set_End_Bone;
 
    Get_End_Bone_Bind : Runtime.Method_Cache;
@@ -128,8 +131,8 @@ package body Godot.SpringBoneSimulator3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_End_Bone_Bind, "SpringBoneSimulator3D", "get_end_bone", 923996154, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_End_Bone_Bind, "SpringBoneSimulator3D", "get_end_bone", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_End_Bone;
 
@@ -143,7 +146,8 @@ package body Godot.SpringBoneSimulator3D is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Extend_End_Bone_Bind, "SpringBoneSimulator3D", "set_extend_end_bone", 300928843,
-         Godot.Handle (Self), [Index_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Enabled_Argument'Address],
+         System.Null_Address);
    end Set_Extend_End_Bone;
 
    Is_End_Bone_Extended_Bind : Runtime.Method_Cache;
@@ -155,7 +159,7 @@ package body Godot.SpringBoneSimulator3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_End_Bone_Extended_Bind, "SpringBoneSimulator3D", "is_end_bone_extended", 1116898809,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_End_Bone_Extended;
 
@@ -170,7 +174,8 @@ package body Godot.SpringBoneSimulator3D is
         Godot.SkeletonModifier3D.BoneDirection'Enum_Rep (Bone_Direction);
    begin
       Runtime.Call (Set_End_Bone_Direction_Bind, "SpringBoneSimulator3D", "set_end_bone_direction", 2838484201,
-         Godot.Handle (Self), [Index_Argument'Address, Bone_Direction_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Bone_Direction_Argument'Address],
+         System.Null_Address);
    end Set_End_Bone_Direction;
 
    Get_End_Bone_Direction_Bind : Runtime.Method_Cache;
@@ -182,7 +187,7 @@ package body Godot.SpringBoneSimulator3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_End_Bone_Direction_Bind, "SpringBoneSimulator3D", "get_end_bone_direction", 1843036459,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Godot.SkeletonModifier3D.BoneDirection'Enum_Val (Result);
    end Get_End_Bone_Direction;
 
@@ -196,7 +201,8 @@ package body Godot.SpringBoneSimulator3D is
       Length_Argument : aliased constant Long_Float := Long_Float (Length);
    begin
       Runtime.Call (Set_End_Bone_Length_Bind, "SpringBoneSimulator3D", "set_end_bone_length", 1602489585,
-         Godot.Handle (Self), [Index_Argument'Address, Length_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Length_Argument'Address],
+         System.Null_Address);
    end Set_End_Bone_Length;
 
    Get_End_Bone_Length_Bind : Runtime.Method_Cache;
@@ -208,7 +214,7 @@ package body Godot.SpringBoneSimulator3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_End_Bone_Length_Bind, "SpringBoneSimulator3D", "get_end_bone_length", 2339986948,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Float (Result);
    end Get_End_Bone_Length;
 
@@ -222,8 +228,9 @@ package body Godot.SpringBoneSimulator3D is
       Center_From_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.SpringBoneSimulator3D.CenterFrom'Enum_Rep (Center_From);
    begin
-      Runtime.Call (Set_Center_From_Bind, "SpringBoneSimulator3D", "set_center_from", 2551505749, Godot.Handle (Self),
-         [Index_Argument'Address, Center_From_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Center_From_Bind, "SpringBoneSimulator3D", "set_center_from", 2551505749,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Center_From_Argument'Address],
+         System.Null_Address);
    end Set_Center_From;
 
    Get_Center_From_Bind : Runtime.Method_Cache;
@@ -234,8 +241,8 @@ package body Godot.SpringBoneSimulator3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Center_From_Bind, "SpringBoneSimulator3D", "get_center_from", 2721930813, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Center_From_Bind, "SpringBoneSimulator3D", "get_center_from", 2721930813,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Godot.SpringBoneSimulator3D.CenterFrom'Enum_Val (Result);
    end Get_Center_From;
 
@@ -247,8 +254,9 @@ package body Godot.SpringBoneSimulator3D is
       Node_Path : Godot.NodePath) is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
-      Runtime.Call (Set_Center_Node_Bind, "SpringBoneSimulator3D", "set_center_node", 2761262315, Godot.Handle (Self),
-         [Index_Argument'Address, Node_Path.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Center_Node_Bind, "SpringBoneSimulator3D", "set_center_node", 2761262315,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Node_Path.Value.Native'Address],
+         System.Null_Address);
    end Set_Center_Node;
 
    Get_Center_Node_Bind : Runtime.Method_Cache;
@@ -259,8 +267,8 @@ package body Godot.SpringBoneSimulator3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Godot.NodePath;
    begin
-      Runtime.Call (Get_Center_Node_Bind, "SpringBoneSimulator3D", "get_center_node", 408788394, Godot.Handle (Self),
-         [Index_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Center_Node_Bind, "SpringBoneSimulator3D", "get_center_node", 408788394,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Center_Node;
 
@@ -273,7 +281,8 @@ package body Godot.SpringBoneSimulator3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
       Runtime.Call (Set_Center_Bone_Name_Bind, "SpringBoneSimulator3D", "set_center_bone_name", 501894301,
-         Godot.Handle (Self), [Index_Argument'Address, Bone_Name.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Bone_Name.Value.Native'Address],
+         System.Null_Address);
    end Set_Center_Bone_Name;
 
    Get_Center_Bone_Name_Bind : Runtime.Method_Cache;
@@ -285,7 +294,7 @@ package body Godot.SpringBoneSimulator3D is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Get_Center_Bone_Name_Bind, "SpringBoneSimulator3D", "get_center_bone_name", 844755477,
-         Godot.Handle (Self), [Index_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Center_Bone_Name;
 
@@ -298,8 +307,8 @@ package body Godot.SpringBoneSimulator3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Bone_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone);
    begin
-      Runtime.Call (Set_Center_Bone_Bind, "SpringBoneSimulator3D", "set_center_bone", 3937882851, Godot.Handle (Self),
-         [Index_Argument'Address, Bone_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Center_Bone_Bind, "SpringBoneSimulator3D", "set_center_bone", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Bone_Argument'Address], System.Null_Address);
    end Set_Center_Bone;
 
    Get_Center_Bone_Bind : Runtime.Method_Cache;
@@ -310,8 +319,8 @@ package body Godot.SpringBoneSimulator3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Center_Bone_Bind, "SpringBoneSimulator3D", "get_center_bone", 923996154, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Center_Bone_Bind, "SpringBoneSimulator3D", "get_center_bone", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Center_Bone;
 
@@ -324,8 +333,9 @@ package body Godot.SpringBoneSimulator3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Radius_Argument : aliased constant Long_Float := Long_Float (Radius);
    begin
-      Runtime.Call (Set_Radius_Bind, "SpringBoneSimulator3D", "set_radius", 1602489585, Godot.Handle (Self),
-         [Index_Argument'Address, Radius_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Radius_Bind, "SpringBoneSimulator3D", "set_radius", 1602489585,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Radius_Argument'Address],
+         System.Null_Address);
    end Set_Radius;
 
    Get_Radius_Bind : Runtime.Method_Cache;
@@ -334,8 +344,8 @@ package body Godot.SpringBoneSimulator3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Radius_Bind, "SpringBoneSimulator3D", "get_radius", 2339986948, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Radius_Bind, "SpringBoneSimulator3D", "get_radius", 2339986948,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Float (Result);
    end Get_Radius;
 
@@ -349,7 +359,7 @@ package body Godot.SpringBoneSimulator3D is
       Axis_Argument : aliased constant Interfaces.Integer_64 := Godot.SkeletonModifier3D.RotationAxis'Enum_Rep (Axis);
    begin
       Runtime.Call (Set_Rotation_Axis_Bind, "SpringBoneSimulator3D", "set_rotation_axis", 1539703856,
-         Godot.Handle (Self), [Index_Argument'Address, Axis_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Axis_Argument'Address], System.Null_Address);
    end Set_Rotation_Axis;
 
    Get_Rotation_Axis_Bind : Runtime.Method_Cache;
@@ -361,7 +371,7 @@ package body Godot.SpringBoneSimulator3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Rotation_Axis_Bind, "SpringBoneSimulator3D", "get_rotation_axis", 2844851118,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Godot.SkeletonModifier3D.RotationAxis'Enum_Val (Result);
    end Get_Rotation_Axis;
 
@@ -375,7 +385,8 @@ package body Godot.SpringBoneSimulator3D is
       Vector_Argument : aliased constant Godot.Vector3 := Vector;
    begin
       Runtime.Call (Set_Rotation_Axis_Vector_Bind, "SpringBoneSimulator3D", "set_rotation_axis_vector", 1530502735,
-         Godot.Handle (Self), [Index_Argument'Address, Vector_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Vector_Argument'Address],
+         System.Null_Address);
    end Set_Rotation_Axis_Vector;
 
    Get_Rotation_Axis_Vector_Bind : Runtime.Method_Cache;
@@ -387,7 +398,7 @@ package body Godot.SpringBoneSimulator3D is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Rotation_Axis_Vector_Bind, "SpringBoneSimulator3D", "get_rotation_axis_vector", 711720468,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result;
    end Get_Rotation_Axis_Vector;
 
@@ -401,7 +412,8 @@ package body Godot.SpringBoneSimulator3D is
       Curve_Value_Argument : aliased constant System.Address := Godot.Handle (Curve_Value);
    begin
       Runtime.Call (Set_Radius_Damping_Curve_Bind, "SpringBoneSimulator3D", "set_radius_damping_curve", 1447180063,
-         Godot.Handle (Self), [Index_Argument'Address, Curve_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Curve_Value_Argument'Address],
+         System.Null_Address);
    end Set_Radius_Damping_Curve;
 
    Get_Radius_Damping_Curve_Bind : Runtime.Method_Cache;
@@ -413,8 +425,8 @@ package body Godot.SpringBoneSimulator3D is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Radius_Damping_Curve_Bind, "SpringBoneSimulator3D", "get_radius_damping_curve", 747537754,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
-      return Godot.Curve.Curve'Class (Runtime.Wrap (Result, Godot.Curve.Curve'Tag, Counted => True, Owned => True));
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
+      return Godot.Curve.Curve'Class (Runtime.Wrap (Result, Godot.Curve.Curve'Tag, Owned => True));
    end Get_Radius_Damping_Curve;
 
    Set_Stiffness_Bind : Runtime.Method_Cache;
@@ -426,8 +438,9 @@ package body Godot.SpringBoneSimulator3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Stiffness_Argument : aliased constant Long_Float := Long_Float (Stiffness);
    begin
-      Runtime.Call (Set_Stiffness_Bind, "SpringBoneSimulator3D", "set_stiffness", 1602489585, Godot.Handle (Self),
-         [Index_Argument'Address, Stiffness_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Stiffness_Bind, "SpringBoneSimulator3D", "set_stiffness", 1602489585,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Stiffness_Argument'Address],
+         System.Null_Address);
    end Set_Stiffness;
 
    Get_Stiffness_Bind : Runtime.Method_Cache;
@@ -436,8 +449,8 @@ package body Godot.SpringBoneSimulator3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Stiffness_Bind, "SpringBoneSimulator3D", "get_stiffness", 2339986948, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Stiffness_Bind, "SpringBoneSimulator3D", "get_stiffness", 2339986948,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Float (Result);
    end Get_Stiffness;
 
@@ -451,7 +464,8 @@ package body Godot.SpringBoneSimulator3D is
       Curve_Value_Argument : aliased constant System.Address := Godot.Handle (Curve_Value);
    begin
       Runtime.Call (Set_Stiffness_Damping_Curve_Bind, "SpringBoneSimulator3D", "set_stiffness_damping_curve",
-         1447180063, Godot.Handle (Self), [Index_Argument'Address, Curve_Value_Argument'Address], System.Null_Address);
+         1447180063, Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Curve_Value_Argument'Address],
+         System.Null_Address);
    end Set_Stiffness_Damping_Curve;
 
    Get_Stiffness_Damping_Curve_Bind : Runtime.Method_Cache;
@@ -463,8 +477,8 @@ package body Godot.SpringBoneSimulator3D is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Stiffness_Damping_Curve_Bind, "SpringBoneSimulator3D", "get_stiffness_damping_curve",
-         747537754, Godot.Handle (Self), [Index_Argument'Address], Result'Address);
-      return Godot.Curve.Curve'Class (Runtime.Wrap (Result, Godot.Curve.Curve'Tag, Counted => True, Owned => True));
+         747537754, Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
+      return Godot.Curve.Curve'Class (Runtime.Wrap (Result, Godot.Curve.Curve'Tag, Owned => True));
    end Get_Stiffness_Damping_Curve;
 
    Set_Drag_Bind : Runtime.Method_Cache;
@@ -476,8 +490,8 @@ package body Godot.SpringBoneSimulator3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Drag_Argument : aliased constant Long_Float := Long_Float (Drag);
    begin
-      Runtime.Call (Set_Drag_Bind, "SpringBoneSimulator3D", "set_drag", 1602489585, Godot.Handle (Self),
-         [Index_Argument'Address, Drag_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Drag_Bind, "SpringBoneSimulator3D", "set_drag", 1602489585,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Drag_Argument'Address], System.Null_Address);
    end Set_Drag;
 
    Get_Drag_Bind : Runtime.Method_Cache;
@@ -486,8 +500,8 @@ package body Godot.SpringBoneSimulator3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Drag_Bind, "SpringBoneSimulator3D", "get_drag", 2339986948, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Drag_Bind, "SpringBoneSimulator3D", "get_drag", 2339986948,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Float (Result);
    end Get_Drag;
 
@@ -501,7 +515,8 @@ package body Godot.SpringBoneSimulator3D is
       Curve_Value_Argument : aliased constant System.Address := Godot.Handle (Curve_Value);
    begin
       Runtime.Call (Set_Drag_Damping_Curve_Bind, "SpringBoneSimulator3D", "set_drag_damping_curve", 1447180063,
-         Godot.Handle (Self), [Index_Argument'Address, Curve_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Curve_Value_Argument'Address],
+         System.Null_Address);
    end Set_Drag_Damping_Curve;
 
    Get_Drag_Damping_Curve_Bind : Runtime.Method_Cache;
@@ -513,8 +528,8 @@ package body Godot.SpringBoneSimulator3D is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Drag_Damping_Curve_Bind, "SpringBoneSimulator3D", "get_drag_damping_curve", 747537754,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
-      return Godot.Curve.Curve'Class (Runtime.Wrap (Result, Godot.Curve.Curve'Tag, Counted => True, Owned => True));
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
+      return Godot.Curve.Curve'Class (Runtime.Wrap (Result, Godot.Curve.Curve'Tag, Owned => True));
    end Get_Drag_Damping_Curve;
 
    Set_Gravity_Bind : Runtime.Method_Cache;
@@ -526,8 +541,9 @@ package body Godot.SpringBoneSimulator3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Gravity_Argument : aliased constant Long_Float := Long_Float (Gravity);
    begin
-      Runtime.Call (Set_Gravity_Bind, "SpringBoneSimulator3D", "set_gravity", 1602489585, Godot.Handle (Self),
-         [Index_Argument'Address, Gravity_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Gravity_Bind, "SpringBoneSimulator3D", "set_gravity", 1602489585,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Gravity_Argument'Address],
+         System.Null_Address);
    end Set_Gravity;
 
    Get_Gravity_Bind : Runtime.Method_Cache;
@@ -536,8 +552,8 @@ package body Godot.SpringBoneSimulator3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Gravity_Bind, "SpringBoneSimulator3D", "get_gravity", 2339986948, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Gravity_Bind, "SpringBoneSimulator3D", "get_gravity", 2339986948,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Float (Result);
    end Get_Gravity;
 
@@ -551,7 +567,8 @@ package body Godot.SpringBoneSimulator3D is
       Curve_Value_Argument : aliased constant System.Address := Godot.Handle (Curve_Value);
    begin
       Runtime.Call (Set_Gravity_Damping_Curve_Bind, "SpringBoneSimulator3D", "set_gravity_damping_curve", 1447180063,
-         Godot.Handle (Self), [Index_Argument'Address, Curve_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Curve_Value_Argument'Address],
+         System.Null_Address);
    end Set_Gravity_Damping_Curve;
 
    Get_Gravity_Damping_Curve_Bind : Runtime.Method_Cache;
@@ -563,8 +580,8 @@ package body Godot.SpringBoneSimulator3D is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Gravity_Damping_Curve_Bind, "SpringBoneSimulator3D", "get_gravity_damping_curve", 747537754,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
-      return Godot.Curve.Curve'Class (Runtime.Wrap (Result, Godot.Curve.Curve'Tag, Counted => True, Owned => True));
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
+      return Godot.Curve.Curve'Class (Runtime.Wrap (Result, Godot.Curve.Curve'Tag, Owned => True));
    end Get_Gravity_Damping_Curve;
 
    Set_Gravity_Direction_Bind : Runtime.Method_Cache;
@@ -577,7 +594,8 @@ package body Godot.SpringBoneSimulator3D is
       Gravity_Direction_Argument : aliased constant Godot.Vector3 := Gravity_Direction;
    begin
       Runtime.Call (Set_Gravity_Direction_Bind, "SpringBoneSimulator3D", "set_gravity_direction", 1530502735,
-         Godot.Handle (Self), [Index_Argument'Address, Gravity_Direction_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Gravity_Direction_Argument'Address],
+         System.Null_Address);
    end Set_Gravity_Direction;
 
    Get_Gravity_Direction_Bind : Runtime.Method_Cache;
@@ -589,7 +607,7 @@ package body Godot.SpringBoneSimulator3D is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Gravity_Direction_Bind, "SpringBoneSimulator3D", "get_gravity_direction", 711720468,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result;
    end Get_Gravity_Direction;
 
@@ -599,7 +617,7 @@ package body Godot.SpringBoneSimulator3D is
       Count_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Count);
    begin
       Runtime.Call (Set_Setting_Count_Bind, "SpringBoneSimulator3D", "set_setting_count", 1286410249,
-         Godot.Handle (Self), [Count_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Count_Argument'Address], System.Null_Address);
    end Set_Setting_Count;
 
    Get_Setting_Count_Bind : Runtime.Method_Cache;
@@ -608,7 +626,7 @@ package body Godot.SpringBoneSimulator3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Setting_Count_Bind, "SpringBoneSimulator3D", "get_setting_count", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Setting_Count;
 
@@ -616,8 +634,8 @@ package body Godot.SpringBoneSimulator3D is
 
    procedure Clear_Settings (Self : Godot.SpringBoneSimulator3D.SpringBoneSimulator3D) is
    begin
-      Runtime.Call (Clear_Settings_Bind, "SpringBoneSimulator3D", "clear_settings", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Clear_Settings_Bind, "SpringBoneSimulator3D", "clear_settings", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear_Settings;
 
    Set_Individual_Config_Bind : Runtime.Method_Cache;
@@ -630,7 +648,8 @@ package body Godot.SpringBoneSimulator3D is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Individual_Config_Bind, "SpringBoneSimulator3D", "set_individual_config", 300928843,
-         Godot.Handle (Self), [Index_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Enabled_Argument'Address],
+         System.Null_Address);
    end Set_Individual_Config;
 
    Is_Config_Individual_Bind : Runtime.Method_Cache;
@@ -642,7 +661,7 @@ package body Godot.SpringBoneSimulator3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Config_Individual_Bind, "SpringBoneSimulator3D", "is_config_individual", 1116898809,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Config_Individual;
 
@@ -657,7 +676,8 @@ package body Godot.SpringBoneSimulator3D is
       Result : aliased Godot.GString;
    begin
       Runtime.Call (Get_Joint_Bone_Name_Bind, "SpringBoneSimulator3D", "get_joint_bone_name", 1391810591,
-         Godot.Handle (Self), [Index_Argument'Address, Joint_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Joint_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Get_Joint_Bone_Name;
 
@@ -671,8 +691,8 @@ package body Godot.SpringBoneSimulator3D is
       Joint_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Joint);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Joint_Bone_Bind, "SpringBoneSimulator3D", "get_joint_bone", 3175239445, Godot.Handle (Self),
-         [Index_Argument'Address, Joint_Argument'Address], Result'Address);
+      Runtime.Call (Get_Joint_Bone_Bind, "SpringBoneSimulator3D", "get_joint_bone", 3175239445,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Joint_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Joint_Bone;
 
@@ -688,8 +708,8 @@ package body Godot.SpringBoneSimulator3D is
       Axis_Argument : aliased constant Interfaces.Integer_64 := Godot.SkeletonModifier3D.RotationAxis'Enum_Rep (Axis);
    begin
       Runtime.Call (Set_Joint_Rotation_Axis_Bind, "SpringBoneSimulator3D", "set_joint_rotation_axis", 1391134969,
-         Godot.Handle (Self), [Index_Argument'Address, Joint_Argument'Address, Axis_Argument'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Joint_Argument'Address,
+         Axis_Argument'Address], System.Null_Address);
    end Set_Joint_Rotation_Axis;
 
    Get_Joint_Rotation_Axis_Bind : Runtime.Method_Cache;
@@ -703,7 +723,7 @@ package body Godot.SpringBoneSimulator3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Joint_Rotation_Axis_Bind, "SpringBoneSimulator3D", "get_joint_rotation_axis", 3312594080,
-         Godot.Handle (Self), [Index_Argument'Address, Joint_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Joint_Argument'Address], Result'Address);
       return Godot.SkeletonModifier3D.RotationAxis'Enum_Val (Result);
    end Get_Joint_Rotation_Axis;
 
@@ -719,8 +739,8 @@ package body Godot.SpringBoneSimulator3D is
       Vector_Argument : aliased constant Godot.Vector3 := Vector;
    begin
       Runtime.Call (Set_Joint_Rotation_Axis_Vector_Bind, "SpringBoneSimulator3D", "set_joint_rotation_axis_vector",
-         2866752138, Godot.Handle (Self), [Index_Argument'Address, Joint_Argument'Address, Vector_Argument'Address],
-         System.Null_Address);
+         2866752138, Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Joint_Argument'Address,
+         Vector_Argument'Address], System.Null_Address);
    end Set_Joint_Rotation_Axis_Vector;
 
    Get_Joint_Rotation_Axis_Vector_Bind : Runtime.Method_Cache;
@@ -734,7 +754,8 @@ package body Godot.SpringBoneSimulator3D is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Joint_Rotation_Axis_Vector_Bind, "SpringBoneSimulator3D", "get_joint_rotation_axis_vector",
-         1592972041, Godot.Handle (Self), [Index_Argument'Address, Joint_Argument'Address], Result'Address);
+         1592972041, Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Joint_Argument'Address],
+         Result'Address);
       return Result;
    end Get_Joint_Rotation_Axis_Vector;
 
@@ -750,8 +771,8 @@ package body Godot.SpringBoneSimulator3D is
       Radius_Argument : aliased constant Long_Float := Long_Float (Radius);
    begin
       Runtime.Call (Set_Joint_Radius_Bind, "SpringBoneSimulator3D", "set_joint_radius", 3506521499,
-         Godot.Handle (Self), [Index_Argument'Address, Joint_Argument'Address, Radius_Argument'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Joint_Argument'Address,
+         Radius_Argument'Address], System.Null_Address);
    end Set_Joint_Radius;
 
    Get_Joint_Radius_Bind : Runtime.Method_Cache;
@@ -765,7 +786,7 @@ package body Godot.SpringBoneSimulator3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Joint_Radius_Bind, "SpringBoneSimulator3D", "get_joint_radius", 3085491603,
-         Godot.Handle (Self), [Index_Argument'Address, Joint_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Joint_Argument'Address], Result'Address);
       return Float (Result);
    end Get_Joint_Radius;
 
@@ -781,8 +802,8 @@ package body Godot.SpringBoneSimulator3D is
       Stiffness_Argument : aliased constant Long_Float := Long_Float (Stiffness);
    begin
       Runtime.Call (Set_Joint_Stiffness_Bind, "SpringBoneSimulator3D", "set_joint_stiffness", 3506521499,
-         Godot.Handle (Self), [Index_Argument'Address, Joint_Argument'Address, Stiffness_Argument'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Joint_Argument'Address,
+         Stiffness_Argument'Address], System.Null_Address);
    end Set_Joint_Stiffness;
 
    Get_Joint_Stiffness_Bind : Runtime.Method_Cache;
@@ -796,7 +817,7 @@ package body Godot.SpringBoneSimulator3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Joint_Stiffness_Bind, "SpringBoneSimulator3D", "get_joint_stiffness", 3085491603,
-         Godot.Handle (Self), [Index_Argument'Address, Joint_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Joint_Argument'Address], Result'Address);
       return Float (Result);
    end Get_Joint_Stiffness;
 
@@ -811,8 +832,9 @@ package body Godot.SpringBoneSimulator3D is
       Joint_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Joint);
       Drag_Argument : aliased constant Long_Float := Long_Float (Drag);
    begin
-      Runtime.Call (Set_Joint_Drag_Bind, "SpringBoneSimulator3D", "set_joint_drag", 3506521499, Godot.Handle (Self),
-         [Index_Argument'Address, Joint_Argument'Address, Drag_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Joint_Drag_Bind, "SpringBoneSimulator3D", "set_joint_drag", 3506521499,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Joint_Argument'Address,
+         Drag_Argument'Address], System.Null_Address);
    end Set_Joint_Drag;
 
    Get_Joint_Drag_Bind : Runtime.Method_Cache;
@@ -825,8 +847,8 @@ package body Godot.SpringBoneSimulator3D is
       Joint_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Joint);
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Joint_Drag_Bind, "SpringBoneSimulator3D", "get_joint_drag", 3085491603, Godot.Handle (Self),
-         [Index_Argument'Address, Joint_Argument'Address], Result'Address);
+      Runtime.Call (Get_Joint_Drag_Bind, "SpringBoneSimulator3D", "get_joint_drag", 3085491603,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Joint_Argument'Address], Result'Address);
       return Float (Result);
    end Get_Joint_Drag;
 
@@ -842,8 +864,8 @@ package body Godot.SpringBoneSimulator3D is
       Gravity_Argument : aliased constant Long_Float := Long_Float (Gravity);
    begin
       Runtime.Call (Set_Joint_Gravity_Bind, "SpringBoneSimulator3D", "set_joint_gravity", 3506521499,
-         Godot.Handle (Self), [Index_Argument'Address, Joint_Argument'Address, Gravity_Argument'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Joint_Argument'Address,
+         Gravity_Argument'Address], System.Null_Address);
    end Set_Joint_Gravity;
 
    Get_Joint_Gravity_Bind : Runtime.Method_Cache;
@@ -857,7 +879,7 @@ package body Godot.SpringBoneSimulator3D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Joint_Gravity_Bind, "SpringBoneSimulator3D", "get_joint_gravity", 3085491603,
-         Godot.Handle (Self), [Index_Argument'Address, Joint_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Joint_Argument'Address], Result'Address);
       return Float (Result);
    end Get_Joint_Gravity;
 
@@ -873,7 +895,7 @@ package body Godot.SpringBoneSimulator3D is
       Gravity_Direction_Argument : aliased constant Godot.Vector3 := Gravity_Direction;
    begin
       Runtime.Call (Set_Joint_Gravity_Direction_Bind, "SpringBoneSimulator3D", "set_joint_gravity_direction",
-         2866752138, Godot.Handle (Self), [Index_Argument'Address, Joint_Argument'Address,
+         2866752138, Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Joint_Argument'Address,
          Gravity_Direction_Argument'Address], System.Null_Address);
    end Set_Joint_Gravity_Direction;
 
@@ -888,7 +910,8 @@ package body Godot.SpringBoneSimulator3D is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_Joint_Gravity_Direction_Bind, "SpringBoneSimulator3D", "get_joint_gravity_direction",
-         1592972041, Godot.Handle (Self), [Index_Argument'Address, Joint_Argument'Address], Result'Address);
+         1592972041, Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Joint_Argument'Address],
+         Result'Address);
       return Result;
    end Get_Joint_Gravity_Direction;
 
@@ -900,8 +923,8 @@ package body Godot.SpringBoneSimulator3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Joint_Count_Bind, "SpringBoneSimulator3D", "get_joint_count", 923996154, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Joint_Count_Bind, "SpringBoneSimulator3D", "get_joint_count", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Joint_Count;
 
@@ -915,7 +938,8 @@ package body Godot.SpringBoneSimulator3D is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Enable_All_Child_Collisions_Bind, "SpringBoneSimulator3D", "set_enable_all_child_collisions",
-         300928843, Godot.Handle (Self), [Index_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+         300928843, Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Enabled_Argument'Address],
+         System.Null_Address);
    end Set_Enable_All_Child_Collisions;
 
    Are_All_Child_Collisions_Enabled_Bind : Runtime.Method_Cache;
@@ -927,7 +951,8 @@ package body Godot.SpringBoneSimulator3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Are_All_Child_Collisions_Enabled_Bind, "SpringBoneSimulator3D",
-         "are_all_child_collisions_enabled", 1116898809, Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         "are_all_child_collisions_enabled", 1116898809, Runtime.Not_Null (Godot.Handle (Self)),
+         [Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Are_All_Child_Collisions_Enabled;
 
@@ -942,8 +967,8 @@ package body Godot.SpringBoneSimulator3D is
       Collision_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Collision);
    begin
       Runtime.Call (Set_Exclude_Collision_Path_Bind, "SpringBoneSimulator3D", "set_exclude_collision_path", 132481804,
-         Godot.Handle (Self), [Index_Argument'Address, Collision_Argument'Address, Node_Path.Value.Native'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Collision_Argument'Address,
+         Node_Path.Value.Native'Address], System.Null_Address);
    end Set_Exclude_Collision_Path;
 
    Get_Exclude_Collision_Path_Bind : Runtime.Method_Cache;
@@ -957,7 +982,8 @@ package body Godot.SpringBoneSimulator3D is
       Result : aliased Godot.NodePath;
    begin
       Runtime.Call (Get_Exclude_Collision_Path_Bind, "SpringBoneSimulator3D", "get_exclude_collision_path", 464924783,
-         Godot.Handle (Self), [Index_Argument'Address, Collision_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Collision_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Get_Exclude_Collision_Path;
 
@@ -971,7 +997,8 @@ package body Godot.SpringBoneSimulator3D is
       Count_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Count);
    begin
       Runtime.Call (Set_Exclude_Collision_Count_Bind, "SpringBoneSimulator3D", "set_exclude_collision_count",
-         3937882851, Godot.Handle (Self), [Index_Argument'Address, Count_Argument'Address], System.Null_Address);
+         3937882851, Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Count_Argument'Address],
+         System.Null_Address);
    end Set_Exclude_Collision_Count;
 
    Get_Exclude_Collision_Count_Bind : Runtime.Method_Cache;
@@ -983,7 +1010,7 @@ package body Godot.SpringBoneSimulator3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Exclude_Collision_Count_Bind, "SpringBoneSimulator3D", "get_exclude_collision_count",
-         923996154, Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         923996154, Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Exclude_Collision_Count;
 
@@ -993,7 +1020,7 @@ package body Godot.SpringBoneSimulator3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
       Runtime.Call (Clear_Exclude_Collisions_Bind, "SpringBoneSimulator3D", "clear_exclude_collisions", 1286410249,
-         Godot.Handle (Self), [Index_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], System.Null_Address);
    end Clear_Exclude_Collisions;
 
    Set_Collision_Path_Bind : Runtime.Method_Cache;
@@ -1007,8 +1034,8 @@ package body Godot.SpringBoneSimulator3D is
       Collision_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Collision);
    begin
       Runtime.Call (Set_Collision_Path_Bind, "SpringBoneSimulator3D", "set_collision_path", 132481804,
-         Godot.Handle (Self), [Index_Argument'Address, Collision_Argument'Address, Node_Path.Value.Native'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Collision_Argument'Address,
+         Node_Path.Value.Native'Address], System.Null_Address);
    end Set_Collision_Path;
 
    Get_Collision_Path_Bind : Runtime.Method_Cache;
@@ -1022,7 +1049,8 @@ package body Godot.SpringBoneSimulator3D is
       Result : aliased Godot.NodePath;
    begin
       Runtime.Call (Get_Collision_Path_Bind, "SpringBoneSimulator3D", "get_collision_path", 464924783,
-         Godot.Handle (Self), [Index_Argument'Address, Collision_Argument'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Collision_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Get_Collision_Path;
 
@@ -1036,7 +1064,7 @@ package body Godot.SpringBoneSimulator3D is
       Count_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Count);
    begin
       Runtime.Call (Set_Collision_Count_Bind, "SpringBoneSimulator3D", "set_collision_count", 3937882851,
-         Godot.Handle (Self), [Index_Argument'Address, Count_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Count_Argument'Address], System.Null_Address);
    end Set_Collision_Count;
 
    Get_Collision_Count_Bind : Runtime.Method_Cache;
@@ -1048,7 +1076,7 @@ package body Godot.SpringBoneSimulator3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Collision_Count_Bind, "SpringBoneSimulator3D", "get_collision_count", 923996154,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Collision_Count;
 
@@ -1058,7 +1086,7 @@ package body Godot.SpringBoneSimulator3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
       Runtime.Call (Clear_Collisions_Bind, "SpringBoneSimulator3D", "clear_collisions", 1286410249,
-         Godot.Handle (Self), [Index_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], System.Null_Address);
    end Clear_Collisions;
 
    Set_External_Force_Bind : Runtime.Method_Cache;
@@ -1067,7 +1095,7 @@ package body Godot.SpringBoneSimulator3D is
       Force_Argument : aliased constant Godot.Vector3 := Force;
    begin
       Runtime.Call (Set_External_Force_Bind, "SpringBoneSimulator3D", "set_external_force", 3460891852,
-         Godot.Handle (Self), [Force_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Force_Argument'Address], System.Null_Address);
    end Set_External_Force;
 
    Get_External_Force_Bind : Runtime.Method_Cache;
@@ -1076,7 +1104,7 @@ package body Godot.SpringBoneSimulator3D is
       Result : aliased Godot.Vector3;
    begin
       Runtime.Call (Get_External_Force_Bind, "SpringBoneSimulator3D", "get_external_force", 3360562783,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_External_Force;
 
@@ -1086,7 +1114,7 @@ package body Godot.SpringBoneSimulator3D is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Mutable_Bone_Axes_Bind, "SpringBoneSimulator3D", "set_mutable_bone_axes", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Mutable_Bone_Axes;
 
    Are_Bone_Axes_Mutable_Bind : Runtime.Method_Cache;
@@ -1095,7 +1123,7 @@ package body Godot.SpringBoneSimulator3D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Are_Bone_Axes_Mutable_Bind, "SpringBoneSimulator3D", "are_bone_axes_mutable", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Are_Bone_Axes_Mutable;
 
@@ -1103,7 +1131,7 @@ package body Godot.SpringBoneSimulator3D is
 
    procedure Reset (Self : Godot.SpringBoneSimulator3D.SpringBoneSimulator3D) is
    begin
-      Runtime.Call (Reset_Bind, "SpringBoneSimulator3D", "reset", 3218959716, Godot.Handle (Self),
+      Runtime.Call (Reset_Bind, "SpringBoneSimulator3D", "reset", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, System.Null_Address);
    end Reset;
 
@@ -1120,6 +1148,15 @@ package body Godot.SpringBoneSimulator3D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -1295,8 +1332,167 @@ package body Godot.SpringBoneSimulator3D is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -1306,7 +1502,7 @@ package body Godot.SpringBoneSimulator3D is
    procedure Register is
    begin
       Runtime.Register_Class ("SpringBoneSimulator3D", Godot.SpringBoneSimulator3D.SpringBoneSimulator3D'Tag,
-        Make'Access);
+        Make'Access, Counted => False);
    end Register;
 
 begin

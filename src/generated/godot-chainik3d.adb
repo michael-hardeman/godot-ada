@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Skeleton3D;
@@ -36,8 +37,9 @@ package body Godot.ChainIK3D is
       Bone_Name : Godot.GString) is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
-      Runtime.Call (Set_Root_Bone_Name_Bind, "ChainIK3D", "set_root_bone_name", 501894301, Godot.Handle (Self),
-         [Index_Argument'Address, Bone_Name.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Root_Bone_Name_Bind, "ChainIK3D", "set_root_bone_name", 501894301,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Bone_Name.Value.Native'Address],
+         System.Null_Address);
    end Set_Root_Bone_Name;
 
    Get_Root_Bone_Name_Bind : Runtime.Method_Cache;
@@ -46,8 +48,8 @@ package body Godot.ChainIK3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Root_Bone_Name_Bind, "ChainIK3D", "get_root_bone_name", 844755477, Godot.Handle (Self),
-         [Index_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Root_Bone_Name_Bind, "ChainIK3D", "get_root_bone_name", 844755477,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Root_Bone_Name;
 
@@ -60,8 +62,8 @@ package body Godot.ChainIK3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Bone_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone);
    begin
-      Runtime.Call (Set_Root_Bone_Bind, "ChainIK3D", "set_root_bone", 3937882851, Godot.Handle (Self),
-         [Index_Argument'Address, Bone_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Root_Bone_Bind, "ChainIK3D", "set_root_bone", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Bone_Argument'Address], System.Null_Address);
    end Set_Root_Bone;
 
    Get_Root_Bone_Bind : Runtime.Method_Cache;
@@ -70,8 +72,8 @@ package body Godot.ChainIK3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Root_Bone_Bind, "ChainIK3D", "get_root_bone", 923996154, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Root_Bone_Bind, "ChainIK3D", "get_root_bone", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Root_Bone;
 
@@ -83,8 +85,9 @@ package body Godot.ChainIK3D is
       Bone_Name : Godot.GString) is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
-      Runtime.Call (Set_End_Bone_Name_Bind, "ChainIK3D", "set_end_bone_name", 501894301, Godot.Handle (Self),
-         [Index_Argument'Address, Bone_Name.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_End_Bone_Name_Bind, "ChainIK3D", "set_end_bone_name", 501894301,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Bone_Name.Value.Native'Address],
+         System.Null_Address);
    end Set_End_Bone_Name;
 
    Get_End_Bone_Name_Bind : Runtime.Method_Cache;
@@ -93,8 +96,8 @@ package body Godot.ChainIK3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_End_Bone_Name_Bind, "ChainIK3D", "get_end_bone_name", 844755477, Godot.Handle (Self),
-         [Index_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_End_Bone_Name_Bind, "ChainIK3D", "get_end_bone_name", 844755477,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_End_Bone_Name;
 
@@ -107,8 +110,8 @@ package body Godot.ChainIK3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Bone_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone);
    begin
-      Runtime.Call (Set_End_Bone_Bind, "ChainIK3D", "set_end_bone", 3937882851, Godot.Handle (Self),
-         [Index_Argument'Address, Bone_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_End_Bone_Bind, "ChainIK3D", "set_end_bone", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Bone_Argument'Address], System.Null_Address);
    end Set_End_Bone;
 
    Get_End_Bone_Bind : Runtime.Method_Cache;
@@ -117,7 +120,7 @@ package body Godot.ChainIK3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_End_Bone_Bind, "ChainIK3D", "get_end_bone", 923996154, Godot.Handle (Self),
+      Runtime.Call (Get_End_Bone_Bind, "ChainIK3D", "get_end_bone", 923996154, Runtime.Not_Null (Godot.Handle (Self)),
          [Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_End_Bone;
@@ -131,8 +134,9 @@ package body Godot.ChainIK3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Extend_End_Bone_Bind, "ChainIK3D", "set_extend_end_bone", 300928843, Godot.Handle (Self),
-         [Index_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Extend_End_Bone_Bind, "ChainIK3D", "set_extend_end_bone", 300928843,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Enabled_Argument'Address],
+         System.Null_Address);
    end Set_Extend_End_Bone;
 
    Is_End_Bone_Extended_Bind : Runtime.Method_Cache;
@@ -141,8 +145,8 @@ package body Godot.ChainIK3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_End_Bone_Extended_Bind, "ChainIK3D", "is_end_bone_extended", 1116898809, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Is_End_Bone_Extended_Bind, "ChainIK3D", "is_end_bone_extended", 1116898809,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_End_Bone_Extended;
 
@@ -157,7 +161,8 @@ package body Godot.ChainIK3D is
         Godot.SkeletonModifier3D.BoneDirection'Enum_Rep (Bone_Direction);
    begin
       Runtime.Call (Set_End_Bone_Direction_Bind, "ChainIK3D", "set_end_bone_direction", 2838484201,
-         Godot.Handle (Self), [Index_Argument'Address, Bone_Direction_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Bone_Direction_Argument'Address],
+         System.Null_Address);
    end Set_End_Bone_Direction;
 
    Get_End_Bone_Direction_Bind : Runtime.Method_Cache;
@@ -169,7 +174,7 @@ package body Godot.ChainIK3D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_End_Bone_Direction_Bind, "ChainIK3D", "get_end_bone_direction", 1843036459,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Godot.SkeletonModifier3D.BoneDirection'Enum_Val (Result);
    end Get_End_Bone_Direction;
 
@@ -182,8 +187,9 @@ package body Godot.ChainIK3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Length_Argument : aliased constant Long_Float := Long_Float (Length);
    begin
-      Runtime.Call (Set_End_Bone_Length_Bind, "ChainIK3D", "set_end_bone_length", 1602489585, Godot.Handle (Self),
-         [Index_Argument'Address, Length_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_End_Bone_Length_Bind, "ChainIK3D", "set_end_bone_length", 1602489585,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Length_Argument'Address],
+         System.Null_Address);
    end Set_End_Bone_Length;
 
    Get_End_Bone_Length_Bind : Runtime.Method_Cache;
@@ -192,8 +198,8 @@ package body Godot.ChainIK3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_End_Bone_Length_Bind, "ChainIK3D", "get_end_bone_length", 2339986948, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_End_Bone_Length_Bind, "ChainIK3D", "get_end_bone_length", 2339986948,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Float (Result);
    end Get_End_Bone_Length;
 
@@ -207,8 +213,9 @@ package body Godot.ChainIK3D is
       Joint_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Joint);
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Joint_Bone_Name_Bind, "ChainIK3D", "get_joint_bone_name", 1391810591, Godot.Handle (Self),
-         [Index_Argument'Address, Joint_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Joint_Bone_Name_Bind, "ChainIK3D", "get_joint_bone_name", 1391810591,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Joint_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Get_Joint_Bone_Name;
 
@@ -222,8 +229,8 @@ package body Godot.ChainIK3D is
       Joint_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Joint);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Joint_Bone_Bind, "ChainIK3D", "get_joint_bone", 3175239445, Godot.Handle (Self),
-         [Index_Argument'Address, Joint_Argument'Address], Result'Address);
+      Runtime.Call (Get_Joint_Bone_Bind, "ChainIK3D", "get_joint_bone", 3175239445,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Joint_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Joint_Bone;
 
@@ -233,8 +240,8 @@ package body Godot.ChainIK3D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Joint_Count_Bind, "ChainIK3D", "get_joint_count", 923996154, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Joint_Count_Bind, "ChainIK3D", "get_joint_count", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Joint_Count;
 
@@ -251,6 +258,15 @@ package body Godot.ChainIK3D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -426,8 +442,167 @@ package body Godot.ChainIK3D is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -436,7 +611,7 @@ package body Godot.ChainIK3D is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("ChainIK3D", Godot.ChainIK3D.ChainIK3D'Tag, Make'Access);
+      Runtime.Register_Class ("ChainIK3D", Godot.ChainIK3D.ChainIK3D'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

@@ -32,7 +32,7 @@ package Godot is
 
    REAL_IS_DOUBLE : constant Boolean := False;
 
-   type GString is private;
+   type GString is private with String_Literal => GString_Literal;
 
    type Vector2 is record
       X : Float;
@@ -144,9 +144,9 @@ package Godot is
    end record
      with Convention => C;
 
-   type StringName is private;
+   type StringName is private with String_Literal => StringName_Literal;
 
-   type NodePath is private;
+   type NodePath is private with String_Literal => NodePath_Literal;
 
    type RID is private;
 
@@ -178,13 +178,25 @@ package Godot is
 
    type PackedVector4Array is private;
 
-   type Variant is private;
+   type Variant is private
+     with Integer_Literal => Variant_Integer_Literal,
+          Real_Literal    => Variant_Real_Literal,
+          String_Literal  => Variant_String_Literal;
 
    type Variant_Array is array (Positive range <>) of Variant;
 
    --  The nil Variant, and no Variants.
    NIL         : constant Variant;
    NO_VARIANTS : constant Variant_Array;
+
+   --  Literals: "text" is a GString, StringName, NodePath or Variant wherever one is expected, and 7 or
+   --  1.5 is a Variant: Get_Node ("Player"), Emit_Signal ("hit", [7, "sword"]). Text is UTF-8 Godot-side.
+   function GString_Literal (Text : Wide_Wide_String) return GString;
+   function StringName_Literal (Text : Wide_Wide_String) return StringName;
+   function NodePath_Literal (Text : Wide_Wide_String) return NodePath;
+   function Variant_Integer_Literal (Text : Standard.String) return Variant;
+   function Variant_Real_Literal (Text : Standard.String) return Variant;
+   function Variant_String_Literal (Text : Wide_Wide_String) return Variant;
 
    type Vector2_Axis is
      (AXIS_X,
@@ -406,6 +418,7 @@ package Godot is
    function Empty return GString;
    function Empty return StringName;
    function Empty return NodePath;
+   function Empty return RID;
    function Empty return Callable;
    function Empty return Signal;
    function Empty return Dictionary;
@@ -2898,6 +2911,19 @@ package Godot is
 
    function Unbind (Self : Godot.Callable; Argcount : Long_Long_Integer) return Godot.Callable;
 
+   function Call (Self : Godot.Callable; Arguments : Godot.Variant_Array := Godot.NO_VARIANTS) return Godot.Variant;
+
+   procedure Call_Deferred (Self : Godot.Callable; Arguments : Godot.Variant_Array := Godot.NO_VARIANTS);
+
+   procedure Rpc (Self : Godot.Callable; Arguments : Godot.Variant_Array := Godot.NO_VARIANTS);
+
+   procedure Rpc_Id
+     (Self      : Godot.Callable;
+      Peer_Id   : Long_Long_Integer;
+      Arguments : Godot.Variant_Array := Godot.NO_VARIANTS);
+
+   function Bind (Self : Godot.Callable; Arguments : Godot.Variant_Array := Godot.NO_VARIANTS) return Godot.Callable;
+
    function "=" (Left : Godot.Callable; Right : Godot.Callable) return Boolean;
 
    ------------
@@ -2926,6 +2952,8 @@ package Godot is
    function Get_Connections (Self : Godot.Signal) return Godot.GArray;
 
    function Has_Connections (Self : Godot.Signal) return Boolean;
+
+   procedure Emit (Self : Godot.Signal; Arguments : Godot.Variant_Array := Godot.NO_VARIANTS);
 
    function "=" (Left : Godot.Signal; Right : Godot.Signal) return Boolean;
 

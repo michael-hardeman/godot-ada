@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Virtuals;
@@ -29,7 +30,7 @@ package body Godot.Parallax2D is
 
    function Create return Parallax2D'Class is
    begin
-      return Parallax2D'Class (Runtime.Construct_Object ("Parallax2D", Parallax2D'Tag, Counted => False));
+      return Parallax2D'Class (Runtime.Construct_Object ("Parallax2D", Parallax2D'Tag));
    end Create;
 
    Set_Scroll_Scale_Bind : Runtime.Method_Cache;
@@ -37,8 +38,8 @@ package body Godot.Parallax2D is
    procedure Set_Scroll_Scale (Self : Godot.Parallax2D.Parallax2D; Scale : Godot.Vector2) is
       Scale_Argument : aliased constant Godot.Vector2 := Scale;
    begin
-      Runtime.Call (Set_Scroll_Scale_Bind, "Parallax2D", "set_scroll_scale", 743155724, Godot.Handle (Self),
-         [Scale_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Scroll_Scale_Bind, "Parallax2D", "set_scroll_scale", 743155724,
+         Runtime.Not_Null (Godot.Handle (Self)), [Scale_Argument'Address], System.Null_Address);
    end Set_Scroll_Scale;
 
    Get_Scroll_Scale_Bind : Runtime.Method_Cache;
@@ -46,8 +47,8 @@ package body Godot.Parallax2D is
    function Get_Scroll_Scale (Self : Godot.Parallax2D.Parallax2D) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Scroll_Scale_Bind, "Parallax2D", "get_scroll_scale", 3341600327, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Scroll_Scale_Bind, "Parallax2D", "get_scroll_scale", 3341600327,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Scroll_Scale;
 
@@ -56,8 +57,8 @@ package body Godot.Parallax2D is
    procedure Set_Repeat_Size (Self : Godot.Parallax2D.Parallax2D; Repeat_Size : Godot.Vector2) is
       Repeat_Size_Argument : aliased constant Godot.Vector2 := Repeat_Size;
    begin
-      Runtime.Call (Set_Repeat_Size_Bind, "Parallax2D", "set_repeat_size", 743155724, Godot.Handle (Self),
-         [Repeat_Size_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Repeat_Size_Bind, "Parallax2D", "set_repeat_size", 743155724,
+         Runtime.Not_Null (Godot.Handle (Self)), [Repeat_Size_Argument'Address], System.Null_Address);
    end Set_Repeat_Size;
 
    Get_Repeat_Size_Bind : Runtime.Method_Cache;
@@ -65,8 +66,8 @@ package body Godot.Parallax2D is
    function Get_Repeat_Size (Self : Godot.Parallax2D.Parallax2D) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Repeat_Size_Bind, "Parallax2D", "get_repeat_size", 3341600327, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Repeat_Size_Bind, "Parallax2D", "get_repeat_size", 3341600327,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Repeat_Size;
 
@@ -75,8 +76,8 @@ package body Godot.Parallax2D is
    procedure Set_Repeat_Times (Self : Godot.Parallax2D.Parallax2D; Repeat_Times : Integer) is
       Repeat_Times_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Repeat_Times);
    begin
-      Runtime.Call (Set_Repeat_Times_Bind, "Parallax2D", "set_repeat_times", 1286410249, Godot.Handle (Self),
-         [Repeat_Times_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Repeat_Times_Bind, "Parallax2D", "set_repeat_times", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Repeat_Times_Argument'Address], System.Null_Address);
    end Set_Repeat_Times;
 
    Get_Repeat_Times_Bind : Runtime.Method_Cache;
@@ -84,8 +85,8 @@ package body Godot.Parallax2D is
    function Get_Repeat_Times (Self : Godot.Parallax2D.Parallax2D) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Repeat_Times_Bind, "Parallax2D", "get_repeat_times", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Repeat_Times_Bind, "Parallax2D", "get_repeat_times", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Repeat_Times;
 
@@ -94,8 +95,8 @@ package body Godot.Parallax2D is
    procedure Set_Autoscroll (Self : Godot.Parallax2D.Parallax2D; Autoscroll : Godot.Vector2) is
       Autoscroll_Argument : aliased constant Godot.Vector2 := Autoscroll;
    begin
-      Runtime.Call (Set_Autoscroll_Bind, "Parallax2D", "set_autoscroll", 743155724, Godot.Handle (Self),
-         [Autoscroll_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Autoscroll_Bind, "Parallax2D", "set_autoscroll", 743155724,
+         Runtime.Not_Null (Godot.Handle (Self)), [Autoscroll_Argument'Address], System.Null_Address);
    end Set_Autoscroll;
 
    Get_Autoscroll_Bind : Runtime.Method_Cache;
@@ -103,8 +104,8 @@ package body Godot.Parallax2D is
    function Get_Autoscroll (Self : Godot.Parallax2D.Parallax2D) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Autoscroll_Bind, "Parallax2D", "get_autoscroll", 3341600327, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Autoscroll_Bind, "Parallax2D", "get_autoscroll", 3341600327,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Autoscroll;
 
@@ -113,8 +114,8 @@ package body Godot.Parallax2D is
    procedure Set_Scroll_Offset (Self : Godot.Parallax2D.Parallax2D; Offset : Godot.Vector2) is
       Offset_Argument : aliased constant Godot.Vector2 := Offset;
    begin
-      Runtime.Call (Set_Scroll_Offset_Bind, "Parallax2D", "set_scroll_offset", 743155724, Godot.Handle (Self),
-         [Offset_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Scroll_Offset_Bind, "Parallax2D", "set_scroll_offset", 743155724,
+         Runtime.Not_Null (Godot.Handle (Self)), [Offset_Argument'Address], System.Null_Address);
    end Set_Scroll_Offset;
 
    Get_Scroll_Offset_Bind : Runtime.Method_Cache;
@@ -122,8 +123,8 @@ package body Godot.Parallax2D is
    function Get_Scroll_Offset (Self : Godot.Parallax2D.Parallax2D) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Scroll_Offset_Bind, "Parallax2D", "get_scroll_offset", 3341600327, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Scroll_Offset_Bind, "Parallax2D", "get_scroll_offset", 3341600327,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Scroll_Offset;
 
@@ -132,8 +133,8 @@ package body Godot.Parallax2D is
    procedure Set_Screen_Offset (Self : Godot.Parallax2D.Parallax2D; Offset : Godot.Vector2) is
       Offset_Argument : aliased constant Godot.Vector2 := Offset;
    begin
-      Runtime.Call (Set_Screen_Offset_Bind, "Parallax2D", "set_screen_offset", 743155724, Godot.Handle (Self),
-         [Offset_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Screen_Offset_Bind, "Parallax2D", "set_screen_offset", 743155724,
+         Runtime.Not_Null (Godot.Handle (Self)), [Offset_Argument'Address], System.Null_Address);
    end Set_Screen_Offset;
 
    Get_Screen_Offset_Bind : Runtime.Method_Cache;
@@ -141,8 +142,8 @@ package body Godot.Parallax2D is
    function Get_Screen_Offset (Self : Godot.Parallax2D.Parallax2D) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Screen_Offset_Bind, "Parallax2D", "get_screen_offset", 3341600327, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Screen_Offset_Bind, "Parallax2D", "get_screen_offset", 3341600327,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Screen_Offset;
 
@@ -151,8 +152,8 @@ package body Godot.Parallax2D is
    procedure Set_Limit_Begin (Self : Godot.Parallax2D.Parallax2D; Offset : Godot.Vector2) is
       Offset_Argument : aliased constant Godot.Vector2 := Offset;
    begin
-      Runtime.Call (Set_Limit_Begin_Bind, "Parallax2D", "set_limit_begin", 743155724, Godot.Handle (Self),
-         [Offset_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Limit_Begin_Bind, "Parallax2D", "set_limit_begin", 743155724,
+         Runtime.Not_Null (Godot.Handle (Self)), [Offset_Argument'Address], System.Null_Address);
    end Set_Limit_Begin;
 
    Get_Limit_Begin_Bind : Runtime.Method_Cache;
@@ -160,8 +161,8 @@ package body Godot.Parallax2D is
    function Get_Limit_Begin (Self : Godot.Parallax2D.Parallax2D) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Limit_Begin_Bind, "Parallax2D", "get_limit_begin", 3341600327, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Limit_Begin_Bind, "Parallax2D", "get_limit_begin", 3341600327,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Limit_Begin;
 
@@ -170,8 +171,8 @@ package body Godot.Parallax2D is
    procedure Set_Limit_End (Self : Godot.Parallax2D.Parallax2D; Offset : Godot.Vector2) is
       Offset_Argument : aliased constant Godot.Vector2 := Offset;
    begin
-      Runtime.Call (Set_Limit_End_Bind, "Parallax2D", "set_limit_end", 743155724, Godot.Handle (Self),
-         [Offset_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Limit_End_Bind, "Parallax2D", "set_limit_end", 743155724,
+         Runtime.Not_Null (Godot.Handle (Self)), [Offset_Argument'Address], System.Null_Address);
    end Set_Limit_End;
 
    Get_Limit_End_Bind : Runtime.Method_Cache;
@@ -179,8 +180,8 @@ package body Godot.Parallax2D is
    function Get_Limit_End (Self : Godot.Parallax2D.Parallax2D) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Limit_End_Bind, "Parallax2D", "get_limit_end", 3341600327, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Limit_End_Bind, "Parallax2D", "get_limit_end", 3341600327,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Limit_End;
 
@@ -189,8 +190,8 @@ package body Godot.Parallax2D is
    procedure Set_Follow_Viewport (Self : Godot.Parallax2D.Parallax2D; Follow : Boolean) is
       Follow_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Follow);
    begin
-      Runtime.Call (Set_Follow_Viewport_Bind, "Parallax2D", "set_follow_viewport", 2586408642, Godot.Handle (Self),
-         [Follow_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Follow_Viewport_Bind, "Parallax2D", "set_follow_viewport", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Follow_Argument'Address], System.Null_Address);
    end Set_Follow_Viewport;
 
    Get_Follow_Viewport_Bind : Runtime.Method_Cache;
@@ -198,8 +199,8 @@ package body Godot.Parallax2D is
    function Get_Follow_Viewport (Self : Godot.Parallax2D.Parallax2D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Get_Follow_Viewport_Bind, "Parallax2D", "get_follow_viewport", 2240911060, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Follow_Viewport_Bind, "Parallax2D", "get_follow_viewport", 2240911060,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Follow_Viewport;
 
@@ -209,7 +210,7 @@ package body Godot.Parallax2D is
       Ignore_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Ignore);
    begin
       Runtime.Call (Set_Ignore_Camera_Scroll_Bind, "Parallax2D", "set_ignore_camera_scroll", 2586408642,
-         Godot.Handle (Self), [Ignore_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Ignore_Argument'Address], System.Null_Address);
    end Set_Ignore_Camera_Scroll;
 
    Is_Ignore_Camera_Scroll_Bind : Runtime.Method_Cache;
@@ -218,7 +219,7 @@ package body Godot.Parallax2D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Ignore_Camera_Scroll_Bind, "Parallax2D", "is_ignore_camera_scroll", 2240911060,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Ignore_Camera_Scroll;
 
@@ -235,6 +236,15 @@ package body Godot.Parallax2D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -379,8 +389,167 @@ package body Godot.Parallax2D is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -389,7 +558,7 @@ package body Godot.Parallax2D is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("Parallax2D", Godot.Parallax2D.Parallax2D'Tag, Make'Access);
+      Runtime.Register_Class ("Parallax2D", Godot.Parallax2D.Parallax2D'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

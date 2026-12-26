@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Font;
 with Godot.Runtime;
 with Godot.Virtuals;
@@ -28,7 +29,7 @@ package body Godot.LabelSettings is
 
    function Create return LabelSettings'Class is
    begin
-      return LabelSettings'Class (Runtime.Construct_Object ("LabelSettings", LabelSettings'Tag, Counted => True));
+      return LabelSettings'Class (Runtime.Construct_Object ("LabelSettings", LabelSettings'Tag));
    end Create;
 
    Set_Line_Spacing_Bind : Runtime.Method_Cache;
@@ -36,8 +37,8 @@ package body Godot.LabelSettings is
    procedure Set_Line_Spacing (Self : Godot.LabelSettings.LabelSettings; Spacing : Float) is
       Spacing_Argument : aliased constant Long_Float := Long_Float (Spacing);
    begin
-      Runtime.Call (Set_Line_Spacing_Bind, "LabelSettings", "set_line_spacing", 373806689, Godot.Handle (Self),
-         [Spacing_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Line_Spacing_Bind, "LabelSettings", "set_line_spacing", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Spacing_Argument'Address], System.Null_Address);
    end Set_Line_Spacing;
 
    Get_Line_Spacing_Bind : Runtime.Method_Cache;
@@ -45,8 +46,8 @@ package body Godot.LabelSettings is
    function Get_Line_Spacing (Self : Godot.LabelSettings.LabelSettings) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Line_Spacing_Bind, "LabelSettings", "get_line_spacing", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Line_Spacing_Bind, "LabelSettings", "get_line_spacing", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Line_Spacing;
 
@@ -56,7 +57,7 @@ package body Godot.LabelSettings is
       Spacing_Argument : aliased constant Long_Float := Long_Float (Spacing);
    begin
       Runtime.Call (Set_Paragraph_Spacing_Bind, "LabelSettings", "set_paragraph_spacing", 373806689,
-         Godot.Handle (Self), [Spacing_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Spacing_Argument'Address], System.Null_Address);
    end Set_Paragraph_Spacing;
 
    Get_Paragraph_Spacing_Bind : Runtime.Method_Cache;
@@ -65,7 +66,7 @@ package body Godot.LabelSettings is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Paragraph_Spacing_Bind, "LabelSettings", "get_paragraph_spacing", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Paragraph_Spacing;
 
@@ -74,7 +75,7 @@ package body Godot.LabelSettings is
    procedure Set_Font (Self : Godot.LabelSettings.LabelSettings; Font_Value : Godot.Font.Font'Class) is
       Font_Value_Argument : aliased constant System.Address := Godot.Handle (Font_Value);
    begin
-      Runtime.Call (Set_Font_Bind, "LabelSettings", "set_font", 1262170328, Godot.Handle (Self),
+      Runtime.Call (Set_Font_Bind, "LabelSettings", "set_font", 1262170328, Runtime.Not_Null (Godot.Handle (Self)),
          [Font_Value_Argument'Address], System.Null_Address);
    end Set_Font;
 
@@ -83,9 +84,9 @@ package body Godot.LabelSettings is
    function Get_Font (Self : Godot.LabelSettings.LabelSettings) return Godot.Font.Font'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Font_Bind, "LabelSettings", "get_font", 3229501585, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
-      return Godot.Font.Font'Class (Runtime.Wrap (Result, Godot.Font.Font'Tag, Counted => True, Owned => True));
+      Runtime.Call (Get_Font_Bind, "LabelSettings", "get_font", 3229501585, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Font.Font'Class (Runtime.Wrap (Result, Godot.Font.Font'Tag, Owned => True));
    end Get_Font;
 
    Set_Font_Size_Bind : Runtime.Method_Cache;
@@ -93,8 +94,8 @@ package body Godot.LabelSettings is
    procedure Set_Font_Size (Self : Godot.LabelSettings.LabelSettings; Size : Integer) is
       Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Size);
    begin
-      Runtime.Call (Set_Font_Size_Bind, "LabelSettings", "set_font_size", 1286410249, Godot.Handle (Self),
-         [Size_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Font_Size_Bind, "LabelSettings", "set_font_size", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Size_Argument'Address], System.Null_Address);
    end Set_Font_Size;
 
    Get_Font_Size_Bind : Runtime.Method_Cache;
@@ -102,8 +103,8 @@ package body Godot.LabelSettings is
    function Get_Font_Size (Self : Godot.LabelSettings.LabelSettings) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Font_Size_Bind, "LabelSettings", "get_font_size", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Font_Size_Bind, "LabelSettings", "get_font_size", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Font_Size;
 
@@ -112,8 +113,8 @@ package body Godot.LabelSettings is
    procedure Set_Font_Color (Self : Godot.LabelSettings.LabelSettings; Color_Value : Godot.Color) is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
-      Runtime.Call (Set_Font_Color_Bind, "LabelSettings", "set_font_color", 2920490490, Godot.Handle (Self),
-         [Color_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Font_Color_Bind, "LabelSettings", "set_font_color", 2920490490,
+         Runtime.Not_Null (Godot.Handle (Self)), [Color_Value_Argument'Address], System.Null_Address);
    end Set_Font_Color;
 
    Get_Font_Color_Bind : Runtime.Method_Cache;
@@ -121,8 +122,8 @@ package body Godot.LabelSettings is
    function Get_Font_Color (Self : Godot.LabelSettings.LabelSettings) return Godot.Color is
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Font_Color_Bind, "LabelSettings", "get_font_color", 3444240500, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Font_Color_Bind, "LabelSettings", "get_font_color", 3444240500,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Font_Color;
 
@@ -131,8 +132,8 @@ package body Godot.LabelSettings is
    procedure Set_Outline_Size (Self : Godot.LabelSettings.LabelSettings; Size : Integer) is
       Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Size);
    begin
-      Runtime.Call (Set_Outline_Size_Bind, "LabelSettings", "set_outline_size", 1286410249, Godot.Handle (Self),
-         [Size_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Outline_Size_Bind, "LabelSettings", "set_outline_size", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Size_Argument'Address], System.Null_Address);
    end Set_Outline_Size;
 
    Get_Outline_Size_Bind : Runtime.Method_Cache;
@@ -140,8 +141,8 @@ package body Godot.LabelSettings is
    function Get_Outline_Size (Self : Godot.LabelSettings.LabelSettings) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Outline_Size_Bind, "LabelSettings", "get_outline_size", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Outline_Size_Bind, "LabelSettings", "get_outline_size", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Outline_Size;
 
@@ -150,8 +151,8 @@ package body Godot.LabelSettings is
    procedure Set_Outline_Color (Self : Godot.LabelSettings.LabelSettings; Color_Value : Godot.Color) is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
-      Runtime.Call (Set_Outline_Color_Bind, "LabelSettings", "set_outline_color", 2920490490, Godot.Handle (Self),
-         [Color_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Outline_Color_Bind, "LabelSettings", "set_outline_color", 2920490490,
+         Runtime.Not_Null (Godot.Handle (Self)), [Color_Value_Argument'Address], System.Null_Address);
    end Set_Outline_Color;
 
    Get_Outline_Color_Bind : Runtime.Method_Cache;
@@ -159,8 +160,8 @@ package body Godot.LabelSettings is
    function Get_Outline_Color (Self : Godot.LabelSettings.LabelSettings) return Godot.Color is
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Outline_Color_Bind, "LabelSettings", "get_outline_color", 3444240500, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Outline_Color_Bind, "LabelSettings", "get_outline_color", 3444240500,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Outline_Color;
 
@@ -169,8 +170,8 @@ package body Godot.LabelSettings is
    procedure Set_Shadow_Size (Self : Godot.LabelSettings.LabelSettings; Size : Integer) is
       Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Size);
    begin
-      Runtime.Call (Set_Shadow_Size_Bind, "LabelSettings", "set_shadow_size", 1286410249, Godot.Handle (Self),
-         [Size_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Shadow_Size_Bind, "LabelSettings", "set_shadow_size", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Size_Argument'Address], System.Null_Address);
    end Set_Shadow_Size;
 
    Get_Shadow_Size_Bind : Runtime.Method_Cache;
@@ -178,8 +179,8 @@ package body Godot.LabelSettings is
    function Get_Shadow_Size (Self : Godot.LabelSettings.LabelSettings) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Shadow_Size_Bind, "LabelSettings", "get_shadow_size", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Shadow_Size_Bind, "LabelSettings", "get_shadow_size", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Shadow_Size;
 
@@ -188,8 +189,8 @@ package body Godot.LabelSettings is
    procedure Set_Shadow_Color (Self : Godot.LabelSettings.LabelSettings; Color_Value : Godot.Color) is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
-      Runtime.Call (Set_Shadow_Color_Bind, "LabelSettings", "set_shadow_color", 2920490490, Godot.Handle (Self),
-         [Color_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Shadow_Color_Bind, "LabelSettings", "set_shadow_color", 2920490490,
+         Runtime.Not_Null (Godot.Handle (Self)), [Color_Value_Argument'Address], System.Null_Address);
    end Set_Shadow_Color;
 
    Get_Shadow_Color_Bind : Runtime.Method_Cache;
@@ -197,8 +198,8 @@ package body Godot.LabelSettings is
    function Get_Shadow_Color (Self : Godot.LabelSettings.LabelSettings) return Godot.Color is
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Shadow_Color_Bind, "LabelSettings", "get_shadow_color", 3444240500, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Shadow_Color_Bind, "LabelSettings", "get_shadow_color", 3444240500,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Shadow_Color;
 
@@ -207,8 +208,8 @@ package body Godot.LabelSettings is
    procedure Set_Shadow_Offset (Self : Godot.LabelSettings.LabelSettings; Offset : Godot.Vector2) is
       Offset_Argument : aliased constant Godot.Vector2 := Offset;
    begin
-      Runtime.Call (Set_Shadow_Offset_Bind, "LabelSettings", "set_shadow_offset", 743155724, Godot.Handle (Self),
-         [Offset_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Shadow_Offset_Bind, "LabelSettings", "set_shadow_offset", 743155724,
+         Runtime.Not_Null (Godot.Handle (Self)), [Offset_Argument'Address], System.Null_Address);
    end Set_Shadow_Offset;
 
    Get_Shadow_Offset_Bind : Runtime.Method_Cache;
@@ -216,8 +217,8 @@ package body Godot.LabelSettings is
    function Get_Shadow_Offset (Self : Godot.LabelSettings.LabelSettings) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Shadow_Offset_Bind, "LabelSettings", "get_shadow_offset", 3341600327, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Shadow_Offset_Bind, "LabelSettings", "get_shadow_offset", 3341600327,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Shadow_Offset;
 
@@ -227,7 +228,7 @@ package body Godot.LabelSettings is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Stacked_Outline_Count_Bind, "LabelSettings", "get_stacked_outline_count", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Stacked_Outline_Count;
 
@@ -237,7 +238,7 @@ package body Godot.LabelSettings is
       Count_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Count);
    begin
       Runtime.Call (Set_Stacked_Outline_Count_Bind, "LabelSettings", "set_stacked_outline_count", 1286410249,
-         Godot.Handle (Self), [Count_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Count_Argument'Address], System.Null_Address);
    end Set_Stacked_Outline_Count;
 
    Add_Stacked_Outline_Bind : Runtime.Method_Cache;
@@ -245,8 +246,8 @@ package body Godot.LabelSettings is
    procedure Add_Stacked_Outline (Self : Godot.LabelSettings.LabelSettings; Index : Integer := -1) is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
-      Runtime.Call (Add_Stacked_Outline_Bind, "LabelSettings", "add_stacked_outline", 1025054187, Godot.Handle (Self),
-         [Index_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Stacked_Outline_Bind, "LabelSettings", "add_stacked_outline", 1025054187,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], System.Null_Address);
    end Add_Stacked_Outline;
 
    Move_Stacked_Outline_Bind : Runtime.Method_Cache;
@@ -259,7 +260,8 @@ package body Godot.LabelSettings is
       To_Position_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Position);
    begin
       Runtime.Call (Move_Stacked_Outline_Bind, "LabelSettings", "move_stacked_outline", 3937882851,
-         Godot.Handle (Self), [From_Index_Argument'Address, To_Position_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [From_Index_Argument'Address, To_Position_Argument'Address],
+         System.Null_Address);
    end Move_Stacked_Outline;
 
    Remove_Stacked_Outline_Bind : Runtime.Method_Cache;
@@ -268,7 +270,7 @@ package body Godot.LabelSettings is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
       Runtime.Call (Remove_Stacked_Outline_Bind, "LabelSettings", "remove_stacked_outline", 1286410249,
-         Godot.Handle (Self), [Index_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], System.Null_Address);
    end Remove_Stacked_Outline;
 
    Set_Stacked_Outline_Size_Bind : Runtime.Method_Cache;
@@ -281,7 +283,7 @@ package body Godot.LabelSettings is
       Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Size);
    begin
       Runtime.Call (Set_Stacked_Outline_Size_Bind, "LabelSettings", "set_stacked_outline_size", 3937882851,
-         Godot.Handle (Self), [Index_Argument'Address, Size_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Size_Argument'Address], System.Null_Address);
    end Set_Stacked_Outline_Size;
 
    Get_Stacked_Outline_Size_Bind : Runtime.Method_Cache;
@@ -291,7 +293,7 @@ package body Godot.LabelSettings is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Stacked_Outline_Size_Bind, "LabelSettings", "get_stacked_outline_size", 923996154,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Stacked_Outline_Size;
 
@@ -305,7 +307,8 @@ package body Godot.LabelSettings is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
       Runtime.Call (Set_Stacked_Outline_Color_Bind, "LabelSettings", "set_stacked_outline_color", 2878471219,
-         Godot.Handle (Self), [Index_Argument'Address, Color_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Color_Value_Argument'Address],
+         System.Null_Address);
    end Set_Stacked_Outline_Color;
 
    Get_Stacked_Outline_Color_Bind : Runtime.Method_Cache;
@@ -315,7 +318,7 @@ package body Godot.LabelSettings is
       Result : aliased Godot.Color;
    begin
       Runtime.Call (Get_Stacked_Outline_Color_Bind, "LabelSettings", "get_stacked_outline_color", 3457211756,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result;
    end Get_Stacked_Outline_Color;
 
@@ -325,7 +328,7 @@ package body Godot.LabelSettings is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Stacked_Shadow_Count_Bind, "LabelSettings", "get_stacked_shadow_count", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Stacked_Shadow_Count;
 
@@ -335,7 +338,7 @@ package body Godot.LabelSettings is
       Count_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Count);
    begin
       Runtime.Call (Set_Stacked_Shadow_Count_Bind, "LabelSettings", "set_stacked_shadow_count", 1286410249,
-         Godot.Handle (Self), [Count_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Count_Argument'Address], System.Null_Address);
    end Set_Stacked_Shadow_Count;
 
    Add_Stacked_Shadow_Bind : Runtime.Method_Cache;
@@ -343,8 +346,8 @@ package body Godot.LabelSettings is
    procedure Add_Stacked_Shadow (Self : Godot.LabelSettings.LabelSettings; Index : Integer := -1) is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
-      Runtime.Call (Add_Stacked_Shadow_Bind, "LabelSettings", "add_stacked_shadow", 1025054187, Godot.Handle (Self),
-         [Index_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Stacked_Shadow_Bind, "LabelSettings", "add_stacked_shadow", 1025054187,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], System.Null_Address);
    end Add_Stacked_Shadow;
 
    Move_Stacked_Shadow_Bind : Runtime.Method_Cache;
@@ -356,8 +359,9 @@ package body Godot.LabelSettings is
       From_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (From_Index);
       To_Position_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (To_Position);
    begin
-      Runtime.Call (Move_Stacked_Shadow_Bind, "LabelSettings", "move_stacked_shadow", 3937882851, Godot.Handle (Self),
-         [From_Index_Argument'Address, To_Position_Argument'Address], System.Null_Address);
+      Runtime.Call (Move_Stacked_Shadow_Bind, "LabelSettings", "move_stacked_shadow", 3937882851,
+         Runtime.Not_Null (Godot.Handle (Self)), [From_Index_Argument'Address, To_Position_Argument'Address],
+         System.Null_Address);
    end Move_Stacked_Shadow;
 
    Remove_Stacked_Shadow_Bind : Runtime.Method_Cache;
@@ -366,7 +370,7 @@ package body Godot.LabelSettings is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
    begin
       Runtime.Call (Remove_Stacked_Shadow_Bind, "LabelSettings", "remove_stacked_shadow", 1286410249,
-         Godot.Handle (Self), [Index_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], System.Null_Address);
    end Remove_Stacked_Shadow;
 
    Set_Stacked_Shadow_Offset_Bind : Runtime.Method_Cache;
@@ -379,7 +383,8 @@ package body Godot.LabelSettings is
       Offset_Argument : aliased constant Godot.Vector2 := Offset;
    begin
       Runtime.Call (Set_Stacked_Shadow_Offset_Bind, "LabelSettings", "set_stacked_shadow_offset", 163021252,
-         Godot.Handle (Self), [Index_Argument'Address, Offset_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Offset_Argument'Address],
+         System.Null_Address);
    end Set_Stacked_Shadow_Offset;
 
    Get_Stacked_Shadow_Offset_Bind : Runtime.Method_Cache;
@@ -391,7 +396,7 @@ package body Godot.LabelSettings is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Stacked_Shadow_Offset_Bind, "LabelSettings", "get_stacked_shadow_offset", 2299179447,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result;
    end Get_Stacked_Shadow_Offset;
 
@@ -405,7 +410,8 @@ package body Godot.LabelSettings is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
       Runtime.Call (Set_Stacked_Shadow_Color_Bind, "LabelSettings", "set_stacked_shadow_color", 2878471219,
-         Godot.Handle (Self), [Index_Argument'Address, Color_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Color_Value_Argument'Address],
+         System.Null_Address);
    end Set_Stacked_Shadow_Color;
 
    Get_Stacked_Shadow_Color_Bind : Runtime.Method_Cache;
@@ -415,7 +421,7 @@ package body Godot.LabelSettings is
       Result : aliased Godot.Color;
    begin
       Runtime.Call (Get_Stacked_Shadow_Color_Bind, "LabelSettings", "get_stacked_shadow_color", 3457211756,
-         Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result;
    end Get_Stacked_Shadow_Color;
 
@@ -429,7 +435,8 @@ package body Godot.LabelSettings is
       Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Size);
    begin
       Runtime.Call (Set_Stacked_Shadow_Outline_Size_Bind, "LabelSettings", "set_stacked_shadow_outline_size",
-         3937882851, Godot.Handle (Self), [Index_Argument'Address, Size_Argument'Address], System.Null_Address);
+         3937882851, Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address, Size_Argument'Address],
+         System.Null_Address);
    end Set_Stacked_Shadow_Outline_Size;
 
    Get_Stacked_Shadow_Outline_Size_Bind : Runtime.Method_Cache;
@@ -441,7 +448,7 @@ package body Godot.LabelSettings is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Stacked_Shadow_Outline_Size_Bind, "LabelSettings", "get_stacked_shadow_outline_size",
-         923996154, Godot.Handle (Self), [Index_Argument'Address], Result'Address);
+         923996154, Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Stacked_Shadow_Outline_Size;
 
@@ -458,6 +465,15 @@ package body Godot.LabelSettings is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -511,8 +527,167 @@ package body Godot.LabelSettings is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -521,7 +696,7 @@ package body Godot.LabelSettings is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("LabelSettings", Godot.LabelSettings.LabelSettings'Tag, Make'Access);
+      Runtime.Register_Class ("LabelSettings", Godot.LabelSettings.LabelSettings'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

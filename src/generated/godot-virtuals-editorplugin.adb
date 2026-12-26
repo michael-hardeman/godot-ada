@@ -26,7 +26,7 @@ package body Godot.Virtuals.EditorPlugin is
       declare
          Stored : Interfaces.Unsigned_8 with Import, Address => Result;
          Value  : constant Boolean := Callback (Self, Godot.InputEvent.InputEvent'Class (Runtime.Wrap (Event_Value,
-           Godot.InputEvent.InputEvent'Tag, Counted => True, Owned => False)));
+           Godot.InputEvent.InputEvent'Tag, Owned => False)));
       begin
          Stored := Boolean'Pos (Value);
       end;
@@ -41,7 +41,7 @@ package body Godot.Virtuals.EditorPlugin is
          return;
       end if;
       Callback (Self, Godot.Control.Control'Class (Runtime.Wrap (Viewport_Control_Value, Godot.Control.Control'Tag,
-        Counted => False, Owned => False)));
+        Owned => False)));
    end Forward_Canvas_Draw_Over_Viewport;
 
    procedure Forward_Canvas_Force_Draw_Over_Viewport (Instance, Arguments, Result : System.Address) is
@@ -53,7 +53,7 @@ package body Godot.Virtuals.EditorPlugin is
          return;
       end if;
       Callback (Self, Godot.Control.Control'Class (Runtime.Wrap (Viewport_Control_Value, Godot.Control.Control'Tag,
-        Counted => False, Owned => False)));
+        Owned => False)));
    end Forward_Canvas_Force_Draw_Over_Viewport;
 
    procedure Forward_3d_Gui_Input (Instance, Arguments, Result : System.Address) is
@@ -69,8 +69,8 @@ package body Godot.Virtuals.EditorPlugin is
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Integer := Callback (Self,
            Godot.Camera3D.Camera3D'Class (Runtime.Wrap (Viewport_Camera_Value, Godot.Camera3D.Camera3D'Tag,
-           Counted => False, Owned => False)), Godot.InputEvent.InputEvent'Class (Runtime.Wrap (Event_Value,
-           Godot.InputEvent.InputEvent'Tag, Counted => True, Owned => False)));
+           Owned => False)), Godot.InputEvent.InputEvent'Class (Runtime.Wrap (Event_Value,
+           Godot.InputEvent.InputEvent'Tag, Owned => False)));
       begin
          Stored := Interfaces.Integer_64 (Value);
       end;
@@ -85,7 +85,7 @@ package body Godot.Virtuals.EditorPlugin is
          return;
       end if;
       Callback (Self, Godot.Control.Control'Class (Runtime.Wrap (Viewport_Control_Value, Godot.Control.Control'Tag,
-        Counted => False, Owned => False)));
+        Owned => False)));
    end Forward_3d_Draw_Over_Viewport;
 
    procedure Forward_3d_Force_Draw_Over_Viewport (Instance, Arguments, Result : System.Address) is
@@ -97,7 +97,7 @@ package body Godot.Virtuals.EditorPlugin is
          return;
       end if;
       Callback (Self, Godot.Control.Control'Class (Runtime.Wrap (Viewport_Control_Value, Godot.Control.Control'Tag,
-        Counted => False, Owned => False)));
+        Owned => False)));
    end Forward_3d_Force_Draw_Over_Viewport;
 
    procedure Get_Plugin_Name (Instance, Arguments, Result : System.Address) is
@@ -163,7 +163,7 @@ package body Godot.Virtuals.EditorPlugin is
          return;
       end if;
       Callback (Self, Godot.Object.Object'Class (Runtime.Wrap (Object_Value_Value, Godot.Object.Object'Tag,
-        Counted => False, Owned => False)));
+        Owned => False)));
    end Edit;
 
    procedure Handles (Instance, Arguments, Result : System.Address) is
@@ -177,7 +177,7 @@ package body Godot.Virtuals.EditorPlugin is
       declare
          Stored : Interfaces.Unsigned_8 with Import, Address => Result;
          Value  : constant Boolean := Callback (Self, Godot.Object.Object'Class (Runtime.Wrap (Object_Value_Value,
-           Godot.Object.Object'Tag, Counted => False, Owned => False)));
+           Godot.Object.Object'Tag, Owned => False)));
       begin
          Stored := Boolean'Pos (Value);
       end;
@@ -262,7 +262,7 @@ package body Godot.Virtuals.EditorPlugin is
          return;
       end if;
       Callback (Self, Godot.ConfigFile.ConfigFile'Class (Runtime.Wrap (Configuration_Value,
-        Godot.ConfigFile.ConfigFile'Tag, Counted => True, Owned => False)));
+        Godot.ConfigFile.ConfigFile'Tag, Owned => False)));
    end Set_Window_Layout;
 
    procedure Get_Window_Layout (Instance, Arguments, Result : System.Address) is
@@ -274,7 +274,7 @@ package body Godot.Virtuals.EditorPlugin is
          return;
       end if;
       Callback (Self, Godot.ConfigFile.ConfigFile'Class (Runtime.Wrap (Configuration_Value,
-        Godot.ConfigFile.ConfigFile'Tag, Counted => True, Owned => False)));
+        Godot.ConfigFile.ConfigFile'Tag, Owned => False)));
    end Get_Window_Layout;
 
    procedure Build (Instance, Arguments, Result : System.Address) is

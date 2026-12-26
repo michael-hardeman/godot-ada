@@ -3,6 +3,7 @@
 
 with Godot.Global_Scope;
 with Godot.Object;
+with Godot.Signals;
 limited with Godot.Texture2D;
 
 package Godot.NativeMenu is
@@ -424,19 +425,259 @@ package Godot.NativeMenu is
 
    procedure Clear (Self : Godot.NativeMenu.NativeMenu; Rid_Value : Godot.RID);
 
+   --  The methods above, called on the Singleton.
+   function Has_Feature (Feature_Value : Godot.NativeMenu.Feature) return Boolean;
+   function Has_System_Menu (Menu_Id : Godot.NativeMenu.SystemMenus) return Boolean;
+   function Get_System_Menu (Menu_Id : Godot.NativeMenu.SystemMenus) return Godot.RID;
+   function Get_System_Menu_Name (Menu_Id : Godot.NativeMenu.SystemMenus) return Godot.GString;
+   function Get_System_Menu_Text (Menu_Id : Godot.NativeMenu.SystemMenus) return Godot.GString;
+   procedure Set_System_Menu_Text (Menu_Id : Godot.NativeMenu.SystemMenus; Name : Godot.GString);
+   function Create_Menu return Godot.RID;
+   function Has_Menu (Rid_Value : Godot.RID) return Boolean;
+   procedure Free_Menu (Rid_Value : Godot.RID);
+   function Get_Size (Rid_Value : Godot.RID) return Godot.Vector2;
+   procedure Popup (Rid_Value : Godot.RID; Position : Godot.Vector2i);
+   procedure Set_Interface_Direction (Rid_Value : Godot.RID; Is_Rtl : Boolean);
+   procedure Set_Popup_Open_Callback (Rid_Value : Godot.RID; Callback : Godot.Callable);
+   function Get_Popup_Open_Callback (Rid_Value : Godot.RID) return Godot.Callable;
+   procedure Set_Popup_Close_Callback (Rid_Value : Godot.RID; Callback : Godot.Callable);
+   function Get_Popup_Close_Callback (Rid_Value : Godot.RID) return Godot.Callable;
+   procedure Set_Minimum_Width (Rid_Value : Godot.RID; Width : Float);
+   function Get_Minimum_Width (Rid_Value : Godot.RID) return Float;
+   function Is_Opened (Rid_Value : Godot.RID) return Boolean;
+   function Add_Submenu_Item
+     (Rid_Value   : Godot.RID;
+      Label       : Godot.GString;
+      Submenu_Rid : Godot.RID;
+      Tag         : Godot.Variant := Godot.NIL;
+      Index       : Integer := -1) return Integer;
+   function Add_Item
+     (Rid_Value    : Godot.RID;
+      Label        : Godot.GString;
+      Callback     : Godot.Callable := Godot.Empty;
+      Key_Callback : Godot.Callable := Godot.Empty;
+      Tag          : Godot.Variant := Godot.NIL;
+      Accelerator  : Godot.Global_Scope.Key := Godot.Global_Scope.KEY_NONE;
+      Index        : Integer := -1) return Integer;
+   function Add_Check_Item
+     (Rid_Value    : Godot.RID;
+      Label        : Godot.GString;
+      Callback     : Godot.Callable := Godot.Empty;
+      Key_Callback : Godot.Callable := Godot.Empty;
+      Tag          : Godot.Variant := Godot.NIL;
+      Accelerator  : Godot.Global_Scope.Key := Godot.Global_Scope.KEY_NONE;
+      Index        : Integer := -1) return Integer;
+   function Add_Icon_Item
+     (Rid_Value    : Godot.RID;
+      Icon         : Godot.Texture2D.Texture2D'Class;
+      Label        : Godot.GString;
+      Callback     : Godot.Callable := Godot.Empty;
+      Key_Callback : Godot.Callable := Godot.Empty;
+      Tag          : Godot.Variant := Godot.NIL;
+      Accelerator  : Godot.Global_Scope.Key := Godot.Global_Scope.KEY_NONE;
+      Index        : Integer := -1) return Integer;
+   function Add_Icon_Check_Item
+     (Rid_Value    : Godot.RID;
+      Icon         : Godot.Texture2D.Texture2D'Class;
+      Label        : Godot.GString;
+      Callback     : Godot.Callable := Godot.Empty;
+      Key_Callback : Godot.Callable := Godot.Empty;
+      Tag          : Godot.Variant := Godot.NIL;
+      Accelerator  : Godot.Global_Scope.Key := Godot.Global_Scope.KEY_NONE;
+      Index        : Integer := -1) return Integer;
+   function Add_Radio_Check_Item
+     (Rid_Value    : Godot.RID;
+      Label        : Godot.GString;
+      Callback     : Godot.Callable := Godot.Empty;
+      Key_Callback : Godot.Callable := Godot.Empty;
+      Tag          : Godot.Variant := Godot.NIL;
+      Accelerator  : Godot.Global_Scope.Key := Godot.Global_Scope.KEY_NONE;
+      Index        : Integer := -1) return Integer;
+   function Add_Icon_Radio_Check_Item
+     (Rid_Value    : Godot.RID;
+      Icon         : Godot.Texture2D.Texture2D'Class;
+      Label        : Godot.GString;
+      Callback     : Godot.Callable := Godot.Empty;
+      Key_Callback : Godot.Callable := Godot.Empty;
+      Tag          : Godot.Variant := Godot.NIL;
+      Accelerator  : Godot.Global_Scope.Key := Godot.Global_Scope.KEY_NONE;
+      Index        : Integer := -1) return Integer;
+   function Add_Multistate_Item
+     (Rid_Value     : Godot.RID;
+      Label         : Godot.GString;
+      Max_States    : Integer;
+      Default_State : Integer;
+      Callback      : Godot.Callable := Godot.Empty;
+      Key_Callback  : Godot.Callable := Godot.Empty;
+      Tag           : Godot.Variant := Godot.NIL;
+      Accelerator   : Godot.Global_Scope.Key := Godot.Global_Scope.KEY_NONE;
+      Index         : Integer := -1) return Integer;
+   function Add_Separator (Rid_Value : Godot.RID; Index : Integer := -1) return Integer;
+   function Find_Item_Index_With_Text (Rid_Value : Godot.RID; Text : Godot.GString) return Integer;
+   function Find_Item_Index_With_Tag (Rid_Value : Godot.RID; Tag : Godot.Variant) return Integer;
+   function Find_Item_Index_With_Submenu (Rid_Value : Godot.RID; Submenu_Rid : Godot.RID) return Integer;
+   function Is_Item_Checked (Rid_Value : Godot.RID; Idx : Integer) return Boolean;
+   function Is_Item_Indeterminate (Rid_Value : Godot.RID; Idx : Integer) return Boolean;
+   function Is_Item_Checkable (Rid_Value : Godot.RID; Idx : Integer) return Boolean;
+   function Is_Item_Radio_Checkable (Rid_Value : Godot.RID; Idx : Integer) return Boolean;
+   function Get_Item_Callback (Rid_Value : Godot.RID; Idx : Integer) return Godot.Callable;
+   function Get_Item_Key_Callback (Rid_Value : Godot.RID; Idx : Integer) return Godot.Callable;
+   function Get_Item_Tag (Rid_Value : Godot.RID; Idx : Integer) return Godot.Variant;
+   function Get_Item_Text (Rid_Value : Godot.RID; Idx : Integer) return Godot.GString;
+   function Get_Item_Submenu (Rid_Value : Godot.RID; Idx : Integer) return Godot.RID;
+   function Get_Item_Accelerator (Rid_Value : Godot.RID; Idx : Integer) return Godot.Global_Scope.Key;
+   function Is_Item_Disabled (Rid_Value : Godot.RID; Idx : Integer) return Boolean;
+   function Is_Item_Hidden (Rid_Value : Godot.RID; Idx : Integer) return Boolean;
+   function Get_Item_Tooltip (Rid_Value : Godot.RID; Idx : Integer) return Godot.GString;
+   function Get_Item_State (Rid_Value : Godot.RID; Idx : Integer) return Integer;
+   function Get_Item_Max_States (Rid_Value : Godot.RID; Idx : Integer) return Integer;
+   function Get_Item_Icon (Rid_Value : Godot.RID; Idx : Integer) return Godot.Texture2D.Texture2D'Class;
+   function Get_Item_Indentation_Level (Rid_Value : Godot.RID; Idx : Integer) return Integer;
+   procedure Set_Item_Checked
+     (Rid_Value : Godot.RID;
+      Idx       : Integer;
+      Checked   : Boolean);
+   procedure Set_Item_Indeterminate
+     (Rid_Value     : Godot.RID;
+      Idx           : Integer;
+      Indeterminate : Boolean);
+   procedure Set_Item_Checkable
+     (Rid_Value : Godot.RID;
+      Idx       : Integer;
+      Checkable : Boolean);
+   procedure Set_Item_Radio_Checkable
+     (Rid_Value : Godot.RID;
+      Idx       : Integer;
+      Checkable : Boolean);
+   procedure Set_Item_Callback
+     (Rid_Value : Godot.RID;
+      Idx       : Integer;
+      Callback  : Godot.Callable);
+   procedure Set_Item_Hover_Callbacks
+     (Rid_Value : Godot.RID;
+      Idx       : Integer;
+      Callback  : Godot.Callable);
+   procedure Set_Item_Key_Callback
+     (Rid_Value    : Godot.RID;
+      Idx          : Integer;
+      Key_Callback : Godot.Callable);
+   procedure Set_Item_Tag
+     (Rid_Value : Godot.RID;
+      Idx       : Integer;
+      Tag       : Godot.Variant);
+   procedure Set_Item_Text
+     (Rid_Value : Godot.RID;
+      Idx       : Integer;
+      Text      : Godot.GString);
+   procedure Set_Item_Submenu
+     (Rid_Value   : Godot.RID;
+      Idx         : Integer;
+      Submenu_Rid : Godot.RID);
+   procedure Set_Item_Accelerator
+     (Rid_Value : Godot.RID;
+      Idx       : Integer;
+      Keycode   : Godot.Global_Scope.Key);
+   procedure Set_Item_Disabled
+     (Rid_Value : Godot.RID;
+      Idx       : Integer;
+      Disabled  : Boolean);
+   procedure Set_Item_Hidden
+     (Rid_Value : Godot.RID;
+      Idx       : Integer;
+      Hidden    : Boolean);
+   procedure Set_Item_Tooltip
+     (Rid_Value : Godot.RID;
+      Idx       : Integer;
+      Tooltip   : Godot.GString);
+   procedure Set_Item_State
+     (Rid_Value : Godot.RID;
+      Idx       : Integer;
+      State     : Integer);
+   procedure Set_Item_Max_States
+     (Rid_Value  : Godot.RID;
+      Idx        : Integer;
+      Max_States : Integer);
+   procedure Set_Item_Icon
+     (Rid_Value : Godot.RID;
+      Idx       : Integer;
+      Icon      : Godot.Texture2D.Texture2D'Class);
+   procedure Set_Item_Indentation_Level
+     (Rid_Value : Godot.RID;
+      Idx       : Integer;
+      Level     : Integer);
+   function Set_Item_Index
+     (Rid_Value  : Godot.RID;
+      Idx        : Integer;
+      Target_Idx : Integer) return Integer;
+   function Get_Item_Count (Rid_Value : Godot.RID) return Integer;
+   function Is_System_Menu (Rid_Value : Godot.RID) return Boolean;
+   procedure Remove_Item (Rid_Value : Godot.RID; Idx : Integer);
+   procedure Clear (Rid_Value : Godot.RID);
+
    --  Make Extended, an Ada type derived from NativeMenu, a new Godot class named Name. Give the procedures that
    --  override Godot's virtual methods (Ready => My_Ready'Access...); leave out the others. Instantiate at
-   --  library level, and call Register when your library initializes at the Scene level.
+   --  library level, and call Register when your library initializes at the Scene level (on the main thread).
    --  Runs_In_Editor: run the class's code in the editor too, as GDScript's @tool does.
    generic
       type Extended is new Godot.NativeMenu.NativeMenu with private;
       Name : Standard.String;
       Runs_In_Editor : Boolean := False;
+      --  Every notification the object receives, as _notification in GDScript: What is one of the
+      --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
+      Notification : access procedure (Self : in out Extended; What : Integer) := null;
    package Extension is
 
       procedure Register;
 
-      --  The Ada object of Item, or null if Item is not an instance of this class.
+      --  Add a signal to the class, as the signal keyword in GDScript. Call after Register.
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS);
+
+      type Method is access procedure (Self : in out Extended; Arguments : Godot.Variant_Array);
+
+      --  A Callable running Call on Self, for Connect and anything else taking a Callable. It is tied to
+      --  Self: when Self's engine object is freed, Godot disconnects it from every signal.
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable;
+
+      --  Add Call as the method Method_Name of the class, for GDScript, Object.Call, signals connected in the
+      --  editor and AnimationPlayer method tracks. Arguments name and type its arguments (TYPE_NIL: any
+      --  Variant); Godot refuses a call with another number of arguments, or with one it cannot convert to
+      --  the declared type. Call after Register.
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS);
+
+      type Function_Method is access procedure
+        (Self : in out Extended; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      --  The same for a method giving a value of type Result (TYPE_NIL: any Variant), which Call sets.
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL);
+
+      type Getter is access function (Self : Extended) return Godot.Variant;
+      type Setter is access procedure (Self : in out Extended; Value : Godot.Variant);
+
+      --  Add the property Property of type Kind, read by Get and written by Set (null: read-only), as
+      --  @export does in GDScript. It is registered with the methods get_<Property> and set_<Property>. The
+      --  inspector shows it and scenes save it, as Usage says; Hint and Hint_String refine how the editor
+      --  edits it (PROPERTY_HINT_RANGE with "0,100,1" for @export_range (0, 100, 1)). Call after Register.
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT);
+
+      --  The Ada object of Item, or null if Item is not an instance of this class. It lives as long as the
+      --  engine object: use it only while a wrapper such as Item keeps that alive, and not once another
+      --  thread may have freed the object.
       function Get (Item : Godot.Wrapper'Class) return access Extended;
 
    end Extension;

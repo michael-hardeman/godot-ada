@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with Godot.Virtuals;
 with Interfaces;
@@ -27,7 +28,7 @@ package body Godot.InputEventMIDI is
 
    function Create return InputEventMIDI'Class is
    begin
-      return InputEventMIDI'Class (Runtime.Construct_Object ("InputEventMIDI", InputEventMIDI'Tag, Counted => True));
+      return InputEventMIDI'Class (Runtime.Construct_Object ("InputEventMIDI", InputEventMIDI'Tag));
    end Create;
 
    Set_Channel_Bind : Runtime.Method_Cache;
@@ -35,8 +36,8 @@ package body Godot.InputEventMIDI is
    procedure Set_Channel (Self : Godot.InputEventMIDI.InputEventMIDI; Channel : Integer) is
       Channel_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Channel);
    begin
-      Runtime.Call (Set_Channel_Bind, "InputEventMIDI", "set_channel", 1286410249, Godot.Handle (Self),
-         [Channel_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Channel_Bind, "InputEventMIDI", "set_channel", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Channel_Argument'Address], System.Null_Address);
    end Set_Channel;
 
    Get_Channel_Bind : Runtime.Method_Cache;
@@ -44,8 +45,8 @@ package body Godot.InputEventMIDI is
    function Get_Channel (Self : Godot.InputEventMIDI.InputEventMIDI) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Channel_Bind, "InputEventMIDI", "get_channel", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Channel_Bind, "InputEventMIDI", "get_channel", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Channel;
 
@@ -54,8 +55,8 @@ package body Godot.InputEventMIDI is
    procedure Set_Message (Self : Godot.InputEventMIDI.InputEventMIDI; Message : Godot.Global_Scope.MIDIMessage) is
       Message_Argument : aliased constant Interfaces.Integer_64 := Godot.Global_Scope.MIDIMessage'Enum_Rep (Message);
    begin
-      Runtime.Call (Set_Message_Bind, "InputEventMIDI", "set_message", 1064271510, Godot.Handle (Self),
-         [Message_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Message_Bind, "InputEventMIDI", "set_message", 1064271510,
+         Runtime.Not_Null (Godot.Handle (Self)), [Message_Argument'Address], System.Null_Address);
    end Set_Message;
 
    Get_Message_Bind : Runtime.Method_Cache;
@@ -63,8 +64,8 @@ package body Godot.InputEventMIDI is
    function Get_Message (Self : Godot.InputEventMIDI.InputEventMIDI) return Godot.Global_Scope.MIDIMessage is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Message_Bind, "InputEventMIDI", "get_message", 1936512097, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Message_Bind, "InputEventMIDI", "get_message", 1936512097,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Global_Scope.MIDIMessage'Enum_Val (Result);
    end Get_Message;
 
@@ -73,7 +74,7 @@ package body Godot.InputEventMIDI is
    procedure Set_Pitch (Self : Godot.InputEventMIDI.InputEventMIDI; Pitch : Integer) is
       Pitch_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Pitch);
    begin
-      Runtime.Call (Set_Pitch_Bind, "InputEventMIDI", "set_pitch", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Set_Pitch_Bind, "InputEventMIDI", "set_pitch", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Pitch_Argument'Address], System.Null_Address);
    end Set_Pitch;
 
@@ -82,7 +83,7 @@ package body Godot.InputEventMIDI is
    function Get_Pitch (Self : Godot.InputEventMIDI.InputEventMIDI) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Pitch_Bind, "InputEventMIDI", "get_pitch", 3905245786, Godot.Handle (Self),
+      Runtime.Call (Get_Pitch_Bind, "InputEventMIDI", "get_pitch", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Pitch;
@@ -92,8 +93,8 @@ package body Godot.InputEventMIDI is
    procedure Set_Velocity (Self : Godot.InputEventMIDI.InputEventMIDI; Velocity : Integer) is
       Velocity_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Velocity);
    begin
-      Runtime.Call (Set_Velocity_Bind, "InputEventMIDI", "set_velocity", 1286410249, Godot.Handle (Self),
-         [Velocity_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Velocity_Bind, "InputEventMIDI", "set_velocity", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Velocity_Argument'Address], System.Null_Address);
    end Set_Velocity;
 
    Get_Velocity_Bind : Runtime.Method_Cache;
@@ -101,8 +102,8 @@ package body Godot.InputEventMIDI is
    function Get_Velocity (Self : Godot.InputEventMIDI.InputEventMIDI) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Velocity_Bind, "InputEventMIDI", "get_velocity", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Velocity_Bind, "InputEventMIDI", "get_velocity", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Velocity;
 
@@ -111,8 +112,8 @@ package body Godot.InputEventMIDI is
    procedure Set_Instrument (Self : Godot.InputEventMIDI.InputEventMIDI; Instrument : Integer) is
       Instrument_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Instrument);
    begin
-      Runtime.Call (Set_Instrument_Bind, "InputEventMIDI", "set_instrument", 1286410249, Godot.Handle (Self),
-         [Instrument_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Instrument_Bind, "InputEventMIDI", "set_instrument", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Instrument_Argument'Address], System.Null_Address);
    end Set_Instrument;
 
    Get_Instrument_Bind : Runtime.Method_Cache;
@@ -120,8 +121,8 @@ package body Godot.InputEventMIDI is
    function Get_Instrument (Self : Godot.InputEventMIDI.InputEventMIDI) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Instrument_Bind, "InputEventMIDI", "get_instrument", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Instrument_Bind, "InputEventMIDI", "get_instrument", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Instrument;
 
@@ -130,8 +131,8 @@ package body Godot.InputEventMIDI is
    procedure Set_Pressure (Self : Godot.InputEventMIDI.InputEventMIDI; Pressure : Integer) is
       Pressure_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Pressure);
    begin
-      Runtime.Call (Set_Pressure_Bind, "InputEventMIDI", "set_pressure", 1286410249, Godot.Handle (Self),
-         [Pressure_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Pressure_Bind, "InputEventMIDI", "set_pressure", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Pressure_Argument'Address], System.Null_Address);
    end Set_Pressure;
 
    Get_Pressure_Bind : Runtime.Method_Cache;
@@ -139,8 +140,8 @@ package body Godot.InputEventMIDI is
    function Get_Pressure (Self : Godot.InputEventMIDI.InputEventMIDI) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Pressure_Bind, "InputEventMIDI", "get_pressure", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Pressure_Bind, "InputEventMIDI", "get_pressure", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Pressure;
 
@@ -150,7 +151,7 @@ package body Godot.InputEventMIDI is
       Controller_Number_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Controller_Number);
    begin
       Runtime.Call (Set_Controller_Number_Bind, "InputEventMIDI", "set_controller_number", 1286410249,
-         Godot.Handle (Self), [Controller_Number_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Controller_Number_Argument'Address], System.Null_Address);
    end Set_Controller_Number;
 
    Get_Controller_Number_Bind : Runtime.Method_Cache;
@@ -159,7 +160,7 @@ package body Godot.InputEventMIDI is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Controller_Number_Bind, "InputEventMIDI", "get_controller_number", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Controller_Number;
 
@@ -169,7 +170,7 @@ package body Godot.InputEventMIDI is
       Controller_Value_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Controller_Value);
    begin
       Runtime.Call (Set_Controller_Value_Bind, "InputEventMIDI", "set_controller_value", 1286410249,
-         Godot.Handle (Self), [Controller_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Controller_Value_Argument'Address], System.Null_Address);
    end Set_Controller_Value;
 
    Get_Controller_Value_Bind : Runtime.Method_Cache;
@@ -178,7 +179,7 @@ package body Godot.InputEventMIDI is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Controller_Value_Bind, "InputEventMIDI", "get_controller_value", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Controller_Value;
 
@@ -195,6 +196,15 @@ package body Godot.InputEventMIDI is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -248,8 +258,167 @@ package body Godot.InputEventMIDI is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -258,7 +427,7 @@ package body Godot.InputEventMIDI is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("InputEventMIDI", Godot.InputEventMIDI.InputEventMIDI'Tag, Make'Access);
+      Runtime.Register_Class ("InputEventMIDI", Godot.InputEventMIDI.InputEventMIDI'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

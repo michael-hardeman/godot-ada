@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with Interfaces;
 with System;
@@ -27,13 +28,12 @@ package body Godot.ClassDB is
 
    function Singleton return ClassDB is
    begin
-      return ClassDB (Runtime.Wrap (Runtime.Singleton (Singleton_Object, "ClassDB"), ClassDB'Tag, Counted => False,
-        Owned => False));
+      return ClassDB (Runtime.Wrap (Runtime.Singleton (Singleton_Object, "ClassDB"), ClassDB'Tag, Owned => False));
    end Singleton;
 
    function Create return ClassDB'Class is
    begin
-      return ClassDB'Class (Runtime.Construct_Object ("ClassDB", ClassDB'Tag, Counted => False));
+      return ClassDB'Class (Runtime.Construct_Object ("ClassDB", ClassDB'Tag));
    end Create;
 
    Get_Class_List_Bind : Runtime.Method_Cache;
@@ -41,8 +41,8 @@ package body Godot.ClassDB is
    function Get_Class_List (Self : Godot.ClassDB.ClassDB) return Godot.PackedStringArray is
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Get_Class_List_Bind, "ClassDB", "get_class_list", 1139954409, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Class_List_Bind, "ClassDB", "get_class_list", 1139954409,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Class_List;
 
@@ -54,7 +54,7 @@ package body Godot.ClassDB is
       Result : aliased Godot.PackedStringArray;
    begin
       Runtime.Call (Get_Inheriters_From_Class_Bind, "ClassDB", "get_inheriters_from_class", 1761182771,
-         Godot.Handle (Self), [Class.Value.Native'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Class.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Inheriters_From_Class;
 
@@ -63,8 +63,8 @@ package body Godot.ClassDB is
    function Get_Parent_Class (Self : Godot.ClassDB.ClassDB; Class : Godot.StringName) return Godot.StringName is
       Result : aliased Godot.StringName;
    begin
-      Runtime.Call (Get_Parent_Class_Bind, "ClassDB", "get_parent_class", 1965194235, Godot.Handle (Self),
-         [Class.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Get_Parent_Class_Bind, "ClassDB", "get_parent_class", 1965194235,
+         Runtime.Not_Null (Godot.Handle (Self)), [Class.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Parent_Class;
 
@@ -73,7 +73,7 @@ package body Godot.ClassDB is
    function Class_Exists (Self : Godot.ClassDB.ClassDB; Class : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Class_Exists_Bind, "ClassDB", "class_exists", 2619796661, Godot.Handle (Self),
+      Runtime.Call (Class_Exists_Bind, "ClassDB", "class_exists", 2619796661, Runtime.Not_Null (Godot.Handle (Self)),
          [Class.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Class_Exists;
@@ -86,8 +86,9 @@ package body Godot.ClassDB is
       Inherits : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Parent_Class_Bind, "ClassDB", "is_parent_class", 471820014, Godot.Handle (Self),
-         [Class.Value.Native'Address, Inherits.Value.Native'Address], Result'Address);
+      Runtime.Call (Is_Parent_Class_Bind, "ClassDB", "is_parent_class", 471820014,
+         Runtime.Not_Null (Godot.Handle (Self)), [Class.Value.Native'Address, Inherits.Value.Native'Address],
+         Result'Address);
       return Result /= 0;
    end Is_Parent_Class;
 
@@ -96,8 +97,8 @@ package body Godot.ClassDB is
    function Can_Instantiate (Self : Godot.ClassDB.ClassDB; Class : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Can_Instantiate_Bind, "ClassDB", "can_instantiate", 2619796661, Godot.Handle (Self),
-         [Class.Value.Native'Address], Result'Address);
+      Runtime.Call (Can_Instantiate_Bind, "ClassDB", "can_instantiate", 2619796661,
+         Runtime.Not_Null (Godot.Handle (Self)), [Class.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Can_Instantiate;
 
@@ -106,7 +107,7 @@ package body Godot.ClassDB is
    function Instantiate (Self : Godot.ClassDB.ClassDB; Class : Godot.StringName) return Godot.Variant is
       Result : aliased Godot.Variant;
    begin
-      Runtime.Call (Instantiate_Bind, "ClassDB", "instantiate", 2760726917, Godot.Handle (Self),
+      Runtime.Call (Instantiate_Bind, "ClassDB", "instantiate", 2760726917, Runtime.Not_Null (Godot.Handle (Self)),
          [Class.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Instantiate;
@@ -116,8 +117,8 @@ package body Godot.ClassDB is
    function Class_Get_Api_Type (Self : Godot.ClassDB.ClassDB; Class : Godot.StringName) return Godot.ClassDB.APIType is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Class_Get_Api_Type_Bind, "ClassDB", "class_get_api_type", 2475317043, Godot.Handle (Self),
-         [Class.Value.Native'Address], Result'Address);
+      Runtime.Call (Class_Get_Api_Type_Bind, "ClassDB", "class_get_api_type", 2475317043,
+         Runtime.Not_Null (Godot.Handle (Self)), [Class.Value.Native'Address], Result'Address);
       return Godot.ClassDB.APIType'Enum_Val (Result);
    end Class_Get_Api_Type;
 
@@ -129,8 +130,9 @@ package body Godot.ClassDB is
       Signal : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Class_Has_Signal_Bind, "ClassDB", "class_has_signal", 471820014, Godot.Handle (Self),
-         [Class.Value.Native'Address, Signal.Value.Native'Address], Result'Address);
+      Runtime.Call (Class_Has_Signal_Bind, "ClassDB", "class_has_signal", 471820014,
+         Runtime.Not_Null (Godot.Handle (Self)), [Class.Value.Native'Address, Signal.Value.Native'Address],
+         Result'Address);
       return Result /= 0;
    end Class_Has_Signal;
 
@@ -142,8 +144,9 @@ package body Godot.ClassDB is
       Signal : Godot.StringName) return Godot.Dictionary is
       Result : aliased Godot.Dictionary;
    begin
-      Runtime.Call (Class_Get_Signal_Bind, "ClassDB", "class_get_signal", 3061114238, Godot.Handle (Self),
-         [Class.Value.Native'Address, Signal.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Class_Get_Signal_Bind, "ClassDB", "class_get_signal", 3061114238,
+         Runtime.Not_Null (Godot.Handle (Self)), [Class.Value.Native'Address, Signal.Value.Native'Address],
+         Result.Value.Native'Address);
       return Result;
    end Class_Get_Signal;
 
@@ -156,8 +159,9 @@ package body Godot.ClassDB is
       No_Inheritance_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (No_Inheritance);
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Class_Get_Signal_List_Bind, "ClassDB", "class_get_signal_list", 3504980660, Godot.Handle (Self),
-         [Class.Value.Native'Address, No_Inheritance_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Class_Get_Signal_List_Bind, "ClassDB", "class_get_signal_list", 3504980660,
+         Runtime.Not_Null (Godot.Handle (Self)), [Class.Value.Native'Address, No_Inheritance_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Class_Get_Signal_List;
 
@@ -171,7 +175,7 @@ package body Godot.ClassDB is
       Result : aliased Godot.GArray;
    begin
       Runtime.Call (Class_Get_Property_List_Bind, "ClassDB", "class_get_property_list", 3504980660,
-         Godot.Handle (Self), [Class.Value.Native'Address, No_Inheritance_Argument'Address],
+         Runtime.Not_Null (Godot.Handle (Self)), [Class.Value.Native'Address, No_Inheritance_Argument'Address],
          Result.Value.Native'Address);
       return Result;
    end Class_Get_Property_List;
@@ -185,7 +189,8 @@ package body Godot.ClassDB is
       Result : aliased Godot.StringName;
    begin
       Runtime.Call (Class_Get_Property_Getter_Bind, "ClassDB", "class_get_property_getter", 3770832642,
-         Godot.Handle (Self), [Class.Value.Native'Address, Property.Value.Native'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Class.Value.Native'Address, Property.Value.Native'Address],
+         Result.Value.Native'Address);
       return Result;
    end Class_Get_Property_Getter;
 
@@ -198,7 +203,8 @@ package body Godot.ClassDB is
       Result : aliased Godot.StringName;
    begin
       Runtime.Call (Class_Get_Property_Setter_Bind, "ClassDB", "class_get_property_setter", 3770832642,
-         Godot.Handle (Self), [Class.Value.Native'Address, Property.Value.Native'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Class.Value.Native'Address, Property.Value.Native'Address],
+         Result.Value.Native'Address);
       return Result;
    end Class_Get_Property_Setter;
 
@@ -211,8 +217,9 @@ package body Godot.ClassDB is
       Object_Value_Argument : aliased constant System.Address := Godot.Handle (Object_Value);
       Result : aliased Godot.Variant;
    begin
-      Runtime.Call (Class_Get_Property_Bind, "ClassDB", "class_get_property", 2498641674, Godot.Handle (Self),
-         [Object_Value_Argument'Address, Property.Value.Native'Address], Result.Value.Native'Address);
+      Runtime.Call (Class_Get_Property_Bind, "ClassDB", "class_get_property", 2498641674,
+         Runtime.Not_Null (Godot.Handle (Self)), [Object_Value_Argument'Address, Property.Value.Native'Address],
+         Result.Value.Native'Address);
       return Result;
    end Class_Get_Property;
 
@@ -226,9 +233,23 @@ package body Godot.ClassDB is
       Object_Value_Argument : aliased constant System.Address := Godot.Handle (Object_Value);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Class_Set_Property_Bind, "ClassDB", "class_set_property", 1690314931, Godot.Handle (Self),
-         [Object_Value_Argument'Address, Property.Value.Native'Address, Value.Value.Native'Address], Result'Address);
+      Runtime.Call (Class_Set_Property_Bind, "ClassDB", "class_set_property", 1690314931,
+         Runtime.Not_Null (Godot.Handle (Self)), [Object_Value_Argument'Address, Property.Value.Native'Address,
+         Value.Value.Native'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Class_Set_Property;
+
+   procedure Class_Set_Property
+     (Self         : Godot.ClassDB.ClassDB;
+      Object_Value : Godot.Object.Object'Class;
+      Property     : Godot.StringName;
+      Value        : Godot.Variant) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Class_Set_Property (Self => Self,
+        Object_Value => Object_Value, Property => Property, Value => Value);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "ClassDB.class_set_property: " & Status_Of_Call'Image;
+      end if;
    end Class_Set_Property;
 
    Class_Get_Property_Default_Value_Bind : Runtime.Method_Cache;
@@ -240,7 +261,8 @@ package body Godot.ClassDB is
       Result : aliased Godot.Variant;
    begin
       Runtime.Call (Class_Get_Property_Default_Value_Bind, "ClassDB", "class_get_property_default_value", 2718203076,
-         Godot.Handle (Self), [Class.Value.Native'Address, Property.Value.Native'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Class.Value.Native'Address, Property.Value.Native'Address],
+         Result.Value.Native'Address);
       return Result;
    end Class_Get_Property_Default_Value;
 
@@ -254,8 +276,9 @@ package body Godot.ClassDB is
       No_Inheritance_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (No_Inheritance);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Class_Has_Method_Bind, "ClassDB", "class_has_method", 3860701026, Godot.Handle (Self),
-         [Class.Value.Native'Address, Method.Value.Native'Address, No_Inheritance_Argument'Address], Result'Address);
+      Runtime.Call (Class_Has_Method_Bind, "ClassDB", "class_has_method", 3860701026,
+         Runtime.Not_Null (Godot.Handle (Self)), [Class.Value.Native'Address, Method.Value.Native'Address,
+         No_Inheritance_Argument'Address], Result'Address);
       return Result /= 0;
    end Class_Has_Method;
 
@@ -270,7 +293,7 @@ package body Godot.ClassDB is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Class_Get_Method_Argument_Count_Bind, "ClassDB", "class_get_method_argument_count", 3885694822,
-         Godot.Handle (Self), [Class.Value.Native'Address, Method.Value.Native'Address,
+         Runtime.Not_Null (Godot.Handle (Self)), [Class.Value.Native'Address, Method.Value.Native'Address,
          No_Inheritance_Argument'Address], Result'Address);
       return Integer (Result);
    end Class_Get_Method_Argument_Count;
@@ -284,8 +307,9 @@ package body Godot.ClassDB is
       No_Inheritance_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (No_Inheritance);
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Class_Get_Method_List_Bind, "ClassDB", "class_get_method_list", 3504980660, Godot.Handle (Self),
-         [Class.Value.Native'Address, No_Inheritance_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Class_Get_Method_List_Bind, "ClassDB", "class_get_method_list", 3504980660,
+         Runtime.Not_Null (Godot.Handle (Self)), [Class.Value.Native'Address, No_Inheritance_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Class_Get_Method_List;
 
@@ -300,8 +324,8 @@ package body Godot.ClassDB is
          Godot.To_Variant (Method)] & Arguments;
       Result : aliased Godot.Variant;
    begin
-      Runtime.Call_Vararg (Class_Call_Static_Bind, "ClassDB", "class_call_static", 3344196419, Godot.Handle (Self),
-         Godot.Addresses (Variants), Result.Value.Native'Address);
+      Runtime.Call_Vararg (Class_Call_Static_Bind, "ClassDB", "class_call_static", 3344196419,
+         Runtime.Not_Null (Godot.Handle (Self)), Godot.Addresses (Variants), Result.Value.Native'Address);
       return Result;
    end Class_Call_Static;
 
@@ -315,7 +339,7 @@ package body Godot.ClassDB is
       Result : aliased Godot.PackedStringArray;
    begin
       Runtime.Call (Class_Get_Integer_Constant_List_Bind, "ClassDB", "class_get_integer_constant_list", 3031669221,
-         Godot.Handle (Self), [Class.Value.Native'Address, No_Inheritance_Argument'Address],
+         Runtime.Not_Null (Godot.Handle (Self)), [Class.Value.Native'Address, No_Inheritance_Argument'Address],
          Result.Value.Native'Address);
       return Result;
    end Class_Get_Integer_Constant_List;
@@ -329,7 +353,8 @@ package body Godot.ClassDB is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Class_Has_Integer_Constant_Bind, "ClassDB", "class_has_integer_constant", 471820014,
-         Godot.Handle (Self), [Class.Value.Native'Address, Name.Value.Native'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Class.Value.Native'Address, Name.Value.Native'Address],
+         Result'Address);
       return Result /= 0;
    end Class_Has_Integer_Constant;
 
@@ -342,7 +367,8 @@ package body Godot.ClassDB is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Class_Get_Integer_Constant_Bind, "ClassDB", "class_get_integer_constant", 2419549490,
-         Godot.Handle (Self), [Class.Value.Native'Address, Name.Value.Native'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Class.Value.Native'Address, Name.Value.Native'Address],
+         Result'Address);
       return Long_Long_Integer (Result);
    end Class_Get_Integer_Constant;
 
@@ -356,8 +382,9 @@ package body Godot.ClassDB is
       No_Inheritance_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (No_Inheritance);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Class_Has_Enum_Bind, "ClassDB", "class_has_enum", 3860701026, Godot.Handle (Self),
-         [Class.Value.Native'Address, Name.Value.Native'Address, No_Inheritance_Argument'Address], Result'Address);
+      Runtime.Call (Class_Has_Enum_Bind, "ClassDB", "class_has_enum", 3860701026,
+         Runtime.Not_Null (Godot.Handle (Self)), [Class.Value.Native'Address, Name.Value.Native'Address,
+         No_Inheritance_Argument'Address], Result'Address);
       return Result /= 0;
    end Class_Has_Enum;
 
@@ -370,8 +397,9 @@ package body Godot.ClassDB is
       No_Inheritance_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (No_Inheritance);
       Result : aliased Godot.PackedStringArray;
    begin
-      Runtime.Call (Class_Get_Enum_List_Bind, "ClassDB", "class_get_enum_list", 3031669221, Godot.Handle (Self),
-         [Class.Value.Native'Address, No_Inheritance_Argument'Address], Result.Value.Native'Address);
+      Runtime.Call (Class_Get_Enum_List_Bind, "ClassDB", "class_get_enum_list", 3031669221,
+         Runtime.Not_Null (Godot.Handle (Self)), [Class.Value.Native'Address, No_Inheritance_Argument'Address],
+         Result.Value.Native'Address);
       return Result;
    end Class_Get_Enum_List;
 
@@ -386,7 +414,7 @@ package body Godot.ClassDB is
       Result : aliased Godot.PackedStringArray;
    begin
       Runtime.Call (Class_Get_Enum_Constants_Bind, "ClassDB", "class_get_enum_constants", 661528303,
-         Godot.Handle (Self), [Class.Value.Native'Address, Enum.Value.Native'Address,
+         Runtime.Not_Null (Godot.Handle (Self)), [Class.Value.Native'Address, Enum.Value.Native'Address,
          No_Inheritance_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Class_Get_Enum_Constants;
@@ -402,7 +430,7 @@ package body Godot.ClassDB is
       Result : aliased Godot.StringName;
    begin
       Runtime.Call (Class_Get_Integer_Constant_Enum_Bind, "ClassDB", "class_get_integer_constant_enum", 2457504236,
-         Godot.Handle (Self), [Class.Value.Native'Address, Name.Value.Native'Address,
+         Runtime.Not_Null (Godot.Handle (Self)), [Class.Value.Native'Address, Name.Value.Native'Address,
          No_Inheritance_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Class_Get_Integer_Constant_Enum;
@@ -417,8 +445,9 @@ package body Godot.ClassDB is
       No_Inheritance_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (No_Inheritance);
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Class_Enum_Bitfield_Bind, "ClassDB", "is_class_enum_bitfield", 3860701026, Godot.Handle (Self),
-         [Class.Value.Native'Address, Enum.Value.Native'Address, No_Inheritance_Argument'Address], Result'Address);
+      Runtime.Call (Is_Class_Enum_Bitfield_Bind, "ClassDB", "is_class_enum_bitfield", 3860701026,
+         Runtime.Not_Null (Godot.Handle (Self)), [Class.Value.Native'Address, Enum.Value.Native'Address,
+         No_Inheritance_Argument'Address], Result'Address);
       return Result /= 0;
    end Is_Class_Enum_Bitfield;
 
@@ -427,8 +456,8 @@ package body Godot.ClassDB is
    function Is_Class_Enabled (Self : Godot.ClassDB.ClassDB; Class : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Class_Enabled_Bind, "ClassDB", "is_class_enabled", 2619796661, Godot.Handle (Self),
-         [Class.Value.Native'Address], Result'Address);
+      Runtime.Call (Is_Class_Enabled_Bind, "ClassDB", "is_class_enabled", 2619796661,
+         Runtime.Not_Null (Godot.Handle (Self)), [Class.Value.Native'Address], Result'Address);
       return Result /= 0;
    end Is_Class_Enabled;
 
@@ -437,9 +466,206 @@ package body Godot.ClassDB is
    function Is_Class_Exposed (Self : Godot.ClassDB.ClassDB; Class : Godot.StringName) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Class_Exposed_Bind, "ClassDB", "is_class_exposed", 2619796661, Godot.Handle (Self),
-         [Class.Value.Native'Address], Result'Address);
+      Runtime.Call (Is_Class_Exposed_Bind, "ClassDB", "is_class_exposed", 2619796661,
+         Runtime.Not_Null (Godot.Handle (Self)), [Class.Value.Native'Address], Result'Address);
       return Result /= 0;
+   end Is_Class_Exposed;
+
+   function Get_Class_List return Godot.PackedStringArray is
+   begin
+      return Get_Class_List (Singleton);
+   end Get_Class_List;
+
+   function Get_Inheriters_From_Class (Class : Godot.StringName) return Godot.PackedStringArray is
+   begin
+      return Get_Inheriters_From_Class (Singleton, Class => Class);
+   end Get_Inheriters_From_Class;
+
+   function Get_Parent_Class (Class : Godot.StringName) return Godot.StringName is
+   begin
+      return Get_Parent_Class (Singleton, Class => Class);
+   end Get_Parent_Class;
+
+   function Class_Exists (Class : Godot.StringName) return Boolean is
+   begin
+      return Class_Exists (Singleton, Class => Class);
+   end Class_Exists;
+
+   function Is_Parent_Class (Class : Godot.StringName; Inherits : Godot.StringName) return Boolean is
+   begin
+      return Is_Parent_Class (Singleton, Class => Class, Inherits => Inherits);
+   end Is_Parent_Class;
+
+   function Can_Instantiate (Class : Godot.StringName) return Boolean is
+   begin
+      return Can_Instantiate (Singleton, Class => Class);
+   end Can_Instantiate;
+
+   function Instantiate (Class : Godot.StringName) return Godot.Variant is
+   begin
+      return Instantiate (Singleton, Class => Class);
+   end Instantiate;
+
+   function Class_Get_Api_Type (Class : Godot.StringName) return Godot.ClassDB.APIType is
+   begin
+      return Class_Get_Api_Type (Singleton, Class => Class);
+   end Class_Get_Api_Type;
+
+   function Class_Has_Signal (Class : Godot.StringName; Signal : Godot.StringName) return Boolean is
+   begin
+      return Class_Has_Signal (Singleton, Class => Class, Signal => Signal);
+   end Class_Has_Signal;
+
+   function Class_Get_Signal (Class : Godot.StringName; Signal : Godot.StringName) return Godot.Dictionary is
+   begin
+      return Class_Get_Signal (Singleton, Class => Class, Signal => Signal);
+   end Class_Get_Signal;
+
+   function Class_Get_Signal_List (Class : Godot.StringName; No_Inheritance : Boolean := False) return Godot.GArray is
+   begin
+      return Class_Get_Signal_List (Singleton, Class => Class, No_Inheritance => No_Inheritance);
+   end Class_Get_Signal_List;
+
+   function Class_Get_Property_List (Class : Godot.StringName; No_Inheritance : Boolean := False) return Godot.GArray is
+   begin
+      return Class_Get_Property_List (Singleton, Class => Class, No_Inheritance => No_Inheritance);
+   end Class_Get_Property_List;
+
+   function Class_Get_Property_Getter (Class : Godot.StringName; Property : Godot.StringName) return Godot.StringName is
+   begin
+      return Class_Get_Property_Getter (Singleton, Class => Class, Property => Property);
+   end Class_Get_Property_Getter;
+
+   function Class_Get_Property_Setter (Class : Godot.StringName; Property : Godot.StringName) return Godot.StringName is
+   begin
+      return Class_Get_Property_Setter (Singleton, Class => Class, Property => Property);
+   end Class_Get_Property_Setter;
+
+   function Class_Get_Property
+     (Object_Value : Godot.Object.Object'Class;
+      Property     : Godot.StringName) return Godot.Variant is
+   begin
+      return Class_Get_Property (Singleton, Object_Value => Object_Value, Property => Property);
+   end Class_Get_Property;
+
+   function Class_Set_Property
+     (Object_Value : Godot.Object.Object'Class;
+      Property     : Godot.StringName;
+      Value        : Godot.Variant) return Godot.Global_Scope.Error is
+   begin
+      return Class_Set_Property (Singleton, Object_Value => Object_Value, Property => Property, Value => Value);
+   end Class_Set_Property;
+
+   procedure Class_Set_Property
+     (Object_Value : Godot.Object.Object'Class;
+      Property     : Godot.StringName;
+      Value        : Godot.Variant) is
+   begin
+      Class_Set_Property (Singleton, Object_Value => Object_Value, Property => Property, Value => Value);
+   end Class_Set_Property;
+
+   function Class_Get_Property_Default_Value
+     (Class    : Godot.StringName;
+      Property : Godot.StringName) return Godot.Variant is
+   begin
+      return Class_Get_Property_Default_Value (Singleton, Class => Class, Property => Property);
+   end Class_Get_Property_Default_Value;
+
+   function Class_Has_Method
+     (Class          : Godot.StringName;
+      Method         : Godot.StringName;
+      No_Inheritance : Boolean := False) return Boolean is
+   begin
+      return Class_Has_Method (Singleton, Class => Class, Method => Method, No_Inheritance => No_Inheritance);
+   end Class_Has_Method;
+
+   function Class_Get_Method_Argument_Count
+     (Class          : Godot.StringName;
+      Method         : Godot.StringName;
+      No_Inheritance : Boolean := False) return Integer is
+   begin
+      return Class_Get_Method_Argument_Count (Singleton, Class => Class, Method => Method,
+        No_Inheritance => No_Inheritance);
+   end Class_Get_Method_Argument_Count;
+
+   function Class_Get_Method_List (Class : Godot.StringName; No_Inheritance : Boolean := False) return Godot.GArray is
+   begin
+      return Class_Get_Method_List (Singleton, Class => Class, No_Inheritance => No_Inheritance);
+   end Class_Get_Method_List;
+
+   function Class_Call_Static
+     (Class     : Godot.StringName;
+      Method    : Godot.StringName;
+      Arguments : Godot.Variant_Array := Godot.NO_VARIANTS) return Godot.Variant is
+   begin
+      return Class_Call_Static (Singleton, Class => Class, Method => Method, Arguments => Arguments);
+   end Class_Call_Static;
+
+   function Class_Get_Integer_Constant_List
+     (Class          : Godot.StringName;
+      No_Inheritance : Boolean := False) return Godot.PackedStringArray is
+   begin
+      return Class_Get_Integer_Constant_List (Singleton, Class => Class, No_Inheritance => No_Inheritance);
+   end Class_Get_Integer_Constant_List;
+
+   function Class_Has_Integer_Constant (Class : Godot.StringName; Name : Godot.StringName) return Boolean is
+   begin
+      return Class_Has_Integer_Constant (Singleton, Class => Class, Name => Name);
+   end Class_Has_Integer_Constant;
+
+   function Class_Get_Integer_Constant (Class : Godot.StringName; Name : Godot.StringName) return Long_Long_Integer is
+   begin
+      return Class_Get_Integer_Constant (Singleton, Class => Class, Name => Name);
+   end Class_Get_Integer_Constant;
+
+   function Class_Has_Enum
+     (Class          : Godot.StringName;
+      Name           : Godot.StringName;
+      No_Inheritance : Boolean := False) return Boolean is
+   begin
+      return Class_Has_Enum (Singleton, Class => Class, Name => Name, No_Inheritance => No_Inheritance);
+   end Class_Has_Enum;
+
+   function Class_Get_Enum_List
+     (Class          : Godot.StringName;
+      No_Inheritance : Boolean := False) return Godot.PackedStringArray is
+   begin
+      return Class_Get_Enum_List (Singleton, Class => Class, No_Inheritance => No_Inheritance);
+   end Class_Get_Enum_List;
+
+   function Class_Get_Enum_Constants
+     (Class          : Godot.StringName;
+      Enum           : Godot.StringName;
+      No_Inheritance : Boolean := False) return Godot.PackedStringArray is
+   begin
+      return Class_Get_Enum_Constants (Singleton, Class => Class, Enum => Enum, No_Inheritance => No_Inheritance);
+   end Class_Get_Enum_Constants;
+
+   function Class_Get_Integer_Constant_Enum
+     (Class          : Godot.StringName;
+      Name           : Godot.StringName;
+      No_Inheritance : Boolean := False) return Godot.StringName is
+   begin
+      return Class_Get_Integer_Constant_Enum (Singleton, Class => Class, Name => Name,
+        No_Inheritance => No_Inheritance);
+   end Class_Get_Integer_Constant_Enum;
+
+   function Is_Class_Enum_Bitfield
+     (Class          : Godot.StringName;
+      Enum           : Godot.StringName;
+      No_Inheritance : Boolean := False) return Boolean is
+   begin
+      return Is_Class_Enum_Bitfield (Singleton, Class => Class, Enum => Enum, No_Inheritance => No_Inheritance);
+   end Is_Class_Enum_Bitfield;
+
+   function Is_Class_Enabled (Class : Godot.StringName) return Boolean is
+   begin
+      return Is_Class_Enabled (Singleton, Class => Class);
+   end Is_Class_Enabled;
+
+   function Is_Class_Exposed (Class : Godot.StringName) return Boolean is
+   begin
+      return Is_Class_Exposed (Singleton, Class => Class);
    end Is_Class_Exposed;
 
    package body Extension is
@@ -456,6 +682,15 @@ package body Godot.ClassDB is
          return Conversions.To_Address (Instance);
       end New_Instance;
 
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
+
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
       begin
@@ -468,8 +703,167 @@ package body Godot.ClassDB is
       begin
          Class := Registry.New_Class (Name, "ClassDB", New_Instance'Unrestricted_Access,
            Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -478,7 +872,7 @@ package body Godot.ClassDB is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("ClassDB", Godot.ClassDB.ClassDB'Tag, Make'Access);
+      Runtime.Register_Class ("ClassDB", Godot.ClassDB.ClassDB'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

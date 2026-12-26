@@ -3,6 +3,7 @@
 
 with Godot.Global_Scope;
 with Godot.Object;
+with Godot.Signals;
 
 package Godot.AccessibilityServer is
 
@@ -611,19 +612,193 @@ package Godot.AccessibilityServer is
       Id          : Godot.RID;
       Color_Value : Godot.Color);
 
+   --  The methods above, called on the Singleton.
+   function Is_Supported return Boolean;
+   function Create_Element (Window_Id : Integer; Role : Godot.AccessibilityServer.AccessibilityRole) return Godot.RID;
+   function Create_Sub_Element
+     (Parent_Rid : Godot.RID;
+      Role       : Godot.AccessibilityServer.AccessibilityRole;
+      Insert_Pos : Integer := -1) return Godot.RID;
+   function Create_Sub_Text_Edit_Elements
+     (Parent_Rid   : Godot.RID;
+      Shaped_Text  : Godot.RID;
+      Min_Height   : Float;
+      Insert_Pos   : Integer := -1;
+      Is_Last_Line : Boolean := False) return Godot.RID;
+   function Has_Element (Id : Godot.RID) return Boolean;
+   procedure Free_Element (Id : Godot.RID);
+   procedure Element_Set_Meta (Id : Godot.RID; Meta : Godot.Variant);
+   function Element_Get_Meta (Id : Godot.RID) return Godot.Variant;
+   procedure Set_Window_Rect
+     (Window_Id : Integer;
+      Rect_Out  : Godot.Rect2;
+      Rect_In   : Godot.Rect2);
+   procedure Set_Window_Focused (Window_Id : Integer; Focused : Boolean);
+   procedure Update_Set_Focus (Id : Godot.RID);
+   function Get_Window_Root (Window_Id : Integer) return Godot.RID;
+   procedure Update_Set_Role (Id : Godot.RID; Role : Godot.AccessibilityServer.AccessibilityRole);
+   procedure Update_Set_Name (Id : Godot.RID; Name : Godot.GString);
+   procedure Update_Set_Braille_Label (Id : Godot.RID; Name : Godot.GString);
+   procedure Update_Set_Braille_Role_Description (Id : Godot.RID; Description : Godot.GString);
+   procedure Update_Set_Extra_Info (Id : Godot.RID; Name : Godot.GString);
+   procedure Update_Set_Description (Id : Godot.RID; Description : Godot.GString);
+   procedure Update_Set_Value (Id : Godot.RID; Value : Godot.GString);
+   procedure Update_Set_Tooltip (Id : Godot.RID; Tooltip : Godot.GString);
+   procedure Update_Set_Bounds (Id : Godot.RID; Rect : Godot.Rect2);
+   procedure Update_Set_Transform (Id : Godot.RID; Transform : Godot.Transform2D);
+   procedure Update_Add_Child (Id : Godot.RID; Child_Id : Godot.RID);
+   procedure Update_Add_Related_Controls (Id : Godot.RID; Related_Id : Godot.RID);
+   procedure Update_Add_Related_Details (Id : Godot.RID; Related_Id : Godot.RID);
+   procedure Update_Add_Related_Described_By (Id : Godot.RID; Related_Id : Godot.RID);
+   procedure Update_Add_Related_Flow_To (Id : Godot.RID; Related_Id : Godot.RID);
+   procedure Update_Add_Related_Labeled_By (Id : Godot.RID; Related_Id : Godot.RID);
+   procedure Update_Add_Related_Radio_Group (Id : Godot.RID; Related_Id : Godot.RID);
+   procedure Update_Set_Active_Descendant (Id : Godot.RID; Other_Id : Godot.RID);
+   procedure Update_Set_Next_On_Line (Id : Godot.RID; Other_Id : Godot.RID);
+   procedure Update_Set_Previous_On_Line (Id : Godot.RID; Other_Id : Godot.RID);
+   procedure Update_Set_Member_Of (Id : Godot.RID; Group_Id : Godot.RID);
+   procedure Update_Set_In_Page_Link_Target (Id : Godot.RID; Other_Id : Godot.RID);
+   procedure Update_Set_Error_Message (Id : Godot.RID; Other_Id : Godot.RID);
+   procedure Update_Set_Live (Id : Godot.RID; Live : Godot.AccessibilityServer.AccessibilityLiveMode);
+   procedure Update_Add_Action
+     (Id             : Godot.RID;
+      Action         : Godot.AccessibilityServer.AccessibilityAction;
+      Callable_Value : Godot.Callable);
+   procedure Update_Add_Custom_Action
+     (Id                 : Godot.RID;
+      Action_Id          : Integer;
+      Action_Description : Godot.GString);
+   procedure Update_Set_Table_Row_Count (Id : Godot.RID; Count : Integer);
+   procedure Update_Set_Table_Column_Count (Id : Godot.RID; Count : Integer);
+   procedure Update_Set_Table_Row_Index (Id : Godot.RID; Index : Integer);
+   procedure Update_Set_Table_Column_Index (Id : Godot.RID; Index : Integer);
+   procedure Update_Set_Table_Cell_Position
+     (Id           : Godot.RID;
+      Row_Index    : Integer;
+      Column_Index : Integer);
+   procedure Update_Set_Table_Cell_Span
+     (Id          : Godot.RID;
+      Row_Span    : Integer;
+      Column_Span : Integer);
+   procedure Update_Set_List_Item_Count (Id : Godot.RID; Size : Integer);
+   procedure Update_Set_List_Item_Index (Id : Godot.RID; Index : Integer);
+   procedure Update_Set_List_Item_Level (Id : Godot.RID; Level : Integer);
+   procedure Update_Set_List_Item_Selected (Id : Godot.RID; Selected : Boolean);
+   procedure Update_Set_List_Item_Expanded (Id : Godot.RID; Expanded : Boolean);
+   procedure Update_Set_Popup_Type (Id : Godot.RID; Popup : Godot.AccessibilityServer.AccessibilityPopupType);
+   procedure Update_Set_Checked (Id : Godot.RID; Checekd : Boolean);
+   procedure Update_Set_Num_Value (Id : Godot.RID; Position : Long_Float);
+   procedure Update_Set_Num_Range
+     (Id  : Godot.RID;
+      Min : Long_Float;
+      Max : Long_Float);
+   procedure Update_Set_Num_Step (Id : Godot.RID; Step : Long_Float);
+   procedure Update_Set_Num_Jump (Id : Godot.RID; Jump : Long_Float);
+   procedure Update_Set_Scroll_X (Id : Godot.RID; Position : Long_Float);
+   procedure Update_Set_Scroll_X_Range
+     (Id  : Godot.RID;
+      Min : Long_Float;
+      Max : Long_Float);
+   procedure Update_Set_Scroll_Y (Id : Godot.RID; Position : Long_Float);
+   procedure Update_Set_Scroll_Y_Range
+     (Id  : Godot.RID;
+      Min : Long_Float;
+      Max : Long_Float);
+   procedure Update_Set_Text_Decorations
+     (Id            : Godot.RID;
+      Underline     : Boolean;
+      Strikethrough : Boolean;
+      Overline      : Boolean;
+      Color_Value   : Godot.Color := Godot.Color'(0.0, 0.0, 0.0, 1.0));
+   procedure Update_Set_Text_Align (Id : Godot.RID; Align : Godot.Global_Scope.HorizontalAlignment);
+   procedure Update_Set_Text_Selection
+     (Id            : Godot.RID;
+      Text_Start_Id : Godot.RID;
+      Start_Char    : Integer;
+      Text_End_Id   : Godot.RID;
+      End_Char      : Integer);
+   procedure Update_Set_Flag
+     (Id    : Godot.RID;
+      Flag  : Godot.AccessibilityServer.AccessibilityFlags;
+      Value : Boolean);
+   procedure Update_Set_Classname (Id : Godot.RID; Classname : Godot.GString);
+   procedure Update_Set_Placeholder (Id : Godot.RID; Placeholder : Godot.GString);
+   procedure Update_Set_Language (Id : Godot.RID; Language : Godot.GString);
+   procedure Update_Set_Text_Orientation (Id : Godot.RID; Vertical : Boolean);
+   procedure Update_Set_List_Orientation (Id : Godot.RID; Vertical : Boolean);
+   procedure Update_Set_Shortcut (Id : Godot.RID; Shortcut : Godot.GString);
+   procedure Update_Set_Url (Id : Godot.RID; Url : Godot.GString);
+   procedure Update_Set_Role_Description (Id : Godot.RID; Description : Godot.GString);
+   procedure Update_Set_State_Description (Id : Godot.RID; Description : Godot.GString);
+   procedure Update_Set_Color_Value (Id : Godot.RID; Color_Value : Godot.Color);
+   procedure Update_Set_Background_Color (Id : Godot.RID; Color_Value : Godot.Color);
+   procedure Update_Set_Foreground_Color (Id : Godot.RID; Color_Value : Godot.Color);
+
    --  Make Extended, an Ada type derived from AccessibilityServer, a new Godot class named Name. Give the
    --  procedures that override Godot's virtual methods (Ready => My_Ready'Access...); leave out the others.
-   --  Instantiate at library level, and call Register when your library initializes at the Scene level.
+   --  Instantiate at library level, and call Register when your library initializes at the Scene level (on the
+   --  main thread).
    --  Runs_In_Editor: run the class's code in the editor too, as GDScript's @tool does.
    generic
       type Extended is new Godot.AccessibilityServer.AccessibilityServer with private;
       Name : Standard.String;
       Runs_In_Editor : Boolean := False;
+      --  Every notification the object receives, as _notification in GDScript: What is one of the
+      --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
+      Notification : access procedure (Self : in out Extended; What : Integer) := null;
    package Extension is
 
       procedure Register;
 
-      --  The Ada object of Item, or null if Item is not an instance of this class.
+      --  Add a signal to the class, as the signal keyword in GDScript. Call after Register.
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS);
+
+      type Method is access procedure (Self : in out Extended; Arguments : Godot.Variant_Array);
+
+      --  A Callable running Call on Self, for Connect and anything else taking a Callable. It is tied to
+      --  Self: when Self's engine object is freed, Godot disconnects it from every signal.
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable;
+
+      --  Add Call as the method Method_Name of the class, for GDScript, Object.Call, signals connected in the
+      --  editor and AnimationPlayer method tracks. Arguments name and type its arguments (TYPE_NIL: any
+      --  Variant); Godot refuses a call with another number of arguments, or with one it cannot convert to
+      --  the declared type. Call after Register.
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS);
+
+      type Function_Method is access procedure
+        (Self : in out Extended; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      --  The same for a method giving a value of type Result (TYPE_NIL: any Variant), which Call sets.
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL);
+
+      type Getter is access function (Self : Extended) return Godot.Variant;
+      type Setter is access procedure (Self : in out Extended; Value : Godot.Variant);
+
+      --  Add the property Property of type Kind, read by Get and written by Set (null: read-only), as
+      --  @export does in GDScript. It is registered with the methods get_<Property> and set_<Property>. The
+      --  inspector shows it and scenes save it, as Usage says; Hint and Hint_String refine how the editor
+      --  edits it (PROPERTY_HINT_RANGE with "0,100,1" for @export_range (0, 100, 1)). Call after Register.
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT);
+
+      --  The Ada object of Item, or null if Item is not an instance of this class. It lives as long as the
+      --  engine object: use it only while a wrapper such as Item keeps that alive, and not once another
+      --  thread may have freed the object.
       function Get (Item : Godot.Wrapper'Class) return access Extended;
 
    end Extension;

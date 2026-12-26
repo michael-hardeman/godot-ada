@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with Godot.SkeletonModificationStack2D;
 with Godot.Virtuals;
@@ -30,7 +31,7 @@ package body Godot.SkeletonModification2DFABRIK is
    function Create return SkeletonModification2DFABRIK'Class is
    begin
       return SkeletonModification2DFABRIK'Class (Runtime.Construct_Object ("SkeletonModification2DFABRIK",
-        SkeletonModification2DFABRIK'Tag, Counted => True));
+        SkeletonModification2DFABRIK'Tag));
    end Create;
 
    Set_Target_Node_Bind : Runtime.Method_Cache;
@@ -40,7 +41,7 @@ package body Godot.SkeletonModification2DFABRIK is
       Target_Nodepath : Godot.NodePath) is
    begin
       Runtime.Call (Set_Target_Node_Bind, "SkeletonModification2DFABRIK", "set_target_node", 1348162250,
-         Godot.Handle (Self), [Target_Nodepath.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Target_Nodepath.Value.Native'Address], System.Null_Address);
    end Set_Target_Node;
 
    Get_Target_Node_Bind : Runtime.Method_Cache;
@@ -50,7 +51,7 @@ package body Godot.SkeletonModification2DFABRIK is
       Result : aliased Godot.NodePath;
    begin
       Runtime.Call (Get_Target_Node_Bind, "SkeletonModification2DFABRIK", "get_target_node", 4075236667,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Target_Node;
 
@@ -62,7 +63,7 @@ package body Godot.SkeletonModification2DFABRIK is
       Length_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Length);
    begin
       Runtime.Call (Set_Fabrik_Data_Chain_Length_Bind, "SkeletonModification2DFABRIK", "set_fabrik_data_chain_length",
-         1286410249, Godot.Handle (Self), [Length_Argument'Address], System.Null_Address);
+         1286410249, Runtime.Not_Null (Godot.Handle (Self)), [Length_Argument'Address], System.Null_Address);
    end Set_Fabrik_Data_Chain_Length;
 
    Get_Fabrik_Data_Chain_Length_Bind : Runtime.Method_Cache;
@@ -72,7 +73,7 @@ package body Godot.SkeletonModification2DFABRIK is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Fabrik_Data_Chain_Length_Bind, "SkeletonModification2DFABRIK", "get_fabrik_data_chain_length",
-         2455072627, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         2455072627, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Fabrik_Data_Chain_Length;
 
@@ -85,8 +86,8 @@ package body Godot.SkeletonModification2DFABRIK is
       Joint_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Joint_Idx);
    begin
       Runtime.Call (Set_Fabrik_Joint_Bone_2d_Node_Bind, "SkeletonModification2DFABRIK",
-         "set_fabrik_joint_bone2d_node", 2761262315, Godot.Handle (Self), [Joint_Idx_Argument'Address,
-         Bone_2d_Nodepath.Value.Native'Address], System.Null_Address);
+         "set_fabrik_joint_bone2d_node", 2761262315, Runtime.Not_Null (Godot.Handle (Self)),
+         [Joint_Idx_Argument'Address, Bone_2d_Nodepath.Value.Native'Address], System.Null_Address);
    end Set_Fabrik_Joint_Bone_2d_Node;
 
    Get_Fabrik_Joint_Bone_2d_Node_Bind : Runtime.Method_Cache;
@@ -98,8 +99,8 @@ package body Godot.SkeletonModification2DFABRIK is
       Result : aliased Godot.NodePath;
    begin
       Runtime.Call (Get_Fabrik_Joint_Bone_2d_Node_Bind, "SkeletonModification2DFABRIK",
-         "get_fabrik_joint_bone2d_node", 408788394, Godot.Handle (Self), [Joint_Idx_Argument'Address],
-         Result.Value.Native'Address);
+         "get_fabrik_joint_bone2d_node", 408788394, Runtime.Not_Null (Godot.Handle (Self)),
+         [Joint_Idx_Argument'Address], Result.Value.Native'Address);
       return Result;
    end Get_Fabrik_Joint_Bone_2d_Node;
 
@@ -113,7 +114,8 @@ package body Godot.SkeletonModification2DFABRIK is
       Bone_Idx_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Bone_Idx);
    begin
       Runtime.Call (Set_Fabrik_Joint_Bone_Index_Bind, "SkeletonModification2DFABRIK", "set_fabrik_joint_bone_index",
-         3937882851, Godot.Handle (Self), [Joint_Idx_Argument'Address, Bone_Idx_Argument'Address], System.Null_Address);
+         3937882851, Runtime.Not_Null (Godot.Handle (Self)), [Joint_Idx_Argument'Address, Bone_Idx_Argument'Address],
+         System.Null_Address);
    end Set_Fabrik_Joint_Bone_Index;
 
    Get_Fabrik_Joint_Bone_Index_Bind : Runtime.Method_Cache;
@@ -125,7 +127,7 @@ package body Godot.SkeletonModification2DFABRIK is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Fabrik_Joint_Bone_Index_Bind, "SkeletonModification2DFABRIK", "get_fabrik_joint_bone_index",
-         923996154, Godot.Handle (Self), [Joint_Idx_Argument'Address], Result'Address);
+         923996154, Runtime.Not_Null (Godot.Handle (Self)), [Joint_Idx_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Fabrik_Joint_Bone_Index;
 
@@ -139,8 +141,8 @@ package body Godot.SkeletonModification2DFABRIK is
       Magnet_Position_Argument : aliased constant Godot.Vector2 := Magnet_Position;
    begin
       Runtime.Call (Set_Fabrik_Joint_Magnet_Position_Bind, "SkeletonModification2DFABRIK",
-         "set_fabrik_joint_magnet_position", 163021252, Godot.Handle (Self), [Joint_Idx_Argument'Address,
-         Magnet_Position_Argument'Address], System.Null_Address);
+         "set_fabrik_joint_magnet_position", 163021252, Runtime.Not_Null (Godot.Handle (Self)),
+         [Joint_Idx_Argument'Address, Magnet_Position_Argument'Address], System.Null_Address);
    end Set_Fabrik_Joint_Magnet_Position;
 
    Get_Fabrik_Joint_Magnet_Position_Bind : Runtime.Method_Cache;
@@ -152,8 +154,8 @@ package body Godot.SkeletonModification2DFABRIK is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Fabrik_Joint_Magnet_Position_Bind, "SkeletonModification2DFABRIK",
-         "get_fabrik_joint_magnet_position", 2299179447, Godot.Handle (Self), [Joint_Idx_Argument'Address],
-         Result'Address);
+         "get_fabrik_joint_magnet_position", 2299179447, Runtime.Not_Null (Godot.Handle (Self)),
+         [Joint_Idx_Argument'Address], Result'Address);
       return Result;
    end Get_Fabrik_Joint_Magnet_Position;
 
@@ -167,8 +169,8 @@ package body Godot.SkeletonModification2DFABRIK is
       Use_Target_Rotation_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Use_Target_Rotation);
    begin
       Runtime.Call (Set_Fabrik_Joint_Use_Target_Rotation_Bind, "SkeletonModification2DFABRIK",
-         "set_fabrik_joint_use_target_rotation", 300928843, Godot.Handle (Self), [Joint_Idx_Argument'Address,
-         Use_Target_Rotation_Argument'Address], System.Null_Address);
+         "set_fabrik_joint_use_target_rotation", 300928843, Runtime.Not_Null (Godot.Handle (Self)),
+         [Joint_Idx_Argument'Address, Use_Target_Rotation_Argument'Address], System.Null_Address);
    end Set_Fabrik_Joint_Use_Target_Rotation;
 
    Get_Fabrik_Joint_Use_Target_Rotation_Bind : Runtime.Method_Cache;
@@ -180,8 +182,8 @@ package body Godot.SkeletonModification2DFABRIK is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Fabrik_Joint_Use_Target_Rotation_Bind, "SkeletonModification2DFABRIK",
-         "get_fabrik_joint_use_target_rotation", 1116898809, Godot.Handle (Self), [Joint_Idx_Argument'Address],
-         Result'Address);
+         "get_fabrik_joint_use_target_rotation", 1116898809, Runtime.Not_Null (Godot.Handle (Self)),
+         [Joint_Idx_Argument'Address], Result'Address);
       return Result /= 0;
    end Get_Fabrik_Joint_Use_Target_Rotation;
 
@@ -198,6 +200,15 @@ package body Godot.SkeletonModification2DFABRIK is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -281,8 +292,167 @@ package body Godot.SkeletonModification2DFABRIK is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -292,7 +462,7 @@ package body Godot.SkeletonModification2DFABRIK is
    procedure Register is
    begin
       Runtime.Register_Class ("SkeletonModification2DFABRIK",
-        Godot.SkeletonModification2DFABRIK.SkeletonModification2DFABRIK'Tag, Make'Access);
+        Godot.SkeletonModification2DFABRIK.SkeletonModification2DFABRIK'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

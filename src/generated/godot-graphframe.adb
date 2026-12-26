@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.HBoxContainer;
 with Godot.InputEvent;
 with Godot.Runtime;
@@ -32,14 +33,14 @@ package body Godot.GraphFrame is
 
    function Create return GraphFrame'Class is
    begin
-      return GraphFrame'Class (Runtime.Construct_Object ("GraphFrame", GraphFrame'Tag, Counted => False));
+      return GraphFrame'Class (Runtime.Construct_Object ("GraphFrame", GraphFrame'Tag));
    end Create;
 
    Set_Title_Bind : Runtime.Method_Cache;
 
    procedure Set_Title (Self : Godot.GraphFrame.GraphFrame; Title : Godot.GString) is
    begin
-      Runtime.Call (Set_Title_Bind, "GraphFrame", "set_title", 83702148, Godot.Handle (Self),
+      Runtime.Call (Set_Title_Bind, "GraphFrame", "set_title", 83702148, Runtime.Not_Null (Godot.Handle (Self)),
          [Title.Value.Native'Address], System.Null_Address);
    end Set_Title;
 
@@ -48,8 +49,8 @@ package body Godot.GraphFrame is
    function Get_Title (Self : Godot.GraphFrame.GraphFrame) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Title_Bind, "GraphFrame", "get_title", 201670096, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Title_Bind, "GraphFrame", "get_title", 201670096, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Title;
 
@@ -58,10 +59,10 @@ package body Godot.GraphFrame is
    function Get_Titlebar_Hbox (Self : Godot.GraphFrame.GraphFrame) return Godot.HBoxContainer.HBoxContainer'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Titlebar_Hbox_Bind, "GraphFrame", "get_titlebar_hbox", 3590609951, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Titlebar_Hbox_Bind, "GraphFrame", "get_titlebar_hbox", 3590609951,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.HBoxContainer.HBoxContainer'Class (Runtime.Wrap (Result, Godot.HBoxContainer.HBoxContainer'Tag,
-         Counted => False, Owned => True));
+         Owned => False));
    end Get_Titlebar_Hbox;
 
    Set_Autoshrink_Enabled_Bind : Runtime.Method_Cache;
@@ -70,7 +71,7 @@ package body Godot.GraphFrame is
       Shrink_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Shrink);
    begin
       Runtime.Call (Set_Autoshrink_Enabled_Bind, "GraphFrame", "set_autoshrink_enabled", 2586408642,
-         Godot.Handle (Self), [Shrink_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Shrink_Argument'Address], System.Null_Address);
    end Set_Autoshrink_Enabled;
 
    Is_Autoshrink_Enabled_Bind : Runtime.Method_Cache;
@@ -78,8 +79,8 @@ package body Godot.GraphFrame is
    function Is_Autoshrink_Enabled (Self : Godot.GraphFrame.GraphFrame) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Autoshrink_Enabled_Bind, "GraphFrame", "is_autoshrink_enabled", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Autoshrink_Enabled_Bind, "GraphFrame", "is_autoshrink_enabled", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Autoshrink_Enabled;
 
@@ -89,7 +90,7 @@ package body Godot.GraphFrame is
       Autoshrink_Margin_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Autoshrink_Margin);
    begin
       Runtime.Call (Set_Autoshrink_Margin_Bind, "GraphFrame", "set_autoshrink_margin", 1286410249,
-         Godot.Handle (Self), [Autoshrink_Margin_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Autoshrink_Margin_Argument'Address], System.Null_Address);
    end Set_Autoshrink_Margin;
 
    Get_Autoshrink_Margin_Bind : Runtime.Method_Cache;
@@ -98,7 +99,7 @@ package body Godot.GraphFrame is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Autoshrink_Margin_Bind, "GraphFrame", "get_autoshrink_margin", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Autoshrink_Margin;
 
@@ -107,8 +108,8 @@ package body Godot.GraphFrame is
    procedure Set_Drag_Margin (Self : Godot.GraphFrame.GraphFrame; Drag_Margin : Integer) is
       Drag_Margin_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Drag_Margin);
    begin
-      Runtime.Call (Set_Drag_Margin_Bind, "GraphFrame", "set_drag_margin", 1286410249, Godot.Handle (Self),
-         [Drag_Margin_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Drag_Margin_Bind, "GraphFrame", "set_drag_margin", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Drag_Margin_Argument'Address], System.Null_Address);
    end Set_Drag_Margin;
 
    Get_Drag_Margin_Bind : Runtime.Method_Cache;
@@ -116,8 +117,8 @@ package body Godot.GraphFrame is
    function Get_Drag_Margin (Self : Godot.GraphFrame.GraphFrame) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Drag_Margin_Bind, "GraphFrame", "get_drag_margin", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Drag_Margin_Bind, "GraphFrame", "get_drag_margin", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Drag_Margin;
 
@@ -127,7 +128,7 @@ package body Godot.GraphFrame is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Tint_Color_Enabled_Bind, "GraphFrame", "set_tint_color_enabled", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Tint_Color_Enabled;
 
    Is_Tint_Color_Enabled_Bind : Runtime.Method_Cache;
@@ -135,8 +136,8 @@ package body Godot.GraphFrame is
    function Is_Tint_Color_Enabled (Self : Godot.GraphFrame.GraphFrame) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Tint_Color_Enabled_Bind, "GraphFrame", "is_tint_color_enabled", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Tint_Color_Enabled_Bind, "GraphFrame", "is_tint_color_enabled", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Tint_Color_Enabled;
 
@@ -145,8 +146,8 @@ package body Godot.GraphFrame is
    procedure Set_Tint_Color (Self : Godot.GraphFrame.GraphFrame; Color_Value : Godot.Color) is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
-      Runtime.Call (Set_Tint_Color_Bind, "GraphFrame", "set_tint_color", 2920490490, Godot.Handle (Self),
-         [Color_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Tint_Color_Bind, "GraphFrame", "set_tint_color", 2920490490,
+         Runtime.Not_Null (Godot.Handle (Self)), [Color_Value_Argument'Address], System.Null_Address);
    end Set_Tint_Color;
 
    Get_Tint_Color_Bind : Runtime.Method_Cache;
@@ -154,8 +155,8 @@ package body Godot.GraphFrame is
    function Get_Tint_Color (Self : Godot.GraphFrame.GraphFrame) return Godot.Color is
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Tint_Color_Bind, "GraphFrame", "get_tint_color", 3444240500, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Tint_Color_Bind, "GraphFrame", "get_tint_color", 3444240500,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Tint_Color;
 
@@ -172,6 +173,15 @@ package body Godot.GraphFrame is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -493,8 +503,167 @@ package body Godot.GraphFrame is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -503,7 +672,7 @@ package body Godot.GraphFrame is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("GraphFrame", Godot.GraphFrame.GraphFrame'Tag, Make'Access);
+      Runtime.Register_Class ("GraphFrame", Godot.GraphFrame.GraphFrame'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

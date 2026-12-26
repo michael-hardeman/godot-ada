@@ -25,7 +25,7 @@ package body Godot.Virtuals.EditorExportPlatformExtension is
       end if;
       Godot.Store (Result, Callback (Self,
         Godot.EditorExportPreset.EditorExportPreset'Class (Runtime.Wrap (Preset_Value,
-        Godot.EditorExportPreset.EditorExportPreset'Tag, Counted => True, Owned => False))));
+        Godot.EditorExportPreset.EditorExportPreset'Tag, Owned => False))));
    end Get_Preset_Features;
 
    procedure Is_Executable (Instance, Arguments, Result : System.Address) is
@@ -80,7 +80,7 @@ package body Godot.Virtuals.EditorExportPlatformExtension is
          Stored : Interfaces.Unsigned_8 with Import, Address => Result;
          Value  : constant Boolean := Callback (Self,
            Godot.EditorExportPreset.EditorExportPreset'Class (Runtime.Wrap (Preset_Value,
-           Godot.EditorExportPreset.EditorExportPreset'Tag, Counted => True, Owned => False)),
+           Godot.EditorExportPreset.EditorExportPreset'Tag, Owned => False)),
            Godot.GString_At (Registry.Argument (Arguments, 2)));
       begin
          Stored := Boolean'Pos (Value);
@@ -97,7 +97,7 @@ package body Godot.Virtuals.EditorExportPlatformExtension is
       end if;
       Godot.Store (Result, Callback (Self,
         Godot.EditorExportPreset.EditorExportPreset'Class (Runtime.Wrap (Preset_Value,
-        Godot.EditorExportPreset.EditorExportPreset'Tag, Counted => True, Owned => False)),
+        Godot.EditorExportPreset.EditorExportPreset'Tag, Owned => False)),
         Godot.StringName_At (Registry.Argument (Arguments, 2))));
    end Get_Export_Option_Warning;
 
@@ -255,7 +255,7 @@ package body Godot.Virtuals.EditorExportPlatformExtension is
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Godot.Global_Scope.Error := Callback (Self,
            Godot.EditorExportPreset.EditorExportPreset'Class (Runtime.Wrap (Preset_Value,
-           Godot.EditorExportPreset.EditorExportPreset'Tag, Counted => True, Owned => False)), Integer (Device_Value),
+           Godot.EditorExportPreset.EditorExportPreset'Tag, Owned => False)), Integer (Device_Value),
            Godot.EditorExportPlatform.DebugFlags (Runtime.To_Unsigned_64 (Debug_Flags_Value)));
       begin
          Stored := Godot.Global_Scope.Error'Enum_Rep (Value);
@@ -293,7 +293,7 @@ package body Godot.Virtuals.EditorExportPlatformExtension is
          Stored : Interfaces.Unsigned_8 with Import, Address => Result;
          Value  : constant Boolean := Callback (Self,
            Godot.EditorExportPreset.EditorExportPreset'Class (Runtime.Wrap (Preset_Value,
-           Godot.EditorExportPreset.EditorExportPreset'Tag, Counted => True, Owned => False)), Debug_Value /= 0);
+           Godot.EditorExportPreset.EditorExportPreset'Tag, Owned => False)), Debug_Value /= 0);
       begin
          Stored := Boolean'Pos (Value);
       end;
@@ -312,7 +312,7 @@ package body Godot.Virtuals.EditorExportPlatformExtension is
          Stored : Interfaces.Unsigned_8 with Import, Address => Result;
          Value  : constant Boolean := Callback (Self,
            Godot.EditorExportPreset.EditorExportPreset'Class (Runtime.Wrap (Preset_Value,
-           Godot.EditorExportPreset.EditorExportPreset'Tag, Counted => True, Owned => False)), Debug_Value /= 0);
+           Godot.EditorExportPreset.EditorExportPreset'Tag, Owned => False)), Debug_Value /= 0);
       begin
          Stored := Boolean'Pos (Value);
       end;
@@ -330,7 +330,7 @@ package body Godot.Virtuals.EditorExportPlatformExtension is
          Stored : Interfaces.Unsigned_8 with Import, Address => Result;
          Value  : constant Boolean := Callback (Self,
            Godot.EditorExportPreset.EditorExportPreset'Class (Runtime.Wrap (Preset_Value,
-           Godot.EditorExportPreset.EditorExportPreset'Tag, Counted => True, Owned => False)));
+           Godot.EditorExportPreset.EditorExportPreset'Tag, Owned => False)));
       begin
          Stored := Boolean'Pos (Value);
       end;
@@ -346,7 +346,7 @@ package body Godot.Virtuals.EditorExportPlatformExtension is
       end if;
       Godot.Store (Result, Callback (Self,
         Godot.EditorExportPreset.EditorExportPreset'Class (Runtime.Wrap (Preset_Value,
-        Godot.EditorExportPreset.EditorExportPreset'Tag, Counted => True, Owned => False))));
+        Godot.EditorExportPreset.EditorExportPreset'Tag, Owned => False))));
    end Get_Binary_Extensions;
 
    procedure Export_Project (Instance, Arguments, Result : System.Address) is
@@ -363,7 +363,7 @@ package body Godot.Virtuals.EditorExportPlatformExtension is
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Godot.Global_Scope.Error := Callback (Self,
            Godot.EditorExportPreset.EditorExportPreset'Class (Runtime.Wrap (Preset_Value,
-           Godot.EditorExportPreset.EditorExportPreset'Tag, Counted => True, Owned => False)), Debug_Value /= 0,
+           Godot.EditorExportPreset.EditorExportPreset'Tag, Owned => False)), Debug_Value /= 0,
            Godot.GString_At (Registry.Argument (Arguments, 3)),
            Godot.EditorExportPlatform.DebugFlags (Runtime.To_Unsigned_64 (Flags_Value)));
       begin
@@ -385,7 +385,7 @@ package body Godot.Virtuals.EditorExportPlatformExtension is
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Godot.Global_Scope.Error := Callback (Self,
            Godot.EditorExportPreset.EditorExportPreset'Class (Runtime.Wrap (Preset_Value,
-           Godot.EditorExportPreset.EditorExportPreset'Tag, Counted => True, Owned => False)), Debug_Value /= 0,
+           Godot.EditorExportPreset.EditorExportPreset'Tag, Owned => False)), Debug_Value /= 0,
            Godot.GString_At (Registry.Argument (Arguments, 3)),
            Godot.EditorExportPlatform.DebugFlags (Runtime.To_Unsigned_64 (Flags_Value)));
       begin
@@ -407,7 +407,7 @@ package body Godot.Virtuals.EditorExportPlatformExtension is
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Godot.Global_Scope.Error := Callback (Self,
            Godot.EditorExportPreset.EditorExportPreset'Class (Runtime.Wrap (Preset_Value,
-           Godot.EditorExportPreset.EditorExportPreset'Tag, Counted => True, Owned => False)), Debug_Value /= 0,
+           Godot.EditorExportPreset.EditorExportPreset'Tag, Owned => False)), Debug_Value /= 0,
            Godot.GString_At (Registry.Argument (Arguments, 3)),
            Godot.EditorExportPlatform.DebugFlags (Runtime.To_Unsigned_64 (Flags_Value)));
       begin
@@ -429,7 +429,7 @@ package body Godot.Virtuals.EditorExportPlatformExtension is
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Godot.Global_Scope.Error := Callback (Self,
            Godot.EditorExportPreset.EditorExportPreset'Class (Runtime.Wrap (Preset_Value,
-           Godot.EditorExportPreset.EditorExportPreset'Tag, Counted => True, Owned => False)), Debug_Value /= 0,
+           Godot.EditorExportPreset.EditorExportPreset'Tag, Owned => False)), Debug_Value /= 0,
            Godot.GString_At (Registry.Argument (Arguments, 3)),
            Godot.PackedStringArray_At (Registry.Argument (Arguments, 4)),
            Godot.EditorExportPlatform.DebugFlags (Runtime.To_Unsigned_64 (Flags_Value)));
@@ -452,7 +452,7 @@ package body Godot.Virtuals.EditorExportPlatformExtension is
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Godot.Global_Scope.Error := Callback (Self,
            Godot.EditorExportPreset.EditorExportPreset'Class (Runtime.Wrap (Preset_Value,
-           Godot.EditorExportPreset.EditorExportPreset'Tag, Counted => True, Owned => False)), Debug_Value /= 0,
+           Godot.EditorExportPreset.EditorExportPreset'Tag, Owned => False)), Debug_Value /= 0,
            Godot.GString_At (Registry.Argument (Arguments, 3)),
            Godot.PackedStringArray_At (Registry.Argument (Arguments, 4)),
            Godot.EditorExportPlatform.DebugFlags (Runtime.To_Unsigned_64 (Flags_Value)));

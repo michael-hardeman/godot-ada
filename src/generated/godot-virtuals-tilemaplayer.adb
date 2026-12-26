@@ -41,7 +41,7 @@ package body Godot.Virtuals.TileMapLayer is
          return;
       end if;
       Callback (Self, Coords_Value, Godot.TileData.TileData'Class (Runtime.Wrap (Tile_Data_Value,
-        Godot.TileData.TileData'Tag, Counted => False, Owned => False)));
+        Godot.TileData.TileData'Tag, Owned => False)));
    end Tile_Data_Runtime_Update;
 
    procedure Update_Cells (Instance, Arguments, Result : System.Address) is

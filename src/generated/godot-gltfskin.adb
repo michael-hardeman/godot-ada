@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with Godot.Skin;
 with Godot.Virtuals;
@@ -28,7 +29,7 @@ package body Godot.GLTFSkin is
 
    function Create return GLTFSkin'Class is
    begin
-      return GLTFSkin'Class (Runtime.Construct_Object ("GLTFSkin", GLTFSkin'Tag, Counted => True));
+      return GLTFSkin'Class (Runtime.Construct_Object ("GLTFSkin", GLTFSkin'Tag));
    end Create;
 
    Get_Skin_Root_Bind : Runtime.Method_Cache;
@@ -36,8 +37,8 @@ package body Godot.GLTFSkin is
    function Get_Skin_Root (Self : Godot.GLTFSkin.GLTFSkin) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Skin_Root_Bind, "GLTFSkin", "get_skin_root", 2455072627, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Skin_Root_Bind, "GLTFSkin", "get_skin_root", 2455072627,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Skin_Root;
 
@@ -46,8 +47,8 @@ package body Godot.GLTFSkin is
    procedure Set_Skin_Root (Self : Godot.GLTFSkin.GLTFSkin; Skin_Root : Integer) is
       Skin_Root_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Skin_Root);
    begin
-      Runtime.Call (Set_Skin_Root_Bind, "GLTFSkin", "set_skin_root", 1286410249, Godot.Handle (Self),
-         [Skin_Root_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Skin_Root_Bind, "GLTFSkin", "set_skin_root", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Skin_Root_Argument'Address], System.Null_Address);
    end Set_Skin_Root;
 
    Get_Joints_Original_Bind : Runtime.Method_Cache;
@@ -55,8 +56,8 @@ package body Godot.GLTFSkin is
    function Get_Joints_Original (Self : Godot.GLTFSkin.GLTFSkin) return Godot.PackedInt32Array is
       Result : aliased Godot.PackedInt32Array;
    begin
-      Runtime.Call (Get_Joints_Original_Bind, "GLTFSkin", "get_joints_original", 969006518, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Joints_Original_Bind, "GLTFSkin", "get_joints_original", 969006518,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Joints_Original;
 
@@ -64,8 +65,8 @@ package body Godot.GLTFSkin is
 
    procedure Set_Joints_Original (Self : Godot.GLTFSkin.GLTFSkin; Joints_Original : Godot.PackedInt32Array) is
    begin
-      Runtime.Call (Set_Joints_Original_Bind, "GLTFSkin", "set_joints_original", 3614634198, Godot.Handle (Self),
-         [Joints_Original.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Joints_Original_Bind, "GLTFSkin", "set_joints_original", 3614634198,
+         Runtime.Not_Null (Godot.Handle (Self)), [Joints_Original.Value.Native'Address], System.Null_Address);
    end Set_Joints_Original;
 
    Get_Inverse_Binds_Bind : Runtime.Method_Cache;
@@ -73,8 +74,8 @@ package body Godot.GLTFSkin is
    function Get_Inverse_Binds (Self : Godot.GLTFSkin.GLTFSkin) return Godot.GArray is
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Inverse_Binds_Bind, "GLTFSkin", "get_inverse_binds", 2915620761, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Inverse_Binds_Bind, "GLTFSkin", "get_inverse_binds", 2915620761,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Inverse_Binds;
 
@@ -82,8 +83,8 @@ package body Godot.GLTFSkin is
 
    procedure Set_Inverse_Binds (Self : Godot.GLTFSkin.GLTFSkin; Inverse_Binds : Godot.GArray) is
    begin
-      Runtime.Call (Set_Inverse_Binds_Bind, "GLTFSkin", "set_inverse_binds", 381264803, Godot.Handle (Self),
-         [Inverse_Binds.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Inverse_Binds_Bind, "GLTFSkin", "set_inverse_binds", 381264803,
+         Runtime.Not_Null (Godot.Handle (Self)), [Inverse_Binds.Value.Native'Address], System.Null_Address);
    end Set_Inverse_Binds;
 
    Get_Joints_Bind : Runtime.Method_Cache;
@@ -91,8 +92,8 @@ package body Godot.GLTFSkin is
    function Get_Joints (Self : Godot.GLTFSkin.GLTFSkin) return Godot.PackedInt32Array is
       Result : aliased Godot.PackedInt32Array;
    begin
-      Runtime.Call (Get_Joints_Bind, "GLTFSkin", "get_joints", 969006518, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Joints_Bind, "GLTFSkin", "get_joints", 969006518, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Joints;
 
@@ -100,7 +101,7 @@ package body Godot.GLTFSkin is
 
    procedure Set_Joints (Self : Godot.GLTFSkin.GLTFSkin; Joints : Godot.PackedInt32Array) is
    begin
-      Runtime.Call (Set_Joints_Bind, "GLTFSkin", "set_joints", 3614634198, Godot.Handle (Self),
+      Runtime.Call (Set_Joints_Bind, "GLTFSkin", "set_joints", 3614634198, Runtime.Not_Null (Godot.Handle (Self)),
          [Joints.Value.Native'Address], System.Null_Address);
    end Set_Joints;
 
@@ -109,8 +110,8 @@ package body Godot.GLTFSkin is
    function Get_Non_Joints (Self : Godot.GLTFSkin.GLTFSkin) return Godot.PackedInt32Array is
       Result : aliased Godot.PackedInt32Array;
    begin
-      Runtime.Call (Get_Non_Joints_Bind, "GLTFSkin", "get_non_joints", 969006518, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Non_Joints_Bind, "GLTFSkin", "get_non_joints", 969006518,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Non_Joints;
 
@@ -118,8 +119,8 @@ package body Godot.GLTFSkin is
 
    procedure Set_Non_Joints (Self : Godot.GLTFSkin.GLTFSkin; Non_Joints : Godot.PackedInt32Array) is
    begin
-      Runtime.Call (Set_Non_Joints_Bind, "GLTFSkin", "set_non_joints", 3614634198, Godot.Handle (Self),
-         [Non_Joints.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Non_Joints_Bind, "GLTFSkin", "set_non_joints", 3614634198,
+         Runtime.Not_Null (Godot.Handle (Self)), [Non_Joints.Value.Native'Address], System.Null_Address);
    end Set_Non_Joints;
 
    Get_Roots_Bind : Runtime.Method_Cache;
@@ -127,8 +128,8 @@ package body Godot.GLTFSkin is
    function Get_Roots (Self : Godot.GLTFSkin.GLTFSkin) return Godot.PackedInt32Array is
       Result : aliased Godot.PackedInt32Array;
    begin
-      Runtime.Call (Get_Roots_Bind, "GLTFSkin", "get_roots", 969006518, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result.Value.Native'Address);
+      Runtime.Call (Get_Roots_Bind, "GLTFSkin", "get_roots", 969006518, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Roots;
 
@@ -136,7 +137,7 @@ package body Godot.GLTFSkin is
 
    procedure Set_Roots (Self : Godot.GLTFSkin.GLTFSkin; Roots : Godot.PackedInt32Array) is
    begin
-      Runtime.Call (Set_Roots_Bind, "GLTFSkin", "set_roots", 3614634198, Godot.Handle (Self),
+      Runtime.Call (Set_Roots_Bind, "GLTFSkin", "set_roots", 3614634198, Runtime.Not_Null (Godot.Handle (Self)),
          [Roots.Value.Native'Address], System.Null_Address);
    end Set_Roots;
 
@@ -145,7 +146,7 @@ package body Godot.GLTFSkin is
    function Get_Skeleton (Self : Godot.GLTFSkin.GLTFSkin) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Skeleton_Bind, "GLTFSkin", "get_skeleton", 2455072627, Godot.Handle (Self),
+      Runtime.Call (Get_Skeleton_Bind, "GLTFSkin", "get_skeleton", 2455072627, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Skeleton;
@@ -155,7 +156,7 @@ package body Godot.GLTFSkin is
    procedure Set_Skeleton (Self : Godot.GLTFSkin.GLTFSkin; Skeleton : Integer) is
       Skeleton_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Skeleton);
    begin
-      Runtime.Call (Set_Skeleton_Bind, "GLTFSkin", "set_skeleton", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Set_Skeleton_Bind, "GLTFSkin", "set_skeleton", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Skeleton_Argument'Address], System.Null_Address);
    end Set_Skeleton;
 
@@ -164,8 +165,8 @@ package body Godot.GLTFSkin is
    function Get_Joint_I_To_Bone_I (Self : Godot.GLTFSkin.GLTFSkin) return Godot.Dictionary is
       Result : aliased Godot.Dictionary;
    begin
-      Runtime.Call (Get_Joint_I_To_Bone_I_Bind, "GLTFSkin", "get_joint_i_to_bone_i", 2382534195, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Joint_I_To_Bone_I_Bind, "GLTFSkin", "get_joint_i_to_bone_i", 2382534195,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Joint_I_To_Bone_I;
 
@@ -173,8 +174,8 @@ package body Godot.GLTFSkin is
 
    procedure Set_Joint_I_To_Bone_I (Self : Godot.GLTFSkin.GLTFSkin; Joint_I_To_Bone_I : Godot.Dictionary) is
    begin
-      Runtime.Call (Set_Joint_I_To_Bone_I_Bind, "GLTFSkin", "set_joint_i_to_bone_i", 4155329257, Godot.Handle (Self),
-         [Joint_I_To_Bone_I.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Joint_I_To_Bone_I_Bind, "GLTFSkin", "set_joint_i_to_bone_i", 4155329257,
+         Runtime.Not_Null (Godot.Handle (Self)), [Joint_I_To_Bone_I.Value.Native'Address], System.Null_Address);
    end Set_Joint_I_To_Bone_I;
 
    Get_Joint_I_To_Name_Bind : Runtime.Method_Cache;
@@ -182,8 +183,8 @@ package body Godot.GLTFSkin is
    function Get_Joint_I_To_Name (Self : Godot.GLTFSkin.GLTFSkin) return Godot.Dictionary is
       Result : aliased Godot.Dictionary;
    begin
-      Runtime.Call (Get_Joint_I_To_Name_Bind, "GLTFSkin", "get_joint_i_to_name", 2382534195, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Joint_I_To_Name_Bind, "GLTFSkin", "get_joint_i_to_name", 2382534195,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Joint_I_To_Name;
 
@@ -191,8 +192,8 @@ package body Godot.GLTFSkin is
 
    procedure Set_Joint_I_To_Name (Self : Godot.GLTFSkin.GLTFSkin; Joint_I_To_Name : Godot.Dictionary) is
    begin
-      Runtime.Call (Set_Joint_I_To_Name_Bind, "GLTFSkin", "set_joint_i_to_name", 4155329257, Godot.Handle (Self),
-         [Joint_I_To_Name.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Joint_I_To_Name_Bind, "GLTFSkin", "set_joint_i_to_name", 4155329257,
+         Runtime.Not_Null (Godot.Handle (Self)), [Joint_I_To_Name.Value.Native'Address], System.Null_Address);
    end Set_Joint_I_To_Name;
 
    Get_Godot_Skin_Bind : Runtime.Method_Cache;
@@ -200,9 +201,9 @@ package body Godot.GLTFSkin is
    function Get_Godot_Skin (Self : Godot.GLTFSkin.GLTFSkin) return Godot.Skin.Skin'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Godot_Skin_Bind, "GLTFSkin", "get_godot_skin", 1032037385, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Skin.Skin'Class (Runtime.Wrap (Result, Godot.Skin.Skin'Tag, Counted => True, Owned => True));
+      Runtime.Call (Get_Godot_Skin_Bind, "GLTFSkin", "get_godot_skin", 1032037385,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Skin.Skin'Class (Runtime.Wrap (Result, Godot.Skin.Skin'Tag, Owned => True));
    end Get_Godot_Skin;
 
    Set_Godot_Skin_Bind : Runtime.Method_Cache;
@@ -210,8 +211,8 @@ package body Godot.GLTFSkin is
    procedure Set_Godot_Skin (Self : Godot.GLTFSkin.GLTFSkin; Godot_Skin : Godot.Skin.Skin'Class) is
       Godot_Skin_Argument : aliased constant System.Address := Godot.Handle (Godot_Skin);
    begin
-      Runtime.Call (Set_Godot_Skin_Bind, "GLTFSkin", "set_godot_skin", 3971435618, Godot.Handle (Self),
-         [Godot_Skin_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Godot_Skin_Bind, "GLTFSkin", "set_godot_skin", 3971435618,
+         Runtime.Not_Null (Godot.Handle (Self)), [Godot_Skin_Argument'Address], System.Null_Address);
    end Set_Godot_Skin;
 
    package body Extension is
@@ -227,6 +228,15 @@ package body Godot.GLTFSkin is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -280,8 +290,167 @@ package body Godot.GLTFSkin is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -290,7 +459,7 @@ package body Godot.GLTFSkin is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("GLTFSkin", Godot.GLTFSkin.GLTFSkin'Tag, Make'Access);
+      Runtime.Register_Class ("GLTFSkin", Godot.GLTFSkin.GLTFSkin'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

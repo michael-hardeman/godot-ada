@@ -28,8 +28,7 @@ package body Godot.Virtuals.ResourceFormatSaver is
          Stored : Interfaces.Integer_64 with Import, Address => Result;
          Value  : constant Godot.Global_Scope.Error := Callback (Self,
            Godot.Resource.Resource'Class (Runtime.Wrap (Resource_Value_Value, Godot.Resource.Resource'Tag,
-           Counted => True, Owned => False)), Godot.GString_At (Registry.Argument (Arguments, 2)),
-           Interfaces.Unsigned_32 (Flags_Value));
+           Owned => False)), Godot.GString_At (Registry.Argument (Arguments, 2)), Interfaces.Unsigned_32 (Flags_Value));
       begin
          Stored := Godot.Global_Scope.Error'Enum_Rep (Value);
       end;
@@ -64,7 +63,7 @@ package body Godot.Virtuals.ResourceFormatSaver is
          Stored : Interfaces.Unsigned_8 with Import, Address => Result;
          Value  : constant Boolean := Callback (Self,
            Godot.Resource.Resource'Class (Runtime.Wrap (Resource_Value_Value, Godot.Resource.Resource'Tag,
-           Counted => True, Owned => False)));
+           Owned => False)));
       begin
          Stored := Boolean'Pos (Value);
       end;
@@ -79,7 +78,7 @@ package body Godot.Virtuals.ResourceFormatSaver is
          return;
       end if;
       Godot.Store (Result, Callback (Self, Godot.Resource.Resource'Class (Runtime.Wrap (Resource_Value_Value,
-        Godot.Resource.Resource'Tag, Counted => True, Owned => False))));
+        Godot.Resource.Resource'Tag, Owned => False))));
    end Get_Recognized_Extensions;
 
    procedure Recognize_Path (Instance, Arguments, Result : System.Address) is
@@ -94,7 +93,7 @@ package body Godot.Virtuals.ResourceFormatSaver is
          Stored : Interfaces.Unsigned_8 with Import, Address => Result;
          Value  : constant Boolean := Callback (Self,
            Godot.Resource.Resource'Class (Runtime.Wrap (Resource_Value_Value, Godot.Resource.Resource'Tag,
-           Counted => True, Owned => False)), Godot.GString_At (Registry.Argument (Arguments, 2)));
+           Owned => False)), Godot.GString_At (Registry.Argument (Arguments, 2)));
       begin
          Stored := Boolean'Pos (Value);
       end;

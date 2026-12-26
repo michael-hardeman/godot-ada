@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Curve;
 with Godot.Runtime;
 with Godot.Virtuals;
@@ -29,8 +30,7 @@ package body Godot.AnimationNodeOneShot is
 
    function Create return AnimationNodeOneShot'Class is
    begin
-      return AnimationNodeOneShot'Class (Runtime.Construct_Object ("AnimationNodeOneShot", AnimationNodeOneShot'Tag,
-        Counted => True));
+      return AnimationNodeOneShot'Class (Runtime.Construct_Object ("AnimationNodeOneShot", AnimationNodeOneShot'Tag));
    end Create;
 
    Set_Fadein_Time_Bind : Runtime.Method_Cache;
@@ -38,8 +38,8 @@ package body Godot.AnimationNodeOneShot is
    procedure Set_Fadein_Time (Self : Godot.AnimationNodeOneShot.AnimationNodeOneShot; Time : Long_Float) is
       Time_Argument : aliased constant Long_Float := Time;
    begin
-      Runtime.Call (Set_Fadein_Time_Bind, "AnimationNodeOneShot", "set_fadein_time", 373806689, Godot.Handle (Self),
-         [Time_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Fadein_Time_Bind, "AnimationNodeOneShot", "set_fadein_time", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Time_Argument'Address], System.Null_Address);
    end Set_Fadein_Time;
 
    Get_Fadein_Time_Bind : Runtime.Method_Cache;
@@ -47,8 +47,8 @@ package body Godot.AnimationNodeOneShot is
    function Get_Fadein_Time (Self : Godot.AnimationNodeOneShot.AnimationNodeOneShot) return Long_Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Fadein_Time_Bind, "AnimationNodeOneShot", "get_fadein_time", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Fadein_Time_Bind, "AnimationNodeOneShot", "get_fadein_time", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Fadein_Time;
 
@@ -59,8 +59,8 @@ package body Godot.AnimationNodeOneShot is
       Curve_Value : Godot.Curve.Curve'Class) is
       Curve_Value_Argument : aliased constant System.Address := Godot.Handle (Curve_Value);
    begin
-      Runtime.Call (Set_Fadein_Curve_Bind, "AnimationNodeOneShot", "set_fadein_curve", 270443179, Godot.Handle (Self),
-         [Curve_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Fadein_Curve_Bind, "AnimationNodeOneShot", "set_fadein_curve", 270443179,
+         Runtime.Not_Null (Godot.Handle (Self)), [Curve_Value_Argument'Address], System.Null_Address);
    end Set_Fadein_Curve;
 
    Get_Fadein_Curve_Bind : Runtime.Method_Cache;
@@ -69,8 +69,8 @@ package body Godot.AnimationNodeOneShot is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Fadein_Curve_Bind, "AnimationNodeOneShot", "get_fadein_curve", 2460114913,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Curve.Curve'Class (Runtime.Wrap (Result, Godot.Curve.Curve'Tag, Counted => True, Owned => True));
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Curve.Curve'Class (Runtime.Wrap (Result, Godot.Curve.Curve'Tag, Owned => True));
    end Get_Fadein_Curve;
 
    Set_Fadeout_Time_Bind : Runtime.Method_Cache;
@@ -78,8 +78,8 @@ package body Godot.AnimationNodeOneShot is
    procedure Set_Fadeout_Time (Self : Godot.AnimationNodeOneShot.AnimationNodeOneShot; Time : Long_Float) is
       Time_Argument : aliased constant Long_Float := Time;
    begin
-      Runtime.Call (Set_Fadeout_Time_Bind, "AnimationNodeOneShot", "set_fadeout_time", 373806689, Godot.Handle (Self),
-         [Time_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Fadeout_Time_Bind, "AnimationNodeOneShot", "set_fadeout_time", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Time_Argument'Address], System.Null_Address);
    end Set_Fadeout_Time;
 
    Get_Fadeout_Time_Bind : Runtime.Method_Cache;
@@ -88,7 +88,7 @@ package body Godot.AnimationNodeOneShot is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Fadeout_Time_Bind, "AnimationNodeOneShot", "get_fadeout_time", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Fadeout_Time;
 
@@ -100,7 +100,7 @@ package body Godot.AnimationNodeOneShot is
       Curve_Value_Argument : aliased constant System.Address := Godot.Handle (Curve_Value);
    begin
       Runtime.Call (Set_Fadeout_Curve_Bind, "AnimationNodeOneShot", "set_fadeout_curve", 270443179,
-         Godot.Handle (Self), [Curve_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Curve_Value_Argument'Address], System.Null_Address);
    end Set_Fadeout_Curve;
 
    Get_Fadeout_Curve_Bind : Runtime.Method_Cache;
@@ -109,8 +109,8 @@ package body Godot.AnimationNodeOneShot is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Fadeout_Curve_Bind, "AnimationNodeOneShot", "get_fadeout_curve", 2460114913,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Curve.Curve'Class (Runtime.Wrap (Result, Godot.Curve.Curve'Tag, Counted => True, Owned => True));
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Curve.Curve'Class (Runtime.Wrap (Result, Godot.Curve.Curve'Tag, Owned => True));
    end Get_Fadeout_Curve;
 
    Set_Break_Loop_At_End_Bind : Runtime.Method_Cache;
@@ -119,7 +119,7 @@ package body Godot.AnimationNodeOneShot is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Break_Loop_At_End_Bind, "AnimationNodeOneShot", "set_break_loop_at_end", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Break_Loop_At_End;
 
    Is_Loop_Broken_At_End_Bind : Runtime.Method_Cache;
@@ -128,7 +128,7 @@ package body Godot.AnimationNodeOneShot is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Loop_Broken_At_End_Bind, "AnimationNodeOneShot", "is_loop_broken_at_end", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Loop_Broken_At_End;
 
@@ -138,7 +138,7 @@ package body Godot.AnimationNodeOneShot is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Abort_On_Reset_Bind, "AnimationNodeOneShot", "set_abort_on_reset", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Abort_On_Reset;
 
    Is_Aborted_On_Reset_Bind : Runtime.Method_Cache;
@@ -147,7 +147,7 @@ package body Godot.AnimationNodeOneShot is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Aborted_On_Reset_Bind, "AnimationNodeOneShot", "is_aborted_on_reset", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Aborted_On_Reset;
 
@@ -156,8 +156,8 @@ package body Godot.AnimationNodeOneShot is
    procedure Set_Autorestart (Self : Godot.AnimationNodeOneShot.AnimationNodeOneShot; Active : Boolean) is
       Active_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Active);
    begin
-      Runtime.Call (Set_Autorestart_Bind, "AnimationNodeOneShot", "set_autorestart", 2586408642, Godot.Handle (Self),
-         [Active_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Autorestart_Bind, "AnimationNodeOneShot", "set_autorestart", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Active_Argument'Address], System.Null_Address);
    end Set_Autorestart;
 
    Has_Autorestart_Bind : Runtime.Method_Cache;
@@ -165,8 +165,8 @@ package body Godot.AnimationNodeOneShot is
    function Has_Autorestart (Self : Godot.AnimationNodeOneShot.AnimationNodeOneShot) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Autorestart_Bind, "AnimationNodeOneShot", "has_autorestart", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Has_Autorestart_Bind, "AnimationNodeOneShot", "has_autorestart", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Has_Autorestart;
 
@@ -176,7 +176,7 @@ package body Godot.AnimationNodeOneShot is
       Time_Argument : aliased constant Long_Float := Time;
    begin
       Runtime.Call (Set_Autorestart_Delay_Bind, "AnimationNodeOneShot", "set_autorestart_delay", 373806689,
-         Godot.Handle (Self), [Time_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Time_Argument'Address], System.Null_Address);
    end Set_Autorestart_Delay;
 
    Get_Autorestart_Delay_Bind : Runtime.Method_Cache;
@@ -185,7 +185,7 @@ package body Godot.AnimationNodeOneShot is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Autorestart_Delay_Bind, "AnimationNodeOneShot", "get_autorestart_delay", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Autorestart_Delay;
 
@@ -195,7 +195,7 @@ package body Godot.AnimationNodeOneShot is
       Time_Argument : aliased constant Long_Float := Time;
    begin
       Runtime.Call (Set_Autorestart_Random_Delay_Bind, "AnimationNodeOneShot", "set_autorestart_random_delay",
-         373806689, Godot.Handle (Self), [Time_Argument'Address], System.Null_Address);
+         373806689, Runtime.Not_Null (Godot.Handle (Self)), [Time_Argument'Address], System.Null_Address);
    end Set_Autorestart_Random_Delay;
 
    Get_Autorestart_Random_Delay_Bind : Runtime.Method_Cache;
@@ -204,7 +204,7 @@ package body Godot.AnimationNodeOneShot is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Autorestart_Random_Delay_Bind, "AnimationNodeOneShot", "get_autorestart_random_delay",
-         1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         1740695150, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Autorestart_Random_Delay;
 
@@ -215,8 +215,8 @@ package body Godot.AnimationNodeOneShot is
       Mode : Godot.AnimationNodeOneShot.MixMode) is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.AnimationNodeOneShot.MixMode'Enum_Rep (Mode);
    begin
-      Runtime.Call (Set_Mix_Mode_Bind, "AnimationNodeOneShot", "set_mix_mode", 1018899799, Godot.Handle (Self),
-         [Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Mix_Mode_Bind, "AnimationNodeOneShot", "set_mix_mode", 1018899799,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Mix_Mode;
 
    Get_Mix_Mode_Bind : Runtime.Method_Cache;
@@ -225,8 +225,8 @@ package body Godot.AnimationNodeOneShot is
      (Self : Godot.AnimationNodeOneShot.AnimationNodeOneShot) return Godot.AnimationNodeOneShot.MixMode is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Mix_Mode_Bind, "AnimationNodeOneShot", "get_mix_mode", 3076550526, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Mix_Mode_Bind, "AnimationNodeOneShot", "get_mix_mode", 3076550526,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.AnimationNodeOneShot.MixMode'Enum_Val (Result);
    end Get_Mix_Mode;
 
@@ -243,6 +243,15 @@ package body Godot.AnimationNodeOneShot is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -384,8 +393,167 @@ package body Godot.AnimationNodeOneShot is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -394,7 +562,8 @@ package body Godot.AnimationNodeOneShot is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("AnimationNodeOneShot", Godot.AnimationNodeOneShot.AnimationNodeOneShot'Tag, Make'Access);
+      Runtime.Register_Class ("AnimationNodeOneShot", Godot.AnimationNodeOneShot.AnimationNodeOneShot'Tag, Make'Access,
+        Counted => True);
    end Register;
 
 begin

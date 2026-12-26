@@ -1,7 +1,9 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Global_Scope;
 with Godot.Object;
+with Godot.Signals;
 with Interfaces;
 limited with Godot.Image;
 limited with Godot.RenderingDevice;
@@ -1342,11 +1344,13 @@ package Godot.RenderingServer is
      (Self        : Godot.RenderingServer.RenderingServer;
       Image_Value : Godot.Image.Image'Class) return Godot.RID;
 
+   --  Godot types: Layers is Array[Image].
    function Texture_2d_Layered_Create
      (Self         : Godot.RenderingServer.RenderingServer;
       Layers       : Godot.GArray;
       Layered_Type : Godot.RenderingServer.TextureLayeredType) return Godot.RID;
 
+   --  Godot types: Data is Array[Image].
    function Texture_3d_Create
      (Self         : Godot.RenderingServer.RenderingServer;
       Format_Value : Godot.Image.Format;
@@ -1384,6 +1388,7 @@ package Godot.RenderingServer is
       Image_Value : Godot.Image.Image'Class;
       Layer       : Integer);
 
+   --  Godot types: Data is Array[Image].
    procedure Texture_3d_Update
      (Self    : Godot.RenderingServer.RenderingServer;
       Texture : Godot.RID;
@@ -1394,6 +1399,7 @@ package Godot.RenderingServer is
       Texture  : Godot.RID;
       Proxy_To : Godot.RID);
 
+   --  Godot types: Textures is Array[RID]; Source_Textures is Array[RID].
    procedure Texture_Drawable_Blit_Rect
      (Self            : Godot.RenderingServer.RenderingServer;
       Textures        : Godot.GArray;
@@ -1420,6 +1426,7 @@ package Godot.RenderingServer is
       Texture : Godot.RID;
       Layer   : Integer) return Godot.Image.Image'Class;
 
+   --  Godot types: the result is Array[Image].
    function Texture_3d_Get (Self : Godot.RenderingServer.RenderingServer; Texture : Godot.RID) return Godot.GArray;
 
    procedure Texture_Drawable_Generate_Mipmaps (Self : Godot.RenderingServer.RenderingServer; Texture : Godot.RID);
@@ -1488,6 +1495,7 @@ package Godot.RenderingServer is
 
    function Shader_Get_Code (Self : Godot.RenderingServer.RenderingServer; Shader : Godot.RID) return Godot.GString;
 
+   --  Godot types: the result is Array[Dictionary].
    function Get_Shader_Parameter_List
      (Self   : Godot.RenderingServer.RenderingServer;
       Shader : Godot.RID) return Godot.GArray;
@@ -1540,6 +1548,7 @@ package Godot.RenderingServer is
 
    procedure Material_Set_Use_Debanding (Self : Godot.RenderingServer.RenderingServer; Enable : Boolean);
 
+   --  Godot types: Surfaces is Array[Dictionary].
    function Mesh_Create_From_Surfaces
      (Self              : Godot.RenderingServer.RenderingServer;
       Surfaces          : Godot.GArray;
@@ -1626,6 +1635,7 @@ package Godot.RenderingServer is
       Mesh    : Godot.RID;
       Surface : Integer) return Godot.GArray;
 
+   --  Godot types: the result is Array[Array].
    function Mesh_Surface_Get_Blend_Shape_Arrays
      (Self    : Godot.RenderingServer.RenderingServer;
       Mesh    : Godot.RID;
@@ -2387,6 +2397,7 @@ package Godot.RenderingServer is
       Enable     : Boolean;
       Length_Sec : Float);
 
+   --  Godot types: Bind_Poses is Array[Transform3D].
    procedure Particles_Set_Trail_Bind_Poses
      (Self       : Godot.RenderingServer.RenderingServer;
       Particles  : Godot.RID;
@@ -2557,11 +2568,12 @@ package Godot.RenderingServer is
       Z_Near : Float;
       Z_Far  : Float);
 
+   --  Godot types: Projections is Array[Projection]; Offsets is Array[Transform3D].
    procedure Camera_Set_Xr_Projections
      (Self        : Godot.RenderingServer.RenderingServer;
       Camera      : Godot.RID;
       Projections : Godot.GArray;
-      Offsets     : Godot.GArray);
+      Offsets     : Godot.GArray := Godot.Empty);
 
    procedure Camera_Set_Transform
      (Self      : Godot.RenderingServer.RenderingServer;
@@ -2903,6 +2915,7 @@ package Godot.RenderingServer is
 
    function Compositor_Create (Self : Godot.RenderingServer.RenderingServer) return Godot.RID;
 
+   --  Godot types: Effects is Array[RID].
    procedure Compositor_Set_Compositor_Effects
      (Self       : Godot.RenderingServer.RenderingServer;
       Compositor : Godot.RID;
@@ -3347,6 +3360,7 @@ package Godot.RenderingServer is
       Instance  : Godot.RID;
       Parameter : Godot.StringName) return Godot.Variant;
 
+   --  Godot types: the result is Array[Dictionary].
    function Instance_Geometry_Get_Shader_Parameter_List
      (Self     : Godot.RenderingServer.RenderingServer;
       Instance : Godot.RID) return Godot.GArray;
@@ -3354,19 +3368,21 @@ package Godot.RenderingServer is
    function Instances_Cull_Aabb
      (Self       : Godot.RenderingServer.RenderingServer;
       Aabb_Value : Godot.AABB;
-      Scenario   : Godot.RID) return Godot.PackedInt64Array;
+      Scenario   : Godot.RID := Godot.Empty) return Godot.PackedInt64Array;
 
    function Instances_Cull_Ray
      (Self     : Godot.RenderingServer.RenderingServer;
       From     : Godot.Vector3;
       To       : Godot.Vector3;
-      Scenario : Godot.RID) return Godot.PackedInt64Array;
+      Scenario : Godot.RID := Godot.Empty) return Godot.PackedInt64Array;
 
+   --  Godot types: Convex is Array[Plane].
    function Instances_Cull_Convex
      (Self     : Godot.RenderingServer.RenderingServer;
       Convex   : Godot.GArray;
-      Scenario : Godot.RID) return Godot.PackedInt64Array;
+      Scenario : Godot.RID := Godot.Empty) return Godot.PackedInt64Array;
 
+   --  Godot types: Material_Overrides is Array[RID]; the result is Array[Image].
    function Bake_Render_Uv_2
      (Self               : Godot.RenderingServer.RenderingServer;
       Base               : Godot.RID;
@@ -3612,7 +3628,7 @@ package Godot.RenderingServer is
       Points  : Godot.PackedVector2Array;
       Colors  : Godot.PackedColorArray;
       Uvs     : Godot.PackedVector2Array := Godot.Empty;
-      Texture : Godot.RID);
+      Texture : Godot.RID := Godot.Empty);
 
    procedure Canvas_Item_Add_Triangle_Array
      (Self    : Godot.RenderingServer.RenderingServer;
@@ -3623,7 +3639,7 @@ package Godot.RenderingServer is
       Uvs     : Godot.PackedVector2Array := Godot.Empty;
       Bones   : Godot.PackedInt32Array := Godot.Empty;
       Weights : Godot.PackedFloat32Array := Godot.Empty;
-      Texture : Godot.RID;
+      Texture : Godot.RID := Godot.Empty;
       Count   : Integer := -1);
 
    procedure Canvas_Item_Add_Mesh
@@ -3632,13 +3648,13 @@ package Godot.RenderingServer is
       Mesh      : Godot.RID;
       Transform : Godot.Transform2D := Godot.Transform2D'((1.0, 0.0), (0.0, 1.0), (0.0, 0.0));
       Modulate  : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
-      Texture   : Godot.RID);
+      Texture   : Godot.RID := Godot.Empty);
 
    procedure Canvas_Item_Add_Multimesh
      (Self    : Godot.RenderingServer.RenderingServer;
       Item    : Godot.RID;
       Mesh    : Godot.RID;
-      Texture : Godot.RID);
+      Texture : Godot.RID := Godot.Empty);
 
    procedure Canvas_Item_Add_Particles
      (Self      : Godot.RenderingServer.RenderingServer;
@@ -3723,6 +3739,7 @@ package Godot.RenderingServer is
       Instance  : Godot.RID;
       Parameter : Godot.StringName) return Godot.Variant;
 
+   --  Godot types: the result is Array[Dictionary].
    function Canvas_Item_Get_Instance_Shader_Parameter_List
      (Self     : Godot.RenderingServer.RenderingServer;
       Instance : Godot.RID) return Godot.GArray;
@@ -3930,6 +3947,7 @@ package Godot.RenderingServer is
 
    procedure Global_Shader_Parameter_Remove (Self : Godot.RenderingServer.RenderingServer; Name : Godot.StringName);
 
+   --  Godot types: the result is Array[StringName].
    function Global_Shader_Parameter_Get_List (Self : Godot.RenderingServer.RenderingServer) return Godot.GArray;
 
    procedure Global_Shader_Parameter_Set
@@ -4036,19 +4054,1214 @@ package Godot.RenderingServer is
      (Self    : Godot.RenderingServer.RenderingServer;
       Feature : Godot.RenderingServer.Features) return Boolean;
 
+   --  The methods above, called on the Singleton.
+   function Texture_2d_Create (Image_Value : Godot.Image.Image'Class) return Godot.RID;
+   function Texture_2d_Layered_Create
+     (Layers       : Godot.GArray;
+      Layered_Type : Godot.RenderingServer.TextureLayeredType) return Godot.RID;
+   function Texture_3d_Create
+     (Format_Value : Godot.Image.Format;
+      Width        : Integer;
+      Height       : Integer;
+      Depth        : Integer;
+      Mipmaps      : Boolean;
+      Data         : Godot.GArray) return Godot.RID;
+   function Texture_Proxy_Create (Base : Godot.RID) return Godot.RID;
+   function Texture_Create_From_Native_Handle
+     (Type_Value    : Godot.RenderingServer.TextureType;
+      Format_Value  : Godot.Image.Format;
+      Native_Handle : Interfaces.Unsigned_64;
+      Width         : Integer;
+      Height        : Integer;
+      Depth         : Integer;
+      Layers        : Integer := 1;
+      Layered_Type  : Godot.RenderingServer.TextureLayeredType := Godot.RenderingServer.TEXTURE_LAYERED_2D_ARRAY)
+     return Godot.RID;
+   function Texture_Drawable_Create
+     (Width        : Integer;
+      Height       : Integer;
+      Format       : Godot.RenderingServer.TextureDrawableFormat;
+      Color_Value  : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
+      With_Mipmaps : Boolean := False) return Godot.RID;
+   procedure Texture_2d_Update
+     (Texture     : Godot.RID;
+      Image_Value : Godot.Image.Image'Class;
+      Layer       : Integer);
+   procedure Texture_3d_Update (Texture : Godot.RID; Data : Godot.GArray);
+   procedure Texture_Proxy_Update (Texture : Godot.RID; Proxy_To : Godot.RID);
+   procedure Texture_Drawable_Blit_Rect
+     (Textures        : Godot.GArray;
+      Rect            : Godot.Rect2i;
+      Material        : Godot.RID;
+      Modulate        : Godot.Color;
+      Source_Textures : Godot.GArray;
+      To_Mipmap       : Integer := 0);
+   function Texture_2d_Placeholder_Create return Godot.RID;
+   function Texture_2d_Layered_Placeholder_Create
+     (Layered_Type : Godot.RenderingServer.TextureLayeredType) return Godot.RID;
+   function Texture_3d_Placeholder_Create return Godot.RID;
+   function Texture_2d_Get (Texture : Godot.RID) return Godot.Image.Image'Class;
+   function Texture_2d_Layer_Get (Texture : Godot.RID; Layer : Integer) return Godot.Image.Image'Class;
+   function Texture_3d_Get (Texture : Godot.RID) return Godot.GArray;
+   procedure Texture_Drawable_Generate_Mipmaps (Texture : Godot.RID);
+   function Texture_Drawable_Get_Default_Material return Godot.RID;
+   procedure Texture_Replace (Texture : Godot.RID; By_Texture : Godot.RID);
+   procedure Texture_Replace_Compatible (Texture : Godot.RID; By_Texture : Godot.RID);
+   procedure Texture_Set_Size_Override
+     (Texture : Godot.RID;
+      Width   : Integer;
+      Height  : Integer);
+   procedure Texture_Set_Path (Texture : Godot.RID; Path : Godot.GString);
+   function Texture_Get_Path (Texture : Godot.RID) return Godot.GString;
+   function Texture_Get_Format (Texture : Godot.RID) return Godot.Image.Format;
+   procedure Texture_Set_Force_Redraw_If_Visible (Texture : Godot.RID; Enable : Boolean);
+   function Texture_Rd_Create
+     (Rd_Texture : Godot.RID;
+      Layer_Type : Godot.RenderingServer.TextureLayeredType := Godot.RenderingServer.TEXTURE_LAYERED_2D_ARRAY)
+     return Godot.RID;
+   function Texture_Get_Rd_Texture (Texture : Godot.RID; Srgb : Boolean := False) return Godot.RID;
+   function Texture_Get_Native_Handle (Texture : Godot.RID; Srgb : Boolean := False) return Interfaces.Unsigned_64;
+   function Shader_Create return Godot.RID;
+   procedure Shader_Set_Code (Shader : Godot.RID; Code : Godot.GString);
+   procedure Shader_Set_Path_Hint (Shader : Godot.RID; Path : Godot.GString);
+   function Shader_Get_Code (Shader : Godot.RID) return Godot.GString;
+   function Get_Shader_Parameter_List (Shader : Godot.RID) return Godot.GArray;
+   function Shader_Get_Parameter_Default (Shader : Godot.RID; Name : Godot.StringName) return Godot.Variant;
+   procedure Shader_Set_Default_Texture_Parameter
+     (Shader  : Godot.RID;
+      Name    : Godot.StringName;
+      Texture : Godot.RID;
+      Index   : Integer := 0);
+   function Shader_Get_Default_Texture_Parameter
+     (Shader : Godot.RID;
+      Name   : Godot.StringName;
+      Index  : Integer := 0) return Godot.RID;
+   function Material_Create return Godot.RID;
+   procedure Material_Set_Shader (Shader_Material : Godot.RID; Shader : Godot.RID);
+   procedure Material_Set_Param
+     (Material  : Godot.RID;
+      Parameter : Godot.StringName;
+      Value     : Godot.Variant);
+   function Material_Get_Param (Material : Godot.RID; Parameter : Godot.StringName) return Godot.Variant;
+   procedure Material_Set_Render_Priority (Material : Godot.RID; Priority : Integer);
+   procedure Material_Set_Next_Pass (Material : Godot.RID; Next_Material : Godot.RID);
+   procedure Material_Set_Use_Debanding (Enable : Boolean);
+   function Mesh_Create_From_Surfaces (Surfaces : Godot.GArray; Blend_Shape_Count : Integer := 0) return Godot.RID;
+   function Mesh_Create return Godot.RID;
+   function Mesh_Surface_Get_Format_Offset
+     (Format       : Godot.RenderingServer.ArrayFormat;
+      Vertex_Count : Integer;
+      Array_Index  : Integer) return Interfaces.Unsigned_32;
+   function Mesh_Surface_Get_Format_Vertex_Stride
+     (Format       : Godot.RenderingServer.ArrayFormat;
+      Vertex_Count : Integer) return Interfaces.Unsigned_32;
+   function Mesh_Surface_Get_Format_Normal_Tangent_Stride
+     (Format       : Godot.RenderingServer.ArrayFormat;
+      Vertex_Count : Integer) return Interfaces.Unsigned_32;
+   function Mesh_Surface_Get_Format_Attribute_Stride
+     (Format       : Godot.RenderingServer.ArrayFormat;
+      Vertex_Count : Integer) return Interfaces.Unsigned_32;
+   function Mesh_Surface_Get_Format_Skin_Stride
+     (Format       : Godot.RenderingServer.ArrayFormat;
+      Vertex_Count : Integer) return Interfaces.Unsigned_32;
+   function Mesh_Surface_Get_Format_Index_Stride
+     (Format       : Godot.RenderingServer.ArrayFormat;
+      Vertex_Count : Integer) return Interfaces.Unsigned_32;
+   procedure Mesh_Add_Surface (Mesh : Godot.RID; Surface : Godot.Dictionary);
+   procedure Mesh_Add_Surface_From_Arrays
+     (Mesh            : Godot.RID;
+      Primitive       : Godot.RenderingServer.PrimitiveType;
+      Arrays          : Godot.GArray;
+      Blend_Shapes    : Godot.GArray := Godot.Empty;
+      Lods            : Godot.Dictionary := Godot.Empty;
+      Compress_Format : Godot.RenderingServer.ArrayFormat := Godot.RenderingServer.ArrayFormat (0));
+   function Mesh_Get_Blend_Shape_Count (Mesh : Godot.RID) return Integer;
+   procedure Mesh_Set_Blend_Shape_Mode (Mesh : Godot.RID; Mode : Godot.RenderingServer.BlendShapeMode);
+   function Mesh_Get_Blend_Shape_Mode (Mesh : Godot.RID) return Godot.RenderingServer.BlendShapeMode;
+   procedure Mesh_Surface_Set_Material
+     (Mesh     : Godot.RID;
+      Surface  : Integer;
+      Material : Godot.RID);
+   function Mesh_Surface_Get_Material (Mesh : Godot.RID; Surface : Integer) return Godot.RID;
+   function Mesh_Get_Surface (Mesh : Godot.RID; Surface : Integer) return Godot.Dictionary;
+   function Mesh_Surface_Get_Arrays (Mesh : Godot.RID; Surface : Integer) return Godot.GArray;
+   function Mesh_Surface_Get_Blend_Shape_Arrays (Mesh : Godot.RID; Surface : Integer) return Godot.GArray;
+   function Mesh_Get_Surface_Count (Mesh : Godot.RID) return Integer;
+   procedure Mesh_Set_Custom_Aabb (Mesh : Godot.RID; Aabb_Value : Godot.AABB);
+   function Mesh_Get_Custom_Aabb (Mesh : Godot.RID) return Godot.AABB;
+   procedure Mesh_Surface_Remove (Mesh : Godot.RID; Surface : Integer);
+   procedure Mesh_Clear (Mesh : Godot.RID);
+   procedure Mesh_Surface_Update_Vertex_Region
+     (Mesh    : Godot.RID;
+      Surface : Integer;
+      Offset  : Integer;
+      Data    : Godot.PackedByteArray);
+   procedure Mesh_Surface_Update_Attribute_Region
+     (Mesh    : Godot.RID;
+      Surface : Integer;
+      Offset  : Integer;
+      Data    : Godot.PackedByteArray);
+   procedure Mesh_Surface_Update_Skin_Region
+     (Mesh    : Godot.RID;
+      Surface : Integer;
+      Offset  : Integer;
+      Data    : Godot.PackedByteArray);
+   procedure Mesh_Surface_Update_Index_Region
+     (Mesh    : Godot.RID;
+      Surface : Integer;
+      Offset  : Integer;
+      Data    : Godot.PackedByteArray);
+   function Mesh_Surface_Get_Vertex_Buffer_Rd_Rid (Mesh : Godot.RID; Surface : Integer) return Godot.RID;
+   function Mesh_Surface_Get_Attribute_Buffer_Rd_Rid (Mesh : Godot.RID; Surface : Integer) return Godot.RID;
+   function Mesh_Surface_Get_Skin_Buffer_Rd_Rid (Mesh : Godot.RID; Surface : Integer) return Godot.RID;
+   function Mesh_Surface_Get_Index_Buffer_Rd_Rid (Mesh : Godot.RID; Surface : Integer) return Godot.RID;
+   procedure Mesh_Set_Shadow_Mesh (Mesh : Godot.RID; Shadow_Mesh : Godot.RID);
+   function Multimesh_Create return Godot.RID;
+   procedure Multimesh_Allocate_Data
+     (Multimesh          : Godot.RID;
+      Instances          : Integer;
+      Transform_Format   : Godot.RenderingServer.MultimeshTransformFormat;
+      Color_Format       : Boolean := False;
+      Custom_Data_Format : Boolean := False;
+      Use_Indirect       : Boolean := False);
+   function Multimesh_Get_Instance_Count (Multimesh : Godot.RID) return Integer;
+   procedure Multimesh_Set_Mesh (Multimesh : Godot.RID; Mesh : Godot.RID);
+   procedure Multimesh_Instance_Set_Transform
+     (Multimesh : Godot.RID;
+      Index     : Integer;
+      Transform : Godot.Transform3D);
+   procedure Multimesh_Instance_Set_Transform_2d
+     (Multimesh : Godot.RID;
+      Index     : Integer;
+      Transform : Godot.Transform2D);
+   procedure Multimesh_Instance_Set_Color
+     (Multimesh   : Godot.RID;
+      Index       : Integer;
+      Color_Value : Godot.Color);
+   procedure Multimesh_Instance_Set_Custom_Data
+     (Multimesh   : Godot.RID;
+      Index       : Integer;
+      Custom_Data : Godot.Color);
+   function Multimesh_Get_Mesh (Multimesh : Godot.RID) return Godot.RID;
+   function Multimesh_Get_Aabb (Multimesh : Godot.RID) return Godot.AABB;
+   procedure Multimesh_Set_Custom_Aabb (Multimesh : Godot.RID; Aabb_Value : Godot.AABB);
+   function Multimesh_Get_Custom_Aabb (Multimesh : Godot.RID) return Godot.AABB;
+   function Multimesh_Instance_Get_Transform (Multimesh : Godot.RID; Index : Integer) return Godot.Transform3D;
+   function Multimesh_Instance_Get_Transform_2d (Multimesh : Godot.RID; Index : Integer) return Godot.Transform2D;
+   function Multimesh_Instance_Get_Color (Multimesh : Godot.RID; Index : Integer) return Godot.Color;
+   function Multimesh_Instance_Get_Custom_Data (Multimesh : Godot.RID; Index : Integer) return Godot.Color;
+   procedure Multimesh_Set_Visible_Instances (Multimesh : Godot.RID; Visible : Integer);
+   function Multimesh_Get_Visible_Instances (Multimesh : Godot.RID) return Integer;
+   procedure Multimesh_Set_Buffer (Multimesh : Godot.RID; Buffer : Godot.PackedFloat32Array);
+   function Multimesh_Get_Command_Buffer_Rd_Rid (Multimesh : Godot.RID) return Godot.RID;
+   function Multimesh_Get_Buffer_Rd_Rid (Multimesh : Godot.RID) return Godot.RID;
+   function Multimesh_Get_Buffer (Multimesh : Godot.RID) return Godot.PackedFloat32Array;
+   procedure Multimesh_Set_Buffer_Interpolated
+     (Multimesh       : Godot.RID;
+      Buffer          : Godot.PackedFloat32Array;
+      Buffer_Previous : Godot.PackedFloat32Array);
+   procedure Multimesh_Set_Physics_Interpolated (Multimesh : Godot.RID; Interpolated : Boolean);
+   procedure Multimesh_Set_Physics_Interpolation_Quality
+     (Multimesh : Godot.RID;
+      Quality   : Godot.RenderingServer.MultimeshPhysicsInterpolationQuality);
+   procedure Multimesh_Instance_Reset_Physics_Interpolation (Multimesh : Godot.RID; Index : Integer);
+   procedure Multimesh_Instances_Reset_Physics_Interpolation (Multimesh : Godot.RID);
+   function Skeleton_Create return Godot.RID;
+   procedure Skeleton_Allocate_Data
+     (Skeleton       : Godot.RID;
+      Bones          : Integer;
+      Is_2d_Skeleton : Boolean := False);
+   function Skeleton_Get_Bone_Count (Skeleton : Godot.RID) return Integer;
+   procedure Skeleton_Bone_Set_Transform
+     (Skeleton  : Godot.RID;
+      Bone      : Integer;
+      Transform : Godot.Transform3D);
+   function Skeleton_Bone_Get_Transform (Skeleton : Godot.RID; Bone : Integer) return Godot.Transform3D;
+   procedure Skeleton_Bone_Set_Transform_2d
+     (Skeleton  : Godot.RID;
+      Bone      : Integer;
+      Transform : Godot.Transform2D);
+   function Skeleton_Bone_Get_Transform_2d (Skeleton : Godot.RID; Bone : Integer) return Godot.Transform2D;
+   procedure Skeleton_Set_Base_Transform_2d (Skeleton : Godot.RID; Base_Transform : Godot.Transform2D);
+   function Directional_Light_Create return Godot.RID;
+   function Omni_Light_Create return Godot.RID;
+   function Spot_Light_Create return Godot.RID;
+   function Area_Light_Create return Godot.RID;
+   procedure Light_Set_Color (Light : Godot.RID; Color_Value : Godot.Color);
+   procedure Light_Set_Param
+     (Light : Godot.RID;
+      Param : Godot.RenderingServer.LightParam;
+      Value : Float);
+   procedure Light_Set_Shadow (Light : Godot.RID; Enabled : Boolean);
+   procedure Light_Set_Projector (Light : Godot.RID; Texture : Godot.RID);
+   procedure Light_Set_Negative (Light : Godot.RID; Enable : Boolean);
+   procedure Light_Set_Cull_Mask (Light : Godot.RID; Mask : Interfaces.Unsigned_32);
+   procedure Light_Set_Distance_Fade
+     (Decal       : Godot.RID;
+      Enabled     : Boolean;
+      Begin_Value : Float;
+      Shadow      : Float;
+      Length      : Float);
+   procedure Light_Set_Reverse_Cull_Face_Mode (Light : Godot.RID; Enabled : Boolean);
+   procedure Light_Set_Shadow_Caster_Mask (Light : Godot.RID; Mask : Interfaces.Unsigned_32);
+   procedure Light_Set_Bake_Mode (Light : Godot.RID; Bake_Mode : Godot.RenderingServer.LightBakeMode);
+   procedure Light_Set_Max_Sdfgi_Cascade (Light : Godot.RID; Cascade : Interfaces.Unsigned_32);
+   procedure Light_Set_Allow_Contact_Shadows (Light : Godot.RID; Enable : Boolean);
+   procedure Light_Omni_Set_Shadow_Mode (Light : Godot.RID; Mode : Godot.RenderingServer.LightOmniShadowMode);
+   procedure Light_Directional_Set_Shadow_Mode
+     (Light : Godot.RID;
+      Mode  : Godot.RenderingServer.LightDirectionalShadowMode);
+   procedure Light_Directional_Set_Blend_Splits (Light : Godot.RID; Enable : Boolean);
+   procedure Light_Directional_Set_Sky_Mode (Light : Godot.RID; Mode : Godot.RenderingServer.LightDirectionalSkyMode);
+   procedure Light_Area_Set_Size (Light : Godot.RID; Size : Godot.Vector2);
+   procedure Light_Area_Set_Normalize_Energy (Light : Godot.RID; Enable : Boolean);
+   procedure Light_Projectors_Set_Filter (Filter : Godot.RenderingServer.LightProjectorFilter);
+   procedure Lightmaps_Set_Bicubic_Filter (Enable : Boolean);
+   procedure Positional_Soft_Shadow_Filter_Set_Quality (Quality : Godot.RenderingServer.ShadowQuality);
+   procedure Directional_Soft_Shadow_Filter_Set_Quality (Quality : Godot.RenderingServer.ShadowQuality);
+   procedure Directional_Shadow_Atlas_Set_Size (Size : Integer; Is_16bits : Boolean);
+   function Reflection_Probe_Create return Godot.RID;
+   procedure Reflection_Probe_Set_Update_Mode
+     (Probe : Godot.RID;
+      Mode  : Godot.RenderingServer.ReflectionProbeUpdateMode);
+   procedure Reflection_Probe_Set_Intensity (Probe : Godot.RID; Intensity : Float);
+   procedure Reflection_Probe_Set_Blend_Distance (Probe : Godot.RID; Blend_Distance : Float);
+   procedure Reflection_Probe_Set_Ambient_Mode
+     (Probe : Godot.RID;
+      Mode  : Godot.RenderingServer.ReflectionProbeAmbientMode);
+   procedure Reflection_Probe_Set_Ambient_Color (Probe : Godot.RID; Color_Value : Godot.Color);
+   procedure Reflection_Probe_Set_Ambient_Energy (Probe : Godot.RID; Energy : Float);
+   procedure Reflection_Probe_Set_Max_Distance (Probe : Godot.RID; Distance : Float);
+   procedure Reflection_Probe_Set_Size (Probe : Godot.RID; Size : Godot.Vector3);
+   procedure Reflection_Probe_Set_Origin_Offset (Probe : Godot.RID; Offset : Godot.Vector3);
+   procedure Reflection_Probe_Set_As_Interior (Probe : Godot.RID; Enable : Boolean);
+   procedure Reflection_Probe_Set_Enable_Box_Projection (Probe : Godot.RID; Enable : Boolean);
+   procedure Reflection_Probe_Set_Enable_Shadows (Probe : Godot.RID; Enable : Boolean);
+   procedure Reflection_Probe_Set_Cull_Mask (Probe : Godot.RID; Layers : Interfaces.Unsigned_32);
+   procedure Reflection_Probe_Set_Reflection_Mask (Probe : Godot.RID; Layers : Interfaces.Unsigned_32);
+   procedure Reflection_Probe_Set_Resolution (Probe : Godot.RID; Resolution : Integer);
+   procedure Reflection_Probe_Set_Mesh_Lod_Threshold (Probe : Godot.RID; Pixels : Float);
+   function Decal_Create return Godot.RID;
+   procedure Decal_Set_Size (Decal : Godot.RID; Size : Godot.Vector3);
+   procedure Decal_Set_Texture
+     (Decal      : Godot.RID;
+      Type_Value : Godot.RenderingServer.DecalTexture;
+      Texture    : Godot.RID);
+   procedure Decal_Set_Emission_Energy (Decal : Godot.RID; Energy : Float);
+   procedure Decal_Set_Albedo_Mix (Decal : Godot.RID; Albedo_Mix : Float);
+   procedure Decal_Set_Modulate (Decal : Godot.RID; Color_Value : Godot.Color);
+   procedure Decal_Set_Cull_Mask (Decal : Godot.RID; Mask : Interfaces.Unsigned_32);
+   procedure Decal_Set_Distance_Fade
+     (Decal       : Godot.RID;
+      Enabled     : Boolean;
+      Begin_Value : Float;
+      Length      : Float);
+   procedure Decal_Set_Fade
+     (Decal : Godot.RID;
+      Above : Float;
+      Below : Float);
+   procedure Decal_Set_Normal_Fade (Decal : Godot.RID; Fade : Float);
+   procedure Decals_Set_Filter (Filter : Godot.RenderingServer.DecalFilter);
+   procedure Gi_Set_Use_Half_Resolution (Half_Resolution : Boolean);
+   function Voxel_Gi_Create return Godot.RID;
+   procedure Voxel_Gi_Allocate_Data
+     (Voxel_Gi       : Godot.RID;
+      To_Cell_Xform  : Godot.Transform3D;
+      Aabb_Value     : Godot.AABB;
+      Octree_Size    : Godot.Vector3i;
+      Octree_Cells   : Godot.PackedByteArray;
+      Data_Cells     : Godot.PackedByteArray;
+      Distance_Field : Godot.PackedByteArray;
+      Level_Counts   : Godot.PackedInt32Array);
+   function Voxel_Gi_Get_Octree_Size (Voxel_Gi : Godot.RID) return Godot.Vector3i;
+   function Voxel_Gi_Get_Octree_Cells (Voxel_Gi : Godot.RID) return Godot.PackedByteArray;
+   function Voxel_Gi_Get_Data_Cells (Voxel_Gi : Godot.RID) return Godot.PackedByteArray;
+   function Voxel_Gi_Get_Distance_Field (Voxel_Gi : Godot.RID) return Godot.PackedByteArray;
+   function Voxel_Gi_Get_Level_Counts (Voxel_Gi : Godot.RID) return Godot.PackedInt32Array;
+   function Voxel_Gi_Get_To_Cell_Xform (Voxel_Gi : Godot.RID) return Godot.Transform3D;
+   procedure Voxel_Gi_Set_Dynamic_Range (Voxel_Gi : Godot.RID; Range_Value : Float);
+   procedure Voxel_Gi_Set_Propagation (Voxel_Gi : Godot.RID; Amount : Float);
+   procedure Voxel_Gi_Set_Energy (Voxel_Gi : Godot.RID; Energy : Float);
+   procedure Voxel_Gi_Set_Baked_Exposure_Normalization (Voxel_Gi : Godot.RID; Baked_Exposure : Float);
+   procedure Voxel_Gi_Set_Bias (Voxel_Gi : Godot.RID; Bias : Float);
+   procedure Voxel_Gi_Set_Normal_Bias (Voxel_Gi : Godot.RID; Bias : Float);
+   procedure Voxel_Gi_Set_Interior (Voxel_Gi : Godot.RID; Enable : Boolean);
+   procedure Voxel_Gi_Set_Use_Two_Bounces (Voxel_Gi : Godot.RID; Enable : Boolean);
+   procedure Voxel_Gi_Set_Quality (Quality : Godot.RenderingServer.VoxelGIQuality);
+   function Lightmap_Create return Godot.RID;
+   procedure Lightmap_Set_Textures
+     (Lightmap : Godot.RID;
+      Light    : Godot.RID;
+      Uses_Sh  : Boolean);
+   procedure Lightmap_Set_Probe_Bounds (Lightmap : Godot.RID; Bounds : Godot.AABB);
+   procedure Lightmap_Set_Probe_Interior (Lightmap : Godot.RID; Interior : Boolean);
+   procedure Lightmap_Set_Probe_Capture_Data
+     (Lightmap   : Godot.RID;
+      Points     : Godot.PackedVector3Array;
+      Point_Sh   : Godot.PackedColorArray;
+      Tetrahedra : Godot.PackedInt32Array;
+      Bsp_Tree   : Godot.PackedInt32Array);
+   function Lightmap_Get_Probe_Capture_Points (Lightmap : Godot.RID) return Godot.PackedVector3Array;
+   function Lightmap_Get_Probe_Capture_Sh (Lightmap : Godot.RID) return Godot.PackedColorArray;
+   function Lightmap_Get_Probe_Capture_Tetrahedra (Lightmap : Godot.RID) return Godot.PackedInt32Array;
+   function Lightmap_Get_Probe_Capture_Bsp_Tree (Lightmap : Godot.RID) return Godot.PackedInt32Array;
+   procedure Lightmap_Set_Baked_Exposure_Normalization (Lightmap : Godot.RID; Baked_Exposure : Float);
+   procedure Lightmap_Set_Probe_Capture_Update_Speed (Speed : Float);
+   function Particles_Create return Godot.RID;
+   procedure Particles_Set_Mode (Particles : Godot.RID; Mode : Godot.RenderingServer.ParticlesMode);
+   procedure Particles_Set_Emitting (Particles : Godot.RID; Emitting : Boolean);
+   function Particles_Get_Emitting (Particles : Godot.RID) return Boolean;
+   procedure Particles_Set_Amount (Particles : Godot.RID; Amount : Integer);
+   procedure Particles_Set_Amount_Ratio (Particles : Godot.RID; Ratio : Float);
+   procedure Particles_Set_Lifetime (Particles : Godot.RID; Lifetime : Long_Float);
+   procedure Particles_Set_One_Shot (Particles : Godot.RID; One_Shot : Boolean);
+   procedure Particles_Set_Pre_Process_Time (Particles : Godot.RID; Time : Long_Float);
+   procedure Particles_Request_Process_Time
+     (Particles             : Godot.RID;
+      Process_Time          : Float;
+      Process_Time_Residual : Float := 0.0);
+   procedure Particles_Set_Explosiveness_Ratio (Particles : Godot.RID; Ratio : Float);
+   procedure Particles_Set_Randomness_Ratio (Particles : Godot.RID; Ratio : Float);
+   procedure Particles_Set_Interp_To_End (Particles : Godot.RID; Factor : Float);
+   procedure Particles_Set_Emitter_Velocity (Particles : Godot.RID; Velocity : Godot.Vector3);
+   procedure Particles_Set_Custom_Aabb (Particles : Godot.RID; Aabb_Value : Godot.AABB);
+   procedure Particles_Set_Speed_Scale (Particles : Godot.RID; Scale : Long_Float);
+   procedure Particles_Set_Use_Local_Coordinates (Particles : Godot.RID; Enable : Boolean);
+   procedure Particles_Set_Process_Material (Particles : Godot.RID; Material : Godot.RID);
+   procedure Particles_Set_Fixed_Fps (Particles : Godot.RID; Fps : Integer);
+   procedure Particles_Set_Interpolate (Particles : Godot.RID; Enable : Boolean);
+   procedure Particles_Set_Fractional_Delta (Particles : Godot.RID; Enable : Boolean);
+   procedure Particles_Set_Collision_Base_Size (Particles : Godot.RID; Size : Float);
+   procedure Particles_Set_Transform_Align
+     (Particles : Godot.RID;
+      Align     : Godot.RenderingServer.ParticlesTransformAlign);
+   procedure Particles_Set_Transform_Align_Channel_Filter
+     (Particles      : Godot.RID;
+      Channel_Filter : Godot.RenderingServer.ParticlesTransformAlignCustomSrc);
+   procedure Particles_Set_Transform_Align_Axis
+     (Particles     : Godot.RID;
+      Rotation_Axis : Godot.RenderingServer.ParticlesTransformAlignAxis);
+   procedure Particles_Set_Trails
+     (Particles  : Godot.RID;
+      Enable     : Boolean;
+      Length_Sec : Float);
+   procedure Particles_Set_Trail_Bind_Poses (Particles : Godot.RID; Bind_Poses : Godot.GArray);
+   function Particles_Is_Inactive (Particles : Godot.RID) return Boolean;
+   procedure Particles_Request_Process (Particles : Godot.RID);
+   procedure Particles_Restart (Particles : Godot.RID);
+   procedure Particles_Set_Subemitter (Particles : Godot.RID; Subemitter_Particles : Godot.RID);
+   procedure Particles_Emit
+     (Particles   : Godot.RID;
+      Transform   : Godot.Transform3D;
+      Velocity    : Godot.Vector3;
+      Color_Value : Godot.Color;
+      Custom      : Godot.Color;
+      Emit_Flags  : Interfaces.Unsigned_32);
+   procedure Particles_Set_Draw_Order (Particles : Godot.RID; Order : Godot.RenderingServer.ParticlesDrawOrder);
+   procedure Particles_Set_Draw_Passes (Particles : Godot.RID; Count : Integer);
+   procedure Particles_Set_Draw_Pass_Mesh
+     (Particles : Godot.RID;
+      Pass      : Integer;
+      Mesh      : Godot.RID);
+   function Particles_Get_Current_Aabb (Particles : Godot.RID) return Godot.AABB;
+   procedure Particles_Set_Emission_Transform (Particles : Godot.RID; Transform : Godot.Transform3D);
+   function Particles_Collision_Create return Godot.RID;
+   procedure Particles_Collision_Set_Collision_Type
+     (Particles_Collision : Godot.RID;
+      Type_Value          : Godot.RenderingServer.ParticlesCollisionType);
+   procedure Particles_Collision_Set_Cull_Mask (Particles_Collision : Godot.RID; Mask : Interfaces.Unsigned_32);
+   procedure Particles_Collision_Set_Sphere_Radius (Particles_Collision : Godot.RID; Radius : Float);
+   procedure Particles_Collision_Set_Box_Extents (Particles_Collision : Godot.RID; Extents : Godot.Vector3);
+   procedure Particles_Collision_Set_Attractor_Strength (Particles_Collision : Godot.RID; Strength : Float);
+   procedure Particles_Collision_Set_Attractor_Directionality (Particles_Collision : Godot.RID; Amount : Float);
+   procedure Particles_Collision_Set_Attractor_Attenuation (Particles_Collision : Godot.RID; Curve : Float);
+   procedure Particles_Collision_Set_Field_Texture (Particles_Collision : Godot.RID; Texture : Godot.RID);
+   procedure Particles_Collision_Height_Field_Update (Particles_Collision : Godot.RID);
+   procedure Particles_Collision_Set_Height_Field_Resolution
+     (Particles_Collision : Godot.RID;
+      Resolution          : Godot.RenderingServer.ParticlesCollisionHeightfieldResolution);
+   procedure Particles_Collision_Set_Height_Field_Mask
+     (Particles_Collision : Godot.RID;
+      Mask                : Interfaces.Unsigned_32);
+   function Fog_Volume_Create return Godot.RID;
+   procedure Fog_Volume_Set_Shape (Fog_Volume : Godot.RID; Shape : Godot.RenderingServer.FogVolumeShape);
+   procedure Fog_Volume_Set_Size (Fog_Volume : Godot.RID; Size : Godot.Vector3);
+   procedure Fog_Volume_Set_Material (Fog_Volume : Godot.RID; Material : Godot.RID);
+   function Visibility_Notifier_Create return Godot.RID;
+   procedure Visibility_Notifier_Set_Aabb (Notifier : Godot.RID; Aabb_Value : Godot.AABB);
+   procedure Visibility_Notifier_Set_Callbacks
+     (Notifier       : Godot.RID;
+      Enter_Callable : Godot.Callable;
+      Exit_Callable  : Godot.Callable);
+   function Occluder_Create return Godot.RID;
+   procedure Occluder_Set_Mesh
+     (Occluder : Godot.RID;
+      Vertices : Godot.PackedVector3Array;
+      Indices  : Godot.PackedInt32Array);
+   function Camera_Create return Godot.RID;
+   procedure Camera_Set_Perspective
+     (Camera       : Godot.RID;
+      Fovy_Degrees : Float;
+      Z_Near       : Float;
+      Z_Far        : Float);
+   procedure Camera_Set_Orthogonal
+     (Camera : Godot.RID;
+      Size   : Float;
+      Z_Near : Float;
+      Z_Far  : Float);
+   procedure Camera_Set_Frustum
+     (Camera : Godot.RID;
+      Size   : Float;
+      Offset : Godot.Vector2;
+      Z_Near : Float;
+      Z_Far  : Float);
+   procedure Camera_Set_Xr_Projections
+     (Camera      : Godot.RID;
+      Projections : Godot.GArray;
+      Offsets     : Godot.GArray := Godot.Empty);
+   procedure Camera_Set_Transform (Camera : Godot.RID; Transform : Godot.Transform3D);
+   procedure Camera_Set_Cull_Mask (Camera : Godot.RID; Layers : Interfaces.Unsigned_32);
+   procedure Camera_Set_Environment (Camera : Godot.RID; Env : Godot.RID);
+   procedure Camera_Set_Camera_Attributes (Camera : Godot.RID; Effects : Godot.RID);
+   procedure Camera_Set_Compositor (Camera : Godot.RID; Compositor : Godot.RID);
+   procedure Camera_Set_Use_Vertical_Aspect (Camera : Godot.RID; Enable : Boolean);
+   function Viewport_Create return Godot.RID;
+   procedure Viewport_Set_Use_Xr (Viewport : Godot.RID; Use_Xr : Boolean);
+   procedure Viewport_Set_Size
+     (Viewport   : Godot.RID;
+      Width      : Integer;
+      Height     : Integer;
+      View_Count : Integer := 1);
+   procedure Viewport_Set_Active (Viewport : Godot.RID; Active : Boolean);
+   procedure Viewport_Set_Parent_Viewport (Viewport : Godot.RID; Parent_Viewport : Godot.RID);
+   procedure Viewport_Attach_To_Screen
+     (Viewport : Godot.RID;
+      Rect     : Godot.Rect2 := Godot.Rect2'((0.0, 0.0), (0.0, 0.0));
+      Screen   : Integer := 0);
+   procedure Viewport_Set_Render_Direct_To_Screen (Viewport : Godot.RID; Enabled : Boolean);
+   procedure Viewport_Set_Canvas_Cull_Mask (Viewport : Godot.RID; Canvas_Cull_Mask : Interfaces.Unsigned_32);
+   procedure Viewport_Set_Scaling_3d_Mode
+     (Viewport        : Godot.RID;
+      Scaling_3d_Mode : Godot.RenderingServer.ViewportScaling3DMode);
+   procedure Viewport_Set_Scaling_3d_Scale (Viewport : Godot.RID; Scale : Float);
+   procedure Viewport_Set_Fsr_Sharpness (Viewport : Godot.RID; Sharpness : Float);
+   procedure Viewport_Set_Texture_Mipmap_Bias (Viewport : Godot.RID; Mipmap_Bias : Float);
+   procedure Viewport_Set_Anisotropic_Filtering_Level
+     (Viewport                    : Godot.RID;
+      Anisotropic_Filtering_Level : Godot.RenderingServer.ViewportAnisotropicFiltering);
+   procedure Viewport_Set_Update_Mode (Viewport : Godot.RID; Update_Mode : Godot.RenderingServer.ViewportUpdateMode);
+   function Viewport_Get_Update_Mode (Viewport : Godot.RID) return Godot.RenderingServer.ViewportUpdateMode;
+   procedure Viewport_Set_Clear_Mode (Viewport : Godot.RID; Clear_Mode : Godot.RenderingServer.ViewportClearMode);
+   function Viewport_Get_Render_Target (Viewport : Godot.RID) return Godot.RID;
+   function Viewport_Get_Texture (Viewport : Godot.RID) return Godot.RID;
+   procedure Viewport_Set_Disable_3d (Viewport : Godot.RID; Disable : Boolean);
+   procedure Viewport_Set_Disable_2d (Viewport : Godot.RID; Disable : Boolean);
+   procedure Viewport_Set_Environment_Mode
+     (Viewport : Godot.RID;
+      Mode     : Godot.RenderingServer.ViewportEnvironmentMode);
+   procedure Viewport_Attach_Camera (Viewport : Godot.RID; Camera : Godot.RID);
+   procedure Viewport_Set_Scenario (Viewport : Godot.RID; Scenario : Godot.RID);
+   procedure Viewport_Attach_Canvas (Viewport : Godot.RID; Canvas : Godot.RID);
+   procedure Viewport_Remove_Canvas (Viewport : Godot.RID; Canvas : Godot.RID);
+   procedure Viewport_Set_Snap_2d_Transforms_To_Pixel (Viewport : Godot.RID; Enabled : Boolean);
+   procedure Viewport_Set_Snap_2d_Vertices_To_Pixel (Viewport : Godot.RID; Enabled : Boolean);
+   procedure Viewport_Set_Default_Canvas_Item_Texture_Filter
+     (Viewport : Godot.RID;
+      Filter   : Godot.RenderingServer.CanvasItemTextureFilter);
+   procedure Viewport_Set_Default_Canvas_Item_Texture_Repeat
+     (Viewport : Godot.RID;
+      Repeat   : Godot.RenderingServer.CanvasItemTextureRepeat);
+   procedure Viewport_Set_Canvas_Transform
+     (Viewport : Godot.RID;
+      Canvas   : Godot.RID;
+      Offset   : Godot.Transform2D);
+   procedure Viewport_Set_Canvas_Stacking
+     (Viewport : Godot.RID;
+      Canvas   : Godot.RID;
+      Layer    : Integer;
+      Sublayer : Integer);
+   procedure Viewport_Set_Transparent_Background (Viewport : Godot.RID; Enabled : Boolean);
+   procedure Viewport_Set_Global_Canvas_Transform (Viewport : Godot.RID; Transform : Godot.Transform2D);
+   procedure Viewport_Set_Sdf_Oversize_And_Scale
+     (Viewport : Godot.RID;
+      Oversize : Godot.RenderingServer.ViewportSDFOversize;
+      Scale    : Godot.RenderingServer.ViewportSDFScale);
+   procedure Viewport_Set_Positional_Shadow_Atlas_Size
+     (Viewport    : Godot.RID;
+      Size        : Integer;
+      Use_16_Bits : Boolean := False);
+   procedure Viewport_Set_Positional_Shadow_Atlas_Quadrant_Subdivision
+     (Viewport    : Godot.RID;
+      Quadrant    : Integer;
+      Subdivision : Integer);
+   procedure Viewport_Set_Msaa_3d (Viewport : Godot.RID; Msaa : Godot.RenderingServer.ViewportMSAA);
+   procedure Viewport_Set_Msaa_2d (Viewport : Godot.RID; Msaa : Godot.RenderingServer.ViewportMSAA);
+   procedure Viewport_Set_Use_Hdr_2d (Viewport : Godot.RID; Enabled : Boolean);
+   procedure Viewport_Set_Screen_Space_Aa (Viewport : Godot.RID; Mode : Godot.RenderingServer.ViewportScreenSpaceAA);
+   procedure Viewport_Set_Use_Taa (Viewport : Godot.RID; Enable : Boolean);
+   procedure Viewport_Set_Use_Debanding (Viewport : Godot.RID; Enable : Boolean);
+   procedure Viewport_Set_Use_Occlusion_Culling (Viewport : Godot.RID; Enable : Boolean);
+   procedure Viewport_Set_Occlusion_Rays_Per_Thread (Rays_Per_Thread : Integer);
+   procedure Viewport_Set_Occlusion_Culling_Build_Quality
+     (Quality : Godot.RenderingServer.ViewportOcclusionCullingBuildQuality);
+   function Viewport_Get_Render_Info
+     (Viewport   : Godot.RID;
+      Type_Value : Godot.RenderingServer.ViewportRenderInfoType;
+      Info       : Godot.RenderingServer.ViewportRenderInfo) return Integer;
+   procedure Viewport_Set_Debug_Draw (Viewport : Godot.RID; Draw : Godot.RenderingServer.ViewportDebugDraw);
+   procedure Viewport_Set_Measure_Render_Time (Viewport : Godot.RID; Enable : Boolean);
+   function Viewport_Get_Measured_Render_Time_Cpu (Viewport : Godot.RID) return Long_Float;
+   function Viewport_Get_Measured_Render_Time_Gpu (Viewport : Godot.RID) return Long_Float;
+   procedure Viewport_Set_Vrs_Mode (Viewport : Godot.RID; Mode : Godot.RenderingServer.ViewportVRSMode);
+   procedure Viewport_Set_Vrs_Update_Mode (Viewport : Godot.RID; Mode : Godot.RenderingServer.ViewportVRSUpdateMode);
+   procedure Viewport_Set_Vrs_Texture (Viewport : Godot.RID; Texture : Godot.RID);
+   function Sky_Create return Godot.RID;
+   procedure Sky_Set_Radiance_Size (Sky : Godot.RID; Radiance_Size : Integer);
+   procedure Sky_Set_Mode (Sky : Godot.RID; Mode : Godot.RenderingServer.SkyMode);
+   procedure Sky_Set_Material (Sky : Godot.RID; Material : Godot.RID);
+   function Sky_Bake_Panorama
+     (Sky             : Godot.RID;
+      Energy          : Float;
+      Bake_Irradiance : Boolean;
+      Size            : Godot.Vector2i) return Godot.Image.Image'Class;
+   function Compositor_Effect_Create return Godot.RID;
+   procedure Compositor_Effect_Set_Enabled (Effect : Godot.RID; Enabled : Boolean);
+   procedure Compositor_Effect_Set_Callback
+     (Effect        : Godot.RID;
+      Callback_Type : Godot.RenderingServer.CompositorEffectCallbackType;
+      Callback      : Godot.Callable);
+   procedure Compositor_Effect_Set_Flag
+     (Effect : Godot.RID;
+      Flag   : Godot.RenderingServer.CompositorEffectFlags;
+      Set    : Boolean);
+   function Compositor_Create return Godot.RID;
+   procedure Compositor_Set_Compositor_Effects (Compositor : Godot.RID; Effects : Godot.GArray);
+   function Environment_Create return Godot.RID;
+   procedure Environment_Set_Background (Env : Godot.RID; Bg : Godot.RenderingServer.EnvironmentBG);
+   procedure Environment_Set_Camera_Id (Env : Godot.RID; Id : Integer);
+   procedure Environment_Set_Sky (Env : Godot.RID; Sky : Godot.RID);
+   procedure Environment_Set_Sky_Custom_Fov (Env : Godot.RID; Scale : Float);
+   procedure Environment_Set_Sky_Orientation (Env : Godot.RID; Orientation : Godot.Basis);
+   procedure Environment_Set_Bg_Color (Env : Godot.RID; Color_Value : Godot.Color);
+   procedure Environment_Set_Bg_Energy
+     (Env            : Godot.RID;
+      Multiplier     : Float;
+      Exposure_Value : Float);
+   procedure Environment_Set_Canvas_Max_Layer (Env : Godot.RID; Max_Layer : Integer);
+   procedure Environment_Set_Ambient_Light
+     (Env               : Godot.RID;
+      Color_Value       : Godot.Color;
+      Ambient           : Godot.RenderingServer.EnvironmentAmbientSource := Godot.RenderingServer.ENV_AMBIENT_SOURCE_BG;
+      Energy            : Float := 1.0;
+      Sky_Contribution  : Float := 0.0;
+      Reflection_Source : Godot.RenderingServer.EnvironmentReflectionSource :=
+        Godot.RenderingServer.ENV_REFLECTION_SOURCE_BG);
+   procedure Environment_Set_Glow
+     (Env                 : Godot.RID;
+      Enable              : Boolean;
+      Levels              : Godot.PackedFloat32Array;
+      Intensity           : Float;
+      Strength            : Float;
+      Mix                 : Float;
+      Bloom_Threshold     : Float;
+      Blend_Mode          : Godot.RenderingServer.EnvironmentGlowBlendMode;
+      Hdr_Bleed_Threshold : Float;
+      Hdr_Bleed_Scale     : Float;
+      Hdr_Luminance_Cap   : Float;
+      Glow_Map_Strength   : Float;
+      Glow_Map            : Godot.RID);
+   procedure Environment_Set_Tonemap
+     (Env         : Godot.RID;
+      Tone_Mapper : Godot.RenderingServer.EnvironmentToneMapper;
+      Exposure    : Float;
+      White       : Float);
+   procedure Environment_Set_Tonemap_Agx_Contrast (Env : Godot.RID; Agx_Contrast : Float);
+   procedure Environment_Set_Adjustment
+     (Env                     : Godot.RID;
+      Enable                  : Boolean;
+      Brightness              : Float;
+      Contrast                : Float;
+      Saturation              : Float;
+      Use_1d_Color_Correction : Boolean;
+      Color_Correction        : Godot.RID);
+   procedure Environment_Set_Ssr
+     (Env             : Godot.RID;
+      Enable          : Boolean;
+      Max_Steps       : Integer;
+      Fade_In         : Float;
+      Fade_Out        : Float;
+      Depth_Tolerance : Float);
+   procedure Environment_Set_Ssao
+     (Env               : Godot.RID;
+      Enable            : Boolean;
+      Radius            : Float;
+      Intensity         : Float;
+      Power             : Float;
+      Detail            : Float;
+      Horizon           : Float;
+      Sharpness         : Float;
+      Light_Affect      : Float;
+      Ao_Channel_Affect : Float);
+   procedure Environment_Set_Fog
+     (Env                : Godot.RID;
+      Enable             : Boolean;
+      Light_Color        : Godot.Color;
+      Light_Energy       : Float;
+      Sun_Scatter        : Float;
+      Density            : Float;
+      Height             : Float;
+      Height_Density     : Float;
+      Aerial_Perspective : Float;
+      Sky_Affect         : Float;
+      Fog_Mode           : Godot.RenderingServer.EnvironmentFogMode := Godot.RenderingServer.ENV_FOG_MODE_EXPONENTIAL);
+   procedure Environment_Set_Fog_Depth
+     (Env         : Godot.RID;
+      Curve       : Float;
+      Begin_Value : Float;
+      End_Value   : Float);
+   procedure Environment_Set_Sdfgi
+     (Env             : Godot.RID;
+      Enable          : Boolean;
+      Cascades        : Integer;
+      Min_Cell_Size   : Float;
+      Y_Scale         : Godot.RenderingServer.EnvironmentSDFGIYScale;
+      Use_Occlusion   : Boolean;
+      Bounce_Feedback : Float;
+      Read_Sky        : Boolean;
+      Energy          : Float;
+      Normal_Bias     : Float;
+      Probe_Bias      : Float);
+   procedure Environment_Set_Volumetric_Fog
+     (Env                          : Godot.RID;
+      Enable                       : Boolean;
+      Density                      : Float;
+      Albedo                       : Godot.Color;
+      Emission                     : Godot.Color;
+      Emission_Energy              : Float;
+      Anisotropy                   : Float;
+      Length                       : Float;
+      Detail_Spread                : Float;
+      Gi_Inject                    : Float;
+      Temporal_Reprojection        : Boolean;
+      Temporal_Reprojection_Amount : Float;
+      Ambient_Inject               : Float;
+      Sky_Affect                   : Float);
+   procedure Environment_Glow_Set_Use_Bicubic_Upscale (Enable : Boolean);
+   procedure Environment_Set_Ssr_Half_Size (Half_Size : Boolean);
+   procedure Environment_Set_Ssr_Roughness_Quality (Quality : Godot.RenderingServer.EnvironmentSSRRoughnessQuality);
+   procedure Environment_Set_Ssao_Quality
+     (Quality         : Godot.RenderingServer.EnvironmentSSAOQuality;
+      Half_Size       : Boolean;
+      Adaptive_Target : Float;
+      Blur_Passes     : Integer;
+      Fadeout_From    : Float;
+      Fadeout_To      : Float);
+   procedure Environment_Set_Ssil_Quality
+     (Quality         : Godot.RenderingServer.EnvironmentSSILQuality;
+      Half_Size       : Boolean;
+      Adaptive_Target : Float;
+      Blur_Passes     : Integer;
+      Fadeout_From    : Float;
+      Fadeout_To      : Float);
+   procedure Environment_Set_Sdfgi_Ray_Count (Ray_Count : Godot.RenderingServer.EnvironmentSDFGIRayCount);
+   procedure Environment_Set_Sdfgi_Frames_To_Converge
+     (Frames : Godot.RenderingServer.EnvironmentSDFGIFramesToConverge);
+   procedure Environment_Set_Sdfgi_Frames_To_Update_Light
+     (Frames : Godot.RenderingServer.EnvironmentSDFGIFramesToUpdateLight);
+   procedure Environment_Set_Volumetric_Fog_Volume_Size (Size : Integer; Depth : Integer);
+   procedure Environment_Set_Volumetric_Fog_Filter_Active (Active : Boolean);
+   function Environment_Bake_Panorama
+     (Environment     : Godot.RID;
+      Bake_Irradiance : Boolean;
+      Size            : Godot.Vector2i) return Godot.Image.Image'Class;
+   procedure Screen_Space_Roughness_Limiter_Set_Active
+     (Enable : Boolean;
+      Amount : Float;
+      Limit  : Float);
+   procedure Sub_Surface_Scattering_Set_Quality (Quality : Godot.RenderingServer.SubSurfaceScatteringQuality);
+   procedure Sub_Surface_Scattering_Set_Scale (Scale : Float; Depth_Scale : Float);
+   function Camera_Attributes_Create return Godot.RID;
+   procedure Camera_Attributes_Set_Dof_Blur_Quality
+     (Quality    : Godot.RenderingServer.DOFBlurQuality;
+      Use_Jitter : Boolean);
+   procedure Camera_Attributes_Set_Dof_Blur_Bokeh_Shape (Shape : Godot.RenderingServer.DOFBokehShape);
+   procedure Camera_Attributes_Set_Dof_Blur
+     (Camera_Attributes : Godot.RID;
+      Far_Enable        : Boolean;
+      Far_Distance      : Float;
+      Far_Transition    : Float;
+      Near_Enable       : Boolean;
+      Near_Distance     : Float;
+      Near_Transition   : Float;
+      Amount            : Float);
+   procedure Camera_Attributes_Set_Exposure
+     (Camera_Attributes : Godot.RID;
+      Multiplier        : Float;
+      Normalization     : Float);
+   procedure Camera_Attributes_Set_Auto_Exposure
+     (Camera_Attributes : Godot.RID;
+      Enable            : Boolean;
+      Min_Sensitivity   : Float;
+      Max_Sensitivity   : Float;
+      Speed             : Float;
+      Scale             : Float);
+   function Scenario_Create return Godot.RID;
+   procedure Scenario_Set_Environment (Scenario : Godot.RID; Environment : Godot.RID);
+   procedure Scenario_Set_Fallback_Environment (Scenario : Godot.RID; Environment : Godot.RID);
+   procedure Scenario_Set_Camera_Attributes (Scenario : Godot.RID; Effects : Godot.RID);
+   procedure Scenario_Set_Compositor (Scenario : Godot.RID; Compositor : Godot.RID);
+   function Instance_Create_2 (Base : Godot.RID; Scenario : Godot.RID) return Godot.RID;
+   function Instance_Create return Godot.RID;
+   procedure Instance_Set_Base (Instance : Godot.RID; Base : Godot.RID);
+   procedure Instance_Set_Scenario (Instance : Godot.RID; Scenario : Godot.RID);
+   procedure Instance_Set_Layer_Mask (Instance : Godot.RID; Mask : Interfaces.Unsigned_32);
+   procedure Instance_Set_Pivot_Data
+     (Instance        : Godot.RID;
+      Sorting_Offset  : Float;
+      Use_Aabb_Center : Boolean);
+   procedure Instance_Set_Transform (Instance : Godot.RID; Transform : Godot.Transform3D);
+   procedure Instance_Attach_Object_Instance_Id (Instance : Godot.RID; Id : Interfaces.Unsigned_64);
+   procedure Instance_Set_Blend_Shape_Weight
+     (Instance : Godot.RID;
+      Shape    : Integer;
+      Weight   : Float);
+   procedure Instance_Set_Surface_Override_Material
+     (Instance : Godot.RID;
+      Surface  : Integer;
+      Material : Godot.RID);
+   procedure Instance_Set_Visible (Instance : Godot.RID; Visible : Boolean);
+   procedure Instance_Geometry_Set_Transparency (Instance : Godot.RID; Transparency : Float);
+   procedure Instance_Teleport (Instance : Godot.RID);
+   procedure Instance_Set_Custom_Aabb (Instance : Godot.RID; Aabb_Value : Godot.AABB);
+   procedure Instance_Attach_Skeleton (Instance : Godot.RID; Skeleton : Godot.RID);
+   procedure Instance_Set_Extra_Visibility_Margin (Instance : Godot.RID; Margin : Float);
+   procedure Instance_Set_Visibility_Parent (Instance : Godot.RID; Parent : Godot.RID);
+   procedure Instance_Set_Ignore_Culling (Instance : Godot.RID; Enabled : Boolean);
+   procedure Instance_Geometry_Set_Flag
+     (Instance : Godot.RID;
+      Flag     : Godot.RenderingServer.InstanceFlags;
+      Enabled  : Boolean);
+   procedure Instance_Geometry_Set_Cast_Shadows_Setting
+     (Instance               : Godot.RID;
+      Shadow_Casting_Setting : Godot.RenderingServer.ShadowCastingSetting);
+   procedure Instance_Geometry_Set_Material_Override (Instance : Godot.RID; Material : Godot.RID);
+   procedure Instance_Geometry_Set_Material_Overlay (Instance : Godot.RID; Material : Godot.RID);
+   procedure Instance_Geometry_Set_Visibility_Range
+     (Instance   : Godot.RID;
+      Min        : Float;
+      Max        : Float;
+      Min_Margin : Float;
+      Max_Margin : Float;
+      Fade_Mode  : Godot.RenderingServer.VisibilityRangeFadeMode);
+   procedure Instance_Geometry_Set_Lightmap
+     (Instance          : Godot.RID;
+      Lightmap          : Godot.RID;
+      Lightmap_Uv_Scale : Godot.Rect2;
+      Lightmap_Slice    : Integer);
+   procedure Instance_Geometry_Set_Lod_Bias (Instance : Godot.RID; Lod_Bias : Float);
+   procedure Instance_Geometry_Set_Shader_Parameter
+     (Instance  : Godot.RID;
+      Parameter : Godot.StringName;
+      Value     : Godot.Variant);
+   function Instance_Geometry_Get_Shader_Parameter
+     (Instance  : Godot.RID;
+      Parameter : Godot.StringName) return Godot.Variant;
+   function Instance_Geometry_Get_Shader_Parameter_Default_Value
+     (Instance  : Godot.RID;
+      Parameter : Godot.StringName) return Godot.Variant;
+   function Instance_Geometry_Get_Shader_Parameter_List (Instance : Godot.RID) return Godot.GArray;
+   function Instances_Cull_Aabb
+     (Aabb_Value : Godot.AABB;
+      Scenario   : Godot.RID := Godot.Empty) return Godot.PackedInt64Array;
+   function Instances_Cull_Ray
+     (From     : Godot.Vector3;
+      To       : Godot.Vector3;
+      Scenario : Godot.RID := Godot.Empty) return Godot.PackedInt64Array;
+   function Instances_Cull_Convex
+     (Convex   : Godot.GArray;
+      Scenario : Godot.RID := Godot.Empty) return Godot.PackedInt64Array;
+   function Bake_Render_Uv_2
+     (Base               : Godot.RID;
+      Material_Overrides : Godot.GArray;
+      Image_Size         : Godot.Vector2i) return Godot.GArray;
+   function Canvas_Create return Godot.RID;
+   procedure Canvas_Set_Item_Mirroring
+     (Canvas    : Godot.RID;
+      Item      : Godot.RID;
+      Mirroring : Godot.Vector2);
+   procedure Canvas_Set_Item_Repeat
+     (Item         : Godot.RID;
+      Repeat_Size  : Godot.Vector2;
+      Repeat_Times : Integer);
+   procedure Canvas_Set_Modulate (Canvas : Godot.RID; Color_Value : Godot.Color);
+   procedure Canvas_Set_Disable_Scale (Disable : Boolean);
+   function Canvas_Texture_Create return Godot.RID;
+   procedure Canvas_Texture_Set_Channel
+     (Canvas_Texture : Godot.RID;
+      Channel        : Godot.RenderingServer.CanvasTextureChannel;
+      Texture        : Godot.RID);
+   procedure Canvas_Texture_Set_Shading_Parameters
+     (Canvas_Texture : Godot.RID;
+      Base_Color     : Godot.Color;
+      Shininess      : Float);
+   procedure Canvas_Texture_Set_Texture_Filter
+     (Canvas_Texture : Godot.RID;
+      Filter         : Godot.RenderingServer.CanvasItemTextureFilter);
+   procedure Canvas_Texture_Set_Texture_Repeat
+     (Canvas_Texture : Godot.RID;
+      Repeat         : Godot.RenderingServer.CanvasItemTextureRepeat);
+   function Canvas_Item_Create return Godot.RID;
+   procedure Canvas_Item_Set_Parent (Item : Godot.RID; Parent : Godot.RID);
+   procedure Canvas_Item_Set_Default_Texture_Filter
+     (Item   : Godot.RID;
+      Filter : Godot.RenderingServer.CanvasItemTextureFilter);
+   procedure Canvas_Item_Set_Default_Texture_Repeat
+     (Item   : Godot.RID;
+      Repeat : Godot.RenderingServer.CanvasItemTextureRepeat);
+   procedure Canvas_Item_Set_Visible (Item : Godot.RID; Visible : Boolean);
+   procedure Canvas_Item_Set_Light_Mask (Item : Godot.RID; Mask : Integer);
+   procedure Canvas_Item_Set_Visibility_Layer (Item : Godot.RID; Visibility_Layer : Interfaces.Unsigned_32);
+   procedure Canvas_Item_Set_Transform (Item : Godot.RID; Transform : Godot.Transform2D);
+   procedure Canvas_Item_Set_Clip (Item : Godot.RID; Clip : Boolean);
+   procedure Canvas_Item_Set_Distance_Field_Mode (Item : Godot.RID; Enabled : Boolean);
+   procedure Canvas_Item_Set_Custom_Rect
+     (Item            : Godot.RID;
+      Use_Custom_Rect : Boolean;
+      Rect            : Godot.Rect2 := Godot.Rect2'((0.0, 0.0), (0.0, 0.0)));
+   procedure Canvas_Item_Set_Modulate (Item : Godot.RID; Color_Value : Godot.Color);
+   procedure Canvas_Item_Set_Self_Modulate (Item : Godot.RID; Color_Value : Godot.Color);
+   procedure Canvas_Item_Set_Draw_Behind_Parent (Item : Godot.RID; Enabled : Boolean);
+   procedure Canvas_Item_Set_Interpolated (Item : Godot.RID; Interpolated : Boolean);
+   procedure Canvas_Item_Reset_Physics_Interpolation (Item : Godot.RID);
+   procedure Canvas_Item_Transform_Physics_Interpolation (Item : Godot.RID; Transform : Godot.Transform2D);
+   procedure Canvas_Item_Add_Line
+     (Item        : Godot.RID;
+      From        : Godot.Vector2;
+      To          : Godot.Vector2;
+      Color_Value : Godot.Color;
+      Width       : Float := -1.0;
+      Antialiased : Boolean := False);
+   procedure Canvas_Item_Add_Polyline
+     (Item        : Godot.RID;
+      Points      : Godot.PackedVector2Array;
+      Colors      : Godot.PackedColorArray;
+      Width       : Float := -1.0;
+      Antialiased : Boolean := False);
+   procedure Canvas_Item_Add_Multiline
+     (Item        : Godot.RID;
+      Points      : Godot.PackedVector2Array;
+      Colors      : Godot.PackedColorArray;
+      Width       : Float := -1.0;
+      Antialiased : Boolean := False);
+   procedure Canvas_Item_Add_Rect
+     (Item        : Godot.RID;
+      Rect        : Godot.Rect2;
+      Color_Value : Godot.Color;
+      Antialiased : Boolean := False);
+   procedure Canvas_Item_Add_Circle
+     (Item        : Godot.RID;
+      Pos         : Godot.Vector2;
+      Radius      : Float;
+      Color_Value : Godot.Color;
+      Antialiased : Boolean := False);
+   procedure Canvas_Item_Add_Ellipse
+     (Item        : Godot.RID;
+      Pos         : Godot.Vector2;
+      Major       : Float;
+      Minor       : Float;
+      Color_Value : Godot.Color;
+      Antialiased : Boolean := False);
+   procedure Canvas_Item_Add_Texture_Rect
+     (Item      : Godot.RID;
+      Rect      : Godot.Rect2;
+      Texture   : Godot.RID;
+      Tile      : Boolean := False;
+      Modulate  : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
+      Transpose : Boolean := False);
+   procedure Canvas_Item_Add_Msdf_Texture_Rect_Region
+     (Item         : Godot.RID;
+      Rect         : Godot.Rect2;
+      Texture      : Godot.RID;
+      Src_Rect     : Godot.Rect2;
+      Modulate     : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
+      Outline_Size : Integer := 0;
+      Px_Range     : Float := 1.0;
+      Scale        : Float := 1.0);
+   procedure Canvas_Item_Add_Lcd_Texture_Rect_Region
+     (Item     : Godot.RID;
+      Rect     : Godot.Rect2;
+      Texture  : Godot.RID;
+      Src_Rect : Godot.Rect2;
+      Modulate : Godot.Color);
+   procedure Canvas_Item_Add_Texture_Rect_Region
+     (Item      : Godot.RID;
+      Rect      : Godot.Rect2;
+      Texture   : Godot.RID;
+      Src_Rect  : Godot.Rect2;
+      Modulate  : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
+      Transpose : Boolean := False;
+      Clip_Uv   : Boolean := True);
+   procedure Canvas_Item_Add_Nine_Patch
+     (Item        : Godot.RID;
+      Rect        : Godot.Rect2;
+      Source      : Godot.Rect2;
+      Texture     : Godot.RID;
+      Topleft     : Godot.Vector2;
+      Bottomright : Godot.Vector2;
+      X_Axis_Mode : Godot.RenderingServer.NinePatchAxisMode := Godot.RenderingServer.NINE_PATCH_STRETCH;
+      Y_Axis_Mode : Godot.RenderingServer.NinePatchAxisMode := Godot.RenderingServer.NINE_PATCH_STRETCH;
+      Draw_Center : Boolean := True;
+      Modulate    : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0));
+   procedure Canvas_Item_Add_Primitive
+     (Item    : Godot.RID;
+      Points  : Godot.PackedVector2Array;
+      Colors  : Godot.PackedColorArray;
+      Uvs     : Godot.PackedVector2Array;
+      Texture : Godot.RID);
+   procedure Canvas_Item_Add_Polygon
+     (Item    : Godot.RID;
+      Points  : Godot.PackedVector2Array;
+      Colors  : Godot.PackedColorArray;
+      Uvs     : Godot.PackedVector2Array := Godot.Empty;
+      Texture : Godot.RID := Godot.Empty);
+   procedure Canvas_Item_Add_Triangle_Array
+     (Item    : Godot.RID;
+      Indices : Godot.PackedInt32Array;
+      Points  : Godot.PackedVector2Array;
+      Colors  : Godot.PackedColorArray;
+      Uvs     : Godot.PackedVector2Array := Godot.Empty;
+      Bones   : Godot.PackedInt32Array := Godot.Empty;
+      Weights : Godot.PackedFloat32Array := Godot.Empty;
+      Texture : Godot.RID := Godot.Empty;
+      Count   : Integer := -1);
+   procedure Canvas_Item_Add_Mesh
+     (Item      : Godot.RID;
+      Mesh      : Godot.RID;
+      Transform : Godot.Transform2D := Godot.Transform2D'((1.0, 0.0), (0.0, 1.0), (0.0, 0.0));
+      Modulate  : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
+      Texture   : Godot.RID := Godot.Empty);
+   procedure Canvas_Item_Add_Multimesh
+     (Item    : Godot.RID;
+      Mesh    : Godot.RID;
+      Texture : Godot.RID := Godot.Empty);
+   procedure Canvas_Item_Add_Particles
+     (Item      : Godot.RID;
+      Particles : Godot.RID;
+      Texture   : Godot.RID);
+   procedure Canvas_Item_Add_Set_Transform (Item : Godot.RID; Transform : Godot.Transform2D);
+   procedure Canvas_Item_Add_Clip_Ignore (Item : Godot.RID; Ignore : Boolean);
+   procedure Canvas_Item_Add_Animation_Slice
+     (Item             : Godot.RID;
+      Animation_Length : Long_Float;
+      Slice_Begin      : Long_Float;
+      Slice_End        : Long_Float;
+      Offset           : Long_Float := 0.0);
+   procedure Canvas_Item_Set_Sort_Children_By_Y (Item : Godot.RID; Enabled : Boolean);
+   procedure Canvas_Item_Set_Z_Index (Item : Godot.RID; Z_Index : Integer);
+   procedure Canvas_Item_Set_Z_As_Relative_To_Parent (Item : Godot.RID; Enabled : Boolean);
+   procedure Canvas_Item_Set_Copy_To_Backbuffer
+     (Item    : Godot.RID;
+      Enabled : Boolean;
+      Rect    : Godot.Rect2);
+   procedure Canvas_Item_Attach_Skeleton (Item : Godot.RID; Skeleton : Godot.RID);
+   procedure Canvas_Item_Clear (Item : Godot.RID);
+   procedure Canvas_Item_Set_Draw_Index (Item : Godot.RID; Index : Integer);
+   procedure Canvas_Item_Set_Material (Item : Godot.RID; Material : Godot.RID);
+   procedure Canvas_Item_Set_Use_Parent_Material (Item : Godot.RID; Enabled : Boolean);
+   procedure Canvas_Item_Set_Instance_Shader_Parameter
+     (Instance  : Godot.RID;
+      Parameter : Godot.StringName;
+      Value     : Godot.Variant);
+   function Canvas_Item_Get_Instance_Shader_Parameter
+     (Instance  : Godot.RID;
+      Parameter : Godot.StringName) return Godot.Variant;
+   function Canvas_Item_Get_Instance_Shader_Parameter_Default_Value
+     (Instance  : Godot.RID;
+      Parameter : Godot.StringName) return Godot.Variant;
+   function Canvas_Item_Get_Instance_Shader_Parameter_List (Instance : Godot.RID) return Godot.GArray;
+   procedure Canvas_Item_Set_Visibility_Notifier
+     (Item           : Godot.RID;
+      Enable         : Boolean;
+      Area           : Godot.Rect2;
+      Enter_Callable : Godot.Callable;
+      Exit_Callable  : Godot.Callable);
+   procedure Canvas_Item_Set_Canvas_Group_Mode
+     (Item         : Godot.RID;
+      Mode         : Godot.RenderingServer.CanvasGroupMode;
+      Clear_Margin : Float := 5.0;
+      Fit_Empty    : Boolean := False;
+      Fit_Margin   : Float := 0.0;
+      Blur_Mipmaps : Boolean := False);
+   function Debug_Canvas_Item_Get_Rect (Item : Godot.RID) return Godot.Rect2;
+   function Canvas_Light_Create return Godot.RID;
+   procedure Canvas_Light_Attach_To_Canvas (Light : Godot.RID; Canvas : Godot.RID);
+   procedure Canvas_Light_Set_Enabled (Light : Godot.RID; Enabled : Boolean);
+   procedure Canvas_Light_Set_Texture_Scale (Light : Godot.RID; Scale : Float);
+   procedure Canvas_Light_Set_Transform (Light : Godot.RID; Transform : Godot.Transform2D);
+   procedure Canvas_Light_Set_Texture (Light : Godot.RID; Texture : Godot.RID);
+   procedure Canvas_Light_Set_Texture_Offset (Light : Godot.RID; Offset : Godot.Vector2);
+   procedure Canvas_Light_Set_Color (Light : Godot.RID; Color_Value : Godot.Color);
+   procedure Canvas_Light_Set_Height (Light : Godot.RID; Height : Float);
+   procedure Canvas_Light_Set_Energy (Light : Godot.RID; Energy : Float);
+   procedure Canvas_Light_Set_Z_Range
+     (Light : Godot.RID;
+      Min_Z : Integer;
+      Max_Z : Integer);
+   procedure Canvas_Light_Set_Layer_Range
+     (Light     : Godot.RID;
+      Min_Layer : Integer;
+      Max_Layer : Integer);
+   procedure Canvas_Light_Set_Item_Cull_Mask (Light : Godot.RID; Mask : Integer);
+   procedure Canvas_Light_Set_Item_Shadow_Cull_Mask (Light : Godot.RID; Mask : Integer);
+   procedure Canvas_Light_Set_Mode (Light : Godot.RID; Mode : Godot.RenderingServer.CanvasLightMode);
+   procedure Canvas_Light_Set_Shadow_Enabled (Light : Godot.RID; Enabled : Boolean);
+   procedure Canvas_Light_Set_Shadow_Filter
+     (Light  : Godot.RID;
+      Filter : Godot.RenderingServer.CanvasLightShadowFilter);
+   procedure Canvas_Light_Set_Shadow_Color (Light : Godot.RID; Color_Value : Godot.Color);
+   procedure Canvas_Light_Set_Shadow_Smooth (Light : Godot.RID; Smooth : Float);
+   procedure Canvas_Light_Set_Blend_Mode (Light : Godot.RID; Mode : Godot.RenderingServer.CanvasLightBlendMode);
+   procedure Canvas_Light_Set_Interpolated (Light : Godot.RID; Interpolated : Boolean);
+   procedure Canvas_Light_Reset_Physics_Interpolation (Light : Godot.RID);
+   procedure Canvas_Light_Transform_Physics_Interpolation (Light : Godot.RID; Transform : Godot.Transform2D);
+   function Canvas_Light_Occluder_Create return Godot.RID;
+   procedure Canvas_Light_Occluder_Attach_To_Canvas (Occluder : Godot.RID; Canvas : Godot.RID);
+   procedure Canvas_Light_Occluder_Set_Enabled (Occluder : Godot.RID; Enabled : Boolean);
+   procedure Canvas_Light_Occluder_Set_Polygon (Occluder : Godot.RID; Polygon : Godot.RID);
+   procedure Canvas_Light_Occluder_Set_As_Sdf_Collision (Occluder : Godot.RID; Enable : Boolean);
+   procedure Canvas_Light_Occluder_Set_Transform (Occluder : Godot.RID; Transform : Godot.Transform2D);
+   procedure Canvas_Light_Occluder_Set_Light_Mask (Occluder : Godot.RID; Mask : Integer);
+   procedure Canvas_Light_Occluder_Set_Interpolated (Occluder : Godot.RID; Interpolated : Boolean);
+   procedure Canvas_Light_Occluder_Reset_Physics_Interpolation (Occluder : Godot.RID);
+   procedure Canvas_Light_Occluder_Transform_Physics_Interpolation
+     (Occluder  : Godot.RID;
+      Transform : Godot.Transform2D);
+   function Canvas_Occluder_Polygon_Create return Godot.RID;
+   procedure Canvas_Occluder_Polygon_Set_Shape
+     (Occluder_Polygon : Godot.RID;
+      Shape            : Godot.PackedVector2Array;
+      Closed           : Boolean);
+   procedure Canvas_Occluder_Polygon_Set_Cull_Mode
+     (Occluder_Polygon : Godot.RID;
+      Mode             : Godot.RenderingServer.CanvasOccluderPolygonCullMode);
+   procedure Canvas_Set_Shadow_Texture_Size (Size : Integer);
+   procedure Global_Shader_Parameter_Add
+     (Name          : Godot.StringName;
+      Type_Value    : Godot.RenderingServer.GlobalShaderParameterType;
+      Default_Value : Godot.Variant);
+   procedure Global_Shader_Parameter_Remove (Name : Godot.StringName);
+   function Global_Shader_Parameter_Get_List return Godot.GArray;
+   procedure Global_Shader_Parameter_Set (Name : Godot.StringName; Value : Godot.Variant);
+   procedure Global_Shader_Parameter_Set_Override (Name : Godot.StringName; Value : Godot.Variant);
+   function Global_Shader_Parameter_Get (Name : Godot.StringName) return Godot.Variant;
+   function Global_Shader_Parameter_Get_Type
+     (Name : Godot.StringName) return Godot.RenderingServer.GlobalShaderParameterType;
+   procedure Free_Rid (Rid_Value : Godot.RID);
+   procedure Request_Frame_Drawn_Callback (Callable_Value : Godot.Callable);
+   function Has_Changed return Boolean;
+   function Get_Rendering_Info (Info : Godot.RenderingServer.RenderingInfo) return Interfaces.Unsigned_64;
+   function Get_Video_Adapter_Name return Godot.GString;
+   function Get_Video_Adapter_Vendor return Godot.GString;
+   function Get_Video_Adapter_Type return Godot.RenderingDevice.DeviceType;
+   function Get_Video_Adapter_Api_Version return Godot.GString;
+   function Get_Current_Rendering_Driver_Name return Godot.GString;
+   function Get_Current_Rendering_Method return Godot.GString;
+   function Make_Sphere_Mesh
+     (Latitudes  : Integer;
+      Longitudes : Integer;
+      Radius     : Float) return Godot.RID;
+   function Get_Test_Cube return Godot.RID;
+   function Get_Test_Texture return Godot.RID;
+   function Get_White_Texture return Godot.RID;
+   procedure Set_Boot_Image_With_Stretch
+     (Image_Value  : Godot.Image.Image'Class;
+      Color_Value  : Godot.Color;
+      Stretch_Mode : Godot.RenderingServer.SplashStretchMode;
+      Use_Filter   : Boolean := True);
+   procedure Set_Boot_Image
+     (Image_Value : Godot.Image.Image'Class;
+      Color_Value : Godot.Color;
+      Scale       : Boolean;
+      Use_Filter  : Boolean := True);
+   function Get_Default_Clear_Color return Godot.Color;
+   procedure Set_Default_Clear_Color (Color_Value : Godot.Color);
+   function Has_Os_Feature (Feature : Godot.GString) return Boolean;
+   procedure Set_Debug_Generate_Wireframes (Generate : Boolean);
+   function Is_Render_Loop_Enabled return Boolean;
+   procedure Set_Render_Loop_Enabled (Enabled : Boolean);
+   function Get_Frame_Setup_Time_Cpu return Long_Float;
+   procedure Force_Sync;
+   procedure Force_Draw (Swap_Buffers : Boolean := True; Frame_Step : Long_Float := 0.0);
+   function Get_Rendering_Device return Godot.RenderingDevice.RenderingDevice'Class;
+   function Create_Local_Rendering_Device return Godot.RenderingDevice.RenderingDevice'Class;
+   function Is_On_Render_Thread return Boolean;
+   procedure Call_On_Render_Thread (Callable_Value : Godot.Callable);
+   function Has_Feature (Feature : Godot.RenderingServer.Features) return Boolean;
+
    --  Make Extended, an Ada type derived from RenderingServer, a new Godot class named Name. Give the procedures
    --  that override Godot's virtual methods (Ready => My_Ready'Access...); leave out the others. Instantiate at
-   --  library level, and call Register when your library initializes at the Scene level.
+   --  library level, and call Register when your library initializes at the Scene level (on the main thread).
    --  Runs_In_Editor: run the class's code in the editor too, as GDScript's @tool does.
    generic
       type Extended is new Godot.RenderingServer.RenderingServer with private;
       Name : Standard.String;
       Runs_In_Editor : Boolean := False;
+      --  Every notification the object receives, as _notification in GDScript: What is one of the
+      --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
+      Notification : access procedure (Self : in out Extended; What : Integer) := null;
    package Extension is
 
       procedure Register;
 
-      --  The Ada object of Item, or null if Item is not an instance of this class.
+      --  Add a signal to the class, as the signal keyword in GDScript. Call after Register.
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS);
+
+      type Method is access procedure (Self : in out Extended; Arguments : Godot.Variant_Array);
+
+      --  A Callable running Call on Self, for Connect and anything else taking a Callable. It is tied to
+      --  Self: when Self's engine object is freed, Godot disconnects it from every signal.
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable;
+
+      --  Add Call as the method Method_Name of the class, for GDScript, Object.Call, signals connected in the
+      --  editor and AnimationPlayer method tracks. Arguments name and type its arguments (TYPE_NIL: any
+      --  Variant); Godot refuses a call with another number of arguments, or with one it cannot convert to
+      --  the declared type. Call after Register.
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS);
+
+      type Function_Method is access procedure
+        (Self : in out Extended; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      --  The same for a method giving a value of type Result (TYPE_NIL: any Variant), which Call sets.
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL);
+
+      type Getter is access function (Self : Extended) return Godot.Variant;
+      type Setter is access procedure (Self : in out Extended; Value : Godot.Variant);
+
+      --  Add the property Property of type Kind, read by Get and written by Set (null: read-only), as
+      --  @export does in GDScript. It is registered with the methods get_<Property> and set_<Property>. The
+      --  inspector shows it and scenes save it, as Usage says; Hint and Hint_String refine how the editor
+      --  edits it (PROPERTY_HINT_RANGE with "0,100,1" for @export_range (0, 100, 1)). Call after Register.
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT);
+
+      --  The Ada object of Item, or null if Item is not an instance of this class. It lives as long as the
+      --  engine object: use it only while a wrapper such as Item keeps that alive, and not once another
+      --  thread may have freed the object.
       function Get (Item : Godot.Wrapper'Class) return access Extended;
 
    end Extension;

@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.EditorProperty;
 with Godot.InputEvent;
 with Godot.LineEdit;
@@ -32,8 +33,7 @@ package body Godot.EditorInspector is
 
    function Create return EditorInspector'Class is
    begin
-      return EditorInspector'Class (Runtime.Construct_Object ("EditorInspector", EditorInspector'Tag,
-        Counted => False));
+      return EditorInspector'Class (Runtime.Construct_Object ("EditorInspector", EditorInspector'Tag));
    end Create;
 
    Edit_Bind : Runtime.Method_Cache;
@@ -41,7 +41,7 @@ package body Godot.EditorInspector is
    procedure Edit (Self : Godot.EditorInspector.EditorInspector; Object_Value : Godot.Object.Object'Class) is
       Object_Value_Argument : aliased constant System.Address := Godot.Handle (Object_Value);
    begin
-      Runtime.Call (Edit_Bind, "EditorInspector", "edit", 3975164845, Godot.Handle (Self),
+      Runtime.Call (Edit_Bind, "EditorInspector", "edit", 3975164845, Runtime.Not_Null (Godot.Handle (Self)),
          [Object_Value_Argument'Address], System.Null_Address);
    end Edit;
 
@@ -50,8 +50,8 @@ package body Godot.EditorInspector is
    function Get_Selected_Path (Self : Godot.EditorInspector.EditorInspector) return Godot.GString is
       Result : aliased Godot.GString;
    begin
-      Runtime.Call (Get_Selected_Path_Bind, "EditorInspector", "get_selected_path", 201670096, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Selected_Path_Bind, "EditorInspector", "get_selected_path", 201670096,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Selected_Path;
 
@@ -60,10 +60,9 @@ package body Godot.EditorInspector is
    function Get_Edited_Object (Self : Godot.EditorInspector.EditorInspector) return Godot.Object.Object'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Edited_Object_Bind, "EditorInspector", "get_edited_object", 2050059866, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Object.Object'Class (Runtime.Wrap (Result, Godot.Object.Object'Tag, Counted => False,
-         Owned => True));
+      Runtime.Call (Get_Edited_Object_Bind, "EditorInspector", "get_edited_object", 2050059866,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Object.Object'Class (Runtime.Wrap (Result, Godot.Object.Object'Tag, Owned => False));
    end Get_Edited_Object;
 
    Collapse_All_Folding_Bind : Runtime.Method_Cache;
@@ -71,23 +70,23 @@ package body Godot.EditorInspector is
    procedure Collapse_All_Folding (Self : Godot.EditorInspector.EditorInspector) is
    begin
       Runtime.Call (Collapse_All_Folding_Bind, "EditorInspector", "collapse_all_folding", 3218959716,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Collapse_All_Folding;
 
    Expand_All_Folding_Bind : Runtime.Method_Cache;
 
    procedure Expand_All_Folding (Self : Godot.EditorInspector.EditorInspector) is
    begin
-      Runtime.Call (Expand_All_Folding_Bind, "EditorInspector", "expand_all_folding", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Expand_All_Folding_Bind, "EditorInspector", "expand_all_folding", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Expand_All_Folding;
 
    Expand_Revertable_Bind : Runtime.Method_Cache;
 
    procedure Expand_Revertable (Self : Godot.EditorInspector.EditorInspector) is
    begin
-      Runtime.Call (Expand_Revertable_Bind, "EditorInspector", "expand_revertable", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Expand_Revertable_Bind, "EditorInspector", "expand_revertable", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Expand_Revertable;
 
    Instantiate_Property_Editor_Bind : Runtime.Method_Cache;
@@ -112,7 +111,7 @@ package body Godot.EditorInspector is
          Hint_Argument'Address, Hint_Text.Value.Native'Address, Usage_Argument'Address, Wide_Argument'Address],
          Result'Address);
       return Godot.EditorProperty.EditorProperty'Class (Runtime.Wrap (Result, Godot.EditorProperty.EditorProperty'Tag,
-         Counted => False, Owned => True));
+         Owned => False));
    end Instantiate_Property_Editor;
 
    Create_Default_Inspector_Bind : Runtime.Method_Cache;
@@ -125,7 +124,17 @@ package body Godot.EditorInspector is
       Runtime.Call (Create_Default_Inspector_Bind, "EditorInspector", "create_default_inspector", 2419746798,
          System.Null_Address, [Filter_Line_Edit_Argument'Address], Result'Address);
       return Godot.EditorInspector.EditorInspector'Class (Runtime.Wrap (Result,
-         Godot.EditorInspector.EditorInspector'Tag, Counted => False, Owned => True));
+         Godot.EditorInspector.EditorInspector'Tag, Owned => False));
+   end Create_Default_Inspector;
+
+   function Create_Default_Inspector return Godot.EditorInspector.EditorInspector'Class is
+      Filter_Line_Edit_Argument : aliased constant System.Address := System.Null_Address;
+      Result : aliased System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Create_Default_Inspector_Bind, "EditorInspector", "create_default_inspector", 2419746798,
+         System.Null_Address, [Filter_Line_Edit_Argument'Address], Result'Address);
+      return Godot.EditorInspector.EditorInspector'Class (Runtime.Wrap (Result,
+         Godot.EditorInspector.EditorInspector'Tag, Owned => False));
    end Create_Default_Inspector;
 
    Set_Property_Clipboard_Bind : Runtime.Method_Cache;
@@ -159,6 +168,15 @@ package body Godot.EditorInspector is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -480,8 +498,167 @@ package body Godot.EditorInspector is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -490,7 +667,8 @@ package body Godot.EditorInspector is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("EditorInspector", Godot.EditorInspector.EditorInspector'Tag, Make'Access);
+      Runtime.Register_Class ("EditorInspector", Godot.EditorInspector.EditorInspector'Tag, Make'Access,
+        Counted => False);
    end Register;
 
 begin

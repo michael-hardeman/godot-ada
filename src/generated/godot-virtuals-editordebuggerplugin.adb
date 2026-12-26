@@ -68,7 +68,7 @@ package body Godot.Virtuals.EditorDebuggerPlugin is
          return;
       end if;
       Callback (Self, Godot.Script.Script'Class (Runtime.Wrap (Script_Value_Value, Godot.Script.Script'Tag,
-        Counted => True, Owned => False)), Integer (Line_Value));
+        Owned => False)), Integer (Line_Value));
    end Goto_Script_Line;
 
    procedure Breakpoints_Cleared_In_Tree (Instance, Arguments, Result : System.Address) is
@@ -92,7 +92,7 @@ package body Godot.Virtuals.EditorDebuggerPlugin is
          return;
       end if;
       Callback (Self, Godot.Script.Script'Class (Runtime.Wrap (Script_Value_Value, Godot.Script.Script'Tag,
-        Counted => True, Owned => False)), Integer (Line_Value), Enabled_Value /= 0);
+        Owned => False)), Integer (Line_Value), Enabled_Value /= 0);
    end Breakpoint_Set_In_Tree;
 
 end Godot.Virtuals.EditorDebuggerPlugin;

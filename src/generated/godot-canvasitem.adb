@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.CanvasLayer;
 with Godot.Font;
 with Godot.InputEvent;
@@ -40,8 +41,8 @@ package body Godot.CanvasItem is
    function Get_Canvas_Item (Self : Godot.CanvasItem.CanvasItem) return Godot.RID is
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Get_Canvas_Item_Bind, "CanvasItem", "get_canvas_item", 2944877500, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Canvas_Item_Bind, "CanvasItem", "get_canvas_item", 2944877500,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Canvas_Item;
 
@@ -50,7 +51,7 @@ package body Godot.CanvasItem is
    procedure Set_Visible (Self : Godot.CanvasItem.CanvasItem; Visible : Boolean) is
       Visible_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Visible);
    begin
-      Runtime.Call (Set_Visible_Bind, "CanvasItem", "set_visible", 2586408642, Godot.Handle (Self),
+      Runtime.Call (Set_Visible_Bind, "CanvasItem", "set_visible", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
          [Visible_Argument'Address], System.Null_Address);
    end Set_Visible;
 
@@ -59,8 +60,8 @@ package body Godot.CanvasItem is
    function Is_Visible (Self : Godot.CanvasItem.CanvasItem) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Visible_Bind, "CanvasItem", "is_visible", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Is_Visible_Bind, "CanvasItem", "is_visible", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Visible;
 
@@ -69,8 +70,8 @@ package body Godot.CanvasItem is
    function Is_Visible_In_Tree (Self : Godot.CanvasItem.CanvasItem) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Visible_In_Tree_Bind, "CanvasItem", "is_visible_in_tree", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Visible_In_Tree_Bind, "CanvasItem", "is_visible_in_tree", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Visible_In_Tree;
 
@@ -78,32 +79,32 @@ package body Godot.CanvasItem is
 
    procedure Show (Self : Godot.CanvasItem.CanvasItem) is
    begin
-      Runtime.Call (Show_Bind, "CanvasItem", "show", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Show_Bind, "CanvasItem", "show", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Show;
 
    Hide_Bind : Runtime.Method_Cache;
 
    procedure Hide (Self : Godot.CanvasItem.CanvasItem) is
    begin
-      Runtime.Call (Hide_Bind, "CanvasItem", "hide", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Hide_Bind, "CanvasItem", "hide", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Hide;
 
    Queue_Redraw_Bind : Runtime.Method_Cache;
 
    procedure Queue_Redraw (Self : Godot.CanvasItem.CanvasItem) is
    begin
-      Runtime.Call (Queue_Redraw_Bind, "CanvasItem", "queue_redraw", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Queue_Redraw_Bind, "CanvasItem", "queue_redraw", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Queue_Redraw;
 
    Move_To_Front_Bind : Runtime.Method_Cache;
 
    procedure Move_To_Front (Self : Godot.CanvasItem.CanvasItem) is
    begin
-      Runtime.Call (Move_To_Front_Bind, "CanvasItem", "move_to_front", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Move_To_Front_Bind, "CanvasItem", "move_to_front", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Move_To_Front;
 
    Set_As_Top_Level_Bind : Runtime.Method_Cache;
@@ -111,8 +112,8 @@ package body Godot.CanvasItem is
    procedure Set_As_Top_Level (Self : Godot.CanvasItem.CanvasItem; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_As_Top_Level_Bind, "CanvasItem", "set_as_top_level", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_As_Top_Level_Bind, "CanvasItem", "set_as_top_level", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_As_Top_Level;
 
    Is_Set_As_Top_Level_Bind : Runtime.Method_Cache;
@@ -120,8 +121,8 @@ package body Godot.CanvasItem is
    function Is_Set_As_Top_Level (Self : Godot.CanvasItem.CanvasItem) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Set_As_Top_Level_Bind, "CanvasItem", "is_set_as_top_level", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Set_As_Top_Level_Bind, "CanvasItem", "is_set_as_top_level", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Set_As_Top_Level;
 
@@ -130,8 +131,8 @@ package body Godot.CanvasItem is
    procedure Set_Light_Mask (Self : Godot.CanvasItem.CanvasItem; Light_Mask : Integer) is
       Light_Mask_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Light_Mask);
    begin
-      Runtime.Call (Set_Light_Mask_Bind, "CanvasItem", "set_light_mask", 1286410249, Godot.Handle (Self),
-         [Light_Mask_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Light_Mask_Bind, "CanvasItem", "set_light_mask", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Light_Mask_Argument'Address], System.Null_Address);
    end Set_Light_Mask;
 
    Get_Light_Mask_Bind : Runtime.Method_Cache;
@@ -139,8 +140,8 @@ package body Godot.CanvasItem is
    function Get_Light_Mask (Self : Godot.CanvasItem.CanvasItem) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Light_Mask_Bind, "CanvasItem", "get_light_mask", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Light_Mask_Bind, "CanvasItem", "get_light_mask", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Light_Mask;
 
@@ -149,8 +150,8 @@ package body Godot.CanvasItem is
    procedure Set_Modulate (Self : Godot.CanvasItem.CanvasItem; Modulate : Godot.Color) is
       Modulate_Argument : aliased constant Godot.Color := Modulate;
    begin
-      Runtime.Call (Set_Modulate_Bind, "CanvasItem", "set_modulate", 2920490490, Godot.Handle (Self),
-         [Modulate_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Modulate_Bind, "CanvasItem", "set_modulate", 2920490490,
+         Runtime.Not_Null (Godot.Handle (Self)), [Modulate_Argument'Address], System.Null_Address);
    end Set_Modulate;
 
    Get_Modulate_Bind : Runtime.Method_Cache;
@@ -158,8 +159,8 @@ package body Godot.CanvasItem is
    function Get_Modulate (Self : Godot.CanvasItem.CanvasItem) return Godot.Color is
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Modulate_Bind, "CanvasItem", "get_modulate", 3444240500, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Modulate_Bind, "CanvasItem", "get_modulate", 3444240500,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Modulate;
 
@@ -168,8 +169,8 @@ package body Godot.CanvasItem is
    procedure Set_Self_Modulate (Self : Godot.CanvasItem.CanvasItem; Self_Modulate : Godot.Color) is
       Self_Modulate_Argument : aliased constant Godot.Color := Self_Modulate;
    begin
-      Runtime.Call (Set_Self_Modulate_Bind, "CanvasItem", "set_self_modulate", 2920490490, Godot.Handle (Self),
-         [Self_Modulate_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Self_Modulate_Bind, "CanvasItem", "set_self_modulate", 2920490490,
+         Runtime.Not_Null (Godot.Handle (Self)), [Self_Modulate_Argument'Address], System.Null_Address);
    end Set_Self_Modulate;
 
    Get_Self_Modulate_Bind : Runtime.Method_Cache;
@@ -177,8 +178,8 @@ package body Godot.CanvasItem is
    function Get_Self_Modulate (Self : Godot.CanvasItem.CanvasItem) return Godot.Color is
       Result : aliased Godot.Color;
    begin
-      Runtime.Call (Get_Self_Modulate_Bind, "CanvasItem", "get_self_modulate", 3444240500, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Self_Modulate_Bind, "CanvasItem", "get_self_modulate", 3444240500,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Self_Modulate;
 
@@ -187,7 +188,7 @@ package body Godot.CanvasItem is
    procedure Set_Z_Index (Self : Godot.CanvasItem.CanvasItem; Z_Index : Integer) is
       Z_Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Z_Index);
    begin
-      Runtime.Call (Set_Z_Index_Bind, "CanvasItem", "set_z_index", 1286410249, Godot.Handle (Self),
+      Runtime.Call (Set_Z_Index_Bind, "CanvasItem", "set_z_index", 1286410249, Runtime.Not_Null (Godot.Handle (Self)),
          [Z_Index_Argument'Address], System.Null_Address);
    end Set_Z_Index;
 
@@ -196,7 +197,7 @@ package body Godot.CanvasItem is
    function Get_Z_Index (Self : Godot.CanvasItem.CanvasItem) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Z_Index_Bind, "CanvasItem", "get_z_index", 3905245786, Godot.Handle (Self),
+      Runtime.Call (Get_Z_Index_Bind, "CanvasItem", "get_z_index", 3905245786, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Z_Index;
@@ -206,8 +207,8 @@ package body Godot.CanvasItem is
    procedure Set_Z_As_Relative (Self : Godot.CanvasItem.CanvasItem; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Z_As_Relative_Bind, "CanvasItem", "set_z_as_relative", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Z_As_Relative_Bind, "CanvasItem", "set_z_as_relative", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Z_As_Relative;
 
    Is_Z_Relative_Bind : Runtime.Method_Cache;
@@ -215,8 +216,8 @@ package body Godot.CanvasItem is
    function Is_Z_Relative (Self : Godot.CanvasItem.CanvasItem) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Z_Relative_Bind, "CanvasItem", "is_z_relative", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Z_Relative_Bind, "CanvasItem", "is_z_relative", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Z_Relative;
 
@@ -225,8 +226,8 @@ package body Godot.CanvasItem is
    procedure Set_Y_Sort_Enabled (Self : Godot.CanvasItem.CanvasItem; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Y_Sort_Enabled_Bind, "CanvasItem", "set_y_sort_enabled", 2586408642, Godot.Handle (Self),
-         [Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Y_Sort_Enabled_Bind, "CanvasItem", "set_y_sort_enabled", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Y_Sort_Enabled;
 
    Is_Y_Sort_Enabled_Bind : Runtime.Method_Cache;
@@ -234,8 +235,8 @@ package body Godot.CanvasItem is
    function Is_Y_Sort_Enabled (Self : Godot.CanvasItem.CanvasItem) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Y_Sort_Enabled_Bind, "CanvasItem", "is_y_sort_enabled", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Y_Sort_Enabled_Bind, "CanvasItem", "is_y_sort_enabled", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Y_Sort_Enabled;
 
@@ -245,7 +246,7 @@ package body Godot.CanvasItem is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Draw_Behind_Parent_Bind, "CanvasItem", "set_draw_behind_parent", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Draw_Behind_Parent;
 
    Is_Draw_Behind_Parent_Enabled_Bind : Runtime.Method_Cache;
@@ -254,7 +255,7 @@ package body Godot.CanvasItem is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Draw_Behind_Parent_Enabled_Bind, "CanvasItem", "is_draw_behind_parent_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Draw_Behind_Parent_Enabled;
 
@@ -273,7 +274,7 @@ package body Godot.CanvasItem is
       Width_Argument : aliased constant Long_Float := Long_Float (Width);
       Antialiased_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Antialiased);
    begin
-      Runtime.Call (Draw_Line_Bind, "CanvasItem", "draw_line", 1562330099, Godot.Handle (Self),
+      Runtime.Call (Draw_Line_Bind, "CanvasItem", "draw_line", 1562330099, Runtime.Not_Null (Godot.Handle (Self)),
          [From_Argument'Address, To_Argument'Address, Color_Value_Argument'Address, Width_Argument'Address,
          Antialiased_Argument'Address], System.Null_Address);
    end Draw_Line;
@@ -297,9 +298,10 @@ package body Godot.CanvasItem is
       Aligned_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Aligned);
       Antialiased_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Antialiased);
    begin
-      Runtime.Call (Draw_Dashed_Line_Bind, "CanvasItem", "draw_dashed_line", 3653831622, Godot.Handle (Self),
-         [From_Argument'Address, To_Argument'Address, Color_Value_Argument'Address, Width_Argument'Address,
-         Dash_Argument'Address, Aligned_Argument'Address, Antialiased_Argument'Address], System.Null_Address);
+      Runtime.Call (Draw_Dashed_Line_Bind, "CanvasItem", "draw_dashed_line", 3653831622,
+         Runtime.Not_Null (Godot.Handle (Self)), [From_Argument'Address, To_Argument'Address,
+         Color_Value_Argument'Address, Width_Argument'Address, Dash_Argument'Address, Aligned_Argument'Address,
+         Antialiased_Argument'Address], System.Null_Address);
    end Draw_Dashed_Line;
 
    Draw_Polyline_Bind : Runtime.Method_Cache;
@@ -314,9 +316,9 @@ package body Godot.CanvasItem is
       Width_Argument : aliased constant Long_Float := Long_Float (Width);
       Antialiased_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Antialiased);
    begin
-      Runtime.Call (Draw_Polyline_Bind, "CanvasItem", "draw_polyline", 3797364428, Godot.Handle (Self),
-         [Points.Value.Native'Address, Color_Value_Argument'Address, Width_Argument'Address,
-         Antialiased_Argument'Address], System.Null_Address);
+      Runtime.Call (Draw_Polyline_Bind, "CanvasItem", "draw_polyline", 3797364428,
+         Runtime.Not_Null (Godot.Handle (Self)), [Points.Value.Native'Address, Color_Value_Argument'Address,
+         Width_Argument'Address, Antialiased_Argument'Address], System.Null_Address);
    end Draw_Polyline;
 
    Draw_Polyline_Colors_Bind : Runtime.Method_Cache;
@@ -330,9 +332,9 @@ package body Godot.CanvasItem is
       Width_Argument : aliased constant Long_Float := Long_Float (Width);
       Antialiased_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Antialiased);
    begin
-      Runtime.Call (Draw_Polyline_Colors_Bind, "CanvasItem", "draw_polyline_colors", 2311979562, Godot.Handle (Self),
-         [Points.Value.Native'Address, Colors.Value.Native'Address, Width_Argument'Address,
-         Antialiased_Argument'Address], System.Null_Address);
+      Runtime.Call (Draw_Polyline_Colors_Bind, "CanvasItem", "draw_polyline_colors", 2311979562,
+         Runtime.Not_Null (Godot.Handle (Self)), [Points.Value.Native'Address, Colors.Value.Native'Address,
+         Width_Argument'Address, Antialiased_Argument'Address], System.Null_Address);
    end Draw_Polyline_Colors;
 
    Draw_Ellipse_Arc_Bind : Runtime.Method_Cache;
@@ -358,10 +360,11 @@ package body Godot.CanvasItem is
       Width_Argument : aliased constant Long_Float := Long_Float (Width);
       Antialiased_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Antialiased);
    begin
-      Runtime.Call (Draw_Ellipse_Arc_Bind, "CanvasItem", "draw_ellipse_arc", 936174114, Godot.Handle (Self),
-         [Center_Argument'Address, Major_Argument'Address, Minor_Argument'Address, Start_Angle_Argument'Address,
-         End_Angle_Argument'Address, Point_Count_Argument'Address, Color_Value_Argument'Address,
-         Width_Argument'Address, Antialiased_Argument'Address], System.Null_Address);
+      Runtime.Call (Draw_Ellipse_Arc_Bind, "CanvasItem", "draw_ellipse_arc", 936174114,
+         Runtime.Not_Null (Godot.Handle (Self)), [Center_Argument'Address, Major_Argument'Address,
+         Minor_Argument'Address, Start_Angle_Argument'Address, End_Angle_Argument'Address,
+         Point_Count_Argument'Address, Color_Value_Argument'Address, Width_Argument'Address,
+         Antialiased_Argument'Address], System.Null_Address);
    end Draw_Ellipse_Arc;
 
    Draw_Arc_Bind : Runtime.Method_Cache;
@@ -385,7 +388,7 @@ package body Godot.CanvasItem is
       Width_Argument : aliased constant Long_Float := Long_Float (Width);
       Antialiased_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Antialiased);
    begin
-      Runtime.Call (Draw_Arc_Bind, "CanvasItem", "draw_arc", 4140652635, Godot.Handle (Self),
+      Runtime.Call (Draw_Arc_Bind, "CanvasItem", "draw_arc", 4140652635, Runtime.Not_Null (Godot.Handle (Self)),
          [Center_Argument'Address, Radius_Argument'Address, Start_Angle_Argument'Address, End_Angle_Argument'Address,
          Point_Count_Argument'Address, Color_Value_Argument'Address, Width_Argument'Address,
          Antialiased_Argument'Address], System.Null_Address);
@@ -403,9 +406,9 @@ package body Godot.CanvasItem is
       Width_Argument : aliased constant Long_Float := Long_Float (Width);
       Antialiased_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Antialiased);
    begin
-      Runtime.Call (Draw_Multiline_Bind, "CanvasItem", "draw_multiline", 3797364428, Godot.Handle (Self),
-         [Points.Value.Native'Address, Color_Value_Argument'Address, Width_Argument'Address,
-         Antialiased_Argument'Address], System.Null_Address);
+      Runtime.Call (Draw_Multiline_Bind, "CanvasItem", "draw_multiline", 3797364428,
+         Runtime.Not_Null (Godot.Handle (Self)), [Points.Value.Native'Address, Color_Value_Argument'Address,
+         Width_Argument'Address, Antialiased_Argument'Address], System.Null_Address);
    end Draw_Multiline;
 
    Draw_Multiline_Colors_Bind : Runtime.Method_Cache;
@@ -420,8 +423,8 @@ package body Godot.CanvasItem is
       Antialiased_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Antialiased);
    begin
       Runtime.Call (Draw_Multiline_Colors_Bind, "CanvasItem", "draw_multiline_colors", 2311979562,
-         Godot.Handle (Self), [Points.Value.Native'Address, Colors.Value.Native'Address, Width_Argument'Address,
-         Antialiased_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Points.Value.Native'Address, Colors.Value.Native'Address,
+         Width_Argument'Address, Antialiased_Argument'Address], System.Null_Address);
    end Draw_Multiline_Colors;
 
    Draw_Rect_Bind : Runtime.Method_Cache;
@@ -439,7 +442,7 @@ package body Godot.CanvasItem is
       Width_Argument : aliased constant Long_Float := Long_Float (Width);
       Antialiased_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Antialiased);
    begin
-      Runtime.Call (Draw_Rect_Bind, "CanvasItem", "draw_rect", 2773573813, Godot.Handle (Self),
+      Runtime.Call (Draw_Rect_Bind, "CanvasItem", "draw_rect", 2773573813, Runtime.Not_Null (Godot.Handle (Self)),
          [Rect_Argument'Address, Color_Value_Argument'Address, Filled_Argument'Address, Width_Argument'Address,
          Antialiased_Argument'Address], System.Null_Address);
    end Draw_Rect;
@@ -461,7 +464,7 @@ package body Godot.CanvasItem is
       Width_Argument : aliased constant Long_Float := Long_Float (Width);
       Antialiased_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Antialiased);
    begin
-      Runtime.Call (Draw_Circle_Bind, "CanvasItem", "draw_circle", 3153026596, Godot.Handle (Self),
+      Runtime.Call (Draw_Circle_Bind, "CanvasItem", "draw_circle", 3153026596, Runtime.Not_Null (Godot.Handle (Self)),
          [Position_Argument'Address, Radius_Argument'Address, Color_Value_Argument'Address, Filled_Argument'Address,
          Width_Argument'Address, Antialiased_Argument'Address], System.Null_Address);
    end Draw_Circle;
@@ -485,9 +488,10 @@ package body Godot.CanvasItem is
       Width_Argument : aliased constant Long_Float := Long_Float (Width);
       Antialiased_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Antialiased);
    begin
-      Runtime.Call (Draw_Ellipse_Bind, "CanvasItem", "draw_ellipse", 3790774806, Godot.Handle (Self),
-         [Position_Argument'Address, Major_Argument'Address, Minor_Argument'Address, Color_Value_Argument'Address,
-         Filled_Argument'Address, Width_Argument'Address, Antialiased_Argument'Address], System.Null_Address);
+      Runtime.Call (Draw_Ellipse_Bind, "CanvasItem", "draw_ellipse", 3790774806,
+         Runtime.Not_Null (Godot.Handle (Self)), [Position_Argument'Address, Major_Argument'Address,
+         Minor_Argument'Address, Color_Value_Argument'Address, Filled_Argument'Address, Width_Argument'Address,
+         Antialiased_Argument'Address], System.Null_Address);
    end Draw_Ellipse;
 
    Draw_Texture_Bind : Runtime.Method_Cache;
@@ -501,8 +505,9 @@ package body Godot.CanvasItem is
       Position_Argument : aliased constant Godot.Vector2 := Position;
       Modulate_Argument : aliased constant Godot.Color := Modulate;
    begin
-      Runtime.Call (Draw_Texture_Bind, "CanvasItem", "draw_texture", 520200117, Godot.Handle (Self),
-         [Texture_Argument'Address, Position_Argument'Address, Modulate_Argument'Address], System.Null_Address);
+      Runtime.Call (Draw_Texture_Bind, "CanvasItem", "draw_texture", 520200117,
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address, Position_Argument'Address,
+         Modulate_Argument'Address], System.Null_Address);
    end Draw_Texture;
 
    Draw_Texture_Rect_Bind : Runtime.Method_Cache;
@@ -520,9 +525,9 @@ package body Godot.CanvasItem is
       Modulate_Argument : aliased constant Godot.Color := Modulate;
       Transpose_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Transpose);
    begin
-      Runtime.Call (Draw_Texture_Rect_Bind, "CanvasItem", "draw_texture_rect", 3832805018, Godot.Handle (Self),
-         [Texture_Argument'Address, Rect_Argument'Address, Tile_Argument'Address, Modulate_Argument'Address,
-         Transpose_Argument'Address], System.Null_Address);
+      Runtime.Call (Draw_Texture_Rect_Bind, "CanvasItem", "draw_texture_rect", 3832805018,
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address, Rect_Argument'Address,
+         Tile_Argument'Address, Modulate_Argument'Address, Transpose_Argument'Address], System.Null_Address);
    end Draw_Texture_Rect;
 
    Draw_Texture_Rect_Region_Bind : Runtime.Method_Cache;
@@ -543,8 +548,9 @@ package body Godot.CanvasItem is
       Clip_Uv_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Clip_Uv);
    begin
       Runtime.Call (Draw_Texture_Rect_Region_Bind, "CanvasItem", "draw_texture_rect_region", 3883821411,
-         Godot.Handle (Self), [Texture_Argument'Address, Rect_Argument'Address, Src_Rect_Argument'Address,
-         Modulate_Argument'Address, Transpose_Argument'Address, Clip_Uv_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address, Rect_Argument'Address,
+         Src_Rect_Argument'Address, Modulate_Argument'Address, Transpose_Argument'Address, Clip_Uv_Argument'Address],
+         System.Null_Address);
    end Draw_Texture_Rect_Region;
 
    Draw_Msdf_Texture_Rect_Region_Bind : Runtime.Method_Cache;
@@ -567,9 +573,9 @@ package body Godot.CanvasItem is
       Scale_Argument : aliased constant Long_Float := Scale;
    begin
       Runtime.Call (Draw_Msdf_Texture_Rect_Region_Bind, "CanvasItem", "draw_msdf_texture_rect_region", 4219163252,
-         Godot.Handle (Self), [Texture_Argument'Address, Rect_Argument'Address, Src_Rect_Argument'Address,
-         Modulate_Argument'Address, Outline_Argument'Address, Pixel_Range_Argument'Address, Scale_Argument'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address, Rect_Argument'Address,
+         Src_Rect_Argument'Address, Modulate_Argument'Address, Outline_Argument'Address, Pixel_Range_Argument'Address,
+         Scale_Argument'Address], System.Null_Address);
    end Draw_Msdf_Texture_Rect_Region;
 
    Draw_Lcd_Texture_Rect_Region_Bind : Runtime.Method_Cache;
@@ -586,8 +592,8 @@ package body Godot.CanvasItem is
       Modulate_Argument : aliased constant Godot.Color := Modulate;
    begin
       Runtime.Call (Draw_Lcd_Texture_Rect_Region_Bind, "CanvasItem", "draw_lcd_texture_rect_region", 3212350954,
-         Godot.Handle (Self), [Texture_Argument'Address, Rect_Argument'Address, Src_Rect_Argument'Address,
-         Modulate_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Texture_Argument'Address, Rect_Argument'Address,
+         Src_Rect_Argument'Address, Modulate_Argument'Address], System.Null_Address);
    end Draw_Lcd_Texture_Rect_Region;
 
    Draw_Style_Box_Bind : Runtime.Method_Cache;
@@ -599,8 +605,9 @@ package body Godot.CanvasItem is
       Style_Box_Argument : aliased constant System.Address := Godot.Handle (Style_Box);
       Rect_Argument : aliased constant Godot.Rect2 := Rect;
    begin
-      Runtime.Call (Draw_Style_Box_Bind, "CanvasItem", "draw_style_box", 388176283, Godot.Handle (Self),
-         [Style_Box_Argument'Address, Rect_Argument'Address], System.Null_Address);
+      Runtime.Call (Draw_Style_Box_Bind, "CanvasItem", "draw_style_box", 388176283,
+         Runtime.Not_Null (Godot.Handle (Self)), [Style_Box_Argument'Address, Rect_Argument'Address],
+         System.Null_Address);
    end Draw_Style_Box;
 
    Draw_Primitive_Bind : Runtime.Method_Cache;
@@ -613,9 +620,21 @@ package body Godot.CanvasItem is
       Texture : Godot.Texture2D.Texture2D'Class) is
       Texture_Argument : aliased constant System.Address := Godot.Handle (Texture);
    begin
-      Runtime.Call (Draw_Primitive_Bind, "CanvasItem", "draw_primitive", 3288481815, Godot.Handle (Self),
-         [Points.Value.Native'Address, Colors.Value.Native'Address, Uvs.Value.Native'Address,
-         Texture_Argument'Address], System.Null_Address);
+      Runtime.Call (Draw_Primitive_Bind, "CanvasItem", "draw_primitive", 3288481815,
+         Runtime.Not_Null (Godot.Handle (Self)), [Points.Value.Native'Address, Colors.Value.Native'Address,
+         Uvs.Value.Native'Address, Texture_Argument'Address], System.Null_Address);
+   end Draw_Primitive;
+
+   procedure Draw_Primitive
+     (Self   : Godot.CanvasItem.CanvasItem;
+      Points : Godot.PackedVector2Array;
+      Colors : Godot.PackedColorArray;
+      Uvs    : Godot.PackedVector2Array) is
+      Texture_Argument : aliased constant System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Draw_Primitive_Bind, "CanvasItem", "draw_primitive", 3288481815,
+         Runtime.Not_Null (Godot.Handle (Self)), [Points.Value.Native'Address, Colors.Value.Native'Address,
+         Uvs.Value.Native'Address, Texture_Argument'Address], System.Null_Address);
    end Draw_Primitive;
 
    Draw_Polygon_Bind : Runtime.Method_Cache;
@@ -628,9 +647,21 @@ package body Godot.CanvasItem is
       Texture : Godot.Texture2D.Texture2D'Class) is
       Texture_Argument : aliased constant System.Address := Godot.Handle (Texture);
    begin
-      Runtime.Call (Draw_Polygon_Bind, "CanvasItem", "draw_polygon", 974537912, Godot.Handle (Self),
-         [Points.Value.Native'Address, Colors.Value.Native'Address, Uvs.Value.Native'Address,
-         Texture_Argument'Address], System.Null_Address);
+      Runtime.Call (Draw_Polygon_Bind, "CanvasItem", "draw_polygon", 974537912,
+         Runtime.Not_Null (Godot.Handle (Self)), [Points.Value.Native'Address, Colors.Value.Native'Address,
+         Uvs.Value.Native'Address, Texture_Argument'Address], System.Null_Address);
+   end Draw_Polygon;
+
+   procedure Draw_Polygon
+     (Self   : Godot.CanvasItem.CanvasItem;
+      Points : Godot.PackedVector2Array;
+      Colors : Godot.PackedColorArray;
+      Uvs    : Godot.PackedVector2Array := Godot.Empty) is
+      Texture_Argument : aliased constant System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Draw_Polygon_Bind, "CanvasItem", "draw_polygon", 974537912,
+         Runtime.Not_Null (Godot.Handle (Self)), [Points.Value.Native'Address, Colors.Value.Native'Address,
+         Uvs.Value.Native'Address, Texture_Argument'Address], System.Null_Address);
    end Draw_Polygon;
 
    Draw_Colored_Polygon_Bind : Runtime.Method_Cache;
@@ -644,9 +675,22 @@ package body Godot.CanvasItem is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
       Texture_Argument : aliased constant System.Address := Godot.Handle (Texture);
    begin
-      Runtime.Call (Draw_Colored_Polygon_Bind, "CanvasItem", "draw_colored_polygon", 15245644, Godot.Handle (Self),
-         [Points.Value.Native'Address, Color_Value_Argument'Address, Uvs.Value.Native'Address,
-         Texture_Argument'Address], System.Null_Address);
+      Runtime.Call (Draw_Colored_Polygon_Bind, "CanvasItem", "draw_colored_polygon", 15245644,
+         Runtime.Not_Null (Godot.Handle (Self)), [Points.Value.Native'Address, Color_Value_Argument'Address,
+         Uvs.Value.Native'Address, Texture_Argument'Address], System.Null_Address);
+   end Draw_Colored_Polygon;
+
+   procedure Draw_Colored_Polygon
+     (Self        : Godot.CanvasItem.CanvasItem;
+      Points      : Godot.PackedVector2Array;
+      Color_Value : Godot.Color;
+      Uvs         : Godot.PackedVector2Array := Godot.Empty) is
+      Color_Value_Argument : aliased constant Godot.Color := Color_Value;
+      Texture_Argument : aliased constant System.Address := System.Null_Address;
+   begin
+      Runtime.Call (Draw_Colored_Polygon_Bind, "CanvasItem", "draw_colored_polygon", 15245644,
+         Runtime.Not_Null (Godot.Handle (Self)), [Points.Value.Native'Address, Color_Value_Argument'Address,
+         Uvs.Value.Native'Address, Texture_Argument'Address], System.Null_Address);
    end Draw_Colored_Polygon;
 
    Draw_String_Bind : Runtime.Method_Cache;
@@ -679,7 +723,36 @@ package body Godot.CanvasItem is
         Godot.TextServer.Orientation'Enum_Rep (Orientation_Value);
       Oversampling_Argument : aliased constant Long_Float := Long_Float (Oversampling);
    begin
-      Runtime.Call (Draw_String_Bind, "CanvasItem", "draw_string", 719605945, Godot.Handle (Self),
+      Runtime.Call (Draw_String_Bind, "CanvasItem", "draw_string", 719605945, Runtime.Not_Null (Godot.Handle (Self)),
+         [Font_Value_Argument'Address, Pos_Argument'Address, Text.Value.Native'Address, Alignment_Argument'Address,
+         Width_Argument'Address, Font_Size_Argument'Address, Modulate_Argument'Address,
+         Justification_Flags_Argument'Address, Direction_Value_Argument'Address, Orientation_Value_Argument'Address,
+         Oversampling_Argument'Address], System.Null_Address);
+   end Draw_String;
+
+   procedure Draw_String
+     (Self         : Godot.CanvasItem.CanvasItem;
+      Font_Value   : Godot.Font.Font'Class;
+      Pos          : Godot.Vector2;
+      Text         : Godot.GString;
+      Alignment    : Godot.Global_Scope.HorizontalAlignment := Godot.Global_Scope.HORIZONTAL_ALIGNMENT_LEFT;
+      Width        : Float := -1.0;
+      Font_Size    : Integer := 16;
+      Modulate     : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
+      Oversampling : Float := 0.0) is
+      Font_Value_Argument : aliased constant System.Address := Godot.Handle (Font_Value);
+      Pos_Argument : aliased constant Godot.Vector2 := Pos;
+      Alignment_Argument : aliased constant Interfaces.Integer_64 :=
+        Godot.Global_Scope.HorizontalAlignment'Enum_Rep (Alignment);
+      Width_Argument : aliased constant Long_Float := Long_Float (Width);
+      Font_Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Font_Size);
+      Modulate_Argument : aliased constant Godot.Color := Modulate;
+      Justification_Flags_Argument : aliased constant Interfaces.Integer_64 := 3;
+      Direction_Value_Argument : aliased constant Interfaces.Integer_64 := 0;
+      Orientation_Value_Argument : aliased constant Interfaces.Integer_64 := 0;
+      Oversampling_Argument : aliased constant Long_Float := Long_Float (Oversampling);
+   begin
+      Runtime.Call (Draw_String_Bind, "CanvasItem", "draw_string", 719605945, Runtime.Not_Null (Godot.Handle (Self)),
          [Font_Value_Argument'Address, Pos_Argument'Address, Text.Value.Native'Address, Alignment_Argument'Address,
          Width_Argument'Address, Font_Size_Argument'Address, Modulate_Argument'Address,
          Justification_Flags_Argument'Address, Direction_Value_Argument'Address, Orientation_Value_Argument'Address,
@@ -722,11 +795,44 @@ package body Godot.CanvasItem is
       Oversampling_Argument : aliased constant Long_Float := Long_Float (Oversampling);
    begin
       Runtime.Call (Draw_Multiline_String_Bind, "CanvasItem", "draw_multiline_string", 2341488182,
-         Godot.Handle (Self), [Font_Value_Argument'Address, Pos_Argument'Address, Text.Value.Native'Address,
-         Alignment_Argument'Address, Width_Argument'Address, Font_Size_Argument'Address, Max_Lines_Argument'Address,
-         Modulate_Argument'Address, Brk_Flags_Argument'Address, Justification_Flags_Argument'Address,
-         Direction_Value_Argument'Address, Orientation_Value_Argument'Address, Oversampling_Argument'Address],
-         System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Font_Value_Argument'Address, Pos_Argument'Address,
+         Text.Value.Native'Address, Alignment_Argument'Address, Width_Argument'Address, Font_Size_Argument'Address,
+         Max_Lines_Argument'Address, Modulate_Argument'Address, Brk_Flags_Argument'Address,
+         Justification_Flags_Argument'Address, Direction_Value_Argument'Address, Orientation_Value_Argument'Address,
+         Oversampling_Argument'Address], System.Null_Address);
+   end Draw_Multiline_String;
+
+   procedure Draw_Multiline_String
+     (Self         : Godot.CanvasItem.CanvasItem;
+      Font_Value   : Godot.Font.Font'Class;
+      Pos          : Godot.Vector2;
+      Text         : Godot.GString;
+      Alignment    : Godot.Global_Scope.HorizontalAlignment := Godot.Global_Scope.HORIZONTAL_ALIGNMENT_LEFT;
+      Width        : Float := -1.0;
+      Font_Size    : Integer := 16;
+      Max_Lines    : Integer := -1;
+      Modulate     : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
+      Oversampling : Float := 0.0) is
+      Font_Value_Argument : aliased constant System.Address := Godot.Handle (Font_Value);
+      Pos_Argument : aliased constant Godot.Vector2 := Pos;
+      Alignment_Argument : aliased constant Interfaces.Integer_64 :=
+        Godot.Global_Scope.HorizontalAlignment'Enum_Rep (Alignment);
+      Width_Argument : aliased constant Long_Float := Long_Float (Width);
+      Font_Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Font_Size);
+      Max_Lines_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Max_Lines);
+      Modulate_Argument : aliased constant Godot.Color := Modulate;
+      Brk_Flags_Argument : aliased constant Interfaces.Integer_64 := 3;
+      Justification_Flags_Argument : aliased constant Interfaces.Integer_64 := 3;
+      Direction_Value_Argument : aliased constant Interfaces.Integer_64 := 0;
+      Orientation_Value_Argument : aliased constant Interfaces.Integer_64 := 0;
+      Oversampling_Argument : aliased constant Long_Float := Long_Float (Oversampling);
+   begin
+      Runtime.Call (Draw_Multiline_String_Bind, "CanvasItem", "draw_multiline_string", 2341488182,
+         Runtime.Not_Null (Godot.Handle (Self)), [Font_Value_Argument'Address, Pos_Argument'Address,
+         Text.Value.Native'Address, Alignment_Argument'Address, Width_Argument'Address, Font_Size_Argument'Address,
+         Max_Lines_Argument'Address, Modulate_Argument'Address, Brk_Flags_Argument'Address,
+         Justification_Flags_Argument'Address, Direction_Value_Argument'Address, Orientation_Value_Argument'Address,
+         Oversampling_Argument'Address], System.Null_Address);
    end Draw_Multiline_String;
 
    Draw_String_Outline_Bind : Runtime.Method_Cache;
@@ -761,11 +867,44 @@ package body Godot.CanvasItem is
         Godot.TextServer.Orientation'Enum_Rep (Orientation_Value);
       Oversampling_Argument : aliased constant Long_Float := Long_Float (Oversampling);
    begin
-      Runtime.Call (Draw_String_Outline_Bind, "CanvasItem", "draw_string_outline", 707403449, Godot.Handle (Self),
-         [Font_Value_Argument'Address, Pos_Argument'Address, Text.Value.Native'Address, Alignment_Argument'Address,
-         Width_Argument'Address, Font_Size_Argument'Address, Size_Argument'Address, Modulate_Argument'Address,
-         Justification_Flags_Argument'Address, Direction_Value_Argument'Address, Orientation_Value_Argument'Address,
-         Oversampling_Argument'Address], System.Null_Address);
+      Runtime.Call (Draw_String_Outline_Bind, "CanvasItem", "draw_string_outline", 707403449,
+         Runtime.Not_Null (Godot.Handle (Self)), [Font_Value_Argument'Address, Pos_Argument'Address,
+         Text.Value.Native'Address, Alignment_Argument'Address, Width_Argument'Address, Font_Size_Argument'Address,
+         Size_Argument'Address, Modulate_Argument'Address, Justification_Flags_Argument'Address,
+         Direction_Value_Argument'Address, Orientation_Value_Argument'Address, Oversampling_Argument'Address],
+         System.Null_Address);
+   end Draw_String_Outline;
+
+   procedure Draw_String_Outline
+     (Self         : Godot.CanvasItem.CanvasItem;
+      Font_Value   : Godot.Font.Font'Class;
+      Pos          : Godot.Vector2;
+      Text         : Godot.GString;
+      Alignment    : Godot.Global_Scope.HorizontalAlignment := Godot.Global_Scope.HORIZONTAL_ALIGNMENT_LEFT;
+      Width        : Float := -1.0;
+      Font_Size    : Integer := 16;
+      Size         : Integer := 1;
+      Modulate     : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
+      Oversampling : Float := 0.0) is
+      Font_Value_Argument : aliased constant System.Address := Godot.Handle (Font_Value);
+      Pos_Argument : aliased constant Godot.Vector2 := Pos;
+      Alignment_Argument : aliased constant Interfaces.Integer_64 :=
+        Godot.Global_Scope.HorizontalAlignment'Enum_Rep (Alignment);
+      Width_Argument : aliased constant Long_Float := Long_Float (Width);
+      Font_Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Font_Size);
+      Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Size);
+      Modulate_Argument : aliased constant Godot.Color := Modulate;
+      Justification_Flags_Argument : aliased constant Interfaces.Integer_64 := 3;
+      Direction_Value_Argument : aliased constant Interfaces.Integer_64 := 0;
+      Orientation_Value_Argument : aliased constant Interfaces.Integer_64 := 0;
+      Oversampling_Argument : aliased constant Long_Float := Long_Float (Oversampling);
+   begin
+      Runtime.Call (Draw_String_Outline_Bind, "CanvasItem", "draw_string_outline", 707403449,
+         Runtime.Not_Null (Godot.Handle (Self)), [Font_Value_Argument'Address, Pos_Argument'Address,
+         Text.Value.Native'Address, Alignment_Argument'Address, Width_Argument'Address, Font_Size_Argument'Address,
+         Size_Argument'Address, Modulate_Argument'Address, Justification_Flags_Argument'Address,
+         Direction_Value_Argument'Address, Orientation_Value_Argument'Address, Oversampling_Argument'Address],
+         System.Null_Address);
    end Draw_String_Outline;
 
    Draw_Multiline_String_Outline_Bind : Runtime.Method_Cache;
@@ -806,9 +945,44 @@ package body Godot.CanvasItem is
       Oversampling_Argument : aliased constant Long_Float := Long_Float (Oversampling);
    begin
       Runtime.Call (Draw_Multiline_String_Outline_Bind, "CanvasItem", "draw_multiline_string_outline", 3050414441,
-         Godot.Handle (Self), [Font_Value_Argument'Address, Pos_Argument'Address, Text.Value.Native'Address,
-         Alignment_Argument'Address, Width_Argument'Address, Font_Size_Argument'Address, Max_Lines_Argument'Address,
-         Size_Argument'Address, Modulate_Argument'Address, Brk_Flags_Argument'Address,
+         Runtime.Not_Null (Godot.Handle (Self)), [Font_Value_Argument'Address, Pos_Argument'Address,
+         Text.Value.Native'Address, Alignment_Argument'Address, Width_Argument'Address, Font_Size_Argument'Address,
+         Max_Lines_Argument'Address, Size_Argument'Address, Modulate_Argument'Address, Brk_Flags_Argument'Address,
+         Justification_Flags_Argument'Address, Direction_Value_Argument'Address, Orientation_Value_Argument'Address,
+         Oversampling_Argument'Address], System.Null_Address);
+   end Draw_Multiline_String_Outline;
+
+   procedure Draw_Multiline_String_Outline
+     (Self         : Godot.CanvasItem.CanvasItem;
+      Font_Value   : Godot.Font.Font'Class;
+      Pos          : Godot.Vector2;
+      Text         : Godot.GString;
+      Alignment    : Godot.Global_Scope.HorizontalAlignment := Godot.Global_Scope.HORIZONTAL_ALIGNMENT_LEFT;
+      Width        : Float := -1.0;
+      Font_Size    : Integer := 16;
+      Max_Lines    : Integer := -1;
+      Size         : Integer := 1;
+      Modulate     : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
+      Oversampling : Float := 0.0) is
+      Font_Value_Argument : aliased constant System.Address := Godot.Handle (Font_Value);
+      Pos_Argument : aliased constant Godot.Vector2 := Pos;
+      Alignment_Argument : aliased constant Interfaces.Integer_64 :=
+        Godot.Global_Scope.HorizontalAlignment'Enum_Rep (Alignment);
+      Width_Argument : aliased constant Long_Float := Long_Float (Width);
+      Font_Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Font_Size);
+      Max_Lines_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Max_Lines);
+      Size_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Size);
+      Modulate_Argument : aliased constant Godot.Color := Modulate;
+      Brk_Flags_Argument : aliased constant Interfaces.Integer_64 := 3;
+      Justification_Flags_Argument : aliased constant Interfaces.Integer_64 := 3;
+      Direction_Value_Argument : aliased constant Interfaces.Integer_64 := 0;
+      Orientation_Value_Argument : aliased constant Interfaces.Integer_64 := 0;
+      Oversampling_Argument : aliased constant Long_Float := Long_Float (Oversampling);
+   begin
+      Runtime.Call (Draw_Multiline_String_Outline_Bind, "CanvasItem", "draw_multiline_string_outline", 3050414441,
+         Runtime.Not_Null (Godot.Handle (Self)), [Font_Value_Argument'Address, Pos_Argument'Address,
+         Text.Value.Native'Address, Alignment_Argument'Address, Width_Argument'Address, Font_Size_Argument'Address,
+         Max_Lines_Argument'Address, Size_Argument'Address, Modulate_Argument'Address, Brk_Flags_Argument'Address,
          Justification_Flags_Argument'Address, Direction_Value_Argument'Address, Orientation_Value_Argument'Address,
          Oversampling_Argument'Address], System.Null_Address);
    end Draw_Multiline_String_Outline;
@@ -829,7 +1003,7 @@ package body Godot.CanvasItem is
       Modulate_Argument : aliased constant Godot.Color := Modulate;
       Oversampling_Argument : aliased constant Long_Float := Long_Float (Oversampling);
    begin
-      Runtime.Call (Draw_Char_Bind, "CanvasItem", "draw_char", 1336210142, Godot.Handle (Self),
+      Runtime.Call (Draw_Char_Bind, "CanvasItem", "draw_char", 1336210142, Runtime.Not_Null (Godot.Handle (Self)),
          [Font_Value_Argument'Address, Pos_Argument'Address, Char.Value.Native'Address, Font_Size_Argument'Address,
          Modulate_Argument'Address, Oversampling_Argument'Address], System.Null_Address);
    end Draw_Char;
@@ -852,9 +1026,10 @@ package body Godot.CanvasItem is
       Modulate_Argument : aliased constant Godot.Color := Modulate;
       Oversampling_Argument : aliased constant Long_Float := Long_Float (Oversampling);
    begin
-      Runtime.Call (Draw_Char_Outline_Bind, "CanvasItem", "draw_char_outline", 1846384149, Godot.Handle (Self),
-         [Font_Value_Argument'Address, Pos_Argument'Address, Char.Value.Native'Address, Font_Size_Argument'Address,
-         Size_Argument'Address, Modulate_Argument'Address, Oversampling_Argument'Address], System.Null_Address);
+      Runtime.Call (Draw_Char_Outline_Bind, "CanvasItem", "draw_char_outline", 1846384149,
+         Runtime.Not_Null (Godot.Handle (Self)), [Font_Value_Argument'Address, Pos_Argument'Address,
+         Char.Value.Native'Address, Font_Size_Argument'Address, Size_Argument'Address, Modulate_Argument'Address,
+         Oversampling_Argument'Address], System.Null_Address);
    end Draw_Char_Outline;
 
    Draw_Mesh_Bind : Runtime.Method_Cache;
@@ -870,7 +1045,7 @@ package body Godot.CanvasItem is
       Transform_Argument : aliased constant Godot.Transform2D := Transform;
       Modulate_Argument : aliased constant Godot.Color := Modulate;
    begin
-      Runtime.Call (Draw_Mesh_Bind, "CanvasItem", "draw_mesh", 153818295, Godot.Handle (Self),
+      Runtime.Call (Draw_Mesh_Bind, "CanvasItem", "draw_mesh", 153818295, Runtime.Not_Null (Godot.Handle (Self)),
          [Mesh_Value_Argument'Address, Texture_Argument'Address, Transform_Argument'Address,
          Modulate_Argument'Address], System.Null_Address);
    end Draw_Mesh;
@@ -884,8 +1059,9 @@ package body Godot.CanvasItem is
       Multimesh_Value_Argument : aliased constant System.Address := Godot.Handle (Multimesh_Value);
       Texture_Argument : aliased constant System.Address := Godot.Handle (Texture);
    begin
-      Runtime.Call (Draw_Multimesh_Bind, "CanvasItem", "draw_multimesh", 937992368, Godot.Handle (Self),
-         [Multimesh_Value_Argument'Address, Texture_Argument'Address], System.Null_Address);
+      Runtime.Call (Draw_Multimesh_Bind, "CanvasItem", "draw_multimesh", 937992368,
+         Runtime.Not_Null (Godot.Handle (Self)), [Multimesh_Value_Argument'Address, Texture_Argument'Address],
+         System.Null_Address);
    end Draw_Multimesh;
 
    Draw_Set_Transform_Bind : Runtime.Method_Cache;
@@ -899,8 +1075,9 @@ package body Godot.CanvasItem is
       Rotation_Argument : aliased constant Long_Float := Long_Float (Rotation);
       Scale_Argument : aliased constant Godot.Vector2 := Scale;
    begin
-      Runtime.Call (Draw_Set_Transform_Bind, "CanvasItem", "draw_set_transform", 288975085, Godot.Handle (Self),
-         [Position_Argument'Address, Rotation_Argument'Address, Scale_Argument'Address], System.Null_Address);
+      Runtime.Call (Draw_Set_Transform_Bind, "CanvasItem", "draw_set_transform", 288975085,
+         Runtime.Not_Null (Godot.Handle (Self)), [Position_Argument'Address, Rotation_Argument'Address,
+         Scale_Argument'Address], System.Null_Address);
    end Draw_Set_Transform;
 
    Draw_Set_Transform_Matrix_Bind : Runtime.Method_Cache;
@@ -909,7 +1086,7 @@ package body Godot.CanvasItem is
       Xform_Argument : aliased constant Godot.Transform2D := Xform;
    begin
       Runtime.Call (Draw_Set_Transform_Matrix_Bind, "CanvasItem", "draw_set_transform_matrix", 2761652528,
-         Godot.Handle (Self), [Xform_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Xform_Argument'Address], System.Null_Address);
    end Draw_Set_Transform_Matrix;
 
    Draw_Animation_Slice_Bind : Runtime.Method_Cache;
@@ -925,17 +1102,17 @@ package body Godot.CanvasItem is
       Slice_End_Argument : aliased constant Long_Float := Slice_End;
       Offset_Argument : aliased constant Long_Float := Offset;
    begin
-      Runtime.Call (Draw_Animation_Slice_Bind, "CanvasItem", "draw_animation_slice", 3112831842, Godot.Handle (Self),
-         [Animation_Length_Argument'Address, Slice_Begin_Argument'Address, Slice_End_Argument'Address,
-         Offset_Argument'Address], System.Null_Address);
+      Runtime.Call (Draw_Animation_Slice_Bind, "CanvasItem", "draw_animation_slice", 3112831842,
+         Runtime.Not_Null (Godot.Handle (Self)), [Animation_Length_Argument'Address, Slice_Begin_Argument'Address,
+         Slice_End_Argument'Address, Offset_Argument'Address], System.Null_Address);
    end Draw_Animation_Slice;
 
    Draw_End_Animation_Bind : Runtime.Method_Cache;
 
    procedure Draw_End_Animation (Self : Godot.CanvasItem.CanvasItem) is
    begin
-      Runtime.Call (Draw_End_Animation_Bind, "CanvasItem", "draw_end_animation", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Draw_End_Animation_Bind, "CanvasItem", "draw_end_animation", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Draw_End_Animation;
 
    Get_Transform_Bind : Runtime.Method_Cache;
@@ -943,8 +1120,8 @@ package body Godot.CanvasItem is
    function Get_Transform (Self : Godot.CanvasItem.CanvasItem) return Godot.Transform2D is
       Result : aliased Godot.Transform2D;
    begin
-      Runtime.Call (Get_Transform_Bind, "CanvasItem", "get_transform", 3814499831, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Transform_Bind, "CanvasItem", "get_transform", 3814499831,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Transform;
 
@@ -953,8 +1130,8 @@ package body Godot.CanvasItem is
    function Get_Global_Transform (Self : Godot.CanvasItem.CanvasItem) return Godot.Transform2D is
       Result : aliased Godot.Transform2D;
    begin
-      Runtime.Call (Get_Global_Transform_Bind, "CanvasItem", "get_global_transform", 3814499831, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Global_Transform_Bind, "CanvasItem", "get_global_transform", 3814499831,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Global_Transform;
 
@@ -964,7 +1141,7 @@ package body Godot.CanvasItem is
       Result : aliased Godot.Transform2D;
    begin
       Runtime.Call (Get_Global_Transform_With_Canvas_Bind, "CanvasItem", "get_global_transform_with_canvas",
-         3814499831, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         3814499831, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Global_Transform_With_Canvas;
 
@@ -974,7 +1151,7 @@ package body Godot.CanvasItem is
       Result : aliased Godot.Transform2D;
    begin
       Runtime.Call (Get_Viewport_Transform_Bind, "CanvasItem", "get_viewport_transform", 3814499831,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Viewport_Transform;
 
@@ -983,8 +1160,8 @@ package body Godot.CanvasItem is
    function Get_Viewport_Rect (Self : Godot.CanvasItem.CanvasItem) return Godot.Rect2 is
       Result : aliased Godot.Rect2;
    begin
-      Runtime.Call (Get_Viewport_Rect_Bind, "CanvasItem", "get_viewport_rect", 1639390495, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Viewport_Rect_Bind, "CanvasItem", "get_viewport_rect", 1639390495,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Viewport_Rect;
 
@@ -993,8 +1170,8 @@ package body Godot.CanvasItem is
    function Get_Canvas_Transform (Self : Godot.CanvasItem.CanvasItem) return Godot.Transform2D is
       Result : aliased Godot.Transform2D;
    begin
-      Runtime.Call (Get_Canvas_Transform_Bind, "CanvasItem", "get_canvas_transform", 3814499831, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Canvas_Transform_Bind, "CanvasItem", "get_canvas_transform", 3814499831,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Canvas_Transform;
 
@@ -1003,8 +1180,8 @@ package body Godot.CanvasItem is
    function Get_Screen_Transform (Self : Godot.CanvasItem.CanvasItem) return Godot.Transform2D is
       Result : aliased Godot.Transform2D;
    begin
-      Runtime.Call (Get_Screen_Transform_Bind, "CanvasItem", "get_screen_transform", 3814499831, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Screen_Transform_Bind, "CanvasItem", "get_screen_transform", 3814499831,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Screen_Transform;
 
@@ -1014,7 +1191,7 @@ package body Godot.CanvasItem is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Local_Mouse_Position_Bind, "CanvasItem", "get_local_mouse_position", 3341600327,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Local_Mouse_Position;
 
@@ -1024,7 +1201,7 @@ package body Godot.CanvasItem is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Global_Mouse_Position_Bind, "CanvasItem", "get_global_mouse_position", 3341600327,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Global_Mouse_Position;
 
@@ -1033,7 +1210,7 @@ package body Godot.CanvasItem is
    function Get_Canvas (Self : Godot.CanvasItem.CanvasItem) return Godot.RID is
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Get_Canvas_Bind, "CanvasItem", "get_canvas", 2944877500, Godot.Handle (Self),
+      Runtime.Call (Get_Canvas_Bind, "CanvasItem", "get_canvas", 2944877500, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Canvas;
@@ -1044,9 +1221,9 @@ package body Godot.CanvasItem is
       Result : aliased System.Address := System.Null_Address;
    begin
       Runtime.Call (Get_Canvas_Layer_Node_Bind, "CanvasItem", "get_canvas_layer_node", 2602762519,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.CanvasLayer.CanvasLayer'Class (Runtime.Wrap (Result, Godot.CanvasLayer.CanvasLayer'Tag,
-         Counted => False, Owned => True));
+         Owned => False));
    end Get_Canvas_Layer_Node;
 
    Get_World_2d_Bind : Runtime.Method_Cache;
@@ -1054,10 +1231,9 @@ package body Godot.CanvasItem is
    function Get_World_2d (Self : Godot.CanvasItem.CanvasItem) return Godot.World2D.World2D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_World_2d_Bind, "CanvasItem", "get_world_2d", 2339128592, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.World2D.World2D'Class (Runtime.Wrap (Result, Godot.World2D.World2D'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_World_2d_Bind, "CanvasItem", "get_world_2d", 2339128592,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.World2D.World2D'Class (Runtime.Wrap (Result, Godot.World2D.World2D'Tag, Owned => True));
    end Get_World_2d;
 
    Set_Material_Bind : Runtime.Method_Cache;
@@ -1065,8 +1241,8 @@ package body Godot.CanvasItem is
    procedure Set_Material (Self : Godot.CanvasItem.CanvasItem; Material_Value : Godot.Material.Material'Class) is
       Material_Value_Argument : aliased constant System.Address := Godot.Handle (Material_Value);
    begin
-      Runtime.Call (Set_Material_Bind, "CanvasItem", "set_material", 2757459619, Godot.Handle (Self),
-         [Material_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Material_Bind, "CanvasItem", "set_material", 2757459619,
+         Runtime.Not_Null (Godot.Handle (Self)), [Material_Value_Argument'Address], System.Null_Address);
    end Set_Material;
 
    Get_Material_Bind : Runtime.Method_Cache;
@@ -1074,10 +1250,9 @@ package body Godot.CanvasItem is
    function Get_Material (Self : Godot.CanvasItem.CanvasItem) return Godot.Material.Material'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Material_Bind, "CanvasItem", "get_material", 5934680, Godot.Handle (Self),
+      Runtime.Call (Get_Material_Bind, "CanvasItem", "get_material", 5934680, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Material.Material'Class (Runtime.Wrap (Result, Godot.Material.Material'Tag, Counted => True,
-         Owned => True));
+      return Godot.Material.Material'Class (Runtime.Wrap (Result, Godot.Material.Material'Tag, Owned => True));
    end Get_Material;
 
    Set_Instance_Shader_Parameter_Bind : Runtime.Method_Cache;
@@ -1088,7 +1263,8 @@ package body Godot.CanvasItem is
       Value : Godot.Variant) is
    begin
       Runtime.Call (Set_Instance_Shader_Parameter_Bind, "CanvasItem", "set_instance_shader_parameter", 3776071444,
-         Godot.Handle (Self), [Name.Value.Native'Address, Value.Value.Native'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address, Value.Value.Native'Address],
+         System.Null_Address);
    end Set_Instance_Shader_Parameter;
 
    Get_Instance_Shader_Parameter_Bind : Runtime.Method_Cache;
@@ -1099,7 +1275,7 @@ package body Godot.CanvasItem is
       Result : aliased Godot.Variant;
    begin
       Runtime.Call (Get_Instance_Shader_Parameter_Bind, "CanvasItem", "get_instance_shader_parameter", 2760726917,
-         Godot.Handle (Self), [Name.Value.Native'Address], Result.Value.Native'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Name.Value.Native'Address], Result.Value.Native'Address);
       return Result;
    end Get_Instance_Shader_Parameter;
 
@@ -1109,7 +1285,7 @@ package body Godot.CanvasItem is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Use_Parent_Material_Bind, "CanvasItem", "set_use_parent_material", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Use_Parent_Material;
 
    Get_Use_Parent_Material_Bind : Runtime.Method_Cache;
@@ -1118,7 +1294,7 @@ package body Godot.CanvasItem is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Use_Parent_Material_Bind, "CanvasItem", "get_use_parent_material", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Use_Parent_Material;
 
@@ -1128,7 +1304,7 @@ package body Godot.CanvasItem is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Notify_Local_Transform_Bind, "CanvasItem", "set_notify_local_transform", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Notify_Local_Transform;
 
    Is_Local_Transform_Notification_Enabled_Bind : Runtime.Method_Cache;
@@ -1137,8 +1313,8 @@ package body Godot.CanvasItem is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Local_Transform_Notification_Enabled_Bind, "CanvasItem",
-         "is_local_transform_notification_enabled", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+         "is_local_transform_notification_enabled", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Local_Transform_Notification_Enabled;
 
@@ -1147,8 +1323,8 @@ package body Godot.CanvasItem is
    procedure Set_Notify_Transform (Self : Godot.CanvasItem.CanvasItem; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Notify_Transform_Bind, "CanvasItem", "set_notify_transform", 2586408642, Godot.Handle (Self),
-         [Enable_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Notify_Transform_Bind, "CanvasItem", "set_notify_transform", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Notify_Transform;
 
    Is_Transform_Notification_Enabled_Bind : Runtime.Method_Cache;
@@ -1157,7 +1333,7 @@ package body Godot.CanvasItem is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Transform_Notification_Enabled_Bind, "CanvasItem", "is_transform_notification_enabled",
-         36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Transform_Notification_Enabled;
 
@@ -1166,7 +1342,7 @@ package body Godot.CanvasItem is
    procedure Force_Update_Transform (Self : Godot.CanvasItem.CanvasItem) is
    begin
       Runtime.Call (Force_Update_Transform_Bind, "CanvasItem", "force_update_transform", 3218959716,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Force_Update_Transform;
 
    Make_Canvas_Position_Local_Bind : Runtime.Method_Cache;
@@ -1178,7 +1354,7 @@ package body Godot.CanvasItem is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Make_Canvas_Position_Local_Bind, "CanvasItem", "make_canvas_position_local", 2656412154,
-         Godot.Handle (Self), [Viewport_Point_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Viewport_Point_Argument'Address], Result'Address);
       return Result;
    end Make_Canvas_Position_Local;
 
@@ -1190,10 +1366,9 @@ package body Godot.CanvasItem is
       Event_Argument : aliased constant System.Address := Godot.Handle (Event);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Make_Input_Local_Bind, "CanvasItem", "make_input_local", 811130057, Godot.Handle (Self),
-         [Event_Argument'Address], Result'Address);
-      return Godot.InputEvent.InputEvent'Class (Runtime.Wrap (Result, Godot.InputEvent.InputEvent'Tag,
-         Counted => True, Owned => True));
+      Runtime.Call (Make_Input_Local_Bind, "CanvasItem", "make_input_local", 811130057,
+         Runtime.Not_Null (Godot.Handle (Self)), [Event_Argument'Address], Result'Address);
+      return Godot.InputEvent.InputEvent'Class (Runtime.Wrap (Result, Godot.InputEvent.InputEvent'Tag, Owned => True));
    end Make_Input_Local;
 
    Set_Visibility_Layer_Bind : Runtime.Method_Cache;
@@ -1201,8 +1376,8 @@ package body Godot.CanvasItem is
    procedure Set_Visibility_Layer (Self : Godot.CanvasItem.CanvasItem; Layer : Interfaces.Unsigned_32) is
       Layer_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Layer);
    begin
-      Runtime.Call (Set_Visibility_Layer_Bind, "CanvasItem", "set_visibility_layer", 1286410249, Godot.Handle (Self),
-         [Layer_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Visibility_Layer_Bind, "CanvasItem", "set_visibility_layer", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address], System.Null_Address);
    end Set_Visibility_Layer;
 
    Get_Visibility_Layer_Bind : Runtime.Method_Cache;
@@ -1210,8 +1385,8 @@ package body Godot.CanvasItem is
    function Get_Visibility_Layer (Self : Godot.CanvasItem.CanvasItem) return Interfaces.Unsigned_32 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Visibility_Layer_Bind, "CanvasItem", "get_visibility_layer", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Visibility_Layer_Bind, "CanvasItem", "get_visibility_layer", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Visibility_Layer;
 
@@ -1225,7 +1400,8 @@ package body Godot.CanvasItem is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Visibility_Layer_Bit_Bind, "CanvasItem", "set_visibility_layer_bit", 300928843,
-         Godot.Handle (Self), [Layer_Argument'Address, Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address, Enabled_Argument'Address],
+         System.Null_Address);
    end Set_Visibility_Layer_Bit;
 
    Get_Visibility_Layer_Bit_Bind : Runtime.Method_Cache;
@@ -1237,7 +1413,7 @@ package body Godot.CanvasItem is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Visibility_Layer_Bit_Bind, "CanvasItem", "get_visibility_layer_bit", 1116898809,
-         Godot.Handle (Self), [Layer_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Argument'Address], Result'Address);
       return Result /= 0;
    end Get_Visibility_Layer_Bit;
 
@@ -1246,8 +1422,8 @@ package body Godot.CanvasItem is
    procedure Set_Texture_Filter (Self : Godot.CanvasItem.CanvasItem; Mode : Godot.CanvasItem.TextureFilter) is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.CanvasItem.TextureFilter'Enum_Rep (Mode);
    begin
-      Runtime.Call (Set_Texture_Filter_Bind, "CanvasItem", "set_texture_filter", 1037999706, Godot.Handle (Self),
-         [Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Texture_Filter_Bind, "CanvasItem", "set_texture_filter", 1037999706,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Texture_Filter;
 
    Get_Texture_Filter_Bind : Runtime.Method_Cache;
@@ -1255,8 +1431,8 @@ package body Godot.CanvasItem is
    function Get_Texture_Filter (Self : Godot.CanvasItem.CanvasItem) return Godot.CanvasItem.TextureFilter is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Texture_Filter_Bind, "CanvasItem", "get_texture_filter", 121960042, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Texture_Filter_Bind, "CanvasItem", "get_texture_filter", 121960042,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.CanvasItem.TextureFilter'Enum_Val (Result);
    end Get_Texture_Filter;
 
@@ -1265,8 +1441,8 @@ package body Godot.CanvasItem is
    procedure Set_Texture_Repeat (Self : Godot.CanvasItem.CanvasItem; Mode : Godot.CanvasItem.TextureRepeat) is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.CanvasItem.TextureRepeat'Enum_Rep (Mode);
    begin
-      Runtime.Call (Set_Texture_Repeat_Bind, "CanvasItem", "set_texture_repeat", 1716472974, Godot.Handle (Self),
-         [Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Texture_Repeat_Bind, "CanvasItem", "set_texture_repeat", 1716472974,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Texture_Repeat;
 
    Get_Texture_Repeat_Bind : Runtime.Method_Cache;
@@ -1274,8 +1450,8 @@ package body Godot.CanvasItem is
    function Get_Texture_Repeat (Self : Godot.CanvasItem.CanvasItem) return Godot.CanvasItem.TextureRepeat is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Texture_Repeat_Bind, "CanvasItem", "get_texture_repeat", 2667158319, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Texture_Repeat_Bind, "CanvasItem", "get_texture_repeat", 2667158319,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.CanvasItem.TextureRepeat'Enum_Val (Result);
    end Get_Texture_Repeat;
 
@@ -1285,7 +1461,7 @@ package body Godot.CanvasItem is
       Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.CanvasItem.ClipChildrenMode'Enum_Rep (Mode);
    begin
       Runtime.Call (Set_Clip_Children_Mode_Bind, "CanvasItem", "set_clip_children_mode", 1319393776,
-         Godot.Handle (Self), [Mode_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Mode_Argument'Address], System.Null_Address);
    end Set_Clip_Children_Mode;
 
    Get_Clip_Children_Mode_Bind : Runtime.Method_Cache;
@@ -1294,7 +1470,7 @@ package body Godot.CanvasItem is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Clip_Children_Mode_Bind, "CanvasItem", "get_clip_children_mode", 3581808349,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.CanvasItem.ClipChildrenMode'Enum_Val (Result);
    end Get_Clip_Children_Mode;
 
@@ -1307,7 +1483,7 @@ package body Godot.CanvasItem is
         Godot.CanvasItem.OversamplingWithScale'Enum_Rep (Enabled);
    begin
       Runtime.Call (Set_Oversampling_With_Scale_Bind, "CanvasItem", "set_oversampling_with_scale", 872218804,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Oversampling_With_Scale;
 
    Get_Oversampling_With_Scale_Bind : Runtime.Method_Cache;
@@ -1317,7 +1493,7 @@ package body Godot.CanvasItem is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Oversampling_With_Scale_Bind, "CanvasItem", "get_oversampling_with_scale", 2026097197,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.CanvasItem.OversamplingWithScale'Enum_Val (Result);
    end Get_Oversampling_With_Scale;
 
@@ -1334,6 +1510,15 @@ package body Godot.CanvasItem is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -1478,8 +1663,167 @@ package body Godot.CanvasItem is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -1488,7 +1832,7 @@ package body Godot.CanvasItem is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("CanvasItem", Godot.CanvasItem.CanvasItem'Tag, Make'Access);
+      Runtime.Register_Class ("CanvasItem", Godot.CanvasItem.CanvasItem'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

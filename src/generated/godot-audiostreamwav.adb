@@ -2,6 +2,7 @@
 --  Regenerate with: make generate
 
 with Godot.AudioStreamPlayback;
+with Godot.Callables;
 with Godot.Runtime;
 with Godot.Virtuals;
 with Interfaces;
@@ -29,7 +30,7 @@ package body Godot.AudioStreamWAV is
 
    function Create return AudioStreamWAV'Class is
    begin
-      return AudioStreamWAV'Class (Runtime.Construct_Object ("AudioStreamWAV", AudioStreamWAV'Tag, Counted => True));
+      return AudioStreamWAV'Class (Runtime.Construct_Object ("AudioStreamWAV", AudioStreamWAV'Tag));
    end Create;
 
    Load_From_Buffer_Bind : Runtime.Method_Cache;
@@ -42,7 +43,7 @@ package body Godot.AudioStreamWAV is
       Runtime.Call (Load_From_Buffer_Bind, "AudioStreamWAV", "load_from_buffer", 4266838938, System.Null_Address,
          [Stream_Data.Value.Native'Address, Options.Value.Native'Address], Result'Address);
       return Godot.AudioStreamWAV.AudioStreamWAV'Class (Runtime.Wrap (Result, Godot.AudioStreamWAV.AudioStreamWAV'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end Load_From_Buffer;
 
    Load_From_File_Bind : Runtime.Method_Cache;
@@ -55,14 +56,14 @@ package body Godot.AudioStreamWAV is
       Runtime.Call (Load_From_File_Bind, "AudioStreamWAV", "load_from_file", 4015802384, System.Null_Address,
          [Path.Value.Native'Address, Options.Value.Native'Address], Result'Address);
       return Godot.AudioStreamWAV.AudioStreamWAV'Class (Runtime.Wrap (Result, Godot.AudioStreamWAV.AudioStreamWAV'Tag,
-         Counted => True, Owned => True));
+         Owned => True));
    end Load_From_File;
 
    Set_Data_Bind : Runtime.Method_Cache;
 
    procedure Set_Data (Self : Godot.AudioStreamWAV.AudioStreamWAV; Data : Godot.PackedByteArray) is
    begin
-      Runtime.Call (Set_Data_Bind, "AudioStreamWAV", "set_data", 2971499966, Godot.Handle (Self),
+      Runtime.Call (Set_Data_Bind, "AudioStreamWAV", "set_data", 2971499966, Runtime.Not_Null (Godot.Handle (Self)),
          [Data.Value.Native'Address], System.Null_Address);
    end Set_Data;
 
@@ -71,7 +72,7 @@ package body Godot.AudioStreamWAV is
    function Get_Data (Self : Godot.AudioStreamWAV.AudioStreamWAV) return Godot.PackedByteArray is
       Result : aliased Godot.PackedByteArray;
    begin
-      Runtime.Call (Get_Data_Bind, "AudioStreamWAV", "get_data", 2362200018, Godot.Handle (Self),
+      Runtime.Call (Get_Data_Bind, "AudioStreamWAV", "get_data", 2362200018, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Data;
@@ -82,7 +83,7 @@ package body Godot.AudioStreamWAV is
       Format_Value_Argument : aliased constant Interfaces.Integer_64 :=
         Godot.AudioStreamWAV.Format'Enum_Rep (Format_Value);
    begin
-      Runtime.Call (Set_Format_Bind, "AudioStreamWAV", "set_format", 60648488, Godot.Handle (Self),
+      Runtime.Call (Set_Format_Bind, "AudioStreamWAV", "set_format", 60648488, Runtime.Not_Null (Godot.Handle (Self)),
          [Format_Value_Argument'Address], System.Null_Address);
    end Set_Format;
 
@@ -91,8 +92,8 @@ package body Godot.AudioStreamWAV is
    function Get_Format (Self : Godot.AudioStreamWAV.AudioStreamWAV) return Godot.AudioStreamWAV.Format is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Format_Bind, "AudioStreamWAV", "get_format", 3151724922, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Format_Bind, "AudioStreamWAV", "get_format", 3151724922,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.AudioStreamWAV.Format'Enum_Val (Result);
    end Get_Format;
 
@@ -101,8 +102,8 @@ package body Godot.AudioStreamWAV is
    procedure Set_Loop_Mode (Self : Godot.AudioStreamWAV.AudioStreamWAV; Loop_Mode : Godot.AudioStreamWAV.LoopMode) is
       Loop_Mode_Argument : aliased constant Interfaces.Integer_64 := Godot.AudioStreamWAV.LoopMode'Enum_Rep (Loop_Mode);
    begin
-      Runtime.Call (Set_Loop_Mode_Bind, "AudioStreamWAV", "set_loop_mode", 2444882972, Godot.Handle (Self),
-         [Loop_Mode_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Loop_Mode_Bind, "AudioStreamWAV", "set_loop_mode", 2444882972,
+         Runtime.Not_Null (Godot.Handle (Self)), [Loop_Mode_Argument'Address], System.Null_Address);
    end Set_Loop_Mode;
 
    Get_Loop_Mode_Bind : Runtime.Method_Cache;
@@ -110,8 +111,8 @@ package body Godot.AudioStreamWAV is
    function Get_Loop_Mode (Self : Godot.AudioStreamWAV.AudioStreamWAV) return Godot.AudioStreamWAV.LoopMode is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Loop_Mode_Bind, "AudioStreamWAV", "get_loop_mode", 393560655, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Loop_Mode_Bind, "AudioStreamWAV", "get_loop_mode", 393560655,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.AudioStreamWAV.LoopMode'Enum_Val (Result);
    end Get_Loop_Mode;
 
@@ -120,8 +121,8 @@ package body Godot.AudioStreamWAV is
    procedure Set_Loop_Begin (Self : Godot.AudioStreamWAV.AudioStreamWAV; Loop_Begin : Integer) is
       Loop_Begin_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Loop_Begin);
    begin
-      Runtime.Call (Set_Loop_Begin_Bind, "AudioStreamWAV", "set_loop_begin", 1286410249, Godot.Handle (Self),
-         [Loop_Begin_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Loop_Begin_Bind, "AudioStreamWAV", "set_loop_begin", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Loop_Begin_Argument'Address], System.Null_Address);
    end Set_Loop_Begin;
 
    Get_Loop_Begin_Bind : Runtime.Method_Cache;
@@ -129,8 +130,8 @@ package body Godot.AudioStreamWAV is
    function Get_Loop_Begin (Self : Godot.AudioStreamWAV.AudioStreamWAV) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Loop_Begin_Bind, "AudioStreamWAV", "get_loop_begin", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Loop_Begin_Bind, "AudioStreamWAV", "get_loop_begin", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Loop_Begin;
 
@@ -139,8 +140,8 @@ package body Godot.AudioStreamWAV is
    procedure Set_Loop_End (Self : Godot.AudioStreamWAV.AudioStreamWAV; Loop_End : Integer) is
       Loop_End_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Loop_End);
    begin
-      Runtime.Call (Set_Loop_End_Bind, "AudioStreamWAV", "set_loop_end", 1286410249, Godot.Handle (Self),
-         [Loop_End_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Loop_End_Bind, "AudioStreamWAV", "set_loop_end", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Loop_End_Argument'Address], System.Null_Address);
    end Set_Loop_End;
 
    Get_Loop_End_Bind : Runtime.Method_Cache;
@@ -148,8 +149,8 @@ package body Godot.AudioStreamWAV is
    function Get_Loop_End (Self : Godot.AudioStreamWAV.AudioStreamWAV) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Loop_End_Bind, "AudioStreamWAV", "get_loop_end", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Loop_End_Bind, "AudioStreamWAV", "get_loop_end", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Loop_End;
 
@@ -158,8 +159,8 @@ package body Godot.AudioStreamWAV is
    procedure Set_Mix_Rate (Self : Godot.AudioStreamWAV.AudioStreamWAV; Mix_Rate : Integer) is
       Mix_Rate_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Mix_Rate);
    begin
-      Runtime.Call (Set_Mix_Rate_Bind, "AudioStreamWAV", "set_mix_rate", 1286410249, Godot.Handle (Self),
-         [Mix_Rate_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Mix_Rate_Bind, "AudioStreamWAV", "set_mix_rate", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mix_Rate_Argument'Address], System.Null_Address);
    end Set_Mix_Rate;
 
    Get_Mix_Rate_Bind : Runtime.Method_Cache;
@@ -167,8 +168,8 @@ package body Godot.AudioStreamWAV is
    function Get_Mix_Rate (Self : Godot.AudioStreamWAV.AudioStreamWAV) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Mix_Rate_Bind, "AudioStreamWAV", "get_mix_rate", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Mix_Rate_Bind, "AudioStreamWAV", "get_mix_rate", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Mix_Rate;
 
@@ -177,8 +178,8 @@ package body Godot.AudioStreamWAV is
    procedure Set_Stereo (Self : Godot.AudioStreamWAV.AudioStreamWAV; Stereo : Boolean) is
       Stereo_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Stereo);
    begin
-      Runtime.Call (Set_Stereo_Bind, "AudioStreamWAV", "set_stereo", 2586408642, Godot.Handle (Self),
-         [Stereo_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Stereo_Bind, "AudioStreamWAV", "set_stereo", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Stereo_Argument'Address], System.Null_Address);
    end Set_Stereo;
 
    Is_Stereo_Bind : Runtime.Method_Cache;
@@ -186,7 +187,7 @@ package body Godot.AudioStreamWAV is
    function Is_Stereo (Self : Godot.AudioStreamWAV.AudioStreamWAV) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Stereo_Bind, "AudioStreamWAV", "is_stereo", 36873697, Godot.Handle (Self),
+      Runtime.Call (Is_Stereo_Bind, "AudioStreamWAV", "is_stereo", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Stereo;
@@ -195,7 +196,7 @@ package body Godot.AudioStreamWAV is
 
    procedure Set_Tags (Self : Godot.AudioStreamWAV.AudioStreamWAV; Tags : Godot.Dictionary) is
    begin
-      Runtime.Call (Set_Tags_Bind, "AudioStreamWAV", "set_tags", 4155329257, Godot.Handle (Self),
+      Runtime.Call (Set_Tags_Bind, "AudioStreamWAV", "set_tags", 4155329257, Runtime.Not_Null (Godot.Handle (Self)),
          [Tags.Value.Native'Address], System.Null_Address);
    end Set_Tags;
 
@@ -204,7 +205,7 @@ package body Godot.AudioStreamWAV is
    function Get_Tags (Self : Godot.AudioStreamWAV.AudioStreamWAV) return Godot.Dictionary is
       Result : aliased Godot.Dictionary;
    begin
-      Runtime.Call (Get_Tags_Bind, "AudioStreamWAV", "get_tags", 3102165223, Godot.Handle (Self),
+      Runtime.Call (Get_Tags_Bind, "AudioStreamWAV", "get_tags", 3102165223, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Tags;
@@ -216,9 +217,17 @@ package body Godot.AudioStreamWAV is
       Path : Godot.GString) return Godot.Global_Scope.Error is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Save_To_Wav_Bind, "AudioStreamWAV", "save_to_wav", 166001499, Godot.Handle (Self),
-         [Path.Value.Native'Address], Result'Address);
+      Runtime.Call (Save_To_Wav_Bind, "AudioStreamWAV", "save_to_wav", 166001499,
+         Runtime.Not_Null (Godot.Handle (Self)), [Path.Value.Native'Address], Result'Address);
       return Godot.Global_Scope.Error'Enum_Val (Result);
+   end Save_To_Wav;
+
+   procedure Save_To_Wav (Self : Godot.AudioStreamWAV.AudioStreamWAV; Path : Godot.GString) is
+      Status_Of_Call : constant Godot.Global_Scope.Error := Save_To_Wav (Self => Self, Path => Path);
+   begin
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+         raise Godot_Error with "AudioStreamWAV.save_to_wav: " & Status_Of_Call'Image;
+      end if;
    end Save_To_Wav;
 
    package body Extension is
@@ -234,6 +243,15 @@ package body Godot.AudioStreamWAV is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -387,8 +405,167 @@ package body Godot.AudioStreamWAV is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -397,7 +574,7 @@ package body Godot.AudioStreamWAV is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("AudioStreamWAV", Godot.AudioStreamWAV.AudioStreamWAV'Tag, Make'Access);
+      Runtime.Register_Class ("AudioStreamWAV", Godot.AudioStreamWAV.AudioStreamWAV'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

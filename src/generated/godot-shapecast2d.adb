@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.CollisionObject2D;
 with Godot.InputEvent;
 with Godot.Runtime;
@@ -30,7 +31,7 @@ package body Godot.ShapeCast2D is
 
    function Create return ShapeCast2D'Class is
    begin
-      return ShapeCast2D'Class (Runtime.Construct_Object ("ShapeCast2D", ShapeCast2D'Tag, Counted => False));
+      return ShapeCast2D'Class (Runtime.Construct_Object ("ShapeCast2D", ShapeCast2D'Tag));
    end Create;
 
    Set_Enabled_Bind : Runtime.Method_Cache;
@@ -38,8 +39,8 @@ package body Godot.ShapeCast2D is
    procedure Set_Enabled (Self : Godot.ShapeCast2D.ShapeCast2D; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Enabled_Bind, "ShapeCast2D", "set_enabled", 2586408642, Godot.Handle (Self),
-         [Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Enabled_Bind, "ShapeCast2D", "set_enabled", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Enabled;
 
    Is_Enabled_Bind : Runtime.Method_Cache;
@@ -47,8 +48,8 @@ package body Godot.ShapeCast2D is
    function Is_Enabled (Self : Godot.ShapeCast2D.ShapeCast2D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Enabled_Bind, "ShapeCast2D", "is_enabled", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Is_Enabled_Bind, "ShapeCast2D", "is_enabled", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Enabled;
 
@@ -57,7 +58,7 @@ package body Godot.ShapeCast2D is
    procedure Set_Shape (Self : Godot.ShapeCast2D.ShapeCast2D; Shape : Godot.Shape2D.Shape2D'Class) is
       Shape_Argument : aliased constant System.Address := Godot.Handle (Shape);
    begin
-      Runtime.Call (Set_Shape_Bind, "ShapeCast2D", "set_shape", 771364740, Godot.Handle (Self),
+      Runtime.Call (Set_Shape_Bind, "ShapeCast2D", "set_shape", 771364740, Runtime.Not_Null (Godot.Handle (Self)),
          [Shape_Argument'Address], System.Null_Address);
    end Set_Shape;
 
@@ -66,10 +67,9 @@ package body Godot.ShapeCast2D is
    function Get_Shape (Self : Godot.ShapeCast2D.ShapeCast2D) return Godot.Shape2D.Shape2D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Shape_Bind, "ShapeCast2D", "get_shape", 522005891, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
-      return Godot.Shape2D.Shape2D'Class (Runtime.Wrap (Result, Godot.Shape2D.Shape2D'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Shape_Bind, "ShapeCast2D", "get_shape", 522005891, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Shape2D.Shape2D'Class (Runtime.Wrap (Result, Godot.Shape2D.Shape2D'Tag, Owned => True));
    end Get_Shape;
 
    Set_Target_Position_Bind : Runtime.Method_Cache;
@@ -77,8 +77,8 @@ package body Godot.ShapeCast2D is
    procedure Set_Target_Position (Self : Godot.ShapeCast2D.ShapeCast2D; Local_Point : Godot.Vector2) is
       Local_Point_Argument : aliased constant Godot.Vector2 := Local_Point;
    begin
-      Runtime.Call (Set_Target_Position_Bind, "ShapeCast2D", "set_target_position", 743155724, Godot.Handle (Self),
-         [Local_Point_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Target_Position_Bind, "ShapeCast2D", "set_target_position", 743155724,
+         Runtime.Not_Null (Godot.Handle (Self)), [Local_Point_Argument'Address], System.Null_Address);
    end Set_Target_Position;
 
    Get_Target_Position_Bind : Runtime.Method_Cache;
@@ -86,8 +86,8 @@ package body Godot.ShapeCast2D is
    function Get_Target_Position (Self : Godot.ShapeCast2D.ShapeCast2D) return Godot.Vector2 is
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Target_Position_Bind, "ShapeCast2D", "get_target_position", 3341600327, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Target_Position_Bind, "ShapeCast2D", "get_target_position", 3341600327,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Target_Position;
 
@@ -96,7 +96,7 @@ package body Godot.ShapeCast2D is
    procedure Set_Margin (Self : Godot.ShapeCast2D.ShapeCast2D; Margin : Float) is
       Margin_Argument : aliased constant Long_Float := Long_Float (Margin);
    begin
-      Runtime.Call (Set_Margin_Bind, "ShapeCast2D", "set_margin", 373806689, Godot.Handle (Self),
+      Runtime.Call (Set_Margin_Bind, "ShapeCast2D", "set_margin", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
          [Margin_Argument'Address], System.Null_Address);
    end Set_Margin;
 
@@ -105,7 +105,7 @@ package body Godot.ShapeCast2D is
    function Get_Margin (Self : Godot.ShapeCast2D.ShapeCast2D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Margin_Bind, "ShapeCast2D", "get_margin", 1740695150, Godot.Handle (Self),
+      Runtime.Call (Get_Margin_Bind, "ShapeCast2D", "get_margin", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Margin;
@@ -115,8 +115,8 @@ package body Godot.ShapeCast2D is
    procedure Set_Max_Results (Self : Godot.ShapeCast2D.ShapeCast2D; Max_Results : Integer) is
       Max_Results_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Max_Results);
    begin
-      Runtime.Call (Set_Max_Results_Bind, "ShapeCast2D", "set_max_results", 1286410249, Godot.Handle (Self),
-         [Max_Results_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Max_Results_Bind, "ShapeCast2D", "set_max_results", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Max_Results_Argument'Address], System.Null_Address);
    end Set_Max_Results;
 
    Get_Max_Results_Bind : Runtime.Method_Cache;
@@ -124,8 +124,8 @@ package body Godot.ShapeCast2D is
    function Get_Max_Results (Self : Godot.ShapeCast2D.ShapeCast2D) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Max_Results_Bind, "ShapeCast2D", "get_max_results", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Max_Results_Bind, "ShapeCast2D", "get_max_results", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Max_Results;
 
@@ -134,8 +134,8 @@ package body Godot.ShapeCast2D is
    function Is_Colliding (Self : Godot.ShapeCast2D.ShapeCast2D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Colliding_Bind, "ShapeCast2D", "is_colliding", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Colliding_Bind, "ShapeCast2D", "is_colliding", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Colliding;
 
@@ -144,8 +144,8 @@ package body Godot.ShapeCast2D is
    function Get_Collision_Count (Self : Godot.ShapeCast2D.ShapeCast2D) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Collision_Count_Bind, "ShapeCast2D", "get_collision_count", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Collision_Count_Bind, "ShapeCast2D", "get_collision_count", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Collision_Count;
 
@@ -154,7 +154,7 @@ package body Godot.ShapeCast2D is
    procedure Force_Shapecast_Update (Self : Godot.ShapeCast2D.ShapeCast2D) is
    begin
       Runtime.Call (Force_Shapecast_Update_Bind, "ShapeCast2D", "force_shapecast_update", 3218959716,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Force_Shapecast_Update;
 
    Get_Collider_Bind : Runtime.Method_Cache;
@@ -163,10 +163,9 @@ package body Godot.ShapeCast2D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Collider_Bind, "ShapeCast2D", "get_collider", 3332903315, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
-      return Godot.Object.Object'Class (Runtime.Wrap (Result, Godot.Object.Object'Tag, Counted => False,
-         Owned => True));
+      Runtime.Call (Get_Collider_Bind, "ShapeCast2D", "get_collider", 3332903315,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
+      return Godot.Object.Object'Class (Runtime.Wrap (Result, Godot.Object.Object'Tag, Owned => False));
    end Get_Collider;
 
    Get_Collider_Rid_Bind : Runtime.Method_Cache;
@@ -175,8 +174,8 @@ package body Godot.ShapeCast2D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Godot.RID;
    begin
-      Runtime.Call (Get_Collider_Rid_Bind, "ShapeCast2D", "get_collider_rid", 495598643, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Collider_Rid_Bind, "ShapeCast2D", "get_collider_rid", 495598643,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result;
    end Get_Collider_Rid;
 
@@ -186,8 +185,8 @@ package body Godot.ShapeCast2D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Collider_Shape_Bind, "ShapeCast2D", "get_collider_shape", 923996154, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Collider_Shape_Bind, "ShapeCast2D", "get_collider_shape", 923996154,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Integer (Result);
    end Get_Collider_Shape;
 
@@ -197,8 +196,8 @@ package body Godot.ShapeCast2D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Collision_Point_Bind, "ShapeCast2D", "get_collision_point", 2299179447, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Collision_Point_Bind, "ShapeCast2D", "get_collision_point", 2299179447,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result;
    end Get_Collision_Point;
 
@@ -208,8 +207,8 @@ package body Godot.ShapeCast2D is
       Index_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Index);
       Result : aliased Godot.Vector2;
    begin
-      Runtime.Call (Get_Collision_Normal_Bind, "ShapeCast2D", "get_collision_normal", 2299179447, Godot.Handle (Self),
-         [Index_Argument'Address], Result'Address);
+      Runtime.Call (Get_Collision_Normal_Bind, "ShapeCast2D", "get_collision_normal", 2299179447,
+         Runtime.Not_Null (Godot.Handle (Self)), [Index_Argument'Address], Result'Address);
       return Result;
    end Get_Collision_Normal;
 
@@ -219,7 +218,7 @@ package body Godot.ShapeCast2D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Closest_Collision_Safe_Fraction_Bind, "ShapeCast2D", "get_closest_collision_safe_fraction",
-         1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         1740695150, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Closest_Collision_Safe_Fraction;
 
@@ -229,8 +228,8 @@ package body Godot.ShapeCast2D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Closest_Collision_Unsafe_Fraction_Bind, "ShapeCast2D",
-         "get_closest_collision_unsafe_fraction", 1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+         "get_closest_collision_unsafe_fraction", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Closest_Collision_Unsafe_Fraction;
 
@@ -239,8 +238,8 @@ package body Godot.ShapeCast2D is
    procedure Add_Exception_Rid (Self : Godot.ShapeCast2D.ShapeCast2D; Rid_Value : Godot.RID) is
       Rid_Value_Argument : aliased constant Godot.RID := Rid_Value;
    begin
-      Runtime.Call (Add_Exception_Rid_Bind, "ShapeCast2D", "add_exception_rid", 2722037293, Godot.Handle (Self),
-         [Rid_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Exception_Rid_Bind, "ShapeCast2D", "add_exception_rid", 2722037293,
+         Runtime.Not_Null (Godot.Handle (Self)), [Rid_Value_Argument'Address], System.Null_Address);
    end Add_Exception_Rid;
 
    Add_Exception_Bind : Runtime.Method_Cache;
@@ -250,8 +249,8 @@ package body Godot.ShapeCast2D is
       Node : Godot.CollisionObject2D.CollisionObject2D'Class) is
       Node_Argument : aliased constant System.Address := Godot.Handle (Node);
    begin
-      Runtime.Call (Add_Exception_Bind, "ShapeCast2D", "add_exception", 3090941106, Godot.Handle (Self),
-         [Node_Argument'Address], System.Null_Address);
+      Runtime.Call (Add_Exception_Bind, "ShapeCast2D", "add_exception", 3090941106,
+         Runtime.Not_Null (Godot.Handle (Self)), [Node_Argument'Address], System.Null_Address);
    end Add_Exception;
 
    Remove_Exception_Rid_Bind : Runtime.Method_Cache;
@@ -259,8 +258,8 @@ package body Godot.ShapeCast2D is
    procedure Remove_Exception_Rid (Self : Godot.ShapeCast2D.ShapeCast2D; Rid_Value : Godot.RID) is
       Rid_Value_Argument : aliased constant Godot.RID := Rid_Value;
    begin
-      Runtime.Call (Remove_Exception_Rid_Bind, "ShapeCast2D", "remove_exception_rid", 2722037293, Godot.Handle (Self),
-         [Rid_Value_Argument'Address], System.Null_Address);
+      Runtime.Call (Remove_Exception_Rid_Bind, "ShapeCast2D", "remove_exception_rid", 2722037293,
+         Runtime.Not_Null (Godot.Handle (Self)), [Rid_Value_Argument'Address], System.Null_Address);
    end Remove_Exception_Rid;
 
    Remove_Exception_Bind : Runtime.Method_Cache;
@@ -270,16 +269,16 @@ package body Godot.ShapeCast2D is
       Node : Godot.CollisionObject2D.CollisionObject2D'Class) is
       Node_Argument : aliased constant System.Address := Godot.Handle (Node);
    begin
-      Runtime.Call (Remove_Exception_Bind, "ShapeCast2D", "remove_exception", 3090941106, Godot.Handle (Self),
-         [Node_Argument'Address], System.Null_Address);
+      Runtime.Call (Remove_Exception_Bind, "ShapeCast2D", "remove_exception", 3090941106,
+         Runtime.Not_Null (Godot.Handle (Self)), [Node_Argument'Address], System.Null_Address);
    end Remove_Exception;
 
    Clear_Exceptions_Bind : Runtime.Method_Cache;
 
    procedure Clear_Exceptions (Self : Godot.ShapeCast2D.ShapeCast2D) is
    begin
-      Runtime.Call (Clear_Exceptions_Bind, "ShapeCast2D", "clear_exceptions", 3218959716, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, System.Null_Address);
+      Runtime.Call (Clear_Exceptions_Bind, "ShapeCast2D", "clear_exceptions", 3218959716,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, System.Null_Address);
    end Clear_Exceptions;
 
    Set_Collision_Mask_Bind : Runtime.Method_Cache;
@@ -287,8 +286,8 @@ package body Godot.ShapeCast2D is
    procedure Set_Collision_Mask (Self : Godot.ShapeCast2D.ShapeCast2D; Mask : Interfaces.Unsigned_32) is
       Mask_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Mask);
    begin
-      Runtime.Call (Set_Collision_Mask_Bind, "ShapeCast2D", "set_collision_mask", 1286410249, Godot.Handle (Self),
-         [Mask_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Collision_Mask_Bind, "ShapeCast2D", "set_collision_mask", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Mask_Argument'Address], System.Null_Address);
    end Set_Collision_Mask;
 
    Get_Collision_Mask_Bind : Runtime.Method_Cache;
@@ -296,8 +295,8 @@ package body Godot.ShapeCast2D is
    function Get_Collision_Mask (Self : Godot.ShapeCast2D.ShapeCast2D) return Interfaces.Unsigned_32 is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Collision_Mask_Bind, "ShapeCast2D", "get_collision_mask", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Collision_Mask_Bind, "ShapeCast2D", "get_collision_mask", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Collision_Mask;
 
@@ -311,7 +310,8 @@ package body Godot.ShapeCast2D is
       Value_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Value);
    begin
       Runtime.Call (Set_Collision_Mask_Value_Bind, "ShapeCast2D", "set_collision_mask_value", 300928843,
-         Godot.Handle (Self), [Layer_Number_Argument'Address, Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Number_Argument'Address, Value_Argument'Address],
+         System.Null_Address);
    end Set_Collision_Mask_Value;
 
    Get_Collision_Mask_Value_Bind : Runtime.Method_Cache;
@@ -321,7 +321,7 @@ package body Godot.ShapeCast2D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Collision_Mask_Value_Bind, "ShapeCast2D", "get_collision_mask_value", 1116898809,
-         Godot.Handle (Self), [Layer_Number_Argument'Address], Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Layer_Number_Argument'Address], Result'Address);
       return Result /= 0;
    end Get_Collision_Mask_Value;
 
@@ -331,7 +331,7 @@ package body Godot.ShapeCast2D is
       Mask_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Mask);
    begin
       Runtime.Call (Set_Exclude_Parent_Body_Bind, "ShapeCast2D", "set_exclude_parent_body", 2586408642,
-         Godot.Handle (Self), [Mask_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Mask_Argument'Address], System.Null_Address);
    end Set_Exclude_Parent_Body;
 
    Get_Exclude_Parent_Body_Bind : Runtime.Method_Cache;
@@ -340,7 +340,7 @@ package body Godot.ShapeCast2D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Exclude_Parent_Body_Bind, "ShapeCast2D", "get_exclude_parent_body", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Exclude_Parent_Body;
 
@@ -350,7 +350,7 @@ package body Godot.ShapeCast2D is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Collide_With_Areas_Bind, "ShapeCast2D", "set_collide_with_areas", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Collide_With_Areas;
 
    Is_Collide_With_Areas_Enabled_Bind : Runtime.Method_Cache;
@@ -359,7 +359,7 @@ package body Godot.ShapeCast2D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Collide_With_Areas_Enabled_Bind, "ShapeCast2D", "is_collide_with_areas_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Collide_With_Areas_Enabled;
 
@@ -369,7 +369,7 @@ package body Godot.ShapeCast2D is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Collide_With_Bodies_Bind, "ShapeCast2D", "set_collide_with_bodies", 2586408642,
-         Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Collide_With_Bodies;
 
    Is_Collide_With_Bodies_Enabled_Bind : Runtime.Method_Cache;
@@ -378,7 +378,7 @@ package body Godot.ShapeCast2D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Collide_With_Bodies_Enabled_Bind, "ShapeCast2D", "is_collide_with_bodies_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Collide_With_Bodies_Enabled;
 
@@ -387,8 +387,8 @@ package body Godot.ShapeCast2D is
    function Get_Collision_Result (Self : Godot.ShapeCast2D.ShapeCast2D) return Godot.GArray is
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Collision_Result_Bind, "ShapeCast2D", "get_collision_result", 3995934104, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Collision_Result_Bind, "ShapeCast2D", "get_collision_result", 3995934104,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Collision_Result;
 
@@ -405,6 +405,15 @@ package body Godot.ShapeCast2D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -549,8 +558,167 @@ package body Godot.ShapeCast2D is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -559,7 +727,7 @@ package body Godot.ShapeCast2D is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("ShapeCast2D", Godot.ShapeCast2D.ShapeCast2D'Tag, Make'Access);
+      Runtime.Register_Class ("ShapeCast2D", Godot.ShapeCast2D.ShapeCast2D'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

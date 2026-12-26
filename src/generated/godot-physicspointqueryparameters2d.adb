@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with System;
 with Ada.Unchecked_Deallocation;
@@ -25,7 +26,7 @@ package body Godot.PhysicsPointQueryParameters2D is
    function Create return PhysicsPointQueryParameters2D'Class is
    begin
       return PhysicsPointQueryParameters2D'Class (Runtime.Construct_Object ("PhysicsPointQueryParameters2D",
-        PhysicsPointQueryParameters2D'Tag, Counted => True));
+        PhysicsPointQueryParameters2D'Tag));
    end Create;
 
    Set_Position_Bind : Runtime.Method_Cache;
@@ -36,7 +37,7 @@ package body Godot.PhysicsPointQueryParameters2D is
       Position_Argument : aliased constant Godot.Vector2 := Position;
    begin
       Runtime.Call (Set_Position_Bind, "PhysicsPointQueryParameters2D", "set_position", 743155724,
-         Godot.Handle (Self), [Position_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Position_Argument'Address], System.Null_Address);
    end Set_Position;
 
    Get_Position_Bind : Runtime.Method_Cache;
@@ -46,7 +47,7 @@ package body Godot.PhysicsPointQueryParameters2D is
       Result : aliased Godot.Vector2;
    begin
       Runtime.Call (Get_Position_Bind, "PhysicsPointQueryParameters2D", "get_position", 3341600327,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Position;
 
@@ -59,7 +60,8 @@ package body Godot.PhysicsPointQueryParameters2D is
         Runtime.To_Integer_64 (Canvas_Instance_Id);
    begin
       Runtime.Call (Set_Canvas_Instance_Id_Bind, "PhysicsPointQueryParameters2D", "set_canvas_instance_id",
-         1286410249, Godot.Handle (Self), [Canvas_Instance_Id_Argument'Address], System.Null_Address);
+         1286410249, Runtime.Not_Null (Godot.Handle (Self)), [Canvas_Instance_Id_Argument'Address],
+         System.Null_Address);
    end Set_Canvas_Instance_Id;
 
    Get_Canvas_Instance_Id_Bind : Runtime.Method_Cache;
@@ -69,7 +71,7 @@ package body Godot.PhysicsPointQueryParameters2D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Canvas_Instance_Id_Bind, "PhysicsPointQueryParameters2D", "get_canvas_instance_id",
-         3905245786, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         3905245786, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Runtime.To_Unsigned_64 (Result);
    end Get_Canvas_Instance_Id;
 
@@ -81,7 +83,7 @@ package body Godot.PhysicsPointQueryParameters2D is
       Collision_Mask_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Collision_Mask);
    begin
       Runtime.Call (Set_Collision_Mask_Bind, "PhysicsPointQueryParameters2D", "set_collision_mask", 1286410249,
-         Godot.Handle (Self), [Collision_Mask_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Collision_Mask_Argument'Address], System.Null_Address);
    end Set_Collision_Mask;
 
    Get_Collision_Mask_Bind : Runtime.Method_Cache;
@@ -91,7 +93,7 @@ package body Godot.PhysicsPointQueryParameters2D is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Collision_Mask_Bind, "PhysicsPointQueryParameters2D", "get_collision_mask", 3905245786,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Interfaces.Unsigned_32 (Result);
    end Get_Collision_Mask;
 
@@ -101,8 +103,8 @@ package body Godot.PhysicsPointQueryParameters2D is
      (Self    : Godot.PhysicsPointQueryParameters2D.PhysicsPointQueryParameters2D;
       Exclude : Godot.GArray) is
    begin
-      Runtime.Call (Set_Exclude_Bind, "PhysicsPointQueryParameters2D", "set_exclude", 381264803, Godot.Handle (Self),
-         [Exclude.Value.Native'Address], System.Null_Address);
+      Runtime.Call (Set_Exclude_Bind, "PhysicsPointQueryParameters2D", "set_exclude", 381264803,
+         Runtime.Not_Null (Godot.Handle (Self)), [Exclude.Value.Native'Address], System.Null_Address);
    end Set_Exclude;
 
    Get_Exclude_Bind : Runtime.Method_Cache;
@@ -111,8 +113,8 @@ package body Godot.PhysicsPointQueryParameters2D is
      (Self : Godot.PhysicsPointQueryParameters2D.PhysicsPointQueryParameters2D) return Godot.GArray is
       Result : aliased Godot.GArray;
    begin
-      Runtime.Call (Get_Exclude_Bind, "PhysicsPointQueryParameters2D", "get_exclude", 3995934104, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
+      Runtime.Call (Get_Exclude_Bind, "PhysicsPointQueryParameters2D", "get_exclude", 3995934104,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result.Value.Native'Address);
       return Result;
    end Get_Exclude;
 
@@ -124,7 +126,7 @@ package body Godot.PhysicsPointQueryParameters2D is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Collide_With_Bodies_Bind, "PhysicsPointQueryParameters2D", "set_collide_with_bodies",
-         2586408642, Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Collide_With_Bodies;
 
    Is_Collide_With_Bodies_Enabled_Bind : Runtime.Method_Cache;
@@ -134,7 +136,8 @@ package body Godot.PhysicsPointQueryParameters2D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Collide_With_Bodies_Enabled_Bind, "PhysicsPointQueryParameters2D",
-         "is_collide_with_bodies_enabled", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         "is_collide_with_bodies_enabled", 36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS,
+         Result'Address);
       return Result /= 0;
    end Is_Collide_With_Bodies_Enabled;
 
@@ -146,7 +149,7 @@ package body Godot.PhysicsPointQueryParameters2D is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
       Runtime.Call (Set_Collide_With_Areas_Bind, "PhysicsPointQueryParameters2D", "set_collide_with_areas",
-         2586408642, Godot.Handle (Self), [Enable_Argument'Address], System.Null_Address);
+         2586408642, Runtime.Not_Null (Godot.Handle (Self)), [Enable_Argument'Address], System.Null_Address);
    end Set_Collide_With_Areas;
 
    Is_Collide_With_Areas_Enabled_Bind : Runtime.Method_Cache;
@@ -156,7 +159,8 @@ package body Godot.PhysicsPointQueryParameters2D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Collide_With_Areas_Enabled_Bind, "PhysicsPointQueryParameters2D",
-         "is_collide_with_areas_enabled", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         "is_collide_with_areas_enabled", 36873697, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS,
+         Result'Address);
       return Result /= 0;
    end Is_Collide_With_Areas_Enabled;
 
@@ -174,6 +178,15 @@ package body Godot.PhysicsPointQueryParameters2D is
          return Conversions.To_Address (Instance);
       end New_Instance;
 
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
+
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
       begin
@@ -186,8 +199,167 @@ package body Godot.PhysicsPointQueryParameters2D is
       begin
          Class := Registry.New_Class (Name, "PhysicsPointQueryParameters2D", New_Instance'Unrestricted_Access,
            Free_Instance'Unrestricted_Access, Runs_In_Editor);
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -197,7 +369,7 @@ package body Godot.PhysicsPointQueryParameters2D is
    procedure Register is
    begin
       Runtime.Register_Class ("PhysicsPointQueryParameters2D",
-        Godot.PhysicsPointQueryParameters2D.PhysicsPointQueryParameters2D'Tag, Make'Access);
+        Godot.PhysicsPointQueryParameters2D.PhysicsPointQueryParameters2D'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

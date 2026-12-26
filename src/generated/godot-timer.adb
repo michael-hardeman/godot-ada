@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Virtuals;
@@ -28,7 +29,7 @@ package body Godot.Timer is
 
    function Create return Timer'Class is
    begin
-      return Timer'Class (Runtime.Construct_Object ("Timer", Timer'Tag, Counted => False));
+      return Timer'Class (Runtime.Construct_Object ("Timer", Timer'Tag));
    end Create;
 
    Set_Wait_Time_Bind : Runtime.Method_Cache;
@@ -36,7 +37,7 @@ package body Godot.Timer is
    procedure Set_Wait_Time (Self : Godot.Timer.Timer; Time_Sec : Long_Float) is
       Time_Sec_Argument : aliased constant Long_Float := Time_Sec;
    begin
-      Runtime.Call (Set_Wait_Time_Bind, "Timer", "set_wait_time", 373806689, Godot.Handle (Self),
+      Runtime.Call (Set_Wait_Time_Bind, "Timer", "set_wait_time", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
          [Time_Sec_Argument'Address], System.Null_Address);
    end Set_Wait_Time;
 
@@ -45,7 +46,7 @@ package body Godot.Timer is
    function Get_Wait_Time (Self : Godot.Timer.Timer) return Long_Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Wait_Time_Bind, "Timer", "get_wait_time", 1740695150, Godot.Handle (Self),
+      Runtime.Call (Get_Wait_Time_Bind, "Timer", "get_wait_time", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Wait_Time;
@@ -55,7 +56,7 @@ package body Godot.Timer is
    procedure Set_One_Shot (Self : Godot.Timer.Timer; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_One_Shot_Bind, "Timer", "set_one_shot", 2586408642, Godot.Handle (Self),
+      Runtime.Call (Set_One_Shot_Bind, "Timer", "set_one_shot", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
          [Enable_Argument'Address], System.Null_Address);
    end Set_One_Shot;
 
@@ -64,8 +65,8 @@ package body Godot.Timer is
    function Is_One_Shot (Self : Godot.Timer.Timer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_One_Shot_Bind, "Timer", "is_one_shot", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Is_One_Shot_Bind, "Timer", "is_one_shot", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_One_Shot;
 
@@ -74,7 +75,7 @@ package body Godot.Timer is
    procedure Set_Autostart (Self : Godot.Timer.Timer; Enable : Boolean) is
       Enable_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enable);
    begin
-      Runtime.Call (Set_Autostart_Bind, "Timer", "set_autostart", 2586408642, Godot.Handle (Self),
+      Runtime.Call (Set_Autostart_Bind, "Timer", "set_autostart", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
          [Enable_Argument'Address], System.Null_Address);
    end Set_Autostart;
 
@@ -83,8 +84,8 @@ package body Godot.Timer is
    function Has_Autostart (Self : Godot.Timer.Timer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Has_Autostart_Bind, "Timer", "has_autostart", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Has_Autostart_Bind, "Timer", "has_autostart", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Has_Autostart;
 
@@ -93,16 +94,16 @@ package body Godot.Timer is
    procedure Start (Self : Godot.Timer.Timer; Time_Sec : Long_Float := -1.0) is
       Time_Sec_Argument : aliased constant Long_Float := Time_Sec;
    begin
-      Runtime.Call (Start_Bind, "Timer", "start", 1392008558, Godot.Handle (Self), [Time_Sec_Argument'Address],
-         System.Null_Address);
+      Runtime.Call (Start_Bind, "Timer", "start", 1392008558, Runtime.Not_Null (Godot.Handle (Self)),
+         [Time_Sec_Argument'Address], System.Null_Address);
    end Start;
 
    Stop_Bind : Runtime.Method_Cache;
 
    procedure Stop (Self : Godot.Timer.Timer) is
    begin
-      Runtime.Call (Stop_Bind, "Timer", "stop", 3218959716, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         System.Null_Address);
+      Runtime.Call (Stop_Bind, "Timer", "stop", 3218959716, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, System.Null_Address);
    end Stop;
 
    Set_Paused_Bind : Runtime.Method_Cache;
@@ -110,7 +111,7 @@ package body Godot.Timer is
    procedure Set_Paused (Self : Godot.Timer.Timer; Paused : Boolean) is
       Paused_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Paused);
    begin
-      Runtime.Call (Set_Paused_Bind, "Timer", "set_paused", 2586408642, Godot.Handle (Self),
+      Runtime.Call (Set_Paused_Bind, "Timer", "set_paused", 2586408642, Runtime.Not_Null (Godot.Handle (Self)),
          [Paused_Argument'Address], System.Null_Address);
    end Set_Paused;
 
@@ -119,8 +120,8 @@ package body Godot.Timer is
    function Is_Paused (Self : Godot.Timer.Timer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Paused_Bind, "Timer", "is_paused", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Is_Paused_Bind, "Timer", "is_paused", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Paused;
 
@@ -129,8 +130,8 @@ package body Godot.Timer is
    procedure Set_Ignore_Time_Scale (Self : Godot.Timer.Timer; Ignore : Boolean) is
       Ignore_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Ignore);
    begin
-      Runtime.Call (Set_Ignore_Time_Scale_Bind, "Timer", "set_ignore_time_scale", 2586408642, Godot.Handle (Self),
-         [Ignore_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Ignore_Time_Scale_Bind, "Timer", "set_ignore_time_scale", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Ignore_Argument'Address], System.Null_Address);
    end Set_Ignore_Time_Scale;
 
    Is_Ignoring_Time_Scale_Bind : Runtime.Method_Cache;
@@ -138,8 +139,8 @@ package body Godot.Timer is
    function Is_Ignoring_Time_Scale (Self : Godot.Timer.Timer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Ignoring_Time_Scale_Bind, "Timer", "is_ignoring_time_scale", 2240911060, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Ignoring_Time_Scale_Bind, "Timer", "is_ignoring_time_scale", 2240911060,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Ignoring_Time_Scale;
 
@@ -148,8 +149,8 @@ package body Godot.Timer is
    function Is_Stopped (Self : Godot.Timer.Timer) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Stopped_Bind, "Timer", "is_stopped", 36873697, Godot.Handle (Self), Runtime.NO_ARGUMENTS,
-         Result'Address);
+      Runtime.Call (Is_Stopped_Bind, "Timer", "is_stopped", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
+         Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Stopped;
 
@@ -158,7 +159,7 @@ package body Godot.Timer is
    function Get_Time_Left (Self : Godot.Timer.Timer) return Long_Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Time_Left_Bind, "Timer", "get_time_left", 1740695150, Godot.Handle (Self),
+      Runtime.Call (Get_Time_Left_Bind, "Timer", "get_time_left", 1740695150, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Time_Left;
@@ -170,7 +171,7 @@ package body Godot.Timer is
         Godot.Timer.TimerProcessCallback'Enum_Rep (Callback);
    begin
       Runtime.Call (Set_Timer_Process_Callback_Bind, "Timer", "set_timer_process_callback", 3469495063,
-         Godot.Handle (Self), [Callback_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Callback_Argument'Address], System.Null_Address);
    end Set_Timer_Process_Callback;
 
    Get_Timer_Process_Callback_Bind : Runtime.Method_Cache;
@@ -179,7 +180,7 @@ package body Godot.Timer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
       Runtime.Call (Get_Timer_Process_Callback_Bind, "Timer", "get_timer_process_callback", 2672570227,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Godot.Timer.TimerProcessCallback'Enum_Val (Result);
    end Get_Timer_Process_Callback;
 
@@ -196,6 +197,15 @@ package body Godot.Timer is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -331,8 +341,167 @@ package body Godot.Timer is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -341,7 +510,7 @@ package body Godot.Timer is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("Timer", Godot.Timer.Timer'Tag, Make'Access);
+      Runtime.Register_Class ("Timer", Godot.Timer.Timer'Tag, Make'Access, Counted => False);
    end Register;
 
 begin

@@ -137,7 +137,7 @@ package body Godot.Virtuals.Mesh is
          return;
       end if;
       Callback (Self, Integer (Index_Value), Godot.Material.Material'Class (Runtime.Wrap (Material_Value_Value,
-        Godot.Material.Material'Tag, Counted => True, Owned => False)));
+        Godot.Material.Material'Tag, Owned => False)));
    end Surface_Set_Material;
 
    procedure Surface_Get_Material (Instance, Arguments, Result : System.Address) is

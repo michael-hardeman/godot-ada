@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Curve;
 with Godot.Material;
 with Godot.Runtime;
@@ -30,7 +31,7 @@ package body Godot.TubeTrailMesh is
 
    function Create return TubeTrailMesh'Class is
    begin
-      return TubeTrailMesh'Class (Runtime.Construct_Object ("TubeTrailMesh", TubeTrailMesh'Tag, Counted => True));
+      return TubeTrailMesh'Class (Runtime.Construct_Object ("TubeTrailMesh", TubeTrailMesh'Tag));
    end Create;
 
    Set_Radius_Bind : Runtime.Method_Cache;
@@ -38,7 +39,7 @@ package body Godot.TubeTrailMesh is
    procedure Set_Radius (Self : Godot.TubeTrailMesh.TubeTrailMesh; Radius : Float) is
       Radius_Argument : aliased constant Long_Float := Long_Float (Radius);
    begin
-      Runtime.Call (Set_Radius_Bind, "TubeTrailMesh", "set_radius", 373806689, Godot.Handle (Self),
+      Runtime.Call (Set_Radius_Bind, "TubeTrailMesh", "set_radius", 373806689, Runtime.Not_Null (Godot.Handle (Self)),
          [Radius_Argument'Address], System.Null_Address);
    end Set_Radius;
 
@@ -47,8 +48,8 @@ package body Godot.TubeTrailMesh is
    function Get_Radius (Self : Godot.TubeTrailMesh.TubeTrailMesh) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Radius_Bind, "TubeTrailMesh", "get_radius", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Radius_Bind, "TubeTrailMesh", "get_radius", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Radius;
 
@@ -57,8 +58,8 @@ package body Godot.TubeTrailMesh is
    procedure Set_Radial_Steps (Self : Godot.TubeTrailMesh.TubeTrailMesh; Radial_Steps : Integer) is
       Radial_Steps_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Radial_Steps);
    begin
-      Runtime.Call (Set_Radial_Steps_Bind, "TubeTrailMesh", "set_radial_steps", 1286410249, Godot.Handle (Self),
-         [Radial_Steps_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Radial_Steps_Bind, "TubeTrailMesh", "set_radial_steps", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Radial_Steps_Argument'Address], System.Null_Address);
    end Set_Radial_Steps;
 
    Get_Radial_Steps_Bind : Runtime.Method_Cache;
@@ -66,8 +67,8 @@ package body Godot.TubeTrailMesh is
    function Get_Radial_Steps (Self : Godot.TubeTrailMesh.TubeTrailMesh) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Radial_Steps_Bind, "TubeTrailMesh", "get_radial_steps", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Radial_Steps_Bind, "TubeTrailMesh", "get_radial_steps", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Radial_Steps;
 
@@ -76,8 +77,8 @@ package body Godot.TubeTrailMesh is
    procedure Set_Sections (Self : Godot.TubeTrailMesh.TubeTrailMesh; Sections : Integer) is
       Sections_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Sections);
    begin
-      Runtime.Call (Set_Sections_Bind, "TubeTrailMesh", "set_sections", 1286410249, Godot.Handle (Self),
-         [Sections_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Sections_Bind, "TubeTrailMesh", "set_sections", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Sections_Argument'Address], System.Null_Address);
    end Set_Sections;
 
    Get_Sections_Bind : Runtime.Method_Cache;
@@ -85,8 +86,8 @@ package body Godot.TubeTrailMesh is
    function Get_Sections (Self : Godot.TubeTrailMesh.TubeTrailMesh) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Sections_Bind, "TubeTrailMesh", "get_sections", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Sections_Bind, "TubeTrailMesh", "get_sections", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Sections;
 
@@ -95,8 +96,8 @@ package body Godot.TubeTrailMesh is
    procedure Set_Section_Length (Self : Godot.TubeTrailMesh.TubeTrailMesh; Section_Length : Float) is
       Section_Length_Argument : aliased constant Long_Float := Long_Float (Section_Length);
    begin
-      Runtime.Call (Set_Section_Length_Bind, "TubeTrailMesh", "set_section_length", 373806689, Godot.Handle (Self),
-         [Section_Length_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Section_Length_Bind, "TubeTrailMesh", "set_section_length", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Section_Length_Argument'Address], System.Null_Address);
    end Set_Section_Length;
 
    Get_Section_Length_Bind : Runtime.Method_Cache;
@@ -104,8 +105,8 @@ package body Godot.TubeTrailMesh is
    function Get_Section_Length (Self : Godot.TubeTrailMesh.TubeTrailMesh) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Section_Length_Bind, "TubeTrailMesh", "get_section_length", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Section_Length_Bind, "TubeTrailMesh", "get_section_length", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Section_Length;
 
@@ -114,8 +115,8 @@ package body Godot.TubeTrailMesh is
    procedure Set_Section_Rings (Self : Godot.TubeTrailMesh.TubeTrailMesh; Section_Rings : Integer) is
       Section_Rings_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Section_Rings);
    begin
-      Runtime.Call (Set_Section_Rings_Bind, "TubeTrailMesh", "set_section_rings", 1286410249, Godot.Handle (Self),
-         [Section_Rings_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Section_Rings_Bind, "TubeTrailMesh", "set_section_rings", 1286410249,
+         Runtime.Not_Null (Godot.Handle (Self)), [Section_Rings_Argument'Address], System.Null_Address);
    end Set_Section_Rings;
 
    Get_Section_Rings_Bind : Runtime.Method_Cache;
@@ -123,8 +124,8 @@ package body Godot.TubeTrailMesh is
    function Get_Section_Rings (Self : Godot.TubeTrailMesh.TubeTrailMesh) return Integer is
       Result : aliased Interfaces.Integer_64 := 0;
    begin
-      Runtime.Call (Get_Section_Rings_Bind, "TubeTrailMesh", "get_section_rings", 3905245786, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Section_Rings_Bind, "TubeTrailMesh", "get_section_rings", 3905245786,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Integer (Result);
    end Get_Section_Rings;
 
@@ -133,8 +134,8 @@ package body Godot.TubeTrailMesh is
    procedure Set_Cap_Top (Self : Godot.TubeTrailMesh.TubeTrailMesh; Cap_Top : Boolean) is
       Cap_Top_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Cap_Top);
    begin
-      Runtime.Call (Set_Cap_Top_Bind, "TubeTrailMesh", "set_cap_top", 2586408642, Godot.Handle (Self),
-         [Cap_Top_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Cap_Top_Bind, "TubeTrailMesh", "set_cap_top", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Cap_Top_Argument'Address], System.Null_Address);
    end Set_Cap_Top;
 
    Is_Cap_Top_Bind : Runtime.Method_Cache;
@@ -142,7 +143,7 @@ package body Godot.TubeTrailMesh is
    function Is_Cap_Top (Self : Godot.TubeTrailMesh.TubeTrailMesh) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Cap_Top_Bind, "TubeTrailMesh", "is_cap_top", 36873697, Godot.Handle (Self),
+      Runtime.Call (Is_Cap_Top_Bind, "TubeTrailMesh", "is_cap_top", 36873697, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Cap_Top;
@@ -152,8 +153,8 @@ package body Godot.TubeTrailMesh is
    procedure Set_Cap_Bottom (Self : Godot.TubeTrailMesh.TubeTrailMesh; Cap_Bottom : Boolean) is
       Cap_Bottom_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Cap_Bottom);
    begin
-      Runtime.Call (Set_Cap_Bottom_Bind, "TubeTrailMesh", "set_cap_bottom", 2586408642, Godot.Handle (Self),
-         [Cap_Bottom_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Cap_Bottom_Bind, "TubeTrailMesh", "set_cap_bottom", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Cap_Bottom_Argument'Address], System.Null_Address);
    end Set_Cap_Bottom;
 
    Is_Cap_Bottom_Bind : Runtime.Method_Cache;
@@ -161,8 +162,8 @@ package body Godot.TubeTrailMesh is
    function Is_Cap_Bottom (Self : Godot.TubeTrailMesh.TubeTrailMesh) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Cap_Bottom_Bind, "TubeTrailMesh", "is_cap_bottom", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Cap_Bottom_Bind, "TubeTrailMesh", "is_cap_bottom", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Cap_Bottom;
 
@@ -171,7 +172,7 @@ package body Godot.TubeTrailMesh is
    procedure Set_Curve (Self : Godot.TubeTrailMesh.TubeTrailMesh; Curve_Value : Godot.Curve.Curve'Class) is
       Curve_Value_Argument : aliased constant System.Address := Godot.Handle (Curve_Value);
    begin
-      Runtime.Call (Set_Curve_Bind, "TubeTrailMesh", "set_curve", 270443179, Godot.Handle (Self),
+      Runtime.Call (Set_Curve_Bind, "TubeTrailMesh", "set_curve", 270443179, Runtime.Not_Null (Godot.Handle (Self)),
          [Curve_Value_Argument'Address], System.Null_Address);
    end Set_Curve;
 
@@ -180,9 +181,9 @@ package body Godot.TubeTrailMesh is
    function Get_Curve (Self : Godot.TubeTrailMesh.TubeTrailMesh) return Godot.Curve.Curve'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Curve_Bind, "TubeTrailMesh", "get_curve", 2460114913, Godot.Handle (Self),
+      Runtime.Call (Get_Curve_Bind, "TubeTrailMesh", "get_curve", 2460114913, Runtime.Not_Null (Godot.Handle (Self)),
          Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Curve.Curve'Class (Runtime.Wrap (Result, Godot.Curve.Curve'Tag, Counted => True, Owned => True));
+      return Godot.Curve.Curve'Class (Runtime.Wrap (Result, Godot.Curve.Curve'Tag, Owned => True));
    end Get_Curve;
 
    package body Extension is
@@ -198,6 +199,15 @@ package body Godot.TubeTrailMesh is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -415,8 +425,167 @@ package body Godot.TubeTrailMesh is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -425,7 +594,7 @@ package body Godot.TubeTrailMesh is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("TubeTrailMesh", Godot.TubeTrailMesh.TubeTrailMesh'Tag, Make'Access);
+      Runtime.Register_Class ("TubeTrailMesh", Godot.TubeTrailMesh.TubeTrailMesh'Tag, Make'Access, Counted => True);
    end Register;
 
 begin

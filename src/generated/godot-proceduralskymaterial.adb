@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.Runtime;
 with Godot.Shader;
 with Godot.Texture2D;
@@ -30,8 +31,8 @@ package body Godot.ProceduralSkyMaterial is
 
    function Create return ProceduralSkyMaterial'Class is
    begin
-      return ProceduralSkyMaterial'Class (Runtime.Construct_Object ("ProceduralSkyMaterial", ProceduralSkyMaterial'Tag,
-        Counted => True));
+      return ProceduralSkyMaterial'Class (Runtime.Construct_Object ("ProceduralSkyMaterial",
+        ProceduralSkyMaterial'Tag));
    end Create;
 
    Set_Sky_Top_Color_Bind : Runtime.Method_Cache;
@@ -40,7 +41,7 @@ package body Godot.ProceduralSkyMaterial is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
       Runtime.Call (Set_Sky_Top_Color_Bind, "ProceduralSkyMaterial", "set_sky_top_color", 2920490490,
-         Godot.Handle (Self), [Color_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Color_Value_Argument'Address], System.Null_Address);
    end Set_Sky_Top_Color;
 
    Get_Sky_Top_Color_Bind : Runtime.Method_Cache;
@@ -49,7 +50,7 @@ package body Godot.ProceduralSkyMaterial is
       Result : aliased Godot.Color;
    begin
       Runtime.Call (Get_Sky_Top_Color_Bind, "ProceduralSkyMaterial", "get_sky_top_color", 3444240500,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Sky_Top_Color;
 
@@ -61,7 +62,7 @@ package body Godot.ProceduralSkyMaterial is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
       Runtime.Call (Set_Sky_Horizon_Color_Bind, "ProceduralSkyMaterial", "set_sky_horizon_color", 2920490490,
-         Godot.Handle (Self), [Color_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Color_Value_Argument'Address], System.Null_Address);
    end Set_Sky_Horizon_Color;
 
    Get_Sky_Horizon_Color_Bind : Runtime.Method_Cache;
@@ -70,7 +71,7 @@ package body Godot.ProceduralSkyMaterial is
       Result : aliased Godot.Color;
    begin
       Runtime.Call (Get_Sky_Horizon_Color_Bind, "ProceduralSkyMaterial", "get_sky_horizon_color", 3444240500,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Sky_Horizon_Color;
 
@@ -79,8 +80,8 @@ package body Godot.ProceduralSkyMaterial is
    procedure Set_Sky_Curve (Self : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial; Curve : Float) is
       Curve_Argument : aliased constant Long_Float := Long_Float (Curve);
    begin
-      Runtime.Call (Set_Sky_Curve_Bind, "ProceduralSkyMaterial", "set_sky_curve", 373806689, Godot.Handle (Self),
-         [Curve_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Sky_Curve_Bind, "ProceduralSkyMaterial", "set_sky_curve", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Curve_Argument'Address], System.Null_Address);
    end Set_Sky_Curve;
 
    Get_Sky_Curve_Bind : Runtime.Method_Cache;
@@ -88,8 +89,8 @@ package body Godot.ProceduralSkyMaterial is
    function Get_Sky_Curve (Self : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Sky_Curve_Bind, "ProceduralSkyMaterial", "get_sky_curve", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Sky_Curve_Bind, "ProceduralSkyMaterial", "get_sky_curve", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Sky_Curve;
 
@@ -99,7 +100,7 @@ package body Godot.ProceduralSkyMaterial is
       Multiplier_Argument : aliased constant Long_Float := Long_Float (Multiplier);
    begin
       Runtime.Call (Set_Sky_Energy_Multiplier_Bind, "ProceduralSkyMaterial", "set_sky_energy_multiplier", 373806689,
-         Godot.Handle (Self), [Multiplier_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Multiplier_Argument'Address], System.Null_Address);
    end Set_Sky_Energy_Multiplier;
 
    Get_Sky_Energy_Multiplier_Bind : Runtime.Method_Cache;
@@ -108,7 +109,7 @@ package body Godot.ProceduralSkyMaterial is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Sky_Energy_Multiplier_Bind, "ProceduralSkyMaterial", "get_sky_energy_multiplier", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Sky_Energy_Multiplier;
 
@@ -119,8 +120,8 @@ package body Godot.ProceduralSkyMaterial is
       Sky_Cover : Godot.Texture2D.Texture2D'Class) is
       Sky_Cover_Argument : aliased constant System.Address := Godot.Handle (Sky_Cover);
    begin
-      Runtime.Call (Set_Sky_Cover_Bind, "ProceduralSkyMaterial", "set_sky_cover", 4051416890, Godot.Handle (Self),
-         [Sky_Cover_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Sky_Cover_Bind, "ProceduralSkyMaterial", "set_sky_cover", 4051416890,
+         Runtime.Not_Null (Godot.Handle (Self)), [Sky_Cover_Argument'Address], System.Null_Address);
    end Set_Sky_Cover;
 
    Get_Sky_Cover_Bind : Runtime.Method_Cache;
@@ -129,10 +130,9 @@ package body Godot.ProceduralSkyMaterial is
      (Self : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial) return Godot.Texture2D.Texture2D'Class is
       Result : aliased System.Address := System.Null_Address;
    begin
-      Runtime.Call (Get_Sky_Cover_Bind, "ProceduralSkyMaterial", "get_sky_cover", 3635182373, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
-      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Counted => True,
-         Owned => True));
+      Runtime.Call (Get_Sky_Cover_Bind, "ProceduralSkyMaterial", "get_sky_cover", 3635182373,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
+      return Godot.Texture2D.Texture2D'Class (Runtime.Wrap (Result, Godot.Texture2D.Texture2D'Tag, Owned => True));
    end Get_Sky_Cover;
 
    Set_Sky_Cover_Modulate_Bind : Runtime.Method_Cache;
@@ -143,7 +143,7 @@ package body Godot.ProceduralSkyMaterial is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
       Runtime.Call (Set_Sky_Cover_Modulate_Bind, "ProceduralSkyMaterial", "set_sky_cover_modulate", 2920490490,
-         Godot.Handle (Self), [Color_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Color_Value_Argument'Address], System.Null_Address);
    end Set_Sky_Cover_Modulate;
 
    Get_Sky_Cover_Modulate_Bind : Runtime.Method_Cache;
@@ -152,7 +152,7 @@ package body Godot.ProceduralSkyMaterial is
       Result : aliased Godot.Color;
    begin
       Runtime.Call (Get_Sky_Cover_Modulate_Bind, "ProceduralSkyMaterial", "get_sky_cover_modulate", 3444240500,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Sky_Cover_Modulate;
 
@@ -164,7 +164,7 @@ package body Godot.ProceduralSkyMaterial is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
       Runtime.Call (Set_Ground_Bottom_Color_Bind, "ProceduralSkyMaterial", "set_ground_bottom_color", 2920490490,
-         Godot.Handle (Self), [Color_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Color_Value_Argument'Address], System.Null_Address);
    end Set_Ground_Bottom_Color;
 
    Get_Ground_Bottom_Color_Bind : Runtime.Method_Cache;
@@ -173,7 +173,7 @@ package body Godot.ProceduralSkyMaterial is
       Result : aliased Godot.Color;
    begin
       Runtime.Call (Get_Ground_Bottom_Color_Bind, "ProceduralSkyMaterial", "get_ground_bottom_color", 3444240500,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Ground_Bottom_Color;
 
@@ -185,7 +185,7 @@ package body Godot.ProceduralSkyMaterial is
       Color_Value_Argument : aliased constant Godot.Color := Color_Value;
    begin
       Runtime.Call (Set_Ground_Horizon_Color_Bind, "ProceduralSkyMaterial", "set_ground_horizon_color", 2920490490,
-         Godot.Handle (Self), [Color_Value_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Color_Value_Argument'Address], System.Null_Address);
    end Set_Ground_Horizon_Color;
 
    Get_Ground_Horizon_Color_Bind : Runtime.Method_Cache;
@@ -194,7 +194,7 @@ package body Godot.ProceduralSkyMaterial is
       Result : aliased Godot.Color;
    begin
       Runtime.Call (Get_Ground_Horizon_Color_Bind, "ProceduralSkyMaterial", "get_ground_horizon_color", 3444240500,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result;
    end Get_Ground_Horizon_Color;
 
@@ -204,7 +204,7 @@ package body Godot.ProceduralSkyMaterial is
       Curve_Argument : aliased constant Long_Float := Long_Float (Curve);
    begin
       Runtime.Call (Set_Ground_Curve_Bind, "ProceduralSkyMaterial", "set_ground_curve", 373806689,
-         Godot.Handle (Self), [Curve_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Curve_Argument'Address], System.Null_Address);
    end Set_Ground_Curve;
 
    Get_Ground_Curve_Bind : Runtime.Method_Cache;
@@ -213,7 +213,7 @@ package body Godot.ProceduralSkyMaterial is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Ground_Curve_Bind, "ProceduralSkyMaterial", "get_ground_curve", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Ground_Curve;
 
@@ -223,7 +223,7 @@ package body Godot.ProceduralSkyMaterial is
       Energy_Argument : aliased constant Long_Float := Long_Float (Energy);
    begin
       Runtime.Call (Set_Ground_Energy_Multiplier_Bind, "ProceduralSkyMaterial", "set_ground_energy_multiplier",
-         373806689, Godot.Handle (Self), [Energy_Argument'Address], System.Null_Address);
+         373806689, Runtime.Not_Null (Godot.Handle (Self)), [Energy_Argument'Address], System.Null_Address);
    end Set_Ground_Energy_Multiplier;
 
    Get_Ground_Energy_Multiplier_Bind : Runtime.Method_Cache;
@@ -232,7 +232,7 @@ package body Godot.ProceduralSkyMaterial is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Ground_Energy_Multiplier_Bind, "ProceduralSkyMaterial", "get_ground_energy_multiplier",
-         1740695150, Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         1740695150, Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Ground_Energy_Multiplier;
 
@@ -242,7 +242,7 @@ package body Godot.ProceduralSkyMaterial is
       Degrees_Argument : aliased constant Long_Float := Long_Float (Degrees);
    begin
       Runtime.Call (Set_Sun_Angle_Max_Bind, "ProceduralSkyMaterial", "set_sun_angle_max", 373806689,
-         Godot.Handle (Self), [Degrees_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Degrees_Argument'Address], System.Null_Address);
    end Set_Sun_Angle_Max;
 
    Get_Sun_Angle_Max_Bind : Runtime.Method_Cache;
@@ -251,7 +251,7 @@ package body Godot.ProceduralSkyMaterial is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Sun_Angle_Max_Bind, "ProceduralSkyMaterial", "get_sun_angle_max", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Sun_Angle_Max;
 
@@ -260,8 +260,8 @@ package body Godot.ProceduralSkyMaterial is
    procedure Set_Sun_Curve (Self : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial; Curve : Float) is
       Curve_Argument : aliased constant Long_Float := Long_Float (Curve);
    begin
-      Runtime.Call (Set_Sun_Curve_Bind, "ProceduralSkyMaterial", "set_sun_curve", 373806689, Godot.Handle (Self),
-         [Curve_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Sun_Curve_Bind, "ProceduralSkyMaterial", "set_sun_curve", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Curve_Argument'Address], System.Null_Address);
    end Set_Sun_Curve;
 
    Get_Sun_Curve_Bind : Runtime.Method_Cache;
@@ -269,8 +269,8 @@ package body Godot.ProceduralSkyMaterial is
    function Get_Sun_Curve (Self : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Sun_Curve_Bind, "ProceduralSkyMaterial", "get_sun_curve", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Sun_Curve_Bind, "ProceduralSkyMaterial", "get_sun_curve", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Sun_Curve;
 
@@ -280,7 +280,7 @@ package body Godot.ProceduralSkyMaterial is
       Use_Debanding_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Use_Debanding);
    begin
       Runtime.Call (Set_Use_Debanding_Bind, "ProceduralSkyMaterial", "set_use_debanding", 2586408642,
-         Godot.Handle (Self), [Use_Debanding_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Use_Debanding_Argument'Address], System.Null_Address);
    end Set_Use_Debanding;
 
    Get_Use_Debanding_Bind : Runtime.Method_Cache;
@@ -289,7 +289,7 @@ package body Godot.ProceduralSkyMaterial is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Get_Use_Debanding_Bind, "ProceduralSkyMaterial", "get_use_debanding", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Get_Use_Debanding;
 
@@ -299,7 +299,7 @@ package body Godot.ProceduralSkyMaterial is
       Multiplier_Argument : aliased constant Long_Float := Long_Float (Multiplier);
    begin
       Runtime.Call (Set_Energy_Multiplier_Bind, "ProceduralSkyMaterial", "set_energy_multiplier", 373806689,
-         Godot.Handle (Self), [Multiplier_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Multiplier_Argument'Address], System.Null_Address);
    end Set_Energy_Multiplier;
 
    Get_Energy_Multiplier_Bind : Runtime.Method_Cache;
@@ -308,7 +308,7 @@ package body Godot.ProceduralSkyMaterial is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Energy_Multiplier_Bind, "ProceduralSkyMaterial", "get_energy_multiplier", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Energy_Multiplier;
 
@@ -325,6 +325,15 @@ package body Godot.ProceduralSkyMaterial is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -418,8 +427,167 @@ package body Godot.ProceduralSkyMaterial is
          if Set_Path_Cache /= null then
             Registry.Add_Virtual (Class, "_set_path_cache", Set_Path_Cache_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -429,7 +597,7 @@ package body Godot.ProceduralSkyMaterial is
    procedure Register is
    begin
       Runtime.Register_Class ("ProceduralSkyMaterial", Godot.ProceduralSkyMaterial.ProceduralSkyMaterial'Tag,
-        Make'Access);
+        Make'Access, Counted => True);
    end Register;
 
 begin

@@ -1,6 +1,7 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Godot.Callables;
 with Godot.InputEvent;
 with Godot.Runtime;
 with Godot.Virtuals;
@@ -29,7 +30,7 @@ package body Godot.PinJoint2D is
 
    function Create return PinJoint2D'Class is
    begin
-      return PinJoint2D'Class (Runtime.Construct_Object ("PinJoint2D", PinJoint2D'Tag, Counted => False));
+      return PinJoint2D'Class (Runtime.Construct_Object ("PinJoint2D", PinJoint2D'Tag));
    end Create;
 
    Set_Softness_Bind : Runtime.Method_Cache;
@@ -37,8 +38,8 @@ package body Godot.PinJoint2D is
    procedure Set_Softness (Self : Godot.PinJoint2D.PinJoint2D; Softness : Float) is
       Softness_Argument : aliased constant Long_Float := Long_Float (Softness);
    begin
-      Runtime.Call (Set_Softness_Bind, "PinJoint2D", "set_softness", 373806689, Godot.Handle (Self),
-         [Softness_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Softness_Bind, "PinJoint2D", "set_softness", 373806689,
+         Runtime.Not_Null (Godot.Handle (Self)), [Softness_Argument'Address], System.Null_Address);
    end Set_Softness;
 
    Get_Softness_Bind : Runtime.Method_Cache;
@@ -46,8 +47,8 @@ package body Godot.PinJoint2D is
    function Get_Softness (Self : Godot.PinJoint2D.PinJoint2D) return Float is
       Result : aliased Long_Float := 0.0;
    begin
-      Runtime.Call (Get_Softness_Bind, "PinJoint2D", "get_softness", 1740695150, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Get_Softness_Bind, "PinJoint2D", "get_softness", 1740695150,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Softness;
 
@@ -57,7 +58,7 @@ package body Godot.PinJoint2D is
       Angular_Limit_Lower_Argument : aliased constant Long_Float := Long_Float (Angular_Limit_Lower);
    begin
       Runtime.Call (Set_Angular_Limit_Lower_Bind, "PinJoint2D", "set_angular_limit_lower", 373806689,
-         Godot.Handle (Self), [Angular_Limit_Lower_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Angular_Limit_Lower_Argument'Address], System.Null_Address);
    end Set_Angular_Limit_Lower;
 
    Get_Angular_Limit_Lower_Bind : Runtime.Method_Cache;
@@ -66,7 +67,7 @@ package body Godot.PinJoint2D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Angular_Limit_Lower_Bind, "PinJoint2D", "get_angular_limit_lower", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Angular_Limit_Lower;
 
@@ -76,7 +77,7 @@ package body Godot.PinJoint2D is
       Angular_Limit_Upper_Argument : aliased constant Long_Float := Long_Float (Angular_Limit_Upper);
    begin
       Runtime.Call (Set_Angular_Limit_Upper_Bind, "PinJoint2D", "set_angular_limit_upper", 373806689,
-         Godot.Handle (Self), [Angular_Limit_Upper_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Angular_Limit_Upper_Argument'Address], System.Null_Address);
    end Set_Angular_Limit_Upper;
 
    Get_Angular_Limit_Upper_Bind : Runtime.Method_Cache;
@@ -85,7 +86,7 @@ package body Godot.PinJoint2D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Angular_Limit_Upper_Bind, "PinJoint2D", "get_angular_limit_upper", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Angular_Limit_Upper;
 
@@ -95,7 +96,7 @@ package body Godot.PinJoint2D is
       Motor_Target_Velocity_Argument : aliased constant Long_Float := Long_Float (Motor_Target_Velocity);
    begin
       Runtime.Call (Set_Motor_Target_Velocity_Bind, "PinJoint2D", "set_motor_target_velocity", 373806689,
-         Godot.Handle (Self), [Motor_Target_Velocity_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Motor_Target_Velocity_Argument'Address], System.Null_Address);
    end Set_Motor_Target_Velocity;
 
    Get_Motor_Target_Velocity_Bind : Runtime.Method_Cache;
@@ -104,7 +105,7 @@ package body Godot.PinJoint2D is
       Result : aliased Long_Float := 0.0;
    begin
       Runtime.Call (Get_Motor_Target_Velocity_Bind, "PinJoint2D", "get_motor_target_velocity", 1740695150,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Float (Result);
    end Get_Motor_Target_Velocity;
 
@@ -113,8 +114,8 @@ package body Godot.PinJoint2D is
    procedure Set_Motor_Enabled (Self : Godot.PinJoint2D.PinJoint2D; Enabled : Boolean) is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
-      Runtime.Call (Set_Motor_Enabled_Bind, "PinJoint2D", "set_motor_enabled", 2586408642, Godot.Handle (Self),
-         [Enabled_Argument'Address], System.Null_Address);
+      Runtime.Call (Set_Motor_Enabled_Bind, "PinJoint2D", "set_motor_enabled", 2586408642,
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Motor_Enabled;
 
    Is_Motor_Enabled_Bind : Runtime.Method_Cache;
@@ -122,8 +123,8 @@ package body Godot.PinJoint2D is
    function Is_Motor_Enabled (Self : Godot.PinJoint2D.PinJoint2D) return Boolean is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
-      Runtime.Call (Is_Motor_Enabled_Bind, "PinJoint2D", "is_motor_enabled", 36873697, Godot.Handle (Self),
-         Runtime.NO_ARGUMENTS, Result'Address);
+      Runtime.Call (Is_Motor_Enabled_Bind, "PinJoint2D", "is_motor_enabled", 36873697,
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Motor_Enabled;
 
@@ -133,7 +134,7 @@ package body Godot.PinJoint2D is
       Enabled_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Enabled);
    begin
       Runtime.Call (Set_Angular_Limit_Enabled_Bind, "PinJoint2D", "set_angular_limit_enabled", 2586408642,
-         Godot.Handle (Self), [Enabled_Argument'Address], System.Null_Address);
+         Runtime.Not_Null (Godot.Handle (Self)), [Enabled_Argument'Address], System.Null_Address);
    end Set_Angular_Limit_Enabled;
 
    Is_Angular_Limit_Enabled_Bind : Runtime.Method_Cache;
@@ -142,7 +143,7 @@ package body Godot.PinJoint2D is
       Result : aliased Interfaces.Unsigned_8 := 0;
    begin
       Runtime.Call (Is_Angular_Limit_Enabled_Bind, "PinJoint2D", "is_angular_limit_enabled", 36873697,
-         Godot.Handle (Self), Runtime.NO_ARGUMENTS, Result'Address);
+         Runtime.Not_Null (Godot.Handle (Self)), Runtime.NO_ARGUMENTS, Result'Address);
       return Result /= 0;
    end Is_Angular_Limit_Enabled;
 
@@ -159,6 +160,15 @@ package body Godot.PinJoint2D is
          Godot.Wrapper (Instance.all).Handle := Object;
          return Conversions.To_Address (Instance);
       end New_Instance;
+
+      pragma Warnings (Off, "*is not modified, could be declared constant");
+      Notification_Callback : access procedure (Self : in out Extended; What : Integer) := Notification;
+      pragma Warnings (On, "*is not modified, could be declared constant");
+
+      procedure Notify (Instance : System.Address; What : Integer) is
+      begin
+         Notification_Callback (Conversions.To_Pointer (Instance).all, What);
+      end Notify;
 
       procedure Free_Instance (Instance : System.Address) is
          Pointer : Conversions.Object_Pointer := Conversions.To_Pointer (Instance);
@@ -303,8 +313,167 @@ package body Godot.PinJoint2D is
             Registry.Add_Virtual (Class, "_get_focused_accessibility_element",
               Get_Focused_Accessibility_Element_Thunk'Unrestricted_Access);
          end if;
+         if Notification /= null then
+            Registry.Set_Notification (Class, Notify'Unrestricted_Access);
+         end if;
          Registry.Register (Class);
       end Register;
+
+      procedure Add_Signal
+        (Signal    : Standard.String;
+         Arguments : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Signal (Class, Signal, Arguments);
+      end Add_Signal;
+
+      type Method_Handler is new Godot.Callables.Handler with record
+         Object : System.Address;
+         Run    : Method;
+      end record;
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant);
+
+      overriding procedure Call
+        (Self : in out Method_Handler; Arguments : Godot.Variant_Array; Result : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+         Instance : constant System.Address := Registry.Instance_Of (Self.Object, Class);
+      begin
+         if System."=" (Instance, System.Null_Address) then
+            raise Godot.Godot_Error with Name & ": the object of this Callable is gone";
+         end if;
+         Self.Run (Conversions.To_Pointer (Instance).all, Arguments);
+      end Call;
+
+      type Procedure_Binding is new Registry.Method_Binding with record
+         Call : Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Procedure_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments);
+      end Invoke;
+
+      type Function_Binding is new Registry.Method_Binding with record
+         Call : Function_Method;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Function_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant) is
+      begin
+         Self.Call (Conversions.To_Pointer (Instance).all, Arguments, Result);
+      end Invoke;
+
+      type Getter_Binding is new Registry.Method_Binding with record
+         Get : Getter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Getter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := Self.Get (Conversions.To_Pointer (Instance).all);
+      end Invoke;
+
+      type Setter_Binding is new Registry.Method_Binding with record
+         Set : Setter;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Setter_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, Arguments (Arguments'First));
+      end Invoke;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Procedure_Binding'(Call => Call), Arguments, Returns => False,
+            Result => Godot.TYPE_NIL);
+      end Add_Method;
+
+      procedure Add_Method
+        (Method_Name : Standard.String;
+         Call        : not null Function_Method;
+         Arguments   : Godot.Signals.Argument_List := Godot.Signals.NO_ARGUMENTS;
+         Result      : Godot.Variant_Type := Godot.TYPE_NIL) is
+      begin
+         Registry.Add_Method
+           (Class, Method_Name, new Function_Binding'(Call => Call), Arguments, Returns => True, Result => Result);
+      end Add_Method;
+
+      procedure Add_Property
+        (Property    : Standard.String;
+         Kind        : Godot.Variant_Type;
+         Get         : not null Getter;
+         Set         : Setter := null;
+         Hint        : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String : Standard.String := "";
+         Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Registry.Add_Method
+           (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
+            Returns => True, Result => Kind);
+         if Set /= null then
+            Registry.Add_Method
+              (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
+               Returns => False, Result => Godot.TYPE_NIL);
+         end if;
+         Registry.Add_Property
+           (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+            Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+            "get_" & Property);
+      end Add_Property;
+
+      function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
+        (Godot.Callables.To_Callable
+           (Method_Handler'(Object => Godot.Handle (Self), Run => Call), Target => Self));
 
       function Get (Item : Godot.Wrapper'Class) return access Extended is
         (Conversions.To_Pointer (Registry.Instance_Of (Godot.Handle (Item), Class)));
@@ -313,7 +482,7 @@ package body Godot.PinJoint2D is
 
    procedure Register is
    begin
-      Runtime.Register_Class ("PinJoint2D", Godot.PinJoint2D.PinJoint2D'Tag, Make'Access);
+      Runtime.Register_Class ("PinJoint2D", Godot.PinJoint2D.PinJoint2D'Tag, Make'Access, Counted => False);
    end Register;
 
 begin
