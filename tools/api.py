@@ -1096,6 +1096,34 @@ class Generator:
                 visible.append(f"   function Empty return {name};")
                 body += [f"   function Empty return {name} is", "   begin",
                          f"      return Result : {name};", "   end Empty;", ""]
+        # Bulk access to packed arrays: what compiled code needs to fill a texture or a MultiMesh buffer per frame.
+        visible += [
+            "",
+            "   --  The address of Item's first element, for reading or writing all of it at once: overlay an Ada array of",
+            "   --  Size (Item) elements (X : My_Array (1 .. N) with Import, Address => Data (Item)). Item gets storage of",
+            "   --  its own first (Godot shares packed arrays until one is written). The address is valid until Item is",
+            "   --  resized, assigned or finalized. Godot_Error if Item is empty.",
+        ]
+        for godot, thin, pointer in (("PackedByteArray", "byte", True), ("PackedInt32Array", "int32", True),
+                                     ("PackedInt64Array", "int64", True), ("PackedFloat32Array", "float32", True),
+                                     ("PackedFloat64Array", "float64", True), ("PackedVector2Array", "vector2", False),
+                                     ("PackedVector3Array", "vector3", False), ("PackedVector4Array", "vector4", False),
+                                     ("PackedColorArray", "color", False)):
+            if godot not in types.builtins:
+                continue
+            visible.append(f"   function Data (Item : in out {godot}) return System.Address;")
+            first = (f"Thin.packed_{thin}_array_operator_index (Thin.GDExtensionTypePtr (Item.Value.Native'Address), 0)")
+            body += [
+                f"   function Data (Item : in out {godot}) return System.Address is",
+                "   begin",
+                "      if Size (Item) = 0 then",
+                f"         raise Godot_Error with \"Data of an empty {godot}\";",
+                "      end if;",
+                f"      return {first + '.all' if pointer else 'System.Address (' + first}"
+                + ("'Address;" if pointer else ");"),
+                "   end Data;",
+                "",
+            ]
         visible += [
             "",
             "   --  Text. Ada strings are taken as UTF-8.",

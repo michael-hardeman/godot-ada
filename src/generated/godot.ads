@@ -437,6 +437,20 @@ package Godot is
    function Empty return PackedColorArray;
    function Empty return PackedVector4Array;
 
+   --  The address of Item's first element, for reading or writing all of it at once: overlay an Ada array of
+   --  Size (Item) elements (X : My_Array (1 .. N) with Import, Address => Data (Item)). Item gets storage of
+   --  its own first (Godot shares packed arrays until one is written). The address is valid until Item is
+   --  resized, assigned or finalized. Godot_Error if Item is empty.
+   function Data (Item : in out PackedByteArray) return System.Address;
+   function Data (Item : in out PackedInt32Array) return System.Address;
+   function Data (Item : in out PackedInt64Array) return System.Address;
+   function Data (Item : in out PackedFloat32Array) return System.Address;
+   function Data (Item : in out PackedFloat64Array) return System.Address;
+   function Data (Item : in out PackedVector2Array) return System.Address;
+   function Data (Item : in out PackedVector3Array) return System.Address;
+   function Data (Item : in out PackedVector4Array) return System.Address;
+   function Data (Item : in out PackedColorArray) return System.Address;
+
    --  Text. Ada strings are taken as UTF-8.
    function "+" (Text : Standard.String) return GString;
    function "+" (Text : Standard.String) return StringName;

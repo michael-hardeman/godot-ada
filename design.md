@@ -84,6 +84,7 @@ Every engine class, singleton and utility function comes for free.
 
 - **Names** keep Godot's spelling for types (`Node2D`, `Vector2i`); three clash with Ada and become `GString`, `GArray`, `GRange`. Methods and parameters are Ada `Mixed_Case`; a reserved word gets `_Value` (`Delta_Value`). A class enum named like a reserved word or like one of its own values gets `_Kind` (`VisualShader.Type_Kind`, `GradientTexture2D.Repeat_Kind`). Built-in constants are `<TYPE>_<NAME>` (`VECTOR2_ONE`).
 - **Built-ins** with members (Vector2, Color, Transform3D…) are plain Ada records, each checked by `pragma Compile_Time_Error` against `builtin_class_sizes`. Opaque built-ins (GString, StringName, GArray, Dictionary, Packed*Array, Variant) are private records holding a controlled holder (in a nested `Holders` package: a subprogram can dispatch on only one tagged type per package), so copies and destructors go through the engine.
+- **Bulk packed-array access**: `Data (Item)` gives the address of the first element of a byte, int32, int64, float32, float64, Vector2/3/4 or Color packed array, for an Ada array overlay (`Pixels : Byte_Array (...) with Import, Address => Data (Buffer)`). It goes through the engine's write accessor, so a shared buffer is copied first and other copies are left alone; the address holds until the array is resized or freed. The examples fill an image and MultiMesh buffers this way.
 - **Enums** are Ada enumerations with representation clauses and `'Size use 64`; bitfields are `new Interfaces.Unsigned_64`.
 - **Engine classes** are a tagged hierarchy under `Godot.Wrapper` mirroring `inherits`. Each method fetches its bind lazily (`classdb_get_method_bind` with the hash) and calls `object_method_bind_ptrcall`; vararg methods go through `object_method_bind_call`. A returned object is wrapped with the Ada tag of its dynamic class (`Runtime.Wrap` walks `get_parent_class`). A wrapper counts a reference when the object's dynamic class is RefCounted, whatever the declared type; Godot adds one for the caller only to a returned `Ref<T>`. A method called on a null object raises `Godot_Error` instead of crashing the engine. `Create` returns `T'Class`, so Ada subclasses need not override it.
 - **Default values**: every Godot default becomes an Ada default, except where the spec cannot name it: a null object, or an enum of a class seen through a limited view. For those the method gets an overload without the parameters, whose body passes the engine value itself (`ItemList.Add_Item (List, "Ada")` leaves the icon null).
@@ -179,6 +180,7 @@ Commit both the vendored JSON and the generated Ada. Users then need only GNAT t
 - **Compile**: `gprbuild -P godot_ada.gpr` with `-gnatwe` (already in the Debug switches).
 - **Layout check**: generated `pragma Compile_Time_Error (Vector2'Size /= 8 * 8, …)` for every builtin, so a size change in a new Godot version breaks the build instead of corrupting memory.
 - **Engine smoke test** (`tests/smoke`, `make smoke`): checks strings, vectors, variants and objects at the Scene level, then runs a scene whose root is an Ada class (`AdaMover`) and checks `Ready`, three `Process` frames, notifications, `Extension.Get`, virtuals with results, and 32 Ada nodes working at once on Godot's worker threads. It prints `SMOKE PASS` and exits 0, or names each failed check and exits 1.
+- **Example self-tests** (`make examples`): each example game runs with `-- --selftest`, checks its Ada class against GDScript (falling sand: the same grid as `reference.gd` for 400 steps, sand and water conserved, fire burning; swarm defense: three waves on autopilot, the signals, the MultiMesh matching the swarm, the undefended beacon falling) and prints `EXAMPLE PASS`.
 - **API break report**: `godot --validate-extension-api api/<old>/extension_api.json`, run with the new binary, lists what the bump broke.
 
 ### 4.4 Update flow for a new Godot release
@@ -197,13 +199,13 @@ Done, and checked in the engine (Godot 4.8):
 2. Layer 2 generator for the full API; it builds with `-gnatwa -gnatwe` and all style checks.
 3. Layer 3: entry point, extension classes with virtual overrides, notifications, methods, properties, signals and Callables, `Extension.Get`. The smoke test covers virtuals returning a record, a GString, an int, a bool and a RefCounted object, and a GDScript (`tests/smoke/scripted.gd`) extending an Ada class drives its methods, properties and signal.
 5. Vararg built-in methods (`Call`, `Call_Deferred`, `Bind`, `Rpc`, `Emit`), every Godot default value (see Layer 2), typed containers.
+6. Two example games, `examples/falling_sand` and `examples/swarm_defense`, with headless self-tests in `make test`.
 4. `tools/fetch_api.sh` (checked against the official 4.8 release and its SHA512 sum), `Makefile`, `tools/test_gen.py`, smoke test.
 
 Next:
 
 - Doc comments from `--dump-extension-api-with-docs`.
 - CI: `make test` and `git diff --exit-code src/generated`.
-- An example game.
 
 Threads: Godot calls the extension from worker threads (process thread groups, threaded loading, WorkerThreadPool). The two maps the bindings fill at run time (engine class to Ada factory, engine object to Ada instance) are protected objects, and the lazily filled caches have atomic fields. The GNAT tasking runtime is linked, so each Godot thread gets its own secondary stack and exception state the first time it enters Ada (GNAT registers it as a foreign thread and keeps that record until exit; Godot's thread pool is small and fixed). The smoke test runs 32 Ada nodes in sub-thread groups that create objects of 40 engine classes and an Ada class each frame; without either lock it fails every run. What stays with the user (documented in `Godot.Extension` and the generated `Extension` generics): protecting their own data shared between threads; registering classes and signals in `Initialize`, on the main thread; using the Ada object from `Extension.Get` only while a wrapper keeps its engine object alive and no other thread may free it; reusing their own threads rather than starting many that call Ada, since each keeps a GNAT record.
 
@@ -211,6 +213,7 @@ Known issues:
 
 - Built-in types (GString, Callable, GArray…) are untagged (see Holders above), so their methods take the usual call form, `Is_Valid (Sum)`, not `Sum.Is_Valid`; engine classes allow both.
 - **Godot 4.8 aborts on a project's first import when an extension registers a class**, before writing `.godot/extension_list.cfg`. A plain C extension that registers one class does the same, so this is the engine. The second start works. `make smoke` writes `extension_list.cfg` itself.
+- Godot 4.8 reports `ObjectDB instances were leaked at exit` when an `AudioStreamPlayer` is still playing an Ogg stream at quit; a project of one GDScript does the same. Seen in `swarm_defense` when quitting mid-shot.
 - Fault signals (SIGSEGV, SIGBUS, SIGFPE, SIGILL, SIGABRT) are left to Godot's crash handler by `pragma Interrupt_State (…, System)` in `Godot.Extension`; otherwise the GNAT runtime takes them for the whole process and turns an engine crash into an Ada exception unwinding through C++. The cost: an Ada stack overflow crashes (with Godot's backtrace) instead of raising `Storage_Error`.
 
 The Godot 3 code is preserved at tag `godot3-final`.

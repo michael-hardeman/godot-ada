@@ -676,6 +676,86 @@ package body Godot is
       return Result : PackedVector4Array;
    end Empty;
 
+   function Data (Item : in out PackedByteArray) return System.Address is
+   begin
+      if Size (Item) = 0 then
+         raise Godot_Error with "Data of an empty PackedByteArray";
+      end if;
+      return Thin.packed_byte_array_operator_index (Thin.GDExtensionTypePtr (Item.Value.Native'Address), 0).all'Address;
+   end Data;
+
+   function Data (Item : in out PackedInt32Array) return System.Address is
+   begin
+      if Size (Item) = 0 then
+         raise Godot_Error with "Data of an empty PackedInt32Array";
+      end if;
+      return Thin.packed_int32_array_operator_index (Thin.GDExtensionTypePtr (Item.Value.Native'Address),
+        0).all'Address;
+   end Data;
+
+   function Data (Item : in out PackedInt64Array) return System.Address is
+   begin
+      if Size (Item) = 0 then
+         raise Godot_Error with "Data of an empty PackedInt64Array";
+      end if;
+      return Thin.packed_int64_array_operator_index (Thin.GDExtensionTypePtr (Item.Value.Native'Address),
+        0).all'Address;
+   end Data;
+
+   function Data (Item : in out PackedFloat32Array) return System.Address is
+   begin
+      if Size (Item) = 0 then
+         raise Godot_Error with "Data of an empty PackedFloat32Array";
+      end if;
+      return Thin.packed_float32_array_operator_index (Thin.GDExtensionTypePtr (Item.Value.Native'Address),
+        0).all'Address;
+   end Data;
+
+   function Data (Item : in out PackedFloat64Array) return System.Address is
+   begin
+      if Size (Item) = 0 then
+         raise Godot_Error with "Data of an empty PackedFloat64Array";
+      end if;
+      return Thin.packed_float64_array_operator_index (Thin.GDExtensionTypePtr (Item.Value.Native'Address),
+        0).all'Address;
+   end Data;
+
+   function Data (Item : in out PackedVector2Array) return System.Address is
+   begin
+      if Size (Item) = 0 then
+         raise Godot_Error with "Data of an empty PackedVector2Array";
+      end if;
+      return System.Address (Thin.packed_vector2_array_operator_index (Thin.GDExtensionTypePtr
+        (Item.Value.Native'Address), 0));
+   end Data;
+
+   function Data (Item : in out PackedVector3Array) return System.Address is
+   begin
+      if Size (Item) = 0 then
+         raise Godot_Error with "Data of an empty PackedVector3Array";
+      end if;
+      return System.Address (Thin.packed_vector3_array_operator_index (Thin.GDExtensionTypePtr
+        (Item.Value.Native'Address), 0));
+   end Data;
+
+   function Data (Item : in out PackedVector4Array) return System.Address is
+   begin
+      if Size (Item) = 0 then
+         raise Godot_Error with "Data of an empty PackedVector4Array";
+      end if;
+      return System.Address (Thin.packed_vector4_array_operator_index (Thin.GDExtensionTypePtr
+        (Item.Value.Native'Address), 0));
+   end Data;
+
+   function Data (Item : in out PackedColorArray) return System.Address is
+   begin
+      if Size (Item) = 0 then
+         raise Godot_Error with "Data of an empty PackedColorArray";
+      end if;
+      return System.Address (Thin.packed_color_array_operator_index (Thin.GDExtensionTypePtr
+        (Item.Value.Native'Address), 0));
+   end Data;
+
    function "+" (Text : Standard.String) return GString is
    begin
       return Result : GString do

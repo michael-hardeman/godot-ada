@@ -124,6 +124,26 @@ package body Smoke is
       Check (To_Integer (Get (Dictionary'(To_Dictionary (Parser.Get_Data)), "a")) = 1, "the procedure form on success");
    end Errors;
 
+   --  Bulk access to a packed array, and its copy on write: Data gives the written array storage of its own.
+   procedure Packed_Data is
+      type Floats is array (1 .. 4) of Float with Convention => C;
+      Values : PackedFloat32Array;
+      Copy   : PackedFloat32Array;
+   begin
+      if Resize (Values, 4) /= 0 then
+         Check (False, "Resize a PackedFloat32Array");
+         return;
+      end if;
+      Copy := Values;  --  Shares Values' storage, until one of them is written.
+      declare
+         View : Floats with Import, Address => Data (Values);
+      begin
+         View := [1.5, 2.5, 3.5, 4.5];
+      end;
+      Check (Get (Values, 0) = 1.5 and then Get (Values, 3) = 4.5, "write a packed array through Data");
+      Check (Get (Copy, 3) = 0.0, "Data leaves a copy alone");
+   end Packed_Data;
+
    procedure Typed_Arrays is
       Query : constant PhysicsRayQueryParameters2D.PhysicsRayQueryParameters2D'Class :=
         PhysicsRayQueryParameters2D.Create;
@@ -157,6 +177,7 @@ package body Smoke is
          Variants;
          Objects;
          Typed_Arrays;
+         Packed_Data;
          Errors;
          Results.Run;
          Signals.Run;
