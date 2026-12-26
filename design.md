@@ -199,7 +199,7 @@ Done, and checked in the engine (Godot 4.8):
 2. Layer 2 generator for the full API; it builds with `-gnatwa -gnatwe` and all style checks.
 3. Layer 3: entry point, extension classes with virtual overrides, notifications, methods, properties, signals and Callables, `Extension.Get`. The smoke test covers virtuals returning a record, a GString, an int, a bool and a RefCounted object, and a GDScript (`tests/smoke/scripted.gd`) extending an Ada class drives its methods, properties and signal.
 5. Vararg built-in methods (`Call`, `Call_Deferred`, `Bind`, `Rpc`, `Emit`), every Godot default value (see Layer 2), typed containers.
-6. Two example games, `examples/falling_sand` and `examples/swarm_defense`, with headless self-tests in `make test`.
+6. Four example games, `examples/falling_sand`, `examples/swarm_defense`, `examples/delve` (a roguelike) and `examples/colony` (a colony builder), with headless self-tests in `make test`.
 4. `tools/fetch_api.sh` (checked against the official 4.8 release and its SHA512 sum), `Makefile`, `tools/test_gen.py`, smoke test.
 
 Next:
@@ -214,6 +214,8 @@ Known issues:
 - Built-in types (GString, Callable, GArray…) are untagged (see Holders above), so their methods take the usual call form, `Is_Valid (Sum)`, not `Sum.Is_Valid`; engine classes allow both.
 - **Godot 4.8 aborts on a project's first import when an extension registers a class**, before writing `.godot/extension_list.cfg`. A plain C extension that registers one class does the same, so this is the engine. The second start works. `make smoke` writes `extension_list.cfg` itself.
 - Godot 4.8 reports `ObjectDB instances were leaked at exit` when an `AudioStreamPlayer` is still playing an Ogg stream at quit; a project of one GDScript does the same. Seen in `swarm_defense` when quitting mid-shot.
+- **Container iteration takes a global lock once tasks exist.** In a GNAT program with tasks, `for X of V` over an `Ada.Containers` vector and `V (I)` (which returns a `Reference_Type`) create controlled objects whose finalization goes through `Complete_Master` under the runtime's single global lock. Four tasks generating Delve levels ran no faster than one (156 ms for 16 levels); written with `V.Element (I)`, `Replace_Element` and `Swap` they took 21 ms, and the whole game ran five times faster. Since the bindings link the tasking runtime, this applies to every extension: keep such loops out of hot paths.
+- `Object.emit_signal` returns `ERR_UNAVAILABLE` both when nobody is connected (normal) and when the signal does not exist. The generated `Emit_Signal` procedure raises only in the second case (it asks `Has_Signal`); the smoke test checks both.
 - Fault signals (SIGSEGV, SIGBUS, SIGFPE, SIGILL, SIGABRT) are left to Godot's crash handler by `pragma Interrupt_State (…, System)` in `Godot.Extension`; otherwise the GNAT runtime takes them for the whole process and turns an engine crash into an Ada exception unwinding through C++. The cost: an Ada stack overflow crashes (with Godot's backtrace) instead of raising `Storage_Error`.
 
 The Godot 3 code is preserved at tag `godot3-final`.

@@ -18,7 +18,7 @@ make leaks                     # the smoke test under LeakSanitizer; fails on an
 `examples/minimal` is the smallest extension. `tests/smoke` shows an Ada class (`AdaMover`) used as a scene root, and
 an Ada class with methods, properties and a signal (`AdaScripted`) extended and driven by a GDScript (`scripted.gd`).
 
-Two example games, each an Ada class doing the heavy work behind a GDScript UI (run with `godot --path examples/<name>`):
+Four example games, each an Ada class doing the heavy work behind a GDScript UI (run with `godot --path examples/<name>`):
 
 - `examples/falling_sand`: a 640×360 cellular world (sand, water, oil, wood, wall, fire, smoke), stepped in Ada and drawn
   through a `PackedByteArray` the Ada fills in place (`Data`). `reference.gd` has the same rules in GDScript: the
@@ -28,6 +28,19 @@ Two example games, each an Ada class doing the heavy work behind a GDScript UI (
   `wave_started` and `game_over` signals. `reference.gd` is the same swarm in GDScript, and Tab restarts the game on
   the other one. The self-test plays three waves on autopilot, checks the GDScript port against the Ada, then lets
   the beacon fall.
+- `examples/delve`: a roguelike, the gameplay of the author's Go game Delve ported to Ada: generated levels (rooms,
+  caves, lakes; the best of several candidates, generated on an Ada task pool), symmetric shadowcasting, coloured
+  light, Dijkstra maps for monsters and auto-explore, 16 monsters and 26 items. Reach depth 10 for the Sunstone
+  Amulet and climb back out. The Ada `Control` draws the map glyph by glyph; GDScript draws the sidebar and menus and
+  maps keys to methods (`move`, `explore`, `use_item`…). The self-test lets the autopilot win three games and checks
+  a seed replays identically. No art: it uses Godot's default font.
+- `examples/colony`: an original colony builder. Workers walk Dijkstra flow fields to haul logs, ore, planks and iron
+  between lumber camps, mines, a sawmill, smelter and workshop, and sell tools at a market whose prices fall as it
+  fills; belts carry goods on their own. Money is an Ada decimal fixed-point type (`delta 0.01`); the stores' rules
+  are contracts (`Type_Invariant`, `Pre`, `Post`). Ada sets the cells of two `TileMapLayer`s whose atlas GDScript
+  paints pixel by pixel; the `state` property saves and loads the colony as checked text. The self-test builds a
+  chain, runs ten minutes of game time, checks every good is accounted for and the books balance, then saves, loads
+  and runs both copies tick for tick. `-- --demo` starts with that chain built.
 
 ## Performance: Ada against the same code in GDScript
 
@@ -62,9 +75,7 @@ Swarm defense, one tick including filling the MultiMesh buffers:
 What these numbers are and are not:
 
 - The GDScript is written for speed: typed variables, packed arrays, `if` chains rather than `match`, no per-item
-  allocation in hot loops. The first, plainer ports were several times slower (falling sand at 640×360 took 103 ms a
-  step, mostly because `match` tests its patterns one by one for each of the 230,400 cells; the swarm built a
-  neighbour list for every drone). How you write GDScript matters about as much as the language choice.
+  allocation in hot loops to make the testing as fair as possible.
 - A bare GDScript loop costs about 12 ns an iteration here, and about 50 ns once it reads two arrays and branches, as
   each cell of the sand does; the Ada step spends about 1.4 ns a cell.
 - The frame rate can fall much further than these ratios suggest. When a tick takes longer than 16.7 ms, Godot runs
@@ -77,5 +88,4 @@ What these numbers are and are not:
 ## License
 
 The code is MIT (`LICENSE`). The art, font and sounds in `examples/*/assets` are not: they are from Kenney's
-[Space Shooter Remastered](https://kenney.nl/assets/space-shooter-remastered) pack, CC0 (public domain). Each assets
-folder has the pack's `kenney-license.txt` and a `CREDITS.md` listing every file and where it came from.
+[Space Shooter Remastered](https://kenney.nl/assets/space-shooter-remastered) pack, CC0 (public domain).

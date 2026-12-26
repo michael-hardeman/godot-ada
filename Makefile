@@ -11,7 +11,7 @@ GODOT_BINARY ?= godot
 GPRBUILD ?= gprbuild -j0
 LSAN ?= $(shell gcc -print-file-name=liblsan.so)
 
-EXAMPLES = falling_sand swarm_defense
+EXAMPLES = falling_sand swarm_defense delve colony
 
 .PHONY: test generate update generator-test build smoke leaks fetch examples $(EXAMPLES)
 

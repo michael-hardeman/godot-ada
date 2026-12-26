@@ -288,7 +288,10 @@ package body Godot.Object is
       Status_Of_Call : constant Godot.Global_Scope.Error := Emit_Signal (Self => Self, Signal => Signal,
         Arguments => Arguments);
    begin
-      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK) then
+      if Godot.Global_Scope."/=" (Status_Of_Call, Godot.Global_Scope.OK)
+        and then not (Godot.Global_Scope."=" (Status_Of_Call, Godot.Global_Scope.ERR_UNAVAILABLE)
+                      and then Has_Signal (Self, Signal))
+      then
          raise Godot_Error with "Object.emit_signal: " & Status_Of_Call'Image;
       end if;
    end Emit_Signal;

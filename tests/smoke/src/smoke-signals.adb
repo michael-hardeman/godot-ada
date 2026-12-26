@@ -77,6 +77,20 @@ package body Smoke.Signals is
             Hit    : constant Callable :=
               Receiver_Class.To_Callable (Receiver_Class.Get (Target).all, Smoke.Signals.On_Hit'Access);
          begin
+            begin
+               Source.Emit_Signal ("hit", [1]);  --  Godot says ERR_UNAVAILABLE: nobody has connected yet.
+               Check (True, "emitting a signal nobody listens to is not an error");
+            exception
+               when Godot_Error =>
+                  Check (False, "emitting a signal nobody listens to is not an error");
+            end;
+            begin
+               Source.Emit_Signal ("no_such_signal");
+               Check (False, "emitting a signal the class lacks raises Godot_Error");
+            exception
+               when Godot_Error =>
+                  null;
+            end;
             Source.Connect ("hit", Sum);
             Source.Connect ("hit", Hit);
             Source.Emit_Signal ("hit", [7]);

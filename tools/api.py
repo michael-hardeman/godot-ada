@@ -1912,10 +1912,19 @@ class Generator:
         heading[-1] += " is"
         call = f"{checked.name} (" + ", ".join(f"{p[0]} => {p[0]}" for p in checked.parameters) + ")" \
             if checked.parameters else checked.name
+        condition = ["      if Godot.Global_Scope.\"/=\" (Status_Of_Call, Godot.Global_Scope.OK) then"]
+        if where == "Object.emit_signal":
+            # Godot answers ERR_UNAVAILABLE both when nobody has connected to the signal yet, which is normal, and
+            # when there is no such signal, which is a mistake: Has_Signal tells them apart.
+            condition = [
+                "      if Godot.Global_Scope.\"/=\" (Status_Of_Call, Godot.Global_Scope.OK)",
+                "        and then not (Godot.Global_Scope.\"=\" (Status_Of_Call, Godot.Global_Scope.ERR_UNAVAILABLE)",
+                "                      and then Has_Signal (Self, Signal))",
+                "      then"]
         return heading + [
             f"      Status_Of_Call : constant Godot.Global_Scope.Error := {call};",
             "   begin",
-            "      if Godot.Global_Scope.\"/=\" (Status_Of_Call, Godot.Global_Scope.OK) then",
+            *condition,
             f"         raise Godot_Error with \"{where}: \" & Status_Of_Call'Image;",
             "      end if;",
             f"   end {checked.name};",
