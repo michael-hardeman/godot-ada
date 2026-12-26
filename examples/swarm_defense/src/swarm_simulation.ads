@@ -14,7 +14,10 @@ package Swarm_Simulation is
 
    type Point is record
       X, Y : Float;
-   end record;
+   end record
+     with Convention => C;  --  Laid out as a Godot Vector2.
+
+   type Point_Array is array (Natural range <>) of Point with Convention => C;
 
    BEACON : constant Point := (WIDTH / 2.0, HEIGHT / 2.0);
 
@@ -29,6 +32,12 @@ package Swarm_Simulation is
 
    --  Three shots from Origin toward Direction. Nothing once the game has ended.
    procedure Fire (Item : in out Game; Origin, Direction : Point);
+
+   --  Count more drones at the edges now, rather than over the coming steps; for benchmarks.
+   procedure Spawn_Now (Item : in out Game; Count : Natural);
+
+   --  The drones' positions, in order.
+   procedure Fill_Positions (Item : Game; Buffer : out Point_Array) with Pre => Buffer'Length = Drones (Item);
 
    procedure Set_Player (Item : in out Game; Position : Point);
    function Player (Item : Game) return Point;

@@ -1,6 +1,7 @@
 extends Control
 ## The falling-sand UI: paint with the mouse, pick a material, compare Ada's step with the same rules in GDScript.
-## Run with -- --selftest to check that the Ada and GDScript simulations agree, then quit.
+## Run with -- --selftest to check that the Ada and GDScript simulations agree, then quit; with -- --benchmark to time
+## them on the starting scene at three world sizes.
 
 const SandReference = preload("res://reference.gd")
 
@@ -18,6 +19,9 @@ var hud: PanelContainer
 func _ready() -> void:
 	if "--selftest" in OS.get_cmdline_user_args():
 		_self_test()
+		return
+	if "--benchmark" in OS.get_cmdline_user_args():
+		_benchmark()
 		return
 	theme = Theme.new()
 	var font := FontFile.new()  # Loaded at run time: a fresh checkout has no imported copy.
@@ -93,7 +97,8 @@ func _clear() -> void:
 	sandbox.reset(sandbox.world_width, sandbox.world_height, Time.get_ticks_usec())
 
 
-func _process(_delta: float) -> void:
+## Painting is on the physics tick, as the stepping is, so a brush lays down as much per second at any frame rate.
+func _physics_process(_delta: float) -> void:
 	if stats == null:
 		return
 	var buttons := Input.get_mouse_button_mask()
@@ -102,8 +107,13 @@ func _process(_delta: float) -> void:
 				* Vector2(sandbox.world_width, sandbox.world_height)
 		var kind := brush if buttons & MOUSE_BUTTON_MASK_LEFT else SandReference.EMPTY
 		sandbox.paint(int(cell.x), int(cell.y), radius, kind)
+
+
+func _process(_delta: float) -> void:
+	if stats == null:
+		return
 	stats.text = "%d fps   Ada step: %.2f ms   %dx%d cells" % [Engine.get_frames_per_second(),
-			sandbox.step_usec / 1000.0 / sandbox.steps_per_frame, sandbox.world_width, sandbox.world_height]
+			sandbox.step_usec / 1000.0 / sandbox.steps_per_tick, sandbox.world_width, sandbox.world_height]
 
 
 ## Time three steps of the current world in Ada and in GDScript.
@@ -164,3 +174,27 @@ func _self_test() -> void:
 		print("EXAMPLE FAIL: ", failure)
 	print("EXAMPLE PASS" if failures.is_empty() else "EXAMPLE FAIL")
 	get_tree().quit(0 if failures.is_empty() else 1)
+
+
+## The starting scene, settled for 30 steps, then 10 steps timed in Ada and in GDScript from the same cells.
+func _benchmark() -> void:
+	sandbox.paused = true
+	print("world | Ada step | GDScript step | GDScript/Ada")
+	for world in [Vector2i(320, 180), Vector2i(640, 360), Vector2i(1280, 720)]:
+		sandbox.reset(world.x, world.y, 1)
+		_scene_start()
+		for i in 30:
+			sandbox.step_world()
+		var reference := SandReference.new(world.x, world.y, 1)
+		reference.cells = sandbox.get_cells()
+		reference.life = sandbox.get_lives()
+		var start := Time.get_ticks_usec()
+		for i in 10:
+			sandbox.step_world()
+		var ada := (Time.get_ticks_usec() - start) / 10000.0
+		start = Time.get_ticks_usec()
+		for i in 10:
+			reference.step()
+		var gdscript := (Time.get_ticks_usec() - start) / 10000.0
+		print("%dx%d | %.2f ms | %.1f ms | %.0fx" % [world.x, world.y, ada, gdscript, gdscript / ada])
+	get_tree().quit()

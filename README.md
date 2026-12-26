@@ -22,11 +22,57 @@ Two example games, each an Ada class doing the heavy work behind a GDScript UI (
 
 - `examples/falling_sand`: a 640×360 cellular world (sand, water, oil, wood, wall, fire, smoke), stepped in Ada and drawn
   through a `PackedByteArray` the Ada fills in place (`Data`). `reference.gd` has the same rules in GDScript: the
-  "Compare" button times both (about 0.35 ms against 100 ms a step here), and the self-test checks the two give the
-  same grid step for step.
+  "Compare" button times both, and the self-test checks the two give the same grid step for step.
 - `examples/swarm_defense`: hold the beacon against waves of up to 4000 flocking drones. Ada runs the flocking, a
   spatial hash, bullets and blasts, and fills two `MultiMesh` buffers; GDScript flies the ship and hears the
-  `wave_started` and `game_over` signals. The self-test plays three waves on autopilot, then lets the beacon fall.
+  `wave_started` and `game_over` signals. `reference.gd` is the same swarm in GDScript, and Tab restarts the game on
+  the other one. The self-test plays three waves on autopilot, checks the GDScript port against the Ada, then lets
+  the beacon fall.
+
+## Performance: Ada against the same code in GDScript
+
+Each example has a GDScript copy of its Ada simulation (`reference.gd`), with the same rules and the same random
+numbers, checked against the Ada by the self-tests. `--benchmark` times both:
+
+```sh
+godot --headless --path examples/falling_sand -- --benchmark
+godot --headless --path examples/swarm_defense -- --benchmark
+```
+
+Measured on an AMD Ryzen 7 7840U with Godot 4.8. Both games advance on the 60 Hz physics tick, so a tick has
+16.7 ms.
+
+Falling sand, one step of the starting scene (the game takes two steps a tick):
+
+| World     | Ada     | GDScript | GDScript / Ada |
+|-----------|---------|----------|----------------|
+| 320×180   | 0.10 ms | 4.4 ms   | 45×            |
+| 640×360   | 0.33 ms | 11 ms    | 33×            |
+| 1280×720  | 1.3 ms  | 36 ms    | 28×            |
+
+Swarm defense, one tick including filling the MultiMesh buffers:
+
+| Drones | Ada     | GDScript | GDScript / Ada |
+|--------|---------|----------|----------------|
+| 500    | 0.12 ms | 1.8 ms   | 15×            |
+| 1000   | 0.28 ms | 4.5 ms   | 16×            |
+| 2000   | 0.46 ms | 9.7 ms   | 21×            |
+| 4000   | 0.86 ms | 18.3 ms  | 21×            |
+
+What these numbers are and are not:
+
+- The GDScript is written for speed: typed variables, packed arrays, `if` chains rather than `match`, no per-item
+  allocation in hot loops. The first, plainer ports were several times slower (falling sand at 640×360 took 103 ms a
+  step, mostly because `match` tests its patterns one by one for each of the 230,400 cells; the swarm built a
+  neighbour list for every drone). How you write GDScript matters about as much as the language choice.
+- A bare GDScript loop costs about 12 ns an iteration here, and about 50 ns once it reads two arrays and branches, as
+  each cell of the sand does; the Ada step spends about 1.4 ns a cell.
+- The frame rate can fall much further than these ratios suggest. When a tick takes longer than 16.7 ms, Godot runs
+  up to 8 ticks per frame to catch up, and each frame gets slower still. The swarm at 4000 drones runs at about
+  1400 fps in Ada and 7 fps in GDScript (uncapped, measured), though GDScript is only 21 times slower per tick; at
+  2000 drones both keep the 60 Hz tick.
+- Measured with the editor binary, which runs GDScript with its debugging support; an exported release build may
+  run the GDScript somewhat faster. The Ada is built with `-O2` and its run-time checks on.
 
 ## License
 

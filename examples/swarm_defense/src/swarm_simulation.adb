@@ -291,6 +291,21 @@ package body Swarm_Simulation is
       end loop;
    end Fire;
 
+   procedure Spawn_Now (Item : in out Game; Count : Natural) is
+   begin
+      Item.To_Spawn := Item.To_Spawn + Count;
+      while Item.To_Spawn > 0 and then Item.Drone_Count < MAX_DRONES loop
+         Spawn (Item);
+      end loop;
+   end Spawn_Now;
+
+   procedure Fill_Positions (Item : Game; Buffer : out Point_Array) is
+   begin
+      for I in 1 .. Item.Drone_Count loop
+         Buffer (Buffer'First + I - 1) := Item.Drones (I).Position;
+      end loop;
+   end Fill_Positions;
+
    procedure Set_Player (Item : in out Game; Position : Point) is
    begin
       Item.Player := Position;

@@ -117,6 +117,33 @@ package body Swarm_Defense.Swarm is
 
    package Nearest_Binding is new Swarm_Class.Function_1 (Vector2, TYPE_VECTOR2, Vector2, TYPE_VECTOR2, Nearest);
 
+   --  spawn_now (count: int)
+   procedure Spawn_Now_Method (Self : in out Swarm; Count : Long_Long_Integer) is
+   begin
+      Spawn_Now (Self.Game.all, Natural (Long_Long_Integer'Max (0, Long_Long_Integer'Min (MAX_DRONES, Count))));
+   end Spawn_Now_Method;
+
+   package Spawn_Now_Binding is new Swarm_Class.Procedure_1 (Long_Long_Integer, TYPE_INT, Spawn_Now_Method);
+
+   --  get_drone_positions () -> PackedVector2Array
+   function Positions (Self : in out Swarm) return PackedVector2Array is
+      Result : PackedVector2Array;
+   begin
+      if Drones (Self.Game.all) > 0 then
+         if Resize (Result, Long_Long_Integer (Drones (Self.Game.all))) /= 0 then
+            raise Godot_Error with "cannot allocate the positions";
+         end if;
+         declare
+            View : Point_Array (1 .. Drones (Self.Game.all)) with Import, Address => Data (Result);
+         begin
+            Fill_Positions (Self.Game.all, View);
+         end;
+      end if;
+      return Result;
+   end Positions;
+
+   package Positions_Binding is new Swarm_Class.Function_0 (PackedVector2Array, TYPE_PACKED_VECTOR2_ARRAY, Positions);
+
    function Player_Position (Self : Swarm) return Vector2 is (To_Vector2 (Player (Self.Game.all)));
 
    procedure Set_Player_Position (Self : in out Swarm; Value : Vector2) is
@@ -147,6 +174,8 @@ package body Swarm_Defense.Swarm is
       Step_Binding.Add ("step_game", "dt");
       Fire_Binding.Add ("fire", "origin", "direction");
       Nearest_Binding.Add ("nearest_drone", "from");
+      Spawn_Now_Binding.Add ("spawn_now", "count");
+      Positions_Binding.Add ("get_drone_positions");
       Player_Property.Add ("player_position");
       Swarm_Class.Add_Property ("score", TYPE_INT, Score_Of'Access);
       Swarm_Class.Add_Property ("wave", TYPE_INT, Wave_Of'Access);

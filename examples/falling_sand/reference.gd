@@ -152,18 +152,23 @@ func step() -> void:
 	tick = tick % 255 + 1
 	steps += 1
 	var left_to_right := steps % 2 == 1
+	var first := 0 if left_to_right else width - 1
+	var last := width if left_to_right else -1
+	var direction := 1 if left_to_right else -1
 	for y in range(height - 1, -1, -1):
-		for i in width:
-			var x := i if left_to_right else width - 1 - i
-			var c := y * width + x
-			if stamp[c] == tick:
+		var row := y * width
+		for x in range(first, last, direction):
+			var c := row + x
+			var kind := cells[c]
+			# Most cells are empty, wall or wood, which never move: skip them first. An if chain, as match tests
+			# its patterns one by one and costs several times more per cell.
+			if kind <= WOOD or stamp[c] == tick:
 				continue
-			match cells[c]:
-				SAND:
-					_sand(x, y)
-				WATER, OIL:
-					_liquid(x, y, cells[c])
-				FIRE:
-					_fire(x, y)
-				SMOKE:
-					_smoke(x, y)
+			if kind == SAND:
+				_sand(x, y)
+			elif kind == WATER or kind == OIL:
+				_liquid(x, y, kind)
+			elif kind == FIRE:
+				_fire(x, y)
+			else:
+				_smoke(x, y)

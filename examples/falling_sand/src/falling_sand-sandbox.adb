@@ -41,19 +41,19 @@ package body Falling_Sand.Sandbox is
       Draw_World (Self);
    end Ready;
 
-   procedure Process (Self : in out Sandbox; Delta_Value : Long_Float) is
+   procedure Physics_Process (Self : in out Sandbox; Delta_Value : Long_Float) is
       pragma Unreferenced (Delta_Value);
       use Ada.Real_Time;
       Start : constant Time := Clock;
    begin
       if not Self.Paused then
-         for Unused in 1 .. Self.Steps_Per_Frame loop
+         for Unused in 1 .. Self.Steps_Per_Tick loop
             Step (Self.World.all);
          end loop;
          Self.Step_Usec := Long_Long_Integer (To_Duration (Clock - Start) * 1_000_000);
       end if;
       Draw_World (Self);
-   end Process;
+   end Physics_Process;
 
    procedure Notification (Self : in out Sandbox; What : Integer) is
    begin
@@ -131,15 +131,15 @@ package body Falling_Sand.Sandbox is
 
    package Paused_Property is new Sandbox_Class.Typed_Property (Boolean, TYPE_BOOL, Paused, Set_Paused);
 
-   function Steps_Per_Frame (Self : Sandbox) return Long_Long_Integer is (Self.Steps_Per_Frame);
+   function Steps_Per_Tick (Self : Sandbox) return Long_Long_Integer is (Self.Steps_Per_Tick);
 
-   procedure Set_Steps_Per_Frame (Self : in out Sandbox; Value : Long_Long_Integer) is
+   procedure Set_Steps_Per_Tick (Self : in out Sandbox; Value : Long_Long_Integer) is
    begin
-      Self.Steps_Per_Frame := Long_Long_Integer'Max (1, Long_Long_Integer'Min (8, Value));
-   end Set_Steps_Per_Frame;
+      Self.Steps_Per_Tick := Long_Long_Integer'Max (1, Long_Long_Integer'Min (8, Value));
+   end Set_Steps_Per_Tick;
 
    package Steps_Property is new Sandbox_Class.Typed_Property
-     (Long_Long_Integer, TYPE_INT, Steps_Per_Frame, Set_Steps_Per_Frame);
+     (Long_Long_Integer, TYPE_INT, Steps_Per_Tick, Set_Steps_Per_Tick);
 
    function Step_Usec (Self : Sandbox) return Variant is (To_Variant (Self.Step_Usec));
    function World_Width (Self : Sandbox) return Variant is (To_Variant (Long_Long_Integer (Self.World.Width)));
@@ -158,7 +158,7 @@ package body Falling_Sand.Sandbox is
       Cells_Method.Add ("get_cells");
       Lives_Method.Add ("get_lives");
       Paused_Property.Add ("paused");
-      Steps_Property.Add ("steps_per_frame", Global_Scope.PROPERTY_HINT_RANGE, "1,8,1");
+      Steps_Property.Add ("steps_per_tick", Global_Scope.PROPERTY_HINT_RANGE, "1,8,1");
       Sandbox_Class.Add_Property ("step_usec", TYPE_INT, Step_Usec'Access);
       Sandbox_Class.Add_Property ("world_width", TYPE_INT, World_Width'Access);
       Sandbox_Class.Add_Property ("world_height", TYPE_INT, World_Height'Access);
