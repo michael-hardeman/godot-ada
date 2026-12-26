@@ -28,15 +28,19 @@ def header(source):
 
 
 def comment(lines, indent):
-    """Turn a JSON description (list of lines) into wrapped Ada comment lines."""
+    """Turn a description (list of lines) into wrapped Ada comment lines. A line starting with two spaces is code: it
+    keeps its layout, broken only where it would pass the line length."""
     prefix = " " * indent + "--  "
+    width = LINE_LENGTH - len(prefix)
     out = []
     for line in lines or []:
         if not line.strip():
             out.append(prefix.rstrip())
-            continue
-        out.extend(textwrap.wrap(line, LINE_LENGTH - len(prefix), initial_indent=prefix, subsequent_indent=prefix,
-                                 break_long_words=False, break_on_hyphens=False) or [prefix.rstrip()])
+        elif line.startswith("  "):
+            out.extend(prefix + line[i:i + width] for i in range(0, len(line), width))
+        else:
+            out.extend(textwrap.wrap(line, width, initial_indent=prefix, subsequent_indent=prefix,
+                                     break_long_words=True, break_on_hyphens=False) or [prefix.rstrip()])
     return out
 
 

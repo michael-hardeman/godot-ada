@@ -13,33 +13,64 @@ limited with Godot.Viewport;
 
 package Godot.PhysicalBone2D is
 
+   --  A RigidBody2D-derived node used to make Bone2Ds in a Skeleton2D react to physics.
+   --
+   --  The PhysicalBone2D node is a RigidBody2D-based node that can be used to make Bone2Ds in a Skeleton2D react
+   --  to physics.
+   --  Note: To make the Bone2Ds visually follow the PhysicalBone2D node, use a
+   --  SkeletonModification2DPhysicalBones modification on the Skeleton2D parent.
+   --  Note: The PhysicalBone2D node does not automatically create a Joint2D node to keep PhysicalBone2D nodes
+   --  together. They must be created manually. For most cases, you want to use a PinJoint2D node. The
+   --  PhysicalBone2D node will automatically configure the Joint2D node once it's been added as a child node.
    type PhysicalBone2D is new Godot.RigidBody2D.RigidBody2D with null record;
 
    --  A new PhysicalBone2D, like PhysicalBone2D.new () in GDScript.
    function Create return PhysicalBone2D'Class;
 
+   --  Returns the first Joint2D child node, if one exists. This is mainly a helper function to make it easier to
+   --  get the Joint2D that the PhysicalBone2D is autoconfiguring.
    function Get_Joint (Self : Godot.PhysicalBone2D.PhysicalBone2D) return Godot.Joint2D.Joint2D'Class;
 
+   --  If true, the PhysicalBone2D will automatically configure the first Joint2D child node. The automatic
+   --  configuration is limited to setting up the node properties and positioning the Joint2D.
    function Get_Auto_Configure_Joint (Self : Godot.PhysicalBone2D.PhysicalBone2D) return Boolean;
 
+   --  If true, the PhysicalBone2D will automatically configure the first Joint2D child node. The automatic
+   --  configuration is limited to setting up the node properties and positioning the Joint2D.
    procedure Set_Auto_Configure_Joint (Self : Godot.PhysicalBone2D.PhysicalBone2D; Auto_Configure_Joint : Boolean);
 
+   --  If true, the PhysicalBone2D will start simulating using physics. If false, the PhysicalBone2D will follow
+   --  the transform of the Bone2D node.
+   --  Note: To have the Bone2Ds visually follow the PhysicalBone2D, use a SkeletonModification2DPhysicalBones
+   --  modification on the Skeleton2D node with the Bone2D nodes.
    procedure Set_Simulate_Physics (Self : Godot.PhysicalBone2D.PhysicalBone2D; Simulate_Physics : Boolean);
 
+   --  If true, the PhysicalBone2D will start simulating using physics. If false, the PhysicalBone2D will follow
+   --  the transform of the Bone2D node.
+   --  Note: To have the Bone2Ds visually follow the PhysicalBone2D, use a SkeletonModification2DPhysicalBones
+   --  modification on the Skeleton2D node with the Bone2D nodes.
    function Get_Simulate_Physics (Self : Godot.PhysicalBone2D.PhysicalBone2D) return Boolean;
 
+   --  Returns a boolean that indicates whether the PhysicalBone2D is running and simulating using the Godot 2D
+   --  physics engine. When true, the PhysicalBone2D node is using physics.
    function Is_Simulating_Physics (Self : Godot.PhysicalBone2D.PhysicalBone2D) return Boolean;
 
+   --  The NodePath to the Bone2D that this PhysicalBone2D should simulate.
    procedure Set_Bone_2d_Nodepath (Self : Godot.PhysicalBone2D.PhysicalBone2D; Nodepath_Value : Godot.NodePath);
 
+   --  The NodePath to the Bone2D that this PhysicalBone2D should simulate.
    function Get_Bone_2d_Nodepath (Self : Godot.PhysicalBone2D.PhysicalBone2D) return Godot.NodePath;
 
+   --  The index of the Bone2D that this PhysicalBone2D should simulate.
    procedure Set_Bone_2d_Index (Self : Godot.PhysicalBone2D.PhysicalBone2D; Bone_Index : Integer);
 
+   --  The index of the Bone2D that this PhysicalBone2D should simulate.
    function Get_Bone_2d_Index (Self : Godot.PhysicalBone2D.PhysicalBone2D) return Integer;
 
+   --  If true, the PhysicalBone2D will keep the transform of the bone it is bound to when simulating physics.
    procedure Set_Follow_Bone_When_Simulating (Self : Godot.PhysicalBone2D.PhysicalBone2D; Follow_Bone : Boolean);
 
+   --  If true, the PhysicalBone2D will keep the transform of the bone it is bound to when simulating physics.
    function Get_Follow_Bone_When_Simulating (Self : Godot.PhysicalBone2D.PhysicalBone2D) return Boolean;
 
    --  Make Extended, an Ada type derived from PhysicalBone2D, a new Godot class named Name. Give the procedures
@@ -53,74 +84,135 @@ package Godot.PhysicalBone2D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called during physics processing, allowing you to read and safely modify the simulation state for
+      --  the object. By default, it is called before the standard force integration, but the
+      --  custom_integrator property allows you to disable the standard force integration and do fully custom
+      --  force integration for a body. (Godot's _integrate_forces; in full: Godot.RigidBody2D.Extension)
       Integrate_Forces :
         access procedure
           (Self  : in out Extended;
            State : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D'Class) := null;
+      --  Detects unhandled mouse and touch InputEvents through Event when they happen while hovering over the
+      --  object. Gesture events are not detected. Viewport is the Viewport that the event originated in (for
+      --  viewports other than the main one to be detected, Viewport.physics_object_picking needs to be set to
+      --  true). Shape_Idx is the index of the detected shape from PhysicsServer2D. (Godot's _input_event; in
+      --  full: Godot.CollisionObject2D.Extension)
       Input_Event :
         access procedure
           (Self           : in out Extended;
            Viewport_Value : Godot.Viewport.Viewport'Class;
            Event          : Godot.InputEvent.InputEvent'Class;
            Shape_Idx      : Integer) := null;
+      --  Called when the mouse pointer enters any of this object's shapes. Requires input_pickable to be true
+      --  and at least one collision_layer bit to be set. Note that moving between different shapes within a
+      --  single CollisionObject2D won't cause this function to be called. (Godot's _mouse_enter; in full:
+      --  Godot.CollisionObject2D.Extension)
       Mouse_Enter :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the mouse pointer exits all this object's shapes. Requires input_pickable to be true and
+      --  at least one collision_layer bit to be set. Note that moving between different shapes within a
+      --  single CollisionObject2D won't cause this function to be called. (Godot's _mouse_exit; in full:
+      --  Godot.CollisionObject2D.Extension)
       Mouse_Exit :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the mouse pointer enters any of this object's shapes or moves from one shape to another.
+      --  Shape_Idx is the child index of the newly entered Shape2D. Requires input_pickable to be true and at
+      --  least one collision_layer bit to be called. (Godot's _mouse_shape_enter; in full:
+      --  Godot.CollisionObject2D.Extension)
       Mouse_Shape_Enter :
         access procedure
           (Self      : in out Extended;
            Shape_Idx : Integer) := null;
+      --  Called when the mouse pointer exits any of this object's shapes. Shape_Idx is the child index of the
+      --  exited Shape2D. Requires input_pickable to be true and at least one collision_layer bit to be
+      --  called. (Godot's _mouse_shape_exit; in full: Godot.CollisionObject2D.Extension)
       Mouse_Shape_Exit :
         access procedure
           (Self      : in out Extended;
            Shape_Idx : Integer) := null;
+      --  Called when CanvasItem has been requested to redraw (after Queue_Redraw is called, either manually
+      --  or by the engine). (Godot's _draw; in full: Godot.CanvasItem.Extension)
       Draw :
         access procedure
           (Self : in out Extended) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

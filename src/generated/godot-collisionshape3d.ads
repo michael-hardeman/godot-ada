@@ -12,31 +12,55 @@ limited with Godot.Shape3D;
 
 package Godot.CollisionShape3D is
 
+   --  A node that provides a Shape3D to a CollisionObject3D parent.
+   --
+   --  A node that provides a Shape3D to a CollisionObject3D parent and allows it to be edited. This can give a
+   --  detection shape to an Area3D or turn a PhysicsBody3D into a solid object.
+   --  Warning: A non-uniformly scaled CollisionShape3D will likely not behave as expected. Make sure to keep its
+   --  scale the same on all axes and adjust its shape resource instead.
    type CollisionShape3D is new Godot.Node3D.Node3D with null record;
 
    --  A new CollisionShape3D, like CollisionShape3D.new () in GDScript.
    function Create return CollisionShape3D'Class;
 
+   --  This method does nothing.
    procedure Resource_Changed
      (Self           : Godot.CollisionShape3D.CollisionShape3D;
       Resource_Value : Godot.Resource.Resource'Class);
 
+   --  The actual shape owned by this collision shape.
    procedure Set_Shape (Self : Godot.CollisionShape3D.CollisionShape3D; Shape : Godot.Shape3D.Shape3D'Class);
 
+   --  The actual shape owned by this collision shape.
    function Get_Shape (Self : Godot.CollisionShape3D.CollisionShape3D) return Godot.Shape3D.Shape3D'Class;
 
+   --  A disabled collision shape has no effect in the world. This property should be changed with
+   --  Object.Set_Deferred.
    procedure Set_Disabled (Self : Godot.CollisionShape3D.CollisionShape3D; Enable : Boolean);
 
+   --  A disabled collision shape has no effect in the world. This property should be changed with
+   --  Object.Set_Deferred.
    function Is_Disabled (Self : Godot.CollisionShape3D.CollisionShape3D) return Boolean;
 
+   --  Sets the collision shape's shape to the addition of all its convexed MeshInstance3D siblings geometry.
    procedure Make_Convex_From_Siblings (Self : Godot.CollisionShape3D.CollisionShape3D);
 
+   --  The collision shape color that is displayed in the editor, or in the running project if Debug > Visible
+   --  Collision Shapes is checked at the top of the editor.
+   --  Note: The default value is ProjectSettings.debug/shapes/collision/shape_color. The Color(0, 0, 0, 0) value
+   --  documented here is a placeholder, and not the actual default debug color.
    procedure Set_Debug_Color (Self : Godot.CollisionShape3D.CollisionShape3D; Color_Value : Godot.Color);
 
+   --  The collision shape color that is displayed in the editor, or in the running project if Debug > Visible
+   --  Collision Shapes is checked at the top of the editor.
+   --  Note: The default value is ProjectSettings.debug/shapes/collision/shape_color. The Color(0, 0, 0, 0) value
+   --  documented here is a placeholder, and not the actual default debug color.
    function Get_Debug_Color (Self : Godot.CollisionShape3D.CollisionShape3D) return Godot.Color;
 
+   --  If true, when the shape is displayed, it will show a solid fill color in addition to its wireframe.
    procedure Set_Enable_Debug_Fill (Self : Godot.CollisionShape3D.CollisionShape3D; Enable : Boolean);
 
+   --  If true, when the shape is displayed, it will show a solid fill color in addition to its wireframe.
    function Get_Enable_Debug_Fill (Self : Godot.CollisionShape3D.CollisionShape3D) return Boolean;
 
    --  Make Extended, an Ada type derived from CollisionShape3D, a new Godot class named Name. Give the
@@ -51,47 +75,82 @@ package Godot.CollisionShape3D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

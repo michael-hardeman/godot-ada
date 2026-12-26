@@ -10,6 +10,9 @@ with Godot.Signals;
 
 package Godot.GDScriptWorkspace is
 
+   --  Workspace related language server functionality.
+   --
+   --  Provides language server functionality related to the workspace.
    type GDScriptWorkspace is new Godot.RefCounted.RefCounted with null record;
 
    --  A new GDScriptWorkspace, like GDScriptWorkspace.new () in GDScript.
@@ -21,14 +24,17 @@ package Godot.GDScriptWorkspace is
       Function_Value : Godot.GString;
       Args           : Godot.PackedStringArray);
 
+   --  Converts a URI to a file path.
    function Get_File_Path
      (Self : Godot.GDScriptWorkspace.GDScriptWorkspace;
       Uri  : Godot.GString) return Godot.GString;
 
+   --  Converts a file path to a URI.
    function Get_File_Uri
      (Self : Godot.GDScriptWorkspace.GDScriptWorkspace;
       Path : Godot.GString) return Godot.GString;
 
+   --  Returns the interface of the script in a machine-readable format.
    function Generate_Script_Api
      (Self : Godot.GDScriptWorkspace.GDScriptWorkspace;
       Path : Godot.GString) return Godot.Dictionary;

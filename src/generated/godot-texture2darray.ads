@@ -12,11 +12,26 @@ limited with Godot.Image;
 
 package Godot.Texture2DArray is
 
+   --  A single texture resource which consists of multiple, separate images. Each image has the same dimensions
+   --  and number of mipmap levels.
+   --
+   --  A Texture2DArray is different from a Texture3D: The Texture2DArray does not support trilinear
+   --  interpolation between the Images, i.e. no blending. See also Cubemap and CubemapArray, which are texture
+   --  arrays with specialized cubemap functions.
+   --  A Texture2DArray is also different from an AtlasTexture: In a Texture2DArray, all images are treated
+   --  separately. In an atlas, the regions (i.e. the single images) can be of different sizes. Furthermore, you
+   --  usually need to add a padding around the regions, to prevent accidental UV mapping to more than one
+   --  region. The same goes for mipmapping: Mipmap chains are handled separately for each layer. In an atlas,
+   --  the slicing has to be done manually in the fragment shader.
+   --  To create such a texture file yourself, reimport your image files using the Godot Editor import presets.
+   --  To create a Texture2DArray from code, use ImageTextureLayered.Create_From_Images on an instance of the
+   --  Texture2DArray class.
    type Texture2DArray is new Godot.ImageTextureLayered.ImageTextureLayered with null record;
 
    --  A new Texture2DArray, like Texture2DArray.new () in GDScript.
    function Create return Texture2DArray'Class;
 
+   --  Creates a placeholder version of this resource (PlaceholderTexture2DArray).
    function Create_Placeholder (Self : Godot.Texture2DArray.Texture2DArray) return Godot.Resource.Resource'Class;
 
    --  Make Extended, an Ada type derived from Texture2DArray, a new Godot class named Name. Give the procedures
@@ -30,45 +45,69 @@ package Godot.Texture2DArray is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when the TextureLayered's format is queried. (Godot's _get_format; in full:
+      --  Godot.TextureLayered.Extension)
       Get_Format :
         access function
           (Self : in out Extended)
           return Godot.Image.Format := null;
+      --  Called when the layers' type in the TextureLayered is queried. (Godot's _get_layered_type; in full:
+      --  Godot.TextureLayered.Extension)
       Get_Layered_Type :
         access function
           (Self : in out Extended)
           return Interfaces.Unsigned_32 := null;
+      --  Called when the TextureLayered's width queried. (Godot's _get_width; in full:
+      --  Godot.TextureLayered.Extension)
       Get_Width :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the TextureLayered's height is queried. (Godot's _get_height; in full:
+      --  Godot.TextureLayered.Extension)
       Get_Height :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the number of layers in the TextureLayered is queried. (Godot's _get_layers; in full:
+      --  Godot.TextureLayered.Extension)
       Get_Layers :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the presence of mipmaps in the TextureLayered is queried. (Godot's _has_mipmaps; in
+      --  full: Godot.TextureLayered.Extension)
       Has_Mipmaps :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Called when the data for a layer in the TextureLayered is queried. (Godot's _get_layer_data; in
+      --  full: Godot.TextureLayered.Extension)
       Get_Layer_Data :
         access function
           (Self        : in out Extended;
            Layer_Index : Integer)
           return Godot.Image.Image'Class := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

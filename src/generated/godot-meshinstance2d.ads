@@ -12,17 +12,33 @@ limited with Godot.Texture2D;
 
 package Godot.MeshInstance2D is
 
+   --  Node used for displaying a Mesh in 2D.
+   --
+   --  Node used for displaying a Mesh in 2D. This can be faster to render compared to displaying a Sprite2D node
+   --  with large transparent areas, especially if the node takes up a lot of space on screen at high viewport
+   --  resolutions. This is because using a mesh designed to fit the sprite's opaque areas will reduce GPU fill
+   --  rate utilization (at the cost of increased vertex processing utilization).
+   --  When a Mesh has to be instantiated more than thousands of times close to each other, consider using a
+   --  MultiMesh in a MultiMeshInstance2D instead.
+   --  A MeshInstance2D can be created from an existing Sprite2D via a tool in the editor toolbar. Select the
+   --  Sprite2D node, then choose Sprite2D > Convert to MeshInstance2D at the top of the 2D editor viewport.
    type MeshInstance2D is new Godot.Node2D.Node2D with null record;
 
    --  A new MeshInstance2D, like MeshInstance2D.new () in GDScript.
    function Create return MeshInstance2D'Class;
 
+   --  The Mesh that will be drawn by the MeshInstance2D.
    procedure Set_Mesh (Self : Godot.MeshInstance2D.MeshInstance2D; Mesh_Value : Godot.Mesh.Mesh'Class);
 
+   --  The Mesh that will be drawn by the MeshInstance2D.
    function Get_Mesh (Self : Godot.MeshInstance2D.MeshInstance2D) return Godot.Mesh.Mesh'Class;
 
+   --  The Texture2D that will be used if using the default CanvasItemMaterial. Can be accessed as TEXTURE in
+   --  CanvasItem shader.
    procedure Set_Texture (Self : Godot.MeshInstance2D.MeshInstance2D; Texture : Godot.Texture2D.Texture2D'Class);
 
+   --  The Texture2D that will be used if using the default CanvasItemMaterial. Can be accessed as TEXTURE in
+   --  CanvasItem shader.
    function Get_Texture (Self : Godot.MeshInstance2D.MeshInstance2D) return Godot.Texture2D.Texture2D'Class;
 
    --  Make Extended, an Ada type derived from MeshInstance2D, a new Godot class named Name. Give the procedures
@@ -36,50 +52,87 @@ package Godot.MeshInstance2D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when CanvasItem has been requested to redraw (after Queue_Redraw is called, either manually
+      --  or by the engine). (Godot's _draw; in full: Godot.CanvasItem.Extension)
       Draw :
         access procedure
           (Self : in out Extended) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

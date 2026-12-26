@@ -9,17 +9,30 @@ with Godot.VisualShaderNode;
 
 package Godot.VisualShaderNodeCompare is
 
+   --  A comparison function for common types within the visual shader graph.
+   --
+   --  Compares a and b of type by function. Returns a boolean scalar. Translates to if instruction in shader
+   --  code.
    type VisualShaderNodeCompare is new Godot.VisualShaderNode.VisualShaderNode with null record;
 
    type ComparisonType is
+      --  A floating-point scalar.
      (CTYPE_SCALAR,
+      --  An integer scalar.
       CTYPE_SCALAR_INT,
+      --  An unsigned integer scalar.
       CTYPE_SCALAR_UINT,
+      --  A 2D vector type.
       CTYPE_VECTOR_2D,
+      --  A 3D vector type.
       CTYPE_VECTOR_3D,
+      --  A 4D vector type.
       CTYPE_VECTOR_4D,
+      --  A boolean type.
       CTYPE_BOOLEAN,
+      --  A transform (mat4) type.
       CTYPE_TRANSFORM,
+      --  Represents the size of the ComparisonType enum.
       CTYPE_MAX);
    for ComparisonType use
      (CTYPE_SCALAR => 0,
@@ -34,12 +47,21 @@ package Godot.VisualShaderNodeCompare is
    for ComparisonType'Size use 64;
 
    type Function_Kind is
+      --  Comparison for equality (a == b).
      (FUNC_EQUAL,
+      --  Comparison for inequality (a != b).
       FUNC_NOT_EQUAL,
+      --  Comparison for greater than (a > b). Cannot be used if type set to CTYPE_BOOLEAN or CTYPE_TRANSFORM.
       FUNC_GREATER_THAN,
+      --  Comparison for greater than or equal (a >= b). Cannot be used if type set to CTYPE_BOOLEAN or
+      --  CTYPE_TRANSFORM.
       FUNC_GREATER_THAN_EQUAL,
+      --  Comparison for less than (a < b). Cannot be used if type set to CTYPE_BOOLEAN or CTYPE_TRANSFORM.
       FUNC_LESS_THAN,
+      --  Comparison for less than or equal (a <= b). Cannot be used if type set to CTYPE_BOOLEAN or
+      --  CTYPE_TRANSFORM.
       FUNC_LESS_THAN_EQUAL,
+      --  Represents the size of the Function enum.
       FUNC_MAX);
    for Function_Kind use
      (FUNC_EQUAL => 0,
@@ -52,8 +74,11 @@ package Godot.VisualShaderNodeCompare is
    for Function_Kind'Size use 64;
 
    type Condition is
+      --  The result will be true if all components in the vector satisfy the comparison condition.
      (COND_ALL,
+      --  The result will be true if any component in the vector satisfies the comparison condition.
       COND_ANY,
+      --  Represents the size of the Condition enum.
       COND_MAX);
    for Condition use
      (COND_ALL => 0,
@@ -64,26 +89,32 @@ package Godot.VisualShaderNodeCompare is
    --  A new VisualShaderNodeCompare, like VisualShaderNodeCompare.new () in GDScript.
    function Create return VisualShaderNodeCompare'Class;
 
+   --  The type to be used in the comparison.
    procedure Set_Comparison_Type
      (Self       : Godot.VisualShaderNodeCompare.VisualShaderNodeCompare;
       Type_Value : Godot.VisualShaderNodeCompare.ComparisonType);
 
+   --  The type to be used in the comparison.
    function Get_Comparison_Type
      (Self : Godot.VisualShaderNodeCompare.VisualShaderNodeCompare)
      return Godot.VisualShaderNodeCompare.ComparisonType;
 
+   --  A comparison function.
    procedure Set_Function
      (Self : Godot.VisualShaderNodeCompare.VisualShaderNodeCompare;
       Func : Godot.VisualShaderNodeCompare.Function_Kind);
 
+   --  A comparison function.
    function Get_Function
      (Self : Godot.VisualShaderNodeCompare.VisualShaderNodeCompare)
      return Godot.VisualShaderNodeCompare.Function_Kind;
 
+   --  Extra condition which is applied if type is set to CTYPE_VECTOR_3D.
    procedure Set_Condition
      (Self            : Godot.VisualShaderNodeCompare.VisualShaderNodeCompare;
       Condition_Value : Godot.VisualShaderNodeCompare.Condition);
 
+   --  Extra condition which is applied if type is set to CTYPE_VECTOR_3D.
    function Get_Condition
      (Self : Godot.VisualShaderNodeCompare.VisualShaderNodeCompare) return Godot.VisualShaderNodeCompare.Condition;
 
@@ -99,16 +130,26 @@ package Godot.VisualShaderNodeCompare is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

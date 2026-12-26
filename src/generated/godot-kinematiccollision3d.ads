@@ -11,56 +11,83 @@ with Interfaces;
 
 package Godot.KinematicCollision3D is
 
+   --  Holds collision data from the movement of a PhysicsBody3D.
+   --
+   --  Holds collision data from the movement of a PhysicsBody3D, usually from PhysicsBody3D.Move_And_Collide.
+   --  When a PhysicsBody3D is moved, it stops if it detects a collision with another body. If a collision is
+   --  detected, a KinematicCollision3D object is returned.
+   --  The collision data includes the colliding object, the remaining motion, and the collision position. This
+   --  data can be used to determine a custom response to the collision.
    type KinematicCollision3D is new Godot.RefCounted.RefCounted with null record;
 
    --  A new KinematicCollision3D, like KinematicCollision3D.new () in GDScript.
    function Create return KinematicCollision3D'Class;
 
+   --  Returns the moving object's travel before collision.
    function Get_Travel (Self : Godot.KinematicCollision3D.KinematicCollision3D) return Godot.Vector3;
 
+   --  Returns the moving object's remaining movement vector.
    function Get_Remainder (Self : Godot.KinematicCollision3D.KinematicCollision3D) return Godot.Vector3;
 
+   --  Returns the colliding body's length of overlap along the collision normal.
    function Get_Depth (Self : Godot.KinematicCollision3D.KinematicCollision3D) return Float;
 
+   --  Returns the number of detected collisions.
    function Get_Collision_Count (Self : Godot.KinematicCollision3D.KinematicCollision3D) return Integer;
 
+   --  Returns the point of collision in global coordinates given a collision index (the deepest collision by
+   --  default).
    function Get_Position
      (Self            : Godot.KinematicCollision3D.KinematicCollision3D;
       Collision_Index : Integer := 0) return Godot.Vector3;
 
+   --  Returns the colliding body's shape's normal at the point of collision given a collision index (the deepest
+   --  collision by default).
    function Get_Normal
      (Self            : Godot.KinematicCollision3D.KinematicCollision3D;
       Collision_Index : Integer := 0) return Godot.Vector3;
 
+   --  Returns the collision angle according to Up_Direction, which is Vector3.UP by default. This value is
+   --  always positive.
    function Get_Angle
      (Self            : Godot.KinematicCollision3D.KinematicCollision3D;
       Collision_Index : Integer := 0;
       Up_Direction    : Godot.Vector3 := Godot.Vector3'(0.0, 1.0, 0.0)) return Float;
 
+   --  Returns the moving object's colliding shape given a collision index (the deepest collision by default).
    function Get_Local_Shape
      (Self            : Godot.KinematicCollision3D.KinematicCollision3D;
       Collision_Index : Integer := 0) return Godot.Object.Object'Class;
 
+   --  Returns the colliding body's attached Object given a collision index (the deepest collision by default).
    function Get_Collider
      (Self            : Godot.KinematicCollision3D.KinematicCollision3D;
       Collision_Index : Integer := 0) return Godot.Object.Object'Class;
 
+   --  Returns the unique instance ID of the colliding body's attached Object given a collision index (the
+   --  deepest collision by default). See Object.Get_Instance_Id.
    function Get_Collider_Id
      (Self            : Godot.KinematicCollision3D.KinematicCollision3D;
       Collision_Index : Integer := 0) return Interfaces.Unsigned_64;
 
+   --  Returns the colliding body's RID used by the PhysicsServer3D given a collision index (the deepest
+   --  collision by default).
    function Get_Collider_Rid
      (Self            : Godot.KinematicCollision3D.KinematicCollision3D;
       Collision_Index : Integer := 0) return Godot.RID;
 
+   --  Returns the colliding body's shape given a collision index (the deepest collision by default).
    function Get_Collider_Shape
      (Self            : Godot.KinematicCollision3D.KinematicCollision3D;
       Collision_Index : Integer := 0) return Godot.Object.Object'Class;
 
+   --  Returns the colliding body's shape index given a collision index (the deepest collision by default). See
+   --  CollisionObject3D.
    function Get_Collider_Shape_Index
      (Self            : Godot.KinematicCollision3D.KinematicCollision3D;
       Collision_Index : Integer := 0) return Integer;
 
+   --  Returns the colliding body's velocity given a collision index (the deepest collision by default).
    function Get_Collider_Velocity
      (Self            : Godot.KinematicCollision3D.KinematicCollision3D;
       Collision_Index : Integer := 0) return Godot.Vector3;

@@ -14,103 +14,142 @@ limited with Godot.Texture2D;
 
 package Godot.MeshLibrary is
 
+   --  Library of meshes.
+   --
+   --  A library of meshes. Contains a list of Mesh resources, each with a name and ID. Each item can also
+   --  include collision and navigation shapes. This resource is used in GridMap.
    type MeshLibrary is new Godot.Resource.Resource with null record;
 
    --  A new MeshLibrary, like MeshLibrary.new () in GDScript.
    function Create return MeshLibrary'Class;
 
+   --  Creates a new item in the library with the given ID.
+   --  You can get an unused ID from Get_Last_Unused_Item_Id.
    procedure Create_Item (Self : Godot.MeshLibrary.MeshLibrary; Id : Integer);
 
+   --  Sets the item's name.
+   --  This name is shown in the editor. It can also be used to look up the item later using Find_Item_By_Name.
    procedure Set_Item_Name
      (Self : Godot.MeshLibrary.MeshLibrary;
       Id   : Integer;
       Name : Godot.GString);
 
+   --  Sets the Category for a specific item Id for organization in the GridMap editor. A category can include /
+   --  as a delimiter to create subcategories.
    procedure Set_Item_Category
      (Self     : Godot.MeshLibrary.MeshLibrary;
       Id       : Integer;
       Category : Godot.StringName);
 
+   --  Sets the item's mesh.
    procedure Set_Item_Mesh
      (Self       : Godot.MeshLibrary.MeshLibrary;
       Id         : Integer;
       Mesh_Value : Godot.Mesh.Mesh'Class);
 
+   --  Sets the transform to apply to the item's mesh.
    procedure Set_Item_Mesh_Transform
      (Self           : Godot.MeshLibrary.MeshLibrary;
       Id             : Integer;
       Mesh_Transform : Godot.Transform3D);
 
+   --  Sets the item's shadow casting mode to Shadow_Casting_Setting.
    procedure Set_Item_Mesh_Cast_Shadow
      (Self                   : Godot.MeshLibrary.MeshLibrary;
       Id                     : Integer;
       Shadow_Casting_Setting : Godot.RenderingServer.ShadowCastingSetting);
 
+   --  Sets the item's navigation mesh.
    procedure Set_Item_Navigation_Mesh
      (Self            : Godot.MeshLibrary.MeshLibrary;
       Id              : Integer;
       Navigation_Mesh : Godot.NavigationMesh.NavigationMesh'Class);
 
+   --  Sets the transform to apply to the item's navigation mesh.
    procedure Set_Item_Navigation_Mesh_Transform
      (Self            : Godot.MeshLibrary.MeshLibrary;
       Id              : Integer;
       Navigation_Mesh : Godot.Transform3D);
 
+   --  Sets the item's navigation layers bitmask.
    procedure Set_Item_Navigation_Layers
      (Self              : Godot.MeshLibrary.MeshLibrary;
       Id                : Integer;
       Navigation_Layers : Interfaces.Unsigned_32);
 
+   --  Sets an item's collision shapes.
+   --  The array should consist of Shape3D objects, each followed by a Transform3D that will be applied to it.
+   --  For shapes that should not have a transform, use Transform3D.IDENTITY.
    procedure Set_Item_Shapes
      (Self   : Godot.MeshLibrary.MeshLibrary;
       Id     : Integer;
       Shapes : Godot.GArray);
 
+   --  Sets a texture to use as the item's preview icon in the editor.
    procedure Set_Item_Preview
      (Self    : Godot.MeshLibrary.MeshLibrary;
       Id      : Integer;
       Texture : Godot.Texture2D.Texture2D'Class);
 
+   --  Returns the item's name.
    function Get_Item_Name (Self : Godot.MeshLibrary.MeshLibrary; Id : Integer) return Godot.GString;
 
+   --  Returns the category for a specific item Id. See also Set_Item_Category.
    function Get_Item_Category (Self : Godot.MeshLibrary.MeshLibrary; Id : Integer) return Godot.StringName;
 
+   --  Returns the item's mesh.
    function Get_Item_Mesh (Self : Godot.MeshLibrary.MeshLibrary; Id : Integer) return Godot.Mesh.Mesh'Class;
 
+   --  Returns the transform applied to the item's mesh.
    function Get_Item_Mesh_Transform (Self : Godot.MeshLibrary.MeshLibrary; Id : Integer) return Godot.Transform3D;
 
+   --  Returns the item's shadow casting mode.
    function Get_Item_Mesh_Cast_Shadow
      (Self : Godot.MeshLibrary.MeshLibrary;
       Id   : Integer) return Godot.RenderingServer.ShadowCastingSetting;
 
+   --  Returns the item's navigation mesh.
    function Get_Item_Navigation_Mesh
      (Self : Godot.MeshLibrary.MeshLibrary;
       Id   : Integer) return Godot.NavigationMesh.NavigationMesh'Class;
 
+   --  Returns the transform applied to the item's navigation mesh.
    function Get_Item_Navigation_Mesh_Transform
      (Self : Godot.MeshLibrary.MeshLibrary;
       Id   : Integer) return Godot.Transform3D;
 
+   --  Returns the item's navigation layers bitmask.
    function Get_Item_Navigation_Layers
      (Self : Godot.MeshLibrary.MeshLibrary;
       Id   : Integer) return Interfaces.Unsigned_32;
 
+   --  Returns an item's collision shapes.
+   --  The array consists of each Shape3D followed by its Transform3D.
    function Get_Item_Shapes (Self : Godot.MeshLibrary.MeshLibrary; Id : Integer) return Godot.GArray;
 
+   --  When running in the editor, returns a generated item preview (a 3D rendering in isometric perspective).
+   --  When used in a running project, returns the manually-defined item preview which can be set using
+   --  Set_Item_Preview. Returns an empty Texture2D if no preview was manually set in a running project.
    function Get_Item_Preview
      (Self : Godot.MeshLibrary.MeshLibrary;
       Id   : Integer) return Godot.Texture2D.Texture2D'Class;
 
+   --  Removes the item.
    procedure Remove_Item (Self : Godot.MeshLibrary.MeshLibrary; Id : Integer);
 
+   --  Returns the first item with the given name, or -1 if no item is found.
    function Find_Item_By_Name (Self : Godot.MeshLibrary.MeshLibrary; Name : Godot.GString) return Integer;
 
+   --  Clears the library.
    procedure Clear (Self : Godot.MeshLibrary.MeshLibrary);
 
+   --  Returns the list of item IDs in use.
    function Get_Item_List (Self : Godot.MeshLibrary.MeshLibrary) return Godot.PackedInt32Array;
 
+   --  Returns the number of items present in the library.
    function Get_Item_Count (Self : Godot.MeshLibrary.MeshLibrary) return Integer;
 
+   --  Gets an unused ID for a new item.
    function Get_Last_Unused_Item_Id (Self : Godot.MeshLibrary.MeshLibrary) return Integer;
 
    --  Make Extended, an Ada type derived from MeshLibrary, a new Godot class named Name. Give the procedures
@@ -124,16 +163,26 @@ package Godot.MeshLibrary is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

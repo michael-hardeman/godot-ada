@@ -10,11 +10,34 @@ with Godot.Signals;
 
 package Godot.Expression is
 
+   --  A class that stores an expression you can execute.
+   --
+   --  An expression can be made of any arithmetic operation, built-in math function call, method call of a
+   --  passed instance, or built-in type construction call.
+   --  An example expression text using the built-in math functions could be sqrt(pow(3, 2) + pow(4, 2)).
+   --  In the following example we use a LineEdit node to write our expression and show the result.
+   --
+   --    var expression = Expression.new()
+   --
+   --    func _ready():
+   --        $LineEdit.text_submitted.connect(self._on_text_submitted)
+   --
+   --    func _on_text_submitted(command):
+   --        var error = expression.parse(command)
+   --        if error != OK:
+   --            print(expression.get_error_text())
+   --            return
+   --        var result = expression.execute()
+   --        if not expression.has_execute_failed():
+   --            $LineEdit.text = str(result)
    type Expression is new Godot.RefCounted.RefCounted with null record;
 
    --  A new Expression, like Expression.new () in GDScript.
    function Create return Expression'Class;
 
+   --  Parses the expression and returns an Error code.
+   --  You can optionally specify names of variables that may appear in the expression with Input_Names, so that
+   --  you can bind them when it gets executed.
    function Parse
      (Self             : Godot.Expression.Expression;
       Expression_Value : Godot.GString;
@@ -26,6 +49,10 @@ package Godot.Expression is
       Expression_Value : Godot.GString;
       Input_Names      : Godot.PackedStringArray := Godot.Empty);
 
+   --  Executes the expression that was previously parsed by Parse and returns the result. Before you use the
+   --  returned object, you should check if the method failed by calling Has_Execute_Failed.
+   --  If you defined input variables in Parse, you can specify their values in the inputs array, in the same
+   --  order.
    function Execute
      (Self             : Godot.Expression.Expression;
       Inputs           : Godot.GArray := Godot.Empty;
@@ -40,8 +67,10 @@ package Godot.Expression is
       Show_Error       : Boolean := True;
       Const_Calls_Only : Boolean := False) return Godot.Variant;
 
+   --  Returns true if Execute has failed.
    function Has_Execute_Failed (Self : Godot.Expression.Expression) return Boolean;
 
+   --  Returns the error text if Parse or Execute has failed.
    function Get_Error_Text (Self : Godot.Expression.Expression) return Godot.GString;
 
    --  Make Extended, an Ada type derived from Expression, a new Godot class named Name. Give the procedures that

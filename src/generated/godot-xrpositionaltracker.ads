@@ -10,12 +10,25 @@ limited with Godot.XRPose;
 
 package Godot.XRPositionalTracker is
 
+   --  A tracked object.
+   --
+   --  An instance of this object represents a device that is tracked, such as a controller or anchor point. HMDs
+   --  aren't represented here as they are handled internally.
+   --  As controllers are turned on and the XRInterface detects them, instances of this object are automatically
+   --  added to this list of active tracking objects accessible through the XRServer.
+   --  The XRNode3D and XRAnchor3D both consume objects of this type and should be used in your project. The
+   --  positional trackers are just under-the-hood objects that make this all work. These are mostly exposed so
+   --  that GDExtension-based interfaces can interact with them.
    type XRPositionalTracker is new Godot.XRTracker.XRTracker with null record;
 
    type TrackerHand is
+      --  The hand this tracker is held in is unknown or not applicable.
      (TRACKER_HAND_UNKNOWN,
+      --  This tracker is the left hand controller.
       TRACKER_HAND_LEFT,
+      --  This tracker is the right hand controller.
       TRACKER_HAND_RIGHT,
+      --  Represents the size of the TrackerHand enum.
       TRACKER_HAND_MAX);
    for TrackerHand use
      (TRACKER_HAND_UNKNOWN => 0,
@@ -27,25 +40,37 @@ package Godot.XRPositionalTracker is
    --  A new XRPositionalTracker, like XRPositionalTracker.new () in GDScript.
    function Create return XRPositionalTracker'Class;
 
+   --  The profile associated with this tracker, interface dependent but will indicate the type of controller
+   --  being tracked.
    function Get_Tracker_Profile (Self : Godot.XRPositionalTracker.XRPositionalTracker) return Godot.GString;
 
+   --  The profile associated with this tracker, interface dependent but will indicate the type of controller
+   --  being tracked.
    procedure Set_Tracker_Profile (Self : Godot.XRPositionalTracker.XRPositionalTracker; Profile : Godot.GString);
 
+   --  Defines which hand this tracker relates to.
    function Get_Tracker_Hand
      (Self : Godot.XRPositionalTracker.XRPositionalTracker) return Godot.XRPositionalTracker.TrackerHand;
 
+   --  Defines which hand this tracker relates to.
    procedure Set_Tracker_Hand
      (Self : Godot.XRPositionalTracker.XRPositionalTracker;
       Hand : Godot.XRPositionalTracker.TrackerHand);
 
+   --  Returns true if the tracker is available and is currently tracking the bound Name pose.
    function Has_Pose (Self : Godot.XRPositionalTracker.XRPositionalTracker; Name : Godot.StringName) return Boolean;
 
+   --  Returns the current XRPose state object for the bound Name pose.
    function Get_Pose
      (Self : Godot.XRPositionalTracker.XRPositionalTracker;
       Name : Godot.StringName) return Godot.XRPose.XRPose'Class;
 
+   --  Marks this pose as invalid, we don't clear the last reported state but it allows users to decide if
+   --  trackers need to be hidden if we lose tracking or just remain at their last known position.
    procedure Invalidate_Pose (Self : Godot.XRPositionalTracker.XRPositionalTracker; Name : Godot.StringName);
 
+   --  Sets the transform, linear velocity, angular velocity and tracking confidence for the given pose. This
+   --  method is called by an XRInterface implementation and should not be used directly.
    procedure Set_Pose
      (Self                : Godot.XRPositionalTracker.XRPositionalTracker;
       Name                : Godot.StringName;
@@ -54,10 +79,14 @@ package Godot.XRPositionalTracker is
       Angular_Velocity    : Godot.Vector3;
       Tracking_Confidence : Godot.XRPose.TrackingConfidence);
 
+   --  Returns an input for this tracker. It can return a boolean, float or Vector2 value depending on whether
+   --  the input is a button, trigger or thumbstick/thumbpad.
    function Get_Input
      (Self : Godot.XRPositionalTracker.XRPositionalTracker;
       Name : Godot.StringName) return Godot.Variant;
 
+   --  Changes the value for the given input. This method is called by an XRInterface implementation and should
+   --  not be used directly.
    procedure Set_Input
      (Self  : Godot.XRPositionalTracker.XRPositionalTracker;
       Name  : Godot.StringName;

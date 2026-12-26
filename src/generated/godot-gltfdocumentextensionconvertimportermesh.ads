@@ -36,16 +36,23 @@ package Godot.GLTFDocumentExtensionConvertImporterMesh is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Part of the import process. This method is run first, before all other parts of the import process.
+      --  (Godot's _import_preflight; in full: Godot.GLTFDocumentExtension.Extension)
       Import_Preflight :
         access function
           (Self       : in out Extended;
            State      : Godot.GLTFState.GLTFState'Class;
            Extensions : Godot.PackedStringArray)
           return Godot.Global_Scope.Error := null;
+      --  Part of the import process. This method is run after Import_Preflight and before
+      --  Parse_Node_Extensions. (Godot's _get_supported_extensions; in full:
+      --  Godot.GLTFDocumentExtension.Extension)
       Get_Supported_Extensions :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Part of the import process. This method is run after Get_Supported_Extensions and before
+      --  Import_Post_Parse. (Godot's _parse_node_extensions; in full: Godot.GLTFDocumentExtension.Extension)
       Parse_Node_Extensions :
         access function
           (Self       : in out Extended;
@@ -53,6 +60,8 @@ package Godot.GLTFDocumentExtensionConvertImporterMesh is
            Gltf_Node  : Godot.GLTFNode.GLTFNode'Class;
            Extensions : Godot.Dictionary)
           return Godot.Global_Scope.Error := null;
+      --  Part of the import process. This method is run after Parse_Node_Extensions and before
+      --  Parse_Texture_Json. (Godot's _parse_image_data; in full: Godot.GLTFDocumentExtension.Extension)
       Parse_Image_Data :
         access function
           (Self       : in out Extended;
@@ -61,10 +70,17 @@ package Godot.GLTFDocumentExtensionConvertImporterMesh is
            Mime_Type  : Godot.GString;
            Ret_Image  : Godot.Image.Image'Class)
           return Godot.Global_Scope.Error := null;
+      --  Returns the file extension to use for saving image data into, for example, ".png". If defined, when
+      --  this extension is used to handle images, and the images are saved to a separate file, the image
+      --  bytes will be copied to a file with this extension. If this is set, there should be a
+      --  ResourceImporter class able to import the file. If not defined or empty, Godot will save the image
+      --  into a PNG file. (Godot's _get_image_file_extension; in full: Godot.GLTFDocumentExtension.Extension)
       Get_Image_File_Extension :
         access function
           (Self : in out Extended)
           return Godot.GString := null;
+      --  Part of the import process. This method is run after Parse_Image_Data and before
+      --  Generate_Scene_Node. (Godot's _parse_texture_json; in full: Godot.GLTFDocumentExtension.Extension)
       Parse_Texture_Json :
         access function
           (Self             : in out Extended;
@@ -72,6 +88,10 @@ package Godot.GLTFDocumentExtensionConvertImporterMesh is
            Texture_Json     : Godot.Dictionary;
            Ret_Gltf_Texture : Godot.GLTFTexture.GLTFTexture'Class)
           return Godot.Global_Scope.Error := null;
+      --  Part of the import process. Allows GLTFDocumentExtension classes to provide mappings for JSON
+      --  pointers to glTF properties, as defined by the glTF object model, to properties of nodes in the
+      --  Godot scene tree. (Godot's _import_object_model_property; in full:
+      --  Godot.GLTFDocumentExtension.Extension)
       Import_Object_Model_Property :
         access function
           (Self               : in out Extended;
@@ -79,16 +99,22 @@ package Godot.GLTFDocumentExtensionConvertImporterMesh is
            Split_Json_Pointer : Godot.PackedStringArray;
            Partial_Paths      : Godot.GArray)
           return Godot.GLTFObjectModelProperty.GLTFObjectModelProperty'Class := null;
+      --  Part of the import process. This method is run after Parse_Node_Extensions and before
+      --  Import_Pre_Generate. (Godot's _import_post_parse; in full: Godot.GLTFDocumentExtension.Extension)
       Import_Post_Parse :
         access function
           (Self  : in out Extended;
            State : Godot.GLTFState.GLTFState'Class)
           return Godot.Global_Scope.Error := null;
+      --  Part of the import process. This method is run after Import_Post_Parse and before
+      --  Generate_Scene_Node. (Godot's _import_pre_generate; in full: Godot.GLTFDocumentExtension.Extension)
       Import_Pre_Generate :
         access function
           (Self  : in out Extended;
            State : Godot.GLTFState.GLTFState'Class)
           return Godot.Global_Scope.Error := null;
+      --  Part of the import process. This method is run after Import_Pre_Generate and before Import_Node.
+      --  (Godot's _generate_scene_node; in full: Godot.GLTFDocumentExtension.Extension)
       Generate_Scene_Node :
         access function
           (Self         : in out Extended;
@@ -96,6 +122,8 @@ package Godot.GLTFDocumentExtensionConvertImporterMesh is
            Gltf_Node    : Godot.GLTFNode.GLTFNode'Class;
            Scene_Parent : Godot.Node.Node'Class)
           return Godot.Node3D.Node3D'Class := null;
+      --  Part of the import process. This method is run after Generate_Scene_Node and before Import_Post.
+      --  (Godot's _import_node; in full: Godot.GLTFDocumentExtension.Extension)
       Import_Node :
         access function
           (Self       : in out Extended;
@@ -104,40 +132,57 @@ package Godot.GLTFDocumentExtensionConvertImporterMesh is
            Json       : Godot.Dictionary;
            Node_Value : Godot.Node.Node'Class)
           return Godot.Global_Scope.Error := null;
+      --  Part of the import process. This method is run last, after all other parts of the import process.
+      --  (Godot's _import_post; in full: Godot.GLTFDocumentExtension.Extension)
       Import_Post :
         access function
           (Self  : in out Extended;
            State : Godot.GLTFState.GLTFState'Class;
            Root  : Godot.Node.Node'Class)
           return Godot.Global_Scope.Error := null;
+      --  Runs prior to the export process. This method is run before Export_Preflight when exporting a scene
+      --  from the editor, or it may not be run at all in other situations. (Godot's
+      --  _export_get_property_list; in full: Godot.GLTFDocumentExtension.Extension)
       Export_Get_Property_List :
         access function
           (Self      : in out Extended;
            Root_Node : Godot.Node.Node'Class)
           return Godot.GArray := null;
+      --  Part of the export process. This method is run first, before all other parts of the export process.
+      --  (Godot's _export_preflight; in full: Godot.GLTFDocumentExtension.Extension)
       Export_Preflight :
         access function
           (Self  : in out Extended;
            State : Godot.GLTFState.GLTFState'Class;
            Root  : Godot.Node.Node'Class)
           return Godot.Global_Scope.Error := null;
+      --  Part of the export process. This method is run after Export_Preflight and before
+      --  Export_Post_Convert. (Godot's _convert_scene_node; in full: Godot.GLTFDocumentExtension.Extension)
       Convert_Scene_Node :
         access procedure
           (Self       : in out Extended;
            State      : Godot.GLTFState.GLTFState'Class;
            Gltf_Node  : Godot.GLTFNode.GLTFNode'Class;
            Scene_Node : Godot.Node.Node'Class) := null;
+      --  Part of the export process. This method is run after Convert_Scene_Node and before
+      --  Export_Preserialize. (Godot's _export_post_convert; in full: Godot.GLTFDocumentExtension.Extension)
       Export_Post_Convert :
         access function
           (Self  : in out Extended;
            State : Godot.GLTFState.GLTFState'Class;
            Root  : Godot.Node.Node'Class)
           return Godot.Global_Scope.Error := null;
+      --  Part of the export process. This method is run after Export_Post_Convert and before
+      --  Get_Saveable_Image_Formats. (Godot's _export_preserialize; in full:
+      --  Godot.GLTFDocumentExtension.Extension)
       Export_Preserialize :
         access function
           (Self  : in out Extended;
            State : Godot.GLTFState.GLTFState'Class)
           return Godot.Global_Scope.Error := null;
+      --  Part of the export process. Allows GLTFDocumentExtension classes to provide mappings for properties
+      --  of nodes in the Godot scene tree, to JSON pointers to glTF properties, as defined by the glTF object
+      --  model. (Godot's _export_object_model_property; in full: Godot.GLTFDocumentExtension.Extension)
       Export_Object_Model_Property :
         access function
           (Self            : in out Extended;
@@ -148,10 +193,15 @@ package Godot.GLTFDocumentExtensionConvertImporterMesh is
            Target_Object   : Godot.Object.Object'Class;
            Target_Depth    : Integer)
           return Godot.GLTFObjectModelProperty.GLTFObjectModelProperty'Class := null;
+      --  Part of the export process. This method is run after Convert_Scene_Node and before Export_Node.
+      --  (Godot's _get_saveable_image_formats; in full: Godot.GLTFDocumentExtension.Extension)
       Get_Saveable_Image_Formats :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Part of the export process. This method is run after Get_Saveable_Image_Formats and before
+      --  Serialize_Texture_Json. (Godot's _serialize_image_to_bytes; in full:
+      --  Godot.GLTFDocumentExtension.Extension)
       Serialize_Image_To_Bytes :
         access function
           (Self          : in out Extended;
@@ -161,6 +211,9 @@ package Godot.GLTFDocumentExtensionConvertImporterMesh is
            Image_Format  : Godot.GString;
            Lossy_Quality : Float)
           return Godot.PackedByteArray := null;
+      --  Part of the export process. This method is run after Get_Saveable_Image_Formats and before
+      --  Serialize_Texture_Json. (Godot's _save_image_at_path; in full:
+      --  Godot.GLTFDocumentExtension.Extension)
       Save_Image_At_Path :
         access function
           (Self          : in out Extended;
@@ -170,6 +223,10 @@ package Godot.GLTFDocumentExtensionConvertImporterMesh is
            Image_Format  : Godot.GString;
            Lossy_Quality : Float)
           return Godot.Global_Scope.Error := null;
+      --  Part of the export process. This method is run after Save_Image_At_Path or Serialize_Image_To_Bytes,
+      --  and before Export_Node. Note that this method only runs when this GLTFDocumentExtension is selected
+      --  as the image exporter. (Godot's _serialize_texture_json; in full:
+      --  Godot.GLTFDocumentExtension.Extension)
       Serialize_Texture_Json :
         access function
           (Self         : in out Extended;
@@ -178,6 +235,9 @@ package Godot.GLTFDocumentExtensionConvertImporterMesh is
            Gltf_Texture : Godot.GLTFTexture.GLTFTexture'Class;
            Image_Format : Godot.GString)
           return Godot.Global_Scope.Error := null;
+      --  Part of the export process. This method is run after Get_Saveable_Image_Formats and before
+      --  Export_Post. If this GLTFDocumentExtension is used for exporting images, this runs after
+      --  Serialize_Texture_Json. (Godot's _export_node; in full: Godot.GLTFDocumentExtension.Extension)
       Export_Node :
         access function
           (Self       : in out Extended;
@@ -186,21 +246,33 @@ package Godot.GLTFDocumentExtensionConvertImporterMesh is
            Json       : Godot.Dictionary;
            Node_Value : Godot.Node.Node'Class)
           return Godot.Global_Scope.Error := null;
+      --  Part of the export process. This method is run last, after all other parts of the export process.
+      --  (Godot's _export_post; in full: Godot.GLTFDocumentExtension.Extension)
       Export_Post :
         access function
           (Self  : in out Extended;
            State : Godot.GLTFState.GLTFState'Class)
           return Godot.Global_Scope.Error := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

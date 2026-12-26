@@ -11,14 +11,26 @@ limited with Godot.Skeleton3D;
 
 package Godot.SkeletonModifier3D is
 
+   --  A node that may modify a Skeleton3D's bones.
+   --
+   --  SkeletonModifier3D retrieves a target Skeleton3D by having a Skeleton3D parent.
+   --  If there is an AnimationMixer, a modification always performs after playback process of the
+   --  AnimationMixer.
+   --  This node should be used to implement custom IK solvers, constraints, or skeleton physics.
    type SkeletonModifier3D is new Godot.Node3D.Node3D with null record;
 
    type BoneAxis is
+      --  Enumerated value for the +X axis.
      (BONE_AXIS_PLUS_X,
+      --  Enumerated value for the -X axis.
       BONE_AXIS_MINUS_X,
+      --  Enumerated value for the +Y axis.
       BONE_AXIS_PLUS_Y,
+      --  Enumerated value for the -Y axis.
       BONE_AXIS_MINUS_Y,
+      --  Enumerated value for the +Z axis.
       BONE_AXIS_PLUS_Z,
+      --  Enumerated value for the -Z axis.
       BONE_AXIS_MINUS_Z);
    for BoneAxis use
      (BONE_AXIS_PLUS_X => 0,
@@ -30,12 +42,19 @@ package Godot.SkeletonModifier3D is
    for BoneAxis'Size use 64;
 
    type BoneDirection is
+      --  Enumerated value for the +X axis.
      (BONE_DIRECTION_PLUS_X,
+      --  Enumerated value for the -X axis.
       BONE_DIRECTION_MINUS_X,
+      --  Enumerated value for the +Y axis.
       BONE_DIRECTION_PLUS_Y,
+      --  Enumerated value for the -Y axis.
       BONE_DIRECTION_MINUS_Y,
+      --  Enumerated value for the +Z axis.
       BONE_DIRECTION_PLUS_Z,
+      --  Enumerated value for the -Z axis.
       BONE_DIRECTION_MINUS_Z,
+      --  Enumerated value for the axis from a parent bone to the child bone.
       BONE_DIRECTION_FROM_PARENT);
    for BoneDirection use
      (BONE_DIRECTION_PLUS_X => 0,
@@ -48,13 +67,21 @@ package Godot.SkeletonModifier3D is
    for BoneDirection'Size use 64;
 
    type SecondaryDirection is
+      --  Enumerated value for the case when the axis is undefined.
      (SECONDARY_DIRECTION_NONE,
+      --  Enumerated value for the +X axis.
       SECONDARY_DIRECTION_PLUS_X,
+      --  Enumerated value for the -X axis.
       SECONDARY_DIRECTION_MINUS_X,
+      --  Enumerated value for the +Y axis.
       SECONDARY_DIRECTION_PLUS_Y,
+      --  Enumerated value for the -Y axis.
       SECONDARY_DIRECTION_MINUS_Y,
+      --  Enumerated value for the +Z axis.
       SECONDARY_DIRECTION_PLUS_Z,
+      --  Enumerated value for the -Z axis.
       SECONDARY_DIRECTION_MINUS_Z,
+      --  Enumerated value for an optional axis.
       SECONDARY_DIRECTION_CUSTOM);
    for SecondaryDirection use
      (SECONDARY_DIRECTION_NONE => 0,
@@ -68,10 +95,15 @@ package Godot.SkeletonModifier3D is
    for SecondaryDirection'Size use 64;
 
    type RotationAxis is
+      --  Enumerated value for the rotation of the X axis.
      (ROTATION_AXIS_X,
+      --  Enumerated value for the rotation of the Y axis.
       ROTATION_AXIS_Y,
+      --  Enumerated value for the rotation of the Z axis.
       ROTATION_AXIS_Z,
+      --  Enumerated value for the unconstrained rotation.
       ROTATION_AXIS_ALL,
+      --  Enumerated value for an optional rotation axis.
       ROTATION_AXIS_CUSTOM);
    for RotationAxis use
      (ROTATION_AXIS_X => 0,
@@ -84,15 +116,24 @@ package Godot.SkeletonModifier3D is
    --  A new SkeletonModifier3D, like SkeletonModifier3D.new () in GDScript.
    function Create return SkeletonModifier3D'Class;
 
+   --  Returns the parent Skeleton3D node if it exists. Otherwise, returns null.
    function Get_Skeleton
      (Self : Godot.SkeletonModifier3D.SkeletonModifier3D) return Godot.Skeleton3D.Skeleton3D'Class;
 
+   --  If true, the SkeletonModifier3D will be processing.
    procedure Set_Active (Self : Godot.SkeletonModifier3D.SkeletonModifier3D; Active : Boolean);
 
+   --  If true, the SkeletonModifier3D will be processing.
    function Is_Active (Self : Godot.SkeletonModifier3D.SkeletonModifier3D) return Boolean;
 
+   --  Sets the influence of the modification.
+   --  Note: This value is used by Skeleton3D to blend, so the SkeletonModifier3D should always apply only 100%
+   --  of the result without interpolation.
    procedure Set_Influence (Self : Godot.SkeletonModifier3D.SkeletonModifier3D; Influence : Float);
 
+   --  Sets the influence of the modification.
+   --  Note: This value is used by Skeleton3D to blend, so the SkeletonModifier3D should always apply only 100%
+   --  of the result without interpolation.
    function Get_Influence (Self : Godot.SkeletonModifier3D.SkeletonModifier3D) return Float;
 
    --  Make Extended, an Ada type derived from SkeletonModifier3D, a new Godot class named Name. Give the
@@ -107,62 +148,111 @@ package Godot.SkeletonModifier3D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this virtual method to implement a custom skeleton modifier. You should do things like get
+      --  the Skeleton3D's current pose and apply the pose here.
+      --  Process_Modification_With_Delta must not apply influence to bone poses because the Skeleton3D
+      --  automatically applies influence to all bone poses set by the modifier.
+      --  Delta_Value is passed from parent Skeleton3D. See also Skeleton3D.Advance.
+      --  Note: This method may be called outside Node.Process and Node.Physics_Process with Delta_Value is
+      --  0.0, since the modification should be processed immediately after initialization of the Skeleton3D.
       Process_Modification_With_Delta :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Override this virtual method to implement a custom skeleton modifier. You should do things like get
+      --  the Skeleton3D's current pose and apply the pose here.
+      --  Process_Modification must not apply influence to bone poses because the Skeleton3D automatically
+      --  applies influence to all bone poses set by the modifier.
       Process_Modification :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the skeleton is changed.
       Skeleton_Changed :
         access procedure
           (Self         : in out Extended;
            Old_Skeleton : Godot.Skeleton3D.Skeleton3D'Class;
            New_Skeleton : Godot.Skeleton3D.Skeleton3D'Class) := null;
+      --  Called when bone names and indices need to be validated, such as when entering the scene tree or
+      --  changing skeleton.
       Validate_Bone_Names :
         access procedure
           (Self : in out Extended) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

@@ -9,13 +9,52 @@ with Godot.Signals;
 
 package Godot.AESContext is
 
+   --  Provides access to AES encryption/decryption of raw data.
+   --
+   --  This class holds the context information required for encryption and decryption operations with AES
+   --  (Advanced Encryption Standard). Both AES-ECB and AES-CBC modes are supported.
+   --
+   --    extends Node
+   --
+   --    var aes = AESContext.new()
+   --
+   --    func _ready():
+   --        var key = "My secret key!!!" # Key must be either 16 or 32 bytes.
+   --        var data = "My secret text!!" # Data size must be multiple of 16 bytes, apply padding if needed.
+   --        # Encrypt ECB
+   --        aes.start(AESContext.MODE_ECB_ENCRYPT, key.to_utf8_buffer())
+   --        var encrypted = aes.update(data.to_utf8_buffer())
+   --        aes.finish()
+   --        # Decrypt ECB
+   --        aes.start(AESContext.MODE_ECB_DECRYPT, key.to_utf8_buffer())
+   --        var decrypted = aes.update(encrypted)
+   --        aes.finish()
+   --        # Check ECB
+   --        assert(decrypted == data.to_utf8_buffer())
+   --
+   --        var iv = "My secret iv!!!!" # IV must be of exactly 16 bytes.
+   --        # Encrypt CBC
+   --        aes.start(AESContext.MODE_CBC_ENCRYPT, key.to_utf8_buffer(), iv.to_utf8_buffer())
+   --        encrypted = aes.update(data.to_utf8_buffer())
+   --        aes.finish()
+   --        # Decrypt CBC
+   --        aes.start(AESContext.MODE_CBC_DECRYPT, key.to_utf8_buffer(), iv.to_utf8_buffer())
+   --        decrypted = aes.update(encrypted)
+   --        aes.finish()
+   --        # Check CBC
+   --        assert(decrypted == data.to_utf8_buffer())
    type AESContext is new Godot.RefCounted.RefCounted with null record;
 
    type Mode is
+      --  AES electronic codebook encryption mode.
      (MODE_ECB_ENCRYPT,
+      --  AES electronic codebook decryption mode.
       MODE_ECB_DECRYPT,
+      --  AES cipher block chaining encryption mode.
       MODE_CBC_ENCRYPT,
+      --  AES cipher block chaining decryption mode.
       MODE_CBC_DECRYPT,
+      --  Maximum value for the mode enum.
       MODE_MAX);
    for Mode use
      (MODE_ECB_ENCRYPT => 0,
@@ -28,6 +67,9 @@ package Godot.AESContext is
    --  A new AESContext, like AESContext.new () in GDScript.
    function Create return AESContext'Class;
 
+   --  Start the AES context in the given Mode. A Key of either 16 or 32 bytes must always be provided, while an
+   --  Iv (initialization vector) of exactly 16 bytes, is only needed when Mode is either MODE_CBC_ENCRYPT or
+   --  MODE_CBC_DECRYPT.
    function Start
      (Self       : Godot.AESContext.AESContext;
       Mode_Value : Godot.AESContext.Mode;
@@ -41,10 +83,17 @@ package Godot.AESContext is
       Key        : Godot.PackedByteArray;
       Iv         : Godot.PackedByteArray := Godot.Empty);
 
+   --  Run the desired operation for this AES context. Will return a PackedByteArray containing the result of
+   --  encrypting (or decrypting) the given Src. See Start for mode of operation.
+   --  Note: The size of Src must be a multiple of 16. Apply some padding if needed.
    function Update (Self : Godot.AESContext.AESContext; Src : Godot.PackedByteArray) return Godot.PackedByteArray;
 
+   --  Returns an empty PackedByteArray.
+   --  Note: This method used to return the active IV state as modified by one or more Update calls. This is no
+   --  longer supported.
    function Get_Iv_State (Self : Godot.AESContext.AESContext) return Godot.PackedByteArray;
 
+   --  Close this AES context so it can be started again. See Start.
    procedure Finish (Self : Godot.AESContext.AESContext);
 
    --  Make Extended, an Ada type derived from AESContext, a new Godot class named Name. Give the procedures that

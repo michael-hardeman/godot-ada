@@ -10,33 +10,65 @@ limited with Godot.InputEvent;
 
 package Godot.Generic6DOFJoint3D is
 
+   --  A physics joint that allows for complex movement and rotation between two 3D physics bodies.
+   --
+   --  The Generic6DOFJoint3D (6 Degrees Of Freedom) joint allows for implementing custom types of joints by
+   --  locking the rotation and translation of certain axes.
+   --  The first 3 DOF represent the linear motion of the physics bodies and the last 3 DOF represent the angular
+   --  motion of the physics bodies. Each axis can be either locked, or limited.
    type Generic6DOFJoint3D is new Godot.Joint3D.Joint3D with null record;
 
    type Param is
+      --  The minimum difference between the pivot points' axes.
      (PARAM_LINEAR_LOWER_LIMIT,
+      --  The maximum difference between the pivot points' axes.
       PARAM_LINEAR_UPPER_LIMIT,
+      --  A factor applied to the movement across the axes. The lower, the slower the movement.
       PARAM_LINEAR_LIMIT_SOFTNESS,
+      --  The amount of restitution on the axes' movement. The lower, the more momentum gets lost.
       PARAM_LINEAR_RESTITUTION,
+      --  The amount of damping that happens at the linear motion across the axes.
       PARAM_LINEAR_DAMPING,
+      --  The velocity the linear motor will try to reach.
       PARAM_LINEAR_MOTOR_TARGET_VELOCITY,
+      --  The maximum force the linear motor will apply while trying to reach the velocity target.
       PARAM_LINEAR_MOTOR_FORCE_LIMIT,
       PARAM_LINEAR_SPRING_STIFFNESS,
       PARAM_LINEAR_SPRING_DAMPING,
       PARAM_LINEAR_SPRING_EQUILIBRIUM_POINT,
+      --  The minimum rotation in negative direction to break loose and rotate around the axes.
       PARAM_ANGULAR_LOWER_LIMIT,
+      --  The minimum rotation in positive direction to break loose and rotate around the axes.
       PARAM_ANGULAR_UPPER_LIMIT,
+      --  The speed of all rotations across the axes.
       PARAM_ANGULAR_LIMIT_SOFTNESS,
+      --  The amount of rotational damping across the axes. The lower, the more damping occurs.
       PARAM_ANGULAR_DAMPING,
+      --  The amount of rotational restitution across the axes. The lower, the more restitution occurs.
       PARAM_ANGULAR_RESTITUTION,
+      --  The maximum amount of force that can occur, when rotating around the axes.
       PARAM_ANGULAR_FORCE_LIMIT,
+      --  When rotating across the axes, this error tolerance factor defines how much the correction gets
+      --  slowed down. The lower, the slower.
       PARAM_ANGULAR_ERP,
+      --  Target speed for the motor at the axes.
       PARAM_ANGULAR_MOTOR_TARGET_VELOCITY,
+      --  Maximum acceleration for the motor at the axes.
       PARAM_ANGULAR_MOTOR_FORCE_LIMIT,
       PARAM_ANGULAR_SPRING_STIFFNESS,
       PARAM_ANGULAR_SPRING_DAMPING,
       PARAM_ANGULAR_SPRING_EQUILIBRIUM_POINT,
+      --  The maximum force the joint can apply along this linear axis.
+      --  Used by both the spring drive and the linear motor; supersedes PARAM_LINEAR_MOTOR_FORCE_LIMIT when
+      --  set.
+      --  Note: Only for Jolt backend. Other 3D physics backends may ignore this value.
       PARAM_LINEAR_DRIVE_FORCE_LIMIT,
+      --  The maximum torque the joint can apply around this angular axis.
+      --  Used by both the spring drive and the angular motor; supersedes PARAM_ANGULAR_MOTOR_FORCE_LIMIT when
+      --  set.
+      --  Note: Only for Jolt backend. Other 3D physics backends may ignore this value.
       PARAM_ANGULAR_DRIVE_TORQUE_LIMIT,
+      --  Represents the size of the Param enum.
       PARAM_MAX);
    for Param use
      (PARAM_LINEAR_LOWER_LIMIT => 0,
@@ -67,12 +99,17 @@ package Godot.Generic6DOFJoint3D is
    for Param'Size use 64;
 
    type Flag is
+      --  If enabled, linear motion is possible within the given limits.
      (FLAG_ENABLE_LINEAR_LIMIT,
+      --  If enabled, rotational motion is possible within the given limits.
       FLAG_ENABLE_ANGULAR_LIMIT,
       FLAG_ENABLE_ANGULAR_SPRING,
       FLAG_ENABLE_LINEAR_SPRING,
+      --  If enabled, there is a rotational or angular motor across these axes.
       FLAG_ENABLE_ANGULAR_MOTOR,
+      --  If enabled, there is a linear motor across these axes.
       FLAG_ENABLE_LINEAR_MOTOR,
+      --  Represents the size of the Flag enum.
       FLAG_MAX);
    for Flag use
      (FLAG_ENABLE_LINEAR_LIMIT => 0,
@@ -83,6 +120,7 @@ package Godot.Generic6DOFJoint3D is
       FLAG_ENABLE_LINEAR_MOTOR => 5,
       FLAG_MAX => 6);
    for Flag'Size use 64;
+   --  If enabled, there is a rotational or angular motor across these axes.
    FLAG_ENABLE_MOTOR : constant Flag := FLAG_ENABLE_ANGULAR_MOTOR;
 
    --  A new Generic6DOFJoint3D, like Generic6DOFJoint3D.new () in GDScript.
@@ -142,14 +180,25 @@ package Godot.Generic6DOFJoint3D is
      (Self       : Godot.Generic6DOFJoint3D.Generic6DOFJoint3D;
       Flag_Value : Godot.Generic6DOFJoint3D.Flag) return Boolean;
 
+   --  Sets the target angular orientation as a body-space quaternion describing the desired orientation of body
+   --  B relative to body A. Replaces any previously set target and supersedes
+   --  PARAM_ANGULAR_SPRING_EQUILIBRIUM_POINT until Clear_Angular_Target_Rotation is called.
+   --  Note: Only for Jolt backend. Other 3D physics backends may ignore this value.
    procedure Set_Angular_Target_Rotation
      (Self            : Godot.Generic6DOFJoint3D.Generic6DOFJoint3D;
       Target_Rotation : Godot.Quaternion);
 
+   --  Returns the joint's current angular target as a body-space quaternion. If no explicit target was set via
+   --  Set_Angular_Target_Rotation, the value is derived from PARAM_ANGULAR_SPRING_EQUILIBRIUM_POINT on backends
+   --  that support it; other backends return the identity quaternion.
    function Get_Angular_Target_Rotation (Self : Godot.Generic6DOFJoint3D.Generic6DOFJoint3D) return Godot.Quaternion;
 
+   --  Returns true if a quaternion angular target was explicitly set via Set_Angular_Target_Rotation and has not
+   --  been cleared. Returns false when the joint is driven by PARAM_ANGULAR_SPRING_EQUILIBRIUM_POINT only.
    function Has_Target_Rotation (Self : Godot.Generic6DOFJoint3D.Generic6DOFJoint3D) return Boolean;
 
+   --  Clears the quaternion angular target. After clearing, the joint is driven by
+   --  PARAM_ANGULAR_SPRING_EQUILIBRIUM_POINT on each axis as configured.
    procedure Clear_Angular_Target_Rotation (Self : Godot.Generic6DOFJoint3D.Generic6DOFJoint3D);
 
    --  Make Extended, an Ada type derived from Generic6DOFJoint3D, a new Godot class named Name. Give the
@@ -164,47 +213,82 @@ package Godot.Generic6DOFJoint3D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

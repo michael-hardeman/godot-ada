@@ -10,29 +10,58 @@ limited with Godot.AudioEffectInstance;
 
 package Godot.AudioEffectCapture is
 
+   --  Exposes audio samples from an audio bus in real-time, such that it can be accessed as data.
+   --
+   --  Copies all audio frames, also known as "samples" or "audio samples", from the attached audio bus into its
+   --  internal ring buffer. This effect does not alter the audio. Can be used for storing real-time audio data
+   --  for playback, and for creating real-time audio visualizations, like an oscilloscope.
+   --  Application code should consume these audio frames from this ring buffer using Get_Buffer and process it
+   --  as needed, for example to capture data from an AudioStreamMicrophone, implement application-defined
+   --  effects, or to transmit audio over the network. When capturing audio data from a microphone, the format of
+   --  the samples will be stereo 32-bit floating-point PCM.
+   --  Unlike AudioEffectRecord, this effect only returns the raw audio samples instead of encoding them into an
+   --  AudioStream.
    type AudioEffectCapture is new Godot.AudioEffect.AudioEffect with null record;
 
    --  A new AudioEffectCapture, like AudioEffectCapture.new () in GDScript.
    function Create return AudioEffectCapture'Class;
 
+   --  Returns true if at least Frames samples are available to read in the internal ring buffer.
    function Can_Get_Buffer (Self : Godot.AudioEffectCapture.AudioEffectCapture; Frames : Integer) return Boolean;
 
+   --  Gets the next Frames samples from the internal ring buffer.
+   --  Returns a PackedVector2Array containing exactly Frames samples if available, or an empty
+   --  PackedVector2Array if insufficient data was available.
+   --  The samples are signed floating-point PCM between -1 and 1. You will have to scale them if you want to use
+   --  them as 8 or 16-bit integer samples. (v = 0x7fff * samples[0].x)
    function Get_Buffer
      (Self   : Godot.AudioEffectCapture.AudioEffectCapture;
       Frames : Integer) return Godot.PackedVector2Array;
 
+   --  Clears the internal ring buffer.
+   --  Note: Calling this during a capture can cause the loss of samples which causes popping in the playback.
    procedure Clear_Buffer (Self : Godot.AudioEffectCapture.AudioEffectCapture);
 
+   --  Length of the internal ring buffer, in seconds. Higher values keep data around for longer, but require
+   --  more memory. Value can range from 0.01 to 10.
+   --  Note: Setting the buffer length will have no effect if already initialized.
    procedure Set_Buffer_Length (Self : Godot.AudioEffectCapture.AudioEffectCapture; Buffer_Length_Seconds : Float);
 
+   --  Length of the internal ring buffer, in seconds. Higher values keep data around for longer, but require
+   --  more memory. Value can range from 0.01 to 10.
+   --  Note: Setting the buffer length will have no effect if already initialized.
    function Get_Buffer_Length (Self : Godot.AudioEffectCapture.AudioEffectCapture) return Float;
 
+   --  Returns the number of samples available to read using Get_Buffer.
    function Get_Frames_Available (Self : Godot.AudioEffectCapture.AudioEffectCapture) return Integer;
 
+   --  Returns the number of samples discarded from the audio bus due to full buffer.
    function Get_Discarded_Frames (Self : Godot.AudioEffectCapture.AudioEffectCapture) return Long_Long_Integer;
 
+   --  Returns the total size of the internal ring buffer in number of samples.
    function Get_Buffer_Length_Frames (Self : Godot.AudioEffectCapture.AudioEffectCapture) return Integer;
 
+   --  Returns the number of samples inserted from the audio bus.
    function Get_Pushed_Frames (Self : Godot.AudioEffectCapture.AudioEffectCapture) return Long_Long_Integer;
 
    --  Make Extended, an Ada type derived from AudioEffectCapture, a new Godot class named Name. Give the
@@ -47,20 +76,33 @@ package Godot.AudioEffectCapture is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the AudioEffectInstance created when this effect is applied on a
+      --  bus in the editor's Audio panel, or through AudioServer.Add_Bus_Effect. (Godot's _instantiate; in
+      --  full: Godot.AudioEffect.Extension)
       Instantiate :
         access function
           (Self : in out Extended)
           return Godot.AudioEffectInstance.AudioEffectInstance'Class := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

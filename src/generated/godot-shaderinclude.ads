@@ -9,13 +9,23 @@ with Godot.Signals;
 
 package Godot.ShaderInclude is
 
+   --  A snippet of shader code to be included in a Shader with #include.
+   --
+   --  A shader include file, saved with the .gdshaderinc extension. This class allows you to define a custom
+   --  shader snippet that can be included in a Shader by using the preprocessor directive #include, followed by
+   --  the file path (e.g. #include "res://shader_lib.gdshaderinc"). The snippet doesn't have to be a valid
+   --  shader on its own.
    type ShaderInclude is new Godot.Resource.Resource with null record;
 
    --  A new ShaderInclude, like ShaderInclude.new () in GDScript.
    function Create return ShaderInclude'Class;
 
+   --  Returns the code of the shader include file. The returned text is what the user has written, not the full
+   --  generated code used internally.
    procedure Set_Code (Self : Godot.ShaderInclude.ShaderInclude; Code : Godot.GString);
 
+   --  Returns the code of the shader include file. The returned text is what the user has written, not the full
+   --  generated code used internally.
    function Get_Code (Self : Godot.ShaderInclude.ShaderInclude) return Godot.GString;
 
    --  Make Extended, an Ada type derived from ShaderInclude, a new Godot class named Name. Give the procedures
@@ -29,16 +39,26 @@ package Godot.ShaderInclude is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

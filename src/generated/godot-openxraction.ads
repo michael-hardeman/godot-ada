@@ -9,11 +9,29 @@ with Godot.Signals;
 
 package Godot.OpenXRAction is
 
+   --  An OpenXR action.
+   --
+   --  This resource defines an OpenXR action. Actions can be used both for inputs (buttons, joysticks, triggers,
+   --  etc.) and outputs (haptics).
+   --  OpenXR performs automatic conversion between action type and input type whenever possible. An analog
+   --  trigger bound to a boolean action will thus return false if the trigger is depressed and true if pressed
+   --  fully.
+   --  Actions are not directly bound to specific devices, instead OpenXR recognizes a limited number of top
+   --  level paths that identify devices by usage. We can restrict which devices an action can be bound to by
+   --  these top level paths. For instance an action that should only be used for hand held controllers can have
+   --  the top level paths "/user/hand/left" and "/user/hand/right" associated with them. See the reserved path
+   --  section in the OpenXR specification
+   --  (https://www.khronos.org/registry/OpenXR/specs/1.0/html/xrspec.html#semantic-path-reserved) for more info
+   --  on the top level paths.
+   --  Note that the name of the resource is used to register the action with.
    type OpenXRAction is new Godot.Resource.Resource with null record;
 
    type ActionType is
+      --  This action provides a boolean value.
      (OPENXR_ACTION_BOOL,
+      --  This action provides a float value between 0.0 and 1.0 for any analog input such as triggers.
       OPENXR_ACTION_FLOAT,
+      --  This action provides a Vector2 value and can be bound to embedded trackpads and joysticks.
       OPENXR_ACTION_VECTOR2,
       OPENXR_ACTION_POSE);
    for ActionType use
@@ -26,16 +44,22 @@ package Godot.OpenXRAction is
    --  A new OpenXRAction, like OpenXRAction.new () in GDScript.
    function Create return OpenXRAction'Class;
 
+   --  The localized description of this action.
    procedure Set_Localized_Name (Self : Godot.OpenXRAction.OpenXRAction; Localized_Name : Godot.GString);
 
+   --  The localized description of this action.
    function Get_Localized_Name (Self : Godot.OpenXRAction.OpenXRAction) return Godot.GString;
 
+   --  The type of action.
    procedure Set_Action_Type (Self : Godot.OpenXRAction.OpenXRAction; Action_Type : Godot.OpenXRAction.ActionType);
 
+   --  The type of action.
    function Get_Action_Type (Self : Godot.OpenXRAction.OpenXRAction) return Godot.OpenXRAction.ActionType;
 
+   --  A collections of toplevel paths to which this action can be bound.
    procedure Set_Toplevel_Paths (Self : Godot.OpenXRAction.OpenXRAction; Toplevel_Paths : Godot.PackedStringArray);
 
+   --  A collections of toplevel paths to which this action can be bound.
    function Get_Toplevel_Paths (Self : Godot.OpenXRAction.OpenXRAction) return Godot.PackedStringArray;
 
    --  Make Extended, an Ada type derived from OpenXRAction, a new Godot class named Name. Give the procedures
@@ -49,16 +73,26 @@ package Godot.OpenXRAction is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

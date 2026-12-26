@@ -9,23 +9,48 @@ with Godot.Signals;
 
 package Godot.InputEventAction is
 
+   --  An input event type for actions.
+   --
+   --  Contains a generic action which can be targeted from several types of inputs. Actions and their events can
+   --  be set in the Input Map tab in Project > Project Settings, or with the InputMap class.
+   --  Note: Unlike the other InputEvent subclasses which map to unique physical events, this virtual one is not
+   --  emitted by the engine. This class is useful to emit actions manually with Input.Parse_Input_Event, which
+   --  are then received in Node.Input. To check if a physical event matches an action from the Input Map, use
+   --  InputEvent.Is_Action and InputEvent.Is_Action_Pressed.
    type InputEventAction is new Godot.InputEvent.InputEvent with null record;
 
    --  A new InputEventAction, like InputEventAction.new () in GDScript.
    function Create return InputEventAction'Class;
 
+   --  The action's name. This is usually the name of an existing action in the InputMap which you want this
+   --  custom event to match.
    procedure Set_Action (Self : Godot.InputEventAction.InputEventAction; Action : Godot.StringName);
 
+   --  The action's name. This is usually the name of an existing action in the InputMap which you want this
+   --  custom event to match.
    function Get_Action (Self : Godot.InputEventAction.InputEventAction) return Godot.StringName;
 
+   --  If true, the action's state is pressed. If false, the action's state is released.
    procedure Set_Pressed (Self : Godot.InputEventAction.InputEventAction; Pressed : Boolean);
 
+   --  The action's strength between 0 and 1. This value is considered as equal to 0 if pressed is false. The
+   --  event strength allows faking analog joypad motion events, by specifying how strongly the joypad axis is
+   --  bent or pressed.
    procedure Set_Strength (Self : Godot.InputEventAction.InputEventAction; Strength : Float);
 
+   --  The action's strength between 0 and 1. This value is considered as equal to 0 if pressed is false. The
+   --  event strength allows faking analog joypad motion events, by specifying how strongly the joypad axis is
+   --  bent or pressed.
    function Get_Strength (Self : Godot.InputEventAction.InputEventAction) return Float;
 
+   --  The real event index in action this event corresponds to (from events defined for this action in the
+   --  InputMap). If -1, a unique ID will be used and actions pressed with this ID will need to be released with
+   --  another InputEventAction.
    procedure Set_Event_Index (Self : Godot.InputEventAction.InputEventAction; Index : Integer);
 
+   --  The real event index in action this event corresponds to (from events defined for this action in the
+   --  InputMap). If -1, a unique ID will be used and actions pressed with this ID will need to be released with
+   --  another InputEventAction.
    function Get_Event_Index (Self : Godot.InputEventAction.InputEventAction) return Integer;
 
    --  Make Extended, an Ada type derived from InputEventAction, a new Godot class named Name. Give the
@@ -40,16 +65,26 @@ package Godot.InputEventAction is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

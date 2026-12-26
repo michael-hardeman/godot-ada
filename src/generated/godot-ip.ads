@@ -9,15 +9,25 @@ with Godot.Signals;
 
 package Godot.IP is
 
+   --  Internet protocol (IP) support functions such as DNS resolution.
+   --
+   --  IP contains support functions for the Internet Protocol (IP). TCP/IP support is in different classes (see
+   --  StreamPeerTCP and TCPServer). IP provides DNS hostname resolution support, both blocking and threaded.
    type IP is new Godot.Object.Object with null record;
 
+   --  Maximum number of concurrent DNS resolver queries allowed, RESOLVER_INVALID_ID is returned if exceeded.
    RESOLVER_MAX_QUERIES : constant := 256;
+   --  Invalid ID constant. Returned if RESOLVER_MAX_QUERIES is exceeded.
    RESOLVER_INVALID_ID : constant := -1;
 
    type ResolverStatus is
+      --  DNS hostname resolver status: No status.
      (RESOLVER_STATUS_NONE,
+      --  DNS hostname resolver status: Waiting.
       RESOLVER_STATUS_WAITING,
+      --  DNS hostname resolver status: Done.
       RESOLVER_STATUS_DONE,
+      --  DNS hostname resolver status: Error.
       RESOLVER_STATUS_ERROR);
    for ResolverStatus use
      (RESOLVER_STATUS_NONE => 0,
@@ -27,9 +37,13 @@ package Godot.IP is
    for ResolverStatus'Size use 64;
 
    type Type_Kind is
+      --  Address type: None.
      (TYPE_NONE,
+      --  Address type: Internet protocol version 4 (IPv4).
       TYPE_IPV4,
+      --  Address type: Internet protocol version 6 (IPv6).
       TYPE_IPV6,
+      --  Address type: Any.
       TYPE_ANY);
    for Type_Kind use
      (TYPE_NONE => 0,
@@ -41,34 +55,59 @@ package Godot.IP is
    --  The engine's one instance of this class.
    function Singleton return IP;
 
+   --  Returns a given hostname's IPv4 or IPv6 address when resolved (blocking-type method). The address type
+   --  returned depends on the Type constant given as Ip_Type.
    function Resolve_Hostname
      (Self    : Godot.IP.IP;
       Host    : Godot.GString;
       Ip_Type : Godot.IP.Type_Kind := Godot.IP.TYPE_ANY) return Godot.GString;
 
+   --  Resolves a given hostname in a blocking way. Addresses are returned as an Array of IPv4 or IPv6 addresses
+   --  depending on Ip_Type.
    function Resolve_Hostname_Addresses
      (Self    : Godot.IP.IP;
       Host    : Godot.GString;
       Ip_Type : Godot.IP.Type_Kind := Godot.IP.TYPE_ANY) return Godot.PackedStringArray;
 
+   --  Creates a queue item to resolve a hostname to an IPv4 or IPv6 address depending on the Type constant given
+   --  as Ip_Type. Returns the queue ID if successful, or RESOLVER_INVALID_ID on error.
    function Resolve_Hostname_Queue_Item
      (Self    : Godot.IP.IP;
       Host    : Godot.GString;
       Ip_Type : Godot.IP.Type_Kind := Godot.IP.TYPE_ANY) return Integer;
 
+   --  Returns a queued hostname's status as a ResolverStatus constant, given its queue Id.
    function Get_Resolve_Item_Status (Self : Godot.IP.IP; Id : Integer) return Godot.IP.ResolverStatus;
 
+   --  Returns a queued hostname's IP address, given its queue Id. Returns an empty string on error or if
+   --  resolution hasn't happened yet (see Get_Resolve_Item_Status).
    function Get_Resolve_Item_Address (Self : Godot.IP.IP; Id : Integer) return Godot.GString;
 
+   --  Returns resolved addresses, or an empty array if an error happened or resolution didn't happen yet (see
+   --  Get_Resolve_Item_Status).
    function Get_Resolve_Item_Addresses (Self : Godot.IP.IP; Id : Integer) return Godot.GArray;
 
+   --  Removes a given item Id from the queue. This should be used to free a queue after it has completed to
+   --  enable more queries to happen.
    procedure Erase_Resolve_Item (Self : Godot.IP.IP; Id : Integer);
 
+   --  Returns all the user's current IPv4 and IPv6 addresses as an array.
    function Get_Local_Addresses (Self : Godot.IP.IP) return Godot.PackedStringArray;
 
+   --  Returns all network adapters as an array.
+   --  Each adapter is a dictionary of the form:
+   --
+   --    {
+   --        "index": "1", # Interface index.
+   --        "name": "eth0", # Interface name.
+   --        "friendly": "Ethernet One", # A friendly name (might be empty).
+   --        "addresses": ["192.168.1.101"], # An array of IP addresses associated to this interface.
+   --    }
    --  Godot types: the result is Array[Dictionary].
    function Get_Local_Interfaces (Self : Godot.IP.IP) return Godot.GArray;
 
+   --  Removes all of a Hostname's cached references. If no Hostname is given, all cached IP addresses are
+   --  removed.
    procedure Clear_Cache (Self : Godot.IP.IP; Hostname : Godot.GString := "");
 
    --  The methods above, called on the Singleton.

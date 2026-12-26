@@ -9,15 +9,56 @@ with Godot.VisualShaderNode;
 
 package Godot.VisualShaderNodeColorFunc is
 
+   --  A Color function to be used within the visual shader graph.
+   --
+   --  Accept a Color to the input port and transform it according to function.
    type VisualShaderNodeColorFunc is new Godot.VisualShaderNode.VisualShaderNode with null record;
 
    type Function_Kind is
+      --  Converts the color to grayscale using the following formula:
+      --
+      --    vec3 c = input;
+      --    float max1 = max(c.r, c.g);
+      --    float max2 = max(max1, c.b);
+      --    float max3 = max(max1, max2);
+      --    return vec3(max3, max3, max3);
      (FUNC_GRAYSCALE,
+      --  Converts HSV vector to RGB equivalent.
       FUNC_HSV2RGB,
+      --  Converts RGB vector to HSV equivalent.
       FUNC_RGB2HSV,
+      --  Applies sepia tone effect using the following formula:
+      --
+      --    vec3 c = input;
+      --    float r = (c.r * 0.393) + (c.g * 0.769) + (c.b * 0.189);
+      --    float g = (c.r * 0.349) + (c.g * 0.686) + (c.b * 0.168);
+      --    float b = (c.r * 0.272) + (c.g * 0.534) + (c.b * 0.131);
+      --    return vec3(r, g, b);
       FUNC_SEPIA,
+      --  Converts color from linear encoding to nonlinear sRGB encoding using the following formula:
+      --
+      --    const vec3 a = vec3(0.055f);
+      --    return mix((vec3(1.0f) + a) * pow(c.rgb, vec3(1.0f / 2.4f)) - a, 12.92f * c.rgb, lessThan(c.rgb, vec3(0.0031
+      --  308f)));
+      --
+      --  The Compatibility renderer uses a simpler formula that may produce undefined behavior with negative
+      --  input values:
+      --
+      --    vec3 c = input;
+      --    return max(vec3(1.055) * pow(c, vec3(0.416666667)) - vec3(0.055), vec3(0.0));
       FUNC_LINEAR_TO_SRGB,
+      --  Converts color from nonlinear sRGB encoding to linear encoding using the following formula:
+      --
+      --    vec3 c = input;
+      --    return mix(pow((c.rgb + vec3(0.055)) * (1.0 / (1.0 + 0.055)), vec3(2.4)), c.rgb * (1.0 / 12.92), lessThan(c.
+      --  rgb, vec3(0.04045)));
+      --
+      --  The Compatibility renderer uses a simpler formula that behaves poorly with negative input values:
+      --
+      --    vec3 c = input;
+      --    return c * (c * (c * 0.305306011 + 0.682171111) + 0.012522878);
       FUNC_SRGB_TO_LINEAR,
+      --  Represents the size of the Function enum.
       FUNC_MAX);
    for Function_Kind use
      (FUNC_GRAYSCALE => 0,
@@ -32,10 +73,12 @@ package Godot.VisualShaderNodeColorFunc is
    --  A new VisualShaderNodeColorFunc, like VisualShaderNodeColorFunc.new () in GDScript.
    function Create return VisualShaderNodeColorFunc'Class;
 
+   --  A function to be applied to the input color.
    procedure Set_Function
      (Self : Godot.VisualShaderNodeColorFunc.VisualShaderNodeColorFunc;
       Func : Godot.VisualShaderNodeColorFunc.Function_Kind);
 
+   --  A function to be applied to the input color.
    function Get_Function
      (Self : Godot.VisualShaderNodeColorFunc.VisualShaderNodeColorFunc)
      return Godot.VisualShaderNodeColorFunc.Function_Kind;
@@ -52,16 +95,26 @@ package Godot.VisualShaderNodeColorFunc is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

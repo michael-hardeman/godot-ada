@@ -13,15 +13,41 @@ limited with Godot.OpenXRInteractionProfileMetadata;
 
 package Godot.OpenXRExtensionWrapper is
 
+   --  Allows implementing OpenXR extensions with GDExtension.
+   --
+   --  OpenXRExtensionWrapper allows implementing OpenXR extensions with GDExtension. The extension should be
+   --  registered with Register_Extension_Wrapper.
+   --  When OpenXRInterface is initialized as the primary interface and any Viewport has Viewport.use_xr set to
+   --  true, OpenXR will become involved in Godot's rendering process. If
+   --  ProjectSettings.rendering/driver/threads/thread_model is set to "Separate", Godot's renderer will run on
+   --  its own thread, and special care must be taken in all OpenXRExtensionWrappers in order to prevent crashes
+   --  or unexpected behavior. Some virtual methods will be called on the render thread, and any data they access
+   --  should not be directly written to on the main thread. This is to prevent two potential issues:
+   --  1. Changes intended for the next frame, taking effect on the current frame. When using the "Separate"
+   --  thread model, the main thread will immediately start working on the next frame while the render thread may
+   --  still be rendering the current frame. If the main thread changes anything used by the render thread
+   --  directly, the change could end up being used one frame earlier than intended.
+   --  2. Reading and writing to the same data at the same time from different threads can lead to the render
+   --  thread using data in an invalid state.
+   --  In most cases, the solution is to use RenderingServer.Call_On_Render_Thread to schedule Callables to write
+   --  to any data used on the render thread. When using the "Separate" thread model, these Callables will run
+   --  after the renderer finishes the current frame and before it starts rendering the next frame. When not
+   --  using this mode, they'll run immediately, so it's recommended to always use
+   --  RenderingServer.Call_On_Render_Thread in these cases, which will allow your code to do the right thing
+   --  regardless of the thread model.
+   --  Any virtual methods that run on the render thread will be noted below.
    type OpenXRExtensionWrapper is new Godot.Object.Object with null record;
 
    --  A new OpenXRExtensionWrapper, like OpenXRExtensionWrapper.new () in GDScript.
    function Create return OpenXRExtensionWrapper'Class;
 
+   --  Returns the created OpenXRAPIExtension, which can be used to access the OpenXR API.
    function Get_Openxr_Api
      (Self : Godot.OpenXRExtensionWrapper.OpenXRExtensionWrapper)
      return Godot.OpenXRAPIExtension.OpenXRAPIExtension'Class;
 
+   --  Registers the extension. This should happen at core module initialization level.
+   --  Note: This cannot be called once OpenXR has been initialized.
    procedure Register_Extension_Wrapper (Self : Godot.OpenXRExtensionWrapper.OpenXRExtensionWrapper);
 
    --  Make Extended, an Ada type derived from OpenXRExtensionWrapper, a new Godot class named Name. Give the
@@ -36,185 +62,316 @@ package Godot.OpenXRExtensionWrapper is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Returns a Dictionary of OpenXR extensions related to this extension. Xr_Version specifies the OpenXR
+      --  version we're instantiating. This will be zero if the editor requests this list to flag supported
+      --  features. The Dictionary should contain the name of the extension, mapped to a bool * cast to an
+      --  integer:
+      --  - If the bool * is a nullptr this extension is mandatory.
+      --  - If the bool * points to a boolean, the boolean will be updated to true if the extension is
+      --  enabled.
       Get_Requested_Extensions :
         access function
           (Self       : in out Extended;
            Xr_Version : Interfaces.Unsigned_64)
           return Godot.Dictionary := null;
+      --  Add additional data structures when querying OpenXR system abilities.
       Set_System_Properties_And_Get_Next_Pointer :
         access function
           (Self         : in out Extended;
            Next_Pointer : System.Address)
           return Interfaces.Unsigned_64 := null;
+      --  Add additional data structures when the OpenXR instance is created. Xr_Version specifies the OpenXR
+      --  version we're instantiating.
       Set_Instance_Create_Info_And_Get_Next_Pointer :
         access function
           (Self         : in out Extended;
            Xr_Version   : Interfaces.Unsigned_64;
            Next_Pointer : System.Address)
           return Interfaces.Unsigned_64 := null;
+      --  Add additional data structures when the OpenXR session is created.
       Set_Session_Create_And_Get_Next_Pointer :
         access function
           (Self         : in out Extended;
            Next_Pointer : System.Address)
           return Interfaces.Unsigned_64 := null;
+      --  Add additional data structures when creating OpenXR swapchains.
       Set_Swapchain_Create_Info_And_Get_Next_Pointer :
         access function
           (Self         : in out Extended;
            Next_Pointer : System.Address)
           return Interfaces.Unsigned_64 := null;
+      --  Add additional data structures when each hand tracker is created.
       Set_Hand_Joint_Locations_And_Get_Next_Pointer :
         access function
           (Self         : in out Extended;
            Hand_Index   : Integer;
            Next_Pointer : System.Address)
           return Interfaces.Unsigned_64 := null;
+      --  Add additional data structures to the projection view of the given View_Index.
+      --  Note: This virtual method will be called on the render thread. Additionally, the data it returns
+      --  will be used shortly after this method is called, so it needs to remain valid until the next time
+      --  On_Pre_Render runs.
       Set_Projection_Views_And_Get_Next_Pointer :
         access function
           (Self         : in out Extended;
            View_Index   : Integer;
            Next_Pointer : System.Address)
           return Interfaces.Unsigned_64 := null;
+      --  Add additional data structures to XrFrameWaitInfo.
+      --  This will only be called if the extension previously registered itself with
+      --  OpenXRAPIExtension.Register_Frame_Info_Extension.
+      --  Note: This virtual method will be called on the render thread.
       Set_Frame_Wait_Info_And_Get_Next_Pointer :
         access function
           (Self         : in out Extended;
            Next_Pointer : System.Address)
           return Interfaces.Unsigned_64 := null;
+      --  Add additional data structures to XrFrameEndInfo.
+      --  This will only be called if the extension previously registered itself with
+      --  OpenXRAPIExtension.Register_Frame_Info_Extension.
+      --  Note: This virtual method will be called on the render thread. Additionally, the data it returns
+      --  will be used shortly after this method is called, so it needs to remain valid until the next time
+      --  On_Pre_Render runs.
       Set_Frame_End_Info_And_Get_Next_Pointer :
         access function
           (Self         : in out Extended;
            Next_Pointer : System.Address)
           return Interfaces.Unsigned_64 := null;
+      --  Adds additional data structures to XrCompositionLayerProjection.
+      --  This will only be called if the extension previously registered itself with
+      --  OpenXRAPIExtension.Register_Projection_Layer_Extension.
       Set_Projection_Layer_And_Get_Next_Pointer :
         access function
           (Self         : in out Extended;
            Next_Pointer : System.Address)
           return Interfaces.Unsigned_64 := null;
+      --  Add additional data structures to XrViewLocateInfo.
+      --  This will only be called if the extension previously registered itself with
+      --  OpenXRAPIExtension.Register_Frame_Info_Extension.
+      --  Note: This virtual method will be called on the render thread. Additionally, the data it returns
+      --  will be used shortly after this method is called, so it needs to remain valid until the next time
+      --  On_Pre_Render runs.
       Set_View_Locate_Info_And_Get_Next_Pointer :
         access function
           (Self         : in out Extended;
            Next_Pointer : System.Address)
           return Interfaces.Unsigned_64 := null;
+      --  Add additional data structures to XrSpatialContainerViewsLocateInfoEXT for the spatial container
+      --  specified by Spatial_Container.
+      --  This will only be called if the extension previously registered itself with
+      --  OpenXRAPIExtension.Register_Frame_Info_Extension.
+      --  Note: This virtual method will be called on the render thread. Additionally, the data it returns
+      --  will be used shortly after this method is called, so it needs to remain valid until the next time
+      --  On_Pre_Render runs.
       Set_Spatial_Container_Views_Locate_Info_And_Get_Next_Pointer :
         access function
           (Self              : in out Extended;
            Spatial_Container : Godot.RID;
            Next_Pointer      : System.Address)
           return Interfaces.Unsigned_64 := null;
+      --  Add additional data structures to XrReferenceSpaceCreateInfo.
       Set_Reference_Space_Create_Info_And_Get_Next_Pointer :
         access function
           (Self                 : in out Extended;
            Reference_Space_Type : Integer;
            Next_Pointer         : System.Address)
           return Interfaces.Unsigned_64 := null;
+      --  Add additional data structures when the spatial container is created.
       Set_Spatial_Container_Create_Info_And_Get_Next_Pointer :
         access function
           (Self              : in out Extended;
            Spatial_Container : Godot.RID;
            Next_Pointer      : System.Address)
           return Interfaces.Unsigned_64 := null;
+      --  Called before Set_View_Configuration_And_Get_Next_Pointer to allow the extension to reserve data for
+      --  the given number of views.
       Prepare_View_Configuration :
         access procedure
           (Self       : in out Extended;
            View_Count : Integer) := null;
+      --  Add additional data structures when querying OpenXR view configuration.
       Set_View_Configuration_And_Get_Next_Pointer :
         access function
           (Self         : in out Extended;
            View         : Interfaces.Unsigned_32;
            Next_Pointer : System.Address)
           return Interfaces.Unsigned_64 := null;
+      --  Called to allow an extension to print additional information about its view configuration, if
+      --  applicable. This will only be called if verbose output is enabled.
       Print_View_Configuration_Info :
         access procedure
           (Self : in out Extended;
            View : Integer) := null;
+      --  Returns the number of composition layers this extension wrapper provides via Get_Composition_Layer.
+      --  This will only be called if the extension previously registered itself with
+      --  OpenXRAPIExtension.Register_Composition_Layer_Provider.
+      --  Note: This virtual method will be called on the render thread. Additionally, the data it returns
+      --  will be used shortly after this method is called, so it needs to remain valid until the next time
+      --  On_Pre_Render runs.
       Get_Composition_Layer_Count :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Returns a pointer to an XrCompositionLayerBaseHeader struct to provide the given composition layer.
+      --  This will only be called if the extension previously registered itself with
+      --  OpenXRAPIExtension.Register_Composition_Layer_Provider.
+      --  Note: This virtual method will be called on the render thread. Additionally, the data it returns
+      --  will be used shortly after this method is called, so it needs to remain valid until the next time
+      --  On_Pre_Render runs.
       Get_Composition_Layer :
         access function
           (Self  : in out Extended;
            Index : Integer)
           return Interfaces.Unsigned_64 := null;
+      --  Returns an integer that will be used to sort the given composition layer provided via
+      --  Get_Composition_Layer. Lower numbers will move the layer to the front of the list, and higher
+      --  numbers to the end. The default projection layer has an order of 0, so layers provided by this
+      --  method should probably be above or below (but not exactly) 0.
+      --  This will only be called if the extension previously registered itself with
+      --  OpenXRAPIExtension.Register_Composition_Layer_Provider.
+      --  Note: This virtual method will be called on the render thread. Additionally, the data it returns
+      --  will be used shortly after this method is called, so it needs to remain valid until the next time
+      --  On_Pre_Render runs.
       Get_Composition_Layer_Order :
         access function
           (Self  : in out Extended;
            Index : Integer)
           return Integer := null;
+      --  Returns a PackedStringArray of positional tracker names that are used within the extension wrapper.
       Get_Suggested_Tracker_Names :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Allows extensions to register additional controller metadata. This function is called even when the
+      --  OpenXR API is not constructed as the metadata needs to be available to the editor.
+      --  Extensions should also provide metadata regardless of whether they are supported on the host system.
+      --  The controller data is used to setup action maps for users who may have access to the relevant
+      --  hardware.
       On_Register_Metadata :
         access procedure
           (Self                         : in out Extended;
            Interaction_Profile_Metadata :
                Godot.OpenXRInteractionProfileMetadata.OpenXRInteractionProfileMetadata'Class) := null;
+      --  Called before the OpenXR instance is created.
+      --  Note: This virtual method will be called on the main thread, however, it will be called before
+      --  OpenXR becomes involved in rendering, so it is safe to write to data that will be used by the render
+      --  thread.
       On_Before_Instance_Created :
         access procedure
           (Self : in out Extended) := null;
+      --  Called right after the OpenXR instance is created.
+      --  Note: This virtual method will be called on the main thread, however, it will be called before
+      --  OpenXR becomes involved in rendering, so it is safe to write to data that will be used by the render
+      --  thread.
       On_Instance_Created :
         access procedure
           (Self     : in out Extended;
            Instance : Interfaces.Unsigned_64) := null;
+      --  Called right before the OpenXR instance is destroyed.
+      --  Note: This virtual method will be called on the main thread, however, it will be called after OpenXR
+      --  is done being involved in rendering, so it is safe to write to data that was used by the render
+      --  thread.
       On_Instance_Destroyed :
         access procedure
           (Self : in out Extended) := null;
+      --  Called right after the OpenXR session is created.
+      --  Note: This virtual method will be called on the main thread, however, it will be called before
+      --  OpenXR becomes involved in rendering, so it is safe to write to data that will be used by the render
+      --  thread.
       On_Session_Created :
         access procedure
           (Self    : in out Extended;
            Session : Interfaces.Unsigned_64) := null;
+      --  Called as part of the OpenXR process handling. This happens right before general and physics
+      --  processing steps of the main loop. During this step controller data is queried and made available to
+      --  game logic.
       On_Process :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when OpenXR has performed its action sync.
       On_Sync_Actions :
         access procedure
           (Self : in out Extended) := null;
+      --  Called right before the XR viewports begin their rendering step.
+      --  Note: This virtual method will be called on the render thread.
       On_Pre_Render :
         access procedure
           (Self : in out Extended) := null;
+      --  Called right after the main swapchains are (re)created.
+      --  Note: This virtual method will be called on the render thread.
       On_Main_Swapchains_Created :
         access procedure
           (Self : in out Extended) := null;
+      --  Called right before the given viewport is rendered.
+      --  Note: This virtual method will be called on the render thread.
       On_Pre_Draw_Viewport :
         access procedure
           (Self     : in out Extended;
            Viewport : Godot.RID) := null;
+      --  Called right after the given viewport is rendered.
+      --  Note: The draw commands might only be queued at this point, not executed.
+      --  Note: This virtual method will be called on the render thread.
       On_Post_Draw_Viewport :
         access procedure
           (Self     : in out Extended;
            Viewport : Godot.RID) := null;
+      --  Called right before the OpenXR session is destroyed.
+      --  Note: This virtual method will be called on the main thread, however, it will be called after OpenXR
+      --  is done being involved in rendering, so it is safe to write to data that was used by the render
+      --  thread.
       On_Session_Destroyed :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the OpenXR session state is changed to idle.
       On_State_Idle :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the OpenXR session state is changed to ready. This means OpenXR is ready to set up the
+      --  session.
       On_State_Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the OpenXR session state is changed to synchronized. OpenXR also returns to this state
+      --  when the application loses focus.
       On_State_Synchronized :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the OpenXR session state is changed to visible. This means OpenXR is now ready to
+      --  receive frames.
       On_State_Visible :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the OpenXR session state is changed to focused. This state is the active state when the
+      --  game runs.
       On_State_Focused :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the OpenXR session state is changed to stopping.
       On_State_Stopping :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the OpenXR session state is changed to loss pending.
       On_State_Loss_Pending :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the OpenXR session state is changed to exiting.
       On_State_Exiting :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when there is an OpenXR event to process. When implementing, return true if the event was
+      --  handled, return false otherwise.
       On_Event_Polled :
         access function
           (Self  : in out Extended;
            Event : System.Address)
           return Boolean := null;
+      --  Add additional data structures to composition layers created by OpenXRCompositionLayer.
+      --  Property_Values contains the values of the properties returned by
+      --  Get_Viewport_Composition_Layer_Extension_Properties.
+      --  Layer is a pointer to an XrCompositionLayerBaseHeader struct.
+      --  Note: This virtual method will be called on the render thread. Additionally, the data it returns
+      --  will be used shortly after this method is called, so it needs to remain valid until the next time
+      --  On_Pre_Render runs.
       Set_Viewport_Composition_Layer_And_Get_Next_Pointer :
         access function
           (Self            : in out Extended;
@@ -222,24 +379,38 @@ package Godot.OpenXRExtensionWrapper is
            Property_Values : Godot.Dictionary;
            Next_Pointer    : System.Address)
           return Interfaces.Unsigned_64 := null;
+      --  Gets an array of Dictionarys that represent properties, just like Object.Get_Property_List, that
+      --  will be added to OpenXRCompositionLayer nodes.
+      --  Note: This virtual method will be called on the render thread.
       Get_Viewport_Composition_Layer_Extension_Properties :
         access function
           (Self : in out Extended)
           return Godot.GArray := null;
+      --  Gets a Dictionary containing the default values for the properties returned by
+      --  Get_Viewport_Composition_Layer_Extension_Properties.
       Get_Viewport_Composition_Layer_Extension_Property_Defaults :
         access function
           (Self : in out Extended)
           return Godot.Dictionary := null;
+      --  Called when a composition layer created via OpenXRCompositionLayer is destroyed.
+      --  Layer is a pointer to an XrCompositionLayerBaseHeader struct.
       On_Viewport_Composition_Layer_Destroyed :
         access procedure
           (Self  : in out Extended;
            Layer : System.Address) := null;
+      --  Add additional data structures to Android surface swapchains created by OpenXRCompositionLayer.
+      --  Property_Values contains the values of the properties returned by
+      --  Get_Viewport_Composition_Layer_Extension_Properties.
+      --  Note: This virtual method will be called on the render thread.
       Set_Android_Surface_Swapchain_Create_Info_And_Get_Next_Pointer :
         access function
           (Self            : in out Extended;
            Property_Values : Godot.Dictionary;
            Next_Pointer    : System.Address)
           return Interfaces.Unsigned_64 := null;
+      --  Returns an array of projections for each view rendered for the given camera, if this camera is
+      --  handled by this extension. Tracker_Name refers to the camera tracker for which we're retrieving
+      --  this.
       Get_Camera_Projections :
         access function
           (Self         : in out Extended;
@@ -248,6 +419,8 @@ package Godot.OpenXRExtensionWrapper is
            Z_Near       : Long_Float;
            Z_Far        : Long_Float)
           return Godot.GArray := null;
+      --  Returns an array of offsets for each view rendered for the given camera, if this camera is handled
+      --  by this extension. Tracker_Name refers to the camera tracker for which we're retrieving this.
       Get_Camera_Offsets :
         access function
           (Self         : in out Extended;

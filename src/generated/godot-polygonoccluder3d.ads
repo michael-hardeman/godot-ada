@@ -9,13 +9,29 @@ with Godot.Signals;
 
 package Godot.PolygonOccluder3D is
 
+   --  Flat 2D polygon shape for use with occlusion culling in OccluderInstance3D.
+   --
+   --  PolygonOccluder3D stores a polygon shape that can be used by the engine's occlusion culling system. When
+   --  an OccluderInstance3D with a PolygonOccluder3D is selected in the editor, an editor will appear at the top
+   --  of the 3D viewport so you can add/remove points. All points must be placed on the same 2D plane, which
+   --  means it is not possible to create arbitrary 3D shapes with a single PolygonOccluder3D. To use arbitrary
+   --  3D shapes as occluders, use ArrayOccluder3D or OccluderInstance3D's baking feature instead.
+   --  See OccluderInstance3D's documentation for instructions on setting up occlusion culling.
    type PolygonOccluder3D is new Godot.Occluder3D.Occluder3D with null record;
 
    --  A new PolygonOccluder3D, like PolygonOccluder3D.new () in GDScript.
    function Create return PolygonOccluder3D'Class;
 
+   --  The polygon to use for occlusion culling. The polygon can be convex or concave, but it should have as few
+   --  points as possible to maximize performance.
+   --  The polygon must not have intersecting lines. Otherwise, triangulation will fail (with an error message
+   --  printed).
    procedure Set_Polygon (Self : Godot.PolygonOccluder3D.PolygonOccluder3D; Polygon : Godot.PackedVector2Array);
 
+   --  The polygon to use for occlusion culling. The polygon can be convex or concave, but it should have as few
+   --  points as possible to maximize performance.
+   --  The polygon must not have intersecting lines. Otherwise, triangulation will fail (with an error message
+   --  printed).
    function Get_Polygon (Self : Godot.PolygonOccluder3D.PolygonOccluder3D) return Godot.PackedVector2Array;
 
    --  Make Extended, an Ada type derived from PolygonOccluder3D, a new Godot class named Name. Give the
@@ -30,16 +46,26 @@ package Godot.PolygonOccluder3D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

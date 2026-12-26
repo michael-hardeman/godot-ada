@@ -10,29 +10,48 @@ limited with Godot.SkeletonModificationStack2D;
 
 package Godot.SkeletonModification2D is
 
+   --  Base class for resources that operate on Bone2Ds in a Skeleton2D.
+   --
+   --  This resource provides an interface that can be expanded so code that operates on Bone2D nodes in a
+   --  Skeleton2D can be mixed and matched together to create complex interactions.
+   --  This is used to provide Godot with a flexible and powerful Inverse Kinematics solution that can be adapted
+   --  for many different uses.
    type SkeletonModification2D is new Godot.Resource.Resource with null record;
 
    --  A new SkeletonModification2D, like SkeletonModification2D.new () in GDScript.
    function Create return SkeletonModification2D'Class;
 
+   --  If true, the modification's Execute function will be called by the SkeletonModificationStack2D.
    procedure Set_Enabled (Self : Godot.SkeletonModification2D.SkeletonModification2D; Enabled : Boolean);
 
+   --  If true, the modification's Execute function will be called by the SkeletonModificationStack2D.
    function Get_Enabled (Self : Godot.SkeletonModification2D.SkeletonModification2D) return Boolean;
 
+   --  Returns the SkeletonModificationStack2D that this modification is bound to. Through the modification
+   --  stack, you can access the Skeleton2D the modification is operating on.
    function Get_Modification_Stack
      (Self : Godot.SkeletonModification2D.SkeletonModification2D)
      return Godot.SkeletonModificationStack2D.SkeletonModificationStack2D'Class;
 
+   --  Manually allows you to set the setup state of the modification. This function should only rarely be used,
+   --  as the SkeletonModificationStack2D the modification is bound to should handle setting the modification up.
    procedure Set_Is_Setup (Self : Godot.SkeletonModification2D.SkeletonModification2D; Is_Setup : Boolean);
 
+   --  Returns whether this modification has been successfully setup or not.
    function Get_Is_Setup (Self : Godot.SkeletonModification2D.SkeletonModification2D) return Boolean;
 
+   --  The execution mode for the modification. This tells the modification stack when to execute the
+   --  modification. Some modifications have settings that are only available in certain execution modes.
    procedure Set_Execution_Mode
      (Self           : Godot.SkeletonModification2D.SkeletonModification2D;
       Execution_Mode : Integer);
 
+   --  The execution mode for the modification. This tells the modification stack when to execute the
+   --  modification. Some modifications have settings that are only available in certain execution modes.
    function Get_Execution_Mode (Self : Godot.SkeletonModification2D.SkeletonModification2D) return Integer;
 
+   --  Takes an angle and clamps it so it is within the passed-in Min and Max range. Invert will inversely clamp
+   --  the angle, clamping it to the range outside of the given bounds.
    function Clamp_Angle
      (Self   : Godot.SkeletonModification2D.SkeletonModification2D;
       Angle  : Float;
@@ -40,8 +59,12 @@ package Godot.SkeletonModification2D is
       Max    : Float;
       Invert : Boolean) return Float;
 
+   --  Sets whether this modification will call Draw_Editor_Gizmo in the Godot editor to draw
+   --  modification-specific gizmos.
    procedure Set_Editor_Draw_Gizmo (Self : Godot.SkeletonModification2D.SkeletonModification2D; Draw_Gizmo : Boolean);
 
+   --  Returns whether this modification will call Draw_Editor_Gizmo in the Godot editor to draw
+   --  modification-specific gizmos.
    function Get_Editor_Draw_Gizmo (Self : Godot.SkeletonModification2D.SkeletonModification2D) return Boolean;
 
    --  Make Extended, an Ada type derived from SkeletonModification2D, a new Godot class named Name. Give the
@@ -56,27 +79,44 @@ package Godot.SkeletonModification2D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Executes the given modification. This is where the modification performs whatever function it is
+      --  designed to do.
       Execute :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the modification is setup. This is where the modification performs initialization.
       Setup_Modification :
         access procedure
           (Self               : in out Extended;
            Modification_Stack : Godot.SkeletonModificationStack2D.SkeletonModificationStack2D'Class) := null;
+      --  Used for drawing editor-only modification gizmos. This function will only be called in the Godot
+      --  editor and can be overridden to draw custom gizmos.
+      --  Note: You will need to use the Skeleton2D from SkeletonModificationStack2D.Get_Skeleton and its draw
+      --  functions, as the SkeletonModification2D resource cannot draw on its own.
       Draw_Editor_Gizmo :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

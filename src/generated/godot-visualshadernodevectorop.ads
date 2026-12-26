@@ -9,21 +9,39 @@ with Godot.VisualShaderNodeVectorBase;
 
 package Godot.VisualShaderNodeVectorOp is
 
+   --  A vector operator to be used within the visual shader graph.
+   --
+   --  A visual shader node for use of vector operators. Operates on vector a and vector b.
    type VisualShaderNodeVectorOp is new Godot.VisualShaderNodeVectorBase.VisualShaderNodeVectorBase with null record;
 
    type Operator is
+      --  Adds two vectors.
      (OP_ADD,
+      --  Subtracts a vector from a vector.
       OP_SUB,
+      --  Multiplies two vectors.
       OP_MUL,
+      --  Divides vector by vector.
       OP_DIV,
+      --  Returns the remainder of the two vectors.
       OP_MOD,
+      --  Returns the value of the first parameter raised to the power of the second, for each component of
+      --  the vectors.
       OP_POW,
+      --  Returns the greater of two values, for each component of the vectors.
       OP_MAX,
+      --  Returns the lesser of two values, for each component of the vectors.
       OP_MIN,
+      --  Calculates the cross product of two vectors.
       OP_CROSS,
+      --  Returns the arc-tangent of the parameters.
       OP_ATAN2,
+      --  Returns the vector that points in the direction of reflection. a is incident vector and b is the
+      --  normal vector.
       OP_REFLECT,
+      --  Vector step operator. Returns 0.0 if a is smaller than b and 1.0 otherwise.
       OP_STEP,
+      --  Represents the size of the Operator enum.
       OP_ENUM_SIZE);
    for Operator use
      (OP_ADD => 0,
@@ -44,10 +62,12 @@ package Godot.VisualShaderNodeVectorOp is
    --  A new VisualShaderNodeVectorOp, like VisualShaderNodeVectorOp.new () in GDScript.
    function Create return VisualShaderNodeVectorOp'Class;
 
+   --  The operator to be used.
    procedure Set_Operator
      (Self : Godot.VisualShaderNodeVectorOp.VisualShaderNodeVectorOp;
       Op   : Godot.VisualShaderNodeVectorOp.Operator);
 
+   --  The operator to be used.
    function Get_Operator
      (Self : Godot.VisualShaderNodeVectorOp.VisualShaderNodeVectorOp) return Godot.VisualShaderNodeVectorOp.Operator;
 
@@ -63,16 +83,26 @@ package Godot.VisualShaderNodeVectorOp is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

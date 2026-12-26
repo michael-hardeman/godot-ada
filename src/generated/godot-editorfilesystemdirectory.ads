@@ -9,55 +9,75 @@ with Godot.Signals;
 
 package Godot.EditorFileSystemDirectory is
 
+   --  A directory for the resource filesystem.
+   --
+   --  A more generalized, low-level variation of the directory concept.
    type EditorFileSystemDirectory is new Godot.Object.Object with null record;
 
    --  A new EditorFileSystemDirectory, like EditorFileSystemDirectory.new () in GDScript.
    function Create return EditorFileSystemDirectory'Class;
 
+   --  Returns the number of subdirectories in this directory.
    function Get_Subdir_Count (Self : Godot.EditorFileSystemDirectory.EditorFileSystemDirectory) return Integer;
 
+   --  Returns the subdirectory at index Idx.
    function Get_Subdir
      (Self : Godot.EditorFileSystemDirectory.EditorFileSystemDirectory;
       Idx  : Integer) return Godot.EditorFileSystemDirectory.EditorFileSystemDirectory'Class;
 
+   --  Returns the number of files in this directory.
    function Get_File_Count (Self : Godot.EditorFileSystemDirectory.EditorFileSystemDirectory) return Integer;
 
+   --  Returns the name of the file at index Idx.
    function Get_File
      (Self : Godot.EditorFileSystemDirectory.EditorFileSystemDirectory;
       Idx  : Integer) return Godot.GString;
 
+   --  Returns the path to the file at index Idx.
    function Get_File_Path
      (Self : Godot.EditorFileSystemDirectory.EditorFileSystemDirectory;
       Idx  : Integer) return Godot.GString;
 
+   --  Returns the resource type of the file at index Idx. This returns a string such as "Resource" or
+   --  "GDScript", not a file extension such as ".gd".
    function Get_File_Type
      (Self : Godot.EditorFileSystemDirectory.EditorFileSystemDirectory;
       Idx  : Integer) return Godot.StringName;
 
+   --  Returns the name of the script class defined in the file at index Idx. If the file doesn't define a script
+   --  class using the class_name syntax, this will return an empty string.
    function Get_File_Script_Class_Name
      (Self : Godot.EditorFileSystemDirectory.EditorFileSystemDirectory;
       Idx  : Integer) return Godot.GString;
 
+   --  Returns the base class of the script class defined in the file at index Idx. If the file doesn't define a
+   --  script class using the class_name syntax, this will return an empty string.
    function Get_File_Script_Class_Extends
      (Self : Godot.EditorFileSystemDirectory.EditorFileSystemDirectory;
       Idx  : Integer) return Godot.GString;
 
+   --  Returns true if the file at index Idx imported properly.
    function Get_File_Import_Is_Valid
      (Self : Godot.EditorFileSystemDirectory.EditorFileSystemDirectory;
       Idx  : Integer) return Boolean;
 
+   --  Returns the name of this directory.
    function Get_Name (Self : Godot.EditorFileSystemDirectory.EditorFileSystemDirectory) return Godot.GString;
 
+   --  Returns the path to this directory.
    function Get_Path (Self : Godot.EditorFileSystemDirectory.EditorFileSystemDirectory) return Godot.GString;
 
+   --  Returns the parent directory for this directory or null if called on a directory at res:// or user://.
    function Get_Parent
      (Self : Godot.EditorFileSystemDirectory.EditorFileSystemDirectory)
      return Godot.EditorFileSystemDirectory.EditorFileSystemDirectory'Class;
 
+   --  Returns the index of the file with name Name or -1 if not found.
    function Find_File_Index
      (Self : Godot.EditorFileSystemDirectory.EditorFileSystemDirectory;
       Name : Godot.GString) return Integer;
 
+   --  Returns the index of the directory with name Name or -1 if not found.
    function Find_Dir_Index
      (Self : Godot.EditorFileSystemDirectory.EditorFileSystemDirectory;
       Name : Godot.GString) return Integer;

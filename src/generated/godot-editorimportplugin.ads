@@ -9,11 +9,70 @@ with Godot.Signals;
 
 package Godot.EditorImportPlugin is
 
+   --  Registers a custom resource importer in the editor. Use the class to parse any file and import it as a new
+   --  resource type.
+   --
+   --  EditorImportPlugins provide a way to extend the editor's resource import functionality. Use them to import
+   --  resources from custom files or to provide alternatives to the editor's existing importers.
+   --  EditorImportPlugins work by associating with specific file extensions and a resource type. See
+   --  Get_Recognized_Extensions and Get_Resource_Type. They may optionally specify some import presets that
+   --  affect the import process. EditorImportPlugins are responsible for creating the resources and saving them
+   --  in the .godot/imported directory (see
+   --  ProjectSettings.application/config/use_hidden_project_data_directory).
+   --  Below is an example EditorImportPlugin that imports a Mesh from a file with the extension ".special" or
+   --  ".spec":
+   --
+   --    @tool
+   --    extends EditorImportPlugin
+   --
+   --    func _get_importer_name():
+   --        return "my.special.plugin"
+   --
+   --    func _get_visible_name():
+   --        return "Special Mesh"
+   --
+   --    func _get_recognized_extensions():
+   --        return ["special", "spec"]
+   --
+   --    func _get_save_extension():
+   --        return "mesh"
+   --
+   --    func _get_resource_type():
+   --        return "Mesh"
+   --
+   --    func _get_preset_count():
+   --        return 1
+   --
+   --    func _get_preset_name(preset_index):
+   --        return "Default"
+   --
+   --    func _get_import_options(path, preset_index):
+   --        return [{"name": "my_option", "default_value": false}]
+   --
+   --    func _import(source_file, save_path, options, platform_variants, gen_files):
+   --        var file = FileAccess.open(source_file, FileAccess.READ)
+   --        if file == null:
+   --            return FAILED
+   --        var mesh = ArrayMesh.new()
+   --        # Fill the Mesh with data read in "file", left as an exercise to the reader.
+   --
+   --        var filename = save_path + "." + _get_save_extension()
+   --        return ResourceSaver.save(mesh, filename)
+   --
+   --  To use EditorImportPlugin, register it using the EditorPlugin.Add_Import_Plugin method first.
    type EditorImportPlugin is new Godot.ResourceImporter.ResourceImporter with null record;
 
    --  A new EditorImportPlugin, like EditorImportPlugin.new () in GDScript.
    function Create return EditorImportPlugin'Class;
 
+   --  This function can only be called during the Import callback and it allows manually importing resources
+   --  from it. This is useful when the imported file generates external resources that require importing (as
+   --  example, images). Custom parameters for the ".import" file can be passed via the Custom_Options.
+   --  Additionally, in cases where multiple importers can handle a file, the Custom_Importer can be specified to
+   --  force a specific one. This function performs a resource import and returns immediately with a success or
+   --  error code. Generator_Parameters defines optional extra metadata which will be stored as [code
+   --  skip-lint]generator_parameters[/code] in the remap section of the .import file, for example to store a md5
+   --  hash of the source data.
    function Append_Import_External_Resource
      (Self                 : Godot.EditorImportPlugin.EditorImportPlugin;
       Path                 : Godot.GString;
@@ -41,53 +100,86 @@ package Godot.EditorImportPlugin is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Gets the unique name of the importer.
       Get_Importer_Name :
         access function
           (Self : in out Extended)
           return Godot.GString := null;
+      --  Gets the name to display in the import window. You should choose this name as a continuation to
+      --  "Import as", e.g. "Import as Special Mesh".
       Get_Visible_Name :
         access function
           (Self : in out Extended)
           return Godot.GString := null;
+      --  Gets the number of initial presets defined by the plugin. Use Get_Import_Options to get the default
+      --  options for the preset and Get_Preset_Name to get the name of the preset.
+      --  By default, there are no presets.
       Get_Preset_Count :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Gets the name of the options preset at this index.
       Get_Preset_Name :
         access function
           (Self         : in out Extended;
            Preset_Index : Integer)
           return Godot.GString := null;
+      --  Gets the list of file extensions to associate with this loader (case-insensitive). e.g. ["obj"].
       Get_Recognized_Extensions :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Gets the options and default values for the preset at this index. Returns an Array of Dictionaries
+      --  with the following keys: name, default_value, property_hint (optional), hint_string (optional),
+      --  usage (optional).
       Get_Import_Options :
         access function
           (Self         : in out Extended;
            Path         : Godot.GString;
            Preset_Index : Integer)
           return Godot.GArray := null;
+      --  Gets the extension used to save this resource in the .godot/imported directory (see
+      --  ProjectSettings.application/config/use_hidden_project_data_directory).
       Get_Save_Extension :
         access function
           (Self : in out Extended)
           return Godot.GString := null;
+      --  Gets the Godot resource type associated with this loader. e.g. "Mesh" or "Animation".
       Get_Resource_Type :
         access function
           (Self : in out Extended)
           return Godot.GString := null;
+      --  Gets the priority of this plugin for the recognized extension. Higher priority plugins will be
+      --  preferred. The default priority is 1.0.
       Get_Priority :
         access function
           (Self : in out Extended)
           return Float := null;
+      --  Gets the order of this importer to be run when importing resources. Importers with lower import
+      --  orders will be called first, and higher values will be called later. Use this to ensure the importer
+      --  runs after the dependencies are already imported. The default import order is 0 unless overridden by
+      --  a specific importer. See ResourceImporter.ImportOrder for some predefined values.
       Get_Import_Order :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Gets the format version of this importer. Increment this version when making incompatible changes to
+      --  the format of the imported resources.
+      --  If not overridden, the format version is 0.
       Get_Format_Version :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Gets whether the import option specified by Option_Name should be visible in the Import dock. The
+      --  default implementation always returns true, making all options visible. This is mainly useful for
+      --  hiding options that depend on others if one of them is disabled.
+      --
+      --    func _get_option_visibility(path, option_name, options):
+      --        # Only show the lossy quality setting if the compression mode is set to "Lossy".
+      --        if option_name == "compress/lossy_quality" and options.has("compress/mode"):
+      --            return int(options["compress/mode"]) == COMPRESS_LOSSY # This is a constant that you set
+      --
+      --        return true
       Get_Option_Visibility :
         access function
           (Self        : in out Extended;
@@ -95,6 +187,16 @@ package Godot.EditorImportPlugin is
            Option_Name : Godot.StringName;
            Options     : Godot.Dictionary)
           return Boolean := null;
+      --  Imports Source_File with the specified import Options. Should return @GlobalScope.OK if the import
+      --  is successful.
+      --  The imported resource is expected to be saved to save_path + "." + _get_save_extension(). If a
+      --  different variant is preferred for a feature tag ($DOCS_URL/tutorials/export/feature_tags.html),
+      --  save the variant to save_path + "." + tag + "." + _get_save_extension() and add the feature tag to
+      --  Platform_Variants.
+      --  If additional resource files are generated in the resource filesystem (res://), add their full path
+      --  to Gen_Files so that the editor knows they depend on Source_File.
+      --  This method must be overridden to do the actual importing work. See this class's description for an
+      --  example of overriding this method.
       Import :
         access function
           (Self              : in out Extended;
@@ -104,10 +206,20 @@ package Godot.EditorImportPlugin is
            Platform_Variants : Godot.GArray;
            Gen_Files         : Godot.GArray)
           return Godot.Global_Scope.Error := null;
+      --  Tells whether this importer can be run in parallel on threads, or, on the contrary, it's only safe
+      --  for the editor to call it from the main thread, for one file at a time.
+      --  If this importer's implementation is thread-safe and can be run in parallel, override this with true
+      --  to optimize for concurrency.
+      --  If not overridden, returns false.
       Can_Import_Threaded :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Called when the engine compilation profile editor wants to check what build options an imported
+      --  resource needs. For example, ResourceImporterDynamicFont has a property called
+      --  ResourceImporterDynamicFont.multichannel_signed_distance_field, that depends on the engine to be
+      --  build with the "msdfgen" module. If that resource happened to be a custom one, it would be handled
+      --  like this: (Godot's _get_build_dependencies; in full: Godot.ResourceImporter.Extension)
       Get_Build_Dependencies :
         access function
           (Self : in out Extended;

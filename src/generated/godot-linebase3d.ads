@@ -10,11 +10,16 @@ limited with Godot.InputEvent;
 
 package Godot.LineBase3D is
 
+   --  A base class to draw a 3D line in space.
    type LineBase3D is new Godot.GeometryInstance3D.GeometryInstance3D with null record;
 
    type MeshAlignment is
+      --  Align the line normal to the local Y axis of the line node.
      (MESH_ALIGNMENT_LOCAL,
+      --  Align the normal of each section of the LineBase3D to face the camera.
+      --  See also SpriteBase3D.billboard and BaseMaterial3D.BillboardMode
       MESH_ALIGNMENT_BILLBOARD,
+      --  Represents the size of the MeshAlignment enum.
       MESH_ALIGNMENT_MAX);
    for MeshAlignment use
      (MESH_ALIGNMENT_LOCAL => 0,
@@ -23,8 +28,11 @@ package Godot.LineBase3D is
    for MeshAlignment'Size use 64;
 
    type TilingMode is
+      --  Assign UVs from 0 to 1 across the length of the line.
      (TILING_MODE_STRETCH,
+      --  Assign UVs from 0 to current length, across the length of the line.
       TILING_MODE_TILE,
+      --  Represents the size of the TilingMode enum.
       TILING_MAX);
    for TilingMode use
      (TILING_MODE_STRETCH => 0,
@@ -33,9 +41,13 @@ package Godot.LineBase3D is
    for TilingMode'Size use 64;
 
    type MaterialMode is
+      --  Assign a built-in mix material to the line.
      (MATERIAL_MODE_MIX,
+      --  Assign a built-in additive material to the line.
       MATERIAL_MODE_ADD,
+      --  Assign a custom material to the line.
       MATERIAL_MODE_CUSTOM,
+      --  Represents the size of the MaterialMode enum.
       MATERIAL_MODE_MAX);
    for MaterialMode use
      (MATERIAL_MODE_MIX => 0,
@@ -59,47 +71,82 @@ package Godot.LineBase3D is
         access function
           (Self : in out Extended)
           return Godot.AABB := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

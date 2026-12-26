@@ -9,55 +9,83 @@ with Godot.SyntaxHighlighter;
 
 package Godot.CodeHighlighter is
 
+   --  A syntax highlighter intended for code.
+   --
+   --  By adjusting various properties of this resource, you can change the colors of strings, comments, numbers,
+   --  and other text patterns inside a TextEdit control.
    type CodeHighlighter is new Godot.SyntaxHighlighter.SyntaxHighlighter with null record;
 
    --  A new CodeHighlighter, like CodeHighlighter.new () in GDScript.
    function Create return CodeHighlighter'Class;
 
+   --  Sets the color for a keyword.
+   --  The keyword cannot contain any symbols except '_'.
    procedure Add_Keyword_Color
      (Self        : Godot.CodeHighlighter.CodeHighlighter;
       Keyword     : Godot.GString;
       Color_Value : Godot.Color);
 
+   --  Removes the keyword.
    procedure Remove_Keyword_Color (Self : Godot.CodeHighlighter.CodeHighlighter; Keyword : Godot.GString);
 
+   --  Returns true if the keyword exists, else false.
    function Has_Keyword_Color (Self : Godot.CodeHighlighter.CodeHighlighter; Keyword : Godot.GString) return Boolean;
 
+   --  Returns the color for a keyword.
    function Get_Keyword_Color
      (Self    : Godot.CodeHighlighter.CodeHighlighter;
       Keyword : Godot.GString) return Godot.Color;
 
+   --  Sets the keyword colors. All existing keywords will be removed. The Dictionary key is the keyword. The
+   --  value is the keyword color.
    procedure Set_Keyword_Colors (Self : Godot.CodeHighlighter.CodeHighlighter; Keywords : Godot.Dictionary);
 
+   --  Removes all keywords.
    procedure Clear_Keyword_Colors (Self : Godot.CodeHighlighter.CodeHighlighter);
 
+   --  Sets the keyword colors. All existing keywords will be removed. The Dictionary key is the keyword. The
+   --  value is the keyword color.
    function Get_Keyword_Colors (Self : Godot.CodeHighlighter.CodeHighlighter) return Godot.Dictionary;
 
+   --  Sets the color for a member keyword.
+   --  The member keyword cannot contain any symbols except '_'.
+   --  It will not be highlighted if preceded by a '.'.
    procedure Add_Member_Keyword_Color
      (Self           : Godot.CodeHighlighter.CodeHighlighter;
       Member_Keyword : Godot.GString;
       Color_Value    : Godot.Color);
 
+   --  Removes the member keyword.
    procedure Remove_Member_Keyword_Color
      (Self           : Godot.CodeHighlighter.CodeHighlighter;
       Member_Keyword : Godot.GString);
 
+   --  Returns true if the member keyword exists, else false.
    function Has_Member_Keyword_Color
      (Self           : Godot.CodeHighlighter.CodeHighlighter;
       Member_Keyword : Godot.GString) return Boolean;
 
+   --  Returns the color for a member keyword.
    function Get_Member_Keyword_Color
      (Self           : Godot.CodeHighlighter.CodeHighlighter;
       Member_Keyword : Godot.GString) return Godot.Color;
 
+   --  Sets the member keyword colors. All existing member keyword will be removed. The Dictionary key is the
+   --  member keyword. The value is the member keyword color.
    procedure Set_Member_Keyword_Colors
      (Self           : Godot.CodeHighlighter.CodeHighlighter;
       Member_Keyword : Godot.Dictionary);
 
+   --  Removes all member keywords.
    procedure Clear_Member_Keyword_Colors (Self : Godot.CodeHighlighter.CodeHighlighter);
 
+   --  Sets the member keyword colors. All existing member keyword will be removed. The Dictionary key is the
+   --  member keyword. The value is the member keyword color.
    function Get_Member_Keyword_Colors (Self : Godot.CodeHighlighter.CodeHighlighter) return Godot.Dictionary;
 
+   --  Adds a color region (such as for comments or strings) from Start_Key to End_Key. Both keys should be
+   --  symbols, and Start_Key must not be shared with other delimiters.
+   --  If Line_Only is true or End_Key is an empty String, the region does not carry over to the next line.
    procedure Add_Color_Region
      (Self        : Godot.CodeHighlighter.CodeHighlighter;
       Start_Key   : Godot.GString;
@@ -65,30 +93,47 @@ package Godot.CodeHighlighter is
       Color_Value : Godot.Color;
       Line_Only   : Boolean := False);
 
+   --  Removes the color region that uses that start key.
    procedure Remove_Color_Region (Self : Godot.CodeHighlighter.CodeHighlighter; Start_Key : Godot.GString);
 
+   --  Returns true if the start key exists, else false.
    function Has_Color_Region (Self : Godot.CodeHighlighter.CodeHighlighter; Start_Key : Godot.GString) return Boolean;
 
+   --  Sets the color regions. All existing regions will be removed. The Dictionary key is the region start and
+   --  end key, separated by a space. The value is the region color.
    procedure Set_Color_Regions (Self : Godot.CodeHighlighter.CodeHighlighter; Color_Regions : Godot.Dictionary);
 
+   --  Removes all color regions.
    procedure Clear_Color_Regions (Self : Godot.CodeHighlighter.CodeHighlighter);
 
+   --  Sets the color regions. All existing regions will be removed. The Dictionary key is the region start and
+   --  end key, separated by a space. The value is the region color.
    function Get_Color_Regions (Self : Godot.CodeHighlighter.CodeHighlighter) return Godot.Dictionary;
 
+   --  Sets color for functions. A function is a non-keyword string followed by a '('.
    procedure Set_Function_Color (Self : Godot.CodeHighlighter.CodeHighlighter; Color_Value : Godot.Color);
 
+   --  Sets color for functions. A function is a non-keyword string followed by a '('.
    function Get_Function_Color (Self : Godot.CodeHighlighter.CodeHighlighter) return Godot.Color;
 
+   --  Sets the color for numbers.
    procedure Set_Number_Color (Self : Godot.CodeHighlighter.CodeHighlighter; Color_Value : Godot.Color);
 
+   --  Sets the color for numbers.
    function Get_Number_Color (Self : Godot.CodeHighlighter.CodeHighlighter) return Godot.Color;
 
+   --  Sets the color for symbols.
    procedure Set_Symbol_Color (Self : Godot.CodeHighlighter.CodeHighlighter; Color_Value : Godot.Color);
 
+   --  Sets the color for symbols.
    function Get_Symbol_Color (Self : Godot.CodeHighlighter.CodeHighlighter) return Godot.Color;
 
+   --  Sets color for member variables. A member variable is non-keyword, non-function string proceeded with a
+   --  '.'.
    procedure Set_Member_Variable_Color (Self : Godot.CodeHighlighter.CodeHighlighter; Color_Value : Godot.Color);
 
+   --  Sets color for member variables. A member variable is non-keyword, non-function string proceeded with a
+   --  '.'.
    function Get_Member_Variable_Color (Self : Godot.CodeHighlighter.CodeHighlighter) return Godot.Color;
 
    --  Make Extended, an Ada type derived from CodeHighlighter, a new Godot class named Name. Give the procedures
@@ -102,27 +147,43 @@ package Godot.CodeHighlighter is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Virtual method which can be overridden to return syntax highlighting data. (Godot's
+      --  _get_line_syntax_highlighting; in full: Godot.SyntaxHighlighter.Extension)
       Get_Line_Syntax_Highlighting :
         access function
           (Self : in out Extended;
            Line : Integer)
           return Godot.Dictionary := null;
+      --  Virtual method which can be overridden to clear any local caches. (Godot's
+      --  _clear_highlighting_cache; in full: Godot.SyntaxHighlighter.Extension)
       Clear_Highlighting_Cache :
         access procedure
           (Self : in out Extended) := null;
+      --  Virtual method which can be overridden to update any local caches. (Godot's _update_cache; in full:
+      --  Godot.SyntaxHighlighter.Extension)
       Update_Cache :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

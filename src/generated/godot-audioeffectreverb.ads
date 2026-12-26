@@ -10,41 +10,75 @@ limited with Godot.AudioEffectInstance;
 
 package Godot.AudioEffectReverb is
 
+   --  Adds a reverberation audio effect to an audio bus.
+   --  Emulates an echo by playing a blurred version of the input audio.
+   --
+   --  A "reverb" effect plays the input audio back continuously, decaying over a period of time. It simulates
+   --  sounds in different kinds of spaces, ranging from small rooms, to big caverns.
+   --  See also AudioEffectDelay for a non-blurry type of echo.
    type AudioEffectReverb is new Godot.AudioEffect.AudioEffect with null record;
 
    --  A new AudioEffectReverb, like AudioEffectReverb.new () in GDScript.
    function Create return AudioEffectReverb'Class;
 
+   --  Time between the original audio and the early reflections of the reverb signal, in milliseconds. Value can
+   --  range from 20 to 500.
    procedure Set_Predelay_Msec (Self : Godot.AudioEffectReverb.AudioEffectReverb; Msec : Float);
 
+   --  Time between the original audio and the early reflections of the reverb signal, in milliseconds. Value can
+   --  range from 20 to 500.
    function Get_Predelay_Msec (Self : Godot.AudioEffectReverb.AudioEffectReverb) return Float;
 
+   --  Gain of early reflection copies. At higher values, early reflection copies are louder and ring out for
+   --  longer. Value can range from 0 to 1.
    procedure Set_Predelay_Feedback (Self : Godot.AudioEffectReverb.AudioEffectReverb; Feedback : Float);
 
+   --  Gain of early reflection copies. At higher values, early reflection copies are louder and ring out for
+   --  longer. Value can range from 0 to 1.
    function Get_Predelay_Feedback (Self : Godot.AudioEffectReverb.AudioEffectReverb) return Float;
 
+   --  Dimensions of simulated room. Bigger means more echoes. Value can range from 0 to 1.
    procedure Set_Room_Size (Self : Godot.AudioEffectReverb.AudioEffectReverb; Size : Float);
 
+   --  Dimensions of simulated room. Bigger means more echoes. Value can range from 0 to 1.
    function Get_Room_Size (Self : Godot.AudioEffectReverb.AudioEffectReverb) return Float;
 
+   --  Defines how reflective the imaginary room's walls are. The more reflective, the more high frequency
+   --  content the reverb has. Value can range from 0 to 1.
    procedure Set_Damping (Self : Godot.AudioEffectReverb.AudioEffectReverb; Amount : Float);
 
+   --  Defines how reflective the imaginary room's walls are. The more reflective, the more high frequency
+   --  content the reverb has. Value can range from 0 to 1.
    function Get_Damping (Self : Godot.AudioEffectReverb.AudioEffectReverb) return Float;
 
+   --  Widens or narrows the stereo image of the reverb tail. At 1, it fully widens. Value can range from 0 to 1.
    procedure Set_Spread (Self : Godot.AudioEffectReverb.AudioEffectReverb; Amount : Float);
 
+   --  Widens or narrows the stereo image of the reverb tail. At 1, it fully widens. Value can range from 0 to 1.
    function Get_Spread (Self : Godot.AudioEffectReverb.AudioEffectReverb) return Float;
 
+   --  The volume ratio of the original audio. At 0, only the modified audio is outputted. Value can range from 0
+   --  to 1.
    procedure Set_Dry (Self : Godot.AudioEffectReverb.AudioEffectReverb; Amount : Float);
 
+   --  The volume ratio of the original audio. At 0, only the modified audio is outputted. Value can range from 0
+   --  to 1.
    function Get_Dry (Self : Godot.AudioEffectReverb.AudioEffectReverb) return Float;
 
+   --  The volume ratio of the modified audio. At 0, only the original audio is outputted. Value can range from 0
+   --  to 1.
    procedure Set_Wet (Self : Godot.AudioEffectReverb.AudioEffectReverb; Amount : Float);
 
+   --  The volume ratio of the modified audio. At 0, only the original audio is outputted. Value can range from 0
+   --  to 1.
    function Get_Wet (Self : Godot.AudioEffectReverb.AudioEffectReverb) return Float;
 
+   --  High-pass filter allows frequencies higher than a certain cutoff threshold and attenuates frequencies
+   --  lower than the cutoff threshold. Value can range from 0 to 1.
    procedure Set_Hpf (Self : Godot.AudioEffectReverb.AudioEffectReverb; Amount : Float);
 
+   --  High-pass filter allows frequencies higher than a certain cutoff threshold and attenuates frequencies
+   --  lower than the cutoff threshold. Value can range from 0 to 1.
    function Get_Hpf (Self : Godot.AudioEffectReverb.AudioEffectReverb) return Float;
 
    --  Make Extended, an Ada type derived from AudioEffectReverb, a new Godot class named Name. Give the
@@ -59,20 +93,33 @@ package Godot.AudioEffectReverb is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the AudioEffectInstance created when this effect is applied on a
+      --  bus in the editor's Audio panel, or through AudioServer.Add_Bus_Effect. (Godot's _instantiate; in
+      --  full: Godot.AudioEffect.Extension)
       Instantiate :
         access function
           (Self : in out Extended)
           return Godot.AudioEffectInstance.AudioEffectInstance'Class := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

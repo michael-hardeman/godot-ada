@@ -11,6 +11,14 @@ limited with Godot.TranslationDomain;
 
 package Godot.TranslationServer is
 
+   --  The server responsible for language translations.
+   --
+   --  The translation server is the API backend that manages all language translations.
+   --  Translations are stored in TranslationDomains, which can be accessed by name. The most commonly used
+   --  translation domain is the main translation domain. It always exists and can be accessed using an empty
+   --  StringName. The translation server provides wrapper methods for accessing the main translation domain
+   --  directly, without having to fetch the translation domain first. Custom translation domains are mainly for
+   --  advanced usages like editor plugins. Names starting with godot. are reserved for engine internals.
    type TranslationServer is new Godot.Object.Object with null record;
 
    --  The engine's one instance of this class.
@@ -19,53 +27,77 @@ package Godot.TranslationServer is
    --  A new TranslationServer, like TranslationServer.new () in GDScript.
    function Create return TranslationServer'Class;
 
+   --  Sets the locale of the project. The Locale string will be standardized to match known locales (e.g. en-US
+   --  would be matched to en_US).
+   --  If translations have been loaded beforehand for the new locale, they will be applied.
    procedure Set_Locale (Self : Godot.TranslationServer.TranslationServer; Locale : Godot.GString);
 
+   --  Returns the current locale of the project.
+   --  See also OS.Get_Locale and OS.Get_Locale_Language to query the locale of the user system.
    function Get_Locale (Self : Godot.TranslationServer.TranslationServer) return Godot.GString;
 
+   --  Returns the current locale of the editor.
+   --  Note: When called from an exported project returns the same value as Get_Locale.
    function Get_Tool_Locale (Self : Godot.TranslationServer.TranslationServer) return Godot.GString;
 
+   --  Compares two locales and returns a similarity score between 0 (no match) and 10 (full match).
    function Compare_Locales
      (Self     : Godot.TranslationServer.TranslationServer;
       Locale_A : Godot.GString;
       Locale_B : Godot.GString) return Integer;
 
+   --  Returns a Locale string standardized to match known locales (e.g. en-US would be matched to en_US). If
+   --  Add_Defaults is true, the locale may have a default script or country added.
    function Standardize_Locale
      (Self         : Godot.TranslationServer.TranslationServer;
       Locale       : Godot.GString;
       Add_Defaults : Boolean := False) return Godot.GString;
 
+   --  Returns array of known language codes.
    function Get_All_Languages (Self : Godot.TranslationServer.TranslationServer) return Godot.PackedStringArray;
 
+   --  Returns a readable language name for the Language code.
    function Get_Language_Name
      (Self     : Godot.TranslationServer.TranslationServer;
       Language : Godot.GString) return Godot.GString;
 
+   --  Returns an array of known script codes.
    function Get_All_Scripts (Self : Godot.TranslationServer.TranslationServer) return Godot.PackedStringArray;
 
+   --  Returns a readable script name for the Script code.
    function Get_Script_Name
      (Self   : Godot.TranslationServer.TranslationServer;
       Script : Godot.GString) return Godot.GString;
 
+   --  Returns an array of known country codes.
    function Get_All_Countries (Self : Godot.TranslationServer.TranslationServer) return Godot.PackedStringArray;
 
+   --  Returns a readable country name for the Country code.
    function Get_Country_Name
      (Self    : Godot.TranslationServer.TranslationServer;
       Country : Godot.GString) return Godot.GString;
 
+   --  Returns a locale's language and its variant (e.g. "en_US" would return "English (United States)").
    function Get_Locale_Name
      (Self   : Godot.TranslationServer.TranslationServer;
       Locale : Godot.GString) return Godot.GString;
 
+   --  Returns the default plural rules for the Locale.
    function Get_Plural_Rules
      (Self   : Godot.TranslationServer.TranslationServer;
       Locale : Godot.GString) return Godot.GString;
 
+   --  Returns the current locale's translation for the given message and context.
+   --  Note: This method always uses the main translation domain.
    function Translate
      (Self    : Godot.TranslationServer.TranslationServer;
       Message : Godot.StringName;
       Context : Godot.StringName := "") return Godot.StringName;
 
+   --  Returns the current locale's translation for the given message, plural message and context.
+   --  The number N is the number or quantity of the plural object. It will be used to guide the translation
+   --  system to fetch the correct plural form for the selected language.
+   --  Note: This method always uses the main translation domain.
    function Translate_Plural
      (Self           : Godot.TranslationServer.TranslationServer;
       Message        : Godot.StringName;
@@ -73,68 +105,95 @@ package Godot.TranslationServer is
       N              : Integer;
       Context        : Godot.StringName := "") return Godot.StringName;
 
+   --  Adds a translation to the main translation domain.
    procedure Add_Translation
      (Self              : Godot.TranslationServer.TranslationServer;
       Translation_Value : Godot.Translation.Translation'Class);
 
+   --  Removes the given translation from the main translation domain.
    procedure Remove_Translation
      (Self              : Godot.TranslationServer.TranslationServer;
       Translation_Value : Godot.Translation.Translation'Class);
 
+   --  Returns the Translation instance that best matches Locale in the main translation domain. Returns null if
+   --  there are no matches.
    function Get_Translation_Object
      (Self   : Godot.TranslationServer.TranslationServer;
       Locale : Godot.GString) return Godot.Translation.Translation'Class;
 
+   --  Returns all available Translation instances in the main translation domain as added by Add_Translation.
    --  Godot types: the result is Array[Translation].
    function Get_Translations (Self : Godot.TranslationServer.TranslationServer) return Godot.GArray;
 
+   --  Returns the Translation instances in the main translation domain that match Locale (see Compare_Locales).
+   --  If Exact is true, only instances whose locale exactly equals Locale will be returned.
    --  Godot types: the result is Array[Translation].
    function Find_Translations
      (Self   : Godot.TranslationServer.TranslationServer;
       Locale : Godot.GString;
       Exact  : Boolean) return Godot.GArray;
 
+   --  Returns true if there are any Translation instances in the main translation domain that match Locale (see
+   --  Compare_Locales). If Exact is true, only instances whose locale exactly equals Locale are considered.
    function Has_Translation_For_Locale
      (Self   : Godot.TranslationServer.TranslationServer;
       Locale : Godot.GString;
       Exact  : Boolean) return Boolean;
 
+   --  Returns true if the main translation domain contains the given Translation.
    function Has_Translation
      (Self              : Godot.TranslationServer.TranslationServer;
       Translation_Value : Godot.Translation.Translation'Class) return Boolean;
 
+   --  Returns true if a translation domain with the specified name exists.
    function Has_Domain (Self : Godot.TranslationServer.TranslationServer; Domain : Godot.StringName) return Boolean;
 
+   --  Returns the translation domain with the specified name. An empty translation domain will be created and
+   --  added if it does not exist.
    function Get_Or_Add_Domain
      (Self   : Godot.TranslationServer.TranslationServer;
       Domain : Godot.StringName) return Godot.TranslationDomain.TranslationDomain'Class;
 
+   --  Removes the translation domain with the specified name.
+   --  Note: Trying to remove the main translation domain is an error.
    procedure Remove_Domain (Self : Godot.TranslationServer.TranslationServer; Domain : Godot.StringName);
 
+   --  Removes all translations from the main translation domain.
    procedure Clear (Self : Godot.TranslationServer.TranslationServer);
 
+   --  Returns an array of all loaded locales of the project.
    function Get_Loaded_Locales (Self : Godot.TranslationServer.TranslationServer) return Godot.PackedStringArray;
 
+   --  Converts a number from Western Arabic (0..9) to the numeral system used in the given Locale.
    function Format_Number
      (Self   : Godot.TranslationServer.TranslationServer;
       Number : Godot.GString;
       Locale : Godot.GString) return Godot.GString;
 
+   --  Returns the percent sign used in the given Locale.
    function Get_Percent_Sign
      (Self   : Godot.TranslationServer.TranslationServer;
       Locale : Godot.GString) return Godot.GString;
 
+   --  Converts Number from the numeral system used in the given Locale to Western Arabic (0..9).
    function Parse_Number
      (Self   : Godot.TranslationServer.TranslationServer;
       Number : Godot.GString;
       Locale : Godot.GString) return Godot.GString;
 
+   --  If true, enables the use of pseudolocalization on the main translation domain. See
+   --  ProjectSettings.internationalization/pseudolocalization/use_pseudolocalization for details.
    function Is_Pseudolocalization_Enabled (Self : Godot.TranslationServer.TranslationServer) return Boolean;
 
+   --  If true, enables the use of pseudolocalization on the main translation domain. See
+   --  ProjectSettings.internationalization/pseudolocalization/use_pseudolocalization for details.
    procedure Set_Pseudolocalization_Enabled (Self : Godot.TranslationServer.TranslationServer; Enabled : Boolean);
 
+   --  Reparses the pseudolocalization options and reloads the translation for the main translation domain.
    procedure Reload_Pseudolocalization (Self : Godot.TranslationServer.TranslationServer);
 
+   --  Returns the pseudolocalized string based on the Message passed in.
+   --  Note: This method always uses the main translation domain.
    function Pseudolocalize
      (Self    : Godot.TranslationServer.TranslationServer;
       Message : Godot.StringName) return Godot.StringName;

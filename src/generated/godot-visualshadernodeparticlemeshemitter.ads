@@ -10,31 +10,41 @@ limited with Godot.Mesh;
 
 package Godot.VisualShaderNodeParticleMeshEmitter is
 
+   --  A visual shader node that makes particles emitted in a shape defined by a Mesh.
+   --
+   --  VisualShaderNodeParticleEmitter that makes the particles emitted in a shape of the assigned mesh. It will
+   --  emit from the mesh's surfaces, either all or only the specified one.
    type VisualShaderNodeParticleMeshEmitter is new Godot.VisualShaderNodeParticleEmitter.VisualShaderNodeParticleEmitter
      with null record;
 
    --  A new VisualShaderNodeParticleMeshEmitter, like VisualShaderNodeParticleMeshEmitter.new () in GDScript.
    function Create return VisualShaderNodeParticleMeshEmitter'Class;
 
+   --  The Mesh that defines emission shape.
    procedure Set_Mesh
      (Self       : Godot.VisualShaderNodeParticleMeshEmitter.VisualShaderNodeParticleMeshEmitter;
       Mesh_Value : Godot.Mesh.Mesh'Class);
 
+   --  The Mesh that defines emission shape.
    function Get_Mesh
      (Self : Godot.VisualShaderNodeParticleMeshEmitter.VisualShaderNodeParticleMeshEmitter)
      return Godot.Mesh.Mesh'Class;
 
+   --  If true, the particles will emit from all surfaces of the mesh.
    procedure Set_Use_All_Surfaces
      (Self    : Godot.VisualShaderNodeParticleMeshEmitter.VisualShaderNodeParticleMeshEmitter;
       Enabled : Boolean);
 
+   --  If true, the particles will emit from all surfaces of the mesh.
    function Is_Use_All_Surfaces
      (Self : Godot.VisualShaderNodeParticleMeshEmitter.VisualShaderNodeParticleMeshEmitter) return Boolean;
 
+   --  Index of the surface that emits particles. use_all_surfaces must be false for this to take effect.
    procedure Set_Surface_Index
      (Self          : Godot.VisualShaderNodeParticleMeshEmitter.VisualShaderNodeParticleMeshEmitter;
       Surface_Index : Integer);
 
+   --  Index of the surface that emits particles. use_all_surfaces must be false for this to take effect.
    function Get_Surface_Index
      (Self : Godot.VisualShaderNodeParticleMeshEmitter.VisualShaderNodeParticleMeshEmitter) return Integer;
 
@@ -50,16 +60,26 @@ package Godot.VisualShaderNodeParticleMeshEmitter is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

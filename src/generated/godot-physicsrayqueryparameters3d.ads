@@ -10,11 +10,22 @@ with Interfaces;
 
 package Godot.PhysicsRayQueryParameters3D is
 
+   --  Provides parameters for PhysicsDirectSpaceState3D.Intersect_Ray.
+   --
+   --  By changing various properties of this object, such as the ray position, you can configure the parameters
+   --  for PhysicsDirectSpaceState3D.Intersect_Ray.
+   --  Note: For optimal performance results, it is recommended to create this object in advance, store it, and
+   --  reuse it for every subsequent query.
    type PhysicsRayQueryParameters3D is new Godot.RefCounted.RefCounted with null record;
 
    --  A new PhysicsRayQueryParameters3D, like PhysicsRayQueryParameters3D.new () in GDScript.
    function Create return PhysicsRayQueryParameters3D'Class;
 
+   --  Returns a new, pre-configured PhysicsRayQueryParameters3D object. Use it to quickly create query
+   --  parameters using the most common options.
+   --
+   --    var query = PhysicsRayQueryParameters3D.create(position, position + Vector3(0, -10, 0))
+   --    var collision = get_world_3d().direct_space_state.intersect_ray(query)
    --  Godot types: Exclude is Array[RID].
    function Create
      (From           : Godot.Vector3;
@@ -23,54 +34,86 @@ package Godot.PhysicsRayQueryParameters3D is
       Exclude        : Godot.GArray := Godot.Empty)
      return Godot.PhysicsRayQueryParameters3D.PhysicsRayQueryParameters3D'Class;
 
+   --  The starting point of the ray being queried for, in global coordinates.
    procedure Set_From (Self : Godot.PhysicsRayQueryParameters3D.PhysicsRayQueryParameters3D; From : Godot.Vector3);
 
+   --  The starting point of the ray being queried for, in global coordinates.
    function Get_From (Self : Godot.PhysicsRayQueryParameters3D.PhysicsRayQueryParameters3D) return Godot.Vector3;
 
+   --  The ending point of the ray being queried for, in global coordinates.
    procedure Set_To (Self : Godot.PhysicsRayQueryParameters3D.PhysicsRayQueryParameters3D; To : Godot.Vector3);
 
+   --  The ending point of the ray being queried for, in global coordinates.
    function Get_To (Self : Godot.PhysicsRayQueryParameters3D.PhysicsRayQueryParameters3D) return Godot.Vector3;
 
+   --  The physics layers the query will detect (as a bitmask). By default, all collision layers are detected.
+   --  See Collision layers and masks
+   --  ($DOCS_URL/tutorials/physics/physics_introduction.html#collision-layers-and-masks) in the documentation
+   --  for more information.
    procedure Set_Collision_Mask
      (Self           : Godot.PhysicsRayQueryParameters3D.PhysicsRayQueryParameters3D;
       Collision_Mask : Interfaces.Unsigned_32);
 
+   --  The physics layers the query will detect (as a bitmask). By default, all collision layers are detected.
+   --  See Collision layers and masks
+   --  ($DOCS_URL/tutorials/physics/physics_introduction.html#collision-layers-and-masks) in the documentation
+   --  for more information.
    function Get_Collision_Mask
      (Self : Godot.PhysicsRayQueryParameters3D.PhysicsRayQueryParameters3D) return Interfaces.Unsigned_32;
 
+   --  The list of object RIDs that will be excluded from collisions. Use CollisionObject3D.Get_Rid to get the
+   --  RID associated with a CollisionObject3D-derived node.
+   --  Note: The returned array is copied and any changes to it will not update the original property value. To
+   --  update the value you need to modify the returned array, and then assign it to the property again.
    --  Godot types: Exclude is Array[RID].
    procedure Set_Exclude
      (Self    : Godot.PhysicsRayQueryParameters3D.PhysicsRayQueryParameters3D;
       Exclude : Godot.GArray);
 
+   --  The list of object RIDs that will be excluded from collisions. Use CollisionObject3D.Get_Rid to get the
+   --  RID associated with a CollisionObject3D-derived node.
+   --  Note: The returned array is copied and any changes to it will not update the original property value. To
+   --  update the value you need to modify the returned array, and then assign it to the property again.
    --  Godot types: the result is Array[RID].
    function Get_Exclude (Self : Godot.PhysicsRayQueryParameters3D.PhysicsRayQueryParameters3D) return Godot.GArray;
 
+   --  If true, the query will take PhysicsBody3Ds into account.
    procedure Set_Collide_With_Bodies
      (Self   : Godot.PhysicsRayQueryParameters3D.PhysicsRayQueryParameters3D;
       Enable : Boolean);
 
+   --  If true, the query will take PhysicsBody3Ds into account.
    function Is_Collide_With_Bodies_Enabled
      (Self : Godot.PhysicsRayQueryParameters3D.PhysicsRayQueryParameters3D) return Boolean;
 
+   --  If true, the query will take Area3Ds into account.
    procedure Set_Collide_With_Areas
      (Self   : Godot.PhysicsRayQueryParameters3D.PhysicsRayQueryParameters3D;
       Enable : Boolean);
 
+   --  If true, the query will take Area3Ds into account.
    function Is_Collide_With_Areas_Enabled
      (Self : Godot.PhysicsRayQueryParameters3D.PhysicsRayQueryParameters3D) return Boolean;
 
+   --  If true, the query will detect a hit when starting inside shapes. In this case the collision normal will
+   --  be Vector3(0, 0, 0). Does not affect concave polygon shapes or heightmap shapes.
    procedure Set_Hit_From_Inside
      (Self   : Godot.PhysicsRayQueryParameters3D.PhysicsRayQueryParameters3D;
       Enable : Boolean);
 
+   --  If true, the query will detect a hit when starting inside shapes. In this case the collision normal will
+   --  be Vector3(0, 0, 0). Does not affect concave polygon shapes or heightmap shapes.
    function Is_Hit_From_Inside_Enabled
      (Self : Godot.PhysicsRayQueryParameters3D.PhysicsRayQueryParameters3D) return Boolean;
 
+   --  If true, the query will hit back faces with concave polygon shapes with back face enabled or heightmap
+   --  shapes.
    procedure Set_Hit_Back_Faces
      (Self   : Godot.PhysicsRayQueryParameters3D.PhysicsRayQueryParameters3D;
       Enable : Boolean);
 
+   --  If true, the query will hit back faces with concave polygon shapes with back face enabled or heightmap
+   --  shapes.
    function Is_Hit_Back_Faces_Enabled
      (Self : Godot.PhysicsRayQueryParameters3D.PhysicsRayQueryParameters3D) return Boolean;
 

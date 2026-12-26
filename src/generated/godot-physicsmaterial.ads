@@ -9,25 +9,49 @@ with Godot.Signals;
 
 package Godot.PhysicsMaterial is
 
+   --  Holds physics-related properties of a surface, namely its roughness and bounciness.
+   --
+   --  Holds physics-related properties of a surface, namely its roughness and bounciness. This class is used to
+   --  apply these properties to a physics body.
    type PhysicsMaterial is new Godot.Resource.Resource with null record;
 
    --  A new PhysicsMaterial, like PhysicsMaterial.new () in GDScript.
    function Create return PhysicsMaterial'Class;
 
+   --  The body's friction. Values range from 0 (frictionless) to 1 (maximum friction).
    procedure Set_Friction (Self : Godot.PhysicsMaterial.PhysicsMaterial; Friction : Float);
 
+   --  The body's friction. Values range from 0 (frictionless) to 1 (maximum friction).
    function Get_Friction (Self : Godot.PhysicsMaterial.PhysicsMaterial) return Float;
 
+   --  If true, the physics engine will use the friction of the object marked as "rough" when two objects
+   --  collide. If false, the physics engine will use the lowest friction of all colliding objects instead. If
+   --  true for both colliding objects, the physics engine will use the highest friction.
    procedure Set_Rough (Self : Godot.PhysicsMaterial.PhysicsMaterial; Rough : Boolean);
 
+   --  If true, the physics engine will use the friction of the object marked as "rough" when two objects
+   --  collide. If false, the physics engine will use the lowest friction of all colliding objects instead. If
+   --  true for both colliding objects, the physics engine will use the highest friction.
    function Is_Rough (Self : Godot.PhysicsMaterial.PhysicsMaterial) return Boolean;
 
+   --  The body's bounciness. Values range from 0 (no bounce) to 1 (full bounciness).
+   --  Note: Even with bounce set to 1.0, some energy will be lost over time due to linear and angular damping.
+   --  To have a physics body that preserves all its energy over time, set bounce to 1.0, the body's linear damp
+   --  mode to Replace (if applicable), its linear damp to 0.0, its angular damp mode to Replace (if applicable),
+   --  and its angular damp to 0.0.
    procedure Set_Bounce (Self : Godot.PhysicsMaterial.PhysicsMaterial; Bounce : Float);
 
+   --  The body's bounciness. Values range from 0 (no bounce) to 1 (full bounciness).
+   --  Note: Even with bounce set to 1.0, some energy will be lost over time due to linear and angular damping.
+   --  To have a physics body that preserves all its energy over time, set bounce to 1.0, the body's linear damp
+   --  mode to Replace (if applicable), its linear damp to 0.0, its angular damp mode to Replace (if applicable),
+   --  and its angular damp to 0.0.
    function Get_Bounce (Self : Godot.PhysicsMaterial.PhysicsMaterial) return Float;
 
+   --  If true, subtracts the bounciness from the colliding object's bounciness instead of adding it.
    procedure Set_Absorbent (Self : Godot.PhysicsMaterial.PhysicsMaterial; Absorbent : Boolean);
 
+   --  If true, subtracts the bounciness from the colliding object's bounciness instead of adding it.
    function Is_Absorbent (Self : Godot.PhysicsMaterial.PhysicsMaterial) return Boolean;
 
    --  Make Extended, an Ada type derived from PhysicsMaterial, a new Godot class named Name. Give the procedures
@@ -41,16 +65,26 @@ package Godot.PhysicsMaterial is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

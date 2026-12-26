@@ -11,19 +11,55 @@ limited with Godot.GLTFAccessor;
 
 package Godot.GLTFObjectModelProperty is
 
+   --  Describes how to access a property as defined in the glTF object model.
+   --
+   --  GLTFObjectModelProperty defines a mapping between a property in the glTF object model and a NodePath in
+   --  the Godot scene tree. This can be used to animate properties in a glTF file using the
+   --  KHR_animation_pointer extension, or to access them through an engine-agnostic script such as a behavior
+   --  graph as defined by the KHR_interactivity extension.
+   --  The glTF property is identified by JSON pointer(s) stored in json_pointers, while the Godot property it
+   --  maps to is defined by node_paths. In most cases json_pointers and node_paths will each only have one item,
+   --  but in some cases a single glTF JSON pointer will map to multiple Godot properties, or a single Godot
+   --  property will be mapped to multiple glTF JSON pointers, or it might be a many-to-many relationship.
+   --  Expression objects can be used to define conversions between the data, such as when glTF defines an angle
+   --  in radians and Godot uses degrees. The object_model_type property defines the type of data stored in the
+   --  glTF file as defined by the object model, see GLTFObjectModelType for possible values.
    type GLTFObjectModelProperty is new Godot.RefCounted.RefCounted with null record;
 
    type GLTFObjectModelType is
+      --  Unknown or not set object model type. If the object model type is set to this value, the real type
+      --  still needs to be determined.
      (GLTF_OBJECT_MODEL_TYPE_UNKNOWN,
+      --  Object model type "bool". Represented in the glTF JSON as a boolean, and encoded in a GLTFAccessor
+      --  as "SCALAR". When encoded in an accessor, a value of 0 is false, and any other value is true.
       GLTF_OBJECT_MODEL_TYPE_BOOL,
+      --  Object model type "float". Represented in the glTF JSON as a number, and encoded in a GLTFAccessor
+      --  as "SCALAR".
       GLTF_OBJECT_MODEL_TYPE_FLOAT,
+      --  Object model type "float[]". Represented in the glTF JSON as an array of numbers, and encoded in a
+      --  GLTFAccessor as "SCALAR".
       GLTF_OBJECT_MODEL_TYPE_FLOAT_ARRAY,
+      --  Object model type "float2". Represented in the glTF JSON as an array of two numbers, and encoded in
+      --  a GLTFAccessor as "VEC2".
       GLTF_OBJECT_MODEL_TYPE_FLOAT2,
+      --  Object model type "float3". Represented in the glTF JSON as an array of three numbers, and encoded
+      --  in a GLTFAccessor as "VEC3".
       GLTF_OBJECT_MODEL_TYPE_FLOAT3,
+      --  Object model type "float4". Represented in the glTF JSON as an array of four numbers, and encoded in
+      --  a GLTFAccessor as "VEC4".
       GLTF_OBJECT_MODEL_TYPE_FLOAT4,
+      --  Object model type "float2x2". Represented in the glTF JSON as an array of four numbers, and encoded
+      --  in a GLTFAccessor as "MAT2".
       GLTF_OBJECT_MODEL_TYPE_FLOAT2X2,
+      --  Object model type "float3x3". Represented in the glTF JSON as an array of nine numbers, and encoded
+      --  in a GLTFAccessor as "MAT3".
       GLTF_OBJECT_MODEL_TYPE_FLOAT3X3,
+      --  Object model type "float4x4". Represented in the glTF JSON as an array of sixteen numbers, and
+      --  encoded in a GLTFAccessor as "MAT4".
       GLTF_OBJECT_MODEL_TYPE_FLOAT4X4,
+      --  Object model type "int". Represented in the glTF JSON as a number, and encoded in a GLTFAccessor as
+      --  "SCALAR". The range of values is limited to signed integers. For KHR_interactivity, only 32-bit
+      --  integers are supported.
       GLTF_OBJECT_MODEL_TYPE_INT);
    for GLTFObjectModelType use
      (GLTF_OBJECT_MODEL_TYPE_UNKNOWN => 0,
@@ -42,64 +78,117 @@ package Godot.GLTFObjectModelProperty is
    --  A new GLTFObjectModelProperty, like GLTFObjectModelProperty.new () in GDScript.
    function Create return GLTFObjectModelProperty'Class;
 
+   --  Appends a NodePath to node_paths. This can be used by GLTFDocumentExtension classes to define how a glTF
+   --  object model property maps to a Godot property, or multiple Godot properties. Prefer using
+   --  Append_Path_To_Property for simple cases. Be sure to also call Set_Types once (the order does not matter).
    procedure Append_Node_Path
      (Self      : Godot.GLTFObjectModelProperty.GLTFObjectModelProperty;
       Node_Path : Godot.NodePath);
 
+   --  High-level wrapper over Append_Node_Path that handles the most common cases. It constructs a new NodePath
+   --  using Node_Path as a base and appends Prop_Name to the subpath. Be sure to also call Set_Types once (the
+   --  order does not matter).
    procedure Append_Path_To_Property
      (Self      : Godot.GLTFObjectModelProperty.GLTFObjectModelProperty;
       Node_Path : Godot.NodePath;
       Prop_Name : Godot.StringName);
 
+   --  The GLTF accessor type associated with this property's object_model_type. See GLTFAccessor.accessor_type
+   --  for possible values, and see GLTFObjectModelType for how the object model type maps to accessor types.
    function Get_Accessor_Type
      (Self : Godot.GLTFObjectModelProperty.GLTFObjectModelProperty) return Godot.GLTFAccessor.GLTFAccessorType;
 
+   --  If set, this Expression will be used to convert the property value from the glTF object model to the value
+   --  expected by the Godot property. This is useful when the glTF object model uses a different unit system, or
+   --  when the data needs to be transformed in some way. If null, the value will be copied as-is.
    function Get_Gltf_To_Godot_Expression
      (Self : Godot.GLTFObjectModelProperty.GLTFObjectModelProperty) return Godot.Expression.Expression'Class;
 
+   --  If set, this Expression will be used to convert the property value from the glTF object model to the value
+   --  expected by the Godot property. This is useful when the glTF object model uses a different unit system, or
+   --  when the data needs to be transformed in some way. If null, the value will be copied as-is.
    procedure Set_Gltf_To_Godot_Expression
      (Self               : Godot.GLTFObjectModelProperty.GLTFObjectModelProperty;
       Gltf_To_Godot_Expr : Godot.Expression.Expression'Class);
 
+   --  If set, this Expression will be used to convert the property value from the Godot property to the value
+   --  expected by the glTF object model. This is useful when the glTF object model uses a different unit system,
+   --  or when the data needs to be transformed in some way. If null, the value will be copied as-is.
    function Get_Godot_To_Gltf_Expression
      (Self : Godot.GLTFObjectModelProperty.GLTFObjectModelProperty) return Godot.Expression.Expression'Class;
 
+   --  If set, this Expression will be used to convert the property value from the Godot property to the value
+   --  expected by the glTF object model. This is useful when the glTF object model uses a different unit system,
+   --  or when the data needs to be transformed in some way. If null, the value will be copied as-is.
    procedure Set_Godot_To_Gltf_Expression
      (Self               : Godot.GLTFObjectModelProperty.GLTFObjectModelProperty;
       Godot_To_Gltf_Expr : Godot.Expression.Expression'Class);
 
+   --  An array of NodePaths that point to a property, or multiple properties, in the Godot scene tree. On
+   --  import, this will either be set by GLTFDocument, or by a GLTFDocumentExtension class. For simple cases,
+   --  use Append_Path_To_Property to add properties to this array.
+   --  In most cases node_paths will only have one item, but in some cases a single glTF JSON pointer will map to
+   --  multiple Godot properties. For example, a GLTFCamera or GLTFLight used on multiple glTF nodes will be
+   --  represented by multiple Godot nodes.
    --  Godot types: the result is Array[NodePath].
    function Get_Node_Paths (Self : Godot.GLTFObjectModelProperty.GLTFObjectModelProperty) return Godot.GArray;
 
+   --  Returns true if node_paths is not empty. This is used during import to determine if a
+   --  GLTFObjectModelProperty can handle converting a glTF object model property to a Godot property.
    function Has_Node_Paths (Self : Godot.GLTFObjectModelProperty.GLTFObjectModelProperty) return Boolean;
 
+   --  An array of NodePaths that point to a property, or multiple properties, in the Godot scene tree. On
+   --  import, this will either be set by GLTFDocument, or by a GLTFDocumentExtension class. For simple cases,
+   --  use Append_Path_To_Property to add properties to this array.
+   --  In most cases node_paths will only have one item, but in some cases a single glTF JSON pointer will map to
+   --  multiple Godot properties. For example, a GLTFCamera or GLTFLight used on multiple glTF nodes will be
+   --  represented by multiple Godot nodes.
    --  Godot types: Node_Paths is Array[NodePath].
    procedure Set_Node_Paths (Self : Godot.GLTFObjectModelProperty.GLTFObjectModelProperty; Node_Paths : Godot.GArray);
 
+   --  The type of data stored in the glTF file as defined by the object model. This is a superset of the
+   --  available accessor types, and determines the accessor type.
    function Get_Object_Model_Type
      (Self : Godot.GLTFObjectModelProperty.GLTFObjectModelProperty)
      return Godot.GLTFObjectModelProperty.GLTFObjectModelType;
 
+   --  The type of data stored in the glTF file as defined by the object model. This is a superset of the
+   --  available accessor types, and determines the accessor type.
    procedure Set_Object_Model_Type
      (Self       : Godot.GLTFObjectModelProperty.GLTFObjectModelProperty;
       Type_Value : Godot.GLTFObjectModelProperty.GLTFObjectModelType);
 
+   --  The glTF object model JSON pointers used to identify the property in the glTF object model. In most cases,
+   --  there will be only one item in this array, but specific cases may require multiple pointers. The items are
+   --  themselves arrays which represent the JSON pointer split into its components.
    --  Godot types: the result is Array[PackedStringArray].
    function Get_Json_Pointers (Self : Godot.GLTFObjectModelProperty.GLTFObjectModelProperty) return Godot.GArray;
 
+   --  Returns true if json_pointers is not empty. This is used during export to determine if a
+   --  GLTFObjectModelProperty can handle converting a Godot property to a glTF object model property.
    function Has_Json_Pointers (Self : Godot.GLTFObjectModelProperty.GLTFObjectModelProperty) return Boolean;
 
+   --  The glTF object model JSON pointers used to identify the property in the glTF object model. In most cases,
+   --  there will be only one item in this array, but specific cases may require multiple pointers. The items are
+   --  themselves arrays which represent the JSON pointer split into its components.
    --  Godot types: Json_Pointers is Array[PackedStringArray].
    procedure Set_Json_Pointers
      (Self          : Godot.GLTFObjectModelProperty.GLTFObjectModelProperty;
       Json_Pointers : Godot.GArray);
 
+   --  The type of data stored in the Godot property. This is the type of the property that the node_paths point
+   --  to.
    function Get_Variant_Type (Self : Godot.GLTFObjectModelProperty.GLTFObjectModelProperty) return Godot.Variant_Type;
 
+   --  The type of data stored in the Godot property. This is the type of the property that the node_paths point
+   --  to.
    procedure Set_Variant_Type
      (Self               : Godot.GLTFObjectModelProperty.GLTFObjectModelProperty;
       Variant_Type_Value : Godot.Variant_Type);
 
+   --  Sets the variant_type and object_model_type properties. This is a convenience method to set both
+   --  properties at once, since they are almost always known at the same time. This method should be called
+   --  once. Calling it again with the same values will have no effect.
    procedure Set_Types
      (Self               : Godot.GLTFObjectModelProperty.GLTFObjectModelProperty;
       Variant_Type_Value : Godot.Variant_Type;

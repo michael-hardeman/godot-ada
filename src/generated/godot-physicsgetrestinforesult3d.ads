@@ -10,22 +10,35 @@ with Interfaces;
 
 package Godot.PhysicsGetRestInfoResult3D is
 
+   --  Stores the nearest collision information of a shape query.
+   --
+   --  This class contains the collision data computed by PhysicsDirectSpaceState3D.Get_Rest_Info_Into.
+   --  If the shape collides with multiple objects, only the nearest collision is stored.
+   --  Note: For optimal performance results, it is recommended to create this object in advance, store it, and
+   --  reuse it for every subsequent query.
    type PhysicsGetRestInfoResult3D is new Godot.RefCounted.RefCounted with null record;
 
    --  A new PhysicsGetRestInfoResult3D, like PhysicsGetRestInfoResult3D.new () in GDScript.
    function Create return PhysicsGetRestInfoResult3D'Class;
 
+   --  The intersection point.
    function Get_Point (Self : Godot.PhysicsGetRestInfoResult3D.PhysicsGetRestInfoResult3D) return Godot.Vector3;
 
+   --  The collision normal of the query shape at the intersection point, pointing away from the intersecting
+   --  object.
    function Get_Normal (Self : Godot.PhysicsGetRestInfoResult3D.PhysicsGetRestInfoResult3D) return Godot.Vector3;
 
+   --  The intersecting object's RID.
    function Get_Collider_Rid (Self : Godot.PhysicsGetRestInfoResult3D.PhysicsGetRestInfoResult3D) return Godot.RID;
 
+   --  The colliding object's ID.
    function Get_Collider_Id
      (Self : Godot.PhysicsGetRestInfoResult3D.PhysicsGetRestInfoResult3D) return Interfaces.Unsigned_64;
 
+   --  The shape index of the colliding shape.
    function Get_Collider_Shape (Self : Godot.PhysicsGetRestInfoResult3D.PhysicsGetRestInfoResult3D) return Integer;
 
+   --  The colliding object's velocity Vector3. If the object is an Area3D, the result is (0, 0, 0).
    function Get_Collider_Velocity
      (Self : Godot.PhysicsGetRestInfoResult3D.PhysicsGetRestInfoResult3D) return Godot.Vector3;
 

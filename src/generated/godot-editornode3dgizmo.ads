@@ -17,11 +17,18 @@ limited with Godot.TriangleMesh;
 
 package Godot.EditorNode3DGizmo is
 
+   --  Gizmo for editing Node3D objects.
+   --
+   --  Gizmo that is used for providing custom visualization and editing (handles and subgizmos) for Node3D
+   --  objects. Can be overridden to create custom gizmos, but for simple gizmos creating an
+   --  EditorNode3DGizmoPlugin is usually recommended.
    type EditorNode3DGizmo is new Godot.Node3DGizmo.Node3DGizmo with null record;
 
    --  A new EditorNode3DGizmo, like EditorNode3DGizmo.new () in GDScript.
    function Create return EditorNode3DGizmo'Class;
 
+   --  Adds lines to the gizmo (as sets of 2 points), with a given material. The lines are used for visualizing
+   --  the gizmo. Call this method during Redraw.
    procedure Add_Lines
      (Self           : Godot.EditorNode3DGizmo.EditorNode3DGizmo;
       Lines          : Godot.PackedVector3Array;
@@ -29,6 +36,8 @@ package Godot.EditorNode3DGizmo is
       Billboard      : Boolean := False;
       Modulate       : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0));
 
+   --  Adds a mesh to the gizmo with the specified Material, local Transform and Skeleton. Call this method
+   --  during Redraw.
    procedure Add_Mesh
      (Self           : Godot.EditorNode3DGizmo.EditorNode3DGizmo;
       Mesh_Value     : Godot.Mesh.Mesh'Class;
@@ -44,20 +53,33 @@ package Godot.EditorNode3DGizmo is
       Transform  : Godot.Transform3D := Godot.Transform3D'(((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)), (0.0,
         0.0, 0.0)));
 
+   --  Adds the specified Segments to the gizmo's collision shape for picking. Call this method during Redraw.
    procedure Add_Collision_Segments
      (Self     : Godot.EditorNode3DGizmo.EditorNode3DGizmo;
       Segments : Godot.PackedVector3Array);
 
+   --  Adds collision triangles to the gizmo for picking. A TriangleMesh can be generated from a regular Mesh
+   --  too. Call this method during Redraw.
    procedure Add_Collision_Triangles
      (Self      : Godot.EditorNode3DGizmo.EditorNode3DGizmo;
       Triangles : Godot.TriangleMesh.TriangleMesh'Class);
 
+   --  Adds an unscaled billboard for visualization and selection. Call this method during Redraw.
    procedure Add_Unscaled_Billboard
      (Self           : Godot.EditorNode3DGizmo.EditorNode3DGizmo;
       Material_Value : Godot.Material.Material'Class;
       Default_Scale  : Float := 1.0;
       Modulate       : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0));
 
+   --  Adds a list of handles (points) which can be used to edit the properties of the gizmo's Node3D. The Ids
+   --  argument can be used to specify a custom identifier for each handle, if an empty array is passed, the ids
+   --  will be assigned automatically from the Handles argument order.
+   --  The Secondary argument marks the added handles as secondary, meaning they will normally have lower
+   --  selection priority than regular handles. When the user is holding the shift key secondary handles will
+   --  switch to have higher priority than regular handles. This change in priority can be used to place multiple
+   --  handles at the same point while still giving the user control on their selection.
+   --  There are virtual methods which will be called upon editing of these handles. Call this method during
+   --  Redraw.
    procedure Add_Handles
      (Self           : Godot.EditorNode3DGizmo.EditorNode3DGizmo;
       Handles        : Godot.PackedVector3Array;
@@ -66,22 +88,34 @@ package Godot.EditorNode3DGizmo is
       Billboard      : Boolean := False;
       Secondary      : Boolean := False);
 
+   --  Sets the reference Node3D node for the gizmo. Node must inherit from Node3D.
    procedure Set_Node_3d (Self : Godot.EditorNode3DGizmo.EditorNode3DGizmo; Node_Value : Godot.Node.Node'Class);
 
+   --  Returns the Node3D node associated with this gizmo.
    function Get_Node_3d (Self : Godot.EditorNode3DGizmo.EditorNode3DGizmo) return Godot.Node3D.Node3D'Class;
 
+   --  Returns the EditorNode3DGizmoPlugin that owns this gizmo. It's useful to retrieve materials using
+   --  EditorNode3DGizmoPlugin.Get_Material.
    function Get_Plugin
      (Self : Godot.EditorNode3DGizmo.EditorNode3DGizmo)
      return Godot.EditorNode3DGizmoPlugin.EditorNode3DGizmoPlugin'Class;
 
+   --  Removes everything in the gizmo including meshes, collisions and handles.
    procedure Clear (Self : Godot.EditorNode3DGizmo.EditorNode3DGizmo);
 
+   --  Sets the gizmo's hidden state. If true, the gizmo will be hidden. If false, it will be shown.
    procedure Set_Hidden (Self : Godot.EditorNode3DGizmo.EditorNode3DGizmo; Hidden : Boolean);
 
+   --  Returns true if the given subgizmo is currently selected. Can be used to highlight selected elements
+   --  during Redraw.
    function Is_Subgizmo_Selected (Self : Godot.EditorNode3DGizmo.EditorNode3DGizmo; Id : Integer) return Boolean;
 
+   --  Returns a list of the currently selected subgizmos. Can be used to highlight selected elements during
+   --  Redraw.
    function Get_Subgizmo_Selection (Self : Godot.EditorNode3DGizmo.EditorNode3DGizmo) return Godot.PackedInt32Array;
 
+   --  Returns true if this gizmo is currently selected. Can be used to write custom visualization logic during
+   --  Redraw.
    function Is_Selected (Self : Godot.EditorNode3DGizmo.EditorNode3DGizmo) return Boolean;
 
    --  Make Extended, an Ada type derived from EditorNode3DGizmo, a new Godot class named Name. Give the
@@ -96,21 +130,35 @@ package Godot.EditorNode3DGizmo is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to add all the gizmo elements whenever a gizmo update is requested. It's common
+      --  to call Clear at the beginning of this method and then add visual elements depending on the node's
+      --  properties.
       Redraw :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return the name of an edited handle (handles must have been previously added
+      --  by Add_Handles). Handles can be named for reference to the user when editing.
+      --  The Secondary argument is true when the requested handle is secondary (see Add_Handles for more
+      --  information).
       Get_Handle_Name :
         access function
           (Self      : in out Extended;
            Id        : Integer;
            Secondary : Boolean)
           return Godot.GString := null;
+      --  Override this method to return true whenever the given handle should be highlighted in the editor.
+      --  The Secondary argument is true when the requested handle is secondary (see Add_Handles for more
+      --  information).
       Is_Handle_Highlighted :
         access function
           (Self      : in out Extended;
            Id        : Integer;
            Secondary : Boolean)
           return Boolean := null;
+      --  Override this method to return the current value of a handle. This value will be requested at the
+      --  start of an edit and used as the restore argument in Commit_Handle.
+      --  The Secondary argument is true when the requested handle is secondary (see Add_Handles for more
+      --  information).
       Get_Handle_Value :
         access function
           (Self      : in out Extended;
@@ -122,6 +170,11 @@ package Godot.EditorNode3DGizmo is
           (Self      : in out Extended;
            Id        : Integer;
            Secondary : Boolean) := null;
+      --  Override this method to update the node properties when the user drags a gizmo handle (previously
+      --  added with Add_Handles). The provided Point is the mouse position in screen coordinates and the
+      --  Camera can be used to convert it to raycasts.
+      --  The Secondary argument is true when the edited handle is secondary (see Add_Handles for more
+      --  information).
       Set_Handle :
         access procedure
           (Self      : in out Extended;
@@ -129,6 +182,13 @@ package Godot.EditorNode3DGizmo is
            Secondary : Boolean;
            Camera    : Godot.Camera3D.Camera3D'Class;
            Point     : Godot.Vector2) := null;
+      --  Override this method to commit a handle being edited (handles must have been previously added by
+      --  Add_Handles). This usually means creating an UndoRedo action for the change, using the current
+      --  handle value as "do" and the Restore argument as "undo".
+      --  If the Cancel argument is true, the Restore value should be directly set, without any UndoRedo
+      --  action.
+      --  The Secondary argument is true when the committed handle is secondary (see Add_Handles for more
+      --  information).
       Commit_Handle :
         access procedure
           (Self      : in out Extended;
@@ -136,28 +196,47 @@ package Godot.EditorNode3DGizmo is
            Secondary : Boolean;
            Restore   : Godot.Variant;
            Cancel    : Boolean) := null;
+      --  Override this method to allow selecting subgizmos using mouse clicks. Given a Camera and a Point in
+      --  screen coordinates, this method should return which subgizmo should be selected. The returned value
+      --  should be a unique subgizmo identifier, which can have any non-negative value and will be used in
+      --  other virtual methods like Get_Subgizmo_Transform or Commit_Subgizmos.
       Subgizmos_Intersect_Ray :
         access function
           (Self   : in out Extended;
            Camera : Godot.Camera3D.Camera3D'Class;
            Point  : Godot.Vector2)
           return Integer := null;
+      --  Override this method to allow selecting subgizmos using mouse drag box selection. Given a Camera and
+      --  a Frustum, this method should return which subgizmos are contained within the frustum. The Frustum
+      --  argument consists of an array with all the Planes that make up the selection frustum. The returned
+      --  value should contain a list of unique subgizmo identifiers, which can have any non-negative value
+      --  and will be used in other virtual methods like Get_Subgizmo_Transform or Commit_Subgizmos.
       Subgizmos_Intersect_Frustum :
         access function
           (Self    : in out Extended;
            Camera  : Godot.Camera3D.Camera3D'Class;
            Frustum : Godot.GArray)
           return Godot.PackedInt32Array := null;
+      --  Override this method to update the node properties during subgizmo editing (see
+      --  Subgizmos_Intersect_Ray and Subgizmos_Intersect_Frustum). The Transform is given in the Node3D's
+      --  local coordinate system.
       Set_Subgizmo_Transform :
         access procedure
           (Self      : in out Extended;
            Id        : Integer;
            Transform : Godot.Transform3D) := null;
+      --  Override this method to return the current transform of a subgizmo. This transform will be requested
+      --  at the start of an edit and used as the restore argument in Commit_Subgizmos.
       Get_Subgizmo_Transform :
         access function
           (Self : in out Extended;
            Id   : Integer)
           return Godot.Transform3D := null;
+      --  Override this method to commit a group of subgizmos being edited (see Subgizmos_Intersect_Ray and
+      --  Subgizmos_Intersect_Frustum). This usually means creating an UndoRedo action for the change, using
+      --  the current transforms as "do" and the Restores transforms as "undo".
+      --  If the Cancel argument is true, the Restores transforms should be directly set, without any UndoRedo
+      --  action.
       Commit_Subgizmos :
         access procedure
           (Self     : in out Extended;

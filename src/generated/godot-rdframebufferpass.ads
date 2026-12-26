@@ -9,39 +9,61 @@ with Godot.Signals;
 
 package Godot.RDFramebufferPass is
 
+   --  Framebuffer pass attachment description (used by RenderingDevice).
+   --
+   --  This class contains the list of attachment descriptions for a framebuffer pass. Each points with an index
+   --  to a previously supplied list of texture attachments.
+   --  Multipass framebuffers can optimize some configurations in mobile. On desktop, they provide little to no
+   --  advantage.
+   --  This object is used by RenderingDevice.
    type RDFramebufferPass is new Godot.RefCounted.RefCounted with null record;
 
+   --  Attachment is unused.
    ATTACHMENT_UNUSED : constant := -1;
 
    --  A new RDFramebufferPass, like RDFramebufferPass.new () in GDScript.
    function Create return RDFramebufferPass'Class;
 
+   --  Color attachments in order starting from 0. If this attachment is not used by the shader, pass
+   --  ATTACHMENT_UNUSED to skip.
    procedure Set_Color_Attachments
      (Self     : Godot.RDFramebufferPass.RDFramebufferPass;
       P_Member : Godot.PackedInt32Array);
 
+   --  Color attachments in order starting from 0. If this attachment is not used by the shader, pass
+   --  ATTACHMENT_UNUSED to skip.
    function Get_Color_Attachments (Self : Godot.RDFramebufferPass.RDFramebufferPass) return Godot.PackedInt32Array;
 
+   --  Used for multipass framebuffers (more than one render pass). Converts an attachment to an input. Make sure
+   --  to also supply it properly in the RDUniform for the uniform set.
    procedure Set_Input_Attachments
      (Self     : Godot.RDFramebufferPass.RDFramebufferPass;
       P_Member : Godot.PackedInt32Array);
 
+   --  Used for multipass framebuffers (more than one render pass). Converts an attachment to an input. Make sure
+   --  to also supply it properly in the RDUniform for the uniform set.
    function Get_Input_Attachments (Self : Godot.RDFramebufferPass.RDFramebufferPass) return Godot.PackedInt32Array;
 
+   --  If the color attachments are multisampled, non-multisampled resolve attachments can be provided.
    procedure Set_Resolve_Attachments
      (Self     : Godot.RDFramebufferPass.RDFramebufferPass;
       P_Member : Godot.PackedInt32Array);
 
+   --  If the color attachments are multisampled, non-multisampled resolve attachments can be provided.
    function Get_Resolve_Attachments (Self : Godot.RDFramebufferPass.RDFramebufferPass) return Godot.PackedInt32Array;
 
+   --  Attachments to preserve in this pass (otherwise they are erased).
    procedure Set_Preserve_Attachments
      (Self     : Godot.RDFramebufferPass.RDFramebufferPass;
       P_Member : Godot.PackedInt32Array);
 
+   --  Attachments to preserve in this pass (otherwise they are erased).
    function Get_Preserve_Attachments (Self : Godot.RDFramebufferPass.RDFramebufferPass) return Godot.PackedInt32Array;
 
+   --  Depth attachment. ATTACHMENT_UNUSED should be used if no depth buffer is required for this pass.
    procedure Set_Depth_Attachment (Self : Godot.RDFramebufferPass.RDFramebufferPass; P_Member : Integer);
 
+   --  Depth attachment. ATTACHMENT_UNUSED should be used if no depth buffer is required for this pass.
    function Get_Depth_Attachment (Self : Godot.RDFramebufferPass.RDFramebufferPass) return Integer;
 
    --  Make Extended, an Ada type derived from RDFramebufferPass, a new Godot class named Name. Give the

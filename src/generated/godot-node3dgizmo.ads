@@ -9,6 +9,11 @@ with Godot.Signals;
 
 package Godot.Node3DGizmo is
 
+   --  Abstract class to expose editor gizmos for Node3D.
+   --
+   --  This abstract class helps connect the Node3D scene with the editor-specific EditorNode3DGizmo class.
+   --  Node3DGizmo by itself has no exposed API, refer to Node3D.Add_Gizmo and pass it an EditorNode3DGizmo
+   --  instance.
    type Node3DGizmo is new Godot.RefCounted.RefCounted with null record;
 
    --  Make Extended, an Ada type derived from Node3DGizmo, a new Godot class named Name. Give the procedures

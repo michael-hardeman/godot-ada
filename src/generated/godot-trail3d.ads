@@ -13,11 +13,19 @@ limited with Godot.ShaderMaterial;
 
 package Godot.Trail3D is
 
+   --  A node to draw lines behind moving objects.
+   --
+   --  The Trail3D node draws a flat line in space, with an optional billboard mode.
+   --  Note: This node is designed for visual effects. For solid lines, pipes, and tubes, use a CSGPolygon3D node
+   --  in CSGPolygon3D.MODE_PATH mode.
    type Trail3D is new Godot.LineBase3D.LineBase3D with null record;
 
    type LimitMode is
+      --  Limit the trail length in time.
      (LIMIT_MODE_LIFETIME,
+      --  Limit the trail length in size.
       LIMIT_MODE_MAX_LENGTH,
+      --  Represents the size of the LimitMode enum.
       LIMIT_MODE_MAX);
    for LimitMode use
      (LIMIT_MODE_LIFETIME => 0,
@@ -28,68 +36,174 @@ package Godot.Trail3D is
    --  A new Trail3D, like Trail3D.new () in GDScript.
    function Create return Trail3D'Class;
 
+   --  Width of the trail.
    procedure Set_Width (Self : Godot.Trail3D.Trail3D; Width : Float);
 
+   --  Width of the trail.
    function Get_Width (Self : Godot.Trail3D.Trail3D) return Float;
 
+   --  Width across the length of the trail.
    procedure Set_Width_Curve (Self : Godot.Trail3D.Trail3D; Curve_Value : Godot.Curve.Curve'Class);
 
+   --  Width across the length of the trail.
    function Get_Width_Curve (Self : Godot.Trail3D.Trail3D) return Godot.Curve.Curve'Class;
 
+   --  If true, the trail will generate new points from its head.
+   --  Note: Only one active trail is supported. Setting this property to true will cause the existing trail mesh
+   --  to be cleared.
    procedure Set_Emitting (Self : Godot.Trail3D.Trail3D; Emitting : Boolean);
 
+   --  If true, the trail will generate new points from its head.
+   --  Note: Only one active trail is supported. Setting this property to true will cause the existing trail mesh
+   --  to be cleared.
    function Is_Emitting (Self : Godot.Trail3D.Trail3D) return Boolean;
 
+   --  The color of the trail.
+   --  Note: Colors with values above 1.0 (overbright) are not supported.
+   --  Note: To have a visible effect on a BaseMaterial3D, BaseMaterial3D.vertex_color_use_as_albedo must be
+   --  true. For a ShaderMaterial, ALBEDO *= COLOR.rgb; must be inserted in the shader's fragment() function.
+   --  Otherwise, color will have no visible effect.
    procedure Set_Color (Self : Godot.Trail3D.Trail3D; Color_Value : Godot.Color);
 
+   --  The color of the trail.
+   --  Note: Colors with values above 1.0 (overbright) are not supported.
+   --  Note: To have a visible effect on a BaseMaterial3D, BaseMaterial3D.vertex_color_use_as_albedo must be
+   --  true. For a ShaderMaterial, ALBEDO *= COLOR.rgb; must be inserted in the shader's fragment() function.
+   --  Otherwise, color will have no visible effect.
    function Get_Color (Self : Godot.Trail3D.Trail3D) return Godot.Color;
 
+   --  The color gradient over the trail length.
+   --  Note: Colors with values above 1.0 (overbright) are not supported.
+   --  Note: To have a visible effect on a BaseMaterial3D, BaseMaterial3D.vertex_color_use_as_albedo must be
+   --  true. For a ShaderMaterial, ALBEDO *= COLOR.rgb; must be inserted in the shader's fragment() function.
+   --  Otherwise, color will have no visible effect.
    procedure Set_Color_Gradient (Self : Godot.Trail3D.Trail3D; Gradient_Value : Godot.Gradient.Gradient'Class);
 
+   --  The color gradient over the trail length.
+   --  Note: Colors with values above 1.0 (overbright) are not supported.
+   --  Note: To have a visible effect on a BaseMaterial3D, BaseMaterial3D.vertex_color_use_as_albedo must be
+   --  true. For a ShaderMaterial, ALBEDO *= COLOR.rgb; must be inserted in the shader's fragment() function.
+   --  Otherwise, color will have no visible effect.
    function Get_Color_Gradient (Self : Godot.Trail3D.Trail3D) return Godot.Gradient.Gradient'Class;
 
+   --  The material mode for the trail.
    procedure Set_Material_Mode (Self : Godot.Trail3D.Trail3D; Material_Mode : Godot.LineBase3D.MaterialMode);
 
+   --  The material mode for the trail.
    function Get_Material_Mode (Self : Godot.Trail3D.Trail3D) return Godot.LineBase3D.MaterialMode;
 
+   --  The material to assign to the trail mesh when material_mode is LineBase3D.MATERIAL_MODE_CUSTOM.
+   --  Tip: To preserve billboarding, use the following shader as a base:
+   --
+   --    shader_type spatial;
+   --    render_mode blend_mix, depth_draw_never, unshaded, skip_vertex_transform, cull_disabled;
+   --
+   --    void vertex() {
+   --        // Billboarding code for trails
+   --        // CUSTOM0 contains the tangent of the trail and the width.
+   --        if (dot(CUSTOM0.xyz, CUSTOM0.xyz) > 0.0) {
+   --            vec3 p = (inverse(MODELVIEW_MATRIX) * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+   --            p = VERTEX - p;
+   --            vec3 t = CUSTOM0.xyz;
+   --            vec3 binormal = normalize(cross(p, t));
+   --            vec3 normal = normalize(cross(t, binormal));
+   --            vec3 tangent = normalize(cross(binormal, normal));
+   --            VERTEX += CUSTOM0.w * binormal;
+   --            NORMAL = normal;
+   --            TANGENT = tangent;
+   --            BINORMAL = binormal;
+   --        }
+   --    }
+   --
+   --    void fragment() {
+   --        ALBEDO = COLOR.rgb;
+   --        ALPHA = COLOR.a;
+   --    }
    procedure Set_Material (Self : Godot.Trail3D.Trail3D; Material : Godot.ShaderMaterial.ShaderMaterial'Class);
 
+   --  The material to assign to the trail mesh when material_mode is LineBase3D.MATERIAL_MODE_CUSTOM.
+   --  Tip: To preserve billboarding, use the following shader as a base:
+   --
+   --    shader_type spatial;
+   --    render_mode blend_mix, depth_draw_never, unshaded, skip_vertex_transform, cull_disabled;
+   --
+   --    void vertex() {
+   --        // Billboarding code for trails
+   --        // CUSTOM0 contains the tangent of the trail and the width.
+   --        if (dot(CUSTOM0.xyz, CUSTOM0.xyz) > 0.0) {
+   --            vec3 p = (inverse(MODELVIEW_MATRIX) * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+   --            p = VERTEX - p;
+   --            vec3 t = CUSTOM0.xyz;
+   --            vec3 binormal = normalize(cross(p, t));
+   --            vec3 normal = normalize(cross(t, binormal));
+   --            vec3 tangent = normalize(cross(binormal, normal));
+   --            VERTEX += CUSTOM0.w * binormal;
+   --            NORMAL = normal;
+   --            TANGENT = tangent;
+   --            BINORMAL = binormal;
+   --        }
+   --    }
+   --
+   --    void fragment() {
+   --        ALBEDO = COLOR.rgb;
+   --        ALPHA = COLOR.a;
+   --    }
    function Get_Material (Self : Godot.Trail3D.Trail3D) return Godot.ShaderMaterial.ShaderMaterial'Class;
 
+   --  Alignment of the trail. Possible options are LineBase3D.MESH_ALIGNMENT_LOCAL for a 3D line, and
+   --  LineBase3D.MESH_ALIGNMENT_BILLBOARD for a billboarded line.
    procedure Set_Mesh_Alignment (Self : Godot.Trail3D.Trail3D; Alignment : Godot.LineBase3D.MeshAlignment);
 
+   --  Alignment of the trail. Possible options are LineBase3D.MESH_ALIGNMENT_LOCAL for a 3D line, and
+   --  LineBase3D.MESH_ALIGNMENT_BILLBOARD for a billboarded line.
    function Get_Mesh_Alignment (Self : Godot.Trail3D.Trail3D) return Godot.LineBase3D.MeshAlignment;
 
+   --  UV multiplier across the length of the trail.
    procedure Set_Tiling_Multiplier (Self : Godot.Trail3D.Trail3D; Tiling_Multiplier : Float);
 
+   --  UV multiplier across the length of the trail.
    function Get_Tiling_Multiplier (Self : Godot.Trail3D.Trail3D) return Float;
 
+   --  How to tile the UVs across the length of the trail.
    procedure Set_Tiling_Mode (Self : Godot.Trail3D.Trail3D; Tiling_Mode : Godot.LineBase3D.TilingMode);
 
+   --  How to tile the UVs across the length of the trail.
    function Get_Tiling_Mode (Self : Godot.Trail3D.Trail3D) return Godot.LineBase3D.TilingMode;
 
+   --  Clears the trail.
    procedure Clear (Self : Godot.Trail3D.Trail3D);
 
+   --  Minimum required distance before adding a new section.
    procedure Set_Min_Section_Length (Self : Godot.Trail3D.Trail3D; Min_Section_Length : Float);
 
+   --  Minimum required distance before adding a new section.
    function Get_Min_Section_Length (Self : Godot.Trail3D.Trail3D) return Float;
 
+   --  Whether to limit the trail by lifetime or length.
    procedure Set_Limit_Mode (Self : Godot.Trail3D.Trail3D; Limit_Mode : Godot.Trail3D.LimitMode);
 
+   --  Whether to limit the trail by lifetime or length.
    function Get_Limit_Mode (Self : Godot.Trail3D.Trail3D) return Godot.Trail3D.LimitMode;
 
+   --  The lifetime of the trail when limit_mode is LIMIT_MODE_LIFETIME.
    procedure Set_Lifetime (Self : Godot.Trail3D.Trail3D; Lifetime : Float);
 
+   --  The lifetime of the trail when limit_mode is LIMIT_MODE_LIFETIME.
    function Get_Lifetime (Self : Godot.Trail3D.Trail3D) return Float;
 
+   --  The maximum length of the trail when limit_mode is LIMIT_MODE_MAX_LENGTH.
    procedure Set_Max_Length (Self : Godot.Trail3D.Trail3D; Max_Length : Float);
 
+   --  The maximum length of the trail when limit_mode is LIMIT_MODE_MAX_LENGTH.
    function Get_Max_Length (Self : Godot.Trail3D.Trail3D) return Float;
 
+   --  If true, pins the UVs to their positions in space.
    procedure Set_Pin_Uv (Self : Godot.Trail3D.Trail3D; Pin_Uv : Boolean);
 
+   --  If true, pins the UVs to their positions in space.
    function Get_Pin_Uv (Self : Godot.Trail3D.Trail3D) return Boolean;
 
+   --  Returns the current length of the trail.
    function Get_Current_Length (Self : Godot.Trail3D.Trail3D) return Float;
 
    --  Make Extended, an Ada type derived from Trail3D, a new Godot class named Name. Give the procedures that
@@ -107,47 +221,82 @@ package Godot.Trail3D is
         access function
           (Self : in out Extended)
           return Godot.AABB := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

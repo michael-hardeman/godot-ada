@@ -10,17 +10,31 @@ limited with Godot.InputEvent;
 
 package Godot.HingeJoint3D is
 
+   --  A physics joint that restricts the rotation of a 3D physics body around an axis relative to another
+   --  physics body.
+   --
+   --  A physics joint that restricts the rotation of a 3D physics body around an axis relative to another
+   --  physics body. For example, Body A can be a StaticBody3D representing a door hinge that a RigidBody3D
+   --  rotates around.
    type HingeJoint3D is new Godot.Joint3D.Joint3D with null record;
 
    type Param is
+      --  The speed with which the two bodies get pulled together when they move in different directions.
      (PARAM_BIAS,
+      --  The maximum rotation. Only active if angular_limit/enable is true.
       PARAM_LIMIT_UPPER,
+      --  The minimum rotation. Only active if angular_limit/enable is true.
       PARAM_LIMIT_LOWER,
+      --  The speed with which the rotation across the axis perpendicular to the hinge gets corrected.
       PARAM_LIMIT_BIAS,
       PARAM_LIMIT_SOFTNESS,
+      --  The lower this value, the more the rotation gets slowed down.
       PARAM_LIMIT_RELAXATION,
+      --  Target speed for the motor.
       PARAM_MOTOR_TARGET_VELOCITY,
+      --  Maximum acceleration for the motor.
       PARAM_MOTOR_MAX_IMPULSE,
+      --  Represents the size of the Param enum.
       PARAM_MAX);
    for Param use
      (PARAM_BIAS => 0,
@@ -35,8 +49,12 @@ package Godot.HingeJoint3D is
    for Param'Size use 64;
 
    type Flag is
+      --  If true, the hinges maximum and minimum rotation, defined by angular_limit/lower and
+      --  angular_limit/upper has effects.
      (FLAG_USE_LIMIT,
+      --  When activated, a motor turns the hinge.
       FLAG_ENABLE_MOTOR,
+      --  Represents the size of the Flag enum.
       FLAG_MAX);
    for Flag use
      (FLAG_USE_LIMIT => 0,
@@ -47,18 +65,22 @@ package Godot.HingeJoint3D is
    --  A new HingeJoint3D, like HingeJoint3D.new () in GDScript.
    function Create return HingeJoint3D'Class;
 
+   --  Sets the value of the specified parameter.
    procedure Set_Param
      (Self        : Godot.HingeJoint3D.HingeJoint3D;
       Param_Value : Godot.HingeJoint3D.Param;
       Value       : Float);
 
+   --  Returns the value of the specified parameter.
    function Get_Param (Self : Godot.HingeJoint3D.HingeJoint3D; Param_Value : Godot.HingeJoint3D.Param) return Float;
 
+   --  If true, enables the specified flag.
    procedure Set_Flag
      (Self       : Godot.HingeJoint3D.HingeJoint3D;
       Flag_Value : Godot.HingeJoint3D.Flag;
       Enabled    : Boolean);
 
+   --  Returns the value of the specified flag.
    function Get_Flag (Self : Godot.HingeJoint3D.HingeJoint3D; Flag_Value : Godot.HingeJoint3D.Flag) return Boolean;
 
    --  Make Extended, an Ada type derived from HingeJoint3D, a new Godot class named Name. Give the procedures
@@ -72,47 +94,82 @@ package Godot.HingeJoint3D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

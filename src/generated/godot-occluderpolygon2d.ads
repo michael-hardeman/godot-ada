@@ -9,11 +9,17 @@ with Godot.Signals;
 
 package Godot.OccluderPolygon2D is
 
+   --  Defines a 2D polygon for LightOccluder2D.
+   --
+   --  Editor facility that helps you draw a 2D polygon used as resource for LightOccluder2D.
    type OccluderPolygon2D is new Godot.Resource.Resource with null record;
 
    type CullMode is
+      --  Culling is disabled. See cull_mode.
      (CULL_DISABLED,
+      --  Culling is performed in the clockwise direction. See cull_mode.
       CULL_CLOCKWISE,
+      --  Culling is performed in the counterclockwise direction. See cull_mode.
       CULL_COUNTER_CLOCKWISE);
    for CullMode use
      (CULL_DISABLED => 0,
@@ -24,18 +30,26 @@ package Godot.OccluderPolygon2D is
    --  A new OccluderPolygon2D, like OccluderPolygon2D.new () in GDScript.
    function Create return OccluderPolygon2D'Class;
 
+   --  If true, closes the polygon. A closed OccluderPolygon2D occludes the light coming from any direction. An
+   --  opened OccluderPolygon2D occludes the light only at its outline's direction.
    procedure Set_Closed (Self : Godot.OccluderPolygon2D.OccluderPolygon2D; Closed : Boolean);
 
+   --  If true, closes the polygon. A closed OccluderPolygon2D occludes the light coming from any direction. An
+   --  opened OccluderPolygon2D occludes the light only at its outline's direction.
    function Is_Closed (Self : Godot.OccluderPolygon2D.OccluderPolygon2D) return Boolean;
 
+   --  The culling mode to use.
    procedure Set_Cull_Mode
      (Self      : Godot.OccluderPolygon2D.OccluderPolygon2D;
       Cull_Mode : Godot.OccluderPolygon2D.CullMode);
 
+   --  The culling mode to use.
    function Get_Cull_Mode (Self : Godot.OccluderPolygon2D.OccluderPolygon2D) return Godot.OccluderPolygon2D.CullMode;
 
+   --  A Vector2 array with the index for polygon's vertices positions.
    procedure Set_Polygon (Self : Godot.OccluderPolygon2D.OccluderPolygon2D; Polygon : Godot.PackedVector2Array);
 
+   --  A Vector2 array with the index for polygon's vertices positions.
    function Get_Polygon (Self : Godot.OccluderPolygon2D.OccluderPolygon2D) return Godot.PackedVector2Array;
 
    --  Make Extended, an Ada type derived from OccluderPolygon2D, a new Godot class named Name. Give the
@@ -50,16 +64,26 @@ package Godot.OccluderPolygon2D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

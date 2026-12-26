@@ -9,13 +9,21 @@ with Godot.Signals;
 
 package Godot.AnimationNodeExtension is
 
+   --  Base class for extending AnimationRootNodes from GDScript, C#, or C++.
+   --
+   --  AnimationNodeExtension exposes the APIs of AnimationRootNode to allow users to extend it from GDScript,
+   --  C#, or C++. This class is not meant to be used directly, but to be extended by other classes. It is used
+   --  to create custom nodes for the AnimationTree system.
    type AnimationNodeExtension is new Godot.AnimationNode.AnimationNode with null record;
 
    --  A new AnimationNodeExtension, like AnimationNodeExtension.new () in GDScript.
    function Create return AnimationNodeExtension'Class;
 
+   --  Returns true if the animation for the given Node_Info is looping.
    function Is_Looping (Node_Info : Godot.PackedFloat32Array) return Boolean;
 
+   --  Returns the animation's remaining time for the given node info. For looping animations, it will only
+   --  return the remaining time if Break_Loop is true, a large integer value will be returned otherwise.
    function Get_Remaining_Time (Node_Info : Godot.PackedFloat32Array; Break_Loop : Boolean) return Long_Float;
 
    --  Make Extended, an Ada type derived from AnimationNodeExtension, a new Godot class named Name. Give the
@@ -30,35 +38,66 @@ package Godot.AnimationNodeExtension is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  A version of the AnimationNode.Process method that is meant to be overridden by custom nodes. It
+      --  returns a PackedFloat32Array with the processed animation data.
+      --  The PackedFloat64Array parameter contains the playback information, containing the following values
+      --  encoded as floating point numbers (in order): playback time and delta, start and end times, whether
+      --  a seek was requested (encoded as a float greater than 0), whether the seek request was externally
+      --  requested (encoded as a float greater than 0), the current Animation.LoopedFlag (encoded as a
+      --  float), and the current blend weight.
+      --  The function must return a PackedFloat32Array of the node's time info, containing the following
+      --  values (in order): animation length, time position, delta, Animation.LoopMode (encoded as a float),
+      --  whether the animation is about to end (encoded as a float greater than 0) and whether the animation
+      --  is infinite (encoded as a float greater than 0). All values must be included in the returned array.
       Process_Animation_Node :
         access function
           (Self          : in out Extended;
            Playback_Info : Godot.PackedFloat64Array;
            Test_Only     : Boolean)
           return Godot.PackedFloat32Array := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return all child animation
+      --  nodes in order as a name: node dictionary. (Godot's _get_child_nodes; in full:
+      --  Godot.AnimationNode.Extension)
       Get_Child_Nodes :
         access function
           (Self : in out Extended)
           return Godot.Dictionary := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return a list of the
+      --  properties on this animation node. Parameters are custom local memory used for your animation nodes,
+      --  given a resource can be reused in multiple trees. Format is similar to Object.Get_Property_List.
+      --  (Godot's _get_parameter_list; in full: Godot.AnimationNode.Extension)
       Get_Parameter_List :
         access function
           (Self : in out Extended)
           return Godot.GArray := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return a child animation
+      --  node by its Name. (Godot's _get_child_by_name; in full: Godot.AnimationNode.Extension)
       Get_Child_By_Name :
         access function
           (Self : in out Extended;
            Name : Godot.StringName)
           return Godot.AnimationNode.AnimationNode'Class := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return the default value of
+      --  a Parameter. Parameters are custom local memory used for your animation nodes, given a resource can
+      --  be reused in multiple trees. (Godot's _get_parameter_default_value; in full:
+      --  Godot.AnimationNode.Extension)
       Get_Parameter_Default_Value :
         access function
           (Self      : in out Extended;
            Parameter : Godot.StringName)
           return Godot.Variant := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return whether the
+      --  Parameter is read-only. Parameters are custom local memory used for your animation nodes, given a
+      --  resource can be reused in multiple trees. (Godot's _is_parameter_read_only; in full:
+      --  Godot.AnimationNode.Extension)
       Is_Parameter_Read_Only :
         access function
           (Self      : in out Extended;
            Parameter : Godot.StringName)
           return Boolean := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to run some code when this
+      --  animation node is processed. The Time parameter is a relative delta, unless Seek is true, in which
+      --  case it is absolute. (Godot's _process; in full: Godot.AnimationNode.Extension)
       Process :
         access function
           (Self                : in out Extended;
@@ -67,24 +106,39 @@ package Godot.AnimationNodeExtension is
            Is_External_Seeking : Boolean;
            Test_Only           : Boolean)
           return Long_Float := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to override the text caption
+      --  for this animation node. (Godot's _get_caption; in full: Godot.AnimationNode.Extension)
       Get_Caption :
         access function
           (Self : in out Extended)
           return Godot.GString := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return whether the blend
+      --  tree editor should display filter editing on this animation node. (Godot's _has_filter; in full:
+      --  Godot.AnimationNode.Extension)
       Has_Filter :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

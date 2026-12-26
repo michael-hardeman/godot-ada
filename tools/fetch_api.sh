@@ -1,6 +1,6 @@
 #!/bin/sh
 # Get the GDExtension API of one Godot release into api/<tag>/: download the Linux editor for the tag, check it
-# against the release's SHA512-SUMS.txt, and dump the interface and API JSON from it.
+# against the release's SHA512-SUMS.txt, and dump the interface and API JSON (with the class reference) from it.
 #
 #   tools/fetch_api.sh 4.9-stable                     # download the release
 #   tools/fetch_api.sh 4.9-stable --godot /usr/bin/godot   # use a local binary of that release instead
@@ -51,7 +51,7 @@ esac
 
 mkdir "$work/dump"
 (cd "$work/dump" &&
-    "$godot" --headless --dump-gdextension-interface-json --dump-gdextension-interface --dump-extension-api \
+    "$godot" --headless --dump-gdextension-interface-json --dump-gdextension-interface --dump-extension-api-with-docs \
         > dump.log 2>&1) || { cat "$work/dump/dump.log" >&2; exit 1; }
 
 target="$root/api/$tag"

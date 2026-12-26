@@ -10,12 +10,28 @@ limited with Godot.PackedScene;
 
 package Godot.SceneState is
 
+   --  Provides access to a scene file's information.
+   --
+   --  Maintains a list of resources, nodes, exported and overridden properties, and built-in scripts associated
+   --  with a scene. They cannot be modified from a SceneState, only accessed. Useful for peeking into what a
+   --  PackedScene contains without instantiating it.
+   --  This class cannot be instantiated directly, it is retrieved for a given scene as the result of
+   --  PackedScene.Get_State.
    type SceneState is new Godot.RefCounted.RefCounted with null record;
 
    type GenEditState is
+      --  If passed to PackedScene.Instantiate, blocks edits to the scene state.
      (GEN_EDIT_STATE_DISABLED,
+      --  If passed to PackedScene.Instantiate, provides inherited scene resources to the local scene.
+      --  Note: Only available in editor builds.
       GEN_EDIT_STATE_INSTANCE,
+      --  If passed to PackedScene.Instantiate, provides local scene resources to the local scene. Only the
+      --  main scene should receive the main edit state.
+      --  Note: Only available in editor builds.
       GEN_EDIT_STATE_MAIN,
+      --  If passed to PackedScene.Instantiate, it's similar to GEN_EDIT_STATE_MAIN, but for the case where
+      --  the scene is being instantiated to be the base of another one.
+      --  Note: Only available in editor builds.
       GEN_EDIT_STATE_MAIN_INHERITED);
    for GenEditState use
      (GEN_EDIT_STATE_DISABLED => 0,
@@ -24,61 +40,97 @@ package Godot.SceneState is
       GEN_EDIT_STATE_MAIN_INHERITED => 3);
    for GenEditState'Size use 64;
 
+   --  Returns the resource path to the represented PackedScene.
    function Get_Path (Self : Godot.SceneState.SceneState) return Godot.GString;
 
+   --  Returns the SceneState of the scene that this scene inherits from, or null if it doesn't inherit from any
+   --  scene.
    function Get_Base_Scene_State (Self : Godot.SceneState.SceneState) return Godot.SceneState.SceneState'Class;
 
+   --  Returns the number of nodes in the scene.
+   --  The idx argument used to query node data in other get_node_* methods in the interval [0, get_node_count()
+   --  - 1].
    function Get_Node_Count (Self : Godot.SceneState.SceneState) return Integer;
 
+   --  Returns the type of the node at Idx.
    function Get_Node_Type (Self : Godot.SceneState.SceneState; Idx : Integer) return Godot.StringName;
 
+   --  Returns the name of the node at Idx.
    function Get_Node_Name (Self : Godot.SceneState.SceneState; Idx : Integer) return Godot.StringName;
 
+   --  Returns the path to the node at Idx.
+   --  If For_Parent is true, returns the path of the Idx node's parent instead.
    function Get_Node_Path
      (Self       : Godot.SceneState.SceneState;
       Idx        : Integer;
       For_Parent : Boolean := False) return Godot.NodePath;
 
+   --  Returns the path to the owner of the node at Idx, relative to the root node.
    function Get_Node_Owner_Path (Self : Godot.SceneState.SceneState; Idx : Integer) return Godot.NodePath;
 
+   --  Returns true if the node at Idx is an InstancePlaceholder.
    function Is_Node_Instance_Placeholder (Self : Godot.SceneState.SceneState; Idx : Integer) return Boolean;
 
+   --  Returns the path to the represented scene file if the node at Idx is an InstancePlaceholder.
    function Get_Node_Instance_Placeholder (Self : Godot.SceneState.SceneState; Idx : Integer) return Godot.GString;
 
+   --  Returns a PackedScene for the node at Idx (i.e. the whole branch starting at this node, with its child
+   --  nodes and resources), or null if the node is not an instance.
    function Get_Node_Instance
      (Self : Godot.SceneState.SceneState;
       Idx  : Integer) return Godot.PackedScene.PackedScene'Class;
 
+   --  Returns the list of group names associated with the node at Idx.
    function Get_Node_Groups (Self : Godot.SceneState.SceneState; Idx : Integer) return Godot.PackedStringArray;
 
+   --  Returns the node's index, which is its position relative to its siblings. This is only relevant and saved
+   --  in scenes for cases where new nodes are added to an instantiated or inherited scene among siblings from
+   --  the base scene. Despite the name, this index is not related to the Idx argument used here and in other
+   --  methods.
    function Get_Node_Index (Self : Godot.SceneState.SceneState; Idx : Integer) return Integer;
 
+   --  Returns the number of exported or overridden properties for the node at Idx.
+   --  The prop_idx argument used to query node property data in other get_node_property_* methods in the
+   --  interval [0, get_node_property_count() - 1].
    function Get_Node_Property_Count (Self : Godot.SceneState.SceneState; Idx : Integer) return Integer;
 
+   --  Returns the name of the property at Prop_Idx for the node at Idx.
    function Get_Node_Property_Name
      (Self     : Godot.SceneState.SceneState;
       Idx      : Integer;
       Prop_Idx : Integer) return Godot.StringName;
 
+   --  Returns the value of the property at Prop_Idx for the node at Idx.
    function Get_Node_Property_Value
      (Self     : Godot.SceneState.SceneState;
       Idx      : Integer;
       Prop_Idx : Integer) return Godot.Variant;
 
+   --  Returns the number of signal connections in the scene.
+   --  The idx argument used to query connection metadata in other get_connection_* methods in the interval [0,
+   --  get_connection_count() - 1].
    function Get_Connection_Count (Self : Godot.SceneState.SceneState) return Integer;
 
+   --  Returns the path to the node that owns the signal at Idx, relative to the root node.
    function Get_Connection_Source (Self : Godot.SceneState.SceneState; Idx : Integer) return Godot.NodePath;
 
+   --  Returns the name of the signal at Idx.
    function Get_Connection_Signal (Self : Godot.SceneState.SceneState; Idx : Integer) return Godot.StringName;
 
+   --  Returns the path to the node that owns the method connected to the signal at Idx, relative to the root
+   --  node.
    function Get_Connection_Target (Self : Godot.SceneState.SceneState; Idx : Integer) return Godot.NodePath;
 
+   --  Returns the method connected to the signal at Idx.
    function Get_Connection_Method (Self : Godot.SceneState.SceneState; Idx : Integer) return Godot.StringName;
 
+   --  Returns the connection flags for the signal at Idx. See Object.ConnectFlags constants.
    function Get_Connection_Flags (Self : Godot.SceneState.SceneState; Idx : Integer) return Integer;
 
+   --  Returns the list of bound parameters for the signal at Idx.
    function Get_Connection_Binds (Self : Godot.SceneState.SceneState; Idx : Integer) return Godot.GArray;
 
+   --  Returns the number of unbound parameters for the signal at Idx.
    function Get_Connection_Unbinds (Self : Godot.SceneState.SceneState; Idx : Integer) return Integer;
 
    --  Make Extended, an Ada type derived from SceneState, a new Godot class named Name. Give the procedures that

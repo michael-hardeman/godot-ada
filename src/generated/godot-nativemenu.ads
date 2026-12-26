@@ -10,13 +10,51 @@ limited with Godot.Texture2D;
 
 package Godot.NativeMenu is
 
+   --  A server interface for OS native menus.
+   --
+   --  NativeMenu handles low-level access to the OS native global menu bar and popup menus.
+   --  Note: This is low-level API, consider using MenuBar with MenuBar.prefer_global_menu set to true, and
+   --  PopupMenu with PopupMenu.prefer_native_menu set to true.
+   --  To create a menu, use Create_Menu, add menu items using add_*_item methods. To remove a menu, use
+   --  Free_Menu.
+   --
+   --    var menu
+   --
+   --    func _menu_callback(item_id):
+   --        if item_id == "ITEM_CUT":
+   --            cut()
+   --        elif item_id == "ITEM_COPY":
+   --            copy()
+   --        elif item_id == "ITEM_PASTE":
+   --            paste()
+   --
+   --    func _enter_tree():
+   --        # Create new menu and add items:
+   --        menu = NativeMenu.create_menu()
+   --        NativeMenu.add_item(menu, "Cut", _menu_callback, Callable(), "ITEM_CUT")
+   --        NativeMenu.add_item(menu, "Copy", _menu_callback, Callable(), "ITEM_COPY")
+   --        NativeMenu.add_separator(menu)
+   --        NativeMenu.add_item(menu, "Paste", _menu_callback, Callable(), "ITEM_PASTE")
+   --
+   --    func _on_button_pressed():
+   --        # Show popup menu at mouse position:
+   --        NativeMenu.popup(menu, DisplayServer.mouse_get_position())
+   --
+   --    func _exit_tree():
+   --        # Remove menu when it's no longer needed:
+   --        NativeMenu.free_menu(menu)
    type NativeMenu is new Godot.Object.Object with null record;
 
    type Feature is
+      --  NativeMenu supports native global main menu.
      (FEATURE_GLOBAL_MENU,
+      --  NativeMenu supports native popup menus.
       FEATURE_POPUP_MENU,
+      --  NativeMenu supports menu open and close callbacks.
       FEATURE_OPEN_CLOSE_CALLBACK,
+      --  NativeMenu supports menu item hover callback.
       FEATURE_HOVER_CALLBACK,
+      --  NativeMenu supports menu item accelerator/key callback.
       FEATURE_KEY_CALLBACK);
    for Feature use
      (FEATURE_GLOBAL_MENU => 0,
@@ -27,11 +65,19 @@ package Godot.NativeMenu is
    for Feature'Size use 64;
 
    type SystemMenus is
+      --  Invalid special system menu ID.
      (INVALID_MENU_ID,
+      --  Global main menu ID.
       MAIN_MENU_ID,
+      --  Application (first menu after "Apple" menu on macOS) menu ID.
       APPLICATION_MENU_ID,
+      --  "Window" menu ID (on macOS this menu includes standard window control items and a list of open
+      --  windows).
       WINDOW_MENU_ID,
+      --  "Help" menu ID (on macOS this menu includes help search bar).
       HELP_MENU_ID,
+      --  Dock icon right-click menu ID (on macOS this menu include standard application control items and a
+      --  list of open windows).
       DOCK_MENU_ID);
    for SystemMenus use
      (INVALID_MENU_ID => 0,
@@ -48,72 +94,116 @@ package Godot.NativeMenu is
    --  A new NativeMenu, like NativeMenu.new () in GDScript.
    function Create return NativeMenu'Class;
 
+   --  Returns true if the specified Feature is supported by the current NativeMenu, false otherwise.
+   --  Note: This method is implemented on macOS and Windows.
    function Has_Feature (Self : Godot.NativeMenu.NativeMenu; Feature_Value : Godot.NativeMenu.Feature) return Boolean;
 
+   --  Returns true if a special system menu is supported.
+   --  Note: This method is implemented only on macOS.
    function Has_System_Menu
      (Self    : Godot.NativeMenu.NativeMenu;
       Menu_Id : Godot.NativeMenu.SystemMenus) return Boolean;
 
+   --  Returns RID of a special system menu.
+   --  Note: This method is implemented only on macOS.
    function Get_System_Menu
      (Self    : Godot.NativeMenu.NativeMenu;
       Menu_Id : Godot.NativeMenu.SystemMenus) return Godot.RID;
 
+   --  Returns readable name of a special system menu.
+   --  Note: This method is implemented only on macOS.
    function Get_System_Menu_Name
      (Self    : Godot.NativeMenu.NativeMenu;
       Menu_Id : Godot.NativeMenu.SystemMenus) return Godot.GString;
 
+   --  Returns the text of the system menu item.
+   --  Note: This method is implemented on macOS.
    function Get_System_Menu_Text
      (Self    : Godot.NativeMenu.NativeMenu;
       Menu_Id : Godot.NativeMenu.SystemMenus) return Godot.GString;
 
+   --  Sets the text of the system menu item.
+   --  Note: This method is implemented on macOS.
    procedure Set_System_Menu_Text
      (Self    : Godot.NativeMenu.NativeMenu;
       Menu_Id : Godot.NativeMenu.SystemMenus;
       Name    : Godot.GString);
 
+   --  Creates a new global menu object.
+   --  Note: This method is implemented on macOS and Windows.
    function Create_Menu (Self : Godot.NativeMenu.NativeMenu) return Godot.RID;
 
+   --  Returns true if Rid is valid global menu.
+   --  Note: This method is implemented on macOS and Windows.
    function Has_Menu (Self : Godot.NativeMenu.NativeMenu; Rid_Value : Godot.RID) return Boolean;
 
+   --  Frees a global menu object created by this NativeMenu.
+   --  Note: This method is implemented on macOS and Windows.
    procedure Free_Menu (Self : Godot.NativeMenu.NativeMenu; Rid_Value : Godot.RID);
 
+   --  Returns global menu size.
+   --  Note: This method is implemented on macOS and Windows.
    function Get_Size (Self : Godot.NativeMenu.NativeMenu; Rid_Value : Godot.RID) return Godot.Vector2;
 
+   --  Shows the global menu at Position in the screen coordinates.
+   --  Note: This method is implemented on macOS and Windows.
    procedure Popup
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Position  : Godot.Vector2i);
 
+   --  Sets the menu text layout direction from right-to-left if Is_Rtl is true.
+   --  Note: This method is implemented on macOS and Windows.
    procedure Set_Interface_Direction
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Is_Rtl    : Boolean);
 
+   --  Registers callable to emit after the menu is closed.
+   --  Note: This method is implemented only on macOS.
    procedure Set_Popup_Open_Callback
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Callback  : Godot.Callable);
 
+   --  Returns global menu open callback.
+   --  Note: This method is implemented only on macOS.
    function Get_Popup_Open_Callback (Self : Godot.NativeMenu.NativeMenu; Rid_Value : Godot.RID) return Godot.Callable;
 
+   --  Registers callable to emit when the menu is about to show.
+   --  Note: The OS can simulate menu opening to track menu item changes and global shortcuts, in which case the
+   --  corresponding close callback is not triggered. Use Is_Opened to check if the menu is currently opened.
+   --  Note: This method is implemented on macOS and Windows.
    procedure Set_Popup_Close_Callback
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Callback  : Godot.Callable);
 
+   --  Returns global menu close callback.
+   --  Note: This method is implemented on macOS and Windows.
    function Get_Popup_Close_Callback
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID) return Godot.Callable;
 
+   --  Sets the minimum width of the global menu.
+   --  Note: This method is implemented only on macOS.
    procedure Set_Minimum_Width
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Width     : Float);
 
+   --  Returns global menu minimum width.
+   --  Note: This method is implemented only on macOS.
    function Get_Minimum_Width (Self : Godot.NativeMenu.NativeMenu; Rid_Value : Godot.RID) return Float;
 
+   --  Returns true if the menu is currently opened.
+   --  Note: This method is implemented only on macOS.
    function Is_Opened (Self : Godot.NativeMenu.NativeMenu; Rid_Value : Godot.RID) return Boolean;
 
+   --  Adds an item that will act as a submenu of the global menu Rid. The Submenu_Rid argument is the RID of the
+   --  global menu that will be shown when the item is clicked.
+   --  Returns index of the inserted item, it's not guaranteed to be the same as Index value.
+   --  Note: This method is implemented on macOS and Windows.
    function Add_Submenu_Item
      (Self        : Godot.NativeMenu.NativeMenu;
       Rid_Value   : Godot.RID;
@@ -122,6 +212,15 @@ package Godot.NativeMenu is
       Tag         : Godot.Variant := Godot.NIL;
       Index       : Integer := -1) return Integer;
 
+   --  Adds a new item with text Label to the global menu Rid.
+   --  Returns index of the inserted item, it's not guaranteed to be the same as Index value.
+   --  An Accelerator can optionally be defined, which is a keyboard shortcut that can be pressed to trigger the
+   --  menu button even if it's not currently open. The Accelerator is generally a combination of
+   --  KeyModifierMasks and Keys using bitwise OR such as KEY_MASK_CTRL | KEY_A (Ctrl + A).
+   --  Note: The Callback and Key_Callback Callables need to accept exactly one Variant parameter, the parameter
+   --  passed to the Callables will be the value passed to Tag.
+   --  Note: This method is implemented on macOS and Windows.
+   --  Note: On Windows, Accelerator and Key_Callback are ignored.
    function Add_Item
      (Self         : Godot.NativeMenu.NativeMenu;
       Rid_Value    : Godot.RID;
@@ -132,6 +231,15 @@ package Godot.NativeMenu is
       Accelerator  : Godot.Global_Scope.Key := Godot.Global_Scope.KEY_NONE;
       Index        : Integer := -1) return Integer;
 
+   --  Adds a new checkable item with text Label to the global menu Rid.
+   --  Returns index of the inserted item, it's not guaranteed to be the same as Index value.
+   --  An Accelerator can optionally be defined, which is a keyboard shortcut that can be pressed to trigger the
+   --  menu button even if it's not currently open. The Accelerator is generally a combination of
+   --  KeyModifierMasks and Keys using bitwise OR such as KEY_MASK_CTRL | KEY_A (Ctrl + A).
+   --  Note: The Callback and Key_Callback Callables need to accept exactly one Variant parameter, the parameter
+   --  passed to the Callables will be the value passed to Tag.
+   --  Note: This method is implemented on macOS and Windows.
+   --  Note: On Windows, Accelerator and Key_Callback are ignored.
    function Add_Check_Item
      (Self         : Godot.NativeMenu.NativeMenu;
       Rid_Value    : Godot.RID;
@@ -142,6 +250,15 @@ package Godot.NativeMenu is
       Accelerator  : Godot.Global_Scope.Key := Godot.Global_Scope.KEY_NONE;
       Index        : Integer := -1) return Integer;
 
+   --  Adds a new item with text Label and icon Icon to the global menu Rid.
+   --  Returns index of the inserted item, it's not guaranteed to be the same as Index value.
+   --  An Accelerator can optionally be defined, which is a keyboard shortcut that can be pressed to trigger the
+   --  menu button even if it's not currently open. The Accelerator is generally a combination of
+   --  KeyModifierMasks and Keys using bitwise OR such as KEY_MASK_CTRL | KEY_A (Ctrl + A).
+   --  Note: The Callback and Key_Callback Callables need to accept exactly one Variant parameter, the parameter
+   --  passed to the Callables will be the value passed to Tag.
+   --  Note: This method is implemented on macOS and Windows.
+   --  Note: On Windows, Accelerator and Key_Callback are ignored.
    function Add_Icon_Item
      (Self         : Godot.NativeMenu.NativeMenu;
       Rid_Value    : Godot.RID;
@@ -153,6 +270,15 @@ package Godot.NativeMenu is
       Accelerator  : Godot.Global_Scope.Key := Godot.Global_Scope.KEY_NONE;
       Index        : Integer := -1) return Integer;
 
+   --  Adds a new checkable item with text Label and icon Icon to the global menu Rid.
+   --  Returns index of the inserted item, it's not guaranteed to be the same as Index value.
+   --  An Accelerator can optionally be defined, which is a keyboard shortcut that can be pressed to trigger the
+   --  menu button even if it's not currently open. The Accelerator is generally a combination of
+   --  KeyModifierMasks and Keys using bitwise OR such as KEY_MASK_CTRL | KEY_A (Ctrl + A).
+   --  Note: The Callback and Key_Callback Callables need to accept exactly one Variant parameter, the parameter
+   --  passed to the Callables will be the value passed to Tag.
+   --  Note: This method is implemented on macOS and Windows.
+   --  Note: On Windows, Accelerator and Key_Callback are ignored.
    function Add_Icon_Check_Item
      (Self         : Godot.NativeMenu.NativeMenu;
       Rid_Value    : Godot.RID;
@@ -164,6 +290,17 @@ package Godot.NativeMenu is
       Accelerator  : Godot.Global_Scope.Key := Godot.Global_Scope.KEY_NONE;
       Index        : Integer := -1) return Integer;
 
+   --  Adds a new radio-checkable item with text Label to the global menu Rid.
+   --  Returns index of the inserted item, it's not guaranteed to be the same as Index value.
+   --  An Accelerator can optionally be defined, which is a keyboard shortcut that can be pressed to trigger the
+   --  menu button even if it's not currently open. The Accelerator is generally a combination of
+   --  KeyModifierMasks and Keys using bitwise OR such as KEY_MASK_CTRL | KEY_A (Ctrl + A).
+   --  Note: Radio-checkable items just display a checkmark, but don't have any built-in checking behavior and
+   --  must be checked/unchecked manually. See Set_Item_Checked for more info on how to control it.
+   --  Note: The Callback and Key_Callback Callables need to accept exactly one Variant parameter, the parameter
+   --  passed to the Callables will be the value passed to Tag.
+   --  Note: This method is implemented on macOS and Windows.
+   --  Note: On Windows, Accelerator and Key_Callback are ignored.
    function Add_Radio_Check_Item
      (Self         : Godot.NativeMenu.NativeMenu;
       Rid_Value    : Godot.RID;
@@ -174,6 +311,17 @@ package Godot.NativeMenu is
       Accelerator  : Godot.Global_Scope.Key := Godot.Global_Scope.KEY_NONE;
       Index        : Integer := -1) return Integer;
 
+   --  Adds a new radio-checkable item with text Label and icon Icon to the global menu Rid.
+   --  Returns index of the inserted item, it's not guaranteed to be the same as Index value.
+   --  An Accelerator can optionally be defined, which is a keyboard shortcut that can be pressed to trigger the
+   --  menu button even if it's not currently open. The Accelerator is generally a combination of
+   --  KeyModifierMasks and Keys using bitwise OR such as KEY_MASK_CTRL | KEY_A (Ctrl + A).
+   --  Note: Radio-checkable items just display a checkmark, but don't have any built-in checking behavior and
+   --  must be checked/unchecked manually. See Set_Item_Checked for more info on how to control it.
+   --  Note: The Callback and Key_Callback Callables need to accept exactly one Variant parameter, the parameter
+   --  passed to the Callables will be the value passed to Tag.
+   --  Note: This method is implemented on macOS and Windows.
+   --  Note: On Windows, Accelerator and Key_Callback are ignored.
    function Add_Icon_Radio_Check_Item
      (Self         : Godot.NativeMenu.NativeMenu;
       Rid_Value    : Godot.RID;
@@ -185,6 +333,19 @@ package Godot.NativeMenu is
       Accelerator  : Godot.Global_Scope.Key := Godot.Global_Scope.KEY_NONE;
       Index        : Integer := -1) return Integer;
 
+   --  Adds a new item with text Label to the global menu Rid.
+   --  Contrarily to normal binary items, multistate items can have more than two states, as defined by
+   --  Max_States. Each press or activate of the item will increase the state by one. The default value is
+   --  defined by Default_State.
+   --  Returns index of the inserted item, it's not guaranteed to be the same as Index value.
+   --  An Accelerator can optionally be defined, which is a keyboard shortcut that can be pressed to trigger the
+   --  menu button even if it's not currently open. The Accelerator is generally a combination of
+   --  KeyModifierMasks and Keys using bitwise OR such as KEY_MASK_CTRL | KEY_A (Ctrl + A).
+   --  Note: By default, there's no indication of the current item state, it should be changed manually.
+   --  Note: The Callback and Key_Callback Callables need to accept exactly one Variant parameter, the parameter
+   --  passed to the Callables will be the value passed to Tag.
+   --  Note: This method is implemented on macOS and Windows.
+   --  Note: On Windows, Accelerator and Key_Callback are ignored.
    function Add_Multistate_Item
      (Self          : Godot.NativeMenu.NativeMenu;
       Rid_Value     : Godot.RID;
@@ -197,234 +358,352 @@ package Godot.NativeMenu is
       Accelerator   : Godot.Global_Scope.Key := Godot.Global_Scope.KEY_NONE;
       Index         : Integer := -1) return Integer;
 
+   --  Adds a separator between items to the global menu Rid. Separators also occupy an index.
+   --  Returns index of the inserted item, it's not guaranteed to be the same as Index value.
+   --  Note: This method is implemented on macOS and Windows.
    function Add_Separator
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Index     : Integer := -1) return Integer;
 
+   --  Returns the index of the item with the specified Text. Indices are automatically assigned to each item by
+   --  the engine.
+   --  Note: This method is implemented on macOS and Windows.
    function Find_Item_Index_With_Text
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Text      : Godot.GString) return Integer;
 
+   --  Returns the index of the item with the specified Tag. Indices are automatically assigned to each item by
+   --  the engine.
+   --  Note: This method is implemented on macOS and Windows.
    function Find_Item_Index_With_Tag
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Tag       : Godot.Variant) return Integer;
 
+   --  Returns the index of the item with the submenu specified by Submenu_Rid. Indices are automatically
+   --  assigned to each item by the engine.
+   --  Note: This method is implemented on macOS and Windows.
    function Find_Item_Index_With_Submenu
      (Self        : Godot.NativeMenu.NativeMenu;
       Rid_Value   : Godot.RID;
       Submenu_Rid : Godot.RID) return Integer;
 
+   --  Returns true if the item at index Idx is checked.
+   --  Note: This method is implemented on macOS and Windows.
    function Is_Item_Checked
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer) return Boolean;
 
+   --  Returns true if the item at index Idx is indeterminate.
+   --  See Set_Item_Indeterminate for more info on how to set an item.
+   --  Note: This method is implemented only on macOS.
    function Is_Item_Indeterminate
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer) return Boolean;
 
+   --  Returns true if the item at index Idx is checkable in some way, i.e. if it has a checkbox or radio button.
+   --  Note: This method is implemented on macOS and Windows.
    function Is_Item_Checkable
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer) return Boolean;
 
+   --  Returns true if the item at index Idx has radio button-style checkability.
+   --  Note: This is purely cosmetic; you must add the logic for checking/unchecking items in radio groups.
+   --  Note: This method is implemented on macOS and Windows.
    function Is_Item_Radio_Checkable
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer) return Boolean;
 
+   --  Returns the callback of the item at index Idx.
+   --  Note: This method is implemented on macOS and Windows.
    function Get_Item_Callback
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer) return Godot.Callable;
 
+   --  Returns the callback of the item accelerator at index Idx.
+   --  Note: This method is implemented only on macOS.
    function Get_Item_Key_Callback
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer) return Godot.Callable;
 
+   --  Returns the metadata of the specified item, which might be of any type. You can set it with Set_Item_Tag,
+   --  which provides a simple way of assigning context data to items.
+   --  Note: This method is implemented on macOS and Windows.
    function Get_Item_Tag
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer) return Godot.Variant;
 
+   --  Returns the text of the item at index Idx.
+   --  Note: This method is implemented on macOS and Windows.
    function Get_Item_Text
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer) return Godot.GString;
 
+   --  Returns the submenu ID of the item at index Idx. See Add_Submenu_Item for more info on how to add a
+   --  submenu.
+   --  Note: This method is implemented on macOS and Windows.
    function Get_Item_Submenu
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer) return Godot.RID;
 
+   --  Returns the accelerator of the item at index Idx. Accelerators are special combinations of keys that
+   --  activate the item, no matter which control is focused.
+   --  Note: This method is implemented only on macOS.
    function Get_Item_Accelerator
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer) return Godot.Global_Scope.Key;
 
+   --  Returns true if the item at index Idx is disabled. When it is disabled it can't be selected, or its action
+   --  invoked.
+   --  See Set_Item_Disabled for more info on how to disable an item.
+   --  Note: This method is implemented on macOS and Windows.
    function Is_Item_Disabled
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer) return Boolean;
 
+   --  Returns true if the item at index Idx is hidden.
+   --  See Set_Item_Hidden for more info on how to hide an item.
+   --  Note: This method is implemented only on macOS.
    function Is_Item_Hidden
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer) return Boolean;
 
+   --  Returns the tooltip associated with the specified index Idx.
+   --  Note: This method is implemented only on macOS.
    function Get_Item_Tooltip
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer) return Godot.GString;
 
+   --  Returns the state of a multistate item. See Add_Multistate_Item for details.
+   --  Note: This method is implemented on macOS and Windows.
    function Get_Item_State
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer) return Integer;
 
+   --  Returns number of states of a multistate item. See Add_Multistate_Item for details.
+   --  Note: This method is implemented on macOS and Windows.
    function Get_Item_Max_States
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer) return Integer;
 
+   --  Returns the icon of the item at index Idx.
+   --  Note: This method is implemented on macOS and Windows.
    function Get_Item_Icon
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer) return Godot.Texture2D.Texture2D'Class;
 
+   --  Returns the horizontal offset of the item at the given Idx.
+   --  Note: This method is implemented only on macOS.
    function Get_Item_Indentation_Level
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer) return Integer;
 
+   --  Sets the checkstate status of the item at index Idx.
+   --  Note: This method is implemented on macOS and Windows.
    procedure Set_Item_Checked
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer;
       Checked   : Boolean);
 
+   --  Sets the indeterminate status of the item at index Idx.
+   --  Note: This method is implemented only on macOS.
    procedure Set_Item_Indeterminate
      (Self          : Godot.NativeMenu.NativeMenu;
       Rid_Value     : Godot.RID;
       Idx           : Integer;
       Indeterminate : Boolean);
 
+   --  Sets whether the item at index Idx has a checkbox. If false, sets the type of the item to plain text.
+   --  Note: This method is implemented on macOS and Windows.
    procedure Set_Item_Checkable
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer;
       Checkable : Boolean);
 
+   --  Sets the type of the item at the specified index Idx to radio button. If false, sets the type of the item
+   --  to plain text.
+   --  Note: This is purely cosmetic; you must add the logic for checking/unchecking items in radio groups.
+   --  Note: This method is implemented on macOS and Windows.
    procedure Set_Item_Radio_Checkable
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer;
       Checkable : Boolean);
 
+   --  Sets the callback of the item at index Idx. Callback is emitted when an item is pressed.
+   --  Note: The Callback Callable needs to accept exactly one Variant parameter, the parameter passed to the
+   --  Callable will be the value passed to the tag parameter when the menu item was created.
+   --  Note: This method is implemented on macOS and Windows.
    procedure Set_Item_Callback
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer;
       Callback  : Godot.Callable);
 
+   --  Sets the callback of the item at index Idx. The callback is emitted when an item is hovered.
+   --  Note: The Callback Callable needs to accept exactly one Variant parameter, the parameter passed to the
+   --  Callable will be the value passed to the tag parameter when the menu item was created.
+   --  Note: This method is implemented only on macOS.
    procedure Set_Item_Hover_Callbacks
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer;
       Callback  : Godot.Callable);
 
+   --  Sets the callback of the item at index Idx. Callback is emitted when its accelerator is activated.
+   --  Note: The Key_Callback Callable needs to accept exactly one Variant parameter, the parameter passed to the
+   --  Callable will be the value passed to the tag parameter when the menu item was created.
+   --  Note: This method is implemented only on macOS.
    procedure Set_Item_Key_Callback
      (Self         : Godot.NativeMenu.NativeMenu;
       Rid_Value    : Godot.RID;
       Idx          : Integer;
       Key_Callback : Godot.Callable);
 
+   --  Sets the metadata of an item, which may be of any type. You can later get it with Get_Item_Tag, which
+   --  provides a simple way of assigning context data to items.
+   --  Note: This method is implemented on macOS and Windows.
    procedure Set_Item_Tag
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer;
       Tag       : Godot.Variant);
 
+   --  Sets the text of the item at index Idx.
+   --  Note: This method is implemented on macOS and Windows.
    procedure Set_Item_Text
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer;
       Text      : Godot.GString);
 
+   --  Sets the submenu RID of the item at index Idx. The submenu is a global menu that would be shown when the
+   --  item is clicked.
+   --  Note: This method is implemented on macOS and Windows.
    procedure Set_Item_Submenu
      (Self        : Godot.NativeMenu.NativeMenu;
       Rid_Value   : Godot.RID;
       Idx         : Integer;
       Submenu_Rid : Godot.RID);
 
+   --  Sets the accelerator of the item at index Idx. Keycode can be a single Key, or a combination of
+   --  KeyModifierMasks and Keys using bitwise OR such as KEY_MASK_CTRL | KEY_A (Ctrl + A).
+   --  Note: This method is implemented only on macOS.
    procedure Set_Item_Accelerator
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer;
       Keycode   : Godot.Global_Scope.Key);
 
+   --  Enables/disables the item at index Idx. When it is disabled, it can't be selected and its action can't be
+   --  invoked.
+   --  Note: This method is implemented on macOS and Windows.
    procedure Set_Item_Disabled
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer;
       Disabled  : Boolean);
 
+   --  Hides/shows the item at index Idx. When it is hidden, an item does not appear in a menu and its action
+   --  cannot be invoked.
+   --  Note: This method is implemented only on macOS.
    procedure Set_Item_Hidden
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer;
       Hidden    : Boolean);
 
+   --  Sets the String tooltip of the item at the specified index Idx.
+   --  Note: This method is implemented only on macOS.
    procedure Set_Item_Tooltip
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer;
       Tooltip   : Godot.GString);
 
+   --  Sets the state of a multistate item. See Add_Multistate_Item for details.
+   --  Note: This method is implemented on macOS and Windows.
    procedure Set_Item_State
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer;
       State     : Integer);
 
+   --  Sets number of state of a multistate item. See Add_Multistate_Item for details.
+   --  Note: This method is implemented on macOS and Windows.
    procedure Set_Item_Max_States
      (Self       : Godot.NativeMenu.NativeMenu;
       Rid_Value  : Godot.RID;
       Idx        : Integer;
       Max_States : Integer);
 
+   --  Replaces the Texture2D icon of the specified Idx.
+   --  Note: This method is implemented on macOS and Windows.
+   --  Note: This method is not supported by macOS Dock menu items.
    procedure Set_Item_Icon
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer;
       Icon      : Godot.Texture2D.Texture2D'Class);
 
+   --  Sets the horizontal offset of the item at the given Idx.
+   --  Note: This method is implemented only on macOS.
    procedure Set_Item_Indentation_Level
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer;
       Level     : Integer);
 
+   --  Changes the index of the item at index Idx to be at index Target_Idx. This can be used to move an item
+   --  above other items.
+   --  Returns the new index of the moved item, it's not guaranteed to be the same as Target_Idx.
+   --  Note: The indices of any items between index Idx and index Target_Idx will be shifted by one.
+   --  Note: This method is implemented on macOS and Windows.
    function Set_Item_Index
      (Self       : Godot.NativeMenu.NativeMenu;
       Rid_Value  : Godot.RID;
       Idx        : Integer;
       Target_Idx : Integer) return Integer;
 
+   --  Returns number of items in the global menu Rid.
+   --  Note: This method is implemented on macOS and Windows.
    function Get_Item_Count (Self : Godot.NativeMenu.NativeMenu; Rid_Value : Godot.RID) return Integer;
 
+   --  Return true is global menu is a special system menu.
+   --  Note: This method is implemented only on macOS.
    function Is_System_Menu (Self : Godot.NativeMenu.NativeMenu; Rid_Value : Godot.RID) return Boolean;
 
+   --  Removes the item at index Idx from the global menu Rid.
+   --  Note: The indices of items after the removed item will be shifted by one.
+   --  Note: This method is implemented on macOS and Windows.
    procedure Remove_Item
      (Self      : Godot.NativeMenu.NativeMenu;
       Rid_Value : Godot.RID;
       Idx       : Integer);
 
+   --  Removes all items from the global menu Rid.
+   --  Note: This method is implemented on macOS and Windows.
    procedure Clear (Self : Godot.NativeMenu.NativeMenu; Rid_Value : Godot.RID);
 
    --  The methods above, called on the Singleton.

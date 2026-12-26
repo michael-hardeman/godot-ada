@@ -11,8 +11,29 @@ limited with Godot.X509Certificate;
 
 package Godot.TLSOptions is
 
+   --  TLS configuration for clients and servers.
+   --
+   --  TLSOptions abstracts the configuration options for the StreamPeerTLS and PacketPeerDTLS classes.
+   --  Objects of this class cannot be instantiated directly, and one of the static methods Client,
+   --  Client_Unsafe, or Server should be used instead.
+   --
+   --    # Create a TLS client configuration which uses our custom trusted CA chain.
+   --    var client_trusted_cas = load("res://my_trusted_cas.crt")
+   --    var client_tls_options = TLSOptions.client(client_trusted_cas)
+   --
+   --    # Create a TLS server configuration.
+   --    var server_certs = load("res://my_server_cas.crt")
+   --    var server_key = load("res://my_server_key.key")
+   --    var server_tls_options = TLSOptions.server(server_key, server_certs)
    type TLSOptions is new Godot.RefCounted.RefCounted with null record;
 
+   --  Creates a TLS client configuration which validates certificates and their common names (fully qualified
+   --  domain names).
+   --  You can specify a custom Trusted_Chain of certification authorities (the default CA list will be used if
+   --  null), and optionally provide a Common_Name_Override if you expect the certificate to have a common name
+   --  other than the server FQDN.
+   --  Note: On the Web platform, TLS verification is always enforced against the CA list of the web browser.
+   --  This is considered a security feature.
    function Client
      (Trusted_Chain        : Godot.X509Certificate.X509Certificate'Class;
       Common_Name_Override : Godot.GString := "") return Godot.TLSOptions.TLSOptions'Class;
@@ -20,27 +41,42 @@ package Godot.TLSOptions is
    --  Client with Trusted_Chain at its default.
    function Client (Common_Name_Override : Godot.GString := "") return Godot.TLSOptions.TLSOptions'Class;
 
+   --  Creates an unsafe TLS client configuration where certificate validation is optional. You can optionally
+   --  provide a valid Trusted_Chain, but the common name of the certificates will never be checked. Using this
+   --  configuration for purposes other than testing is not recommended.
+   --  Note: On the Web platform, TLS verification is always enforced against the CA list of the web browser.
+   --  This is considered a security feature.
    function Client_Unsafe
      (Trusted_Chain : Godot.X509Certificate.X509Certificate'Class) return Godot.TLSOptions.TLSOptions'Class;
 
    --  Client_Unsafe with Trusted_Chain at its default.
    function Client_Unsafe return Godot.TLSOptions.TLSOptions'Class;
 
+   --  Creates a TLS server configuration using the provided Key and Certificate.
+   --  Note: The Certificate should include the full certificate chain up to the signing CA (certificates file
+   --  can be concatenated using a general purpose text editor).
    function Server
      (Key         : Godot.CryptoKey.CryptoKey'Class;
       Certificate : Godot.X509Certificate.X509Certificate'Class) return Godot.TLSOptions.TLSOptions'Class;
 
+   --  Returns true if created with TLSOptions.Server, false otherwise.
    function Is_Server (Self : Godot.TLSOptions.TLSOptions) return Boolean;
 
+   --  Returns true if created with TLSOptions.Client_Unsafe, false otherwise.
    function Is_Unsafe_Client (Self : Godot.TLSOptions.TLSOptions) return Boolean;
 
+   --  Returns the common name (domain name) override specified when creating with TLSOptions.Client.
    function Get_Common_Name_Override (Self : Godot.TLSOptions.TLSOptions) return Godot.GString;
 
+   --  Returns the CA X509Certificate chain specified when creating with TLSOptions.Client or
+   --  TLSOptions.Client_Unsafe.
    function Get_Trusted_Ca_Chain
      (Self : Godot.TLSOptions.TLSOptions) return Godot.X509Certificate.X509Certificate'Class;
 
+   --  Returns the CryptoKey specified when creating with TLSOptions.Server.
    function Get_Private_Key (Self : Godot.TLSOptions.TLSOptions) return Godot.CryptoKey.CryptoKey'Class;
 
+   --  Returns the X509Certificate specified when creating with TLSOptions.Server.
    function Get_Own_Certificate
      (Self : Godot.TLSOptions.TLSOptions) return Godot.X509Certificate.X509Certificate'Class;
 

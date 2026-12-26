@@ -9,23 +9,34 @@ with Godot.Signals;
 
 package Godot.X509Certificate is
 
+   --  An X509 certificate (e.g. for TLS).
+   --
+   --  The X509Certificate class represents an X509 certificate. Certificates can be loaded and saved like any
+   --  other Resource.
+   --  They can be used as the server certificate in StreamPeerTLS.Accept_Stream (along with the proper
+   --  CryptoKey), and to specify the only certificate that should be accepted when connecting to a TLS server
+   --  via StreamPeerTLS.Connect_To_Stream.
    type X509Certificate is new Godot.Resource.Resource with null record;
 
    --  A new X509Certificate, like X509Certificate.new () in GDScript.
    function Create return X509Certificate'Class;
 
+   --  Saves a certificate to the given Path (should be a "*.crt" file).
    function Save (Self : Godot.X509Certificate.X509Certificate; Path : Godot.GString) return Godot.Global_Scope.Error;
 
    --  Save, raising Godot_Error unless the result is OK.
    procedure Save (Self : Godot.X509Certificate.X509Certificate; Path : Godot.GString);
 
+   --  Loads a certificate from Path ("*.crt" file).
    function Load (Self : Godot.X509Certificate.X509Certificate; Path : Godot.GString) return Godot.Global_Scope.Error;
 
    --  Load, raising Godot_Error unless the result is OK.
    procedure Load (Self : Godot.X509Certificate.X509Certificate; Path : Godot.GString);
 
+   --  Returns a string representation of the certificate, or an empty string if the certificate is invalid.
    function Save_To_String (Self : Godot.X509Certificate.X509Certificate) return Godot.GString;
 
+   --  Loads a certificate from the given String.
    function Load_From_String
      (Self   : Godot.X509Certificate.X509Certificate;
       String : Godot.GString) return Godot.Global_Scope.Error;
@@ -44,16 +55,26 @@ package Godot.X509Certificate is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

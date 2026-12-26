@@ -9,52 +9,86 @@ with Godot.Signals;
 
 package Godot.AnimationNodeStateMachinePlayback is
 
+   --  Provides playback control for an AnimationNodeStateMachine.
+   --
+   --  Allows control of AnimationTree state machines created with AnimationNodeStateMachine. Retrieve with
+   --  $AnimationTree.get("parameters/playback").
+   --
+   --    var state_machine = $AnimationTree.get("parameters/playback")
+   --    state_machine.travel("some_state")
    type AnimationNodeStateMachinePlayback is new Godot.Resource.Resource with null record;
 
    --  A new AnimationNodeStateMachinePlayback, like AnimationNodeStateMachinePlayback.new () in GDScript.
    function Create return AnimationNodeStateMachinePlayback'Class;
 
+   --  Transitions from the current state to another one, following the shortest path.
+   --  If the path does not connect from the current state, the animation will play after the state teleports.
+   --  If Reset_On_Teleport is true, the animation is played from the beginning when the travel cause a
+   --  teleportation.
    procedure Travel
      (Self              : Godot.AnimationNodeStateMachinePlayback.AnimationNodeStateMachinePlayback;
       To_Node           : Godot.StringName;
       Reset_On_Teleport : Boolean := True);
 
+   --  Starts playing the given animation.
+   --  If Reset is true, the animation is played from the beginning.
    procedure Start
      (Self  : Godot.AnimationNodeStateMachinePlayback.AnimationNodeStateMachinePlayback;
       Node  : Godot.StringName;
       Reset : Boolean := True);
 
+   --  If there is a next path by travel or auto advance, immediately transitions from the current state to the
+   --  next state.
    procedure Next (Self : Godot.AnimationNodeStateMachinePlayback.AnimationNodeStateMachinePlayback);
 
+   --  Stops the currently playing animation.
    procedure Stop (Self : Godot.AnimationNodeStateMachinePlayback.AnimationNodeStateMachinePlayback);
 
+   --  Returns true if an animation is playing.
    function Is_Playing
      (Self : Godot.AnimationNodeStateMachinePlayback.AnimationNodeStateMachinePlayback) return Boolean;
 
+   --  Returns the currently playing animation state.
+   --  Note: When using a cross-fade, the current state changes to the next state immediately after the
+   --  cross-fade begins.
    function Get_Current_Node
      (Self : Godot.AnimationNodeStateMachinePlayback.AnimationNodeStateMachinePlayback) return Godot.StringName;
 
+   --  Returns the playback position within the current animation state.
    function Get_Current_Play_Position
      (Self : Godot.AnimationNodeStateMachinePlayback.AnimationNodeStateMachinePlayback) return Float;
 
+   --  Returns the current state length.
+   --  Note: It is possible that any AnimationRootNode can be nodes as well as animations. This means that there
+   --  can be multiple animations within a single state. Which animation length has priority depends on the nodes
+   --  connected inside it. Also, if a transition does not reset, the remaining length at that point will be
+   --  returned.
    function Get_Current_Length
      (Self : Godot.AnimationNodeStateMachinePlayback.AnimationNodeStateMachinePlayback) return Float;
 
+   --  Returns the starting state of currently fading animation.
    function Get_Fading_From_Node
      (Self : Godot.AnimationNodeStateMachinePlayback.AnimationNodeStateMachinePlayback) return Godot.StringName;
 
+   --  Returns the playback position of the node from Get_Fading_From_Node. Returns 0 if no animation fade is
+   --  occurring.
    function Get_Fading_From_Play_Position
      (Self : Godot.AnimationNodeStateMachinePlayback.AnimationNodeStateMachinePlayback) return Float;
 
+   --  Returns the playback state length of the node from Get_Fading_From_Node. Returns 0 if no animation fade is
+   --  occurring.
    function Get_Fading_From_Length
      (Self : Godot.AnimationNodeStateMachinePlayback.AnimationNodeStateMachinePlayback) return Float;
 
+   --  Returns the playback position of the current fade animation. Returns 0 if no animation fade is occurring.
    function Get_Fading_Position
      (Self : Godot.AnimationNodeStateMachinePlayback.AnimationNodeStateMachinePlayback) return Float;
 
+   --  Returns the length of the current fade animation. Returns 0 if no animation fade is occurring.
    function Get_Fading_Length
      (Self : Godot.AnimationNodeStateMachinePlayback.AnimationNodeStateMachinePlayback) return Float;
 
+   --  Returns the current travel path as computed internally by the A* algorithm.
    --  Godot types: the result is Array[StringName].
    function Get_Travel_Path
      (Self : Godot.AnimationNodeStateMachinePlayback.AnimationNodeStateMachinePlayback) return Godot.GArray;
@@ -71,16 +105,26 @@ package Godot.AnimationNodeStateMachinePlayback is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

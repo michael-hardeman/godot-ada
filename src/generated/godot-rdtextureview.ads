@@ -10,39 +10,56 @@ limited with Godot.RenderingDevice;
 
 package Godot.RDTextureView is
 
+   --  Texture view (used by RenderingDevice).
+   --
+   --  This object is used by RenderingDevice.
    type RDTextureView is new Godot.RefCounted.RefCounted with null record;
 
    --  A new RDTextureView, like RDTextureView.new () in GDScript.
    function Create return RDTextureView'Class;
 
+   --  Optional override for the data format to return sampled values in. The corresponding RDTextureFormat must
+   --  have had this added as a shareable format. The default value of RenderingDevice.DATA_FORMAT_MAX does not
+   --  override the format.
    procedure Set_Format_Override
      (Self     : Godot.RDTextureView.RDTextureView;
       P_Member : Godot.RenderingDevice.DataFormat);
 
+   --  Optional override for the data format to return sampled values in. The corresponding RDTextureFormat must
+   --  have had this added as a shareable format. The default value of RenderingDevice.DATA_FORMAT_MAX does not
+   --  override the format.
    function Get_Format_Override (Self : Godot.RDTextureView.RDTextureView) return Godot.RenderingDevice.DataFormat;
 
+   --  The channel to sample when sampling the red color channel.
    procedure Set_Swizzle_R
      (Self     : Godot.RDTextureView.RDTextureView;
       P_Member : Godot.RenderingDevice.TextureSwizzle);
 
+   --  The channel to sample when sampling the red color channel.
    function Get_Swizzle_R (Self : Godot.RDTextureView.RDTextureView) return Godot.RenderingDevice.TextureSwizzle;
 
+   --  The channel to sample when sampling the green color channel.
    procedure Set_Swizzle_G
      (Self     : Godot.RDTextureView.RDTextureView;
       P_Member : Godot.RenderingDevice.TextureSwizzle);
 
+   --  The channel to sample when sampling the green color channel.
    function Get_Swizzle_G (Self : Godot.RDTextureView.RDTextureView) return Godot.RenderingDevice.TextureSwizzle;
 
+   --  The channel to sample when sampling the blue color channel.
    procedure Set_Swizzle_B
      (Self     : Godot.RDTextureView.RDTextureView;
       P_Member : Godot.RenderingDevice.TextureSwizzle);
 
+   --  The channel to sample when sampling the blue color channel.
    function Get_Swizzle_B (Self : Godot.RDTextureView.RDTextureView) return Godot.RenderingDevice.TextureSwizzle;
 
+   --  The channel to sample when sampling the alpha channel.
    procedure Set_Swizzle_A
      (Self     : Godot.RDTextureView.RDTextureView;
       P_Member : Godot.RenderingDevice.TextureSwizzle);
 
+   --  The channel to sample when sampling the alpha channel.
    function Get_Swizzle_A (Self : Godot.RDTextureView.RDTextureView) return Godot.RenderingDevice.TextureSwizzle;
 
    --  Make Extended, an Ada type derived from RDTextureView, a new Godot class named Name. Give the procedures

@@ -11,18 +11,32 @@ limited with Godot.XRTracker;
 
 package Godot.XRServer is
 
+   --  Server for AR and VR features.
+   --
+   --  The AR/VR server is the heart of our Advanced and Virtual Reality solution and handles all the processing.
    type XRServer is new Godot.Object.Object with null record;
 
    type TrackerType is
+      --  The tracker tracks the position of an XR camera (HMD, external camera, phone camera for phone based
+      --  AR).
      (TRACKER_CAMERA,
+      --  The tracker tracks the location of a controller.
       TRACKER_CONTROLLER,
+      --  The tracker tracks the location of a base station.
       TRACKER_BASESTATION,
+      --  The tracker tracks the location and size of an AR anchor.
       TRACKER_ANCHOR,
+      --  The tracker tracks the location and joints of a hand.
       TRACKER_HAND,
+      --  The tracker tracks the location and joints of a body.
       TRACKER_BODY,
+      --  The tracker tracks the expressions of a face.
       TRACKER_FACE,
+      --  Used internally to filter trackers of any known type.
       TRACKER_ANY_KNOWN,
+      --  Used internally if we haven't set the tracker type yet.
       TRACKER_UNKNOWN,
+      --  Used internally to select all trackers.
       TRACKER_ANY);
    for TrackerType use
      (TRACKER_CAMERA => 1,
@@ -36,11 +50,18 @@ package Godot.XRServer is
       TRACKER_UNKNOWN => 128,
       TRACKER_ANY => 255);
    for TrackerType'Size use 64;
+   --  The tracker tracks the location of the player's head. This is usually a location centered between the
+   --  player's eyes. Note that for handheld AR devices this can be the current location of the device.
    TRACKER_HEAD : constant TrackerType := TRACKER_CAMERA;
 
    type RotationMode is
+      --  Fully reset the orientation of the HMD. Regardless of what direction the user is looking to in the
+      --  real world. The user will look dead ahead in the virtual world.
      (RESET_FULL_ROTATION,
+      --  Resets the orientation but keeps the tilt of the device. So if we're looking down, we keep looking
+      --  down but heading will be reset.
       RESET_BUT_KEEP_TILT,
+      --  Does not reset the orientation of the HMD, only the position of the player gets centered.
       DONT_RESET_ROTATION);
    for RotationMode use
      (RESET_FULL_ROTATION => 0,
@@ -54,54 +75,106 @@ package Godot.XRServer is
    --  A new XRServer, like XRServer.new () in GDScript.
    function Create return XRServer'Class;
 
+   --  The scale of the game world compared to the real world. By default, most AR/VR platforms assume that 1
+   --  game unit corresponds to 1 real world meter.
    function Get_World_Scale (Self : Godot.XRServer.XRServer) return Long_Float;
 
+   --  The scale of the game world compared to the real world. By default, most AR/VR platforms assume that 1
+   --  game unit corresponds to 1 real world meter.
    procedure Set_World_Scale (Self : Godot.XRServer.XRServer; Scale : Long_Float);
 
+   --  The current origin of our tracking space in the virtual world. This is used by the renderer to properly
+   --  position the camera with new tracking data.
+   --  Note: This property is managed by the current XROrigin3D node. It is exposed for access from GDExtensions.
    function Get_World_Origin (Self : Godot.XRServer.XRServer) return Godot.Transform3D;
 
+   --  The current origin of our tracking space in the virtual world. This is used by the renderer to properly
+   --  position the camera with new tracking data.
+   --  Note: This property is managed by the current XROrigin3D node. It is exposed for access from GDExtensions.
    procedure Set_World_Origin (Self : Godot.XRServer.XRServer; World_Origin : Godot.Transform3D);
 
+   --  Returns the reference frame transform. Mostly used internally and exposed for GDExtension build
+   --  interfaces.
    function Get_Reference_Frame (Self : Godot.XRServer.XRServer) return Godot.Transform3D;
 
+   --  Clears the reference frame that was set by previous calls to Center_On_Hmd.
    procedure Clear_Reference_Frame (Self : Godot.XRServer.XRServer);
 
+   --  This is an important function to understand correctly. AR and VR platforms all handle positioning slightly
+   --  differently.
+   --  For platforms that do not offer spatial tracking, our origin point (0, 0, 0) is the location of our HMD,
+   --  but you have little control over the direction the player is facing in the real world.
+   --  For platforms that do offer spatial tracking, our origin point depends very much on the system. For
+   --  OpenVR, our origin point is usually the center of the tracking space, on the ground. For other platforms,
+   --  it's often the location of the tracking camera.
+   --  This method allows you to center your tracker on the location of the HMD. It will take the current
+   --  location of the HMD and use that to adjust all your tracking data; in essence, realigning the real world
+   --  to your player's current position in the game world.
+   --  For this method to produce usable results, tracking information must be available. This often takes a few
+   --  frames after starting your game.
+   --  You should call this method after a few seconds have passed. For example, when the user requests a
+   --  realignment of the display holding a designated button on a controller for a short period of time, or when
+   --  implementing a teleport mechanism.
    procedure Center_On_Hmd
      (Self          : Godot.XRServer.XRServer;
       Rotation_Mode : Godot.XRServer.RotationMode;
       Keep_Height   : Boolean);
 
+   --  Returns the primary interface's transformation.
    function Get_Hmd_Transform (Self : Godot.XRServer.XRServer) return Godot.Transform3D;
 
+   --  If set to true, the scene will be rendered as if the camera is locked to the XROrigin3D.
+   --  Note: This doesn't provide a very comfortable experience for users. This setting exists for doing
+   --  benchmarking or automated testing, where you want to control what is rendered via code.
    procedure Set_Camera_Locked_To_Origin (Self : Godot.XRServer.XRServer; Enabled : Boolean);
 
+   --  If set to true, the scene will be rendered as if the camera is locked to the XROrigin3D.
+   --  Note: This doesn't provide a very comfortable experience for users. This setting exists for doing
+   --  benchmarking or automated testing, where you want to control what is rendered via code.
    function Is_Camera_Locked_To_Origin (Self : Godot.XRServer.XRServer) return Boolean;
 
+   --  Registers an XRInterface object.
    procedure Add_Interface (Self : Godot.XRServer.XRServer; Interface_Value : Godot.XRInterface.XRInterface'Class);
 
+   --  Returns the number of interfaces currently registered with the AR/VR server. If your project supports
+   --  multiple AR/VR platforms, you can look through the available interface, and either present the user with a
+   --  selection or simply try to initialize each interface and use the first one that returns true.
    function Get_Interface_Count (Self : Godot.XRServer.XRServer) return Integer;
 
+   --  Removes this Interface_Value.
    procedure Remove_Interface (Self : Godot.XRServer.XRServer; Interface_Value : Godot.XRInterface.XRInterface'Class);
 
+   --  Returns the interface registered at the given Idx index in the list of interfaces.
    function Get_Interface (Self : Godot.XRServer.XRServer; Idx : Integer) return Godot.XRInterface.XRInterface'Class;
 
+   --  Returns a list of available interfaces the ID and name of each interface.
    --  Godot types: the result is Array[Dictionary].
    function Get_Interfaces (Self : Godot.XRServer.XRServer) return Godot.GArray;
 
+   --  Finds an interface by its Name. For example, if your project uses capabilities of an AR/VR platform, you
+   --  can find the interface for that platform by name and initialize it.
    function Find_Interface
      (Self : Godot.XRServer.XRServer;
       Name : Godot.GString) return Godot.XRInterface.XRInterface'Class;
 
+   --  Registers a new XRTracker that tracks a physical object.
    procedure Add_Tracker (Self : Godot.XRServer.XRServer; Tracker : Godot.XRTracker.XRTracker'Class);
 
+   --  Removes this Tracker.
    procedure Remove_Tracker (Self : Godot.XRServer.XRServer; Tracker : Godot.XRTracker.XRTracker'Class);
 
+   --  Returns a dictionary of trackers for Tracker_Types.
    function Get_Trackers (Self : Godot.XRServer.XRServer; Tracker_Types : Integer) return Godot.Dictionary;
 
+   --  Returns the positional tracker with the given Tracker_Name.
    function Get_Tracker
      (Self         : Godot.XRServer.XRServer;
       Tracker_Name : Godot.StringName) return Godot.XRTracker.XRTracker'Class;
 
+   --  Gets an array of projection matrices for each view for tracker Tracker_Name. Tracker_Name must refer to an
+   --  XRPositionalTracker used as a camera.
+   --  Will check our primary interface first, then check each active interface. Returns empty if no interfaces
+   --  manage this tracker.
    --  Godot types: the result is Array[Projection].
    function Get_Camera_Projections
      (Self         : Godot.XRServer.XRServer;
@@ -110,11 +183,17 @@ package Godot.XRServer is
       Near         : Long_Float;
       Far          : Long_Float) return Godot.GArray;
 
+   --  Gets an array of offset transforms for each view for tracker Tracker_Name. Tracker_Name must refer to an
+   --  XRPositionalTracker used as a camera.
+   --  Will check our primary interface first, then check each active interface. Returns empty if no interfaces
+   --  manage this tracker.
    --  Godot types: the result is Array[Transform3D].
    function Get_Camera_Offsets (Self : Godot.XRServer.XRServer; Tracker_Name : Godot.StringName) return Godot.GArray;
 
+   --  The primary XRInterface currently bound to the XRServer.
    function Get_Primary_Interface (Self : Godot.XRServer.XRServer) return Godot.XRInterface.XRInterface'Class;
 
+   --  The primary XRInterface currently bound to the XRServer.
    procedure Set_Primary_Interface
      (Self            : Godot.XRServer.XRServer;
       Interface_Value : Godot.XRInterface.XRInterface'Class);

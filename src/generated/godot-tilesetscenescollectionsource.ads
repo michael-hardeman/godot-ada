@@ -10,54 +10,88 @@ limited with Godot.PackedScene;
 
 package Godot.TileSetScenesCollectionSource is
 
+   --  Exposes a set of scenes as tiles for a TileSet resource.
+   --
+   --  When placed on a TileMapLayer, tiles from TileSetScenesCollectionSource will automatically instantiate an
+   --  associated scene at the cell's position in the TileMapLayer.
+   --  Scenes are instantiated as children of the TileMapLayer after it enters the tree, at the end of the frame
+   --  (their creation is deferred). If you add/remove a scene tile in the TileMapLayer that is already inside
+   --  the tree, the TileMapLayer will automatically instantiate/free the scene accordingly.
+   --  Note: Scene tiles all occupy one tile slot and instead use alternate tile ID to identify scene index.
+   --  TileSetSource.Get_Tiles_Count will always return 1. Use Get_Scene_Tiles_Count to get a number of scenes in
+   --  a TileSetScenesCollectionSource.
+   --  Use this code if you want to find the scene path at a given tile in TileMapLayer:
+   --
+   --    var source_id = tile_map_layer.get_cell_source_id(Vector2i(x, y))
+   --    if source_id > -1:
+   --        var scene_source = tile_map_layer.tile_set.get_source(source_id)
+   --        if scene_source is TileSetScenesCollectionSource:
+   --            var alt_id = tile_map_layer.get_cell_alternative_tile(Vector2i(x, y))
+   --            # The assigned PackedScene.
+   --            var scene = scene_source.get_scene_tile_scene(alt_id)
    type TileSetScenesCollectionSource is new Godot.TileSetSource.TileSetSource with null record;
 
    --  A new TileSetScenesCollectionSource, like TileSetScenesCollectionSource.new () in GDScript.
    function Create return TileSetScenesCollectionSource'Class;
 
+   --  Returns the number or scene tiles this TileSet source has.
    function Get_Scene_Tiles_Count
      (Self : Godot.TileSetScenesCollectionSource.TileSetScenesCollectionSource) return Integer;
 
+   --  Returns the scene tile ID of the scene tile at Index.
    function Get_Scene_Tile_Id
      (Self  : Godot.TileSetScenesCollectionSource.TileSetScenesCollectionSource;
       Index : Integer) return Integer;
 
+   --  Returns whether this TileSet source has a scene tile with Id.
    function Has_Scene_Tile_Id
      (Self : Godot.TileSetScenesCollectionSource.TileSetScenesCollectionSource;
       Id   : Integer) return Boolean;
 
+   --  Creates a scene-based tile out of the given scene.
+   --  Returns a newly generated unique ID.
    function Create_Scene_Tile
      (Self         : Godot.TileSetScenesCollectionSource.TileSetScenesCollectionSource;
       Packed_Scene : Godot.PackedScene.PackedScene'Class;
       Id_Override  : Integer := -1) return Integer;
 
+   --  Changes a scene tile's ID from Id to New_Id. This will fail if there is already a tile with an ID equal to
+   --  New_Id.
    procedure Set_Scene_Tile_Id
      (Self   : Godot.TileSetScenesCollectionSource.TileSetScenesCollectionSource;
       Id     : Integer;
       New_Id : Integer);
 
+   --  Assigns a PackedScene resource to the scene tile with Id. This will fail if the scene does not extend
+   --  CanvasItem, as positioning properties are needed to place the scene on the TileMapLayer.
    procedure Set_Scene_Tile_Scene
      (Self         : Godot.TileSetScenesCollectionSource.TileSetScenesCollectionSource;
       Id           : Integer;
       Packed_Scene : Godot.PackedScene.PackedScene'Class);
 
+   --  Returns the PackedScene resource of scene tile with Id.
    function Get_Scene_Tile_Scene
      (Self : Godot.TileSetScenesCollectionSource.TileSetScenesCollectionSource;
       Id   : Integer) return Godot.PackedScene.PackedScene'Class;
 
+   --  Sets whether or not the scene tile with Id should display a placeholder in the editor. This might be
+   --  useful for scenes that are not visible.
    procedure Set_Scene_Tile_Display_Placeholder
      (Self                : Godot.TileSetScenesCollectionSource.TileSetScenesCollectionSource;
       Id                  : Integer;
       Display_Placeholder : Boolean);
 
+   --  Returns whether the scene tile with Id displays a placeholder in the editor.
    function Get_Scene_Tile_Display_Placeholder
      (Self : Godot.TileSetScenesCollectionSource.TileSetScenesCollectionSource;
       Id   : Integer) return Boolean;
 
+   --  Remove the scene tile with Id.
    procedure Remove_Scene_Tile
      (Self : Godot.TileSetScenesCollectionSource.TileSetScenesCollectionSource;
       Id   : Integer);
 
+   --  Returns the scene ID a following call to Create_Scene_Tile would return.
    function Get_Next_Scene_Tile_Id
      (Self : Godot.TileSetScenesCollectionSource.TileSetScenesCollectionSource) return Integer;
 
@@ -73,16 +107,26 @@ package Godot.TileSetScenesCollectionSource is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

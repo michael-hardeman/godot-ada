@@ -9,12 +9,19 @@ with Godot.StreamPeer;
 
 package Godot.StreamPeerSocket is
 
+   --  Abstract base class for interacting with socket streams.
+   --
+   --  StreamPeerSocket is an abstract base class that defines common behavior for socket-based streams.
    type StreamPeerSocket is new Godot.StreamPeer.StreamPeer with null record;
 
    type Status is
+      --  The initial status of the StreamPeerSocket. This is also the status after disconnecting.
      (STATUS_NONE,
+      --  A status representing a StreamPeerSocket that is connecting to a host.
       STATUS_CONNECTING,
+      --  A status representing a StreamPeerSocket that is connected to a host.
       STATUS_CONNECTED,
+      --  A status representing a StreamPeerSocket in error state.
       STATUS_ERROR);
    for Status use
      (STATUS_NONE => 0,
@@ -23,13 +30,16 @@ package Godot.StreamPeerSocket is
       STATUS_ERROR => 3);
    for Status'Size use 64;
 
+   --  Polls the socket, updating its state. See Get_Status.
    function Poll (Self : Godot.StreamPeerSocket.StreamPeerSocket) return Godot.Global_Scope.Error;
 
    --  Poll, raising Godot_Error unless the result is OK.
    procedure Poll (Self : Godot.StreamPeerSocket.StreamPeerSocket);
 
+   --  Returns the status of the connection.
    function Get_Status (Self : Godot.StreamPeerSocket.StreamPeerSocket) return Godot.StreamPeerSocket.Status;
 
+   --  Disconnects from host.
    procedure Disconnect_From_Host (Self : Godot.StreamPeerSocket.StreamPeerSocket);
 
    --  Make Extended, an Ada type derived from StreamPeerSocket, a new Godot class named Name. Give the

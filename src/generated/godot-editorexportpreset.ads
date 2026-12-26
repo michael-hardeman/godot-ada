@@ -9,6 +9,11 @@ with Godot.Signals;
 
 package Godot.EditorExportPreset is
 
+   --  Export preset configuration.
+   --
+   --  Represents the configuration of an export preset, as created by the editor's export dialog. An
+   --  EditorExportPreset instance is intended to be used a read-only configuration passed to the
+   --  EditorExportPlatform methods when exporting the project.
    type EditorExportPreset is new Godot.RefCounted.RefCounted with null record;
 
    type ExportFilter is
@@ -47,67 +52,104 @@ package Godot.EditorExportPreset is
       MODE_SCRIPT_BINARY_TOKENS_COMPRESSED => 2);
    for ScriptExportMode'Size use 64;
 
+   --  Returns true if the preset has the property named Property.
    function Has (Self : Godot.EditorExportPreset.EditorExportPreset; Property : Godot.StringName) return Boolean;
 
+   --  Returns array of files to export.
    function Get_Files_To_Export (Self : Godot.EditorExportPreset.EditorExportPreset) return Godot.PackedStringArray;
 
+   --  Returns a dictionary of files selected in the "Resources" tab of the export dialog. The dictionary's keys
+   --  are file paths, and its values are the corresponding export modes: "strip", "keep", or "remove". See also
+   --  Get_File_Export_Mode.
    function Get_Customized_Files (Self : Godot.EditorExportPreset.EditorExportPreset) return Godot.Dictionary;
 
+   --  Returns the number of files selected in the "Resources" tab of the export dialog.
    function Get_Customized_Files_Count (Self : Godot.EditorExportPreset.EditorExportPreset) return Integer;
 
+   --  Returns true if the file at the specified Path will be exported.
    function Has_Export_File (Self : Godot.EditorExportPreset.EditorExportPreset; Path : Godot.GString) return Boolean;
 
+   --  Returns file export mode for the specified file.
    function Get_File_Export_Mode
      (Self    : Godot.EditorExportPreset.EditorExportPreset;
       Path    : Godot.GString;
       Default : Godot.EditorExportPreset.FileExportMode := Godot.EditorExportPreset.MODE_FILE_NOT_CUSTOMIZED)
      return Godot.EditorExportPreset.FileExportMode;
 
+   --  Returns the value of the setting identified by Name using export preset feature tag overrides instead of
+   --  current OS features.
    function Get_Project_Setting
      (Self : Godot.EditorExportPreset.EditorExportPreset;
       Name : Godot.StringName) return Godot.Variant;
 
+   --  Returns this export preset's name.
    function Get_Preset_Name (Self : Godot.EditorExportPreset.EditorExportPreset) return Godot.GString;
 
+   --  Returns true if the "Runnable" toggle is enabled in the export dialog.
    function Is_Runnable (Self : Godot.EditorExportPreset.EditorExportPreset) return Boolean;
 
+   --  Returns true if the "Advanced" toggle is enabled in the export dialog.
    function Are_Advanced_Options_Enabled (Self : Godot.EditorExportPreset.EditorExportPreset) return Boolean;
 
+   --  Returns true if the dedicated server export mode is selected in the export dialog.
    function Is_Dedicated_Server (Self : Godot.EditorExportPreset.EditorExportPreset) return Boolean;
 
+   --  Returns export file filter mode selected in the "Resources" tab of the export dialog.
    function Get_Export_Filter
      (Self : Godot.EditorExportPreset.EditorExportPreset) return Godot.EditorExportPreset.ExportFilter;
 
+   --  Returns file filters to include during export.
    function Get_Include_Filter (Self : Godot.EditorExportPreset.EditorExportPreset) return Godot.GString;
 
+   --  Returns file filters to exclude during export.
    function Get_Exclude_Filter (Self : Godot.EditorExportPreset.EditorExportPreset) return Godot.GString;
 
+   --  Returns a comma-separated list of custom features added to this preset, as a string. See Feature tags
+   --  ($DOCS_URL/tutorials/export/feature_tags.html) in the documentation for more information.
    function Get_Custom_Features (Self : Godot.EditorExportPreset.EditorExportPreset) return Godot.GString;
 
+   --  Returns the list of packs on which to base a patch export on.
    function Get_Patches (Self : Godot.EditorExportPreset.EditorExportPreset) return Godot.PackedStringArray;
 
+   --  Returns export target path.
    function Get_Export_Path (Self : Godot.EditorExportPreset.EditorExportPreset) return Godot.GString;
 
+   --  Returns file filters to include during PCK encryption.
    function Get_Encryption_In_Filter (Self : Godot.EditorExportPreset.EditorExportPreset) return Godot.GString;
 
+   --  Returns file filters to exclude during PCK encryption.
    function Get_Encryption_Ex_Filter (Self : Godot.EditorExportPreset.EditorExportPreset) return Godot.GString;
 
+   --  Returns true if PCK encryption is enabled in the export dialog.
    function Get_Encrypt_Pck (Self : Godot.EditorExportPreset.EditorExportPreset) return Boolean;
 
+   --  Returns true if PCK directory encryption is enabled in the export dialog.
    function Get_Encrypt_Directory (Self : Godot.EditorExportPreset.EditorExportPreset) return Boolean;
 
+   --  Returns PCK encryption key. This will only return the value set in the export preset and not the value of
+   --  the GODOT_SCRIPT_ENCRYPTION_KEY environment variable. See also Resolve_Encryption_Key.
    function Get_Encryption_Key (Self : Godot.EditorExportPreset.EditorExportPreset) return Godot.GString;
 
+   --  Returns PCK encryption key as a PackedByteArray. If the GODOT_SCRIPT_ENCRYPTION_KEY environment variable
+   --  is set, this will return that key instead of the key set in the export preset. See also
+   --  Get_Encryption_Key.
    function Resolve_Encryption_Key (Self : Godot.EditorExportPreset.EditorExportPreset) return Godot.PackedByteArray;
 
+   --  Returns the export mode used by GDScript files. 0 for "Text", 1 for "Binary tokens", and 2 for "Compressed
+   --  binary tokens (smaller files)".
    function Get_Script_Export_Mode
      (Self : Godot.EditorExportPreset.EditorExportPreset) return Godot.EditorExportPreset.ScriptExportMode;
 
+   --  Returns export option value or value of environment variable if it is set.
    function Get_Or_Env
      (Self    : Godot.EditorExportPreset.EditorExportPreset;
       Name    : Godot.StringName;
       Env_Var : Godot.GString) return Godot.Variant;
 
+   --  Returns the preset's version number, or fall back to the ProjectSettings.application/config/version
+   --  project setting if set to an empty string.
+   --  If Windows_Version is true, formats the returned version number to be compatible with Windows executable
+   --  metadata.
    function Get_Version
      (Self            : Godot.EditorExportPreset.EditorExportPreset;
       Name            : Godot.StringName;

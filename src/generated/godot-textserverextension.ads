@@ -12,6 +12,9 @@ limited with Godot.Image;
 
 package Godot.TextServerExtension is
 
+   --  Base class for custom TextServer implementations (plugins).
+   --
+   --  External TextServer implementations should inherit from this class.
    type TextServerExtension is new Godot.TextServer.TextServer with null record;
 
    --  A new TextServerExtension, like TextServerExtension.new () in GDScript.
@@ -29,507 +32,641 @@ package Godot.TextServerExtension is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Returns true if the server supports a feature.
       Has_Feature :
         access function
           (Self          : in out Extended;
            Feature_Value : Godot.TextServer.Feature)
           return Boolean := null;
+      --  Returns the name of the server interface.
       Get_Name :
         access function
           (Self : in out Extended)
           return Godot.GString := null;
+      --  Returns the short name of the server interface. By convention, this should return a lowercase string
+      --  that follows the snake_case naming scheme.
       Get_Short_Name :
         access function
           (Self : in out Extended)
           return Godot.GString := null;
+      --  Returns text server features, see TextServer.Feature.
       Get_Features :
         access function
           (Self : in out Extended)
           return Long_Long_Integer := null;
+      --  Frees an object created by this TextServer.
       Free_Rid :
         access procedure
           (Self      : in out Extended;
            Rid_Value : Godot.RID) := null;
+      --  Returns true if Rid is valid resource owned by this text server.
       Has :
         access function
           (Self      : in out Extended;
            Rid_Value : Godot.RID)
           return Boolean := null;
+      --  Loads optional TextServer database (e.g. ICU break iterators and dictionaries).
       Load_Support_Data :
         access function
           (Self     : in out Extended;
            Filename : Godot.GString)
           return Boolean := null;
+      --  Returns default TextServer database (e.g. ICU break iterators and dictionaries) filename.
       Get_Support_Data_Filename :
         access function
           (Self : in out Extended)
           return Godot.GString := null;
+      --  Returns TextServer database (e.g. ICU break iterators and dictionaries) description.
       Get_Support_Data_Info :
         access function
           (Self : in out Extended)
           return Godot.GString := null;
+      --  Saves optional TextServer database (e.g. ICU break iterators and dictionaries) to the file.
       Save_Support_Data :
         access function
           (Self     : in out Extended;
            Filename : Godot.GString)
           return Boolean := null;
+      --  Returns default TextServer database (e.g. ICU break iterators and dictionaries).
       Get_Support_Data :
         access function
           (Self : in out Extended)
           return Godot.PackedByteArray := null;
+      --  Returns true if the locale requires text server support data for line/word breaking.
       Is_Locale_Using_Support_Data :
         access function
           (Self   : in out Extended;
            Locale : Godot.GString)
           return Boolean := null;
+      --  Returns true if locale is right-to-left.
       Is_Locale_Right_To_Left :
         access function
           (Self   : in out Extended;
            Locale : Godot.GString)
           return Boolean := null;
+      --  Converts the given readable name of a feature, variation, script, or language to an OpenType tag.
       Name_To_Tag :
         access function
           (Self : in out Extended;
            Name : Godot.GString)
           return Long_Long_Integer := null;
+      --  Converts the given OpenType tag to the readable name of a feature, variation, script, or language.
       Tag_To_Name :
         access function
           (Self : in out Extended;
            Tag  : Long_Long_Integer)
           return Godot.GString := null;
+      --  Creates a new, empty font cache entry resource.
       Create_Font :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  Optional, implement if font supports extra spacing or baseline offset.
+      --  Creates a new variation existing font which is reusing the same glyph cache and font data.
       Create_Font_Linked_Variation :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Godot.RID := null;
+      --  Sets font source data, e.g contents of the dynamic font source file.
       Font_Set_Data :
         access procedure
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Data     : Godot.PackedByteArray) := null;
+      --  Sets pointer to the font source data, e.g contents of the dynamic font source file.
       Font_Set_Data_Ptr :
         access procedure
           (Self      : in out Extended;
            Font_Rid  : Godot.RID;
            Data_Ptr  : System.Address;
            Data_Size : Long_Long_Integer) := null;
+      --  Returns true if the font data is valid.
       Font_Validate :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Boolean := null;
+      --  Sets an active face index in the TrueType / OpenType collection.
       Font_Set_Face_Index :
         access procedure
           (Self       : in out Extended;
            Font_Rid   : Godot.RID;
            Face_Index : Long_Long_Integer) := null;
+      --  Returns an active face index in the TrueType / OpenType collection.
       Font_Get_Face_Index :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Long_Long_Integer := null;
+      --  Returns number of faces in the TrueType / OpenType collection.
       Font_Get_Face_Count :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Long_Long_Integer := null;
+      --  Sets the font style flags.
       Font_Set_Style :
         access procedure
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Style    : Godot.TextServer.FontStyle) := null;
+      --  Returns font style flags.
       Font_Get_Style :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Godot.TextServer.FontStyle := null;
+      --  Sets the font family name.
       Font_Set_Name :
         access procedure
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Name     : Godot.GString) := null;
+      --  Returns font family name.
       Font_Get_Name :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Godot.GString := null;
+      --  Returns Dictionary with OpenType font name strings (localized font names, version, description,
+      --  license information, sample text, etc.).
       Font_Get_Ot_Name_Strings :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Godot.Dictionary := null;
+      --  Sets the font style name.
       Font_Set_Style_Name :
         access procedure
           (Self       : in out Extended;
            Font_Rid   : Godot.RID;
            Name_Style : Godot.GString) := null;
+      --  Returns font style name.
       Font_Get_Style_Name :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Godot.GString := null;
+      --  Sets weight (boldness) of the font. A value in the 100...999 range, normal font weight is 400, bold
+      --  font weight is 700.
       Font_Set_Weight :
         access procedure
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Weight   : Long_Long_Integer) := null;
+      --  Returns weight (boldness) of the font. A value in the 100...999 range, normal font weight is 400,
+      --  bold font weight is 700.
       Font_Get_Weight :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Long_Long_Integer := null;
+      --  Sets font stretch amount, compared to a normal width. A percentage value between 50% and 200%.
       Font_Set_Stretch :
         access procedure
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Stretch  : Long_Long_Integer) := null;
+      --  Returns font stretch amount, compared to a normal width. A percentage value between 50% and 200%.
       Font_Get_Stretch :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Long_Long_Integer := null;
+      --  Sets font anti-aliasing mode.
       Font_Set_Antialiasing :
         access procedure
           (Self         : in out Extended;
            Font_Rid     : Godot.RID;
            Antialiasing : Godot.TextServer.FontAntialiasing) := null;
+      --  Returns font anti-aliasing mode.
       Font_Get_Antialiasing :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Godot.TextServer.FontAntialiasing := null;
+      --  If set to true, embedded font bitmap loading is disabled.
       Font_Set_Disable_Embedded_Bitmaps :
         access procedure
           (Self                     : in out Extended;
            Font_Rid                 : Godot.RID;
            Disable_Embedded_Bitmaps : Boolean) := null;
+      --  Returns whether the font's embedded bitmap loading is disabled.
       Font_Get_Disable_Embedded_Bitmaps :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Boolean := null;
+      --  If set to true font texture mipmap generation is enabled.
       Font_Set_Generate_Mipmaps :
         access procedure
           (Self             : in out Extended;
            Font_Rid         : Godot.RID;
            Generate_Mipmaps : Boolean) := null;
+      --  Returns true if font texture mipmap generation is enabled.
       Font_Get_Generate_Mipmaps :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Boolean := null;
+      --  If set to true, glyphs of all sizes are rendered using single multichannel signed distance field
+      --  generated from the dynamic font vector data. MSDF rendering allows displaying the font at any
+      --  scaling factor without blurriness, and without incurring a CPU cost when the font size changes
+      --  (since the font no longer needs to be rasterized on the CPU). As a downside, font hinting is not
+      --  available with MSDF. The lack of font hinting may result in less crisp and less readable fonts at
+      --  small sizes.
       Font_Set_Multichannel_Signed_Distance_Field :
         access procedure
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Msdf     : Boolean) := null;
+      --  Returns true if glyphs of all sizes are rendered using single multichannel signed distance field
+      --  generated from the dynamic font vector data.
       Font_Is_Multichannel_Signed_Distance_Field :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Boolean := null;
+      --  Sets the width of the range around the shape between the minimum and maximum representable signed
+      --  distance.
       Font_Set_Msdf_Pixel_Range :
         access procedure
           (Self             : in out Extended;
            Font_Rid         : Godot.RID;
            Msdf_Pixel_Range : Long_Long_Integer) := null;
+      --  Returns the width of the range around the shape between the minimum and maximum representable signed
+      --  distance.
       Font_Get_Msdf_Pixel_Range :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Long_Long_Integer := null;
+      --  Sets source font size used to generate MSDF textures.
       Font_Set_Msdf_Size :
         access procedure
           (Self      : in out Extended;
            Font_Rid  : Godot.RID;
            Msdf_Size : Long_Long_Integer) := null;
+      --  Returns source font size used to generate MSDF textures.
       Font_Get_Msdf_Size :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Long_Long_Integer := null;
+      --  Sets bitmap font fixed size. If set to value greater than zero, same cache entry will be used for
+      --  all font sizes.
       Font_Set_Fixed_Size :
         access procedure
           (Self       : in out Extended;
            Font_Rid   : Godot.RID;
            Fixed_Size : Long_Long_Integer) := null;
+      --  Returns bitmap font fixed size.
       Font_Get_Fixed_Size :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Long_Long_Integer := null;
+      --  Sets bitmap font scaling mode. This property is used only if fixed_size is greater than zero.
       Font_Set_Fixed_Size_Scale_Mode :
         access procedure
           (Self                  : in out Extended;
            Font_Rid              : Godot.RID;
            Fixed_Size_Scale_Mode : Godot.TextServer.FixedSizeScaleMode) := null;
+      --  Returns bitmap font scaling mode.
       Font_Get_Fixed_Size_Scale_Mode :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Godot.TextServer.FixedSizeScaleMode := null;
+      --  If set to true, system fonts can be automatically used as fallbacks.
       Font_Set_Allow_System_Fallback :
         access procedure
           (Self                  : in out Extended;
            Font_Rid              : Godot.RID;
            Allow_System_Fallback : Boolean) := null;
+      --  Returns true if system fonts can be automatically used as fallbacks.
       Font_Is_Allow_System_Fallback :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Boolean := null;
+      --  Frees all automatically loaded system fonts.
       Font_Clear_System_Fallback_Cache :
         access procedure
           (Self : in out Extended) := null;
+      --  If set to true auto-hinting is preferred over font built-in hinting.
       Font_Set_Force_Autohinter :
         access procedure
           (Self             : in out Extended;
            Font_Rid         : Godot.RID;
            Force_Autohinter : Boolean) := null;
+      --  Returns true if auto-hinting is supported and preferred over font built-in hinting.
       Font_Is_Force_Autohinter :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Boolean := null;
+      --  If set to true, color modulation is applied when drawing colored glyphs, otherwise it's applied to
+      --  the monochrome glyphs only.
       Font_Set_Modulate_Color_Glyphs :
         access procedure
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Modulate : Boolean) := null;
+      --  Returns true if color modulation is applied when drawing the font's colored glyphs.
       Font_Is_Modulate_Color_Glyphs :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Boolean := null;
+      --  Returns the number of predefined color palettes. Palette contains all colors used to render font
+      --  glyphs. Each palette has the same number of colors.
       Font_Get_Palette_Count :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Long_Long_Integer := null;
+      --  Returns the name of the predefined color palette at Index. Palette contains all colors used to
+      --  render font glyphs. Each palette has the same number of colors.
       Font_Get_Palette_Name :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Index    : Long_Long_Integer)
           return Godot.GString := null;
+      --  Returns the array in the predefined color palette at Index. Palette contains all colors used to
+      --  render font glyphs. Each palette has the same number of colors. Colors can be overridden using
+      --  Font_Set_Palette_Custom_Colors.
       Font_Get_Palette_Colors :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Index    : Long_Long_Integer)
           return Godot.PackedColorArray := null;
+      --  Sets array of custom colors to override predefined palette. Set to empty array to reset overrides.
+      --  Use Color(0, 0, 0, 0), to keep predefined palette color at specific position.
       Font_Set_Palette_Custom_Colors :
         access procedure
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Colors   : Godot.PackedColorArray) := null;
+      --  Returns array of custom colors to override predefined palette.
       Font_Get_Palette_Custom_Colors :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Godot.PackedColorArray := null;
+      --  Returns used palette index.
       Font_Get_Used_Palette :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Long_Long_Integer := null;
+      --  Sets used palette index.
       Font_Set_Used_Palette :
         access procedure
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Index    : Long_Long_Integer) := null;
+      --  Sets font hinting mode. Used by dynamic fonts only.
       Font_Set_Hinting :
         access procedure
           (Self          : in out Extended;
            Font_Rid      : Godot.RID;
            Hinting_Value : Godot.TextServer.Hinting) := null;
+      --  Returns the font hinting mode. Used by dynamic fonts only.
       Font_Get_Hinting :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Godot.TextServer.Hinting := null;
+      --  Sets font subpixel glyph positioning mode.
       Font_Set_Subpixel_Positioning :
         access procedure
           (Self                 : in out Extended;
            Font_Rid             : Godot.RID;
            Subpixel_Positioning : Godot.TextServer.SubpixelPositioning) := null;
+      --  Returns font subpixel glyph positioning mode.
       Font_Get_Subpixel_Positioning :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Godot.TextServer.SubpixelPositioning := null;
+      --  Sets glyph position rounding behavior. If set to true, when aligning glyphs to the pixel boundaries
+      --  rounding remainders are accumulated to ensure more uniform glyph distribution. This setting has no
+      --  effect if subpixel positioning is enabled.
       Font_Set_Keep_Rounding_Remainders :
         access procedure
           (Self                     : in out Extended;
            Font_Rid                 : Godot.RID;
            Keep_Rounding_Remainders : Boolean) := null;
+      --  Returns glyph position rounding behavior. If set to true, when aligning glyphs to the pixel
+      --  boundaries rounding remainders are accumulated to ensure more uniform glyph distribution. This
+      --  setting has no effect if subpixel positioning is enabled.
       Font_Get_Keep_Rounding_Remainders :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Boolean := null;
+      --  Sets font embolden strength. If Strength is not equal to zero, emboldens the font outlines. Negative
+      --  values reduce the outline thickness.
       Font_Set_Embolden :
         access procedure
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Strength : Long_Float) := null;
+      --  Returns font embolden strength.
       Font_Get_Embolden :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Long_Float := null;
+      --  Sets the spacing for Spacing to Value in pixels (not relative to the font size).
       Font_Set_Spacing :
         access procedure
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Spacing  : Godot.TextServer.SpacingType;
            Value    : Long_Long_Integer) := null;
+      --  Returns the spacing for Spacing in pixels (not relative to the font size).
       Font_Get_Spacing :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Spacing  : Godot.TextServer.SpacingType)
           return Long_Long_Integer := null;
+      --  Sets extra baseline offset (as a fraction of font height).
       Font_Set_Baseline_Offset :
         access procedure
           (Self            : in out Extended;
            Font_Rid        : Godot.RID;
            Baseline_Offset : Long_Float) := null;
+      --  Returns extra baseline offset (as a fraction of font height).
       Font_Get_Baseline_Offset :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Long_Float := null;
+      --  Sets 2D transform, applied to the font outlines, can be used for slanting, flipping, and rotating
+      --  glyphs.
       Font_Set_Transform :
         access procedure
           (Self      : in out Extended;
            Font_Rid  : Godot.RID;
            Transform : Godot.Transform2D) := null;
+      --  Returns 2D transform applied to the font outlines.
       Font_Get_Transform :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Godot.Transform2D := null;
+      --  Sets variation coordinates for the specified font cache entry.
       Font_Set_Variation_Coordinates :
         access procedure
           (Self                  : in out Extended;
            Font_Rid              : Godot.RID;
            Variation_Coordinates : Godot.Dictionary) := null;
+      --  Returns variation coordinates for the specified font cache entry.
       Font_Get_Variation_Coordinates :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Godot.Dictionary := null;
+      --  If set to a positive value, overrides the oversampling factor of the viewport this font is used in.
+      --  See Viewport.oversampling. This value doesn't override the [code skip-lint]oversampling[/code]
+      --  parameter of [code skip-lint]draw_*[/code] methods. Used by dynamic fonts only.
       Font_Set_Oversampling :
         access procedure
           (Self         : in out Extended;
            Font_Rid     : Godot.RID;
            Oversampling : Long_Float) := null;
+      --  Returns oversampling factor override. If set to a positive value, overrides the oversampling factor
+      --  of the viewport this font is used in. See Viewport.oversampling. This value doesn't override the
+      --  [code skip-lint]oversampling[/code] parameter of [code skip-lint]draw_*[/code] methods. Used by
+      --  dynamic fonts only.
       Font_Get_Oversampling :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Long_Float := null;
+      --  Returns list of the font sizes in the cache. Each size is Vector2i with font size and outline size.
       Font_Get_Size_Cache_List :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Godot.GArray := null;
+      --  Removes all font sizes from the cache entry.
       Font_Clear_Size_Cache :
         access procedure
           (Self     : in out Extended;
            Font_Rid : Godot.RID) := null;
+      --  Removes specified font size from the cache entry.
       Font_Remove_Size_Cache :
         access procedure
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Size     : Godot.Vector2i) := null;
+      --  Returns font cache information, each entry contains the following fields: Vector2i size_px - font
+      --  size in pixels, float viewport_oversampling - viewport oversampling factor, int glyphs - number of
+      --  rendered glyphs, int textures - number of used textures, int textures_size - size of texture data in
+      --  bytes.
       Font_Get_Size_Cache_Info :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Godot.GArray := null;
+      --  Sets the font ascent (number of pixels above the baseline).
       Font_Set_Ascent :
         access procedure
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Size     : Long_Long_Integer;
            Ascent   : Long_Float) := null;
+      --  Returns the font ascent (number of pixels above the baseline).
       Font_Get_Ascent :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Size     : Long_Long_Integer)
           return Long_Float := null;
+      --  Sets the font descent (number of pixels below the baseline).
       Font_Set_Descent :
         access procedure
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Size     : Long_Long_Integer;
            Descent  : Long_Float) := null;
+      --  Returns the font descent (number of pixels below the baseline).
       Font_Get_Descent :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Size     : Long_Long_Integer)
           return Long_Float := null;
+      --  Sets pixel offset of the underline below the baseline.
       Font_Set_Underline_Position :
         access procedure
           (Self               : in out Extended;
            Font_Rid           : Godot.RID;
            Size               : Long_Long_Integer;
            Underline_Position : Long_Float) := null;
+      --  Returns pixel offset of the underline below the baseline.
       Font_Get_Underline_Position :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Size     : Long_Long_Integer)
           return Long_Float := null;
+      --  Sets thickness of the underline in pixels.
       Font_Set_Underline_Thickness :
         access procedure
           (Self                : in out Extended;
            Font_Rid            : Godot.RID;
            Size                : Long_Long_Integer;
            Underline_Thickness : Long_Float) := null;
+      --  Returns thickness of the underline in pixels.
       Font_Get_Underline_Thickness :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Size     : Long_Long_Integer)
           return Long_Float := null;
+      --  Sets scaling factor of the color bitmap font.
       Font_Set_Scale :
         access procedure
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Size     : Long_Long_Integer;
            Scale    : Long_Float) := null;
+      --  Returns scaling factor of the color bitmap font.
       Font_Get_Scale :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Size     : Long_Long_Integer)
           return Long_Float := null;
+      --  Returns number of textures used by font cache entry.
       Font_Get_Texture_Count :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Size     : Godot.Vector2i)
           return Long_Long_Integer := null;
+      --  Removes all textures from font cache entry.
       Font_Clear_Textures :
         access procedure
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Size     : Godot.Vector2i) := null;
+      --  Removes specified texture from the cache entry.
       Font_Remove_Texture :
         access procedure
           (Self          : in out Extended;
            Font_Rid      : Godot.RID;
            Size          : Godot.Vector2i;
            Texture_Index : Long_Long_Integer) := null;
+      --  Sets font cache texture image data.
       Font_Set_Texture_Image :
         access procedure
           (Self          : in out Extended;
@@ -537,6 +674,7 @@ package Godot.TextServerExtension is
            Size          : Godot.Vector2i;
            Texture_Index : Long_Long_Integer;
            Image_Value   : Godot.Image.Image'Class) := null;
+      --  Returns font cache texture image data.
       Font_Get_Texture_Image :
         access function
           (Self          : in out Extended;
@@ -544,6 +682,7 @@ package Godot.TextServerExtension is
            Size          : Godot.Vector2i;
            Texture_Index : Long_Long_Integer)
           return Godot.Image.Image'Class := null;
+      --  Sets array containing glyph packing data.
       Font_Set_Texture_Offsets :
         access procedure
           (Self          : in out Extended;
@@ -551,6 +690,7 @@ package Godot.TextServerExtension is
            Size          : Godot.Vector2i;
            Texture_Index : Long_Long_Integer;
            Offset        : Godot.PackedInt32Array) := null;
+      --  Returns array containing glyph packing data.
       Font_Get_Texture_Offsets :
         access function
           (Self          : in out Extended;
@@ -558,23 +698,27 @@ package Godot.TextServerExtension is
            Size          : Godot.Vector2i;
            Texture_Index : Long_Long_Integer)
           return Godot.PackedInt32Array := null;
+      --  Returns list of rendered glyphs in the cache entry.
       Font_Get_Glyph_List :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Size     : Godot.Vector2i)
           return Godot.PackedInt32Array := null;
+      --  Removes all rendered glyph information from the cache entry.
       Font_Clear_Glyphs :
         access procedure
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Size     : Godot.Vector2i) := null;
+      --  Removes specified rendered glyph information from the cache entry.
       Font_Remove_Glyph :
         access procedure
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Size     : Godot.Vector2i;
            Glyph    : Long_Long_Integer) := null;
+      --  Returns glyph advance (offset of the next glyph).
       Font_Get_Glyph_Advance :
         access function
           (Self     : in out Extended;
@@ -582,6 +726,7 @@ package Godot.TextServerExtension is
            Size     : Long_Long_Integer;
            Glyph    : Long_Long_Integer)
           return Godot.Vector2 := null;
+      --  Sets glyph advance (offset of the next glyph).
       Font_Set_Glyph_Advance :
         access procedure
           (Self     : in out Extended;
@@ -589,6 +734,7 @@ package Godot.TextServerExtension is
            Size     : Long_Long_Integer;
            Glyph    : Long_Long_Integer;
            Advance  : Godot.Vector2) := null;
+      --  Returns glyph offset from the baseline.
       Font_Get_Glyph_Offset :
         access function
           (Self     : in out Extended;
@@ -596,6 +742,7 @@ package Godot.TextServerExtension is
            Size     : Godot.Vector2i;
            Glyph    : Long_Long_Integer)
           return Godot.Vector2 := null;
+      --  Sets glyph offset from the baseline.
       Font_Set_Glyph_Offset :
         access procedure
           (Self     : in out Extended;
@@ -603,6 +750,7 @@ package Godot.TextServerExtension is
            Size     : Godot.Vector2i;
            Glyph    : Long_Long_Integer;
            Offset   : Godot.Vector2) := null;
+      --  Returns size of the glyph.
       Font_Get_Glyph_Size :
         access function
           (Self     : in out Extended;
@@ -610,6 +758,7 @@ package Godot.TextServerExtension is
            Size     : Godot.Vector2i;
            Glyph    : Long_Long_Integer)
           return Godot.Vector2 := null;
+      --  Sets size of the glyph.
       Font_Set_Glyph_Size :
         access procedure
           (Self     : in out Extended;
@@ -617,6 +766,7 @@ package Godot.TextServerExtension is
            Size     : Godot.Vector2i;
            Glyph    : Long_Long_Integer;
            Gl_Size  : Godot.Vector2) := null;
+      --  Returns rectangle in the cache texture containing the glyph.
       Font_Get_Glyph_Uv_Rect :
         access function
           (Self     : in out Extended;
@@ -624,6 +774,7 @@ package Godot.TextServerExtension is
            Size     : Godot.Vector2i;
            Glyph    : Long_Long_Integer)
           return Godot.Rect2 := null;
+      --  Sets rectangle in the cache texture containing the glyph.
       Font_Set_Glyph_Uv_Rect :
         access procedure
           (Self     : in out Extended;
@@ -631,6 +782,7 @@ package Godot.TextServerExtension is
            Size     : Godot.Vector2i;
            Glyph    : Long_Long_Integer;
            Uv_Rect  : Godot.Rect2) := null;
+      --  Returns index of the cache texture containing the glyph.
       Font_Get_Glyph_Texture_Idx :
         access function
           (Self     : in out Extended;
@@ -638,6 +790,7 @@ package Godot.TextServerExtension is
            Size     : Godot.Vector2i;
            Glyph    : Long_Long_Integer)
           return Long_Long_Integer := null;
+      --  Sets index of the cache texture containing the glyph.
       Font_Set_Glyph_Texture_Idx :
         access procedure
           (Self        : in out Extended;
@@ -645,6 +798,7 @@ package Godot.TextServerExtension is
            Size        : Godot.Vector2i;
            Glyph       : Long_Long_Integer;
            Texture_Idx : Long_Long_Integer) := null;
+      --  Returns resource ID of the cache texture containing the glyph.
       Font_Get_Glyph_Texture_Rid :
         access function
           (Self     : in out Extended;
@@ -652,6 +806,7 @@ package Godot.TextServerExtension is
            Size     : Godot.Vector2i;
            Glyph    : Long_Long_Integer)
           return Godot.RID := null;
+      --  Returns size of the cache texture containing the glyph.
       Font_Get_Glyph_Texture_Size :
         access function
           (Self     : in out Extended;
@@ -659,6 +814,7 @@ package Godot.TextServerExtension is
            Size     : Godot.Vector2i;
            Glyph    : Long_Long_Integer)
           return Godot.Vector2 := null;
+      --  Returns outline contours of the glyph.
       Font_Get_Glyph_Contours :
         access function
           (Self     : in out Extended;
@@ -666,23 +822,27 @@ package Godot.TextServerExtension is
            Size     : Long_Long_Integer;
            Index    : Long_Long_Integer)
           return Godot.Dictionary := null;
+      --  Returns list of the kerning overrides.
       Font_Get_Kerning_List :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Size     : Long_Long_Integer)
           return Godot.GArray := null;
+      --  Removes all kerning overrides.
       Font_Clear_Kerning_Map :
         access procedure
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Size     : Long_Long_Integer) := null;
+      --  Removes kerning override for the pair of glyphs.
       Font_Remove_Kerning :
         access procedure
           (Self       : in out Extended;
            Font_Rid   : Godot.RID;
            Size       : Long_Long_Integer;
            Glyph_Pair : Godot.Vector2i) := null;
+      --  Sets kerning for the pair of glyphs.
       Font_Set_Kerning :
         access procedure
           (Self       : in out Extended;
@@ -690,6 +850,7 @@ package Godot.TextServerExtension is
            Size       : Long_Long_Integer;
            Glyph_Pair : Godot.Vector2i;
            Kerning    : Godot.Vector2) := null;
+      --  Returns kerning for the pair of glyphs.
       Font_Get_Kerning :
         access function
           (Self       : in out Extended;
@@ -697,6 +858,7 @@ package Godot.TextServerExtension is
            Size       : Long_Long_Integer;
            Glyph_Pair : Godot.Vector2i)
           return Godot.Vector2 := null;
+      --  Returns the glyph index of a Char, optionally modified by the Variation_Selector.
       Font_Get_Glyph_Index :
         access function
           (Self               : in out Extended;
@@ -705,6 +867,7 @@ package Godot.TextServerExtension is
            Char               : Long_Long_Integer;
            Variation_Selector : Long_Long_Integer)
           return Long_Long_Integer := null;
+      --  Returns character code associated with Glyph_Index, or 0 if Glyph_Index is invalid.
       Font_Get_Char_From_Glyph_Index :
         access function
           (Self        : in out Extended;
@@ -712,22 +875,26 @@ package Godot.TextServerExtension is
            Size        : Long_Long_Integer;
            Glyph_Index : Long_Long_Integer)
           return Long_Long_Integer := null;
+      --  Returns true if a Unicode Char is available in the font.
       Font_Has_Char :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Char     : Long_Long_Integer)
           return Boolean := null;
+      --  Returns a string containing all the characters available in the font.
       Font_Get_Supported_Chars :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Godot.GString := null;
+      --  Returns an array containing all glyph indices in the font.
       Font_Get_Supported_Glyphs :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Godot.PackedInt32Array := null;
+      --  Renders the range of characters to the font cache texture.
       Font_Render_Range :
         access procedure
           (Self      : in out Extended;
@@ -735,12 +902,16 @@ package Godot.TextServerExtension is
            Size      : Godot.Vector2i;
            Start     : Long_Long_Integer;
            End_Value : Long_Long_Integer) := null;
+      --  Renders specified glyph to the font cache texture.
       Font_Render_Glyph :
         access procedure
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Size     : Godot.Vector2i;
            Index    : Long_Long_Integer) := null;
+      --  Draws single glyph into a canvas item at the position, using Font_Rid at the size Size. If
+      --  Oversampling is greater than zero, it is used as font oversampling factor, otherwise viewport
+      --  oversampling settings are used.
       Font_Draw_Glyph :
         access procedure
           (Self         : in out Extended;
@@ -751,6 +922,9 @@ package Godot.TextServerExtension is
            Index        : Long_Long_Integer;
            Color_Value  : Godot.Color;
            Oversampling : Float) := null;
+      --  Draws single glyph outline of size Outline_Size into a canvas item at the position, using Font_Rid
+      --  at the size Size. If Oversampling is greater than zero, it is used as font oversampling factor,
+      --  otherwise viewport oversampling settings are used.
       Font_Draw_Glyph_Outline :
         access procedure
           (Self         : in out Extended;
@@ -762,104 +936,130 @@ package Godot.TextServerExtension is
            Index        : Long_Long_Integer;
            Color_Value  : Godot.Color;
            Oversampling : Float) := null;
+      --  Returns true if the font supports the given language (as a ISO 639
+      --  (https://en.wikipedia.org/wiki/ISO_639-1) code).
       Font_Is_Language_Supported :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Language : Godot.GString)
           return Boolean := null;
+      --  Adds override for Font_Is_Language_Supported.
       Font_Set_Language_Support_Override :
         access procedure
           (Self      : in out Extended;
            Font_Rid  : Godot.RID;
            Language  : Godot.GString;
            Supported : Boolean) := null;
+      --  Returns true if support override is enabled for the Language.
       Font_Get_Language_Support_Override :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Language : Godot.GString)
           return Boolean := null;
+      --  Remove language support override.
       Font_Remove_Language_Support_Override :
         access procedure
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Language : Godot.GString) := null;
+      --  Returns list of language support overrides.
       Font_Get_Language_Support_Overrides :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Godot.PackedStringArray := null;
+      --  Returns true if the font supports the given script (as a ISO 15924
+      --  (https://en.wikipedia.org/wiki/ISO_15924) code).
       Font_Is_Script_Supported :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Script   : Godot.GString)
           return Boolean := null;
+      --  Adds override for Font_Is_Script_Supported.
       Font_Set_Script_Support_Override :
         access procedure
           (Self      : in out Extended;
            Font_Rid  : Godot.RID;
            Script    : Godot.GString;
            Supported : Boolean) := null;
+      --  Returns true if support override is enabled for the Script.
       Font_Get_Script_Support_Override :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Script   : Godot.GString)
           return Boolean := null;
+      --  Removes script support override.
       Font_Remove_Script_Support_Override :
         access procedure
           (Self     : in out Extended;
            Font_Rid : Godot.RID;
            Script   : Godot.GString) := null;
+      --  Returns list of script support overrides.
       Font_Get_Script_Support_Overrides :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Godot.PackedStringArray := null;
+      --  Sets font OpenType feature set override.
       Font_Set_Opentype_Feature_Overrides :
         access procedure
           (Self      : in out Extended;
            Font_Rid  : Godot.RID;
            Overrides : Godot.Dictionary) := null;
+      --  Returns font OpenType feature set override.
       Font_Get_Opentype_Feature_Overrides :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Godot.Dictionary := null;
+      --  Returns the dictionary of the supported OpenType features.
       Font_Supported_Feature_List :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Godot.Dictionary := null;
+      --  Returns the dictionary of the supported OpenType variation coordinates.
       Font_Supported_Variation_List :
         access function
           (Self     : in out Extended;
            Font_Rid : Godot.RID)
           return Godot.Dictionary := null;
+      --  Returns the font oversampling factor, shared by all fonts in the TextServer.
       Font_Get_Global_Oversampling :
         access function
           (Self : in out Extended)
           return Long_Float := null;
+      --  Sets oversampling factor, shared by all font in the TextServer.
       Font_Set_Global_Oversampling :
         access procedure
           (Self         : in out Extended;
            Oversampling : Long_Float) := null;
+      --  Increases the reference count of the specified oversampling level. This method is called by
+      --  Viewport, and should not be used directly.
       Reference_Oversampling_Level :
         access procedure
           (Self         : in out Extended;
            Oversampling : Long_Float) := null;
+      --  Decreases the reference count of the specified oversampling level, and frees the font cache for
+      --  oversampling level when the reference count reaches zero. This method is called by Viewport, and
+      --  should not be used directly.
       Unreference_Oversampling_Level :
         access procedure
           (Self         : in out Extended;
            Oversampling : Long_Float) := null;
+      --  Returns size of the replacement character (box with character hexadecimal code that is drawn in
+      --  place of invalid characters).
       Get_Hex_Code_Box_Size :
         access function
           (Self  : in out Extended;
            Size  : Long_Long_Integer;
            Index : Long_Long_Integer)
           return Godot.Vector2 := null;
+      --  Draws box displaying character hexadecimal code.
       Draw_Hex_Code_Box :
         access procedure
           (Self        : in out Extended;
@@ -868,103 +1068,128 @@ package Godot.TextServerExtension is
            Pos         : Godot.Vector2;
            Index       : Long_Long_Integer;
            Color_Value : Godot.Color) := null;
+      --  Creates a new buffer for complex text layout, with the given Direction and Orientation.
       Create_Shaped_Text :
         access function
           (Self              : in out Extended;
            Direction_Value   : Godot.TextServer.Direction;
            Orientation_Value : Godot.TextServer.Orientation)
           return Godot.RID := null;
+      --  Clears text buffer (removes text and inline objects).
       Shaped_Text_Clear :
         access procedure
           (Self   : in out Extended;
            Shaped : Godot.RID) := null;
+      --  Duplicates shaped text buffer.
       Shaped_Text_Duplicate :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return Godot.RID := null;
+      --  Sets desired text direction. If set to TextServer.DIRECTION_AUTO, direction will be detected based
+      --  on the buffer contents and current locale.
       Shaped_Text_Set_Direction :
         access procedure
           (Self            : in out Extended;
            Shaped          : Godot.RID;
            Direction_Value : Godot.TextServer.Direction) := null;
+      --  Returns direction of the text.
       Shaped_Text_Get_Direction :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return Godot.TextServer.Direction := null;
+      --  Returns direction of the text, inferred by the BiDi algorithm.
       Shaped_Text_Get_Inferred_Direction :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return Godot.TextServer.Direction := null;
+      --  Overrides BiDi for the structured text.
       Shaped_Text_Set_Bidi_Override :
         access procedure
           (Self     : in out Extended;
            Shaped   : Godot.RID;
            Override : Godot.GArray) := null;
+      --  Sets custom punctuation character list, used for word breaking. If set to empty string, server
+      --  defaults are used.
       Shaped_Text_Set_Custom_Punctuation :
         access procedure
           (Self   : in out Extended;
            Shaped : Godot.RID;
            Punct  : Godot.GString) := null;
+      --  Returns custom punctuation character list, used for word breaking. If set to empty string, server
+      --  defaults are used.
       Shaped_Text_Get_Custom_Punctuation :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return Godot.GString := null;
+      --  Sets ellipsis character used for text clipping.
       Shaped_Text_Set_Custom_Ellipsis :
         access procedure
           (Self   : in out Extended;
            Shaped : Godot.RID;
            Char   : Long_Long_Integer) := null;
+      --  Returns ellipsis character used for text clipping.
       Shaped_Text_Get_Custom_Ellipsis :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return Long_Long_Integer := null;
+      --  Sets desired text orientation.
       Shaped_Text_Set_Orientation :
         access procedure
           (Self              : in out Extended;
            Shaped            : Godot.RID;
            Orientation_Value : Godot.TextServer.Orientation) := null;
+      --  Returns text orientation.
       Shaped_Text_Get_Orientation :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return Godot.TextServer.Orientation := null;
+      --  If set to true text buffer will display invalid characters as hexadecimal codes, otherwise nothing
+      --  is displayed.
       Shaped_Text_Set_Preserve_Invalid :
         access procedure
           (Self    : in out Extended;
            Shaped  : Godot.RID;
            Enabled : Boolean) := null;
+      --  Returns true if text buffer is configured to display hexadecimal codes in place of invalid
+      --  characters.
       Shaped_Text_Get_Preserve_Invalid :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return Boolean := null;
+      --  If set to true text buffer will display control characters.
       Shaped_Text_Set_Preserve_Control :
         access procedure
           (Self    : in out Extended;
            Shaped  : Godot.RID;
            Enabled : Boolean) := null;
+      --  Returns true if text buffer is configured to display control characters.
       Shaped_Text_Get_Preserve_Control :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return Boolean := null;
+      --  Sets extra spacing added between glyphs or lines in pixels.
       Shaped_Text_Set_Spacing :
         access procedure
           (Self    : in out Extended;
            Shaped  : Godot.RID;
            Spacing : Godot.TextServer.SpacingType;
            Value   : Long_Long_Integer) := null;
+      --  Returns extra spacing added between glyphs or lines in pixels.
       Shaped_Text_Get_Spacing :
         access function
           (Self    : in out Extended;
            Shaped  : Godot.RID;
            Spacing : Godot.TextServer.SpacingType)
           return Long_Long_Integer := null;
+      --  Adds text span and font to draw it to the text buffer.
       Shaped_Text_Add_String :
         access function
           (Self              : in out Extended;
@@ -976,6 +1201,8 @@ package Godot.TextServerExtension is
            Language          : Godot.GString;
            Meta              : Godot.Variant)
           return Boolean := null;
+      --  Adds inline object to the text buffer, Key must be unique. In the text, object is represented as
+      --  Length object replacement characters.
       Shaped_Text_Add_Object :
         access function
           (Self         : in out Extended;
@@ -986,6 +1213,7 @@ package Godot.TextServerExtension is
            Length       : Long_Long_Integer;
            Baseline     : Long_Float)
           return Boolean := null;
+      --  Sets new size and alignment of embedded object.
       Shaped_Text_Resize_Object :
         access function
           (Self         : in out Extended;
@@ -995,46 +1223,54 @@ package Godot.TextServerExtension is
            Inline_Align : Godot.Global_Scope.InlineAlignment;
            Baseline     : Long_Float)
           return Boolean := null;
+      --  Returns true if an object with Key is embedded in this shaped text buffer.
       Shaped_Text_Has_Object :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID;
            Key    : Godot.Variant)
           return Boolean := null;
+      --  Returns the text buffer source text, including object replacement characters.
       Shaped_Get_Text :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return Godot.GString := null;
+      --  Returns number of text spans added using Shaped_Text_Add_String or Shaped_Text_Add_Object.
       Shaped_Get_Span_Count :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return Long_Long_Integer := null;
+      --  Returns text span metadata.
       Shaped_Get_Span_Meta :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID;
            Index  : Long_Long_Integer)
           return Godot.Variant := null;
+      --  Returns text embedded object key.
       Shaped_Get_Span_Embedded_Object :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID;
            Index  : Long_Long_Integer)
           return Godot.Variant := null;
+      --  Returns the text span source text.
       Shaped_Get_Span_Text :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID;
            Index  : Long_Long_Integer)
           return Godot.GString := null;
+      --  Returns the text span embedded object key.
       Shaped_Get_Span_Object :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID;
            Index  : Long_Long_Integer)
           return Godot.Variant := null;
+      --  Changes text span font, font size, and OpenType features, without changing the text.
       Shaped_Set_Span_Update_Font :
         access procedure
           (Self              : in out Extended;
@@ -1043,59 +1279,70 @@ package Godot.TextServerExtension is
            Fonts             : Godot.GArray;
            Size              : Long_Long_Integer;
            Opentype_Features : Godot.Dictionary) := null;
+      --  Returns the number of uniform text runs in the buffer.
       Shaped_Get_Run_Count :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return Long_Long_Integer := null;
+      --  Returns the source text of the Index text run (in visual order).
       Shaped_Get_Run_Text :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID;
            Index  : Long_Long_Integer)
           return Godot.GString := null;
+      --  Returns the source text range of the Index text run (in visual order).
       Shaped_Get_Run_Range :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID;
            Index  : Long_Long_Integer)
           return Godot.Vector2i := null;
+      --  Returns the glyph range of the Index text run (in visual order).
       Shaped_Get_Run_Glyph_Range :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID;
            Index  : Long_Long_Integer)
           return Godot.Vector2i := null;
+      --  Returns the font RID of the Index text run (in visual order).
       Shaped_Get_Run_Font_Rid :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID;
            Index  : Long_Long_Integer)
           return Godot.RID := null;
+      --  Returns the font size of the Index text run (in visual order).
       Shaped_Get_Run_Font_Size :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID;
            Index  : Long_Long_Integer)
           return Integer := null;
+      --  Returns the language of the Index text run (in visual order).
       Shaped_Get_Run_Language :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID;
            Index  : Long_Long_Integer)
           return Godot.GString := null;
+      --  Returns the direction of the Index text run (in visual order).
       Shaped_Get_Run_Direction :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID;
            Index  : Long_Long_Integer)
           return Godot.TextServer.Direction := null;
+      --  Returns the embedded object of the Index text run (in visual order).
       Shaped_Get_Run_Object :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID;
            Index  : Long_Long_Integer)
           return Godot.Variant := null;
+      --  Returns text buffer for the substring of the text in the Shaped text buffer (including inline
+      --  objects).
       Shaped_Text_Substr :
         access function
           (Self   : in out Extended;
@@ -1103,11 +1350,13 @@ package Godot.TextServerExtension is
            Start  : Long_Long_Integer;
            Length : Long_Long_Integer)
           return Godot.RID := null;
+      --  Returns the parent buffer from which the substring originates.
       Shaped_Text_Get_Parent :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return Godot.RID := null;
+      --  Adjusts text width to fit to specified width, returns new text width.
       Shaped_Text_Fit_To_Width :
         access function
           (Self                : in out Extended;
@@ -1115,52 +1364,64 @@ package Godot.TextServerExtension is
            Width               : Long_Float;
            Justification_Flags : Godot.TextServer.JustificationFlag)
           return Long_Float := null;
+      --  Aligns shaped text to the given tab-stops.
       Shaped_Text_Tab_Align :
         access function
           (Self      : in out Extended;
            Shaped    : Godot.RID;
            Tab_Stops : Godot.PackedFloat32Array)
           return Long_Float := null;
+      --  Shapes buffer if it's not shaped. Returns true if the string is shaped successfully.
       Shaped_Text_Shape :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return Boolean := null;
+      --  Updates break points in the shaped text. This method is called by default implementation of text
+      --  breaking functions.
       Shaped_Text_Update_Breaks :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return Boolean := null;
+      --  Updates justification points in the shaped text. This method is called by default implementation of
+      --  text justification functions.
       Shaped_Text_Update_Justification_Ops :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return Boolean := null;
+      --  Returns true if buffer is successfully shaped.
       Shaped_Text_Is_Ready :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return Boolean := null;
+      --  Returns an array of glyphs in the visual order.
       Shaped_Text_Get_Glyphs :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return System.Address := null;
+      --  Returns text glyphs in the logical order.
       Shaped_Text_Sort_Logical :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return System.Address := null;
+      --  Returns number of glyphs in the buffer.
       Shaped_Text_Get_Glyph_Count :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return Long_Long_Integer := null;
+      --  Returns substring buffer character range in the parent buffer.
       Shaped_Text_Get_Range :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return Godot.Vector2i := null;
+      --  Breaks text to the lines and columns. Returns character ranges for each segment.
       Shaped_Text_Get_Line_Breaks_Adv :
         access function
           (Self        : in out Extended;
@@ -1170,6 +1431,7 @@ package Godot.TextServerExtension is
            Once        : Boolean;
            Break_Flags : Godot.TextServer.LineBreakFlag)
           return Godot.PackedInt32Array := null;
+      --  Breaks text to the lines and returns character ranges for each line.
       Shaped_Text_Get_Line_Breaks :
         access function
           (Self        : in out Extended;
@@ -1178,6 +1440,8 @@ package Godot.TextServerExtension is
            Start       : Long_Long_Integer;
            Break_Flags : Godot.TextServer.LineBreakFlag)
           return Godot.PackedInt32Array := null;
+      --  Breaks text into words and returns array of character ranges. Use Grapheme_Flags to set what
+      --  characters are used for breaking.
       Shaped_Text_Get_Word_Breaks :
         access function
           (Self                : in out Extended;
@@ -1185,85 +1449,103 @@ package Godot.TextServerExtension is
            Grapheme_Flags      : Godot.TextServer.GraphemeFlag;
            Skip_Grapheme_Flags : Godot.TextServer.GraphemeFlag)
           return Godot.PackedInt32Array := null;
+      --  Returns the position of the overrun trim.
       Shaped_Text_Get_Trim_Pos :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return Long_Long_Integer := null;
+      --  Returns position of the ellipsis.
       Shaped_Text_Get_Ellipsis_Pos :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return Long_Long_Integer := null;
+      --  Returns number of glyphs in the ellipsis.
       Shaped_Text_Get_Ellipsis_Glyph_Count :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return Long_Long_Integer := null;
+      --  Returns array of the glyphs in the ellipsis.
       Shaped_Text_Get_Ellipsis_Glyphs :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return System.Address := null;
+      --  Trims text if it exceeds the given width.
       Shaped_Text_Overrun_Trim_To_Width :
         access procedure
           (Self       : in out Extended;
            Shaped     : Godot.RID;
            Width      : Long_Float;
            Trim_Flags : Godot.TextServer.TextOverrunFlag) := null;
+      --  Returns array of inline objects.
       Shaped_Text_Get_Objects :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return Godot.GArray := null;
+      --  Returns bounding rectangle of the inline object.
       Shaped_Text_Get_Object_Rect :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID;
            Key    : Godot.Variant)
           return Godot.Rect2 := null;
+      --  Returns the character range of the inline object.
       Shaped_Text_Get_Object_Range :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID;
            Key    : Godot.Variant)
           return Godot.Vector2i := null;
+      --  Returns the glyph index of the inline object.
       Shaped_Text_Get_Object_Glyph :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID;
            Key    : Godot.Variant)
           return Long_Long_Integer := null;
+      --  Returns size of the text.
       Shaped_Text_Get_Size :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return Godot.Vector2 := null;
+      --  Returns the text ascent (number of pixels above the baseline for horizontal layout or to the left of
+      --  baseline for vertical).
       Shaped_Text_Get_Ascent :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return Long_Float := null;
+      --  Returns the text descent (number of pixels below the baseline for horizontal layout or to the right
+      --  of baseline for vertical).
       Shaped_Text_Get_Descent :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return Long_Float := null;
+      --  Returns width (for horizontal layout) or height (for vertical) of the text.
       Shaped_Text_Get_Width :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return Long_Float := null;
+      --  Returns pixel offset of the underline below the baseline.
       Shaped_Text_Get_Underline_Position :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return Long_Float := null;
+      --  Returns thickness of the underline.
       Shaped_Text_Get_Underline_Thickness :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return Long_Float := null;
+      --  Returns dominant direction of in the range of text.
       Shaped_Text_Get_Dominant_Direction_In_Range :
         access function
           (Self      : in out Extended;
@@ -1271,12 +1553,15 @@ package Godot.TextServerExtension is
            Start     : Long_Long_Integer;
            End_Value : Long_Long_Integer)
           return Long_Long_Integer := null;
+      --  Returns shapes of the carets corresponding to the character offset Position in the text. Returned
+      --  caret shape is 1 pixel wide rectangle.
       Shaped_Text_Get_Carets :
         access procedure
           (Self     : in out Extended;
            Shaped   : Godot.RID;
            Position : Long_Long_Integer;
            R_Caret  : System.Address) := null;
+      --  Returns selection rectangles for the specified character range.
       Shaped_Text_Get_Selection :
         access function
           (Self      : in out Extended;
@@ -1284,18 +1569,25 @@ package Godot.TextServerExtension is
            Start     : Long_Long_Integer;
            End_Value : Long_Long_Integer)
           return Godot.PackedVector2Array := null;
+      --  Returns grapheme index at the specified pixel offset at the baseline, or -1 if none is found.
       Shaped_Text_Hit_Test_Grapheme :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID;
            Coord  : Long_Float)
           return Long_Long_Integer := null;
+      --  Returns caret character offset at the specified pixel offset at the baseline. This function always
+      --  returns a valid position.
       Shaped_Text_Hit_Test_Position :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID;
            Coord  : Long_Float)
           return Long_Long_Integer := null;
+      --  Draw shaped text into a canvas item at a given position, with Color. Pos specifies the leftmost
+      --  point of the baseline (for horizontal layout) or topmost point of the baseline (for vertical
+      --  layout). If Oversampling is greater than zero, it is used as font oversampling factor, otherwise
+      --  viewport oversampling settings are used.
       Shaped_Text_Draw :
         access procedure
           (Self         : in out Extended;
@@ -1306,6 +1598,10 @@ package Godot.TextServerExtension is
            Clip_R       : Long_Float;
            Color_Value  : Godot.Color;
            Oversampling : Float) := null;
+      --  Draw the outline of the shaped text into a canvas item at a given position, with Color. Pos
+      --  specifies the leftmost point of the baseline (for horizontal layout) or topmost point of the
+      --  baseline (for vertical layout). If Oversampling is greater than zero, it is used as font
+      --  oversampling factor, otherwise viewport oversampling settings are used.
       Shaped_Text_Draw_Outline :
         access procedure
           (Self         : in out Extended;
@@ -1317,69 +1613,83 @@ package Godot.TextServerExtension is
            Outline_Size : Long_Long_Integer;
            Color_Value  : Godot.Color;
            Oversampling : Float) := null;
+      --  Returns composite character's bounds as offsets from the start of the line.
       Shaped_Text_Get_Grapheme_Bounds :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID;
            Pos    : Long_Long_Integer)
           return Godot.Vector2 := null;
+      --  Returns grapheme end position closest to the Pos.
       Shaped_Text_Next_Grapheme_Pos :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID;
            Pos    : Long_Long_Integer)
           return Long_Long_Integer := null;
+      --  Returns grapheme start position closest to the Pos.
       Shaped_Text_Prev_Grapheme_Pos :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID;
            Pos    : Long_Long_Integer)
           return Long_Long_Integer := null;
+      --  Returns array of the composite character boundaries.
       Shaped_Text_Get_Character_Breaks :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID)
           return Godot.PackedInt32Array := null;
+      --  Returns composite character end position closest to the Pos.
       Shaped_Text_Next_Character_Pos :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID;
            Pos    : Long_Long_Integer)
           return Long_Long_Integer := null;
+      --  Returns composite character start position closest to the Pos.
       Shaped_Text_Prev_Character_Pos :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID;
            Pos    : Long_Long_Integer)
           return Long_Long_Integer := null;
+      --  Returns composite character position closest to the Pos.
       Shaped_Text_Closest_Character_Pos :
         access function
           (Self   : in out Extended;
            Shaped : Godot.RID;
            Pos    : Long_Long_Integer)
           return Long_Long_Integer := null;
+      --  Converts a number from Western Arabic (0..9) to the numeral system used in the given Language.
+      --  If Language is an empty string, the active locale will be used.
       Format_Number :
         access function
           (Self     : in out Extended;
            Number   : Godot.GString;
            Language : Godot.GString)
           return Godot.GString := null;
+      --  Converts Number from the numeral system used in the given Language to Western Arabic (0..9).
+      --  If Language is an empty string, the active locale will be used.
       Parse_Number :
         access function
           (Self     : in out Extended;
            Number   : Godot.GString;
            Language : Godot.GString)
           return Godot.GString := null;
+      --  Returns percent sign used in the given Language.
       Percent_Sign :
         access function
           (Self     : in out Extended;
            Language : Godot.GString)
           return Godot.GString := null;
+      --  Strips diacritics from the string.
       Strip_Diacritics :
         access function
           (Self   : in out Extended;
            String : Godot.GString)
           return Godot.GString := null;
+      --  Returns true if String is a valid identifier.
       Is_Valid_Identifier :
         access function
           (Self   : in out Extended;
@@ -1390,6 +1700,8 @@ package Godot.TextServerExtension is
           (Self    : in out Extended;
            Unicode : Interfaces.Unsigned_64)
           return Boolean := null;
+      --  Returns an array of the word break boundaries. Elements in the returned array are the offsets of the
+      --  start and end of words. Therefore the length of the array is always even.
       String_Get_Word_Breaks :
         access function
           (Self           : in out Extended;
@@ -1397,41 +1709,49 @@ package Godot.TextServerExtension is
            Language       : Godot.GString;
            Chars_Per_Line : Long_Long_Integer)
           return Godot.PackedInt32Array := null;
+      --  Returns array of the composite character boundaries.
       String_Get_Character_Breaks :
         access function
           (Self     : in out Extended;
            String   : Godot.GString;
            Language : Godot.GString)
           return Godot.PackedInt32Array := null;
+      --  Returns index of the first string in Dict which is visually confusable with the String, or -1 if
+      --  none is found.
       Is_Confusable :
         access function
           (Self   : in out Extended;
            String : Godot.GString;
            Dict   : Godot.PackedStringArray)
           return Long_Long_Integer := null;
+      --  Returns true if String is likely to be an attempt at confusing the reader.
       Spoof_Check :
         access function
           (Self   : in out Extended;
            String : Godot.GString)
           return Boolean := null;
+      --  Returns the string converted to UPPERCASE.
       String_To_Upper :
         access function
           (Self     : in out Extended;
            String   : Godot.GString;
            Language : Godot.GString)
           return Godot.GString := null;
+      --  Returns the string converted to lowercase.
       String_To_Lower :
         access function
           (Self     : in out Extended;
            String   : Godot.GString;
            Language : Godot.GString)
           return Godot.GString := null;
+      --  Returns the string converted to Title Case.
       String_To_Title :
         access function
           (Self     : in out Extended;
            String   : Godot.GString;
            Language : Godot.GString)
           return Godot.GString := null;
+      --  Default implementation of the BiDi algorithm override function.
       Parse_Structured_Text :
         access function
           (Self        : in out Extended;
@@ -1439,6 +1759,7 @@ package Godot.TextServerExtension is
            Args        : Godot.GArray;
            Text        : Godot.GString)
           return Godot.GArray := null;
+      --  This method is called before text server is unregistered.
       Cleanup :
         access procedure
           (Self : in out Extended) := null;

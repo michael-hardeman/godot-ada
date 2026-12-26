@@ -11,35 +11,53 @@ limited with Godot.TextServer;
 
 package Godot.TextLine is
 
+   --  Holds a line of text.
+   --
+   --  Abstraction over TextServer for handling a single line of text.
    type TextLine is new Godot.RefCounted.RefCounted with null record;
 
    --  A new TextLine, like TextLine.new () in GDScript.
    function Create return TextLine'Class;
 
+   --  Clears text line (removes text and inline objects).
    procedure Clear (Self : Godot.TextLine.TextLine);
 
+   --  Duplicates this TextLine.
    function Duplicate (Self : Godot.TextLine.TextLine) return Godot.TextLine.TextLine'Class;
 
+   --  Text writing direction.
    procedure Set_Direction (Self : Godot.TextLine.TextLine; Direction_Value : Godot.TextServer.Direction);
 
+   --  Text writing direction.
    function Get_Direction (Self : Godot.TextLine.TextLine) return Godot.TextServer.Direction;
 
+   --  Returns the text writing direction inferred by the BiDi algorithm.
    function Get_Inferred_Direction (Self : Godot.TextLine.TextLine) return Godot.TextServer.Direction;
 
+   --  Text orientation.
    procedure Set_Orientation (Self : Godot.TextLine.TextLine; Orientation_Value : Godot.TextServer.Orientation);
 
+   --  Text orientation.
    function Get_Orientation (Self : Godot.TextLine.TextLine) return Godot.TextServer.Orientation;
 
+   --  If set to true text will display invalid characters.
    procedure Set_Preserve_Invalid (Self : Godot.TextLine.TextLine; Enabled : Boolean);
 
+   --  If set to true text will display invalid characters.
    function Get_Preserve_Invalid (Self : Godot.TextLine.TextLine) return Boolean;
 
+   --  If set to true text will display control characters.
    procedure Set_Preserve_Control (Self : Godot.TextLine.TextLine; Enabled : Boolean);
 
+   --  If set to true text will display control characters.
    function Get_Preserve_Control (Self : Godot.TextLine.TextLine) return Boolean;
 
+   --  Overrides BiDi for the structured text.
+   --  Override ranges should cover full source text without overlaps. BiDi algorithm will be used on each range
+   --  separately.
    procedure Set_Bidi_Override (Self : Godot.TextLine.TextLine; Override : Godot.GArray);
 
+   --  Adds text span and font to draw it.
    function Add_String
      (Self       : Godot.TextLine.TextLine;
       Text       : Godot.GString;
@@ -48,6 +66,8 @@ package Godot.TextLine is
       Language   : Godot.GString := "";
       Meta       : Godot.Variant := Godot.NIL) return Boolean;
 
+   --  Adds inline object to the text buffer, Key must be unique. In the text, object is represented as Length
+   --  object replacement characters.
    function Add_Object
      (Self         : Godot.TextLine.TextLine;
       Key          : Godot.Variant;
@@ -56,6 +76,7 @@ package Godot.TextLine is
       Length       : Integer := 1;
       Baseline     : Float := 0.0) return Boolean;
 
+   --  Sets new size and alignment of embedded object.
    function Resize_Object
      (Self         : Godot.TextLine.TextLine;
       Key          : Godot.Variant;
@@ -63,52 +84,78 @@ package Godot.TextLine is
       Inline_Align : Godot.Global_Scope.InlineAlignment := Godot.Global_Scope.INLINE_ALIGNMENT_CENTER;
       Baseline     : Float := 0.0) return Boolean;
 
+   --  Returns true if an object with Key is embedded in this line.
    function Has_Object (Self : Godot.TextLine.TextLine; Key : Godot.Variant) return Boolean;
 
+   --  Text line width.
    procedure Set_Width (Self : Godot.TextLine.TextLine; Width : Float);
 
+   --  Text line width.
    function Get_Width (Self : Godot.TextLine.TextLine) return Float;
 
+   --  Sets text alignment within the line as if the line was horizontal.
    procedure Set_Horizontal_Alignment
      (Self      : Godot.TextLine.TextLine;
       Alignment : Godot.Global_Scope.HorizontalAlignment);
 
+   --  Sets text alignment within the line as if the line was horizontal.
    function Get_Horizontal_Alignment (Self : Godot.TextLine.TextLine) return Godot.Global_Scope.HorizontalAlignment;
 
+   --  Aligns text to the given tab-stops.
    procedure Tab_Align (Self : Godot.TextLine.TextLine; Tab_Stops : Godot.PackedFloat32Array);
 
+   --  Line alignment rules. For more info see TextServer.
    procedure Set_Flags (Self : Godot.TextLine.TextLine; Flags : Godot.TextServer.JustificationFlag);
 
+   --  Line alignment rules. For more info see TextServer.
    function Get_Flags (Self : Godot.TextLine.TextLine) return Godot.TextServer.JustificationFlag;
 
+   --  The clipping behavior when the text exceeds the text line's set width.
    procedure Set_Text_Overrun_Behavior
      (Self             : Godot.TextLine.TextLine;
       Overrun_Behavior : Godot.TextServer.OverrunBehavior);
 
+   --  The clipping behavior when the text exceeds the text line's set width.
    function Get_Text_Overrun_Behavior (Self : Godot.TextLine.TextLine) return Godot.TextServer.OverrunBehavior;
 
+   --  Ellipsis character used for text clipping.
    procedure Set_Ellipsis_Char (Self : Godot.TextLine.TextLine; Char : Godot.GString);
 
+   --  Ellipsis character used for text clipping.
    function Get_Ellipsis_Char (Self : Godot.TextLine.TextLine) return Godot.GString;
 
+   --  Returns array of inline objects.
    function Get_Objects (Self : Godot.TextLine.TextLine) return Godot.GArray;
 
+   --  Returns bounding rectangle of the inline object.
    function Get_Object_Rect (Self : Godot.TextLine.TextLine; Key : Godot.Variant) return Godot.Rect2;
 
+   --  Returns size of the bounding box of the text.
    function Get_Size (Self : Godot.TextLine.TextLine) return Godot.Vector2;
 
+   --  Returns TextServer buffer RID.
    function Get_Rid (Self : Godot.TextLine.TextLine) return Godot.RID;
 
+   --  Returns the text ascent (number of pixels above the baseline for horizontal layout or to the left of
+   --  baseline for vertical).
    function Get_Line_Ascent (Self : Godot.TextLine.TextLine) return Float;
 
+   --  Returns the text descent (number of pixels below the baseline for horizontal layout or to the right of
+   --  baseline for vertical).
    function Get_Line_Descent (Self : Godot.TextLine.TextLine) return Float;
 
+   --  Returns width (for horizontal layout) or height (for vertical) of the text.
    function Get_Line_Width (Self : Godot.TextLine.TextLine) return Float;
 
+   --  Returns pixel offset of the underline below the baseline.
    function Get_Line_Underline_Position (Self : Godot.TextLine.TextLine) return Float;
 
+   --  Returns thickness of the underline.
    function Get_Line_Underline_Thickness (Self : Godot.TextLine.TextLine) return Float;
 
+   --  Draw text into a canvas item at a given position, with Color. Pos specifies the top left corner of the
+   --  bounding box. If Oversampling is greater than zero, it is used as font oversampling factor, otherwise
+   --  viewport oversampling settings are used.
    procedure Draw
      (Self         : Godot.TextLine.TextLine;
       Canvas       : Godot.RID;
@@ -116,6 +163,9 @@ package Godot.TextLine is
       Color_Value  : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
       Oversampling : Float := 0.0);
 
+   --  Draw text into a canvas item at a given position, with Color. Pos specifies the top left corner of the
+   --  bounding box. If Oversampling is greater than zero, it is used as font oversampling factor, otherwise
+   --  viewport oversampling settings are used.
    procedure Draw_Outline
      (Self         : Godot.TextLine.TextLine;
       Canvas       : Godot.RID;
@@ -124,6 +174,8 @@ package Godot.TextLine is
       Color_Value  : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
       Oversampling : Float := 0.0);
 
+   --  Returns caret character offset at the specified pixel offset at the baseline. This function always returns
+   --  a valid position.
    function Hit_Test (Self : Godot.TextLine.TextLine; Coords : Float) return Integer;
 
    --  Make Extended, an Ada type derived from TextLine, a new Godot class named Name. Give the procedures that

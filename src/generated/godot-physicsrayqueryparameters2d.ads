@@ -10,11 +10,22 @@ with Interfaces;
 
 package Godot.PhysicsRayQueryParameters2D is
 
+   --  Provides parameters for PhysicsDirectSpaceState2D.Intersect_Ray.
+   --
+   --  By changing various properties of this object, such as the ray position, you can configure the parameters
+   --  for PhysicsDirectSpaceState2D.Intersect_Ray.
+   --  Note: For optimal performance results, it is recommended to create this object in advance, store it, and
+   --  reuse it for every subsequent query.
    type PhysicsRayQueryParameters2D is new Godot.RefCounted.RefCounted with null record;
 
    --  A new PhysicsRayQueryParameters2D, like PhysicsRayQueryParameters2D.new () in GDScript.
    function Create return PhysicsRayQueryParameters2D'Class;
 
+   --  Returns a new, pre-configured PhysicsRayQueryParameters2D object. Use it to quickly create query
+   --  parameters using the most common options.
+   --
+   --    var query = PhysicsRayQueryParameters2D.create(global_position, global_position + Vector2(0, 100))
+   --    var collision = get_world_2d().direct_space_state.intersect_ray(query)
    --  Godot types: Exclude is Array[RID].
    function Create
      (From           : Godot.Vector2;
@@ -23,47 +34,75 @@ package Godot.PhysicsRayQueryParameters2D is
       Exclude        : Godot.GArray := Godot.Empty)
      return Godot.PhysicsRayQueryParameters2D.PhysicsRayQueryParameters2D'Class;
 
+   --  The starting point of the ray being queried for, in global coordinates.
    procedure Set_From (Self : Godot.PhysicsRayQueryParameters2D.PhysicsRayQueryParameters2D; From : Godot.Vector2);
 
+   --  The starting point of the ray being queried for, in global coordinates.
    function Get_From (Self : Godot.PhysicsRayQueryParameters2D.PhysicsRayQueryParameters2D) return Godot.Vector2;
 
+   --  The ending point of the ray being queried for, in global coordinates.
    procedure Set_To (Self : Godot.PhysicsRayQueryParameters2D.PhysicsRayQueryParameters2D; To : Godot.Vector2);
 
+   --  The ending point of the ray being queried for, in global coordinates.
    function Get_To (Self : Godot.PhysicsRayQueryParameters2D.PhysicsRayQueryParameters2D) return Godot.Vector2;
 
+   --  The physics layers the query will detect (as a bitmask). By default, all collision layers are detected.
+   --  See Collision layers and masks
+   --  ($DOCS_URL/tutorials/physics/physics_introduction.html#collision-layers-and-masks) in the documentation
+   --  for more information.
    procedure Set_Collision_Mask
      (Self           : Godot.PhysicsRayQueryParameters2D.PhysicsRayQueryParameters2D;
       Collision_Mask : Interfaces.Unsigned_32);
 
+   --  The physics layers the query will detect (as a bitmask). By default, all collision layers are detected.
+   --  See Collision layers and masks
+   --  ($DOCS_URL/tutorials/physics/physics_introduction.html#collision-layers-and-masks) in the documentation
+   --  for more information.
    function Get_Collision_Mask
      (Self : Godot.PhysicsRayQueryParameters2D.PhysicsRayQueryParameters2D) return Interfaces.Unsigned_32;
 
+   --  The list of object RIDs that will be excluded from collisions. Use CollisionObject2D.Get_Rid to get the
+   --  RID associated with a CollisionObject2D-derived node.
+   --  Note: The returned array is copied and any changes to it will not update the original property value. To
+   --  update the value you need to modify the returned array, and then assign it to the property again.
    --  Godot types: Exclude is Array[RID].
    procedure Set_Exclude
      (Self    : Godot.PhysicsRayQueryParameters2D.PhysicsRayQueryParameters2D;
       Exclude : Godot.GArray);
 
+   --  The list of object RIDs that will be excluded from collisions. Use CollisionObject2D.Get_Rid to get the
+   --  RID associated with a CollisionObject2D-derived node.
+   --  Note: The returned array is copied and any changes to it will not update the original property value. To
+   --  update the value you need to modify the returned array, and then assign it to the property again.
    --  Godot types: the result is Array[RID].
    function Get_Exclude (Self : Godot.PhysicsRayQueryParameters2D.PhysicsRayQueryParameters2D) return Godot.GArray;
 
+   --  If true, the query will take PhysicsBody2Ds into account.
    procedure Set_Collide_With_Bodies
      (Self   : Godot.PhysicsRayQueryParameters2D.PhysicsRayQueryParameters2D;
       Enable : Boolean);
 
+   --  If true, the query will take PhysicsBody2Ds into account.
    function Is_Collide_With_Bodies_Enabled
      (Self : Godot.PhysicsRayQueryParameters2D.PhysicsRayQueryParameters2D) return Boolean;
 
+   --  If true, the query will take Area2Ds into account.
    procedure Set_Collide_With_Areas
      (Self   : Godot.PhysicsRayQueryParameters2D.PhysicsRayQueryParameters2D;
       Enable : Boolean);
 
+   --  If true, the query will take Area2Ds into account.
    function Is_Collide_With_Areas_Enabled
      (Self : Godot.PhysicsRayQueryParameters2D.PhysicsRayQueryParameters2D) return Boolean;
 
+   --  If true, the query will detect a hit when starting inside shapes. In this case the collision normal will
+   --  be Vector2(0, 0). Does not affect concave polygon shapes.
    procedure Set_Hit_From_Inside
      (Self   : Godot.PhysicsRayQueryParameters2D.PhysicsRayQueryParameters2D;
       Enable : Boolean);
 
+   --  If true, the query will detect a hit when starting inside shapes. In this case the collision normal will
+   --  be Vector2(0, 0). Does not affect concave polygon shapes.
    function Is_Hit_From_Inside_Enabled
      (Self : Godot.PhysicsRayQueryParameters2D.PhysicsRayQueryParameters2D) return Boolean;
 

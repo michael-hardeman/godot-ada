@@ -9,13 +9,24 @@ with Godot.Signals;
 
 package Godot.ClassDB is
 
+   --  A class information repository.
+   --
+   --  Provides access to metadata stored for every available engine class.
+   --  Note: Script-defined classes with class_name are not part of ClassDB, so they will not return reflection
+   --  data such as a method or property list. However, GDExtension-defined classes are part of ClassDB, so they
+   --  will return reflection data.
    type ClassDB is new Godot.Object.Object with null record;
 
    type APIType is
+      --  Native Core class type.
      (API_CORE,
+      --  Native Editor class type.
       API_EDITOR,
+      --  GDExtension class type.
       API_EXTENSION,
+      --  GDExtension Editor class type.
       API_EDITOR_EXTENSION,
+      --  Unknown class type.
       API_NONE);
    for APIType use
      (API_CORE => 0,
@@ -31,64 +42,84 @@ package Godot.ClassDB is
    --  A new ClassDB, like ClassDB.new () in GDScript.
    function Create return ClassDB'Class;
 
+   --  Returns the names of all engine classes available.
+   --  Note: Script-defined classes with class_name are not included in this list. Use
+   --  ProjectSettings.Get_Global_Class_List to get a list of script-defined classes instead.
    function Get_Class_List (Self : Godot.ClassDB.ClassDB) return Godot.PackedStringArray;
 
+   --  Returns the names of all engine classes that directly or indirectly inherit from Class.
    function Get_Inheriters_From_Class
      (Self  : Godot.ClassDB.ClassDB;
       Class : Godot.StringName) return Godot.PackedStringArray;
 
+   --  Returns the parent class of Class.
    function Get_Parent_Class (Self : Godot.ClassDB.ClassDB; Class : Godot.StringName) return Godot.StringName;
 
+   --  Returns whether the specified Class is available or not.
    function Class_Exists (Self : Godot.ClassDB.ClassDB; Class : Godot.StringName) return Boolean;
 
+   --  Returns whether Inherits is an ancestor of Class or not.
    function Is_Parent_Class
      (Self     : Godot.ClassDB.ClassDB;
       Class    : Godot.StringName;
       Inherits : Godot.StringName) return Boolean;
 
+   --  Returns true if objects can be instantiated from the specified Class, otherwise returns false.
    function Can_Instantiate (Self : Godot.ClassDB.ClassDB; Class : Godot.StringName) return Boolean;
 
+   --  Creates an instance of Class.
    function Instantiate (Self : Godot.ClassDB.ClassDB; Class : Godot.StringName) return Godot.Variant;
 
+   --  Returns the API type of the specified Class.
    function Class_Get_Api_Type (Self : Godot.ClassDB.ClassDB; Class : Godot.StringName) return Godot.ClassDB.APIType;
 
+   --  Returns whether Class or its ancestry has a signal called Signal or not.
    function Class_Has_Signal
      (Self   : Godot.ClassDB.ClassDB;
       Class  : Godot.StringName;
       Signal : Godot.StringName) return Boolean;
 
+   --  Returns the Signal data of Class or its ancestry. The returned value is a Dictionary with the following
+   --  keys: args, default_args, flags, id, name, return: (class_name, hint, hint_string, name, type, usage).
    function Class_Get_Signal
      (Self   : Godot.ClassDB.ClassDB;
       Class  : Godot.StringName;
       Signal : Godot.StringName) return Godot.Dictionary;
 
+   --  Returns an array with all the signals of Class or its ancestry if No_Inheritance is false. Every element
+   --  of the array is a Dictionary as described in Class_Get_Signal.
    --  Godot types: the result is Array[Dictionary].
    function Class_Get_Signal_List
      (Self           : Godot.ClassDB.ClassDB;
       Class          : Godot.StringName;
       No_Inheritance : Boolean := False) return Godot.GArray;
 
+   --  Returns an array with all the properties of Class or its ancestry if No_Inheritance is false.
    --  Godot types: the result is Array[Dictionary].
    function Class_Get_Property_List
      (Self           : Godot.ClassDB.ClassDB;
       Class          : Godot.StringName;
       No_Inheritance : Boolean := False) return Godot.GArray;
 
+   --  Returns the getter method name of Property of Class.
    function Class_Get_Property_Getter
      (Self     : Godot.ClassDB.ClassDB;
       Class    : Godot.StringName;
       Property : Godot.StringName) return Godot.StringName;
 
+   --  Returns the setter method name of Property of Class.
    function Class_Get_Property_Setter
      (Self     : Godot.ClassDB.ClassDB;
       Class    : Godot.StringName;
       Property : Godot.StringName) return Godot.StringName;
 
+   --  Returns the value of Property of Object or its ancestry.
    function Class_Get_Property
      (Self         : Godot.ClassDB.ClassDB;
       Object_Value : Godot.Object.Object'Class;
       Property     : Godot.StringName) return Godot.Variant;
 
+   --  Sets Property value of Object to Value.
    function Class_Set_Property
      (Self         : Godot.ClassDB.ClassDB;
       Object_Value : Godot.Object.Object'Class;
@@ -102,81 +133,104 @@ package Godot.ClassDB is
       Property     : Godot.StringName;
       Value        : Godot.Variant);
 
+   --  Returns the default value of Property of Class or its ancestor classes.
    function Class_Get_Property_Default_Value
      (Self     : Godot.ClassDB.ClassDB;
       Class    : Godot.StringName;
       Property : Godot.StringName) return Godot.Variant;
 
+   --  Returns whether Class (or its ancestry if No_Inheritance is false) has a method called Method or not.
    function Class_Has_Method
      (Self           : Godot.ClassDB.ClassDB;
       Class          : Godot.StringName;
       Method         : Godot.StringName;
       No_Inheritance : Boolean := False) return Boolean;
 
+   --  Returns the number of arguments of the method Method of Class or its ancestry if No_Inheritance is false.
    function Class_Get_Method_Argument_Count
      (Self           : Godot.ClassDB.ClassDB;
       Class          : Godot.StringName;
       Method         : Godot.StringName;
       No_Inheritance : Boolean := False) return Integer;
 
+   --  Returns an array with all the methods of Class or its ancestry if No_Inheritance is false. Every element
+   --  of the array is a Dictionary with the following keys: args, default_args, flags, id, name, return:
+   --  (class_name, hint, hint_string, name, type, usage).
+   --  Note: In exported release builds the debug info is not available, so the returned dictionaries will
+   --  contain only method names.
    --  Godot types: the result is Array[Dictionary].
    function Class_Get_Method_List
      (Self           : Godot.ClassDB.ClassDB;
       Class          : Godot.StringName;
       No_Inheritance : Boolean := False) return Godot.GArray;
 
+   --  Calls a static method on a class.
    function Class_Call_Static
      (Self      : Godot.ClassDB.ClassDB;
       Class     : Godot.StringName;
       Method    : Godot.StringName;
       Arguments : Godot.Variant_Array := Godot.NO_VARIANTS) return Godot.Variant;
 
+   --  Returns an array with the names all the integer constants of Class or its ancestry.
    function Class_Get_Integer_Constant_List
      (Self           : Godot.ClassDB.ClassDB;
       Class          : Godot.StringName;
       No_Inheritance : Boolean := False) return Godot.PackedStringArray;
 
+   --  Returns whether Class or its ancestry has an integer constant called Name or not.
    function Class_Has_Integer_Constant
      (Self  : Godot.ClassDB.ClassDB;
       Class : Godot.StringName;
       Name  : Godot.StringName) return Boolean;
 
+   --  Returns the value of the integer constant Name of Class or its ancestry. Always returns 0 when the
+   --  constant could not be found.
    function Class_Get_Integer_Constant
      (Self  : Godot.ClassDB.ClassDB;
       Class : Godot.StringName;
       Name  : Godot.StringName) return Long_Long_Integer;
 
+   --  Returns whether Class or its ancestry has an enum called Name or not.
    function Class_Has_Enum
      (Self           : Godot.ClassDB.ClassDB;
       Class          : Godot.StringName;
       Name           : Godot.StringName;
       No_Inheritance : Boolean := False) return Boolean;
 
+   --  Returns an array with all the enums of Class or its ancestry.
    function Class_Get_Enum_List
      (Self           : Godot.ClassDB.ClassDB;
       Class          : Godot.StringName;
       No_Inheritance : Boolean := False) return Godot.PackedStringArray;
 
+   --  Returns an array with all the keys in Enum of Class or its ancestry.
    function Class_Get_Enum_Constants
      (Self           : Godot.ClassDB.ClassDB;
       Class          : Godot.StringName;
       Enum           : Godot.StringName;
       No_Inheritance : Boolean := False) return Godot.PackedStringArray;
 
+   --  Returns which enum the integer constant Name of Class or its ancestry belongs to.
    function Class_Get_Integer_Constant_Enum
      (Self           : Godot.ClassDB.ClassDB;
       Class          : Godot.StringName;
       Name           : Godot.StringName;
       No_Inheritance : Boolean := False) return Godot.StringName;
 
+   --  Returns whether Class (or its ancestor classes if No_Inheritance is false) has an enum called Enum that is
+   --  a bitfield.
    function Is_Class_Enum_Bitfield
      (Self           : Godot.ClassDB.ClassDB;
       Class          : Godot.StringName;
       Enum           : Godot.StringName;
       No_Inheritance : Boolean := False) return Boolean;
 
+   --  Returns whether this Class is enabled or not.
    function Is_Class_Enabled (Self : Godot.ClassDB.ClassDB; Class : Godot.StringName) return Boolean;
 
+   --  Returns whether this Class is exposed or not.
+   --  Godot uses internal and platform specific classes at run time. ClassDB is able to work with those and
+   --  lists them like any other class. This method can be used to filter them out if your use-case requires it.
    function Is_Class_Exposed (Self : Godot.ClassDB.ClassDB; Class : Godot.StringName) return Boolean;
 
    --  The methods above, called on the Singleton.

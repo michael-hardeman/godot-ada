@@ -9,42 +9,81 @@ with Godot.VisualShaderNodeVectorBase;
 
 package Godot.VisualShaderNodeVectorFunc is
 
+   --  A vector function to be used within the visual shader graph.
+   --
+   --  A visual shader node able to perform different functions using vectors.
    type VisualShaderNodeVectorFunc is new Godot.VisualShaderNodeVectorBase.VisualShaderNodeVectorBase with null record;
 
    type Function_Kind is
+      --  Normalizes the vector so that it has a length of 1 but points in the same direction.
      (FUNC_NORMALIZE,
+      --  Clamps the value between 0.0 and 1.0.
       FUNC_SATURATE,
+      --  Returns the opposite value of the parameter.
       FUNC_NEGATE,
+      --  Returns 1/vector.
       FUNC_RECIPROCAL,
+      --  Returns the absolute value of the parameter.
       FUNC_ABS,
+      --  Returns the arc-cosine of the parameter.
       FUNC_ACOS,
+      --  Returns the inverse hyperbolic cosine of the parameter.
       FUNC_ACOSH,
+      --  Returns the arc-sine of the parameter.
       FUNC_ASIN,
+      --  Returns the inverse hyperbolic sine of the parameter.
       FUNC_ASINH,
+      --  Returns the arc-tangent of the parameter.
       FUNC_ATAN,
+      --  Returns the inverse hyperbolic tangent of the parameter.
       FUNC_ATANH,
+      --  Finds the nearest integer that is greater than or equal to the parameter.
       FUNC_CEIL,
+      --  Returns the cosine of the parameter.
       FUNC_COS,
+      --  Returns the hyperbolic cosine of the parameter.
       FUNC_COSH,
+      --  Converts a quantity in radians to degrees.
       FUNC_DEGREES,
+      --  Base-e Exponential.
       FUNC_EXP,
+      --  Base-2 Exponential.
       FUNC_EXP2,
+      --  Finds the nearest integer less than or equal to the parameter.
       FUNC_FLOOR,
+      --  Computes the fractional part of the argument.
       FUNC_FRACT,
+      --  Returns the inverse of the square root of the parameter.
       FUNC_INVERSE_SQRT,
+      --  Natural logarithm.
       FUNC_LOG,
+      --  Base-2 logarithm.
       FUNC_LOG2,
+      --  Converts a quantity in degrees to radians.
       FUNC_RADIANS,
+      --  Finds the nearest integer to the parameter.
       FUNC_ROUND,
+      --  Finds the nearest even integer to the parameter.
       FUNC_ROUNDEVEN,
+      --  Extracts the sign of the parameter, i.e. returns -1 if the parameter is negative, 1 if it's positive
+      --  and 0 otherwise.
       FUNC_SIGN,
+      --  Returns the sine of the parameter.
       FUNC_SIN,
+      --  Returns the hyperbolic sine of the parameter.
       FUNC_SINH,
+      --  Returns the square root of the parameter.
       FUNC_SQRT,
+      --  Returns the tangent of the parameter.
       FUNC_TAN,
+      --  Returns the hyperbolic tangent of the parameter.
       FUNC_TANH,
+      --  Returns a value equal to the nearest integer to the parameter whose absolute value is not larger
+      --  than the absolute value of the parameter.
       FUNC_TRUNC,
+      --  Returns 1.0 - vector.
       FUNC_ONEMINUS,
+      --  Represents the size of the Function enum.
       FUNC_MAX);
    for Function_Kind use
      (FUNC_NORMALIZE => 0,
@@ -86,10 +125,12 @@ package Godot.VisualShaderNodeVectorFunc is
    --  A new VisualShaderNodeVectorFunc, like VisualShaderNodeVectorFunc.new () in GDScript.
    function Create return VisualShaderNodeVectorFunc'Class;
 
+   --  The function to be performed.
    procedure Set_Function
      (Self : Godot.VisualShaderNodeVectorFunc.VisualShaderNodeVectorFunc;
       Func : Godot.VisualShaderNodeVectorFunc.Function_Kind);
 
+   --  The function to be performed.
    function Get_Function
      (Self : Godot.VisualShaderNodeVectorFunc.VisualShaderNodeVectorFunc)
      return Godot.VisualShaderNodeVectorFunc.Function_Kind;
@@ -106,16 +147,26 @@ package Godot.VisualShaderNodeVectorFunc is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

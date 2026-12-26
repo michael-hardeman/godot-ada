@@ -9,6 +9,7 @@ with Godot.Signals;
 
 package Godot.EditorExportPlatformLinuxBSD is
 
+   --  Exporter for Linux/BSD.
    type EditorExportPlatformLinuxBSD is new Godot.EditorExportPlatformPC.EditorExportPlatformPC with null record;
 
    --  A new EditorExportPlatformLinuxBSD, like EditorExportPlatformLinuxBSD.new () in GDScript.

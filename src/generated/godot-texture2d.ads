@@ -11,25 +11,41 @@ limited with Godot.Image;
 
 package Godot.Texture2D is
 
+   --  Texture for 2D and 3D.
+   --
+   --  A texture works by registering an image in the video hardware, which then can be used in 3D models or 2D
+   --  Sprite2D or GUI Control.
+   --  Textures are often created by loading them from a file. See @GDScript.Load.
+   --  Texture2D is a base for other resources. It cannot be used directly.
+   --  Note: The maximum texture size is 16384x16384 pixels due to graphics hardware limitations. Larger textures
+   --  may fail to import.
    type Texture2D is new Godot.Texture.Texture with null record;
 
    --  A new Texture2D, like Texture2D.new () in GDScript.
    function Create return Texture2D'Class;
 
+   --  Returns the image format of the texture.
    function Get_Format (Self : Godot.Texture2D.Texture2D) return Godot.Image.Format;
 
+   --  Returns the number of mipmaps of the texture.
    function Get_Mipmap_Count (Self : Godot.Texture2D.Texture2D) return Integer;
 
+   --  Returns the texture width in pixels.
    function Get_Width (Self : Godot.Texture2D.Texture2D) return Integer;
 
+   --  Returns the texture height in pixels.
    function Get_Height (Self : Godot.Texture2D.Texture2D) return Integer;
 
+   --  Returns the texture size in pixels.
    function Get_Size (Self : Godot.Texture2D.Texture2D) return Godot.Vector2;
 
+   --  Returns true if this Texture2D has an alpha channel.
    function Has_Alpha (Self : Godot.Texture2D.Texture2D) return Boolean;
 
+   --  Returns true if the texture has mipmaps.
    function Has_Mipmaps (Self : Godot.Texture2D.Texture2D) return Boolean;
 
+   --  Draws the texture using a CanvasItem with the RenderingServer API at the specified Position.
    procedure Draw
      (Self        : Godot.Texture2D.Texture2D;
       Canvas_Item : Godot.RID;
@@ -37,6 +53,7 @@ package Godot.Texture2D is
       Modulate    : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
       Transpose   : Boolean := False);
 
+   --  Draws the texture using a CanvasItem with the RenderingServer API.
    procedure Draw_Rect
      (Self        : Godot.Texture2D.Texture2D;
       Canvas_Item : Godot.RID;
@@ -45,6 +62,7 @@ package Godot.Texture2D is
       Modulate    : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
       Transpose   : Boolean := False);
 
+   --  Draws a part of the texture using a CanvasItem with the RenderingServer API.
    procedure Draw_Rect_Region
      (Self        : Godot.Texture2D.Texture2D;
       Canvas_Item : Godot.RID;
@@ -54,8 +72,14 @@ package Godot.Texture2D is
       Transpose   : Boolean := False;
       Clip_Uv     : Boolean := True);
 
+   --  Returns an Image that is a copy of data from this Texture2D (a new Image is created each time). Images can
+   --  be accessed and manipulated directly.
+   --  Note: This will return null if this Texture2D is invalid.
+   --  Note: This will fetch the texture data from the GPU, which might cause performance problems when overused.
+   --  Avoid calling Get_Image every frame, especially on large textures.
    function Get_Image (Self : Godot.Texture2D.Texture2D) return Godot.Image.Image'Class;
 
+   --  Creates a placeholder version of this resource (PlaceholderTexture2D).
    function Create_Placeholder (Self : Godot.Texture2D.Texture2D) return Godot.Resource.Resource'Class;
 
    --  Make Extended, an Ada type derived from Texture2D, a new Godot class named Name. Give the procedures that
@@ -69,40 +93,53 @@ package Godot.Texture2D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when Get_Image is called.
       Get_Image :
         access function
           (Self : in out Extended)
           return Godot.Image.Image'Class := null;
+      --  Called when Get_Format is called.
       Get_Format :
         access function
           (Self : in out Extended)
           return Godot.Image.Format := null;
+      --  Called when Get_Mipmap_Count is called.
       Get_Mipmap_Count :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the Texture2D's width is queried.
       Get_Width :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the Texture2D's height is queried.
       Get_Height :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when a pixel's opaque state in the Texture2D is queried at the specified (x, y) position.
       Is_Pixel_Opaque :
         access function
           (Self : in out Extended;
            X    : Integer;
            Y    : Integer)
           return Boolean := null;
+      --  Called when the presence of an alpha channel in the Texture2D is queried.
       Has_Alpha :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Called when Has_Mipmaps is called.
       Has_Mipmaps :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Called when the entire Texture2D is requested to be drawn over a CanvasItem, with the top-left
+      --  offset specified in Pos. Modulate specifies a multiplier for the colors being drawn, while Transpose
+      --  specifies whether drawing should be performed in column-major order instead of row-major order
+      --  (resulting in 90-degree clockwise rotation).
+      --  Note: This is only used in 2D rendering, not 3D.
       Draw :
         access procedure
           (Self           : in out Extended;
@@ -110,6 +147,11 @@ package Godot.Texture2D is
            Pos            : Godot.Vector2;
            Modulate       : Godot.Color;
            Transpose      : Boolean) := null;
+      --  Called when the Texture2D is requested to be drawn onto CanvasItem's specified Rect. Modulate
+      --  specifies a multiplier for the colors being drawn, while Transpose specifies whether drawing should
+      --  be performed in column-major order instead of row-major order (resulting in 90-degree clockwise
+      --  rotation).
+      --  Note: This is only used in 2D rendering, not 3D.
       Draw_Rect :
         access procedure
           (Self           : in out Extended;
@@ -118,6 +160,11 @@ package Godot.Texture2D is
            Tile           : Boolean;
            Modulate       : Godot.Color;
            Transpose      : Boolean) := null;
+      --  Called when a part of the Texture2D specified by Src_Rect's coordinates is requested to be drawn
+      --  onto CanvasItem's specified Rect. Modulate specifies a multiplier for the colors being drawn, while
+      --  Transpose specifies whether drawing should be performed in column-major order instead of row-major
+      --  order (resulting in 90-degree clockwise rotation).
+      --  Note: This is only used in 2D rendering, not 3D.
       Draw_Rect_Region :
         access procedure
           (Self           : in out Extended;
@@ -127,16 +174,26 @@ package Godot.Texture2D is
            Modulate       : Godot.Color;
            Transpose      : Boolean;
            Clip_Uv        : Boolean) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

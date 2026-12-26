@@ -9,6 +9,7 @@ with Godot.Signals;
 
 package Godot.EditorExportPlatformAndroid is
 
+   --  Exporter for Android.
    type EditorExportPlatformAndroid is new Godot.EditorExportPlatform.EditorExportPlatform with null record;
 
    --  A new EditorExportPlatformAndroid, like EditorExportPlatformAndroid.new () in GDScript.

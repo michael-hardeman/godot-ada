@@ -9,37 +9,110 @@ with Godot.Signals;
 
 package Godot.InputEventMouseMotion is
 
+   --  Represents a mouse or a pen movement.
+   --
+   --  Stores information about a mouse or a pen motion. This includes relative position, absolute position, and
+   --  velocity. See Node.Input.
+   --  Note: By default, this event is only emitted once per frame rendered at most. If you need more precise
+   --  input reporting, set Input.use_accumulated_input to false to make events emitted as often as possible. If
+   --  you use InputEventMouseMotion to draw lines, consider using Geometry2D.Bresenham_Line as well to avoid
+   --  visible gaps in lines if the user is moving the mouse quickly.
+   --  Note: This event may be emitted even when the mouse hasn't moved, either by the operating system or by
+   --  Godot itself. If you really need to know if the mouse has moved (e.g. to suppress displaying a tooltip),
+   --  you should check that relative.is_zero_approx() is false.
    type InputEventMouseMotion is new Godot.InputEventMouse.InputEventMouse with null record;
 
    --  A new InputEventMouseMotion, like InputEventMouseMotion.new () in GDScript.
    function Create return InputEventMouseMotion'Class;
 
+   --  Represents the angles of tilt of the pen. Positive X-coordinate value indicates a tilt to the right.
+   --  Positive Y-coordinate value indicates a tilt toward the user. Ranges from -1.0 to 1.0 for both axes.
    procedure Set_Tilt (Self : Godot.InputEventMouseMotion.InputEventMouseMotion; Tilt : Godot.Vector2);
 
+   --  Represents the angles of tilt of the pen. Positive X-coordinate value indicates a tilt to the right.
+   --  Positive Y-coordinate value indicates a tilt toward the user. Ranges from -1.0 to 1.0 for both axes.
    function Get_Tilt (Self : Godot.InputEventMouseMotion.InputEventMouseMotion) return Godot.Vector2;
 
+   --  Represents the pressure the user puts on the pen. Ranges from 0.0 to 1.0.
    procedure Set_Pressure (Self : Godot.InputEventMouseMotion.InputEventMouseMotion; Pressure : Float);
 
+   --  Represents the pressure the user puts on the pen. Ranges from 0.0 to 1.0.
    function Get_Pressure (Self : Godot.InputEventMouseMotion.InputEventMouseMotion) return Float;
 
+   --  Returns true when using the eraser end of a stylus pen.
+   --  Note: This property is implemented on Linux, macOS and Windows.
    procedure Set_Pen_Inverted (Self : Godot.InputEventMouseMotion.InputEventMouseMotion; Pen_Inverted : Boolean);
 
+   --  Returns true when using the eraser end of a stylus pen.
+   --  Note: This property is implemented on Linux, macOS and Windows.
    function Get_Pen_Inverted (Self : Godot.InputEventMouseMotion.InputEventMouseMotion) return Boolean;
 
+   --  The mouse position relative to the previous position (position at the last frame).
+   --  Note: Since InputEventMouseMotion may only be emitted when the mouse moves, it is not possible to reliably
+   --  detect when the mouse has stopped moving by checking this property. A separate, short timer may be
+   --  necessary.
+   --  Note: relative is automatically scaled according to the content scale factor, which is defined by the
+   --  project's stretch mode settings. This means mouse sensitivity will appear different depending on
+   --  resolution when using relative in a script that handles mouse aiming with the Input.MOUSE_MODE_CAPTURED
+   --  mouse mode. To avoid this, use screen_relative instead.
    procedure Set_Relative (Self : Godot.InputEventMouseMotion.InputEventMouseMotion; Relative : Godot.Vector2);
 
+   --  The mouse position relative to the previous position (position at the last frame).
+   --  Note: Since InputEventMouseMotion may only be emitted when the mouse moves, it is not possible to reliably
+   --  detect when the mouse has stopped moving by checking this property. A separate, short timer may be
+   --  necessary.
+   --  Note: relative is automatically scaled according to the content scale factor, which is defined by the
+   --  project's stretch mode settings. This means mouse sensitivity will appear different depending on
+   --  resolution when using relative in a script that handles mouse aiming with the Input.MOUSE_MODE_CAPTURED
+   --  mouse mode. To avoid this, use screen_relative instead.
    function Get_Relative (Self : Godot.InputEventMouseMotion.InputEventMouseMotion) return Godot.Vector2;
 
+   --  The unscaled mouse position relative to the previous position in the coordinate system of the screen
+   --  (position at the last frame).
+   --  Note: Since InputEventMouseMotion may only be emitted when the mouse moves, it is not possible to reliably
+   --  detect when the mouse has stopped moving by checking this property. A separate, short timer may be
+   --  necessary.
+   --  Note: This coordinate is not scaled according to the content scale factor or calls to
+   --  InputEvent.Xformed_By. This should be preferred over relative for mouse aiming when using the
+   --  Input.MOUSE_MODE_CAPTURED mouse mode, regardless of the project's stretch mode.
    procedure Set_Screen_Relative (Self : Godot.InputEventMouseMotion.InputEventMouseMotion; Relative : Godot.Vector2);
 
+   --  The unscaled mouse position relative to the previous position in the coordinate system of the screen
+   --  (position at the last frame).
+   --  Note: Since InputEventMouseMotion may only be emitted when the mouse moves, it is not possible to reliably
+   --  detect when the mouse has stopped moving by checking this property. A separate, short timer may be
+   --  necessary.
+   --  Note: This coordinate is not scaled according to the content scale factor or calls to
+   --  InputEvent.Xformed_By. This should be preferred over relative for mouse aiming when using the
+   --  Input.MOUSE_MODE_CAPTURED mouse mode, regardless of the project's stretch mode.
    function Get_Screen_Relative (Self : Godot.InputEventMouseMotion.InputEventMouseMotion) return Godot.Vector2;
 
+   --  The mouse velocity in pixels per second.
+   --  Note: velocity is automatically scaled according to the content scale factor, which is defined by the
+   --  project's stretch mode settings. That means mouse sensitivity may appear different depending on
+   --  resolution.
+   --  Note: In Input.MOUSE_MODE_CAPTURED mode, velocity returns (0, 0) because the mouse cursor is hidden and
+   --  locked. Use screen_relative for mouse aiming using the Input.MOUSE_MODE_CAPTURED mouse mode.
    procedure Set_Velocity (Self : Godot.InputEventMouseMotion.InputEventMouseMotion; Velocity : Godot.Vector2);
 
+   --  The mouse velocity in pixels per second.
+   --  Note: velocity is automatically scaled according to the content scale factor, which is defined by the
+   --  project's stretch mode settings. That means mouse sensitivity may appear different depending on
+   --  resolution.
+   --  Note: In Input.MOUSE_MODE_CAPTURED mode, velocity returns (0, 0) because the mouse cursor is hidden and
+   --  locked. Use screen_relative for mouse aiming using the Input.MOUSE_MODE_CAPTURED mouse mode.
    function Get_Velocity (Self : Godot.InputEventMouseMotion.InputEventMouseMotion) return Godot.Vector2;
 
+   --  The unscaled mouse velocity in pixels per second in screen coordinates. This velocity is not scaled
+   --  according to the content scale factor or calls to InputEvent.Xformed_By.
+   --  Note: In Input.MOUSE_MODE_CAPTURED mode, screen_velocity returns (0, 0) because the mouse cursor is hidden
+   --  and locked. Use screen_relative for mouse aiming using the Input.MOUSE_MODE_CAPTURED mouse mode.
    procedure Set_Screen_Velocity (Self : Godot.InputEventMouseMotion.InputEventMouseMotion; Velocity : Godot.Vector2);
 
+   --  The unscaled mouse velocity in pixels per second in screen coordinates. This velocity is not scaled
+   --  according to the content scale factor or calls to InputEvent.Xformed_By.
+   --  Note: In Input.MOUSE_MODE_CAPTURED mode, screen_velocity returns (0, 0) because the mouse cursor is hidden
+   --  and locked. Use screen_relative for mouse aiming using the Input.MOUSE_MODE_CAPTURED mouse mode.
    function Get_Screen_Velocity (Self : Godot.InputEventMouseMotion.InputEventMouseMotion) return Godot.Vector2;
 
    --  Make Extended, an Ada type derived from InputEventMouseMotion, a new Godot class named Name. Give the
@@ -54,16 +127,26 @@ package Godot.InputEventMouseMotion is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

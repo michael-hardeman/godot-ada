@@ -11,11 +11,34 @@ limited with Godot.Node;
 
 package Godot.EditorScenePostImport is
 
+   --  Post-processes scenes after import.
+   --
+   --  Imported scenes can be automatically modified right after import by setting their Custom Script Import
+   --  property to a tool script that inherits from this class.
+   --  The Post_Import callback receives the imported scene's root node and returns the modified version of the
+   --  scene:
+   --
+   --    @tool # Needed so it runs in editor.
+   --    extends EditorScenePostImport
+   --
+   --    # This sample changes all node names.
+   --    # Called right after the scene is imported and gets the root node.
+   --    func _post_import(scene):
+   --        # Change all node names to "modified_[oldnodename]"
+   --        iterate(scene)
+   --        return scene # Remember to return the imported scene
+   --
+   --    func iterate(node):
+   --        if node != null:
+   --            node.name = "modified_" + node.name
+   --            for child in node.get_children():
+   --                iterate(child)
    type EditorScenePostImport is new Godot.RefCounted.RefCounted with null record;
 
    --  A new EditorScenePostImport, like EditorScenePostImport.new () in GDScript.
    function Create return EditorScenePostImport'Class;
 
+   --  Returns the source file path which got imported (e.g. res://scene.dae).
    function Get_Source_File (Self : Godot.EditorScenePostImport.EditorScenePostImport) return Godot.GString;
 
    --  Make Extended, an Ada type derived from EditorScenePostImport, a new Godot class named Name. Give the
@@ -30,6 +53,7 @@ package Godot.EditorScenePostImport is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called after the scene was imported. This method must return the modified version of the scene.
       Post_Import :
         access function
           (Self  : in out Extended;

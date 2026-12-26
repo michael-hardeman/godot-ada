@@ -10,26 +10,46 @@ with Interfaces;
 
 package Godot.OpenXRSpatialCapabilityConfigurationAruco is
 
+   --  Configuration header for ArUco markers.
+   --
+   --  Configuration header for ArUco markers. Pass this to OpenXRSpatialEntityExtension.Create_Spatial_Context
+   --  to create a spatial context that can detect ArUco markers.
    type OpenXRSpatialCapabilityConfigurationAruco
      is new Godot.OpenXRSpatialCapabilityConfigurationBaseHeader.OpenXRSpatialCapabilityConfigurationBaseHeader
      with null record;
 
    type ArucoDict is
+      --  4 by 4 pixel ArUco marker dictionary with 50 IDs.
      (ARUCO_DICT_4X4_50,
+      --  4 by 4 pixel ArUco marker dictionary with 100 IDs.
       ARUCO_DICT_4X4_100,
+      --  4 by 4 pixel ArUco marker dictionary with 250 IDs.
       ARUCO_DICT_4X4_250,
+      --  4 by 4 pixel ArUco marker dictionary with 1000 IDs.
       ARUCO_DICT_4X4_1000,
+      --  5 by 5 pixel ArUco marker dictionary with 50 IDs.
       ARUCO_DICT_5X5_50,
+      --  5 by 5 pixel ArUco marker dictionary with 100 IDs.
       ARUCO_DICT_5X5_100,
+      --  5 by 5 pixel ArUco marker dictionary with 250 IDs.
       ARUCO_DICT_5X5_250,
+      --  5 by 5 pixel ArUco marker dictionary with 1000 IDs.
       ARUCO_DICT_5X5_1000,
+      --  6 by 6 pixel ArUco marker dictionary with 50 IDs.
       ARUCO_DICT_6X6_50,
+      --  6 by 6 pixel ArUco marker dictionary with 100 IDs.
       ARUCO_DICT_6X6_100,
+      --  6 by 6 pixel ArUco marker dictionary with 250 IDs.
       ARUCO_DICT_6X6_250,
+      --  6 by 6 pixel ArUco marker dictionary with 1000 IDs.
       ARUCO_DICT_6X6_1000,
+      --  7 by 7 pixel ArUco marker dictionary with 50 IDs.
       ARUCO_DICT_7X7_50,
+      --  7 by 7 pixel ArUco marker dictionary with 100 IDs.
       ARUCO_DICT_7X7_100,
+      --  7 by 7 pixel ArUco marker dictionary with 250 IDs.
       ARUCO_DICT_7X7_250,
+      --  7 by 7 pixel ArUco marker dictionary with 1000 IDs.
       ARUCO_DICT_7X7_1000);
    for ArucoDict use
      (ARUCO_DICT_4X4_50 => 1,
@@ -54,14 +74,20 @@ package Godot.OpenXRSpatialCapabilityConfigurationAruco is
    --  GDScript.
    function Create return OpenXRSpatialCapabilityConfigurationAruco'Class;
 
+   --  Returns the components enabled by this configuration.
+   --  Note: Only valid after this configuration was used to create a spatial context.
    function Get_Enabled_Components
      (Self : Godot.OpenXRSpatialCapabilityConfigurationAruco.OpenXRSpatialCapabilityConfigurationAruco)
      return Godot.PackedInt64Array;
 
+   --  Dictionary to use to decode ArUco markers.
+   --  Note: Must be set before using this configuration to create a spatial context.
    procedure Set_Aruco_Dict
      (Self       : Godot.OpenXRSpatialCapabilityConfigurationAruco.OpenXRSpatialCapabilityConfigurationAruco;
       Aruco_Dict : Godot.OpenXRSpatialCapabilityConfigurationAruco.ArucoDict);
 
+   --  Dictionary to use to decode ArUco markers.
+   --  Note: Must be set before using this configuration to create a spatial context.
    function Get_Aruco_Dict
      (Self : Godot.OpenXRSpatialCapabilityConfigurationAruco.OpenXRSpatialCapabilityConfigurationAruco)
      return Godot.OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
@@ -79,10 +105,17 @@ package Godot.OpenXRSpatialCapabilityConfigurationAruco is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Return true if this object contains a valid configuration that can be retrieved when calling
+      --  Get_Configuration. (Godot's _has_valid_configuration; in full:
+      --  Godot.OpenXRSpatialCapabilityConfigurationBaseHeader.Extension)
       Has_Valid_Configuration :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Return a pointer (encoded as an int64_t) to a struct holding the spatial capability configuration
+      --  data. The memory for this struct should remain accessible as long as this object remains
+      --  instantiated. (Godot's _get_configuration; in full:
+      --  Godot.OpenXRSpatialCapabilityConfigurationBaseHeader.Extension)
       Get_Configuration :
         access function
           (Self : in out Extended)

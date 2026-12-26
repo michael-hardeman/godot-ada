@@ -9,11 +9,18 @@ with Godot.Signals;
 
 package Godot.JNISingleton is
 
+   --  Singleton that connects the engine with Android plugins to interface with native Android code.
+   --
+   --  The JNISingleton is implemented only in the Android export. It's used to call methods and connect signals
+   --  from an Android plugin written in Java or Kotlin. Methods and signals can be called and connected to the
+   --  JNISingleton as if it is a Node. See Java Native Interface - Wikipedia
+   --  (https://en.wikipedia.org/wiki/Java_Native_Interface) for more information.
    type JNISingleton is new Godot.Object.Object with null record;
 
    --  A new JNISingleton, like JNISingleton.new () in GDScript.
    function Create return JNISingleton'Class;
 
+   --  Returns true if the given Method name exists in the JNISingleton's Java methods.
    function Has_Java_Method (Self : Godot.JNISingleton.JNISingleton; Method : Godot.StringName) return Boolean;
 
    --  Make Extended, an Ada type derived from JNISingleton, a new Godot class named Name. Give the procedures

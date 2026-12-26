@@ -10,6 +10,10 @@ with Interfaces;
 
 package Godot.OpenXRSpatialCapabilityConfigurationMicroQrCode is
 
+   --  Configuration header for QR code markers.
+   --
+   --  Configuration header for QR code markers. Pass this to OpenXRSpatialEntityExtension.Create_Spatial_Context
+   --  to create a spatial context that can detect QR code markers.
    type OpenXRSpatialCapabilityConfigurationMicroQrCode
      is new Godot.OpenXRSpatialCapabilityConfigurationBaseHeader.OpenXRSpatialCapabilityConfigurationBaseHeader
      with null record;
@@ -18,6 +22,8 @@ package Godot.OpenXRSpatialCapabilityConfigurationMicroQrCode is
    --  () in GDScript.
    function Create return OpenXRSpatialCapabilityConfigurationMicroQrCode'Class;
 
+   --  Returns the components enabled by this configuration.
+   --  Note: Only valid after this configuration was used to create a spatial context.
    function Get_Enabled_Components
      (Self : Godot.OpenXRSpatialCapabilityConfigurationMicroQrCode.OpenXRSpatialCapabilityConfigurationMicroQrCode)
      return Godot.PackedInt64Array;
@@ -36,10 +42,17 @@ package Godot.OpenXRSpatialCapabilityConfigurationMicroQrCode is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Return true if this object contains a valid configuration that can be retrieved when calling
+      --  Get_Configuration. (Godot's _has_valid_configuration; in full:
+      --  Godot.OpenXRSpatialCapabilityConfigurationBaseHeader.Extension)
       Has_Valid_Configuration :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Return a pointer (encoded as an int64_t) to a struct holding the spatial capability configuration
+      --  data. The memory for this struct should remain accessible as long as this object remains
+      --  instantiated. (Godot's _get_configuration; in full:
+      --  Godot.OpenXRSpatialCapabilityConfigurationBaseHeader.Extension)
       Get_Configuration :
         access function
           (Self : in out Extended)

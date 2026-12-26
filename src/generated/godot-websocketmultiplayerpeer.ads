@@ -11,11 +11,24 @@ limited with Godot.WebSocketPeer;
 
 package Godot.WebSocketMultiplayerPeer is
 
+   --  Base class for WebSocket server and client.
+   --
+   --  Base class for WebSocket server and client, allowing them to be used as multiplayer peer for the
+   --  MultiplayerAPI.
+   --  Note: When exporting to Android, make sure to enable the INTERNET permission in the Android export preset
+   --  before exporting the project or using remote deploy. Otherwise, network communication of any kind will be
+   --  blocked by Android.
    type WebSocketMultiplayerPeer is new Godot.MultiplayerPeer.MultiplayerPeer with null record;
 
    --  A new WebSocketMultiplayerPeer, like WebSocketMultiplayerPeer.new () in GDScript.
    function Create return WebSocketMultiplayerPeer'Class;
 
+   --  Starts a new multiplayer client connecting to the given Url. TLS certificates will be verified against the
+   --  hostname when connecting using the wss:// protocol. You can pass the optional Tls_Client_Options parameter
+   --  to customize the trusted certification authorities, or disable the common name verification. See
+   --  TLSOptions.Client and TLSOptions.Client_Unsafe.
+   --  Note: It is recommended to specify the scheme part of the URL, i.e. the Url should start with either ws://
+   --  or wss://.
    function Create_Client
      (Self               : Godot.WebSocketMultiplayerPeer.WebSocketMultiplayerPeer;
       Url                : Godot.GString;
@@ -35,6 +48,8 @@ package Godot.WebSocketMultiplayerPeer is
    --  Create_Client, raising Godot_Error unless the result is OK.
    procedure Create_Client (Self : Godot.WebSocketMultiplayerPeer.WebSocketMultiplayerPeer; Url : Godot.GString);
 
+   --  Starts a new multiplayer server listening on the given Port. You can optionally specify a Bind_Address,
+   --  and provide valid Tls_Server_Options to use TLS. See TLSOptions.Server.
    function Create_Server
      (Self               : Godot.WebSocketMultiplayerPeer.WebSocketMultiplayerPeer;
       Port               : Integer;
@@ -60,52 +75,69 @@ package Godot.WebSocketMultiplayerPeer is
       Port         : Integer;
       Bind_Address : Godot.GString := "*");
 
+   --  Returns the WebSocketPeer associated to the given Peer_Id.
    function Get_Peer
      (Self    : Godot.WebSocketMultiplayerPeer.WebSocketMultiplayerPeer;
       Peer_Id : Integer) return Godot.WebSocketPeer.WebSocketPeer'Class;
 
+   --  Returns the IP address of the given peer.
    function Get_Peer_Address
      (Self : Godot.WebSocketMultiplayerPeer.WebSocketMultiplayerPeer;
       Id   : Integer) return Godot.GString;
 
+   --  Returns the remote port of the given peer.
    function Get_Peer_Port
      (Self : Godot.WebSocketMultiplayerPeer.WebSocketMultiplayerPeer;
       Id   : Integer) return Integer;
 
+   --  The supported WebSocket sub-protocols. See WebSocketPeer.supported_protocols for more details.
    function Get_Supported_Protocols
      (Self : Godot.WebSocketMultiplayerPeer.WebSocketMultiplayerPeer) return Godot.PackedStringArray;
 
+   --  The supported WebSocket sub-protocols. See WebSocketPeer.supported_protocols for more details.
    procedure Set_Supported_Protocols
      (Self      : Godot.WebSocketMultiplayerPeer.WebSocketMultiplayerPeer;
       Protocols : Godot.PackedStringArray);
 
+   --  The extra headers to use during handshake. See WebSocketPeer.handshake_headers for more details.
    function Get_Handshake_Headers
      (Self : Godot.WebSocketMultiplayerPeer.WebSocketMultiplayerPeer) return Godot.PackedStringArray;
 
+   --  The extra headers to use during handshake. See WebSocketPeer.handshake_headers for more details.
    procedure Set_Handshake_Headers
      (Self      : Godot.WebSocketMultiplayerPeer.WebSocketMultiplayerPeer;
       Protocols : Godot.PackedStringArray);
 
+   --  The inbound buffer size for connected peers. See WebSocketPeer.inbound_buffer_size for more details.
    function Get_Inbound_Buffer_Size (Self : Godot.WebSocketMultiplayerPeer.WebSocketMultiplayerPeer) return Integer;
 
+   --  The inbound buffer size for connected peers. See WebSocketPeer.inbound_buffer_size for more details.
    procedure Set_Inbound_Buffer_Size
      (Self        : Godot.WebSocketMultiplayerPeer.WebSocketMultiplayerPeer;
       Buffer_Size : Integer);
 
+   --  The outbound buffer size for connected peers. See WebSocketPeer.outbound_buffer_size for more details.
    function Get_Outbound_Buffer_Size (Self : Godot.WebSocketMultiplayerPeer.WebSocketMultiplayerPeer) return Integer;
 
+   --  The outbound buffer size for connected peers. See WebSocketPeer.outbound_buffer_size for more details.
    procedure Set_Outbound_Buffer_Size
      (Self        : Godot.WebSocketMultiplayerPeer.WebSocketMultiplayerPeer;
       Buffer_Size : Integer);
 
+   --  The maximum time each peer can stay in a connecting state before being dropped.
    function Get_Handshake_Timeout (Self : Godot.WebSocketMultiplayerPeer.WebSocketMultiplayerPeer) return Float;
 
+   --  The maximum time each peer can stay in a connecting state before being dropped.
    procedure Set_Handshake_Timeout (Self : Godot.WebSocketMultiplayerPeer.WebSocketMultiplayerPeer; Timeout : Float);
 
+   --  The maximum number of queued packets for connected peers. See WebSocketPeer.max_queued_packets for more
+   --  details.
    procedure Set_Max_Queued_Packets
      (Self               : Godot.WebSocketMultiplayerPeer.WebSocketMultiplayerPeer;
       Max_Queued_Packets : Integer);
 
+   --  The maximum number of queued packets for connected peers. See WebSocketPeer.max_queued_packets for more
+   --  details.
    function Get_Max_Queued_Packets (Self : Godot.WebSocketMultiplayerPeer.WebSocketMultiplayerPeer) return Integer;
 
    --  Make Extended, an Ada type derived from WebSocketMultiplayerPeer, a new Godot class named Name. Give the

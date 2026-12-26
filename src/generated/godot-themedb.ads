@@ -14,6 +14,12 @@ limited with Godot.Theme;
 
 package Godot.ThemeDB is
 
+   --  A singleton that provides access to static information about Theme resources used by the engine and by
+   --  your project.
+   --
+   --  This singleton provides access to static information about Theme resources used by the engine and by your
+   --  projects. You can fetch the default engine theme, as well as your project configured theme.
+   --  ThemeDB also contains fallback values for theme properties.
    type ThemeDB is new Godot.Object.Object with null record;
 
    --  The engine's one instance of this class.
@@ -22,32 +28,67 @@ package Godot.ThemeDB is
    --  A new ThemeDB, like ThemeDB.new () in GDScript.
    function Create return ThemeDB'Class;
 
+   --  Returns a reference to the default engine Theme. This theme resource is responsible for the out-of-the-box
+   --  look of Control nodes and cannot be overridden.
    function Get_Default_Theme (Self : Godot.ThemeDB.ThemeDB) return Godot.Theme.Theme'Class;
 
+   --  Returns a reference to the custom project Theme. This theme resources allows to override the default
+   --  engine theme for every control node in the project.
+   --  To set the project theme, see ProjectSettings.gui/theme/custom.
    function Get_Project_Theme (Self : Godot.ThemeDB.ThemeDB) return Godot.Theme.Theme'Class;
 
+   --  The fallback base scale factor of every Control node and Theme resource. Used when no other value is
+   --  available to the control.
+   --  See also Theme.default_base_scale.
    procedure Set_Fallback_Base_Scale (Self : Godot.ThemeDB.ThemeDB; Base_Scale : Float);
 
+   --  The fallback base scale factor of every Control node and Theme resource. Used when no other value is
+   --  available to the control.
+   --  See also Theme.default_base_scale.
    function Get_Fallback_Base_Scale (Self : Godot.ThemeDB.ThemeDB) return Float;
 
+   --  The fallback font of every Control node and Theme resource. Used when no other value is available to the
+   --  control.
+   --  See also Theme.default_font.
    procedure Set_Fallback_Font (Self : Godot.ThemeDB.ThemeDB; Font_Value : Godot.Font.Font'Class);
 
+   --  The fallback font of every Control node and Theme resource. Used when no other value is available to the
+   --  control.
+   --  See also Theme.default_font.
    function Get_Fallback_Font (Self : Godot.ThemeDB.ThemeDB) return Godot.Font.Font'Class;
 
+   --  The fallback font size of every Control node and Theme resource. Used when no other value is available to
+   --  the control.
+   --  See also Theme.default_font_size.
    procedure Set_Fallback_Font_Size (Self : Godot.ThemeDB.ThemeDB; Font_Size : Integer);
 
+   --  The fallback font size of every Control node and Theme resource. Used when no other value is available to
+   --  the control.
+   --  See also Theme.default_font_size.
    function Get_Fallback_Font_Size (Self : Godot.ThemeDB.ThemeDB) return Integer;
 
+   --  The fallback icon of every Control node and Theme resource. Used when no other value is available to the
+   --  control.
    procedure Set_Fallback_Icon (Self : Godot.ThemeDB.ThemeDB; Icon : Godot.Texture2D.Texture2D'Class);
 
+   --  The fallback icon of every Control node and Theme resource. Used when no other value is available to the
+   --  control.
    function Get_Fallback_Icon (Self : Godot.ThemeDB.ThemeDB) return Godot.Texture2D.Texture2D'Class;
 
+   --  The fallback stylebox of every Control node and Theme resource. Used when no other value is available to
+   --  the control.
    procedure Set_Fallback_Stylebox (Self : Godot.ThemeDB.ThemeDB; Stylebox_Value : Godot.StyleBox.StyleBox'Class);
 
+   --  The fallback stylebox of every Control node and Theme resource. Used when no other value is available to
+   --  the control.
    function Get_Fallback_Stylebox (Self : Godot.ThemeDB.ThemeDB) return Godot.StyleBox.StyleBox'Class;
 
+   --  The fallback sound of every Control node and Theme resource. Used when no other value is available to the
+   --  control.
    procedure Set_Fallback_Sound (Self : Godot.ThemeDB.ThemeDB; Audio : Godot.AudioStream.AudioStream'Class);
 
+   --  The fallback sound of every Control node and Theme resource. Used when no other value is available to the
+   --  control.
    function Get_Fallback_Sound (Self : Godot.ThemeDB.ThemeDB) return Godot.AudioStream.AudioStream'Class;
 
    --  The methods above, called on the Singleton.

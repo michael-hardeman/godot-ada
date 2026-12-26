@@ -10,16 +10,22 @@ with Interfaces;
 
 package Godot.OpenXRSpatialComponentPersistenceList is
 
+   --  Object for storing the query persistence result data.
+   --
+   --  Object for storing the query persistence result data when calling
+   --  OpenXRSpatialEntityExtension.Query_Snapshot.
    type OpenXRSpatialComponentPersistenceList is new Godot.OpenXRSpatialComponentData.OpenXRSpatialComponentData
      with null record;
 
    --  A new OpenXRSpatialComponentPersistenceList, like OpenXRSpatialComponentPersistenceList.new () in GDScript.
    function Create return OpenXRSpatialComponentPersistenceList'Class;
 
+   --  Returns the persistent uuid for the entity at this Index.
    function Get_Persistent_Uuid
      (Self  : Godot.OpenXRSpatialComponentPersistenceList.OpenXRSpatialComponentPersistenceList;
       Index : Long_Long_Integer) return Godot.GString;
 
+   --  Returns the persistent state (XrSpatialPersistenceStateEXT) for the entity at this Index.
    function Get_Persistent_State
      (Self  : Godot.OpenXRSpatialComponentPersistenceList.OpenXRSpatialComponentPersistenceList;
       Index : Long_Long_Integer) return Interfaces.Unsigned_64;
@@ -37,14 +43,22 @@ package Godot.OpenXRSpatialComponentPersistenceList is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Sets the expected capacity as provided by the spatial entities query system. Buffers should be
+      --  initialized with the correct storage. (Godot's _set_capacity; in full:
+      --  Godot.OpenXRSpatialComponentData.Extension)
       Set_Capacity :
         access procedure
           (Self     : in out Extended;
            Capacity : Interfaces.Unsigned_32) := null;
+      --  Return the component type for the component we store data for. (Godot's _get_component_type; in
+      --  full: Godot.OpenXRSpatialComponentData.Extension)
       Get_Component_Type :
         access function
           (Self : in out Extended)
           return Interfaces.Unsigned_64 := null;
+      --  Return a pointer to the structure data that will be submitted along with the snapshot query. This
+      --  pointer must remain valid as long as this object is instantiated. (Godot's _get_structure_data; in
+      --  full: Godot.OpenXRSpatialComponentData.Extension)
       Get_Structure_Data :
         access function
           (Self : in out Extended;

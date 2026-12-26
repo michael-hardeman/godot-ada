@@ -9,18 +9,34 @@ with Godot.Signals;
 
 package Godot.VisualShaderNode is
 
+   --  Base class for VisualShader nodes. Not related to scene nodes.
+   --
+   --  A visual shader graph consists of various nodes. Each node in a graph is an individual resource,
+   --  represented as a rectangular box containing a title and several related properties. Each node can also be
+   --  connected to other nodes through their connection ports in order to control the shader's flow.
    type VisualShaderNode is new Godot.Resource.Resource with null record;
 
    type PortType is
+      --  Floating-point scalar. Translated to [code skip-lint]float[/code] type in shader code.
      (PORT_TYPE_SCALAR,
+      --  Integer scalar. Translated to [code skip-lint]int[/code] type in shader code.
       PORT_TYPE_SCALAR_INT,
+      --  Unsigned integer scalar. Translated to [code skip-lint]uint[/code] type in shader code.
       PORT_TYPE_SCALAR_UINT,
+      --  2D vector of floating-point values. Translated to [code skip-lint]vec2[/code] type in shader code.
       PORT_TYPE_VECTOR_2D,
+      --  3D vector of floating-point values. Translated to [code skip-lint]vec3[/code] type in shader code.
       PORT_TYPE_VECTOR_3D,
+      --  4D vector of floating-point values. Translated to [code skip-lint]vec4[/code] type in shader code.
       PORT_TYPE_VECTOR_4D,
+      --  Boolean type. Translated to [code skip-lint]bool[/code] type in shader code.
       PORT_TYPE_BOOLEAN,
+      --  Transform type. Translated to [code skip-lint]mat4[/code] type in shader code.
       PORT_TYPE_TRANSFORM,
+      --  Sampler type. Translated to reference of sampler uniform in shader code. Can only be used for input
+      --  ports in non-uniform nodes.
       PORT_TYPE_SAMPLER,
+      --  Represents the size of the PortType enum.
       PORT_TYPE_MAX);
    for PortType use
      (PORT_TYPE_SCALAR => 0,
@@ -35,34 +51,52 @@ package Godot.VisualShaderNode is
       PORT_TYPE_MAX => 9);
    for PortType'Size use 64;
 
+   --  Returns the input port which should be connected by default when this node is created as a result of
+   --  dragging a connection from an existing node to the empty space on the graph.
    function Get_Default_Input_Port
      (Self       : Godot.VisualShaderNode.VisualShaderNode;
       Type_Value : Godot.VisualShaderNode.PortType) return Integer;
 
+   --  Sets the output port index which will be showed for preview. If set to -1 no port will be open for
+   --  preview.
    procedure Set_Output_Port_For_Preview (Self : Godot.VisualShaderNode.VisualShaderNode; Port : Integer);
 
+   --  Sets the output port index which will be showed for preview. If set to -1 no port will be open for
+   --  preview.
    function Get_Output_Port_For_Preview (Self : Godot.VisualShaderNode.VisualShaderNode) return Integer;
 
+   --  Sets the default Value for the selected input Port.
    procedure Set_Input_Port_Default_Value
      (Self       : Godot.VisualShaderNode.VisualShaderNode;
       Port       : Integer;
       Value      : Godot.Variant;
       Prev_Value : Godot.Variant := Godot.NIL);
 
+   --  Returns the default value of the input Port.
    function Get_Input_Port_Default_Value
      (Self : Godot.VisualShaderNode.VisualShaderNode;
       Port : Integer) return Godot.Variant;
 
+   --  Removes the default value of the input Port.
    procedure Remove_Input_Port_Default_Value (Self : Godot.VisualShaderNode.VisualShaderNode; Port : Integer);
 
+   --  Clears the default input ports value.
    procedure Clear_Default_Input_Values (Self : Godot.VisualShaderNode.VisualShaderNode);
 
+   --  Sets the default input ports values using an Array of the form [index0, value0, index1, value1, ...]. For
+   --  example: [0, Vector3(0, 0, 0), 1, Vector3(0, 0, 0)].
    procedure Set_Default_Input_Values (Self : Godot.VisualShaderNode.VisualShaderNode; Values : Godot.GArray);
 
+   --  Returns an Array containing default values for all of the input ports of the node in the form [index0,
+   --  value0, index1, value1, ...].
    function Get_Default_Input_Values (Self : Godot.VisualShaderNode.VisualShaderNode) return Godot.GArray;
 
+   --  Represents the index of the frame this node is linked to. If set to -1 the node is not linked to any
+   --  frame.
    procedure Set_Frame (Self : Godot.VisualShaderNode.VisualShaderNode; Frame : Integer);
 
+   --  Represents the index of the frame this node is linked to. If set to -1 the node is not linked to any
+   --  frame.
    function Get_Frame (Self : Godot.VisualShaderNode.VisualShaderNode) return Integer;
 
    --  Make Extended, an Ada type derived from VisualShaderNode, a new Godot class named Name. Give the
@@ -77,16 +111,26 @@ package Godot.VisualShaderNode is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

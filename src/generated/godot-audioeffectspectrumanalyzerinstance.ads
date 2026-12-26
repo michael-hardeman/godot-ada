@@ -10,16 +10,26 @@ with System;
 
 package Godot.AudioEffectSpectrumAnalyzerInstance is
 
+   --  Queryable instance of an AudioEffectSpectrumAnalyzer.
+   --
+   --  The runtime part of an AudioEffectSpectrumAnalyzer, which can be used to query the magnitude of a
+   --  frequency range on its host bus.
+   --  An instance of this class can be obtained with AudioServer.Get_Bus_Effect_Instance.
    type AudioEffectSpectrumAnalyzerInstance is new Godot.AudioEffectInstance.AudioEffectInstance with null record;
 
    type MagnitudeMode is
+      --  Use the average value across the frequency range as magnitude.
      (MAGNITUDE_AVERAGE,
+      --  Use the maximum value of the frequency range as magnitude.
       MAGNITUDE_MAX);
    for MagnitudeMode use
      (MAGNITUDE_AVERAGE => 0,
       MAGNITUDE_MAX => 1);
    for MagnitudeMode'Size use 64;
 
+   --  Returns the magnitude of the frequencies from From_Hz to To_Hz in linear energy as a Vector2. The x
+   --  component of the return value represents the left stereo channel, and y represents the right channel.
+   --  Mode determines how the frequency range will be processed.
    function Get_Magnitude_For_Frequency_Range
      (Self    : Godot.AudioEffectSpectrumAnalyzerInstance.AudioEffectSpectrumAnalyzerInstance;
       From_Hz : Float;
@@ -40,12 +50,17 @@ package Godot.AudioEffectSpectrumAnalyzerInstance is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called by the AudioServer to process this effect. When Process_Silence is not overridden or it
+      --  returns false, this method is called only when the bus is active. (Godot's _process; in full:
+      --  Godot.AudioEffectInstance.Extension)
       Process :
         access procedure
           (Self         : in out Extended;
            Src_Buffer   : System.Address;
            R_Dst_Buffer : System.Address;
            Frame_Count  : Integer) := null;
+      --  Override this method to customize the processing behavior of this effect instance. (Godot's
+      --  _process_silence; in full: Godot.AudioEffectInstance.Extension)
       Process_Silence :
         access function
           (Self : in out Extended)

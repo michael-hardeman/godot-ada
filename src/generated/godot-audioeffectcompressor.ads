@@ -10,37 +10,74 @@ limited with Godot.AudioEffectInstance;
 
 package Godot.AudioEffectCompressor is
 
+   --  Adds a downward compressor audio effect to an audio bus.
+   --  Allows control of the dynamic range via a volume threshold and timing controls.
+   --
+   --  A "compressor" decreases the volume of sounds when it exceeds a certain volume threshold level.
+   --  A compressor can have many uses in a mix:
+   --  - To compress the whole volume in the Master bus (although an AudioEffectHardLimiter is probably better).
+   --  - To ensure balance of voice audio clips.
+   --  - To sidechain, using another bus as a trigger. This decreases the volume of the bus it is attached to, by
+   --  using the volume from another audio bus for threshold detection. This technique is common in video game
+   --  mixing to decrease the volume of music and SFX while voices are being heard. This effect is also known as
+   --  "ducking".
+   --  - To accentuate transients by using a long attack, letting sounds exceed the volume threshold level for a
+   --  short period before compressing them. This can be used to make SFX more punchy.
    type AudioEffectCompressor is new Godot.AudioEffect.AudioEffect with null record;
 
    --  A new AudioEffectCompressor, like AudioEffectCompressor.new () in GDScript.
    function Create return AudioEffectCompressor'Class;
 
+   --  The volume level above which compression is applied to the audio, in dB. Value can range from -60 to 0.
    procedure Set_Threshold (Self : Godot.AudioEffectCompressor.AudioEffectCompressor; Threshold : Float);
 
+   --  The volume level above which compression is applied to the audio, in dB. Value can range from -60 to 0.
    function Get_Threshold (Self : Godot.AudioEffectCompressor.AudioEffectCompressor) return Float;
 
+   --  Amount of compression applied to the audio once it passes the volume threshold level. The higher the
+   --  ratio, the stronger the compression applied to audio signals that pass the volume threshold level. Value
+   --  can range from 1 to 48.
    procedure Set_Ratio (Self : Godot.AudioEffectCompressor.AudioEffectCompressor; Ratio : Float);
 
+   --  Amount of compression applied to the audio once it passes the volume threshold level. The higher the
+   --  ratio, the stronger the compression applied to audio signals that pass the volume threshold level. Value
+   --  can range from 1 to 48.
    function Get_Ratio (Self : Godot.AudioEffectCompressor.AudioEffectCompressor) return Float;
 
+   --  Gain of the audio signal, in dB. Value can range from -20 to 20.
    procedure Set_Gain (Self : Godot.AudioEffectCompressor.AudioEffectCompressor; Gain : Float);
 
+   --  Gain of the audio signal, in dB. Value can range from -20 to 20.
    function Get_Gain (Self : Godot.AudioEffectCompressor.AudioEffectCompressor) return Float;
 
+   --  Compressor's reaction time when the audio exceeds the volume threshold level, in microseconds. Value can
+   --  range from 20 to 2000.
    procedure Set_Attack_Us (Self : Godot.AudioEffectCompressor.AudioEffectCompressor; Attack_Us : Float);
 
+   --  Compressor's reaction time when the audio exceeds the volume threshold level, in microseconds. Value can
+   --  range from 20 to 2000.
    function Get_Attack_Us (Self : Godot.AudioEffectCompressor.AudioEffectCompressor) return Float;
 
+   --  Compressor's delay time to stop decreasing the volume after the it falls below the volume threshold level,
+   --  in milliseconds. Value can range from 20 to 2000.
    procedure Set_Release_Ms (Self : Godot.AudioEffectCompressor.AudioEffectCompressor; Release_Ms : Float);
 
+   --  Compressor's delay time to stop decreasing the volume after the it falls below the volume threshold level,
+   --  in milliseconds. Value can range from 20 to 2000.
    function Get_Release_Ms (Self : Godot.AudioEffectCompressor.AudioEffectCompressor) return Float;
 
+   --  Balance between the original audio and the compressed audio. Value can range from 0 (totally dry) to 1
+   --  (totally wet).
    procedure Set_Mix (Self : Godot.AudioEffectCompressor.AudioEffectCompressor; Mix : Float);
 
+   --  Balance between the original audio and the compressed audio. Value can range from 0 (totally dry) to 1
+   --  (totally wet).
    function Get_Mix (Self : Godot.AudioEffectCompressor.AudioEffectCompressor) return Float;
 
+   --  Audio bus to use for the volume threshold detection.
    procedure Set_Sidechain (Self : Godot.AudioEffectCompressor.AudioEffectCompressor; Sidechain : Godot.StringName);
 
+   --  Audio bus to use for the volume threshold detection.
    function Get_Sidechain (Self : Godot.AudioEffectCompressor.AudioEffectCompressor) return Godot.StringName;
 
    --  Make Extended, an Ada type derived from AudioEffectCompressor, a new Godot class named Name. Give the
@@ -55,20 +92,33 @@ package Godot.AudioEffectCompressor is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the AudioEffectInstance created when this effect is applied on a
+      --  bus in the editor's Audio panel, or through AudioServer.Add_Bus_Effect. (Godot's _instantiate; in
+      --  full: Godot.AudioEffect.Extension)
       Instantiate :
         access function
           (Self : in out Extended)
           return Godot.AudioEffectInstance.AudioEffectInstance'Class := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

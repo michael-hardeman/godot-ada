@@ -11,11 +11,29 @@ limited with Godot.SceneReplicationConfig;
 
 package Godot.MultiplayerSynchronizer is
 
+   --  Synchronizes properties from the multiplayer authority to the remote peers.
+   --
+   --  By default, MultiplayerSynchronizer synchronizes configured properties to all peers.
+   --  Visibility can be handled directly with Set_Visibility_For or as-needed with Add_Visibility_Filter and
+   --  Update_Visibility.
+   --  MultiplayerSpawners will handle nodes according to visibility of synchronizers as long as the node at
+   --  root_path was spawned by one.
+   --  Internally, MultiplayerSynchronizer uses MultiplayerAPI.Object_Configuration_Add to notify synchronization
+   --  start passing the Node at root_path as the object and itself as the configuration, and uses
+   --  MultiplayerAPI.Object_Configuration_Remove to notify synchronization end in a similar way.
+   --  Note: Synchronization is not supported for Object type properties, like Resource. Properties that are
+   --  unique to each peer, like the instance IDs of Objects (see Object.Get_Instance_Id) or RIDs, will also not
+   --  work in synchronization.
    type MultiplayerSynchronizer is new Godot.Node.Node with null record;
 
    type VisibilityUpdateMode is
+      --  Visibility filters are updated during process frames (see Node.NOTIFICATION_INTERNAL_PROCESS).
      (VISIBILITY_PROCESS_IDLE,
+      --  Visibility filters are updated during physics frames (see
+      --  Node.NOTIFICATION_INTERNAL_PHYSICS_PROCESS).
       VISIBILITY_PROCESS_PHYSICS,
+      --  Visibility filters are not updated automatically, and must be updated manually by calling
+      --  Update_Visibility.
       VISIBILITY_PROCESS_NONE);
    for VisibilityUpdateMode use
      (VISIBILITY_PROCESS_IDLE => 0,
@@ -26,59 +44,93 @@ package Godot.MultiplayerSynchronizer is
    --  A new MultiplayerSynchronizer, like MultiplayerSynchronizer.new () in GDScript.
    function Create return MultiplayerSynchronizer'Class;
 
+   --  Node path that replicated properties are relative to.
+   --  If root_path was spawned by a MultiplayerSpawner, the node will be also be spawned and despawned based on
+   --  this synchronizer visibility options.
    procedure Set_Root_Path (Self : Godot.MultiplayerSynchronizer.MultiplayerSynchronizer; Path : Godot.NodePath);
 
+   --  Node path that replicated properties are relative to.
+   --  If root_path was spawned by a MultiplayerSpawner, the node will be also be spawned and despawned based on
+   --  this synchronizer visibility options.
    function Get_Root_Path (Self : Godot.MultiplayerSynchronizer.MultiplayerSynchronizer) return Godot.NodePath;
 
+   --  Time interval between synchronizations. Used when the replication is set to
+   --  SceneReplicationConfig.REPLICATION_MODE_ALWAYS. If set to 0.0 (the default), synchronizations happen every
+   --  network process frame.
    procedure Set_Replication_Interval
      (Self         : Godot.MultiplayerSynchronizer.MultiplayerSynchronizer;
       Milliseconds : Long_Float);
 
+   --  Time interval between synchronizations. Used when the replication is set to
+   --  SceneReplicationConfig.REPLICATION_MODE_ALWAYS. If set to 0.0 (the default), synchronizations happen every
+   --  network process frame.
    function Get_Replication_Interval (Self : Godot.MultiplayerSynchronizer.MultiplayerSynchronizer) return Long_Float;
 
+   --  Time interval between delta synchronizations. Used when the replication is set to
+   --  SceneReplicationConfig.REPLICATION_MODE_ON_CHANGE. If set to 0.0 (the default), delta synchronizations
+   --  happen every network process frame.
    procedure Set_Delta_Interval
      (Self         : Godot.MultiplayerSynchronizer.MultiplayerSynchronizer;
       Milliseconds : Long_Float);
 
+   --  Time interval between delta synchronizations. Used when the replication is set to
+   --  SceneReplicationConfig.REPLICATION_MODE_ON_CHANGE. If set to 0.0 (the default), delta synchronizations
+   --  happen every network process frame.
    function Get_Delta_Interval (Self : Godot.MultiplayerSynchronizer.MultiplayerSynchronizer) return Long_Float;
 
+   --  Resource containing which properties to synchronize.
    procedure Set_Replication_Config
      (Self   : Godot.MultiplayerSynchronizer.MultiplayerSynchronizer;
       Config : Godot.SceneReplicationConfig.SceneReplicationConfig'Class);
 
+   --  Resource containing which properties to synchronize.
    function Get_Replication_Config
      (Self : Godot.MultiplayerSynchronizer.MultiplayerSynchronizer)
      return Godot.SceneReplicationConfig.SceneReplicationConfig'Class;
 
+   --  Specifies when visibility filters are updated.
    procedure Set_Visibility_Update_Mode
      (Self : Godot.MultiplayerSynchronizer.MultiplayerSynchronizer;
       Mode : Godot.MultiplayerSynchronizer.VisibilityUpdateMode);
 
+   --  Specifies when visibility filters are updated.
    function Get_Visibility_Update_Mode
      (Self : Godot.MultiplayerSynchronizer.MultiplayerSynchronizer)
      return Godot.MultiplayerSynchronizer.VisibilityUpdateMode;
 
+   --  Updates the visibility of For_Peer according to visibility filters. If For_Peer is 0 (the default), all
+   --  peers' visibilties are updated.
    procedure Update_Visibility
      (Self     : Godot.MultiplayerSynchronizer.MultiplayerSynchronizer;
       For_Peer : Integer := 0);
 
+   --  Whether synchronization should be visible to all peers by default. See Set_Visibility_For and
+   --  Add_Visibility_Filter for ways of configuring fine-grained visibility options.
    procedure Set_Visibility_Public (Self : Godot.MultiplayerSynchronizer.MultiplayerSynchronizer; Visible : Boolean);
 
+   --  Whether synchronization should be visible to all peers by default. See Set_Visibility_For and
+   --  Add_Visibility_Filter for ways of configuring fine-grained visibility options.
    function Is_Visibility_Public (Self : Godot.MultiplayerSynchronizer.MultiplayerSynchronizer) return Boolean;
 
+   --  Adds a peer visibility filter for this synchronizer.
+   --  Filter should take a peer ID int and return a bool.
    procedure Add_Visibility_Filter
      (Self   : Godot.MultiplayerSynchronizer.MultiplayerSynchronizer;
       Filter : Godot.Callable);
 
+   --  Removes a peer visibility filter from this synchronizer.
    procedure Remove_Visibility_Filter
      (Self   : Godot.MultiplayerSynchronizer.MultiplayerSynchronizer;
       Filter : Godot.Callable);
 
+   --  Sets the visibility of Peer to Visible. If Peer is 0, the value of public_visibility will be updated
+   --  instead.
    procedure Set_Visibility_For
      (Self    : Godot.MultiplayerSynchronizer.MultiplayerSynchronizer;
       Peer    : Integer;
       Visible : Boolean);
 
+   --  Queries the current visibility for peer Peer.
    function Get_Visibility_For
      (Self : Godot.MultiplayerSynchronizer.MultiplayerSynchronizer;
       Peer : Integer) return Boolean;
@@ -95,47 +147,82 @@ package Godot.MultiplayerSynchronizer is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

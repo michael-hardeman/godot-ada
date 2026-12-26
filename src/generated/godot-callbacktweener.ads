@@ -9,11 +9,23 @@ with Godot.Tweener;
 
 package Godot.CallbackTweener is
 
+   --  Calls the specified method after optional delay.
+   --
+   --  CallbackTweener is used to call a method in a tweening sequence. See Tween.Tween_Callback for more usage
+   --  information.
+   --  The tweener will finish automatically if the callback's target object is freed.
+   --  Note: Tween.Tween_Callback is the only correct way to create CallbackTweener. Any CallbackTweener created
+   --  manually will not function correctly.
    type CallbackTweener is new Godot.Tweener.Tweener with null record;
 
    --  A new CallbackTweener, like CallbackTweener.new () in GDScript.
    function Create return CallbackTweener'Class;
 
+   --  Makes the callback call delayed by given time in seconds.
+   --  Example: Call Node.Queue_Free after 2 seconds:
+   --
+   --    var tween = get_tree().create_tween()
+   --    tween.tween_callback(queue_free).set_delay(2)
    function Set_Delay
      (Self        : Godot.CallbackTweener.CallbackTweener;
       Delay_Value : Long_Float) return Godot.CallbackTweener.CallbackTweener'Class;

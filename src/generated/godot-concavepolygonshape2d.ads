@@ -9,15 +9,39 @@ with Godot.Signals;
 
 package Godot.ConcavePolygonShape2D is
 
+   --  A 2D polyline shape used for physics collision.
+   --
+   --  A 2D polyline shape, intended for use in physics. Used internally in CollisionPolygon2D when it's in
+   --  CollisionPolygon2D.BUILD_SEGMENTS mode.
+   --  Being just a collection of interconnected line segments, ConcavePolygonShape2D is the most freely
+   --  configurable single 2D shape. It can be used to form polygons of any nature, or even shapes that don't
+   --  enclose an area. However, ConcavePolygonShape2D is hollow even if the interconnected line segments do
+   --  enclose an area, which often makes it unsuitable for physics or detection.
+   --  Note: When used for collision, ConcavePolygonShape2D is intended to work with static CollisionShape2D
+   --  nodes like StaticBody2D and will likely not behave well for CharacterBody2Ds or RigidBody2Ds in a mode
+   --  other than Static.
+   --  Warning: Physics bodies that are small have a chance to clip through this shape when moving fast. This
+   --  happens because on one frame, the physics body may be on the "outside" of the shape, and on the next frame
+   --  it may be "inside" it. ConcavePolygonShape2D is hollow, so it won't detect a collision.
+   --  Performance: Due to its complexity, ConcavePolygonShape2D is the slowest 2D collision shape to check
+   --  collisions against. Its use should generally be limited to level geometry. If the polyline is closed,
+   --  CollisionPolygon2D's CollisionPolygon2D.BUILD_SOLIDS mode can be used, which decomposes the polygon into
+   --  convex ones; see ConvexPolygonShape2D's documentation for instructions.
    type ConcavePolygonShape2D is new Godot.Shape2D.Shape2D with null record;
 
    --  A new ConcavePolygonShape2D, like ConcavePolygonShape2D.new () in GDScript.
    function Create return ConcavePolygonShape2D'Class;
 
+   --  The array of points that make up the ConcavePolygonShape2D's line segments. The array (of length divisible
+   --  by two) is naturally divided into pairs (one pair for each segment); each pair consists of the starting
+   --  point of a segment and the endpoint of a segment.
    procedure Set_Segments
      (Self     : Godot.ConcavePolygonShape2D.ConcavePolygonShape2D;
       Segments : Godot.PackedVector2Array);
 
+   --  The array of points that make up the ConcavePolygonShape2D's line segments. The array (of length divisible
+   --  by two) is naturally divided into pairs (one pair for each segment); each pair consists of the starting
+   --  point of a segment and the endpoint of a segment.
    function Get_Segments (Self : Godot.ConcavePolygonShape2D.ConcavePolygonShape2D) return Godot.PackedVector2Array;
 
    --  Make Extended, an Ada type derived from ConcavePolygonShape2D, a new Godot class named Name. Give the
@@ -32,16 +56,26 @@ package Godot.ConcavePolygonShape2D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

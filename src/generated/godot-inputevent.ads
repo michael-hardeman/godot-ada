@@ -9,58 +9,125 @@ with Godot.Signals;
 
 package Godot.InputEvent is
 
+   --  Abstract base class for input events.
+   --
+   --  Abstract base class of all types of input events. See Node.Input.
    type InputEvent is new Godot.Resource.Resource with null record;
 
+   --  Device ID used for emulated mouse input from a touchscreen, or for emulated touch input from a mouse. This
+   --  can be used to distinguish emulated mouse input from physical mouse input, or emulated touch input from
+   --  physical touch input.
    DEVICE_ID_EMULATION : constant := -1;
+   --  Device ID used for input from a keyboard. This can be used to distinguish keyboard input events from
+   --  joypad input events.
    DEVICE_ID_KEYBOARD : constant := 16;
+   --  Device ID used for input from a mouse. This can be used to distinguish mouse input events from joypad
+   --  input events.
    DEVICE_ID_MOUSE : constant := 32;
 
+   --  The event's device ID.
+   --  Note: device can be negative for special use cases that don't refer to devices physically present on the
+   --  system. See DEVICE_ID_EMULATION.
    procedure Set_Device (Self : Godot.InputEvent.InputEvent; Device : Integer);
 
+   --  The event's device ID.
+   --  Note: device can be negative for special use cases that don't refer to devices physically present on the
+   --  system. See DEVICE_ID_EMULATION.
    function Get_Device (Self : Godot.InputEvent.InputEvent) return Integer;
 
+   --  Returns true if this input event matches a pre-defined action of any type.
+   --  If Exact_Match is false, it ignores additional input modifiers for InputEventKey and InputEventMouseButton
+   --  events, and the direction for InputEventJoypadMotion events.
    function Is_Action
      (Self        : Godot.InputEvent.InputEvent;
       Action      : Godot.StringName;
       Exact_Match : Boolean := False) return Boolean;
 
+   --  Returns true if the given action matches this event and is being pressed (and is not an echo event for
+   --  InputEventKey events, unless Allow_Echo is true). Not relevant for events of type InputEventMouseMotion or
+   --  InputEventScreenDrag.
+   --  If Exact_Match is false, it ignores additional input modifiers for InputEventKey and InputEventMouseButton
+   --  events, and the direction for InputEventJoypadMotion events.
+   --  Note: Due to keyboard ghosting, Is_Action_Pressed may return false even if one of the action's keys is
+   --  pressed. See Input examples ($DOCS_URL/tutorials/inputs/input_examples.html#keyboard-events) in the
+   --  documentation for more information.
    function Is_Action_Pressed
      (Self        : Godot.InputEvent.InputEvent;
       Action      : Godot.StringName;
       Allow_Echo  : Boolean := False;
       Exact_Match : Boolean := False) return Boolean;
 
+   --  Returns true if the given action matches this event and is released (i.e. not pressed). Not relevant for
+   --  events of type InputEventMouseMotion or InputEventScreenDrag.
+   --  If Exact_Match is false, it ignores additional input modifiers for InputEventKey and InputEventMouseButton
+   --  events, and the direction for InputEventJoypadMotion events.
    function Is_Action_Released
      (Self        : Godot.InputEvent.InputEvent;
       Action      : Godot.StringName;
       Exact_Match : Boolean := False) return Boolean;
 
+   --  Returns a value between 0.0 and 1.0 depending on the given action's state. Useful for getting the value of
+   --  events of type InputEventJoypadMotion.
+   --  If Exact_Match is false, it ignores additional input modifiers for InputEventKey and InputEventMouseButton
+   --  events, and the direction for InputEventJoypadMotion events.
    function Get_Action_Strength
      (Self        : Godot.InputEvent.InputEvent;
       Action      : Godot.StringName;
       Exact_Match : Boolean := False) return Float;
 
+   --  Returns true if this input event has been canceled.
    function Is_Canceled (Self : Godot.InputEvent.InputEvent) return Boolean;
 
+   --  Returns true if this input event is pressed. Not relevant for events of type InputEventMouseMotion or
+   --  InputEventScreenDrag.
+   --  Note: Due to keyboard ghosting, Is_Pressed may return false even if one of the action's keys is pressed.
+   --  See Input examples ($DOCS_URL/tutorials/inputs/input_examples.html#keyboard-events) in the documentation
+   --  for more information.
    function Is_Pressed (Self : Godot.InputEvent.InputEvent) return Boolean;
 
+   --  Returns true if this input event is released. Not relevant for events of type InputEventMouseMotion or
+   --  InputEventScreenDrag.
    function Is_Released (Self : Godot.InputEvent.InputEvent) return Boolean;
 
+   --  Returns true if this input event is an echo event (only for events of type InputEventKey). An echo event
+   --  is a repeated key event sent when the user is holding down the key. Any other event type returns false.
+   --  Note: The rate at which echo events are sent is typically around 20 events per second (after holding down
+   --  the key for roughly half a second). However, the key repeat delay/speed can be changed by the user or
+   --  disabled entirely in the operating system settings. To ensure your project works correctly on all
+   --  configurations, do not assume the user has a specific key repeat configuration in your project's behavior.
    function Is_Echo (Self : Godot.InputEvent.InputEvent) return Boolean;
 
+   --  Returns a String representation of the event.
    function As_Text (Self : Godot.InputEvent.InputEvent) return Godot.GString;
 
+   --  Returns true if the specified Event matches this event. Only valid for action events, which include key
+   --  (InputEventKey), button (InputEventMouseButton or InputEventJoypadButton), axis InputEventJoypadMotion,
+   --  and action (InputEventAction) events.
+   --  If Exact_Match is false, the check ignores additional input modifiers for InputEventKey and
+   --  InputEventMouseButton events, and the direction for InputEventJoypadMotion events.
+   --  Note: This method only considers the event configuration (such as the keyboard key or the joypad axis),
+   --  not state information like Is_Pressed, Is_Released, Is_Echo, or Is_Canceled.
    function Is_Match
      (Self        : Godot.InputEvent.InputEvent;
       Event       : Godot.InputEvent.InputEvent'Class;
       Exact_Match : Boolean := True) return Boolean;
 
+   --  Returns true if this input event's type is one that can be assigned to an input action: InputEventKey,
+   --  InputEventMouseButton, InputEventJoypadButton, InputEventJoypadMotion, InputEventAction. Returns false for
+   --  all other input event types.
    function Is_Action_Type (Self : Godot.InputEvent.InputEvent) return Boolean;
 
+   --  Returns true if the given input event and this input event can be added together (only for events of type
+   --  InputEventMouseMotion).
+   --  The given input event's position, global position and speed will be copied. The resulting relative is a
+   --  sum of both events. Both events' modifiers have to be identical.
    function Accumulate
      (Self       : Godot.InputEvent.InputEvent;
       With_Event : Godot.InputEvent.InputEvent'Class) return Boolean;
 
+   --  Returns a copy of the given input event which has been offset by Local_Ofs and transformed by Xform.
+   --  Relevant for events of type InputEventMouseButton, InputEventMouseMotion, InputEventScreenTouch,
+   --  InputEventScreenDrag, InputEventMagnifyGesture and InputEventPanGesture.
    function Xformed_By
      (Self      : Godot.InputEvent.InputEvent;
       Xform     : Godot.Transform2D;
@@ -77,16 +144,26 @@ package Godot.InputEvent is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

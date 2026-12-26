@@ -11,33 +11,53 @@ limited with Godot.Material;
 
 package Godot.CSGCylinder3D is
 
+   --  A CSG Cylinder shape.
+   --
+   --  This node allows you to create a cylinder (or cone) for use with the CSG system.
+   --  Note: CSG nodes are intended to be used for level prototyping. Creating CSG nodes has a significant CPU
+   --  cost compared to creating a MeshInstance3D with a PrimitiveMesh. Moving a CSG node within another CSG node
+   --  also has a significant CPU cost, so it should be avoided during gameplay.
    type CSGCylinder3D is new Godot.CSGPrimitive3D.CSGPrimitive3D with null record;
 
    --  A new CSGCylinder3D, like CSGCylinder3D.new () in GDScript.
    function Create return CSGCylinder3D'Class;
 
+   --  The radius of the cylinder.
    procedure Set_Radius (Self : Godot.CSGCylinder3D.CSGCylinder3D; Radius : Float);
 
+   --  The radius of the cylinder.
    function Get_Radius (Self : Godot.CSGCylinder3D.CSGCylinder3D) return Float;
 
+   --  The height of the cylinder.
    procedure Set_Height (Self : Godot.CSGCylinder3D.CSGCylinder3D; Height : Float);
 
+   --  The height of the cylinder.
    function Get_Height (Self : Godot.CSGCylinder3D.CSGCylinder3D) return Float;
 
+   --  The number of sides of the cylinder, the higher this number the more detail there will be in the cylinder.
    procedure Set_Sides (Self : Godot.CSGCylinder3D.CSGCylinder3D; Sides : Integer);
 
+   --  The number of sides of the cylinder, the higher this number the more detail there will be in the cylinder.
    function Get_Sides (Self : Godot.CSGCylinder3D.CSGCylinder3D) return Integer;
 
+   --  If true a cone is created, the radius will only apply to one side.
    procedure Set_Cone (Self : Godot.CSGCylinder3D.CSGCylinder3D; Cone : Boolean);
 
+   --  If true a cone is created, the radius will only apply to one side.
    function Is_Cone (Self : Godot.CSGCylinder3D.CSGCylinder3D) return Boolean;
 
+   --  The material used to render the cylinder.
    procedure Set_Material (Self : Godot.CSGCylinder3D.CSGCylinder3D; Material_Value : Godot.Material.Material'Class);
 
+   --  The material used to render the cylinder.
    function Get_Material (Self : Godot.CSGCylinder3D.CSGCylinder3D) return Godot.Material.Material'Class;
 
+   --  If true the normals of the cylinder are set to give a smooth effect making the cylinder seem rounded. If
+   --  false the cylinder will have a flat shaded look.
    procedure Set_Smooth_Faces (Self : Godot.CSGCylinder3D.CSGCylinder3D; Smooth_Faces : Boolean);
 
+   --  If true the normals of the cylinder are set to give a smooth effect making the cylinder seem rounded. If
+   --  false the cylinder will have a flat shaded look.
    function Get_Smooth_Faces (Self : Godot.CSGCylinder3D.CSGCylinder3D) return Boolean;
 
    --  Make Extended, an Ada type derived from CSGCylinder3D, a new Godot class named Name. Give the procedures
@@ -55,47 +75,82 @@ package Godot.CSGCylinder3D is
         access function
           (Self : in out Extended)
           return Godot.AABB := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

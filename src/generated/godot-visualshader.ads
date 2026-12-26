@@ -10,23 +10,43 @@ limited with Godot.VisualShaderNode;
 
 package Godot.VisualShader is
 
+   --  A custom shader program with a visual editor.
+   --
+   --  This class provides a graph-like visual editor for creating a Shader. Although VisualShaders do not
+   --  require coding, they share the same logic with script shaders. They use VisualShaderNodes that can be
+   --  connected to each other to control the flow of the shader. The visual shader graph is converted to a
+   --  script shader behind the scenes.
    type VisualShader is new Godot.Shader.Shader with null record;
 
+   --  Indicates an invalid VisualShader node.
    NODE_ID_INVALID : constant := -1;
+   --  Indicates an output node of VisualShader.
    NODE_ID_OUTPUT : constant := 0;
 
    type Type_Kind is
+      --  A vertex shader, operating on vertices.
      (TYPE_VERTEX,
+      --  A fragment shader, operating on fragments (pixels).
       TYPE_FRAGMENT,
+      --  A shader for light calculations.
       TYPE_LIGHT,
+      --  A function for the "start" stage of particle shader.
       TYPE_START,
+      --  A function for the "process" stage of particle shader.
       TYPE_PROCESS,
+      --  A function for the "collide" stage (particle collision handler) of particle shader.
       TYPE_COLLIDE,
+      --  A function for the "start" stage of particle shader, with customized output.
       TYPE_START_CUSTOM,
+      --  A function for the "process" stage of particle shader, with customized output.
       TYPE_PROCESS_CUSTOM,
+      --  A shader for 3D environment's sky.
       TYPE_SKY,
+      --  A compute shader that runs for each froxel of the volumetric fog map.
       TYPE_FOG,
+      --  A shader used to process blit calls to a DrawableTexture.
       TYPE_TEXTURE_BLIT,
+      --  Represents the size of the Type enum.
       TYPE_MAX);
    for Type_Kind use
      (TYPE_VERTEX => 0,
@@ -44,8 +64,11 @@ package Godot.VisualShader is
    for Type_Kind'Size use 64;
 
    type VaryingMode is
+      --  Varying is passed from Vertex function to Fragment and Light functions.
      (VARYING_MODE_VERTEX_TO_FRAG_LIGHT,
+      --  Varying is passed from Fragment function to Light function.
       VARYING_MODE_FRAG_TO_LIGHT,
+      --  Represents the size of the VaryingMode enum.
       VARYING_MODE_MAX);
    for VaryingMode use
      (VARYING_MODE_VERTEX_TO_FRAG_LIGHT => 0,
@@ -54,14 +77,23 @@ package Godot.VisualShader is
    for VaryingMode'Size use 64;
 
    type VaryingType is
+      --  Varying is of type float.
      (VARYING_TYPE_FLOAT,
+      --  Varying is of type int.
       VARYING_TYPE_INT,
+      --  Varying is of type unsigned int.
       VARYING_TYPE_UINT,
+      --  Varying is of type Vector2.
       VARYING_TYPE_VECTOR_2D,
+      --  Varying is of type Vector3.
       VARYING_TYPE_VECTOR_3D,
+      --  Varying is of type Vector4.
       VARYING_TYPE_VECTOR_4D,
+      --  Varying is of type bool.
       VARYING_TYPE_BOOLEAN,
+      --  Varying is of type Transform3D.
       VARYING_TYPE_TRANSFORM,
+      --  Represents the size of the VaryingType enum.
       VARYING_TYPE_MAX);
    for VaryingType use
      (VARYING_TYPE_FLOAT => 0,
@@ -78,8 +110,10 @@ package Godot.VisualShader is
    --  A new VisualShader, like VisualShader.new () in GDScript.
    function Create return VisualShader'Class;
 
+   --  Sets the mode of this shader.
    procedure Set_Mode (Self : Godot.VisualShader.VisualShader; Mode_Value : Godot.Shader.Mode);
 
+   --  Adds the specified Node to the shader.
    procedure Add_Node
      (Self       : Godot.VisualShader.VisualShader;
       Type_Value : Godot.VisualShader.Type_Kind;
@@ -87,41 +121,49 @@ package Godot.VisualShader is
       Position   : Godot.Vector2;
       Id         : Integer);
 
+   --  Returns the shader node instance with specified Type_Value and Id.
    function Get_Node
      (Self       : Godot.VisualShader.VisualShader;
       Type_Value : Godot.VisualShader.Type_Kind;
       Id         : Integer) return Godot.VisualShaderNode.VisualShaderNode'Class;
 
+   --  Sets the position of the specified node.
    procedure Set_Node_Position
      (Self       : Godot.VisualShader.VisualShader;
       Type_Value : Godot.VisualShader.Type_Kind;
       Id         : Integer;
       Position   : Godot.Vector2);
 
+   --  Returns the position of the specified node within the shader graph.
    function Get_Node_Position
      (Self       : Godot.VisualShader.VisualShader;
       Type_Value : Godot.VisualShader.Type_Kind;
       Id         : Integer) return Godot.Vector2;
 
+   --  Returns the list of all nodes in the shader with the specified type.
    function Get_Node_List
      (Self       : Godot.VisualShader.VisualShader;
       Type_Value : Godot.VisualShader.Type_Kind) return Godot.PackedInt32Array;
 
+   --  Returns next valid node ID that can be added to the shader graph.
    function Get_Valid_Node_Id
      (Self       : Godot.VisualShader.VisualShader;
       Type_Value : Godot.VisualShader.Type_Kind) return Integer;
 
+   --  Removes the specified node from the shader.
    procedure Remove_Node
      (Self       : Godot.VisualShader.VisualShader;
       Type_Value : Godot.VisualShader.Type_Kind;
       Id         : Integer);
 
+   --  Replaces the specified node with a node of new class type.
    procedure Replace_Node
      (Self       : Godot.VisualShader.VisualShader;
       Type_Value : Godot.VisualShader.Type_Kind;
       Id         : Integer;
       New_Class  : Godot.StringName);
 
+   --  Returns true if the specified node and port connection exists.
    function Is_Node_Connection
      (Self       : Godot.VisualShader.VisualShader;
       Type_Value : Godot.VisualShader.Type_Kind;
@@ -130,6 +172,7 @@ package Godot.VisualShader is
       To_Node    : Integer;
       To_Port    : Integer) return Boolean;
 
+   --  Returns true if the specified nodes and ports can be connected together.
    function Can_Connect_Nodes
      (Self       : Godot.VisualShader.VisualShader;
       Type_Value : Godot.VisualShader.Type_Kind;
@@ -138,6 +181,7 @@ package Godot.VisualShader is
       To_Node    : Integer;
       To_Port    : Integer) return Boolean;
 
+   --  Connects the specified nodes and ports.
    function Connect_Nodes
      (Self       : Godot.VisualShader.VisualShader;
       Type_Value : Godot.VisualShader.Type_Kind;
@@ -155,6 +199,7 @@ package Godot.VisualShader is
       To_Node    : Integer;
       To_Port    : Integer);
 
+   --  Connects the specified nodes and ports.
    procedure Disconnect_Nodes
      (Self       : Godot.VisualShader.VisualShader;
       Type_Value : Godot.VisualShader.Type_Kind;
@@ -163,6 +208,8 @@ package Godot.VisualShader is
       To_Node    : Integer;
       To_Port    : Integer);
 
+   --  Connects the specified nodes and ports, even if they can't be connected. Such connection is invalid and
+   --  will not function properly.
    procedure Connect_Nodes_Forced
      (Self       : Godot.VisualShader.VisualShader;
       Type_Value : Godot.VisualShader.Type_Kind;
@@ -171,34 +218,42 @@ package Godot.VisualShader is
       To_Node    : Integer;
       To_Port    : Integer);
 
+   --  Returns the list of connected nodes with the specified type.
    --  Godot types: the result is Array[Dictionary].
    function Get_Node_Connections
      (Self       : Godot.VisualShader.VisualShader;
       Type_Value : Godot.VisualShader.Type_Kind) return Godot.GArray;
 
+   --  Attaches the given node to the given frame.
    procedure Attach_Node_To_Frame
      (Self       : Godot.VisualShader.VisualShader;
       Type_Value : Godot.VisualShader.Type_Kind;
       Id         : Integer;
       Frame      : Integer);
 
+   --  Detaches the given node from the frame it is attached to.
    procedure Detach_Node_From_Frame
      (Self       : Godot.VisualShader.VisualShader;
       Type_Value : Godot.VisualShader.Type_Kind;
       Id         : Integer);
 
+   --  Adds a new varying value node to the shader.
    procedure Add_Varying
      (Self       : Godot.VisualShader.VisualShader;
       Name       : Godot.GString;
       Mode       : Godot.VisualShader.VaryingMode;
       Type_Value : Godot.VisualShader.VaryingType);
 
+   --  Removes a varying value node with the given Name. Prints an error if a node with this name is not found.
    procedure Remove_Varying (Self : Godot.VisualShader.VisualShader; Name : Godot.GString);
 
+   --  Returns true if the shader has a varying with the given Name.
    function Has_Varying (Self : Godot.VisualShader.VisualShader; Name : Godot.GString) return Boolean;
 
+   --  Deprecated.
    procedure Set_Graph_Offset (Self : Godot.VisualShader.VisualShader; Offset : Godot.Vector2);
 
+   --  Deprecated.
    function Get_Graph_Offset (Self : Godot.VisualShader.VisualShader) return Godot.Vector2;
 
    --  Make Extended, an Ada type derived from VisualShader, a new Godot class named Name. Give the procedures
@@ -212,16 +267,26 @@ package Godot.VisualShader is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

@@ -11,15 +11,37 @@ limited with Godot.Node;
 
 package Godot.EditorScript is
 
+   --  Base script that can be used to add extension functions to the editor.
+   --
+   --  Scripts extending this class and implementing its Run method can be executed from the Script Editor's File
+   --  > Run menu option (or by pressing Ctrl + Shift + X) while the editor is running. This is useful for adding
+   --  custom in-editor functionality to Godot. For more complex additions, consider using EditorPlugins instead.
+   --  If a script extending this class also has a global class name, it will be included in the editor's command
+   --  palette.
+   --  Note: Extending scripts need to have tool mode enabled.
+   --  Example: Running the following script prints "Hello from the Godot Editor!":
+   --
+   --    @tool
+   --    extends EditorScript
+   --
+   --    func _run():
+   --        print("Hello from the Godot Editor!")
+   --
+   --  Note: EditorScript is RefCounted, meaning it is destroyed when nothing references it. This can cause
+   --  errors during asynchronous operations if there are no references to the script.
    type EditorScript is new Godot.RefCounted.RefCounted with null record;
 
    --  A new EditorScript, like EditorScript.new () in GDScript.
    function Create return EditorScript'Class;
 
+   --  Makes Node root of the currently opened scene. Only works if the scene is empty. If the Node is a scene
+   --  instance, an inheriting scene will be created.
    procedure Add_Root_Node (Self : Godot.EditorScript.EditorScript; Node_Value : Godot.Node.Node'Class);
 
+   --  Returns the edited (current) scene's root Node. Equivalent of EditorInterface.Get_Edited_Scene_Root.
    function Get_Scene (Self : Godot.EditorScript.EditorScript) return Godot.Node.Node'Class;
 
+   --  Returns the EditorInterface singleton instance.
    function Get_Editor_Interface
      (Self : Godot.EditorScript.EditorScript) return Godot.EditorInterface.EditorInterface'Class;
 
@@ -34,6 +56,7 @@ package Godot.EditorScript is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  This method is executed by the Editor when File > Run is used.
       Run :
         access procedure
           (Self : in out Extended) := null;

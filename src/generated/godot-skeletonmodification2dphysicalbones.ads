@@ -10,35 +10,52 @@ limited with Godot.SkeletonModificationStack2D;
 
 package Godot.SkeletonModification2DPhysicalBones is
 
+   --  A modification that applies the transforms of PhysicalBone2D nodes to Bone2D nodes.
+   --
+   --  This modification takes the transforms of PhysicalBone2D nodes and applies them to Bone2D nodes. This
+   --  allows the Bone2D nodes to react to physics thanks to the linked PhysicalBone2D nodes.
    type SkeletonModification2DPhysicalBones is new Godot.SkeletonModification2D.SkeletonModification2D with null record;
 
    --  A new SkeletonModification2DPhysicalBones, like SkeletonModification2DPhysicalBones.new () in GDScript.
    function Create return SkeletonModification2DPhysicalBones'Class;
 
+   --  The number of PhysicalBone2D nodes linked in this modification.
    procedure Set_Physical_Bone_Chain_Length
      (Self   : Godot.SkeletonModification2DPhysicalBones.SkeletonModification2DPhysicalBones;
       Length : Integer);
 
+   --  The number of PhysicalBone2D nodes linked in this modification.
    function Get_Physical_Bone_Chain_Length
      (Self : Godot.SkeletonModification2DPhysicalBones.SkeletonModification2DPhysicalBones) return Integer;
 
+   --  Sets the PhysicalBone2D node at Joint_Idx.
+   --  Note: This is just the index used for this modification, not the bone index used in the Skeleton2D.
    procedure Set_Physical_Bone_Node
      (Self                 : Godot.SkeletonModification2DPhysicalBones.SkeletonModification2DPhysicalBones;
       Joint_Idx            : Integer;
       Physicalbone_2d_Node : Godot.NodePath);
 
+   --  Returns the PhysicalBone2D node at Joint_Idx.
    function Get_Physical_Bone_Node
      (Self      : Godot.SkeletonModification2DPhysicalBones.SkeletonModification2DPhysicalBones;
       Joint_Idx : Integer) return Godot.NodePath;
 
+   --  Empties the list of PhysicalBone2D nodes and populates it with all PhysicalBone2D nodes that are children
+   --  of the Skeleton2D.
    procedure Fetch_Physical_Bones
      (Self : Godot.SkeletonModification2DPhysicalBones.SkeletonModification2DPhysicalBones);
 
+   --  Tell the PhysicalBone2D nodes to start simulating and interacting with the physics world.
+   --  Optionally, an array of bone names can be passed to this function, and that will cause only PhysicalBone2D
+   --  nodes with those names to start simulating.
    --  Godot types: Bones is Array[StringName].
    procedure Start_Simulation
      (Self  : Godot.SkeletonModification2DPhysicalBones.SkeletonModification2DPhysicalBones;
       Bones : Godot.GArray := Godot.Empty);
 
+   --  Tell the PhysicalBone2D nodes to stop simulating and interacting with the physics world.
+   --  Optionally, an array of bone names can be passed to this function, and that will cause only PhysicalBone2D
+   --  nodes with those names to stop simulating.
    --  Godot types: Bones is Array[StringName].
    procedure Stop_Simulation
      (Self  : Godot.SkeletonModification2DPhysicalBones.SkeletonModification2DPhysicalBones;
@@ -56,27 +73,44 @@ package Godot.SkeletonModification2DPhysicalBones is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Executes the given modification. This is where the modification performs whatever function it is
+      --  designed to do. (Godot's _execute; in full: Godot.SkeletonModification2D.Extension)
       Execute :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the modification is setup. This is where the modification performs initialization.
+      --  (Godot's _setup_modification; in full: Godot.SkeletonModification2D.Extension)
       Setup_Modification :
         access procedure
           (Self               : in out Extended;
            Modification_Stack : Godot.SkeletonModificationStack2D.SkeletonModificationStack2D'Class) := null;
+      --  Used for drawing editor-only modification gizmos. This function will only be called in the Godot
+      --  editor and can be overridden to draw custom gizmos. (Godot's _draw_editor_gizmo; in full:
+      --  Godot.SkeletonModification2D.Extension)
       Draw_Editor_Gizmo :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

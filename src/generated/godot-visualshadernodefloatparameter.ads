@@ -9,13 +9,22 @@ with Godot.VisualShaderNodeParameter;
 
 package Godot.VisualShaderNodeFloatParameter is
 
+   --  A scalar float parameter to be used within the visual shader graph.
+   --
+   --  Translated to uniform float in the shader language.
    type VisualShaderNodeFloatParameter is new Godot.VisualShaderNodeParameter.VisualShaderNodeParameter
      with null record;
 
    type Hint is
+      --  No hint used.
      (HINT_NONE,
+      --  A range hint for scalar value, which limits possible input values between min and max. Translated to
+      --  hint_range(min, max) in shader code.
       HINT_RANGE,
+      --  A range hint for scalar value with step, which limits possible input values between min and max,
+      --  with a step (increment) of step). Translated to hint_range(min, max, step) in shader code.
       HINT_RANGE_STEP,
+      --  Represents the size of the Hint enum.
       HINT_MAX);
    for Hint use
      (HINT_NONE => 0,
@@ -27,37 +36,49 @@ package Godot.VisualShaderNodeFloatParameter is
    --  A new VisualShaderNodeFloatParameter, like VisualShaderNodeFloatParameter.new () in GDScript.
    function Create return VisualShaderNodeFloatParameter'Class;
 
+   --  A hint applied to the uniform, which controls the values it can take when set through the Inspector.
    procedure Set_Hint
      (Self       : Godot.VisualShaderNodeFloatParameter.VisualShaderNodeFloatParameter;
       Hint_Value : Godot.VisualShaderNodeFloatParameter.Hint);
 
+   --  A hint applied to the uniform, which controls the values it can take when set through the Inspector.
    function Get_Hint
      (Self : Godot.VisualShaderNodeFloatParameter.VisualShaderNodeFloatParameter)
      return Godot.VisualShaderNodeFloatParameter.Hint;
 
+   --  Maximum value for range hints. Used if hint is set to HINT_RANGE or HINT_RANGE_STEP.
    procedure Set_Min (Self : Godot.VisualShaderNodeFloatParameter.VisualShaderNodeFloatParameter; Value : Float);
 
+   --  Maximum value for range hints. Used if hint is set to HINT_RANGE or HINT_RANGE_STEP.
    function Get_Min (Self : Godot.VisualShaderNodeFloatParameter.VisualShaderNodeFloatParameter) return Float;
 
+   --  Minimum value for range hints. Used if hint is set to HINT_RANGE or HINT_RANGE_STEP.
    procedure Set_Max (Self : Godot.VisualShaderNodeFloatParameter.VisualShaderNodeFloatParameter; Value : Float);
 
+   --  Minimum value for range hints. Used if hint is set to HINT_RANGE or HINT_RANGE_STEP.
    function Get_Max (Self : Godot.VisualShaderNodeFloatParameter.VisualShaderNodeFloatParameter) return Float;
 
+   --  Step (increment) value for the range hint with step. Used if hint is set to HINT_RANGE_STEP.
    procedure Set_Step (Self : Godot.VisualShaderNodeFloatParameter.VisualShaderNodeFloatParameter; Value : Float);
 
+   --  Step (increment) value for the range hint with step. Used if hint is set to HINT_RANGE_STEP.
    function Get_Step (Self : Godot.VisualShaderNodeFloatParameter.VisualShaderNodeFloatParameter) return Float;
 
+   --  Enables usage of the default_value.
    procedure Set_Default_Value_Enabled
      (Self    : Godot.VisualShaderNodeFloatParameter.VisualShaderNodeFloatParameter;
       Enabled : Boolean);
 
+   --  Enables usage of the default_value.
    function Is_Default_Value_Enabled
      (Self : Godot.VisualShaderNodeFloatParameter.VisualShaderNodeFloatParameter) return Boolean;
 
+   --  A default value to be assigned within the shader.
    procedure Set_Default_Value
      (Self  : Godot.VisualShaderNodeFloatParameter.VisualShaderNodeFloatParameter;
       Value : Float);
 
+   --  A default value to be assigned within the shader.
    function Get_Default_Value
      (Self : Godot.VisualShaderNodeFloatParameter.VisualShaderNodeFloatParameter) return Float;
 
@@ -73,16 +94,26 @@ package Godot.VisualShaderNodeFloatParameter is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

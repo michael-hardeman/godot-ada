@@ -9,20 +9,48 @@ with Godot.Signals;
 
 package Godot.EditorFeatureProfile is
 
+   --  An editor feature profile which can be used to disable specific features.
+   --
+   --  An editor feature profile can be used to disable specific features of the Godot editor. When disabled, the
+   --  features won't appear in the editor, which makes the editor less cluttered. This is useful in education
+   --  settings to reduce confusion or when working in a team. For example, artists and level designers could use
+   --  a feature profile that disables the script editor to avoid accidentally making changes to files they
+   --  aren't supposed to edit.
+   --  To manage editor feature profiles visually, use Editor > Manage Feature Profiles... at the top of the
+   --  editor window.
    type EditorFeatureProfile is new Godot.RefCounted.RefCounted with null record;
 
    type Feature is
+      --  The 3D editor. If this feature is disabled, the 3D editor won't display but 3D nodes will still
+      --  display in the Create New Node dialog.
      (FEATURE_3D,
+      --  The Script tab, which contains the script editor and class reference browser. If this feature is
+      --  disabled, the Script tab won't display.
       FEATURE_SCRIPT,
+      --  The Asset Store tab. If this feature is disabled, the Asset Store tab won't display.
       FEATURE_ASSET_LIB,
+      --  Scene tree editing. If this feature is disabled, the Scene tree dock will still be visible but will
+      --  be read-only.
       FEATURE_SCENE_TREE,
+      --  The Node dock. If this feature is disabled, signals and groups won't be visible and modifiable from
+      --  the editor.
       FEATURE_NODE_DOCK,
+      --  The FileSystem dock. If this feature is disabled, the FileSystem dock won't be visible.
       FEATURE_FILESYSTEM_DOCK,
+      --  The Import dock. If this feature is disabled, the Import dock won't be visible.
       FEATURE_IMPORT_DOCK,
+      --  The History dock. If this feature is disabled, the History dock won't be visible.
       FEATURE_HISTORY_DOCK,
+      --  The Game tab, which allows embedding the game window and selecting nodes by clicking inside of it.
+      --  If this feature is disabled, the Game tab won't display.
       FEATURE_GAME,
+      --  The Signals dock. If this feature is disabled, signals won't be visible and modifiable from the
+      --  editor.
       FEATURE_SIGNALS_DOCK,
+      --  The Groups dock. If this feature is disabled, groups won't be visible and modifiable from the
+      --  editor.
       FEATURE_GROUPS_DOCK,
+      --  Represents the size of the Feature enum.
       FEATURE_MAX);
    for Feature use
      (FEATURE_3D => 0,
@@ -42,48 +70,73 @@ package Godot.EditorFeatureProfile is
    --  A new EditorFeatureProfile, like EditorFeatureProfile.new () in GDScript.
    function Create return EditorFeatureProfile'Class;
 
+   --  If Disable is true, disables the class specified by Class_Name. When disabled, the class won't appear in
+   --  the Create New Node dialog.
    procedure Set_Disable_Class
      (Self       : Godot.EditorFeatureProfile.EditorFeatureProfile;
       Class_Name : Godot.StringName;
       Disable    : Boolean);
 
+   --  Returns true if the class specified by Class_Name is disabled. When disabled, the class won't appear in
+   --  the Create New Node dialog.
    function Is_Class_Disabled
      (Self       : Godot.EditorFeatureProfile.EditorFeatureProfile;
       Class_Name : Godot.StringName) return Boolean;
 
+   --  If Disable is true, disables editing for the class specified by Class_Name. When disabled, the class will
+   --  still appear in the Create New Node dialog but the Inspector will be read-only when selecting a node that
+   --  extends the class.
    procedure Set_Disable_Class_Editor
      (Self       : Godot.EditorFeatureProfile.EditorFeatureProfile;
       Class_Name : Godot.StringName;
       Disable    : Boolean);
 
+   --  Returns true if editing for the class specified by Class_Name is disabled. When disabled, the class will
+   --  still appear in the Create New Node dialog but the Inspector will be read-only when selecting a node that
+   --  extends the class.
    function Is_Class_Editor_Disabled
      (Self       : Godot.EditorFeatureProfile.EditorFeatureProfile;
       Class_Name : Godot.StringName) return Boolean;
 
+   --  If Disable is true, disables editing for Property in the class specified by Class_Name. When a property is
+   --  disabled, it won't appear in the Inspector when selecting a node that extends the class specified by
+   --  Class_Name.
    procedure Set_Disable_Class_Property
      (Self       : Godot.EditorFeatureProfile.EditorFeatureProfile;
       Class_Name : Godot.StringName;
       Property   : Godot.StringName;
       Disable    : Boolean);
 
+   --  Returns true if Property is disabled in the class specified by Class_Name. When a property is disabled, it
+   --  won't appear in the Inspector when selecting a node that extends the class specified by Class_Name.
    function Is_Class_Property_Disabled
      (Self       : Godot.EditorFeatureProfile.EditorFeatureProfile;
       Class_Name : Godot.StringName;
       Property   : Godot.StringName) return Boolean;
 
+   --  If Disable is true, disables the editor feature specified in Feature. When a feature is disabled, it will
+   --  disappear from the editor entirely.
    procedure Set_Disable_Feature
      (Self          : Godot.EditorFeatureProfile.EditorFeatureProfile;
       Feature_Value : Godot.EditorFeatureProfile.Feature;
       Disable       : Boolean);
 
+   --  Returns true if the Feature is disabled. When a feature is disabled, it will disappear from the editor
+   --  entirely.
    function Is_Feature_Disabled
      (Self          : Godot.EditorFeatureProfile.EditorFeatureProfile;
       Feature_Value : Godot.EditorFeatureProfile.Feature) return Boolean;
 
+   --  Returns the specified Feature's human-readable name.
    function Get_Feature_Name
      (Self          : Godot.EditorFeatureProfile.EditorFeatureProfile;
       Feature_Value : Godot.EditorFeatureProfile.Feature) return Godot.GString;
 
+   --  Saves the editor feature profile to a file in JSON format. It can then be imported using the feature
+   --  profile manager's Import button or the Load_From_File method.
+   --  Note: Feature profiles created via the user interface are saved in the feature_profiles directory, as a
+   --  file with the .profile extension. The editor configuration folder can be found by using
+   --  EditorPaths.Get_Config_Dir.
    function Save_To_File
      (Self : Godot.EditorFeatureProfile.EditorFeatureProfile;
       Path : Godot.GString) return Godot.Global_Scope.Error;
@@ -91,6 +144,11 @@ package Godot.EditorFeatureProfile is
    --  Save_To_File, raising Godot_Error unless the result is OK.
    procedure Save_To_File (Self : Godot.EditorFeatureProfile.EditorFeatureProfile; Path : Godot.GString);
 
+   --  Loads an editor feature profile from a file. The file must follow the JSON format obtained by using the
+   --  feature profile manager's Export button or the Save_To_File method.
+   --  Note: Feature profiles created via the user interface are loaded from the feature_profiles directory, as a
+   --  file with the .profile extension. The editor configuration folder can be found by using
+   --  EditorPaths.Get_Config_Dir.
    function Load_From_File
      (Self : Godot.EditorFeatureProfile.EditorFeatureProfile;
       Path : Godot.GString) return Godot.Global_Scope.Error;

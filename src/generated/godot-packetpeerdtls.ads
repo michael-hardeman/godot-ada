@@ -11,13 +11,30 @@ limited with Godot.TLSOptions;
 
 package Godot.PacketPeerDTLS is
 
+   --  DTLS packet peer.
+   --
+   --  This class represents a DTLS peer connection. It can be used to connect to a DTLS server, and is returned
+   --  by DTLSServer.Take_Connection.
+   --  Note: When exporting to Android, make sure to enable the INTERNET permission in the Android export preset
+   --  before exporting the project or using remote deploy. Otherwise, network communication of any kind will be
+   --  blocked by Android.
+   --  Warning: TLS certificate revocation and certificate pinning are currently not supported. Revoked
+   --  certificates are accepted as long as they are otherwise valid. If this is a concern, you may want to use
+   --  automatically managed certificates with a short validity period.
    type PacketPeerDTLS is new Godot.PacketPeer.PacketPeer with null record;
 
    type Status is
+      --  A status representing a PacketPeerDTLS that is disconnected.
      (STATUS_DISCONNECTED,
+      --  A status representing a PacketPeerDTLS that is currently performing the handshake with a remote
+      --  peer.
       STATUS_HANDSHAKING,
+      --  A status representing a PacketPeerDTLS that is connected to a remote peer.
       STATUS_CONNECTED,
+      --  A status representing a PacketPeerDTLS in a generic error state.
       STATUS_ERROR,
+      --  An error status that shows a mismatch in the DTLS certificate domain presented by the host and the
+      --  domain requested for validation.
       STATUS_ERROR_HOSTNAME_MISMATCH);
    for Status use
      (STATUS_DISCONNECTED => 0,
@@ -30,8 +47,13 @@ package Godot.PacketPeerDTLS is
    --  A new PacketPeerDTLS, like PacketPeerDTLS.new () in GDScript.
    function Create return PacketPeerDTLS'Class;
 
+   --  Poll the connection to check for incoming packets. Call this frequently to update the status and keep the
+   --  connection working.
    procedure Poll (Self : Godot.PacketPeerDTLS.PacketPeerDTLS);
 
+   --  Connects a Packet_Peer beginning the DTLS handshake using the underlying PacketPeerUDP which must be
+   --  connected (see PacketPeerUDP.Connect_To_Host). You can optionally specify the Client_Options to be used
+   --  while verifying the TLS connections. See TLSOptions.Client and TLSOptions.Client_Unsafe.
    function Connect_To_Peer
      (Self           : Godot.PacketPeerDTLS.PacketPeerDTLS;
       Packet_Peer    : Godot.PacketPeerUDP.PacketPeerUDP'Class;
@@ -57,8 +79,10 @@ package Godot.PacketPeerDTLS is
       Packet_Peer : Godot.PacketPeerUDP.PacketPeerUDP'Class;
       Hostname    : Godot.GString);
 
+   --  Returns the status of the connection.
    function Get_Status (Self : Godot.PacketPeerDTLS.PacketPeerDTLS) return Godot.PacketPeerDTLS.Status;
 
+   --  Disconnects this peer, terminating the DTLS session.
    procedure Disconnect_From_Peer (Self : Godot.PacketPeerDTLS.PacketPeerDTLS);
 
    --  Make Extended, an Ada type derived from PacketPeerDTLS, a new Godot class named Name. Give the procedures

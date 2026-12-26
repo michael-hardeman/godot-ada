@@ -9,11 +9,26 @@ with Godot.Signals;
 
 package Godot.PCKPacker is
 
+   --  Creates packages that can be loaded into a running project.
+   --
+   --  The PCKPacker is used to create packages that can be loaded into a running project using
+   --  ProjectSettings.Load_Resource_Pack.
+   --
+   --    var packer = PCKPacker.new()
+   --    packer.pck_start("test.pck")
+   --    packer.add_file("res://text.txt", "text.txt")
+   --    packer.flush()
+   --
+   --  The above PCKPacker creates package test.pck, then adds a file named text.txt at the root of the package.
+   --  Note: PCK is Godot's own pack file format. To create ZIP archives that can be read by any program, use
+   --  ZIPPacker instead.
    type PCKPacker is new Godot.RefCounted.RefCounted with null record;
 
    --  A new PCKPacker, like PCKPacker.new () in GDScript.
    function Create return PCKPacker'Class;
 
+   --  Creates a new PCK file at the file path Pck_Path. The .pck file extension isn't added automatically, so it
+   --  should be part of Pck_Path (even though it's not required).
    function Pck_Start
      (Self              : Godot.PCKPacker.PCKPacker;
       Pck_Path          : Godot.GString;
@@ -29,6 +44,8 @@ package Godot.PCKPacker is
       Key               : Godot.GString := "0000000000000000000000000000000000000000000000000000000000000000";
       Encrypt_Directory : Boolean := False);
 
+   --  Adds the Source_Path file to the current PCK package at the Target_Path internal path. The res:// prefix
+   --  for Target_Path is optional and stripped internally. File content is immediately written to the PCK.
    function Add_File
      (Self        : Godot.PCKPacker.PCKPacker;
       Target_Path : Godot.GString;
@@ -42,6 +59,8 @@ package Godot.PCKPacker is
       Source_Path : Godot.GString;
       Encrypt     : Boolean := False);
 
+   --  Adds the Data to the current PCK package at the Target_Path internal path. The res:// prefix for
+   --  Target_Path is optional and stripped internally. File content is immediately written to the PCK.
    function Add_File_From_Buffer
      (Self        : Godot.PCKPacker.PCKPacker;
       Target_Path : Godot.GString;
@@ -55,6 +74,9 @@ package Godot.PCKPacker is
       Data        : Godot.PackedByteArray;
       Encrypt     : Boolean := False);
 
+   --  Registers a file removal of the Target_Path internal path to the PCK. This is mainly used for patches. If
+   --  the file at this path has been loaded from a previous PCK, it will be removed. The res:// prefix for
+   --  Target_Path is optional and stripped internally.
    function Add_File_Removal
      (Self        : Godot.PCKPacker.PCKPacker;
       Target_Path : Godot.GString) return Godot.Global_Scope.Error;
@@ -62,6 +84,11 @@ package Godot.PCKPacker is
    --  Add_File_Removal, raising Godot_Error unless the result is OK.
    procedure Add_File_Removal (Self : Godot.PCKPacker.PCKPacker; Target_Path : Godot.GString);
 
+   --  Writes the file directory and closes the PCK. If Verbose is true, a list of files added will be printed to
+   --  the console for easier debugging.
+   --  Note: PCKPacker will automatically flush when it's freed, which happens when it goes out of scope or when
+   --  it gets assigned with null. In C# the reference must be disposed after use, either with the using
+   --  statement or by calling the Dispose method directly.
    function Flush (Self : Godot.PCKPacker.PCKPacker; Verbose : Boolean := False) return Godot.Global_Scope.Error;
 
    --  Flush, raising Godot_Error unless the result is OK.

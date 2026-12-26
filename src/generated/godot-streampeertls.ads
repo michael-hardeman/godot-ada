@@ -10,13 +10,26 @@ limited with Godot.TLSOptions;
 
 package Godot.StreamPeerTLS is
 
+   --  A stream peer that handles TLS connections.
+   --
+   --  A stream peer that handles TLS connections. This object can be used to connect to a TLS server or accept a
+   --  single TLS client connection.
+   --  Note: When exporting to Android, make sure to enable the INTERNET permission in the Android export preset
+   --  before exporting the project or using remote deploy. Otherwise, network communication of any kind will be
+   --  blocked by Android.
    type StreamPeerTLS is new Godot.StreamPeer.StreamPeer with null record;
 
    type Status is
+      --  A status representing a StreamPeerTLS that is disconnected.
      (STATUS_DISCONNECTED,
+      --  A status representing a StreamPeerTLS during handshaking.
       STATUS_HANDSHAKING,
+      --  A status representing a StreamPeerTLS that is connected to a host.
       STATUS_CONNECTED,
+      --  A status representing a StreamPeerTLS in error state.
       STATUS_ERROR,
+      --  An error status that shows a mismatch in the TLS certificate domain presented by the host and the
+      --  domain requested for validation.
       STATUS_ERROR_HOSTNAME_MISMATCH);
    for Status use
      (STATUS_DISCONNECTED => 0,
@@ -29,8 +42,11 @@ package Godot.StreamPeerTLS is
    --  A new StreamPeerTLS, like StreamPeerTLS.new () in GDScript.
    function Create return StreamPeerTLS'Class;
 
+   --  Poll the connection to check for incoming bytes. Call this right before StreamPeer.Get_Available_Bytes for
+   --  it to work properly.
    procedure Poll (Self : Godot.StreamPeerTLS.StreamPeerTLS);
 
+   --  Accepts a peer connection as a server using the given Server_Options. See TLSOptions.Server.
    function Accept_Stream
      (Self           : Godot.StreamPeerTLS.StreamPeerTLS;
       Stream         : Godot.StreamPeer.StreamPeer'Class;
@@ -42,6 +58,10 @@ package Godot.StreamPeerTLS is
       Stream         : Godot.StreamPeer.StreamPeer'Class;
       Server_Options : Godot.TLSOptions.TLSOptions'Class);
 
+   --  Connects to a peer using an underlying StreamPeer Stream and verifying the remote certificate is correctly
+   --  signed for the given Common_Name. You can pass the optional Client_Options parameter to customize the
+   --  trusted certification authorities, or disable the common name verification. See TLSOptions.Client and
+   --  TLSOptions.Client_Unsafe.
    function Connect_To_Stream
      (Self           : Godot.StreamPeerTLS.StreamPeerTLS;
       Stream         : Godot.StreamPeer.StreamPeer'Class;
@@ -67,10 +87,13 @@ package Godot.StreamPeerTLS is
       Stream      : Godot.StreamPeer.StreamPeer'Class;
       Common_Name : Godot.GString);
 
+   --  Returns the status of the connection.
    function Get_Status (Self : Godot.StreamPeerTLS.StreamPeerTLS) return Godot.StreamPeerTLS.Status;
 
+   --  Returns the underlying StreamPeer connection, used in Accept_Stream or Connect_To_Stream.
    function Get_Stream (Self : Godot.StreamPeerTLS.StreamPeerTLS) return Godot.StreamPeer.StreamPeer'Class;
 
+   --  Disconnects from host.
    procedure Disconnect_From_Stream (Self : Godot.StreamPeerTLS.StreamPeerTLS);
 
    --  Make Extended, an Ada type derived from StreamPeerTLS, a new Godot class named Name. Give the procedures

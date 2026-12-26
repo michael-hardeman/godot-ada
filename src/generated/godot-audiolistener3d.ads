@@ -10,11 +10,23 @@ limited with Godot.InputEvent;
 
 package Godot.AudioListener3D is
 
+   --  Overrides the location sounds are heard from.
+   --
+   --  Once added to the scene tree and enabled using Make_Current, this node will override the location sounds
+   --  are heard from. This can be used to listen from a location different from the Camera3D.
    type AudioListener3D is new Godot.Node3D.Node3D with null record;
 
    type DopplerTracking is
+      --  Disables Doppler effect (https://en.wikipedia.org/wiki/Doppler_effect) simulation (default).
      (DOPPLER_TRACKING_DISABLED,
+      --  Simulate Doppler effect (https://en.wikipedia.org/wiki/Doppler_effect) by tracking positions of
+      --  objects that are changed in _process. Changes in the relative velocity of this listener compared to
+      --  those objects affect how audio is perceived (changing the audio's AudioStreamPlayer3D.pitch_scale).
       DOPPLER_TRACKING_IDLE_STEP,
+      --  Simulate Doppler effect (https://en.wikipedia.org/wiki/Doppler_effect) by tracking positions of
+      --  objects that are changed in _physics_process. Changes in the relative velocity of this listener
+      --  compared to those objects affect how audio is perceived (changing the audio's
+      --  AudioStreamPlayer3D.pitch_scale).
       DOPPLER_TRACKING_PHYSICS_STEP);
    for DopplerTracking use
      (DOPPLER_TRACKING_DISABLED => 0,
@@ -25,18 +37,32 @@ package Godot.AudioListener3D is
    --  A new AudioListener3D, like AudioListener3D.new () in GDScript.
    function Create return AudioListener3D'Class;
 
+   --  Enables the listener. This will override the current camera's listener.
    procedure Make_Current (Self : Godot.AudioListener3D.AudioListener3D);
 
+   --  Disables the listener to use the current camera's listener instead.
    procedure Clear_Current (Self : Godot.AudioListener3D.AudioListener3D);
 
+   --  Returns true if the listener was made current using Make_Current, false otherwise.
+   --  Note: There may be more than one AudioListener3D marked as "current" in the scene tree, but only the one
+   --  that was made current last will be used.
    function Is_Current (Self : Godot.AudioListener3D.AudioListener3D) return Boolean;
 
+   --  Returns the listener's global orthonormalized Transform3D.
    function Get_Listener_Transform (Self : Godot.AudioListener3D.AudioListener3D) return Godot.Transform3D;
 
+   --  If not DOPPLER_TRACKING_DISABLED, this listener will simulate the Doppler effect
+   --  (https://en.wikipedia.org/wiki/Doppler_effect) for objects changed in particular _process methods.
+   --  Note: The Doppler effect will only be heard on AudioStreamPlayer3Ds if
+   --  AudioStreamPlayer3D.doppler_tracking is not set to AudioStreamPlayer3D.DOPPLER_TRACKING_DISABLED.
    procedure Set_Doppler_Tracking
      (Self : Godot.AudioListener3D.AudioListener3D;
       Mode : Godot.AudioListener3D.DopplerTracking);
 
+   --  If not DOPPLER_TRACKING_DISABLED, this listener will simulate the Doppler effect
+   --  (https://en.wikipedia.org/wiki/Doppler_effect) for objects changed in particular _process methods.
+   --  Note: The Doppler effect will only be heard on AudioStreamPlayer3Ds if
+   --  AudioStreamPlayer3D.doppler_tracking is not set to AudioStreamPlayer3D.DOPPLER_TRACKING_DISABLED.
    function Get_Doppler_Tracking
      (Self : Godot.AudioListener3D.AudioListener3D) return Godot.AudioListener3D.DopplerTracking;
 
@@ -51,47 +77,82 @@ package Godot.AudioListener3D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

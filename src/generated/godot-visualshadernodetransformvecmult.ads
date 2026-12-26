@@ -9,13 +9,22 @@ with Godot.VisualShaderNode;
 
 package Godot.VisualShaderNodeTransformVecMult is
 
+   --  Multiplies a Transform3D and a Vector3 within the visual shader graph.
+   --
+   --  A multiplication operation on a transform (4x4 matrix) and a vector, with support for different
+   --  multiplication operators.
    type VisualShaderNodeTransformVecMult is new Godot.VisualShaderNode.VisualShaderNode with null record;
 
    type Operator is
+      --  Multiplies transform a by the vector b.
      (OP_AxB,
+      --  Multiplies vector b by the transform a.
       OP_BxA,
+      --  Multiplies transform a by the vector b, skipping the last row and column of the transform.
       OP_3x3_AxB,
+      --  Multiplies vector b by the transform a, skipping the last row and column of the transform.
       OP_3x3_BxA,
+      --  Represents the size of the Operator enum.
       OP_MAX);
    for Operator use
      (OP_AxB => 0,
@@ -28,10 +37,12 @@ package Godot.VisualShaderNodeTransformVecMult is
    --  A new VisualShaderNodeTransformVecMult, like VisualShaderNodeTransformVecMult.new () in GDScript.
    function Create return VisualShaderNodeTransformVecMult'Class;
 
+   --  The multiplication type to be performed.
    procedure Set_Operator
      (Self : Godot.VisualShaderNodeTransformVecMult.VisualShaderNodeTransformVecMult;
       Op   : Godot.VisualShaderNodeTransformVecMult.Operator);
 
+   --  The multiplication type to be performed.
    function Get_Operator
      (Self : Godot.VisualShaderNodeTransformVecMult.VisualShaderNodeTransformVecMult)
      return Godot.VisualShaderNodeTransformVecMult.Operator;
@@ -48,16 +59,26 @@ package Godot.VisualShaderNodeTransformVecMult is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

@@ -9,6 +9,9 @@ with Godot.Signals;
 
 package Godot.AudioSamplePlayback is
 
+   --  Meta class for playing back audio samples.
+   --
+   --  Meta class for playing back audio samples.
    type AudioSamplePlayback is new Godot.RefCounted.RefCounted with null record;
 
    --  A new AudioSamplePlayback, like AudioSamplePlayback.new () in GDScript.

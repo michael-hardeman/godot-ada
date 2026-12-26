@@ -10,18 +10,28 @@ limited with Godot.BaseButton;
 
 package Godot.ButtonGroup is
 
+   --  A group of buttons that doesn't allow more than one button to be pressed at a time.
+   --
+   --  A group of BaseButton-derived buttons. The buttons in a ButtonGroup are treated like radio buttons: No
+   --  more than one button can be pressed at a time. Some types of buttons (such as CheckBox) may have a special
+   --  appearance in this state.
+   --  Every member of a ButtonGroup should have BaseButton.toggle_mode set to true.
    type ButtonGroup is new Godot.Resource.Resource with null record;
 
    --  A new ButtonGroup, like ButtonGroup.new () in GDScript.
    function Create return ButtonGroup'Class;
 
+   --  Returns the current pressed button.
    function Get_Pressed_Button (Self : Godot.ButtonGroup.ButtonGroup) return Godot.BaseButton.BaseButton'Class;
 
+   --  Returns an Array of Buttons who have this as their ButtonGroup (see BaseButton.button_group).
    --  Godot types: the result is Array[BaseButton].
    function Get_Buttons (Self : Godot.ButtonGroup.ButtonGroup) return Godot.GArray;
 
+   --  If true, it is possible to unpress all buttons in this ButtonGroup.
    procedure Set_Allow_Unpress (Self : Godot.ButtonGroup.ButtonGroup; Enabled : Boolean);
 
+   --  If true, it is possible to unpress all buttons in this ButtonGroup.
    function Is_Allow_Unpress (Self : Godot.ButtonGroup.ButtonGroup) return Boolean;
 
    --  Make Extended, an Ada type derived from ButtonGroup, a new Godot class named Name. Give the procedures
@@ -35,16 +45,26 @@ package Godot.ButtonGroup is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

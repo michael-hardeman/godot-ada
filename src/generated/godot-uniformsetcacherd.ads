@@ -10,11 +10,17 @@ with Interfaces;
 
 package Godot.UniformSetCacheRD is
 
+   --  Uniform set cache manager for Rendering Device based renderers.
+   --
+   --  Uniform set cache manager for RenderingDevice-based renderers. Provides a way to create a uniform set and
+   --  reuse it in subsequent calls for as long as the uniform set exists. Uniform set will automatically be
+   --  cleaned up when dependent objects are freed.
    type UniformSetCacheRD is new Godot.Object.Object with null record;
 
    --  A new UniformSetCacheRD, like UniformSetCacheRD.new () in GDScript.
    function Create return UniformSetCacheRD'Class;
 
+   --  Creates/returns a cached uniform set based on the provided uniforms for a given shader.
    --  Godot types: Uniforms is Array[RDUniform].
    function Get_Cache
      (Shader   : Godot.RID;

@@ -12,55 +12,95 @@ limited with Godot.InputEvent;
 
 package Godot.GRange is
 
+   --  Abstract base class for controls that represent a number within a range.
+   --
+   --  Range is an abstract base class for controls that represent a number within a range, using a configured
+   --  step and page size. See e.g. ScrollBar and Slider for examples of higher-level nodes using Range.
    type GRange is new Godot.Control.Control with null record;
 
    --  A new Range, like Range.new () in GDScript.
    function Create return GRange'Class;
 
+   --  Range's current value. Changing this property (even via code) will trigger value_changed signal. Use
+   --  Set_Value_No_Signal if you want to avoid it.
    function Get_Value (Self : Godot.GRange.GRange) return Long_Float;
 
+   --  Minimum value. Range is clamped if value is less than min_value.
    function Get_Min (Self : Godot.GRange.GRange) return Long_Float;
 
+   --  Maximum value. Range is clamped if value is greater than max_value.
    function Get_Max (Self : Godot.GRange.GRange) return Long_Float;
 
+   --  If greater than 0.0, value will always be rounded to a multiple of this property's value above min_value.
+   --  For example, if min_value is 0.1 and step is 0.2, then value is limited to 0.1, 0.3, 0.5, and so on. If
+   --  rounded is also true, value will first be rounded to a multiple of this property's value, then rounded to
+   --  the nearest integer.
    function Get_Step (Self : Godot.GRange.GRange) return Long_Float;
 
+   --  Page size. Used mainly for ScrollBar. A ScrollBar's grabber length is the ScrollBar's size multiplied by
+   --  page over the difference between min_value and max_value.
    function Get_Page (Self : Godot.GRange.GRange) return Long_Float;
 
+   --  The value mapped between 0 and 1.
    function Get_As_Ratio (Self : Godot.GRange.GRange) return Long_Float;
 
+   --  Range's current value. Changing this property (even via code) will trigger value_changed signal. Use
+   --  Set_Value_No_Signal if you want to avoid it.
    procedure Set_Value (Self : Godot.GRange.GRange; Value : Long_Float);
 
+   --  Sets the Range's current value to the specified Value, without emitting the value_changed signal.
    procedure Set_Value_No_Signal (Self : Godot.GRange.GRange; Value : Long_Float);
 
+   --  Minimum value. Range is clamped if value is less than min_value.
    procedure Set_Min (Self : Godot.GRange.GRange; Minimum : Long_Float);
 
+   --  Maximum value. Range is clamped if value is greater than max_value.
    procedure Set_Max (Self : Godot.GRange.GRange; Maximum : Long_Float);
 
+   --  If greater than 0.0, value will always be rounded to a multiple of this property's value above min_value.
+   --  For example, if min_value is 0.1 and step is 0.2, then value is limited to 0.1, 0.3, 0.5, and so on. If
+   --  rounded is also true, value will first be rounded to a multiple of this property's value, then rounded to
+   --  the nearest integer.
    procedure Set_Step (Self : Godot.GRange.GRange; Step : Long_Float);
 
+   --  Page size. Used mainly for ScrollBar. A ScrollBar's grabber length is the ScrollBar's size multiplied by
+   --  page over the difference between min_value and max_value.
    procedure Set_Page (Self : Godot.GRange.GRange; Pagesize : Long_Float);
 
+   --  The value mapped between 0 and 1.
    procedure Set_As_Ratio (Self : Godot.GRange.GRange; Value : Long_Float);
 
+   --  If true, value will always be rounded to the nearest integer.
    procedure Set_Use_Rounded_Values (Self : Godot.GRange.GRange; Enabled : Boolean);
 
+   --  If true, value will always be rounded to the nearest integer.
    function Is_Using_Rounded_Values (Self : Godot.GRange.GRange) return Boolean;
 
+   --  If true, and min_value is greater or equal to 0, value will be represented exponentially rather than
+   --  linearly.
    procedure Set_Exp_Ratio (Self : Godot.GRange.GRange; Enabled : Boolean);
 
+   --  If true, and min_value is greater or equal to 0, value will be represented exponentially rather than
+   --  linearly.
    function Is_Ratio_Exp (Self : Godot.GRange.GRange) return Boolean;
 
+   --  If true, value may be greater than max_value.
    procedure Set_Allow_Greater (Self : Godot.GRange.GRange; Allow : Boolean);
 
+   --  If true, value may be greater than max_value.
    function Is_Greater_Allowed (Self : Godot.GRange.GRange) return Boolean;
 
+   --  If true, value may be less than min_value.
    procedure Set_Allow_Lesser (Self : Godot.GRange.GRange; Allow : Boolean);
 
+   --  If true, value may be less than min_value.
    function Is_Lesser_Allowed (Self : Godot.GRange.GRange) return Boolean;
 
+   --  Binds two Ranges together along with any ranges previously grouped with either of them. When any of
+   --  range's member variables change, it will share the new value with all other ranges in its group.
    procedure Share (Self : Godot.GRange.GRange; With_Value : Godot.Node.Node'Class);
 
+   --  Stops the Range from sharing its member variables with any other.
    procedure Unshare (Self : Godot.GRange.GRange);
 
    --  Make Extended, an Ada type derived from GRange, a new Godot class named Name. Give the procedures that
@@ -74,122 +114,201 @@ package Godot.GRange is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when the Range's value is changed (following the same conditions as value_changed).
       Value_Changed :
         access procedure
           (Self      : in out Extended;
            New_Value : Long_Float) := null;
+      --  Virtual method to be implemented by the user. Returns whether the given Point is inside this
+      --  control. (Godot's _has_point; in full: Godot.Control.Extension)
       Has_Point :
         access function
           (Self  : in out Extended;
            Point : Godot.Vector2)
           return Boolean := null;
+      --  User defined BiDi algorithm override function. (Godot's _structured_text_parser; in full:
+      --  Godot.Control.Extension)
       Structured_Text_Parser :
         access function
           (Self : in out Extended;
            Args : Godot.GArray;
            Text : Godot.GString)
           return Godot.GArray := null;
+      --  Virtual method to be implemented by the user. Returns the maximum size for this control. Alternative
+      --  to custom_maximum_size for controlling maximum size via code. The actual maximum size will be the
+      --  max value of these two (in each axis separately). (Godot's _get_maximum_size; in full:
+      --  Godot.Control.Extension)
       Get_Maximum_Size :
         access function
           (Self : in out Extended)
           return Godot.Vector2 := null;
+      --  Virtual method to be implemented by the user. Returns the minimum size for this control. Alternative
+      --  to custom_minimum_size for controlling minimum size via code. The actual minimum size will be the
+      --  max value of these two (in each axis separately). (Godot's _get_minimum_size; in full:
+      --  Godot.Control.Extension)
       Get_Minimum_Size :
         access function
           (Self : in out Extended)
           return Godot.Vector2 := null;
+      --  Virtual method to be implemented by the user. Returns the tooltip text for the position At_Position
+      --  in the control's local coordinates, which will typically appear when the cursor is resting over this
+      --  control. See Get_Tooltip. (Godot's _get_tooltip; in full: Godot.Control.Extension)
       Get_Tooltip :
         access function
           (Self        : in out Extended;
            At_Position : Godot.Vector2)
           return Godot.GString := null;
+      --  Return the auto-translation mode at the given At_Position. If not implemented, the
+      --  tooltip_auto_translate_mode property will be used instead. (Godot's
+      --  _get_tooltip_auto_translate_mode_at; in full: Godot.Control.Extension)
       Get_Tooltip_Auto_Translate_Mode_At :
         access function
           (Self        : in out Extended;
            At_Position : Godot.Vector2)
           return Godot.Node.AutoTranslateMode := null;
+      --  Godot calls this method to get data that can be dragged and dropped onto controls that expect drop
+      --  data. Returns null if there is no data to drag. Controls that want to receive drop data should
+      --  implement Can_Drop_Data and Drop_Data. At_Position is local to this control. Drag may be forced with
+      --  Force_Drag. (Godot's _get_drag_data; in full: Godot.Control.Extension)
       Get_Drag_Data :
         access function
           (Self        : in out Extended;
            At_Position : Godot.Vector2)
           return Godot.Variant := null;
+      --  Godot calls this method to test if Data from a control's Get_Drag_Data can be dropped at
+      --  At_Position. At_Position is local to this control. (Godot's _can_drop_data; in full:
+      --  Godot.Control.Extension)
       Can_Drop_Data :
         access function
           (Self        : in out Extended;
            At_Position : Godot.Vector2;
            Data        : Godot.Variant)
           return Boolean := null;
+      --  Godot calls this method to pass you the Data from a control's Get_Drag_Data result. Godot first
+      --  calls Can_Drop_Data to test if Data is allowed to drop at At_Position where At_Position is local to
+      --  this control. (Godot's _drop_data; in full: Godot.Control.Extension)
       Drop_Data :
         access procedure
           (Self        : in out Extended;
            At_Position : Godot.Vector2;
            Data        : Godot.Variant) := null;
+      --  Virtual method to be implemented by the user. Returns a Control node that should be used as a
+      --  tooltip instead of the default one. For_Text is the return value of Get_Tooltip. (Godot's
+      --  _make_custom_tooltip; in full: Godot.Control.Extension)
       Make_Custom_Tooltip :
         access function
           (Self     : in out Extended;
            For_Text : Godot.GString)
           return Godot.Object.Object'Class := null;
+      --  Virtual method to be implemented by the user. Returns the cursor shape for the position At_Position
+      --  in the control's local coordinates, which will typically be used while hovering over this control.
+      --  See Get_Cursor_Shape. (Godot's _get_cursor_shape; in full: Godot.Control.Extension)
       Get_Cursor_Shape :
         access function
           (Self        : in out Extended;
            At_Position : Godot.Vector2)
           return Integer := null;
+      --  Return the description of the keyboard shortcuts and other contextual help for this control.
+      --  (Godot's _accessibility_get_contextual_info; in full: Godot.Control.Extension)
       Accessibility_Get_Contextual_Info :
         access function
           (Self : in out Extended)
           return Godot.GString := null;
+      --  Override this method to return a human-readable description of the position of the child Node in the
+      --  custom container, added to the accessibility_name. (Godot's _get_accessibility_container_name; in
+      --  full: Godot.Control.Extension)
       Get_Accessibility_Container_Name :
         access function
           (Self       : in out Extended;
            Node_Value : Godot.Node.Node'Class)
           return Godot.GString := null;
+      --  Virtual method to be implemented by the user. Override this method to handle and accept inputs on UI
+      --  elements. See also Accept_Event. (Godot's _gui_input; in full: Godot.Control.Extension)
       Gui_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when CanvasItem has been requested to redraw (after Queue_Redraw is called, either manually
+      --  or by the engine). (Godot's _draw; in full: Godot.CanvasItem.Extension)
       Draw :
         access procedure
           (Self : in out Extended) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

@@ -9,46 +9,63 @@ with Godot.Signals;
 
 package Godot.Skin is
 
+   --  A list of inverse bind poses and corresponding bones.
+   --
+   --  Skin contains a list of bind pose matrices and a list of either bone names if bones are named, or bone
+   --  indices if bones are not named. The bind pose matrix, also called offset matrix or inverse bind matrix, is
+   --  a Transform3D offset that is multiplied with a bone's transform to get from vertex space to bone space.
    type Skin is new Godot.Resource.Resource with null record;
 
    --  A new Skin, like Skin.new () in GDScript.
    function Create return Skin'Class;
 
+   --  Resizes the bind pose list to a length of Bind_Count.
    procedure Set_Bind_Count (Self : Godot.Skin.Skin; Bind_Count : Integer);
 
+   --  Returns the length of the bind pose list.
    function Get_Bind_Count (Self : Godot.Skin.Skin) return Integer;
 
+   --  Adds a bind pose matrix of Pose and associated bone index Bone to the bind pose list and increases the
+   --  bind count by 1.
    procedure Add_Bind
      (Self : Godot.Skin.Skin;
       Bone : Integer;
       Pose : Godot.Transform3D);
 
+   --  Like Add_Bind but adds a bone Name instead of a bone index.
    procedure Add_Named_Bind
      (Self : Godot.Skin.Skin;
       Name : Godot.GString;
       Pose : Godot.Transform3D);
 
+   --  Sets the bind pose Bind_Index with the given offset matrix Pose.
    procedure Set_Bind_Pose
      (Self       : Godot.Skin.Skin;
       Bind_Index : Integer;
       Pose       : Godot.Transform3D);
 
+   --  Returns the bind pose matrix at Bind_Index.
    function Get_Bind_Pose (Self : Godot.Skin.Skin; Bind_Index : Integer) return Godot.Transform3D;
 
+   --  Sets the name of the bone in bind pose Bind_Index to Name.
    procedure Set_Bind_Name
      (Self       : Godot.Skin.Skin;
       Bind_Index : Integer;
       Name       : Godot.StringName);
 
+   --  Returns the bone name associated with bind pose Bind_Index.
    function Get_Bind_Name (Self : Godot.Skin.Skin; Bind_Index : Integer) return Godot.StringName;
 
+   --  Sets the bone index of bind pose Bind_Index to the given index Bone.
    procedure Set_Bind_Bone
      (Self       : Godot.Skin.Skin;
       Bind_Index : Integer;
       Bone       : Integer);
 
+   --  Returns the bone index associated with bind pose Bind_Index.
    function Get_Bind_Bone (Self : Godot.Skin.Skin; Bind_Index : Integer) return Integer;
 
+   --  Clears the bind pose list.
    procedure Clear_Binds (Self : Godot.Skin.Skin);
 
    --  Make Extended, an Ada type derived from Skin, a new Godot class named Name. Give the procedures that
@@ -62,16 +79,26 @@ package Godot.Skin is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

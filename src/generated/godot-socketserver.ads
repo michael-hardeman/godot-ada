@@ -10,14 +10,21 @@ limited with Godot.StreamPeerSocket;
 
 package Godot.SocketServer is
 
+   --  An abstract class for servers based on sockets.
+   --
+   --  A socket server.
    type SocketServer is new Godot.RefCounted.RefCounted with null record;
 
+   --  Returns true if a connection is available for taking.
    function Is_Connection_Available (Self : Godot.SocketServer.SocketServer) return Boolean;
 
+   --  Returns true if the server is currently listening for connections.
    function Is_Listening (Self : Godot.SocketServer.SocketServer) return Boolean;
 
+   --  Stops listening.
    procedure Stop (Self : Godot.SocketServer.SocketServer);
 
+   --  If a connection is available, returns a StreamPeerSocket with the connection.
    function Take_Socket_Connection
      (Self : Godot.SocketServer.SocketServer) return Godot.StreamPeerSocket.StreamPeerSocket'Class;
 

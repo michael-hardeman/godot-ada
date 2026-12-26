@@ -9,6 +9,7 @@ with Godot.Signals;
 
 package Godot.EditorExportPlatformVisionOS is
 
+   --  Exporter for visionOS.
    type EditorExportPlatformVisionOS is new Godot.EditorExportPlatformAppleEmbedded.EditorExportPlatformAppleEmbedded
      with null record;
 

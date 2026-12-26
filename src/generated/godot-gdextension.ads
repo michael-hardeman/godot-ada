@@ -9,12 +9,24 @@ with Godot.Signals;
 
 package Godot.GDExtension is
 
+   --  A native library for GDExtension.
+   --
+   --  The GDExtension resource type represents a shared library (https://en.wikipedia.org/wiki/Shared_library)
+   --  which can expand the functionality of the engine. The GDExtensionManager singleton is responsible for
+   --  loading, reloading, and unloading GDExtension resources.
+   --  Note: GDExtension itself is not a scripting language and has no relation to GDScript resources.
    type GDExtension is new Godot.Resource.Resource with null record;
 
    type InitializationLevel is
+      --  The library is initialized at the same time as the core features of the engine.
      (INITIALIZATION_LEVEL_CORE,
+      --  The library is initialized at the same time as the engine's servers (such as RenderingServer or
+      --  PhysicsServer3D).
       INITIALIZATION_LEVEL_SERVERS,
+      --  The library is initialized at the same time as the engine's scene-related classes.
       INITIALIZATION_LEVEL_SCENE,
+      --  The library is initialized at the same time as the engine's editor classes. Only happens when
+      --  loading the GDExtension in the editor.
       INITIALIZATION_LEVEL_EDITOR);
    for InitializationLevel use
      (INITIALIZATION_LEVEL_CORE => 0,
@@ -26,8 +38,11 @@ package Godot.GDExtension is
    --  A new GDExtension, like GDExtension.new () in GDScript.
    function Create return GDExtension'Class;
 
+   --  Returns true if this extension's library has been opened.
    function Is_Library_Open (Self : Godot.GDExtension.GDExtension) return Boolean;
 
+   --  Returns the lowest level required for this extension to be properly initialized (see the
+   --  InitializationLevel enum).
    function Get_Minimum_Library_Initialization_Level
      (Self : Godot.GDExtension.GDExtension) return Godot.GDExtension.InitializationLevel;
 
@@ -42,16 +57,26 @@ package Godot.GDExtension is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

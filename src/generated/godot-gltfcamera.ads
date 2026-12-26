@@ -10,37 +10,68 @@ limited with Godot.Camera3D;
 
 package Godot.GLTFCamera is
 
+   --  Represents a glTF camera.
+   --
+   --  Represents a camera as defined by the base glTF spec.
    type GLTFCamera is new Godot.Resource.Resource with null record;
 
    --  A new GLTFCamera, like GLTFCamera.new () in GDScript.
    function Create return GLTFCamera'Class;
 
+   --  Create a new GLTFCamera instance from the given Godot Camera3D node.
    function From_Node (Camera_Node : Godot.Camera3D.Camera3D'Class) return Godot.GLTFCamera.GLTFCamera'Class;
 
+   --  Converts this GLTFCamera instance into a Godot Camera3D node.
    function To_Node (Self : Godot.GLTFCamera.GLTFCamera) return Godot.Camera3D.Camera3D'Class;
 
+   --  Creates a new GLTFCamera instance by parsing the given Dictionary.
    function From_Dictionary (Dictionary_Value : Godot.Dictionary) return Godot.GLTFCamera.GLTFCamera'Class;
 
+   --  Serializes this GLTFCamera instance into a Dictionary.
    function To_Dictionary (Self : Godot.GLTFCamera.GLTFCamera) return Godot.Dictionary;
 
+   --  If true, the camera is in perspective mode. Otherwise, the camera is in orthographic/orthogonal mode. This
+   --  maps to glTF's camera type property. See Camera3D.projection and the glTF spec for more information.
    function Get_Perspective (Self : Godot.GLTFCamera.GLTFCamera) return Boolean;
 
+   --  If true, the camera is in perspective mode. Otherwise, the camera is in orthographic/orthogonal mode. This
+   --  maps to glTF's camera type property. See Camera3D.projection and the glTF spec for more information.
    procedure Set_Perspective (Self : Godot.GLTFCamera.GLTFCamera; Perspective : Boolean);
 
+   --  The FOV of the camera. This class and glTF define the camera FOV in radians, while Godot uses degrees.
+   --  This maps to glTF's yfov property. This value is only used for perspective cameras, when perspective is
+   --  true.
    function Get_Fov (Self : Godot.GLTFCamera.GLTFCamera) return Float;
 
+   --  The FOV of the camera. This class and glTF define the camera FOV in radians, while Godot uses degrees.
+   --  This maps to glTF's yfov property. This value is only used for perspective cameras, when perspective is
+   --  true.
    procedure Set_Fov (Self : Godot.GLTFCamera.GLTFCamera; Fov : Float);
 
+   --  The size of the camera. This class and glTF define the camera size magnitude as a radius in meters, while
+   --  Godot defines it as a diameter in meters. This maps to glTF's ymag property. This value is only used for
+   --  orthographic/orthogonal cameras, when perspective is false.
    function Get_Size_Mag (Self : Godot.GLTFCamera.GLTFCamera) return Float;
 
+   --  The size of the camera. This class and glTF define the camera size magnitude as a radius in meters, while
+   --  Godot defines it as a diameter in meters. This maps to glTF's ymag property. This value is only used for
+   --  orthographic/orthogonal cameras, when perspective is false.
    procedure Set_Size_Mag (Self : Godot.GLTFCamera.GLTFCamera; Size_Mag : Float);
 
+   --  The distance to the far culling boundary for this camera relative to its local Z axis, in meters. This
+   --  maps to glTF's zfar property.
    function Get_Depth_Far (Self : Godot.GLTFCamera.GLTFCamera) return Float;
 
+   --  The distance to the far culling boundary for this camera relative to its local Z axis, in meters. This
+   --  maps to glTF's zfar property.
    procedure Set_Depth_Far (Self : Godot.GLTFCamera.GLTFCamera; Zdepth_Far : Float);
 
+   --  The distance to the near culling boundary for this camera relative to its local Z axis, in meters. This
+   --  maps to glTF's znear property.
    function Get_Depth_Near (Self : Godot.GLTFCamera.GLTFCamera) return Float;
 
+   --  The distance to the near culling boundary for this camera relative to its local Z axis, in meters. This
+   --  maps to glTF's znear property.
    procedure Set_Depth_Near (Self : Godot.GLTFCamera.GLTFCamera; Zdepth_Near : Float);
 
    --  Make Extended, an Ada type derived from GLTFCamera, a new Godot class named Name. Give the procedures that
@@ -54,16 +85,26 @@ package Godot.GLTFCamera is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

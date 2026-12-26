@@ -11,37 +11,68 @@ limited with Godot.Texture2D;
 
 package Godot.Sprite3D is
 
+   --  2D sprite node in a 3D world.
+   --
+   --  A node that displays a 2D texture in a 3D environment. The texture displayed can be a region from a larger
+   --  atlas texture, or a frame from a sprite sheet animation. See also SpriteBase3D where properties such as
+   --  the billboard mode are defined.
    type Sprite3D is new Godot.SpriteBase3D.SpriteBase3D with null record;
 
    --  A new Sprite3D, like Sprite3D.new () in GDScript.
    function Create return Sprite3D'Class;
 
+   --  Texture2D object to draw. If GeometryInstance3D.material_override is used, this will be overridden. The
+   --  size information is still used.
    procedure Set_Texture (Self : Godot.Sprite3D.Sprite3D; Texture : Godot.Texture2D.Texture2D'Class);
 
+   --  Texture2D object to draw. If GeometryInstance3D.material_override is used, this will be overridden. The
+   --  size information is still used.
    function Get_Texture (Self : Godot.Sprite3D.Sprite3D) return Godot.Texture2D.Texture2D'Class;
 
+   --  If true, the sprite will use region_rect and display only the specified part of its texture.
    procedure Set_Region_Enabled (Self : Godot.Sprite3D.Sprite3D; Enabled : Boolean);
 
+   --  If true, the sprite will use region_rect and display only the specified part of its texture.
    function Is_Region_Enabled (Self : Godot.Sprite3D.Sprite3D) return Boolean;
 
+   --  The region of the atlas texture to display. region_enabled must be true.
    procedure Set_Region_Rect (Self : Godot.Sprite3D.Sprite3D; Rect : Godot.Rect2);
 
+   --  The region of the atlas texture to display. region_enabled must be true.
    function Get_Region_Rect (Self : Godot.Sprite3D.Sprite3D) return Godot.Rect2;
 
+   --  Current frame to display from sprite sheet. hframes or vframes must be greater than 1. This property is
+   --  automatically adjusted when hframes or vframes are changed to keep pointing to the same visual frame (same
+   --  column and row). If that's impossible, this value is reset to 0.
    procedure Set_Frame (Self : Godot.Sprite3D.Sprite3D; Frame : Integer);
 
+   --  Current frame to display from sprite sheet. hframes or vframes must be greater than 1. This property is
+   --  automatically adjusted when hframes or vframes are changed to keep pointing to the same visual frame (same
+   --  column and row). If that's impossible, this value is reset to 0.
    function Get_Frame (Self : Godot.Sprite3D.Sprite3D) return Integer;
 
+   --  Coordinates of the frame to display from sprite sheet. This is as an alias for the frame property. hframes
+   --  or vframes must be greater than 1.
    procedure Set_Frame_Coords (Self : Godot.Sprite3D.Sprite3D; Coords : Godot.Vector2i);
 
+   --  Coordinates of the frame to display from sprite sheet. This is as an alias for the frame property. hframes
+   --  or vframes must be greater than 1.
    function Get_Frame_Coords (Self : Godot.Sprite3D.Sprite3D) return Godot.Vector2i;
 
+   --  The number of rows in the sprite sheet. When this property is changed, frame is adjusted so that the same
+   --  visual frame is maintained (same row and column). If that's impossible, frame is reset to 0.
    procedure Set_Vframes (Self : Godot.Sprite3D.Sprite3D; Vframes : Integer);
 
+   --  The number of rows in the sprite sheet. When this property is changed, frame is adjusted so that the same
+   --  visual frame is maintained (same row and column). If that's impossible, frame is reset to 0.
    function Get_Vframes (Self : Godot.Sprite3D.Sprite3D) return Integer;
 
+   --  The number of columns in the sprite sheet. When this property is changed, frame is adjusted so that the
+   --  same visual frame is maintained (same row and column). If that's impossible, frame is reset to 0.
    procedure Set_Hframes (Self : Godot.Sprite3D.Sprite3D; Hframes : Integer);
 
+   --  The number of columns in the sprite sheet. When this property is changed, frame is adjusted so that the
+   --  same visual frame is maintained (same row and column). If that's impossible, frame is reset to 0.
    function Get_Hframes (Self : Godot.Sprite3D.Sprite3D) return Integer;
 
    --  Make Extended, an Ada type derived from Sprite3D, a new Godot class named Name. Give the procedures that
@@ -59,47 +90,82 @@ package Godot.Sprite3D is
         access function
           (Self : in out Extended)
           return Godot.AABB := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

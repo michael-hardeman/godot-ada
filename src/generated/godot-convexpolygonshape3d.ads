@@ -9,13 +9,31 @@ with Godot.Signals;
 
 package Godot.ConvexPolygonShape3D is
 
+   --  A 3D convex polyhedron shape used for physics collision.
+   --
+   --  A 3D convex polyhedron shape, intended for use in physics. Usually used to provide a shape for a
+   --  CollisionShape3D.
+   --  ConvexPolygonShape3D is solid, which means it detects collisions from objects that are fully inside it,
+   --  unlike ConcavePolygonShape3D which is hollow. This makes it more suitable for both detection and physics.
+   --  Convex decomposition: A concave polyhedron can be split up into several convex polyhedra. This allows
+   --  dynamic physics bodies to have complex concave collisions (at a performance cost) and can be achieved by
+   --  using several ConvexPolygonShape3D nodes. To generate a convex decomposition from a mesh, select the
+   --  MeshInstance3D node, go to the Mesh menu that appears above the viewport, and choose Create Multiple
+   --  Convex Collision Siblings. Alternatively, MeshInstance3D.Create_Multiple_Convex_Collisions can be called
+   --  in a script to perform this decomposition at run-time.
+   --  Performance: ConvexPolygonShape3D is faster to check collisions against compared to ConcavePolygonShape3D,
+   --  but it is slower than primitive collision shapes such as SphereShape3D and BoxShape3D. Its use should
+   --  generally be limited to medium-sized objects that cannot have their collision accurately represented by
+   --  primitive shapes.
    type ConvexPolygonShape3D is new Godot.Shape3D.Shape3D with null record;
 
    --  A new ConvexPolygonShape3D, like ConvexPolygonShape3D.new () in GDScript.
    function Create return ConvexPolygonShape3D'Class;
 
+   --  The list of 3D points forming the convex polygon shape.
    procedure Set_Points (Self : Godot.ConvexPolygonShape3D.ConvexPolygonShape3D; Points : Godot.PackedVector3Array);
 
+   --  The list of 3D points forming the convex polygon shape.
    function Get_Points (Self : Godot.ConvexPolygonShape3D.ConvexPolygonShape3D) return Godot.PackedVector3Array;
 
    --  Make Extended, an Ada type derived from ConvexPolygonShape3D, a new Godot class named Name. Give the
@@ -30,16 +48,26 @@ package Godot.ConvexPolygonShape3D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

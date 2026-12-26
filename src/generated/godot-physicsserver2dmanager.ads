@@ -9,6 +9,12 @@ with Godot.Signals;
 
 package Godot.PhysicsServer2DManager is
 
+   --  A singleton for managing PhysicsServer2D implementations.
+   --
+   --  PhysicsServer2DManager is the API for registering PhysicsServer2D implementations and for setting the
+   --  default implementation.
+   --  Note: It is not possible to switch physics servers at runtime. This class is only used on startup at the
+   --  server initialization level, by Godot itself and possibly by GDExtensions.
    type PhysicsServer2DManager is new Godot.Object.Object with null record;
 
    --  The engine's one instance of this class.
@@ -17,11 +23,15 @@ package Godot.PhysicsServer2DManager is
    --  A new PhysicsServer2DManager, like PhysicsServer2DManager.new () in GDScript.
    function Create return PhysicsServer2DManager'Class;
 
+   --  Register a PhysicsServer2D implementation by passing a Name and a Callable that returns a PhysicsServer2D
+   --  object.
    procedure Register_Server
      (Self            : Godot.PhysicsServer2DManager.PhysicsServer2DManager;
       Name            : Godot.GString;
       Create_Callback : Godot.Callable);
 
+   --  Set the default PhysicsServer2D implementation to the one identified by Name, if Priority is greater than
+   --  the priority of the current default implementation.
    procedure Set_Default_Server
      (Self     : Godot.PhysicsServer2DManager.PhysicsServer2DManager;
       Name     : Godot.GString;

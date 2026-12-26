@@ -9,18 +9,28 @@ with Godot.Signals;
 
 package Godot.JavaClass is
 
+   --  Represents a class from the Java Native Interface.
+   --
+   --  Represents a class from the Java Native Interface. It is returned from JavaClassWrapper.Wrap.
+   --  Note: This class only works on Android. On any other platform, this class does nothing.
+   --  Note: This class is not to be confused with JavaScriptObject.
    type JavaClass is new Godot.RefCounted.RefCounted with null record;
 
    --  A new JavaClass, like JavaClass.new () in GDScript.
    function Create return JavaClass'Class;
 
+   --  Returns the Java class name.
    function Get_Java_Class_Name (Self : Godot.JavaClass.JavaClass) return Godot.GString;
 
+   --  Returns the object's Java methods and their signatures as an Array of dictionaries, in the same format as
+   --  Object.Get_Method_List.
    --  Godot types: the result is Array[Dictionary].
    function Get_Java_Method_List (Self : Godot.JavaClass.JavaClass) return Godot.GArray;
 
+   --  Returns a JavaClass representing the Java parent class of this class.
    function Get_Java_Parent_Class (Self : Godot.JavaClass.JavaClass) return Godot.JavaClass.JavaClass'Class;
 
+   --  Returns true if the given Method name exists in the object's Java methods.
    function Has_Java_Method (Self : Godot.JavaClass.JavaClass; Method : Godot.StringName) return Boolean;
 
    --  Make Extended, an Ada type derived from JavaClass, a new Godot class named Name. Give the procedures that

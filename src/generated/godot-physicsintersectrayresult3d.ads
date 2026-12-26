@@ -11,25 +11,44 @@ with Interfaces;
 
 package Godot.PhysicsIntersectRayResult3D is
 
+   --  Stores the result of a ray intersection query.
+   --
+   --  This object contains the intersection information produced by
+   --  PhysicsDirectSpaceState3D.Intersect_Ray_Into.
+   --  After calling PhysicsDirectSpaceState3D.Intersect_Ray_Into, the fields of this object will be populated
+   --  with the hit information if the ray intersects a shape. If no intersection occurred, the values remain
+   --  unchanged from the previous state.
+   --  Note: For optimal performance results, it is recommended to create this object in advance, store it, and
+   --  reuse it for every subsequent query.
    type PhysicsIntersectRayResult3D is new Godot.RefCounted.RefCounted with null record;
 
    --  A new PhysicsIntersectRayResult3D, like PhysicsIntersectRayResult3D.new () in GDScript.
    function Create return PhysicsIntersectRayResult3D'Class;
 
+   --  The intersection point.
    function Get_Position (Self : Godot.PhysicsIntersectRayResult3D.PhysicsIntersectRayResult3D) return Godot.Vector3;
 
+   --  The object's surface normal at the intersection point, or Vector3(0, 0, 0) if the ray starts inside the
+   --  shape and PhysicsRayQueryParameters3D.hit_from_inside is true.
    function Get_Normal (Self : Godot.PhysicsIntersectRayResult3D.PhysicsIntersectRayResult3D) return Godot.Vector3;
 
+   --  The intersecting object's RID.
    function Get_Collider_Rid (Self : Godot.PhysicsIntersectRayResult3D.PhysicsIntersectRayResult3D) return Godot.RID;
 
+   --  The colliding object's ID.
    function Get_Collider_Id
      (Self : Godot.PhysicsIntersectRayResult3D.PhysicsIntersectRayResult3D) return Interfaces.Unsigned_64;
 
+   --  The colliding object.
    function Get_Collider
      (Self : Godot.PhysicsIntersectRayResult3D.PhysicsIntersectRayResult3D) return Godot.Object.Object'Class;
 
+   --  The shape index of the colliding shape.
    function Get_Collider_Shape (Self : Godot.PhysicsIntersectRayResult3D.PhysicsIntersectRayResult3D) return Integer;
 
+   --  The face index at the intersection point.
+   --  Note: Returns a valid number only if the intersected shape is a ConcavePolygonShape3D. Otherwise, -1 is
+   --  returned.
    function Get_Collider_Face_Index
      (Self : Godot.PhysicsIntersectRayResult3D.PhysicsIntersectRayResult3D) return Integer;
 

@@ -10,29 +10,47 @@ limited with Godot.OpenXRAction;
 
 package Godot.OpenXRActionSet is
 
+   --  Collection of OpenXRAction resources that make up an action set.
+   --
+   --  Action sets in OpenXR define a collection of actions that can be activated in unison. This allows games to
+   --  easily change between different states that require different inputs or need to reinterpret inputs. For
+   --  instance we could have an action set that is active when a menu is open, an action set that is active when
+   --  the player is freely walking around and an action set that is active when the player is controlling a
+   --  vehicle.
+   --  Action sets can contain the same action with the same name, if such action sets are active at the same
+   --  time the action set with the highest priority defines which binding is active.
    type OpenXRActionSet is new Godot.Resource.Resource with null record;
 
    --  A new OpenXRActionSet, like OpenXRActionSet.new () in GDScript.
    function Create return OpenXRActionSet'Class;
 
+   --  The localized name of this action set.
    procedure Set_Localized_Name (Self : Godot.OpenXRActionSet.OpenXRActionSet; Localized_Name : Godot.GString);
 
+   --  The localized name of this action set.
    function Get_Localized_Name (Self : Godot.OpenXRActionSet.OpenXRActionSet) return Godot.GString;
 
+   --  The priority for this action set.
    procedure Set_Priority (Self : Godot.OpenXRActionSet.OpenXRActionSet; Priority : Integer);
 
+   --  The priority for this action set.
    function Get_Priority (Self : Godot.OpenXRActionSet.OpenXRActionSet) return Integer;
 
+   --  Retrieve the number of actions in our action set.
    function Get_Action_Count (Self : Godot.OpenXRActionSet.OpenXRActionSet) return Integer;
 
+   --  Collection of actions for this action set.
    procedure Set_Actions (Self : Godot.OpenXRActionSet.OpenXRActionSet; Actions : Godot.GArray);
 
+   --  Collection of actions for this action set.
    function Get_Actions (Self : Godot.OpenXRActionSet.OpenXRActionSet) return Godot.GArray;
 
+   --  Add an action to this action set.
    procedure Add_Action
      (Self   : Godot.OpenXRActionSet.OpenXRActionSet;
       Action : Godot.OpenXRAction.OpenXRAction'Class);
 
+   --  Remove an action from this action set.
    procedure Remove_Action
      (Self   : Godot.OpenXRActionSet.OpenXRActionSet;
       Action : Godot.OpenXRAction.OpenXRAction'Class);
@@ -48,16 +66,26 @@ package Godot.OpenXRActionSet is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

@@ -10,14 +10,26 @@ limited with Godot.Texture;
 
 package Godot.Shader is
 
+   --  A shader implemented in the Godot shading language.
+   --
+   --  A custom shader program implemented in the Godot shading language, saved with the .gdshader extension.
+   --  This class is used by a ShaderMaterial and allows you to write your own custom behavior for rendering
+   --  visual items or updating particle information. For a detailed explanation and usage, please see the
+   --  tutorials linked below.
    type Shader is new Godot.Resource.Resource with null record;
 
    type Mode is
+      --  Mode used to draw all 3D objects.
      (MODE_SPATIAL,
+      --  Mode used to draw all 2D objects.
       MODE_CANVAS_ITEM,
+      --  Mode used to calculate particle information on a per-particle basis. Not used for drawing.
       MODE_PARTICLES,
+      --  Mode used for drawing skies. Only works with shaders attached to Sky objects.
       MODE_SKY,
+      --  Mode used for setting the color and density of volumetric fog effect.
       MODE_FOG,
+      --  Mode used for drawing to DrawableTexture resources via blit calls.
       MODE_TEXTURE_BLIT);
    for Mode use
      (MODE_SPATIAL => 0,
@@ -31,27 +43,45 @@ package Godot.Shader is
    --  A new Shader, like Shader.new () in GDScript.
    function Create return Shader'Class;
 
+   --  Returns the shader mode for the shader.
    function Get_Mode (Self : Godot.Shader.Shader) return Godot.Shader.Mode;
 
+   --  Returns the shader's code as the user has written it, not the full generated code used internally.
    procedure Set_Code (Self : Godot.Shader.Shader; Code : Godot.GString);
 
+   --  Returns the shader's code as the user has written it, not the full generated code used internally.
    function Get_Code (Self : Godot.Shader.Shader) return Godot.GString;
 
+   --  Sets the default texture to be used with a texture uniform. The default is used if a texture is not set in
+   --  the ShaderMaterial.
+   --  Note: Name must match the name of the uniform in the code exactly.
+   --  Note: If the sampler array is used use Index to access the specified texture.
    procedure Set_Default_Texture_Parameter
      (Self          : Godot.Shader.Shader;
       Name          : Godot.StringName;
       Texture_Value : Godot.Texture.Texture'Class;
       Index         : Integer := 0);
 
+   --  Returns the texture that is set as default for the specified parameter.
+   --  Note: Name must match the name of the uniform in the code exactly.
+   --  Note: If the sampler array is used use Index to access the specified texture.
    function Get_Default_Texture_Parameter
      (Self  : Godot.Shader.Shader;
       Name  : Godot.StringName;
       Index : Integer := 0) return Godot.Texture.Texture'Class;
 
+   --  Returns the list of shader uniforms that can be assigned to a ShaderMaterial, for use with
+   --  ShaderMaterial.Set_Shader_Parameter and ShaderMaterial.Get_Shader_Parameter. The parameters returned are
+   --  contained in dictionaries in a similar format to the ones returned by Object.Get_Property_List.
+   --  If argument Get_Groups is true, parameter grouping hints are also included in the list.
    function Get_Shader_Uniform_List (Self : Godot.Shader.Shader; Get_Groups : Boolean := False) return Godot.GArray;
 
+   --  Sets the include path for this shader. Used only if the shader does not have a resource path set, for
+   --  example when created by code.
    procedure Set_Include_Path (Self : Godot.Shader.Shader; Path : Godot.GString);
 
+   --  Only available when running in the editor. Opens a popup that visualizes the generated shader code,
+   --  including all variants and internal shader code. See also Material.Inspect_Native_Shader_Code.
    procedure Inspect_Native_Shader_Code (Self : Godot.Shader.Shader);
 
    --  Make Extended, an Ada type derived from Shader, a new Godot class named Name. Give the procedures that
@@ -65,16 +95,26 @@ package Godot.Shader is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

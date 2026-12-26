@@ -10,11 +10,23 @@ limited with Godot.InputEvent;
 
 package Godot.VisibleOnScreenEnabler2D is
 
+   --  A rectangular region of 2D space that, when visible on screen, enables a target node.
+   --
+   --  VisibleOnScreenEnabler2D contains a rectangular region of 2D space and a target node. The target node will
+   --  be automatically enabled (via its Node.process_mode property) when any part of this region becomes visible
+   --  on the screen, and automatically disabled otherwise. This can for example be used to activate enemies only
+   --  when the player approaches them.
+   --  See VisibleOnScreenNotifier2D if you only want to be notified when the region is visible on screen.
+   --  Note: VisibleOnScreenEnabler2D uses the render culling code to determine whether it's visible on screen,
+   --  so it won't function unless CanvasItem.visible is set to true.
    type VisibleOnScreenEnabler2D is new Godot.VisibleOnScreenNotifier2D.VisibleOnScreenNotifier2D with null record;
 
    type EnableMode is
+      --  Corresponds to Node.PROCESS_MODE_INHERIT.
      (ENABLE_MODE_INHERIT,
+      --  Corresponds to Node.PROCESS_MODE_ALWAYS.
       ENABLE_MODE_ALWAYS,
+      --  Corresponds to Node.PROCESS_MODE_WHEN_PAUSED.
       ENABLE_MODE_WHEN_PAUSED);
    for EnableMode use
      (ENABLE_MODE_INHERIT => 0,
@@ -25,18 +37,30 @@ package Godot.VisibleOnScreenEnabler2D is
    --  A new VisibleOnScreenEnabler2D, like VisibleOnScreenEnabler2D.new () in GDScript.
    function Create return VisibleOnScreenEnabler2D'Class;
 
+   --  Determines how the target node is enabled. Corresponds to Node.ProcessMode. When the node is disabled, it
+   --  always uses Node.PROCESS_MODE_DISABLED.
    procedure Set_Enable_Mode
      (Self : Godot.VisibleOnScreenEnabler2D.VisibleOnScreenEnabler2D;
       Mode : Godot.VisibleOnScreenEnabler2D.EnableMode);
 
+   --  Determines how the target node is enabled. Corresponds to Node.ProcessMode. When the node is disabled, it
+   --  always uses Node.PROCESS_MODE_DISABLED.
    function Get_Enable_Mode
      (Self : Godot.VisibleOnScreenEnabler2D.VisibleOnScreenEnabler2D)
      return Godot.VisibleOnScreenEnabler2D.EnableMode;
 
+   --  The path to the target node, relative to the VisibleOnScreenEnabler2D. The target node is cached; it's
+   --  only assigned when setting this property (if the VisibleOnScreenEnabler2D is inside the scene tree) and
+   --  every time the VisibleOnScreenEnabler2D enters the scene tree. If the path is empty, no node will be
+   --  affected. If the path is invalid, an error is also generated.
    procedure Set_Enable_Node_Path
      (Self : Godot.VisibleOnScreenEnabler2D.VisibleOnScreenEnabler2D;
       Path : Godot.NodePath);
 
+   --  The path to the target node, relative to the VisibleOnScreenEnabler2D. The target node is cached; it's
+   --  only assigned when setting this property (if the VisibleOnScreenEnabler2D is inside the scene tree) and
+   --  every time the VisibleOnScreenEnabler2D enters the scene tree. If the path is empty, no node will be
+   --  affected. If the path is invalid, an error is also generated.
    function Get_Enable_Node_Path
      (Self : Godot.VisibleOnScreenEnabler2D.VisibleOnScreenEnabler2D) return Godot.NodePath;
 
@@ -52,50 +76,87 @@ package Godot.VisibleOnScreenEnabler2D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when CanvasItem has been requested to redraw (after Queue_Redraw is called, either manually
+      --  or by the engine). (Godot's _draw; in full: Godot.CanvasItem.Extension)
       Draw :
         access procedure
           (Self : in out Extended) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

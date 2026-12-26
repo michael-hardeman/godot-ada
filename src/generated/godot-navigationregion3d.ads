@@ -12,61 +12,113 @@ limited with Godot.NavigationMesh;
 
 package Godot.NavigationRegion3D is
 
+   --  A traversable 3D region that NavigationAgent3Ds can use for pathfinding.
+   --
+   --  A traversable 3D region based on a NavigationMesh that NavigationAgent3Ds can use for pathfinding.
+   --  Two regions can be connected to each other if they share a similar edge. You can set the minimum distance
+   --  between two vertices required to connect two edges by using
+   --  NavigationServer3D.Map_Set_Edge_Connection_Margin.
+   --  Note: Overlapping two regions' navigation meshes is not enough for connecting two regions. They must share
+   --  a similar edge.
+   --  The cost of entering this region from another region can be controlled with the enter_cost value.
+   --  Note: This value is not added to the path cost when the start position is already inside this region.
+   --  The cost of traveling distances inside this region can be controlled with the travel_cost multiplier.
+   --  Note: This node caches changes to its properties, so if you make changes to the underlying region RID in
+   --  NavigationServer3D, they will not be reflected in this node's properties.
    type NavigationRegion3D is new Godot.Node3D.Node3D with null record;
 
    --  A new NavigationRegion3D, like NavigationRegion3D.new () in GDScript.
    function Create return NavigationRegion3D'Class;
 
+   --  Returns the RID of this region on the NavigationServer3D. Combined with
+   --  NavigationServer3D.Map_Get_Closest_Point_Owner can be used to identify the NavigationRegion3D closest to a
+   --  point on the merged navigation map.
    function Get_Rid (Self : Godot.NavigationRegion3D.NavigationRegion3D) return Godot.RID;
 
+   --  The NavigationMesh resource to use.
    procedure Set_Navigation_Mesh
      (Self            : Godot.NavigationRegion3D.NavigationRegion3D;
       Navigation_Mesh : Godot.NavigationMesh.NavigationMesh'Class);
 
+   --  The NavigationMesh resource to use.
    function Get_Navigation_Mesh
      (Self : Godot.NavigationRegion3D.NavigationRegion3D) return Godot.NavigationMesh.NavigationMesh'Class;
 
+   --  Determines if the NavigationRegion3D is enabled or disabled.
    procedure Set_Enabled (Self : Godot.NavigationRegion3D.NavigationRegion3D; Enabled : Boolean);
 
+   --  Determines if the NavigationRegion3D is enabled or disabled.
    function Is_Enabled (Self : Godot.NavigationRegion3D.NavigationRegion3D) return Boolean;
 
+   --  Sets the RID of the navigation map this region should use. By default the region will automatically join
+   --  the World3D default navigation map so this function is only required to override the default map.
    procedure Set_Navigation_Map (Self : Godot.NavigationRegion3D.NavigationRegion3D; Navigation_Map : Godot.RID);
 
+   --  Returns the current navigation map RID used by this region.
    function Get_Navigation_Map (Self : Godot.NavigationRegion3D.NavigationRegion3D) return Godot.RID;
 
+   --  If enabled the navigation region will use edge connections to connect with other navigation regions within
+   --  proximity of the navigation map edge connection margin.
    procedure Set_Use_Edge_Connections (Self : Godot.NavigationRegion3D.NavigationRegion3D; Enabled : Boolean);
 
+   --  If enabled the navigation region will use edge connections to connect with other navigation regions within
+   --  proximity of the navigation map edge connection margin.
    function Get_Use_Edge_Connections (Self : Godot.NavigationRegion3D.NavigationRegion3D) return Boolean;
 
+   --  A bitfield determining all navigation layers the region belongs to. These navigation layers can be checked
+   --  upon when requesting a path with NavigationServer3D.Map_Get_Path.
    procedure Set_Navigation_Layers
      (Self              : Godot.NavigationRegion3D.NavigationRegion3D;
       Navigation_Layers : Interfaces.Unsigned_32);
 
+   --  A bitfield determining all navigation layers the region belongs to. These navigation layers can be checked
+   --  upon when requesting a path with NavigationServer3D.Map_Get_Path.
    function Get_Navigation_Layers (Self : Godot.NavigationRegion3D.NavigationRegion3D) return Interfaces.Unsigned_32;
 
+   --  Based on Value, enables or disables the specified layer in the navigation_layers bitmask, given a
+   --  Layer_Number between 1 and 32.
    procedure Set_Navigation_Layer_Value
      (Self         : Godot.NavigationRegion3D.NavigationRegion3D;
       Layer_Number : Integer;
       Value        : Boolean);
 
+   --  Returns whether or not the specified layer of the navigation_layers bitmask is enabled, given a
+   --  Layer_Number between 1 and 32.
    function Get_Navigation_Layer_Value
      (Self         : Godot.NavigationRegion3D.NavigationRegion3D;
       Layer_Number : Integer) return Boolean;
 
+   --  Returns the RID of this region on the NavigationServer3D.
    function Get_Region_Rid (Self : Godot.NavigationRegion3D.NavigationRegion3D) return Godot.RID;
 
+   --  When pathfinding enters this region's navigation mesh from another region's navigation mesh, this
+   --  property's value is added to the path distance used to determine the shortest path.
    procedure Set_Enter_Cost (Self : Godot.NavigationRegion3D.NavigationRegion3D; Enter_Cost : Float);
 
+   --  When pathfinding enters this region's navigation mesh from another region's navigation mesh, this
+   --  property's value is added to the path distance used to determine the shortest path.
    function Get_Enter_Cost (Self : Godot.NavigationRegion3D.NavigationRegion3D) return Float;
 
+   --  When pathfinding moves inside this region's navigation mesh the traveled distances are multiplied with
+   --  travel_cost for determining the shortest path.
    procedure Set_Travel_Cost (Self : Godot.NavigationRegion3D.NavigationRegion3D; Travel_Cost : Float);
 
+   --  When pathfinding moves inside this region's navigation mesh the traveled distances are multiplied with
+   --  travel_cost for determining the shortest path.
    function Get_Travel_Cost (Self : Godot.NavigationRegion3D.NavigationRegion3D) return Float;
 
+   --  Bakes the NavigationMesh. If On_Thread is set to true (default), the baking is done on a separate thread.
+   --  Baking on separate thread is useful because navigation baking is not a cheap operation. When it is
+   --  completed, it automatically sets the new NavigationMesh. Please note that baking on separate thread may be
+   --  very slow if geometry is parsed from meshes as async access to each mesh involves heavy synchronization.
+   --  Also, please note that baking on a separate thread is automatically disabled on operating systems that
+   --  cannot use threads (such as Web with threads disabled).
    procedure Bake_Navigation_Mesh (Self : Godot.NavigationRegion3D.NavigationRegion3D; On_Thread : Boolean := True);
 
+   --  Returns true when the NavigationMesh is being baked on a background thread.
    function Is_Baking (Self : Godot.NavigationRegion3D.NavigationRegion3D) return Boolean;
 
+   --  Returns the axis-aligned bounding box for the region's transformed navigation mesh.
    function Get_Bounds (Self : Godot.NavigationRegion3D.NavigationRegion3D) return Godot.AABB;
 
    --  Make Extended, an Ada type derived from NavigationRegion3D, a new Godot class named Name. Give the
@@ -81,47 +133,82 @@ package Godot.NavigationRegion3D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

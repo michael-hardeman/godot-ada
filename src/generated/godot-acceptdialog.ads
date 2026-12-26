@@ -13,47 +13,95 @@ limited with Godot.LineEdit;
 
 package Godot.AcceptDialog is
 
+   --  A base dialog used for user notification.
+   --
+   --  The default use of AcceptDialog is to allow it to only be accepted or closed, with the same result.
+   --  However, the confirmed and canceled signals allow to make the two actions different, and the Add_Button
+   --  method allows to add custom buttons and actions.
+   --  Note: The dialog controls the size of its buttons, any manual size changes will be overridden. Use the
+   --  buttons_min_width and buttons_min_height theme constants instead.
+   --  Note: AcceptDialog is invisible by default. To make it visible, call one of the popup_* methods from
+   --  Window on the node, such as Window.Popup_Centered_Clamped.
    type AcceptDialog is new Godot.Window.Window with null record;
 
    --  A new AcceptDialog, like AcceptDialog.new () in GDScript.
    function Create return AcceptDialog'Class;
 
+   --  Returns the OK Button instance.
+   --  Warning: This is a required internal node, removing and freeing it may cause a crash. If you wish to hide
+   --  it or any of its children, use their CanvasItem.visible property.
    function Get_Ok_Button (Self : Godot.AcceptDialog.AcceptDialog) return Godot.Button.Button'Class;
 
+   --  Returns the label used for built-in text.
+   --  Warning: This is a required internal node, removing and freeing it may cause a crash. If you wish to hide
+   --  it or any of its children, use their CanvasItem.visible property.
    function Get_Label (Self : Godot.AcceptDialog.AcceptDialog) return Godot.Label.Label'Class;
 
+   --  If true, the dialog is hidden when the OK button is pressed. You can set it to false if you want to do
+   --  e.g. input validation when receiving the confirmed signal, and handle hiding the dialog in your own logic.
+   --  Note: Some nodes derived from this class can have a different default value, and potentially their own
+   --  built-in logic overriding this setting. For example FileDialog defaults to false, and has its own input
+   --  validation code that is called when you press OK, which eventually hides the dialog if the input is valid.
+   --  As such, this property can't be used in FileDialog to disable hiding the dialog when pressing OK.
    procedure Set_Hide_On_Ok (Self : Godot.AcceptDialog.AcceptDialog; Enabled : Boolean);
 
+   --  If true, the dialog is hidden when the OK button is pressed. You can set it to false if you want to do
+   --  e.g. input validation when receiving the confirmed signal, and handle hiding the dialog in your own logic.
+   --  Note: Some nodes derived from this class can have a different default value, and potentially their own
+   --  built-in logic overriding this setting. For example FileDialog defaults to false, and has its own input
+   --  validation code that is called when you press OK, which eventually hides the dialog if the input is valid.
+   --  As such, this property can't be used in FileDialog to disable hiding the dialog when pressing OK.
    function Get_Hide_On_Ok (Self : Godot.AcceptDialog.AcceptDialog) return Boolean;
 
+   --  If true, the dialog will be hidden when the ui_close_dialog action is pressed (by default, this action is
+   --  bound to Escape, or Cmd + W on macOS).
    procedure Set_Close_On_Escape (Self : Godot.AcceptDialog.AcceptDialog; Enabled : Boolean);
 
+   --  If true, the dialog will be hidden when the ui_close_dialog action is pressed (by default, this action is
+   --  bound to Escape, or Cmd + W on macOS).
    function Get_Close_On_Escape (Self : Godot.AcceptDialog.AcceptDialog) return Boolean;
 
+   --  Adds a button with label Text and a custom Action to the dialog and returns the created button.
+   --  If Action is not empty, pressing the button will emit the custom_action signal with the specified action
+   --  string.
+   --  If true, Right will place the button to the right of any sibling buttons.
+   --  You can use Remove_Button method to remove a button created with this method from the dialog.
    function Add_Button
      (Self   : Godot.AcceptDialog.AcceptDialog;
       Text   : Godot.GString;
       Right  : Boolean := False;
       Action : Godot.GString := "") return Godot.Button.Button'Class;
 
+   --  Adds a button with label Name and a cancel action to the dialog and returns the created button.
+   --  You can use Remove_Button method to remove a button created with this method from the dialog.
    function Add_Cancel_Button
      (Self : Godot.AcceptDialog.AcceptDialog;
       Name : Godot.GString) return Godot.Button.Button'Class;
 
+   --  Removes the Button from the dialog. Does NOT free the Button. The Button must be a Button added with
+   --  Add_Button or Add_Cancel_Button method. After removal, pressing the Button will no longer emit this
+   --  dialog's custom_action or canceled signals.
    procedure Remove_Button (Self : Godot.AcceptDialog.AcceptDialog; Button_Value : Godot.Button.Button'Class);
 
+   --  Registers a LineEdit in the dialog. When the enter key is pressed, the dialog will be accepted.
    procedure Register_Text_Enter (Self : Godot.AcceptDialog.AcceptDialog; Line_Edit : Godot.LineEdit.LineEdit'Class);
 
+   --  The text displayed by the dialog.
    procedure Set_Text (Self : Godot.AcceptDialog.AcceptDialog; Text : Godot.GString);
 
+   --  The text displayed by the dialog.
    function Get_Text (Self : Godot.AcceptDialog.AcceptDialog) return Godot.GString;
 
+   --  Sets autowrapping for the text in the dialog.
    procedure Set_Autowrap (Self : Godot.AcceptDialog.AcceptDialog; Autowrap : Boolean);
 
+   --  Sets autowrapping for the text in the dialog.
    function Has_Autowrap (Self : Godot.AcceptDialog.AcceptDialog) return Boolean;
 
+   --  The text displayed by the OK button (see Get_Ok_Button). If empty, a default text will be used.
    procedure Set_Ok_Button_Text (Self : Godot.AcceptDialog.AcceptDialog; Text : Godot.GString);
 
+   --  The text displayed by the OK button (see Get_Ok_Button). If empty, a default text will be used.
    function Get_Ok_Button_Text (Self : Godot.AcceptDialog.AcceptDialog) return Godot.GString;
 
    --  Make Extended, an Ada type derived from AcceptDialog, a new Godot class named Name. Give the procedures
@@ -67,51 +115,88 @@ package Godot.AcceptDialog is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Virtual method to be implemented by the user. Overrides the value returned by
+      --  Get_Contents_Minimum_Size. (Godot's _get_contents_minimum_size; in full: Godot.Window.Extension)
       Get_Contents_Minimum_Size :
         access function
           (Self : in out Extended)
           return Godot.Vector2 := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

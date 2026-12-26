@@ -9,11 +9,40 @@ with Godot.Signals;
 
 package Godot.PackedDataContainer is
 
+   --  Efficiently packs and serializes Array or Dictionary.
+   --
+   --  PackedDataContainer can be used to efficiently store data from untyped containers. The data is packed into
+   --  raw bytes and can be saved to file. Only Array and Dictionary can be stored this way.
+   --  You can retrieve the data by iterating on the container, which will work as if iterating on the packed
+   --  data itself. If the packed container is a Dictionary, the data can be retrieved by key names
+   --  (String/StringName only).
+   --
+   --    var data = { "key": "value", "another_key": 123, "lock": Vector2() }
+   --    var packed = PackedDataContainer.new()
+   --    packed.pack(data)
+   --    ResourceSaver.save(packed, "packed_data.res")
+   --
+   --
+   --    var container = load("packed_data.res")
+   --    for key in container:
+   --        prints(key, container[key])
+   --
+   --  Prints:
+   --
+   --    key value
+   --    lock (0, 0)
+   --    another_key 123
+   --
+   --  Nested containers will be packed recursively. While iterating, they will be returned as
+   --  PackedDataContainerRef.
    type PackedDataContainer is new Godot.Resource.Resource with null record;
 
    --  A new PackedDataContainer, like PackedDataContainer.new () in GDScript.
    function Create return PackedDataContainer'Class;
 
+   --  Packs the given container into a binary representation. The Value must be either Array or Dictionary, any
+   --  other type will result in invalid data error.
+   --  Note: Subsequent calls to this method will overwrite the existing data.
    function Pack
      (Self  : Godot.PackedDataContainer.PackedDataContainer;
       Value : Godot.Variant) return Godot.Global_Scope.Error;
@@ -21,6 +50,7 @@ package Godot.PackedDataContainer is
    --  Pack, raising Godot_Error unless the result is OK.
    procedure Pack (Self : Godot.PackedDataContainer.PackedDataContainer; Value : Godot.Variant);
 
+   --  Returns the size of the packed container (see Array.Size and Dictionary.Size).
    function Size (Self : Godot.PackedDataContainer.PackedDataContainer) return Integer;
 
    --  Make Extended, an Ada type derived from PackedDataContainer, a new Godot class named Name. Give the
@@ -35,16 +65,26 @@ package Godot.PackedDataContainer is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

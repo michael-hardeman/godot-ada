@@ -11,61 +11,95 @@ limited with Godot.OpenXRHapticBase;
 
 package Godot.OpenXRDpadBindingModifier is
 
+   --  The DPad binding modifier converts an axis input to a dpad output.
+   --
+   --  The DPad binding modifier converts an axis input to a dpad output, emulating a DPad. New input paths for
+   --  each dpad direction will be added to the interaction profile. When bound to actions the DPad emulation
+   --  will be activated. You should not combine dpad inputs with normal inputs in the same action set for the
+   --  same control, this will result in an error being returned when suggested bindings are submitted to OpenXR.
+   --  See XR_EXT_dpad_binding
+   --  (https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html#XR_EXT_dpad_binding) for in-depth details.
+   --  Note: If the DPad binding modifier extension is enabled, all dpad binding paths will be available in the
+   --  action map. Adding the modifier to an interaction profile allows you to further customize the behavior.
    type OpenXRDpadBindingModifier is new Godot.OpenXRIPBindingModifier.OpenXRIPBindingModifier with null record;
 
    --  A new OpenXRDpadBindingModifier, like OpenXRDpadBindingModifier.new () in GDScript.
    function Create return OpenXRDpadBindingModifier'Class;
 
+   --  Action set for which this dpad binding modifier is active.
    procedure Set_Action_Set
      (Self       : Godot.OpenXRDpadBindingModifier.OpenXRDpadBindingModifier;
       Action_Set : Godot.OpenXRActionSet.OpenXRActionSet'Class);
 
+   --  Action set for which this dpad binding modifier is active.
    function Get_Action_Set
      (Self : Godot.OpenXRDpadBindingModifier.OpenXRDpadBindingModifier)
      return Godot.OpenXRActionSet.OpenXRActionSet'Class;
 
+   --  Input path for this dpad binding modifier.
    procedure Set_Input_Path
      (Self       : Godot.OpenXRDpadBindingModifier.OpenXRDpadBindingModifier;
       Input_Path : Godot.GString);
 
+   --  Input path for this dpad binding modifier.
    function Get_Input_Path (Self : Godot.OpenXRDpadBindingModifier.OpenXRDpadBindingModifier) return Godot.GString;
 
+   --  When our input value is equal or larger than this value, our dpad in that direction becomes true. It stays
+   --  true until it falls under the threshold_released value.
    procedure Set_Threshold (Self : Godot.OpenXRDpadBindingModifier.OpenXRDpadBindingModifier; Threshold : Float);
 
+   --  When our input value is equal or larger than this value, our dpad in that direction becomes true. It stays
+   --  true until it falls under the threshold_released value.
    function Get_Threshold (Self : Godot.OpenXRDpadBindingModifier.OpenXRDpadBindingModifier) return Float;
 
+   --  When our input value falls below this, our output becomes false.
    procedure Set_Threshold_Released
      (Self               : Godot.OpenXRDpadBindingModifier.OpenXRDpadBindingModifier;
       Threshold_Released : Float);
 
+   --  When our input value falls below this, our output becomes false.
    function Get_Threshold_Released (Self : Godot.OpenXRDpadBindingModifier.OpenXRDpadBindingModifier) return Float;
 
+   --  Center region in which our center position of our dpad return true.
    procedure Set_Center_Region
      (Self          : Godot.OpenXRDpadBindingModifier.OpenXRDpadBindingModifier;
       Center_Region : Float);
 
+   --  Center region in which our center position of our dpad return true.
    function Get_Center_Region (Self : Godot.OpenXRDpadBindingModifier.OpenXRDpadBindingModifier) return Float;
 
+   --  The angle of each wedge that identifies the 4 directions of the emulated dpad.
    procedure Set_Wedge_Angle (Self : Godot.OpenXRDpadBindingModifier.OpenXRDpadBindingModifier; Wedge_Angle : Float);
 
+   --  The angle of each wedge that identifies the 4 directions of the emulated dpad.
    function Get_Wedge_Angle (Self : Godot.OpenXRDpadBindingModifier.OpenXRDpadBindingModifier) return Float;
 
+   --  If false, when the joystick enters a new dpad zone this becomes true.
+   --  If true, when the joystick remains in active dpad zone, this remains true even if we overlap with another
+   --  zone.
    procedure Set_Is_Sticky (Self : Godot.OpenXRDpadBindingModifier.OpenXRDpadBindingModifier; Is_Sticky : Boolean);
 
+   --  If false, when the joystick enters a new dpad zone this becomes true.
+   --  If true, when the joystick remains in active dpad zone, this remains true even if we overlap with another
+   --  zone.
    function Get_Is_Sticky (Self : Godot.OpenXRDpadBindingModifier.OpenXRDpadBindingModifier) return Boolean;
 
+   --  Haptic pulse to emit when the user presses the input.
    procedure Set_On_Haptic
      (Self   : Godot.OpenXRDpadBindingModifier.OpenXRDpadBindingModifier;
       Haptic : Godot.OpenXRHapticBase.OpenXRHapticBase'Class);
 
+   --  Haptic pulse to emit when the user presses the input.
    function Get_On_Haptic
      (Self : Godot.OpenXRDpadBindingModifier.OpenXRDpadBindingModifier)
      return Godot.OpenXRHapticBase.OpenXRHapticBase'Class;
 
+   --  Haptic pulse to emit when the user releases the input.
    procedure Set_Off_Haptic
      (Self   : Godot.OpenXRDpadBindingModifier.OpenXRDpadBindingModifier;
       Haptic : Godot.OpenXRHapticBase.OpenXRHapticBase'Class);
 
+   --  Haptic pulse to emit when the user releases the input.
    function Get_Off_Haptic
      (Self : Godot.OpenXRDpadBindingModifier.OpenXRDpadBindingModifier)
      return Godot.OpenXRHapticBase.OpenXRHapticBase'Class;
@@ -82,24 +116,39 @@ package Godot.OpenXRDpadBindingModifier is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Return the description of this class that is used for the title bar of the binding modifier editor.
+      --  (Godot's _get_description; in full: Godot.OpenXRBindingModifier.Extension)
       Get_Description :
         access function
           (Self : in out Extended)
           return Godot.GString := null;
+      --  Returns the data that is sent to OpenXR when submitting the suggested interacting bindings this
+      --  modifier is a part of. (Godot's _get_ip_modification; in full:
+      --  Godot.OpenXRBindingModifier.Extension)
       Get_Ip_Modification :
         access function
           (Self : in out Extended)
           return Godot.PackedByteArray := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

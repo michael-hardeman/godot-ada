@@ -9,13 +9,20 @@ with Godot.Signals;
 
 package Godot.PhysicsCastMotionResult2D is
 
+   --  Stores the result of a shape motion cast query.
+   --
+   --  This class contains the safe and unsafe fractions computed by PhysicsDirectSpaceState2D.Cast_Motion_Into.
+   --  Note: For optimal performance results, it is recommended to create this object in advance, store it, and
+   --  reuse it for every subsequent query.
    type PhysicsCastMotionResult2D is new Godot.RefCounted.RefCounted with null record;
 
    --  A new PhysicsCastMotionResult2D, like PhysicsCastMotionResult2D.new () in GDScript.
    function Create return PhysicsCastMotionResult2D'Class;
 
+   --  The maximum fraction of the motion that can be made without a collision.
    function Get_Safe_Fraction (Self : Godot.PhysicsCastMotionResult2D.PhysicsCastMotionResult2D) return Float;
 
+   --  The minimum fraction of the distance that must be moved for a collision.
    function Get_Unsafe_Fraction (Self : Godot.PhysicsCastMotionResult2D.PhysicsCastMotionResult2D) return Float;
 
    --  Make Extended, an Ada type derived from PhysicsCastMotionResult2D, a new Godot class named Name. Give the

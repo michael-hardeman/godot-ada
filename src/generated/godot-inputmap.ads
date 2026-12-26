@@ -10,6 +10,10 @@ limited with Godot.InputEvent;
 
 package Godot.InputMap is
 
+   --  A singleton that manages all InputEventActions.
+   --
+   --  Manages all InputEventAction which can be created/modified from the project settings menu Project >
+   --  Project Settings > Input Map or in code with Add_Action and Action_Add_Event. See Node.Input.
    type InputMap is new Godot.Object.Object with null record;
 
    --  The engine's one instance of this class.
@@ -18,53 +22,75 @@ package Godot.InputMap is
    --  A new InputMap, like InputMap.new () in GDScript.
    function Create return InputMap'Class;
 
+   --  Returns true if the InputMap has a registered action with the given name.
    function Has_Action (Self : Godot.InputMap.InputMap; Action : Godot.StringName) return Boolean;
 
+   --  Returns an array of all actions in the InputMap.
    --  Godot types: the result is Array[StringName].
    function Get_Actions (Self : Godot.InputMap.InputMap) return Godot.GArray;
 
+   --  Adds an empty action to the InputMap with a configurable Deadzone.
+   --  An InputEvent can then be added to this action with Action_Add_Event.
    procedure Add_Action
      (Self     : Godot.InputMap.InputMap;
       Action   : Godot.StringName;
       Deadzone : Float := 0.2);
 
+   --  Removes an action from the InputMap.
    procedure Erase_Action (Self : Godot.InputMap.InputMap; Action : Godot.StringName);
 
+   --  Returns the human-readable description of the given action.
    function Get_Action_Description (Self : Godot.InputMap.InputMap; Action : Godot.StringName) return Godot.GString;
 
+   --  Sets a deadzone value for the action.
    procedure Action_Set_Deadzone
      (Self     : Godot.InputMap.InputMap;
       Action   : Godot.StringName;
       Deadzone : Float);
 
+   --  Returns a deadzone value for the action.
    function Action_Get_Deadzone (Self : Godot.InputMap.InputMap; Action : Godot.StringName) return Float;
 
+   --  Adds an InputEvent to an action. This InputEvent will trigger the action.
    procedure Action_Add_Event
      (Self   : Godot.InputMap.InputMap;
       Action : Godot.StringName;
       Event  : Godot.InputEvent.InputEvent'Class);
 
+   --  Returns true if the action has the given InputEvent associated with it.
    function Action_Has_Event
      (Self   : Godot.InputMap.InputMap;
       Action : Godot.StringName;
       Event  : Godot.InputEvent.InputEvent'Class) return Boolean;
 
+   --  Removes an InputEvent from an action.
    procedure Action_Erase_Event
      (Self   : Godot.InputMap.InputMap;
       Action : Godot.StringName;
       Event  : Godot.InputEvent.InputEvent'Class);
 
+   --  Removes all events from an action.
    procedure Action_Erase_Events (Self : Godot.InputMap.InputMap; Action : Godot.StringName);
 
+   --  Returns an array of InputEvents associated with a given action.
+   --  Note: When used in the editor (e.g. a tool script or EditorPlugin), this method will return events for the
+   --  editor action. If you want to access your project's input binds from the editor, read the input/* settings
+   --  from ProjectSettings.
    --  Godot types: the result is Array[InputEvent].
    function Action_Get_Events (Self : Godot.InputMap.InputMap; Action : Godot.StringName) return Godot.GArray;
 
+   --  Returns true if the given event is part of an existing action. This method ignores keyboard modifiers if
+   --  the given InputEvent is not pressed (for proper release detection). See Action_Has_Event if you don't want
+   --  this behavior.
+   --  If Exact_Match is false, it ignores additional input modifiers for InputEventKey and InputEventMouseButton
+   --  events, and the direction for InputEventJoypadMotion events.
    function Event_Is_Action
      (Self        : Godot.InputMap.InputMap;
       Event       : Godot.InputEvent.InputEvent'Class;
       Action      : Godot.StringName;
       Exact_Match : Boolean := False) return Boolean;
 
+   --  Clears all InputEventAction in the InputMap and load it anew from ProjectSettings.
    procedure Load_From_Project_Settings (Self : Godot.InputMap.InputMap);
 
    --  The methods above, called on the Singleton.

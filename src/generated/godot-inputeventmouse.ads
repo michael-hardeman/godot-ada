@@ -9,20 +9,41 @@ with Godot.Signals;
 
 package Godot.InputEventMouse is
 
+   --  Base input event type for mouse events.
+   --
+   --  Stores general information about mouse events.
    type InputEventMouse is new Godot.InputEventWithModifiers.InputEventWithModifiers with null record;
 
+   --  The mouse button mask identifier, one of or a bitwise combination of the MouseButton button masks.
    procedure Set_Button_Mask
      (Self        : Godot.InputEventMouse.InputEventMouse;
       Button_Mask : Godot.Global_Scope.MouseButtonMask);
 
+   --  The mouse button mask identifier, one of or a bitwise combination of the MouseButton button masks.
    function Get_Button_Mask (Self : Godot.InputEventMouse.InputEventMouse) return Godot.Global_Scope.MouseButtonMask;
 
+   --  When received in Node.Input or Node.Unhandled_Input, returns the mouse's position in the Viewport this
+   --  Node is in using the coordinate system of this Viewport.
+   --  When received in Control.Gui_Input, returns the mouse's position in the Control using the local coordinate
+   --  system of the Control.
    procedure Set_Position (Self : Godot.InputEventMouse.InputEventMouse; Position : Godot.Vector2);
 
+   --  When received in Node.Input or Node.Unhandled_Input, returns the mouse's position in the Viewport this
+   --  Node is in using the coordinate system of this Viewport.
+   --  When received in Control.Gui_Input, returns the mouse's position in the Control using the local coordinate
+   --  system of the Control.
    function Get_Position (Self : Godot.InputEventMouse.InputEventMouse) return Godot.Vector2;
 
+   --  When received in Node.Input or Node.Unhandled_Input, returns the mouse's position in the root Viewport
+   --  using the coordinate system of the root Viewport.
+   --  When received in Control.Gui_Input, returns the mouse's position in the CanvasLayer that the Control is in
+   --  using the coordinate system of the CanvasLayer.
    procedure Set_Global_Position (Self : Godot.InputEventMouse.InputEventMouse; Global_Position : Godot.Vector2);
 
+   --  When received in Node.Input or Node.Unhandled_Input, returns the mouse's position in the root Viewport
+   --  using the coordinate system of the root Viewport.
+   --  When received in Control.Gui_Input, returns the mouse's position in the CanvasLayer that the Control is in
+   --  using the coordinate system of the CanvasLayer.
    function Get_Global_Position (Self : Godot.InputEventMouse.InputEventMouse) return Godot.Vector2;
 
    --  Make Extended, an Ada type derived from InputEventMouse, a new Godot class named Name. Give the procedures
@@ -36,16 +57,26 @@ package Godot.InputEventMouse is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

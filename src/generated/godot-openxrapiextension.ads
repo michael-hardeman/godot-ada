@@ -12,11 +12,20 @@ limited with Godot.OpenXRExtensionWrapper;
 
 package Godot.OpenXRAPIExtension is
 
+   --  Makes the OpenXR API available for GDExtension.
+   --
+   --  OpenXRAPIExtension makes OpenXR available for GDExtension. It provides the OpenXR API to GDExtension
+   --  through the Get_Instance_Proc_Addr method, and the OpenXR instance through Get_Instance.
+   --  It also provides methods for querying the status of OpenXR initialization, and helper methods for ease of
+   --  use of the API with GDExtension.
    type OpenXRAPIExtension is new Godot.RefCounted.RefCounted with null record;
 
    type OpenXRAlphaBlendModeSupport is
+      --  Means that XRInterface.XR_ENV_BLEND_MODE_ALPHA_BLEND isn't supported at all.
      (OPENXR_ALPHA_BLEND_MODE_SUPPORT_NONE,
+      --  Means that XRInterface.XR_ENV_BLEND_MODE_ALPHA_BLEND is really supported.
       OPENXR_ALPHA_BLEND_MODE_SUPPORT_REAL,
+      --  Means that XRInterface.XR_ENV_BLEND_MODE_ALPHA_BLEND is emulated.
       OPENXR_ALPHA_BLEND_MODE_SUPPORT_EMULATING);
    for OpenXRAlphaBlendModeSupport use
      (OPENXR_ALPHA_BLEND_MODE_SUPPORT_NONE => 0,
@@ -27,134 +36,219 @@ package Godot.OpenXRAPIExtension is
    --  A new OpenXRAPIExtension, like OpenXRAPIExtension.new () in GDScript.
    function Create return OpenXRAPIExtension'Class;
 
+   --  Returns the version of OpenXR that was initialized. Only valid after the OpenXR instance has been created.
+   --  See XR_MAKE_VERSION (https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html#XR_MAKE_VERSION) for
+   --  how the version is calculated.
    function Get_Openxr_Version (Self : Godot.OpenXRAPIExtension.OpenXRAPIExtension) return Interfaces.Unsigned_64;
 
+   --  Returns the XrInstance (https://registry.khronos.org/OpenXR/specs/1.0/man/html/XrInstance.html) created
+   --  during the initialization of the OpenXR API.
    function Get_Instance (Self : Godot.OpenXRAPIExtension.OpenXRAPIExtension) return Interfaces.Unsigned_64;
 
+   --  Returns the ID of the system, which is an XrSystemId
+   --  (https://registry.khronos.org/OpenXR/specs/1.0/man/html/XrSystemId.html) cast to an integer.
    function Get_System_Id (Self : Godot.OpenXRAPIExtension.OpenXRAPIExtension) return Interfaces.Unsigned_64;
 
+   --  Returns the OpenXR session, which is an XrSession
+   --  (https://registry.khronos.org/OpenXR/specs/1.0/man/html/XrSession.html) cast to an integer.
    function Get_Session (Self : Godot.OpenXRAPIExtension.OpenXRAPIExtension) return Interfaces.Unsigned_64;
 
+   --  Creates a Transform3D from an XrPosef
+   --  (https://registry.khronos.org/OpenXR/specs/1.0/man/html/XrPosef.html).
    function Transform_From_Pose
      (Self : Godot.OpenXRAPIExtension.OpenXRAPIExtension;
       Pose : System.Address) return Godot.Transform3D;
 
+   --  Returns true if the provided XrResult
+   --  (https://registry.khronos.org/OpenXR/specs/1.0/man/html/XrResult.html) (cast to an integer) is successful.
+   --  Otherwise returns false and prints the XrResult
+   --  (https://registry.khronos.org/OpenXR/specs/1.0/man/html/XrResult.html) converted to a string, with the
+   --  specified additional information.
    function Xr_Result
      (Self         : Godot.OpenXRAPIExtension.OpenXRAPIExtension;
       Result_Value : Interfaces.Unsigned_64;
       Format       : Godot.GString;
       Args         : Godot.GArray) return Boolean;
 
+   --  Returns true if OpenXR is enabled.
    function Openxr_Is_Enabled (Check_Run_In_Editor : Boolean) return Boolean;
 
+   --  Returns the function pointer of the OpenXR function with the specified name, cast to an integer. If the
+   --  function with the given name does not exist, the method returns 0.
+   --  Note: openxr/util.h contains utility macros for acquiring OpenXR functions, e.g.
+   --  GDEXTENSION_INIT_XR_FUNC_V(xrCreateAction).
    function Get_Instance_Proc_Addr
      (Self : Godot.OpenXRAPIExtension.OpenXRAPIExtension;
       Name : Godot.GString) return Interfaces.Unsigned_64;
 
+   --  Returns an error string for the given XrResult
+   --  (https://registry.khronos.org/OpenXR/specs/1.0/man/html/XrResult.html).
    function Get_Error_String
      (Self         : Godot.OpenXRAPIExtension.OpenXRAPIExtension;
       Result_Value : Interfaces.Unsigned_64) return Godot.GString;
 
+   --  Returns the name of the specified swapchain format.
    function Get_Swapchain_Format_Name
      (Self             : Godot.OpenXRAPIExtension.OpenXRAPIExtension;
       Swapchain_Format : Long_Long_Integer) return Godot.GString;
 
+   --  Set the object name of an OpenXR object, used for debug output. Object_Type must be a valid OpenXR
+   --  XrObjectType enum and Object_Handle must be a valid OpenXR object handle.
    procedure Set_Object_Name
      (Self          : Godot.OpenXRAPIExtension.OpenXRAPIExtension;
       Object_Type   : Long_Long_Integer;
       Object_Handle : Interfaces.Unsigned_64;
       Object_Name   : Godot.GString);
 
+   --  Begins a new debug label region, this label will be reported in debug messages for any calls following
+   --  this until End_Debug_Label_Region is called. Debug labels can be stacked.
    procedure Begin_Debug_Label_Region
      (Self       : Godot.OpenXRAPIExtension.OpenXRAPIExtension;
       Label_Name : Godot.GString);
 
+   --  Marks the end of a debug label region. Removes the latest debug label region added by calling
+   --  Begin_Debug_Label_Region.
    procedure End_Debug_Label_Region (Self : Godot.OpenXRAPIExtension.OpenXRAPIExtension);
 
+   --  Inserts a debug label, this label is reported in any debug message resulting from the OpenXR calls that
+   --  follows, until any of Begin_Debug_Label_Region, End_Debug_Label_Region, or Insert_Debug_Label is called.
    procedure Insert_Debug_Label (Self : Godot.OpenXRAPIExtension.OpenXRAPIExtension; Label_Name : Godot.GString);
 
+   --  Returns the number of views. It is usually two, one for each eye, but may differ with different view
+   --  configurations.
    function Get_View_Count (Self : Godot.OpenXRAPIExtension.OpenXRAPIExtension) return Interfaces.Unsigned_32;
 
+   --  Returns the view count for the primary viewport.
    function Get_Primary_View_Count (Self : Godot.OpenXRAPIExtension.OpenXRAPIExtension) return Interfaces.Unsigned_32;
 
+   --  Returns the view configuration type, which is an XrViewConfigurationType
+   --  (https://registry.khronos.org/OpenXR/specs/1.0/man/html/XrViewConfigurationType.html) cast to an integer.
    function Get_View_Configuration (Self : Godot.OpenXRAPIExtension.OpenXRAPIExtension) return Interfaces.Unsigned_64;
 
+   --  Returns true if OpenXR is initialized.
    function Is_Initialized (Self : Godot.OpenXRAPIExtension.OpenXRAPIExtension) return Boolean;
 
+   --  Returns true if OpenXR is running (xrBeginSession
+   --  (https://registry.khronos.org/OpenXR/specs/1.0/man/html/xrBeginSession.html) was successfully called and
+   --  the swapchains were created).
    function Is_Running (Self : Godot.OpenXRAPIExtension.OpenXRAPIExtension) return Boolean;
 
+   --  Sets the reference space used by OpenXR to the given XrSpace
+   --  (https://registry.khronos.org/OpenXR/specs/1.0/man/html/XrSpace.html) (cast to a void *).
    procedure Set_Custom_Play_Space (Self : Godot.OpenXRAPIExtension.OpenXRAPIExtension; Space : System.Address);
 
+   --  Returns the play space, which is an XrSpace
+   --  (https://registry.khronos.org/OpenXR/specs/1.0/man/html/XrSpace.html) cast to an integer.
    function Get_Play_Space (Self : Godot.OpenXRAPIExtension.OpenXRAPIExtension) return Interfaces.Unsigned_64;
 
+   --  Returns the predicted display timing for the current frame.
    function Get_Predicted_Display_Time (Self : Godot.OpenXRAPIExtension.OpenXRAPIExtension) return Long_Long_Integer;
 
+   --  Returns the predicted display timing for the next frame.
    function Get_Next_Frame_Time (Self : Godot.OpenXRAPIExtension.OpenXRAPIExtension) return Long_Long_Integer;
 
+   --  Returns true if OpenXR is initialized for rendering with an XR viewport.
    function Can_Render (Self : Godot.OpenXRAPIExtension.OpenXRAPIExtension) return Boolean;
 
+   --  Returns the RID corresponding to an Action of a matching name, optionally limited to a specified action
+   --  set.
    function Find_Action
      (Self       : Godot.OpenXRAPIExtension.OpenXRAPIExtension;
       Name       : Godot.GString;
       Action_Set : Godot.RID) return Godot.RID;
 
+   --  Returns the corresponding XrAction OpenXR handle for the given action RID.
    function Action_Get_Handle
      (Self   : Godot.OpenXRAPIExtension.OpenXRAPIExtension;
       Action : Godot.RID) return Interfaces.Unsigned_64;
 
+   --  Returns the corresponding XRHandTrackerEXT handle for the given hand index value.
    function Get_Hand_Tracker
      (Self       : Godot.OpenXRAPIExtension.OpenXRAPIExtension;
       Hand_Index : Integer) return Interfaces.Unsigned_64;
 
+   --  Registers the given extension as a composition layer provider.
+   --  Note: This cannot be called after the OpenXR session has started. However, it can be called in
+   --  OpenXRExtensionWrapper.On_Session_Created.
    procedure Register_Composition_Layer_Provider
      (Self      : Godot.OpenXRAPIExtension.OpenXRAPIExtension;
       Extension : Godot.OpenXRExtensionWrapper.OpenXRExtensionWrapper'Class);
 
+   --  Unregisters the given extension as a composition layer provider.
+   --  Note: This cannot be called while the OpenXR session is still running.
    procedure Unregister_Composition_Layer_Provider
      (Self      : Godot.OpenXRAPIExtension.OpenXRAPIExtension;
       Extension : Godot.OpenXRExtensionWrapper.OpenXRExtensionWrapper'Class);
 
+   --  Registers the given extension as a provider of additional data structures to projections views.
+   --  Note: This cannot be called after the OpenXR session has started. However, it can be called in
+   --  OpenXRExtensionWrapper.On_Session_Created.
    procedure Register_Projection_Views_Extension
      (Self      : Godot.OpenXRAPIExtension.OpenXRAPIExtension;
       Extension : Godot.OpenXRExtensionWrapper.OpenXRExtensionWrapper'Class);
 
+   --  Unregisters the given extension as a provider of additional data structures to projections views.
+   --  Note: This cannot be called while the OpenXR session is still running.
    procedure Unregister_Projection_Views_Extension
      (Self      : Godot.OpenXRAPIExtension.OpenXRAPIExtension;
       Extension : Godot.OpenXRExtensionWrapper.OpenXRExtensionWrapper'Class);
 
+   --  Registers the given extension as modifying frame info via the
+   --  OpenXRExtensionWrapper.Set_Frame_Wait_Info_And_Get_Next_Pointer,
+   --  OpenXRExtensionWrapper.Set_View_Locate_Info_And_Get_Next_Pointer, or
+   --  OpenXRExtensionWrapper.Set_Frame_End_Info_And_Get_Next_Pointer virtual methods.
+   --  Note: This cannot be called after the OpenXR session has started. However, it can be called in
+   --  OpenXRExtensionWrapper.On_Session_Created.
    procedure Register_Frame_Info_Extension
      (Self      : Godot.OpenXRAPIExtension.OpenXRAPIExtension;
       Extension : Godot.OpenXRExtensionWrapper.OpenXRExtensionWrapper'Class);
 
+   --  Unregisters the given extension as modifying frame info.
+   --  Note: This cannot be called while the OpenXR session is still running.
    procedure Unregister_Frame_Info_Extension
      (Self      : Godot.OpenXRAPIExtension.OpenXRAPIExtension;
       Extension : Godot.OpenXRExtensionWrapper.OpenXRExtensionWrapper'Class);
 
+   --  Registers the given extension as modifying XrCompositionLayerProjection via the
+   --  OpenXRExtensionWrapper.Set_Projection_Layer_And_Get_Next_Pointer virtual method.
+   --  Note: This cannot be called after the OpenXR session has started. However, it can be called in
+   --  OpenXRExtensionWrapper.On_Session_Created.
    procedure Register_Projection_Layer_Extension
      (Self      : Godot.OpenXRAPIExtension.OpenXRAPIExtension;
       Extension : Godot.OpenXRExtensionWrapper.OpenXRExtensionWrapper'Class);
 
+   --  Unregisters the given extension as modifying XrCompositionLayerProjection.
+   --  Note: This cannot be called while the OpenXR session is still running.
    procedure Unregister_Projection_Layer_Extension
      (Self      : Godot.OpenXRAPIExtension.OpenXRAPIExtension;
       Extension : Godot.OpenXRExtensionWrapper.OpenXRExtensionWrapper'Class);
 
+   --  Returns the near boundary value of the camera frustum.
+   --  Note: This is only accessible in the render thread.
    function Get_Render_State_Z_Near (Self : Godot.OpenXRAPIExtension.OpenXRAPIExtension) return Long_Float;
 
+   --  Returns the far boundary value of the camera frustum.
+   --  Note: This is only accessible in the render thread.
    function Get_Render_State_Z_Far (Self : Godot.OpenXRAPIExtension.OpenXRAPIExtension) return Long_Float;
 
+   --  Sets the render target of the velocity texture.
    procedure Set_Velocity_Texture (Self : Godot.OpenXRAPIExtension.OpenXRAPIExtension; Render_Target : Godot.RID);
 
+   --  Sets the render target of the velocity depth texture.
    procedure Set_Velocity_Depth_Texture
      (Self          : Godot.OpenXRAPIExtension.OpenXRAPIExtension;
       Render_Target : Godot.RID);
 
+   --  Sets the target size of the velocity and velocity depth textures.
    procedure Set_Velocity_Target_Size
      (Self        : Godot.OpenXRAPIExtension.OpenXRAPIExtension;
       Target_Size : Godot.Vector2i);
 
+   --  Returns an array of supported swapchain formats.
    function Get_Supported_Swapchain_Formats
      (Self : Godot.OpenXRAPIExtension.OpenXRAPIExtension) return Godot.PackedInt64Array;
 
+   --  Returns a pointer to a new swapchain created using the provided parameters.
    function Openxr_Swapchain_Create
      (Self             : Godot.OpenXRAPIExtension.OpenXRAPIExtension;
       Create_Flags     : Interfaces.Unsigned_64;
@@ -165,37 +259,51 @@ package Godot.OpenXRAPIExtension is
       Sample_Count     : Interfaces.Unsigned_32;
       Array_Size       : Interfaces.Unsigned_32) return Interfaces.Unsigned_64;
 
+   --  Destroys the provided swapchain and frees it from memory.
    procedure Openxr_Swapchain_Free
      (Self      : Godot.OpenXRAPIExtension.OpenXRAPIExtension;
       Swapchain : Interfaces.Unsigned_64);
 
+   --  Returns the XrSwapchain handle of the provided swapchain.
    function Openxr_Swapchain_Get_Swapchain
      (Self      : Godot.OpenXRAPIExtension.OpenXRAPIExtension;
       Swapchain : Interfaces.Unsigned_64) return Interfaces.Unsigned_64;
 
+   --  Acquires the image of the provided swapchain.
    procedure Openxr_Swapchain_Acquire
      (Self      : Godot.OpenXRAPIExtension.OpenXRAPIExtension;
       Swapchain : Interfaces.Unsigned_64);
 
+   --  Returns the RID of the provided swapchain's image.
    function Openxr_Swapchain_Get_Image
      (Self      : Godot.OpenXRAPIExtension.OpenXRAPIExtension;
       Swapchain : Interfaces.Unsigned_64) return Godot.RID;
 
+   --  Releases the image of the provided swapchain.
    procedure Openxr_Swapchain_Release
      (Self      : Godot.OpenXRAPIExtension.OpenXRAPIExtension;
       Swapchain : Interfaces.Unsigned_64);
 
+   --  Returns a pointer to the render state's XrCompositionLayerProjection struct.
+   --  Note: This method should only be called from the rendering thread.
    function Get_Projection_Layer (Self : Godot.OpenXRAPIExtension.OpenXRAPIExtension) return Interfaces.Unsigned_64;
 
+   --  Sets the render region to Render_Region, overriding the normal render target's rect.
    procedure Set_Render_Region (Self : Godot.OpenXRAPIExtension.OpenXRAPIExtension; Render_Region : Godot.Rect2i);
 
+   --  If set to true, an OpenXR extension is loaded which is capable of emulating the
+   --  XRInterface.XR_ENV_BLEND_MODE_ALPHA_BLEND blend mode.
    procedure Set_Emulate_Environment_Blend_Mode_Alpha_Blend
      (Self    : Godot.OpenXRAPIExtension.OpenXRAPIExtension;
       Enabled : Boolean);
 
+   --  Returns OpenXRAPIExtension.OpenXRAlphaBlendModeSupport denoting if
+   --  XRInterface.XR_ENV_BLEND_MODE_ALPHA_BLEND is really supported, emulated or not supported at all.
    function Is_Environment_Blend_Mode_Alpha_Supported
      (Self : Godot.OpenXRAPIExtension.OpenXRAPIExtension) return Godot.OpenXRAPIExtension.OpenXRAlphaBlendModeSupport;
 
+   --  Request the recommended resolution from the OpenXR runtime and update the main swapchain size if it has
+   --  changed.
    procedure Update_Main_Swapchain_Size (Self : Godot.OpenXRAPIExtension.OpenXRAPIExtension);
 
    --  Make Extended, an Ada type derived from OpenXRAPIExtension, a new Godot class named Name. Give the

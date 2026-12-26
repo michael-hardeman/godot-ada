@@ -9,95 +9,201 @@ with Godot.Signals;
 
 package Godot.AStar2D is
 
+   --  An implementation of A* for finding the shortest path between two vertices on a connected graph in 2D
+   --  space.
+   --
+   --  An implementation of the A* algorithm, used to find the shortest path between two vertices on a connected
+   --  graph in 2D space.
+   --  See AStar3D for a more thorough explanation on how to use this class. AStar2D is a wrapper for AStar3D
+   --  that enforces 2D coordinates.
    type AStar2D is new Godot.RefCounted.RefCounted with null record;
 
    --  A new AStar2D, like AStar2D.new () in GDScript.
    function Create return AStar2D'Class;
 
+   --  Returns the next available point ID with no point associated to it.
    function Get_Available_Point_Id (Self : Godot.AStar2D.AStar2D) return Long_Long_Integer;
 
+   --  Adds a new point at the given position with the given identifier. The Id must be 0 or larger, and the
+   --  Weight_Scale must be 0.0 or greater.
+   --  The Weight_Scale is multiplied by the result of Compute_Cost when determining the overall cost of
+   --  traveling across a segment from a neighboring point to this point. Thus, all else being equal, the
+   --  algorithm prefers points with lower Weight_Scales to form a path.
+   --
+   --    var astar = AStar2D.new()
+   --    astar.add_point(1, Vector2(1, 0), 4) # Adds the point (1, 0) with weight_scale 4 and id 1
+   --
+   --  If there already exists a point for the given Id, its position and weight scale are updated to the given
+   --  values.
    procedure Add_Point
      (Self         : Godot.AStar2D.AStar2D;
       Id           : Long_Long_Integer;
       Position     : Godot.Vector2;
       Weight_Scale : Float := 1.0);
 
+   --  Returns the position of the point associated with the given Id.
    function Get_Point_Position (Self : Godot.AStar2D.AStar2D; Id : Long_Long_Integer) return Godot.Vector2;
 
+   --  Sets the Position for the point with the given Id.
    procedure Set_Point_Position
      (Self     : Godot.AStar2D.AStar2D;
       Id       : Long_Long_Integer;
       Position : Godot.Vector2);
 
+   --  Returns the weight scale of the point associated with the given Id.
    function Get_Point_Weight_Scale (Self : Godot.AStar2D.AStar2D; Id : Long_Long_Integer) return Float;
 
+   --  Sets the Weight_Scale for the point with the given Id. The Weight_Scale is multiplied by the result of
+   --  Compute_Cost when determining the overall cost of traveling across a segment from a neighboring point to
+   --  this point.
    procedure Set_Point_Weight_Scale
      (Self         : Godot.AStar2D.AStar2D;
       Id           : Long_Long_Integer;
       Weight_Scale : Float);
 
+   --  Removes the point associated with the given Id from the points pool.
    procedure Remove_Point (Self : Godot.AStar2D.AStar2D; Id : Long_Long_Integer);
 
+   --  Returns whether a point associated with the given Id exists.
    function Has_Point (Self : Godot.AStar2D.AStar2D; Id : Long_Long_Integer) return Boolean;
 
+   --  Returns an array with the IDs of the points that form the connection with the given point.
+   --
+   --    var astar = AStar2D.new()
+   --    astar.add_point(1, Vector2(0, 0))
+   --    astar.add_point(2, Vector2(0, 1))
+   --    astar.add_point(3, Vector2(1, 1))
+   --    astar.add_point(4, Vector2(2, 0))
+   --
+   --    astar.connect_points(1, 2, true)
+   --    astar.connect_points(1, 3, true)
+   --
+   --    var neighbors = astar.get_point_connections(1) # Returns [2, 3]
    function Get_Point_Connections
      (Self : Godot.AStar2D.AStar2D;
       Id   : Long_Long_Integer) return Godot.PackedInt64Array;
 
+   --  Returns an array of all point IDs.
    function Get_Point_Ids (Self : Godot.AStar2D.AStar2D) return Godot.PackedInt64Array;
 
+   --  If true enables the filtering of neighbors via Filter_Neighbor.
    procedure Set_Neighbor_Filter_Enabled (Self : Godot.AStar2D.AStar2D; Enabled : Boolean);
 
+   --  If true enables the filtering of neighbors via Filter_Neighbor.
    function Is_Neighbor_Filter_Enabled (Self : Godot.AStar2D.AStar2D) return Boolean;
 
+   --  Disables or enables the specified point for pathfinding. Useful for making a temporary obstacle.
    procedure Set_Point_Disabled
      (Self     : Godot.AStar2D.AStar2D;
       Id       : Long_Long_Integer;
       Disabled : Boolean := True);
 
+   --  Returns whether a point is disabled or not for pathfinding. By default, all points are enabled.
    function Is_Point_Disabled (Self : Godot.AStar2D.AStar2D; Id : Long_Long_Integer) return Boolean;
 
+   --  Creates a segment between the given points. If Bidirectional is false, only movement from Id to To_Id is
+   --  allowed, not the reverse direction.
+   --
+   --    var astar = AStar2D.new()
+   --    astar.add_point(1, Vector2(1, 1))
+   --    astar.add_point(2, Vector2(0, 5))
+   --    astar.connect_points(1, 2, false)
    procedure Connect_Points
      (Self          : Godot.AStar2D.AStar2D;
       Id            : Long_Long_Integer;
       To_Id         : Long_Long_Integer;
       Bidirectional : Boolean := True);
 
+   --  Deletes the segment between the given points. If Bidirectional is false, only movement from Id to To_Id is
+   --  prevented, and a unidirectional segment possibly remains.
    procedure Disconnect_Points
      (Self          : Godot.AStar2D.AStar2D;
       Id            : Long_Long_Integer;
       To_Id         : Long_Long_Integer;
       Bidirectional : Boolean := True);
 
+   --  Returns whether there is a connection/segment between the given points. If Bidirectional is false, returns
+   --  whether movement from Id to To_Id is possible through this segment.
    function Are_Points_Connected
      (Self          : Godot.AStar2D.AStar2D;
       Id            : Long_Long_Integer;
       To_Id         : Long_Long_Integer;
       Bidirectional : Boolean := True) return Boolean;
 
+   --  Returns the number of points currently in the points pool.
    function Get_Point_Count (Self : Godot.AStar2D.AStar2D) return Long_Long_Integer;
 
+   --  Returns the capacity of the structure backing the points, useful in conjunction with Reserve_Space.
    function Get_Point_Capacity (Self : Godot.AStar2D.AStar2D) return Long_Long_Integer;
 
+   --  Reserves space internally for Num_Nodes points. Useful if you're adding a known large number of points at
+   --  once, such as points on a grid.
    procedure Reserve_Space (Self : Godot.AStar2D.AStar2D; Num_Nodes : Long_Long_Integer);
 
+   --  Clears all the points and segments.
    procedure Clear (Self : Godot.AStar2D.AStar2D);
 
+   --  Returns the ID of the closest point to To_Position, optionally taking disabled points into account.
+   --  Returns -1 if there are no points in the points pool.
+   --  Note: If several points are the closest to To_Position, the one with the smallest ID will be returned,
+   --  ensuring a deterministic result.
    function Get_Closest_Point
      (Self             : Godot.AStar2D.AStar2D;
       To_Position      : Godot.Vector2;
       Include_Disabled : Boolean := False) return Long_Long_Integer;
 
+   --  Returns the closest position to To_Position that resides inside a segment between two connected points.
+   --
+   --    var astar = AStar2D.new()
+   --    astar.add_point(1, Vector2(0, 0))
+   --    astar.add_point(2, Vector2(0, 5))
+   --    astar.connect_points(1, 2)
+   --    var res = astar.get_closest_position_in_segment(Vector2(3, 3)) # Returns (0, 3)
+   --
+   --  The result is in the segment that goes from y = 0 to y = 5. It's the closest position in the segment to
+   --  the given point.
    function Get_Closest_Position_In_Segment
      (Self        : Godot.AStar2D.AStar2D;
       To_Position : Godot.Vector2) return Godot.Vector2;
 
+   --  Returns an array with the points that are in the path found by AStar2D between the given points. The array
+   --  is ordered from the starting point to the ending point of the path.
+   --  If From_Id point is disabled, returns an empty array (even if from_id == to_id).
+   --  If From_Id point is not disabled, there is no valid path to the target, and Allow_Partial_Path is true,
+   --  returns a path to the point closest to the target that can be reached.
+   --  Note: This method is not thread-safe; it can only be used from a single Thread at a given time. Consider
+   --  using Mutex to ensure exclusive access to one thread to avoid race conditions.
+   --  Additionally, when Allow_Partial_Path is true and To_Id is disabled the search may take an unusually long
+   --  time to finish.
    function Get_Point_Path
      (Self               : Godot.AStar2D.AStar2D;
       From_Id            : Long_Long_Integer;
       To_Id              : Long_Long_Integer;
       Allow_Partial_Path : Boolean := False) return Godot.PackedVector2Array;
 
+   --  Returns an array with the IDs of the points that form the path found by AStar2D between the given points.
+   --  The array is ordered from the starting point to the ending point of the path.
+   --  If From_Id point is disabled, returns an empty array (even if from_id == to_id).
+   --  If From_Id point is not disabled, there is no valid path to the target, and Allow_Partial_Path is true,
+   --  returns a path to the point closest to the target that can be reached.
+   --  Note: When Allow_Partial_Path is true and To_Id is disabled the search may take an unusually long time to
+   --  finish.
+   --
+   --    var astar = AStar2D.new()
+   --    astar.add_point(1, Vector2(0, 0))
+   --    astar.add_point(2, Vector2(0, 1), 1) # Default weight is 1
+   --    astar.add_point(3, Vector2(1, 1))
+   --    astar.add_point(4, Vector2(2, 0))
+   --
+   --    astar.connect_points(1, 2, false)
+   --    astar.connect_points(2, 3, false)
+   --    astar.connect_points(4, 3, false)
+   --    astar.connect_points(1, 4, false)
+   --
+   --    var res = astar.get_id_path(1, 3) # Returns [1, 2, 3]
+   --
+   --  If you change the 2nd point's weight to 3, then the result will be [1, 4, 3] instead, because now even
+   --  though the distance is longer, it's "easier" to get through point 4 than through point 2.
    function Get_Id_Path
      (Self               : Godot.AStar2D.AStar2D;
       From_Id            : Long_Long_Integer;
@@ -115,18 +221,25 @@ package Godot.AStar2D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when neighboring enters processing and if neighbor_filter_enabled is true. If true is
+      --  returned the point will not be processed.
+      --  Note that this function is hidden in the default AStar2D class.
       Filter_Neighbor :
         access function
           (Self        : in out Extended;
            From_Id     : Long_Long_Integer;
            Neighbor_Id : Long_Long_Integer)
           return Boolean := null;
+      --  Called when estimating the cost between a point and the path's ending point.
+      --  Note that this function is hidden in the default AStar2D class.
       Estimate_Cost :
         access function
           (Self    : in out Extended;
            From_Id : Long_Long_Integer;
            End_Id  : Long_Long_Integer)
           return Float := null;
+      --  Called when computing the cost between two connected points.
+      --  Note that this function is hidden in the default AStar2D class.
       Compute_Cost :
         access function
           (Self    : in out Extended;

@@ -9,10 +9,26 @@ with Godot.Signals;
 
 package Godot.PacketPeer is
 
+   --  Abstraction and base class for packet-based protocols.
+   --
+   --  PacketPeer is an abstraction and base class for packet-based protocols (such as UDP). It provides an API
+   --  for sending and receiving packets both as raw data or variables. This makes it easy to transfer data over
+   --  a protocol, without having to encode data as low-level bytes or having to worry about network ordering.
+   --  Note: When exporting to Android, make sure to enable the INTERNET permission in the Android export preset
+   --  before exporting the project or using remote deploy. Otherwise, network communication of any kind will be
+   --  blocked by Android.
    type PacketPeer is new Godot.RefCounted.RefCounted with null record;
 
+   --  Gets a Variant. If Allow_Objects is true, decoding objects is allowed.
+   --  Internally, this uses the same decoding mechanism as the @GlobalScope.Bytes_To_Var method.
+   --  Warning: Deserialized objects can contain code which gets executed. Do not use this option if the
+   --  serialized object comes from untrusted sources to avoid potential security threats such as remote code
+   --  execution.
    function Get_Var (Self : Godot.PacketPeer.PacketPeer; Allow_Objects : Boolean := False) return Godot.Variant;
 
+   --  Sends a Variant as a packet. If Full_Objects is true, encoding objects is allowed (and can potentially
+   --  include code).
+   --  Internally, this uses the same encoding mechanism as the @GlobalScope.Var_To_Bytes method.
    function Put_Var
      (Self         : Godot.PacketPeer.PacketPeer;
       Var          : Godot.Variant;
@@ -24,8 +40,10 @@ package Godot.PacketPeer is
       Var          : Godot.Variant;
       Full_Objects : Boolean := False);
 
+   --  Gets a raw packet.
    function Get_Packet (Self : Godot.PacketPeer.PacketPeer) return Godot.PackedByteArray;
 
+   --  Sends a raw packet.
    function Put_Packet
      (Self   : Godot.PacketPeer.PacketPeer;
       Buffer : Godot.PackedByteArray) return Godot.Global_Scope.Error;
@@ -33,15 +51,27 @@ package Godot.PacketPeer is
    --  Put_Packet, raising Godot_Error unless the result is OK.
    procedure Put_Packet (Self : Godot.PacketPeer.PacketPeer; Buffer : Godot.PackedByteArray);
 
+   --  Returns the error state of the last packet received (via Get_Packet and Get_Var).
    function Get_Packet_Error (Self : Godot.PacketPeer.PacketPeer) return Godot.Global_Scope.Error;
 
    --  Get_Packet_Error, raising Godot_Error unless the result is OK.
    procedure Get_Packet_Error (Self : Godot.PacketPeer.PacketPeer);
 
+   --  Returns the number of packets currently available in the ring-buffer.
    function Get_Available_Packet_Count (Self : Godot.PacketPeer.PacketPeer) return Integer;
 
+   --  Maximum buffer size allowed when encoding Variants. Raise this value to support heavier memory
+   --  allocations.
+   --  The Put_Var method allocates memory on the stack, and the buffer used will grow automatically to the
+   --  closest power of two to match the size of the Variant. If the Variant is bigger than
+   --  encode_buffer_max_size, the method will error out with ERR_OUT_OF_MEMORY.
    function Get_Encode_Buffer_Max_Size (Self : Godot.PacketPeer.PacketPeer) return Integer;
 
+   --  Maximum buffer size allowed when encoding Variants. Raise this value to support heavier memory
+   --  allocations.
+   --  The Put_Var method allocates memory on the stack, and the buffer used will grow automatically to the
+   --  closest power of two to match the size of the Variant. If the Variant is bigger than
+   --  encode_buffer_max_size, the method will error out with ERR_OUT_OF_MEMORY.
    procedure Set_Encode_Buffer_Max_Size (Self : Godot.PacketPeer.PacketPeer; Max_Size : Integer);
 
    --  Make Extended, an Ada type derived from PacketPeer, a new Godot class named Name. Give the procedures that

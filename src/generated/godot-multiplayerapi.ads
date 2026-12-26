@@ -11,11 +11,29 @@ limited with Godot.MultiplayerPeer;
 
 package Godot.MultiplayerAPI is
 
+   --  High-level multiplayer API interface.
+   --
+   --  Base class for high-level multiplayer API implementations. See also MultiplayerPeer.
+   --  By default, SceneTree has a reference to an implementation of this class and uses it to provide
+   --  multiplayer capabilities (i.e. RPCs) across the whole scene.
+   --  It is possible to override the MultiplayerAPI instance used by specific tree branches by calling the
+   --  SceneTree.Set_Multiplayer method, effectively allowing to run both client and server in the same scene.
+   --  It is also possible to extend or replace the default implementation via scripting or native extensions.
+   --  See MultiplayerAPIExtension for details about extensions, SceneMultiplayer for the details about the
+   --  default implementation.
    type MultiplayerAPI is new Godot.RefCounted.RefCounted with null record;
 
    type RPCMode is
+      --  Used with Node.Rpc_Config to disable a method or property for all RPC calls, making it unavailable.
+      --  Default for all methods.
      (RPC_MODE_DISABLED,
+      --  Used with Node.Rpc_Config to set a method to be callable remotely by any peer. Analogous to the
+      --  @rpc("any_peer") annotation. Calls are accepted from all remote peers, no matter if they are node's
+      --  authority or not.
       RPC_MODE_ANY_PEER,
+      --  Used with Node.Rpc_Config to set a method to be callable remotely only by the current multiplayer
+      --  authority (which is the server by default). Analogous to the @rpc("authority") annotation. See
+      --  Node.Set_Multiplayer_Authority.
       RPC_MODE_AUTHORITY);
    for RPCMode use
      (RPC_MODE_DISABLED => 0,
@@ -23,26 +41,53 @@ package Godot.MultiplayerAPI is
       RPC_MODE_AUTHORITY => 2);
    for RPCMode'Size use 64;
 
+   --  Returns true if there is a multiplayer_peer set.
    function Has_Multiplayer_Peer (Self : Godot.MultiplayerAPI.MultiplayerAPI) return Boolean;
 
+   --  The peer object to handle the RPC system (effectively enabling networking when set). Depending on the peer
+   --  itself, the MultiplayerAPI will become a network server (check with Is_Server) and will set root node's
+   --  network mode to authority, or it will become a regular client peer. All child nodes are set to inherit the
+   --  network mode by default. Handling of networking-related events (connection, disconnection, new clients) is
+   --  done by connecting to MultiplayerAPI's signals.
    function Get_Multiplayer_Peer
      (Self : Godot.MultiplayerAPI.MultiplayerAPI) return Godot.MultiplayerPeer.MultiplayerPeer'Class;
 
+   --  The peer object to handle the RPC system (effectively enabling networking when set). Depending on the peer
+   --  itself, the MultiplayerAPI will become a network server (check with Is_Server) and will set root node's
+   --  network mode to authority, or it will become a regular client peer. All child nodes are set to inherit the
+   --  network mode by default. Handling of networking-related events (connection, disconnection, new clients) is
+   --  done by connecting to MultiplayerAPI's signals.
    procedure Set_Multiplayer_Peer
      (Self : Godot.MultiplayerAPI.MultiplayerAPI;
       Peer : Godot.MultiplayerPeer.MultiplayerPeer'Class);
 
+   --  Returns the unique peer ID of this MultiplayerAPI's multiplayer_peer.
    function Get_Unique_Id (Self : Godot.MultiplayerAPI.MultiplayerAPI) return Integer;
 
+   --  Returns true if this MultiplayerAPI's multiplayer_peer is valid and in server mode (listening for
+   --  connections).
    function Is_Server (Self : Godot.MultiplayerAPI.MultiplayerAPI) return Boolean;
 
+   --  Returns the sender's peer ID for the RPC currently being executed.
+   --  Note: This method returns 0 when called outside of an RPC. As such, the original peer ID may be lost when
+   --  code execution is delayed (such as with GDScript's await keyword).
    function Get_Remote_Sender_Id (Self : Godot.MultiplayerAPI.MultiplayerAPI) return Integer;
 
+   --  Method used for polling the MultiplayerAPI. You only need to worry about this if you set
+   --  SceneTree.multiplayer_poll to false. By default, SceneTree will poll its MultiplayerAPI(s) for you.
+   --  Note: This method results in RPCs being called, so they will be executed in the same context of this
+   --  function (e.g. _process, physics, Thread).
    function Poll (Self : Godot.MultiplayerAPI.MultiplayerAPI) return Godot.Global_Scope.Error;
 
    --  Poll, raising Godot_Error unless the result is OK.
    procedure Poll (Self : Godot.MultiplayerAPI.MultiplayerAPI);
 
+   --  Sends an RPC to the target Peer. The given Method will be called on the remote Object with the provided
+   --  Arguments. The RPC may also be called locally depending on the implementation and RPC configuration. See
+   --  Node.Rpc and Node.Rpc_Config.
+   --  Note: Prefer using Node.Rpc, Node.Rpc_Id, or my_method.rpc(peer, arg1, arg2, ...) (in GDScript), since
+   --  they are faster. This method is mostly useful in conjunction with MultiplayerAPIExtension when extending
+   --  or replacing the multiplayer capabilities.
    function Rpc
      (Self         : Godot.MultiplayerAPI.MultiplayerAPI;
       Peer         : Integer;
@@ -58,6 +103,12 @@ package Godot.MultiplayerAPI is
       Method       : Godot.StringName;
       Arguments    : Godot.GArray := Godot.Empty);
 
+   --  Notifies the MultiplayerAPI of a new Configuration for the given Object. This method is used internally by
+   --  SceneTree to configure the root path for this MultiplayerAPI (passing null and a valid NodePath as
+   --  Configuration). This method can be further used by MultiplayerAPI implementations to provide additional
+   --  features, refer to specific implementation (e.g. SceneMultiplayer) for details on how they use it.
+   --  Note: This method is mostly relevant when extending or overriding the MultiplayerAPI behavior via
+   --  MultiplayerAPIExtension.
    function Object_Configuration_Add
      (Self          : Godot.MultiplayerAPI.MultiplayerAPI;
       Object_Value  : Godot.Object.Object'Class;
@@ -69,6 +120,12 @@ package Godot.MultiplayerAPI is
       Object_Value  : Godot.Object.Object'Class;
       Configuration : Godot.Variant);
 
+   --  Notifies the MultiplayerAPI to remove a Configuration for the given Object. This method is used internally
+   --  by SceneTree to configure the root path for this MultiplayerAPI (passing null and an empty NodePath as
+   --  Configuration). This method can be further used by MultiplayerAPI implementations to provide additional
+   --  features, refer to specific implementation (e.g. SceneMultiplayer) for details on how they use it.
+   --  Note: This method is mostly relevant when extending or overriding the MultiplayerAPI behavior via
+   --  MultiplayerAPIExtension.
    function Object_Configuration_Remove
      (Self          : Godot.MultiplayerAPI.MultiplayerAPI;
       Object_Value  : Godot.Object.Object'Class;
@@ -80,12 +137,18 @@ package Godot.MultiplayerAPI is
       Object_Value  : Godot.Object.Object'Class;
       Configuration : Godot.Variant);
 
+   --  Returns the peer IDs of all connected peers of this MultiplayerAPI's multiplayer_peer.
    function Get_Peers (Self : Godot.MultiplayerAPI.MultiplayerAPI) return Godot.PackedInt32Array;
 
+   --  Sets the default MultiplayerAPI implementation class. This method can be used by modules and extensions to
+   --  configure which implementation will be used by SceneTree when the engine starts.
    procedure Set_Default_Interface (Interface_Name : Godot.StringName);
 
+   --  Returns the default MultiplayerAPI implementation class name. This is usually "SceneMultiplayer" when
+   --  SceneMultiplayer is available. See Set_Default_Interface.
    function Get_Default_Interface return Godot.StringName;
 
+   --  Returns a new instance of the default MultiplayerAPI.
    function Create_Default_Interface return Godot.MultiplayerAPI.MultiplayerAPI'Class;
 
    --  Make Extended, an Ada type derived from MultiplayerAPI, a new Godot class named Name. Give the procedures

@@ -12,16 +12,29 @@ limited with Godot.ResourceFormatSaver;
 
 package Godot.ResourceSaver is
 
+   --  A singleton for saving Resources to the filesystem.
+   --
+   --  A singleton for saving resource types to the filesystem.
+   --  It uses the many ResourceFormatSaver classes registered in the engine (either built-in or from a plugin)
+   --  to save resource data to text-based (e.g. .tres or .tscn) or binary files (e.g. .res or .scn).
    type ResourceSaver is new Godot.Object.Object with null record;
 
    type SaverFlags is new Interfaces.Unsigned_64;
+   --  No resource saving option.
    FLAG_NONE                      : constant SaverFlags := 0;
+   --  Save the resource with a path relative to the scene which uses it.
    FLAG_RELATIVE_PATHS            : constant SaverFlags := 1;
+   --  Bundles external resources.
    FLAG_BUNDLE_RESOURCES          : constant SaverFlags := 2;
+   --  Changes the Resource.resource_path of the saved resource to match its new location.
    FLAG_CHANGE_PATH               : constant SaverFlags := 4;
+   --  Do not save editor-specific metadata (identified by their __editor prefix).
    FLAG_OMIT_EDITOR_PROPERTIES    : constant SaverFlags := 8;
+   --  Save as big endian (see FileAccess.big_endian).
    FLAG_SAVE_BIG_ENDIAN           : constant SaverFlags := 16;
+   --  Compress the resource on save using FileAccess.COMPRESSION_ZSTD. Only available for binary resource types.
    FLAG_COMPRESS                  : constant SaverFlags := 32;
+   --  Take over the paths of the saved subresources (see Resource.Take_Over_Path).
    FLAG_REPLACE_SUBRESOURCE_PATHS : constant SaverFlags := 64;
 
    --  The engine's one instance of this class.
@@ -30,6 +43,12 @@ package Godot.ResourceSaver is
    --  A new ResourceSaver, like ResourceSaver.new () in GDScript.
    function Create return ResourceSaver'Class;
 
+   --  Saves a resource to disk to the given path, using a ResourceFormatSaver that recognizes the resource
+   --  object. If Path is empty, ResourceSaver will try to use Resource.resource_path.
+   --  The Flags bitmask can be specified to customize the save behavior.
+   --  Returns OK on success.
+   --  Note: When the project is running, any generated UID associated with the resource will not be saved as the
+   --  required code is only executed in editor mode.
    function Save
      (Self           : Godot.ResourceSaver.ResourceSaver;
       Resource_Value : Godot.Resource.Resource'Class;
@@ -44,6 +63,8 @@ package Godot.ResourceSaver is
       Path           : Godot.GString := "";
       Flags          : Godot.ResourceSaver.SaverFlags := Godot.ResourceSaver.SaverFlags (0));
 
+   --  Sets the UID of the given Resource path to Uid. You can generate a new UID using ResourceUID.Create_Id.
+   --  Since resources will normally get a UID automatically, this method is only useful in very specific cases.
    function Set_Uid
      (Self     : Godot.ResourceSaver.ResourceSaver;
       Resource : Godot.GString;
@@ -55,19 +76,28 @@ package Godot.ResourceSaver is
       Resource : Godot.GString;
       Uid      : Long_Long_Integer);
 
+   --  Returns the list of extensions available for saving a resource of a given type.
    function Get_Recognized_Extensions
      (Self       : Godot.ResourceSaver.ResourceSaver;
       Type_Value : Godot.Resource.Resource'Class) return Godot.PackedStringArray;
 
+   --  Registers a new ResourceFormatSaver. The ResourceSaver will use the ResourceFormatSaver as described in
+   --  Save.
+   --  This method is performed implicitly for ResourceFormatSavers written in GDScript (see ResourceFormatSaver
+   --  for more information).
    procedure Add_Resource_Format_Saver
      (Self         : Godot.ResourceSaver.ResourceSaver;
       Format_Saver : Godot.ResourceFormatSaver.ResourceFormatSaver'Class;
       At_Front     : Boolean := False);
 
+   --  Unregisters the given ResourceFormatSaver.
    procedure Remove_Resource_Format_Saver
      (Self         : Godot.ResourceSaver.ResourceSaver;
       Format_Saver : Godot.ResourceFormatSaver.ResourceFormatSaver'Class);
 
+   --  Returns the resource ID for the given path. If Generate is true, a new resource ID will be generated if
+   --  one for the path is not found. If Generate is false and the path is not found, ResourceUID.INVALID_ID is
+   --  returned.
    function Get_Resource_Id_For_Path
      (Self     : Godot.ResourceSaver.ResourceSaver;
       Path     : Godot.GString;

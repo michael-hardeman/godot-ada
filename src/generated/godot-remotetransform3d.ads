@@ -10,33 +10,51 @@ limited with Godot.InputEvent;
 
 package Godot.RemoteTransform3D is
 
+   --  RemoteTransform3D pushes its own Transform3D to another Node3D derived Node in the scene.
+   --
+   --  RemoteTransform3D pushes its own Transform3D to another Node3D derived Node (called the remote node) in
+   --  the scene.
+   --  It can be set to update another Node's position, rotation and/or scale. It can use either global or local
+   --  coordinates.
    type RemoteTransform3D is new Godot.Node3D.Node3D with null record;
 
    --  A new RemoteTransform3D, like RemoteTransform3D.new () in GDScript.
    function Create return RemoteTransform3D'Class;
 
+   --  The NodePath to the remote node, relative to the RemoteTransform3D's position in the scene.
    procedure Set_Remote_Node (Self : Godot.RemoteTransform3D.RemoteTransform3D; Path : Godot.NodePath);
 
+   --  The NodePath to the remote node, relative to the RemoteTransform3D's position in the scene.
    function Get_Remote_Node (Self : Godot.RemoteTransform3D.RemoteTransform3D) return Godot.NodePath;
 
+   --  RemoteTransform3D caches the remote node. It may not notice if the remote node disappears;
+   --  Force_Update_Cache forces it to update the cache again.
    procedure Force_Update_Cache (Self : Godot.RemoteTransform3D.RemoteTransform3D);
 
+   --  If true, global coordinates are used. If false, local coordinates are used.
    procedure Set_Use_Global_Coordinates
      (Self                   : Godot.RemoteTransform3D.RemoteTransform3D;
       Use_Global_Coordinates : Boolean);
 
+   --  If true, global coordinates are used. If false, local coordinates are used.
    function Get_Use_Global_Coordinates (Self : Godot.RemoteTransform3D.RemoteTransform3D) return Boolean;
 
+   --  If true, the remote node's position is updated.
    procedure Set_Update_Position (Self : Godot.RemoteTransform3D.RemoteTransform3D; Update_Remote_Position : Boolean);
 
+   --  If true, the remote node's position is updated.
    function Get_Update_Position (Self : Godot.RemoteTransform3D.RemoteTransform3D) return Boolean;
 
+   --  If true, the remote node's rotation is updated.
    procedure Set_Update_Rotation (Self : Godot.RemoteTransform3D.RemoteTransform3D; Update_Remote_Rotation : Boolean);
 
+   --  If true, the remote node's rotation is updated.
    function Get_Update_Rotation (Self : Godot.RemoteTransform3D.RemoteTransform3D) return Boolean;
 
+   --  If true, the remote node's scale is updated.
    procedure Set_Update_Scale (Self : Godot.RemoteTransform3D.RemoteTransform3D; Update_Remote_Scale : Boolean);
 
+   --  If true, the remote node's scale is updated.
    function Get_Update_Scale (Self : Godot.RemoteTransform3D.RemoteTransform3D) return Boolean;
 
    --  Make Extended, an Ada type derived from RemoteTransform3D, a new Godot class named Name. Give the
@@ -51,47 +69,82 @@ package Godot.RemoteTransform3D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

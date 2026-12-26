@@ -11,8 +11,49 @@ limited with Godot.Image;
 
 package Godot.ImageTextureLayered is
 
+   --  Base class for texture types which contain the data of multiple ImageTextures. Each image is of the same
+   --  size and format.
+   --
+   --  Base class for Texture2DArray, Cubemap and CubemapArray. Cannot be used directly, but contains all the
+   --  functions necessary for accessing the derived resource types. See also Texture3D.
    type ImageTextureLayered is new Godot.TextureLayered.TextureLayered with null record;
 
+   --  Creates an ImageTextureLayered from an array of Images. See Image.Create for the expected data format. The
+   --  first image decides the width, height, image format and mipmapping setting. The other images must have the
+   --  same width, height, image format and mipmapping setting.
+   --  Each Image represents one layer.
+   --
+   --    # Fill in an array of Images with different colors.
+   --    var images = []
+   --    const LAYERS = 6
+   --    for i in LAYERS:
+   --        var image = Image.create_empty(128, 128, false, Image.FORMAT_RGB8)
+   --        if i % 3 == 0:
+   --            image.fill(Color.RED)
+   --        elif i % 3 == 1:
+   --            image.fill(Color.GREEN)
+   --        else:
+   --            image.fill(Color.BLUE)
+   --        images.push_back(image)
+   --
+   --    # Create and save a 2D texture array. The array of images must have at least 1 Image.
+   --    var texture_2d_array = Texture2DArray.new()
+   --    texture_2d_array.create_from_images(images)
+   --    ResourceSaver.save(texture_2d_array, "res://texture_2d_array.res", ResourceSaver.FLAG_COMPRESS)
+   --
+   --    # Create and save a cubemap. The array of images must have exactly 6 Images.
+   --    # The cubemap's images are specified in this order: X+, X-, Y+, Y-, Z+, Z-
+   --    # (in Godot's coordinate system, so Y+ is "up" and Z- is "forward").
+   --    var cubemap = Cubemap.new()
+   --    cubemap.create_from_images(images)
+   --    ResourceSaver.save(cubemap, "res://cubemap.res", ResourceSaver.FLAG_COMPRESS)
+   --
+   --    # Create and save a cubemap array. The array of images must have a multiple of 6 Images.
+   --    # Each cubemap's images are specified in this order: X+, X-, Y+, Y-, Z+, Z-
+   --    # (in Godot's coordinate system, so Y+ is "up" and Z- is "forward").
+   --    var cubemap_array = CubemapArray.new()
+   --    cubemap_array.create_from_images(images)
+   --    ResourceSaver.save(cubemap_array, "res://cubemap_array.res", ResourceSaver.FLAG_COMPRESS)
    --  Godot types: Images is Array[Image].
    function Create_From_Images
      (Self   : Godot.ImageTextureLayered.ImageTextureLayered;
@@ -21,6 +62,12 @@ package Godot.ImageTextureLayered is
    --  Create_From_Images, raising Godot_Error unless the result is OK.
    procedure Create_From_Images (Self : Godot.ImageTextureLayered.ImageTextureLayered; Images : Godot.GArray);
 
+   --  Replaces the existing Image data at the given Layer with this new image.
+   --  The given Image must have the same width, height, image format, and mipmapping flag as the rest of the
+   --  referenced images.
+   --  If the image format is unsupported, it will be decompressed and converted to a similar and supported
+   --  Image.Format.
+   --  The update is immediate: it's synchronized with drawing.
    procedure Update_Layer
      (Self        : Godot.ImageTextureLayered.ImageTextureLayered;
       Image_Value : Godot.Image.Image'Class;
@@ -38,45 +85,69 @@ package Godot.ImageTextureLayered is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when the TextureLayered's format is queried. (Godot's _get_format; in full:
+      --  Godot.TextureLayered.Extension)
       Get_Format :
         access function
           (Self : in out Extended)
           return Godot.Image.Format := null;
+      --  Called when the layers' type in the TextureLayered is queried. (Godot's _get_layered_type; in full:
+      --  Godot.TextureLayered.Extension)
       Get_Layered_Type :
         access function
           (Self : in out Extended)
           return Interfaces.Unsigned_32 := null;
+      --  Called when the TextureLayered's width queried. (Godot's _get_width; in full:
+      --  Godot.TextureLayered.Extension)
       Get_Width :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the TextureLayered's height is queried. (Godot's _get_height; in full:
+      --  Godot.TextureLayered.Extension)
       Get_Height :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the number of layers in the TextureLayered is queried. (Godot's _get_layers; in full:
+      --  Godot.TextureLayered.Extension)
       Get_Layers :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the presence of mipmaps in the TextureLayered is queried. (Godot's _has_mipmaps; in
+      --  full: Godot.TextureLayered.Extension)
       Has_Mipmaps :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Called when the data for a layer in the TextureLayered is queried. (Godot's _get_layer_data; in
+      --  full: Godot.TextureLayered.Extension)
       Get_Layer_Data :
         access function
           (Self        : in out Extended;
            Layer_Index : Integer)
           return Godot.Image.Image'Class := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

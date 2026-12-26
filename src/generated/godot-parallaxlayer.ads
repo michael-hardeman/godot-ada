@@ -10,21 +10,57 @@ limited with Godot.InputEvent;
 
 package Godot.ParallaxLayer is
 
+   --  A parallax scrolling layer to be used with ParallaxBackground.
+   --
+   --  A ParallaxLayer must be the child of a ParallaxBackground node. Each ParallaxLayer can be set to move at
+   --  different speeds relative to the camera movement or the ParallaxBackground.scroll_offset value.
+   --  This node's children will be affected by its scroll offset.
+   --  Note: Any changes to this node's position and scale made after it enters the scene will be ignored.
    type ParallaxLayer is new Godot.Node2D.Node2D with null record;
 
    --  A new ParallaxLayer, like ParallaxLayer.new () in GDScript.
    function Create return ParallaxLayer'Class;
 
+   --  Multiplies the ParallaxLayer's motion. If an axis is set to 0, it will not scroll.
    procedure Set_Motion_Scale (Self : Godot.ParallaxLayer.ParallaxLayer; Scale : Godot.Vector2);
 
+   --  Multiplies the ParallaxLayer's motion. If an axis is set to 0, it will not scroll.
    function Get_Motion_Scale (Self : Godot.ParallaxLayer.ParallaxLayer) return Godot.Vector2;
 
+   --  The ParallaxLayer's offset relative to the parent ParallaxBackground's ParallaxBackground.scroll_offset.
    procedure Set_Motion_Offset (Self : Godot.ParallaxLayer.ParallaxLayer; Offset : Godot.Vector2);
 
+   --  The ParallaxLayer's offset relative to the parent ParallaxBackground's ParallaxBackground.scroll_offset.
    function Get_Motion_Offset (Self : Godot.ParallaxLayer.ParallaxLayer) return Godot.Vector2;
 
+   --  The interval, in pixels, at which the ParallaxLayer is drawn repeatedly. Useful for creating an infinitely
+   --  scrolling background. If an axis is set to 0, the ParallaxLayer will be drawn only once along that
+   --  direction.
+   --  Note: If you want the repetition to pixel-perfect match a Texture2D displayed by a child node, you should
+   --  account for any scale applied to the texture when defining this interval. For example, if you use a child
+   --  Sprite2D scaled to 0.5 to display a 600x600 texture, and want this sprite to be repeated continuously
+   --  horizontally, you should set the mirroring to Vector2(300, 0).
+   --  Note: If the length of the viewport axis is bigger than twice the repeated axis size, it will not repeat
+   --  infinitely, as the parallax layer only draws 2 instances of the layer at any given time. The visibility
+   --  window is calculated from the parent ParallaxBackground's position, not the layer's own position. So, if
+   --  you use mirroring, do not change the ParallaxLayer position relative to its parent. Instead, if you need
+   --  to adjust the background's position, set the CanvasLayer.offset property in the parent ParallaxBackground.
+   --  Note: Despite the name, the layer will not be mirrored, it will only be repeated.
    procedure Set_Mirroring (Self : Godot.ParallaxLayer.ParallaxLayer; Mirror : Godot.Vector2);
 
+   --  The interval, in pixels, at which the ParallaxLayer is drawn repeatedly. Useful for creating an infinitely
+   --  scrolling background. If an axis is set to 0, the ParallaxLayer will be drawn only once along that
+   --  direction.
+   --  Note: If you want the repetition to pixel-perfect match a Texture2D displayed by a child node, you should
+   --  account for any scale applied to the texture when defining this interval. For example, if you use a child
+   --  Sprite2D scaled to 0.5 to display a 600x600 texture, and want this sprite to be repeated continuously
+   --  horizontally, you should set the mirroring to Vector2(300, 0).
+   --  Note: If the length of the viewport axis is bigger than twice the repeated axis size, it will not repeat
+   --  infinitely, as the parallax layer only draws 2 instances of the layer at any given time. The visibility
+   --  window is calculated from the parent ParallaxBackground's position, not the layer's own position. So, if
+   --  you use mirroring, do not change the ParallaxLayer position relative to its parent. Instead, if you need
+   --  to adjust the background's position, set the CanvasLayer.offset property in the parent ParallaxBackground.
+   --  Note: Despite the name, the layer will not be mirrored, it will only be repeated.
    function Get_Mirroring (Self : Godot.ParallaxLayer.ParallaxLayer) return Godot.Vector2;
 
    --  Make Extended, an Ada type derived from ParallaxLayer, a new Godot class named Name. Give the procedures
@@ -38,50 +74,87 @@ package Godot.ParallaxLayer is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when CanvasItem has been requested to redraw (after Queue_Redraw is called, either manually
+      --  or by the engine). (Godot's _draw; in full: Godot.CanvasItem.Extension)
       Draw :
         access procedure
           (Self : in out Extended) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

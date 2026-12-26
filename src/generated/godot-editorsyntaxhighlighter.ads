@@ -9,6 +9,11 @@ with Godot.SyntaxHighlighter;
 
 package Godot.EditorSyntaxHighlighter is
 
+   --  Base class for SyntaxHighlighter used by the ScriptEditor.
+   --
+   --  Base class that all SyntaxHighlighters used by the ScriptEditor extend from.
+   --  Add a syntax highlighter to an individual script by calling ScriptEditorBase.Add_Syntax_Highlighter. To
+   --  apply to all scripts on open, call ScriptEditor.Register_Syntax_Highlighter.
    type EditorSyntaxHighlighter is new Godot.SyntaxHighlighter.SyntaxHighlighter with null record;
 
    --  A new EditorSyntaxHighlighter, like EditorSyntaxHighlighter.new () in GDScript.
@@ -26,39 +31,58 @@ package Godot.EditorSyntaxHighlighter is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Virtual method which can be overridden to return the syntax highlighter name.
       Get_Name :
         access function
           (Self : in out Extended)
           return Godot.GString := null;
+      --  Virtual method which can be overridden to return the supported language names.
       Get_Supported_Languages :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Virtual method which creates a new instance of the syntax highlighter.
       Create :
         access function
           (Self : in out Extended)
           return Godot.EditorSyntaxHighlighter.EditorSyntaxHighlighter'Class := null;
+      --  Virtual method which can be overridden to return syntax highlighting data. (Godot's
+      --  _get_line_syntax_highlighting; in full: Godot.SyntaxHighlighter.Extension)
       Get_Line_Syntax_Highlighting :
         access function
           (Self : in out Extended;
            Line : Integer)
           return Godot.Dictionary := null;
+      --  Virtual method which can be overridden to clear any local caches. (Godot's
+      --  _clear_highlighting_cache; in full: Godot.SyntaxHighlighter.Extension)
       Clear_Highlighting_Cache :
         access procedure
           (Self : in out Extended) := null;
+      --  Virtual method which can be overridden to update any local caches. (Godot's _update_cache; in full:
+      --  Godot.SyntaxHighlighter.Extension)
       Update_Cache :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

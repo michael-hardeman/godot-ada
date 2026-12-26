@@ -9,11 +9,18 @@ with Godot.Signals;
 
 package Godot.CryptoKey is
 
+   --  A cryptographic key (RSA or elliptic-curve).
+   --
+   --  The CryptoKey class represents a cryptographic key. Keys can be loaded and saved like any other Resource.
+   --  They can be used to generate a self-signed X509Certificate via Crypto.Generate_Self_Signed_Certificate and
+   --  as private key in StreamPeerTLS.Accept_Stream along with the appropriate certificate.
    type CryptoKey is new Godot.Resource.Resource with null record;
 
    --  A new CryptoKey, like CryptoKey.new () in GDScript.
    function Create return CryptoKey'Class;
 
+   --  Saves a key to the given Path. If Public_Only is true, only the public key will be saved.
+   --  Note: Path should be a "*.pub" file if Public_Only is true, a "*.key" file otherwise.
    function Save
      (Self        : Godot.CryptoKey.CryptoKey;
       Path        : Godot.GString;
@@ -25,6 +32,8 @@ package Godot.CryptoKey is
       Path        : Godot.GString;
       Public_Only : Boolean := False);
 
+   --  Loads a key from Path. If Public_Only is true, only the public key will be loaded.
+   --  Note: Path should be a "*.pub" file if Public_Only is true, a "*.key" file otherwise.
    function Load
      (Self        : Godot.CryptoKey.CryptoKey;
       Path        : Godot.GString;
@@ -36,10 +45,14 @@ package Godot.CryptoKey is
       Path        : Godot.GString;
       Public_Only : Boolean := False);
 
+   --  Returns true if this CryptoKey only has the public part, and not the private one.
    function Is_Public_Only (Self : Godot.CryptoKey.CryptoKey) return Boolean;
 
+   --  Returns a string containing the key in PEM format. If Public_Only is true, only the public key will be
+   --  included.
    function Save_To_String (Self : Godot.CryptoKey.CryptoKey; Public_Only : Boolean := False) return Godot.GString;
 
+   --  Loads a key from the given String_Key. If Public_Only is true, only the public key will be loaded.
    function Load_From_String
      (Self        : Godot.CryptoKey.CryptoKey;
       String_Key  : Godot.GString;
@@ -62,16 +75,26 @@ package Godot.CryptoKey is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

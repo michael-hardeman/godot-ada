@@ -11,73 +11,97 @@ limited with Godot.RenderingDevice;
 
 package Godot.RDAccelerationStructureGeometry is
 
+   --  Acceleration structure geometry (used by RenderingDevice).
+   --
+   --  RDAccelerationStructureGeometry describes a set of triangles used as raytracing geometry in the
+   --  RenderingDevice.Blas_Create method.
+   --  The geometry is always in triangle list form, either indexed or non-indexed. Triangle strips are not
+   --  supported.
    type RDAccelerationStructureGeometry is new Godot.RefCounted.RefCounted with null record;
 
    --  A new RDAccelerationStructureGeometry, like RDAccelerationStructureGeometry.new () in GDScript.
    function Create return RDAccelerationStructureGeometry'Class;
 
+   --  Flags for the geometry.
    procedure Set_Flags
      (Self     : Godot.RDAccelerationStructureGeometry.RDAccelerationStructureGeometry;
       P_Member : Godot.RenderingDevice.AccelerationStructureGeometryFlagBits);
 
+   --  Flags for the geometry.
    function Get_Flags
      (Self : Godot.RDAccelerationStructureGeometry.RDAccelerationStructureGeometry)
      return Godot.RenderingDevice.AccelerationStructureGeometryFlagBits;
 
+   --  Buffer containing vertices.
    procedure Set_Vertex_Buffer
      (Self     : Godot.RDAccelerationStructureGeometry.RDAccelerationStructureGeometry;
       P_Member : Godot.RID);
 
+   --  Buffer containing vertices.
    function Get_Vertex_Buffer
      (Self : Godot.RDAccelerationStructureGeometry.RDAccelerationStructureGeometry) return Godot.RID;
 
+   --  Byte offset of the first vertex in vertex_buffer.
    procedure Set_Vertex_Offset
      (Self     : Godot.RDAccelerationStructureGeometry.RDAccelerationStructureGeometry;
       P_Member : Interfaces.Unsigned_32);
 
+   --  Byte offset of the first vertex in vertex_buffer.
    function Get_Vertex_Offset
      (Self : Godot.RDAccelerationStructureGeometry.RDAccelerationStructureGeometry) return Interfaces.Unsigned_32;
 
+   --  Number of bytes between each vertex in vertex_buffer.
    procedure Set_Vertex_Stride
      (Self     : Godot.RDAccelerationStructureGeometry.RDAccelerationStructureGeometry;
       P_Member : Interfaces.Unsigned_32);
 
+   --  Number of bytes between each vertex in vertex_buffer.
    function Get_Vertex_Stride
      (Self : Godot.RDAccelerationStructureGeometry.RDAccelerationStructureGeometry) return Interfaces.Unsigned_32;
 
+   --  Number of vertices used by this geometry in vertex_buffer.
    procedure Set_Vertex_Count
      (Self     : Godot.RDAccelerationStructureGeometry.RDAccelerationStructureGeometry;
       P_Member : Interfaces.Unsigned_32);
 
+   --  Number of vertices used by this geometry in vertex_buffer.
    function Get_Vertex_Count
      (Self : Godot.RDAccelerationStructureGeometry.RDAccelerationStructureGeometry) return Interfaces.Unsigned_32;
 
+   --  Format of the vertices in vertex_buffer.
    procedure Set_Vertex_Format
      (Self     : Godot.RDAccelerationStructureGeometry.RDAccelerationStructureGeometry;
       P_Member : Godot.RenderingDevice.DataFormat);
 
+   --  Format of the vertices in vertex_buffer.
    function Get_Vertex_Format
      (Self : Godot.RDAccelerationStructureGeometry.RDAccelerationStructureGeometry)
      return Godot.RenderingDevice.DataFormat;
 
+   --  Buffer containing vertex indices. If null, triangles are non-indexed.
    procedure Set_Index_Buffer
      (Self     : Godot.RDAccelerationStructureGeometry.RDAccelerationStructureGeometry;
       P_Member : Godot.RID);
 
+   --  Buffer containing vertex indices. If null, triangles are non-indexed.
    function Get_Index_Buffer
      (Self : Godot.RDAccelerationStructureGeometry.RDAccelerationStructureGeometry) return Godot.RID;
 
+   --  Byte offset of the first index in index_buffer.
    procedure Set_Index_Offset
      (Self     : Godot.RDAccelerationStructureGeometry.RDAccelerationStructureGeometry;
       P_Member : Interfaces.Unsigned_32);
 
+   --  Byte offset of the first index in index_buffer.
    function Get_Index_Offset
      (Self : Godot.RDAccelerationStructureGeometry.RDAccelerationStructureGeometry) return Interfaces.Unsigned_32;
 
+   --  Number of indices used by this geometry in index_buffer.
    procedure Set_Index_Count
      (Self     : Godot.RDAccelerationStructureGeometry.RDAccelerationStructureGeometry;
       P_Member : Interfaces.Unsigned_32);
 
+   --  Number of indices used by this geometry in index_buffer.
    function Get_Index_Count
      (Self : Godot.RDAccelerationStructureGeometry.RDAccelerationStructureGeometry) return Interfaces.Unsigned_32;
 

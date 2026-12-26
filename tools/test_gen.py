@@ -24,6 +24,8 @@ sys.path.insert(0, str(TOOLS))
 from ada import LINE_LENGTH, GeneratorError, split_long  # noqa: E402
 from api import Generator  # noqa: E402
 from thin import Thin  # noqa: E402
+import ada  # noqa: E402
+import api  # noqa: E402
 
 
 def tokens(text):
@@ -66,6 +68,25 @@ class SplitLong(unittest.TestCase):
 
     def test_short_lines_are_untouched(self):
         self.assertEqual(split_long("   X : Integer := 1;"), ["   X : Integer := 1;"])
+
+
+class ClassReference(unittest.TestCase):
+    """Godot's BBCode descriptions become plain ASCII comment text."""
+
+    def test_references_take_ada_names(self):
+        self.assertEqual(api.doc("Call [method Node.add_child] with [param new_node]; see [member position], "
+                                 "[Vector2] and [code]a[i][/code]."),
+                         ["Call Node.Add_Child with New_Node; see position, Vector2 and a[i]."])
+
+    def test_code_blocks_keep_gdscript_only_and_their_layout(self):
+        text = ("Before.\n[codeblocks]\n[gdscript]\nfunc f():\n\treturn [lb]1[rb]\n[/gdscript]\n"
+                "[csharp]\nint F() => 1;\n[/csharp]\n[/codeblocks]\nAfter [b]bold[/b].")
+        self.assertEqual(api.doc(text), ["Before.", "", "  func f():", "      return [1]", "", "After bold."])
+
+    def test_output_is_ascii_and_fits(self):
+        lines = ada.comment(api.doc("2\u00d73 \u2192 \u00e9t\u00e9 " + "x" * 300), 3)
+        self.assertTrue(all(line.isascii() and len(line) <= ada.LINE_LENGTH for line in lines), lines)
+        self.assertTrue(lines[0].startswith("   --  2x3 -> ete x"), lines)
 
 
 class Generation(unittest.TestCase):

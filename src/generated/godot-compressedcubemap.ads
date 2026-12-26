@@ -11,6 +11,24 @@ limited with Godot.Image;
 
 package Godot.CompressedCubemap is
 
+   --  An optionally compressed Cubemap.
+   --
+   --  A cubemap that is loaded from a .ccube file. This file format is internal to Godot; it is created by
+   --  importing other image formats with the import system. CompressedCubemap can use one of 4 compression
+   --  methods:
+   --  - Lossless (WebP or PNG, uncompressed on the GPU)
+   --  - Lossy (WebP, uncompressed on the GPU)
+   --  - VRAM Compressed (compressed on the GPU)
+   --  - VRAM Uncompressed (uncompressed on the GPU)
+   --  - Basis Universal (compressed on the GPU. Lower file sizes than VRAM Compressed, but slower to compress
+   --  and lower quality than VRAM Compressed)
+   --  Only VRAM Compressed actually reduces the memory usage on the GPU. The Lossless and Lossy compression
+   --  methods will reduce the required storage on disk, but they will not reduce memory usage on the GPU as the
+   --  texture is sent to the GPU uncompressed.
+   --  Using VRAM Compressed also improves loading times, as VRAM-compressed textures are faster to load compared
+   --  to textures using lossless or lossy compression. VRAM compression can exhibit noticeable artifacts and is
+   --  intended to be used for 3D rendering, not 2D.
+   --  See Cubemap for a general description of cubemaps.
    type CompressedCubemap is new Godot.CompressedTextureLayered.CompressedTextureLayered with null record;
 
    --  A new CompressedCubemap, like CompressedCubemap.new () in GDScript.
@@ -28,45 +46,69 @@ package Godot.CompressedCubemap is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when the TextureLayered's format is queried. (Godot's _get_format; in full:
+      --  Godot.TextureLayered.Extension)
       Get_Format :
         access function
           (Self : in out Extended)
           return Godot.Image.Format := null;
+      --  Called when the layers' type in the TextureLayered is queried. (Godot's _get_layered_type; in full:
+      --  Godot.TextureLayered.Extension)
       Get_Layered_Type :
         access function
           (Self : in out Extended)
           return Interfaces.Unsigned_32 := null;
+      --  Called when the TextureLayered's width queried. (Godot's _get_width; in full:
+      --  Godot.TextureLayered.Extension)
       Get_Width :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the TextureLayered's height is queried. (Godot's _get_height; in full:
+      --  Godot.TextureLayered.Extension)
       Get_Height :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the number of layers in the TextureLayered is queried. (Godot's _get_layers; in full:
+      --  Godot.TextureLayered.Extension)
       Get_Layers :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the presence of mipmaps in the TextureLayered is queried. (Godot's _has_mipmaps; in
+      --  full: Godot.TextureLayered.Extension)
       Has_Mipmaps :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Called when the data for a layer in the TextureLayered is queried. (Godot's _get_layer_data; in
+      --  full: Godot.TextureLayered.Extension)
       Get_Layer_Data :
         access function
           (Self        : in out Extended;
            Layer_Index : Integer)
           return Godot.Image.Image'Class := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

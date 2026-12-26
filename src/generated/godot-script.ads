@@ -10,50 +10,94 @@ with Godot.Signals;
 
 package Godot.Script is
 
+   --  A class stored as a resource.
+   --
+   --  A class stored as a resource. A script extends the functionality of all objects that instantiate it.
+   --  This is the base class for all scripts and should not be used directly. Trying to create a new script with
+   --  this class will result in an error.
+   --  The new method of a script subclass creates a new instance. Object.Set_Script extends an existing object,
+   --  if that object's class matches one of the script's base classes.
    type Script is new Godot.Resource.Resource with null record;
 
+   --  Returns true if the script can be instantiated.
    function Can_Instantiate (Self : Godot.Script.Script) return Boolean;
 
+   --  Returns true if the script contains non-empty source code.
+   --  Note: If a script does not have source code, this does not mean that it is invalid or unusable. For
+   --  example, a GDScript that was exported with binary tokenization has no source code, but still behaves as
+   --  expected and could be instantiated. This can be checked with Can_Instantiate.
    function Has_Source_Code (Self : Godot.Script.Script) return Boolean;
 
+   --  The script source code or an empty string if source code is not available. When set, does not reload the
+   --  class implementation automatically.
    function Get_Source_Code (Self : Godot.Script.Script) return Godot.GString;
 
+   --  The script source code or an empty string if source code is not available. When set, does not reload the
+   --  class implementation automatically.
    procedure Set_Source_Code (Self : Godot.Script.Script; Source : Godot.GString);
 
+   --  Reloads the script's class implementation. Returns an error code.
    function Reload (Self : Godot.Script.Script; Keep_State : Boolean := False) return Godot.Global_Scope.Error;
 
    --  Reload, raising Godot_Error unless the result is OK.
    procedure Reload (Self : Godot.Script.Script; Keep_State : Boolean := False);
 
+   --  Returns the script directly inherited by this script.
    function Get_Base_Script (Self : Godot.Script.Script) return Godot.Script.Script'Class;
 
+   --  Returns the script's base type.
    function Get_Instance_Base_Type (Self : Godot.Script.Script) return Godot.StringName;
 
+   --  Returns the class name associated with the script, if there is one. Returns an empty string otherwise.
+   --  To give the script a global name, you can use the class_name keyword in GDScript and the [GlobalClass]
+   --  attribute in C#.
+   --
+   --    class_name MyNode
+   --    extends Node
    function Get_Global_Name (Self : Godot.Script.Script) return Godot.StringName;
 
+   --  Returns true if the script, or a base class, defines a method with the given name.
    function Has_Script_Method (Self : Godot.Script.Script; Method_Name : Godot.StringName) return Boolean;
 
+   --  Returns true if the script, or a base class, defines a signal with the given name.
    function Has_Script_Signal (Self : Godot.Script.Script; Signal_Name : Godot.StringName) return Boolean;
 
+   --  Returns the list of properties in this Script.
+   --  Note: The dictionaries returned by this method are formatted identically to those returned by
+   --  Object.Get_Property_List.
    --  Godot types: the result is Array[Dictionary].
    function Get_Script_Property_List (Self : Godot.Script.Script) return Godot.GArray;
 
+   --  Returns the list of methods in this Script.
+   --  Note: The dictionaries returned by this method are formatted identically to those returned by
+   --  Object.Get_Method_List.
    --  Godot types: the result is Array[Dictionary].
    function Get_Script_Method_List (Self : Godot.Script.Script) return Godot.GArray;
 
+   --  Returns the list of signals defined in this Script.
+   --  Note: The dictionaries returned by this method are formatted identically to those returned by
+   --  Object.Get_Signal_List.
    --  Godot types: the result is Array[Dictionary].
    function Get_Script_Signal_List (Self : Godot.Script.Script) return Godot.GArray;
 
+   --  Returns a dictionary containing constant names and their values.
    function Get_Script_Constant_Map (Self : Godot.Script.Script) return Godot.Dictionary;
 
+   --  Returns the default value of the specified property.
+   --  Note: In GDScript and C#, this method returns null outside of editor builds.
    function Get_Property_Default_Value (Self : Godot.Script.Script; Property : Godot.StringName) return Godot.Variant;
 
+   --  Returns true if the script is a tool script. A tool script can run in the editor.
    function Is_Tool (Self : Godot.Script.Script) return Boolean;
 
+   --  Returns true if the script is an abstract script. An abstract script does not have a constructor and
+   --  cannot be instantiated.
    function Is_Abstract (Self : Godot.Script.Script) return Boolean;
 
+   --  Returns a Dictionary mapping method names to their RPC configuration defined by this script.
    function Get_Rpc_Config (Self : Godot.Script.Script) return Godot.Variant;
 
+   --  Returns true if Base_Object is an instance of this script.
    function Instance_Has (Self : Godot.Script.Script; Base_Object : Godot.Object.Object'Class) return Boolean;
 
    --  Make Extended, an Ada type derived from Script, a new Godot class named Name. Give the procedures that
@@ -67,16 +111,26 @@ package Godot.Script is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

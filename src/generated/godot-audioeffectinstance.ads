@@ -10,6 +10,11 @@ with System;
 
 package Godot.AudioEffectInstance is
 
+   --  Manipulates the audio it receives for a given effect.
+   --
+   --  An audio effect instance manipulates the audio it receives for a given effect. This instance is
+   --  automatically created by an AudioEffect when it is added to a bus, and should usually not be created
+   --  directly. If necessary, it can be fetched at run-time with AudioServer.Get_Bus_Effect_Instance.
    type AudioEffectInstance is new Godot.RefCounted.RefCounted with null record;
 
    --  A new AudioEffectInstance, like AudioEffectInstance.new () in GDScript.
@@ -27,12 +32,19 @@ package Godot.AudioEffectInstance is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called by the AudioServer to process this effect. When Process_Silence is not overridden or it
+      --  returns false, this method is called only when the bus is active.
+      --  Note: It is not useful to override this method in GDScript or C#. Only GDExtension can take
+      --  advantage of it.
       Process :
         access procedure
           (Self         : in out Extended;
            Src_Buffer   : System.Address;
            R_Dst_Buffer : System.Address;
            Frame_Count  : Integer) := null;
+      --  Override this method to customize the processing behavior of this effect instance.
+      --  Should return true to force the AudioServer to always call Process, even if the bus has been muted
+      --  or cannot otherwise be heard.
       Process_Silence :
         access function
           (Self : in out Extended)

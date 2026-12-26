@@ -10,6 +10,11 @@ with System;
 
 package Godot.MultiplayerPeerExtension is
 
+   --  Class that can be inherited to implement custom multiplayer API networking layers via GDExtension.
+   --
+   --  This class is designed to be inherited from a GDExtension plugin to implement custom networking layers for
+   --  the multiplayer API (such as WebRTC). All the methods below must be implemented to have a working custom
+   --  multiplayer implementation. See also MultiplayerAPI.
    type MultiplayerPeerExtension is new Godot.MultiplayerPeer.MultiplayerPeer with null record;
 
    --  A new MultiplayerPeerExtension, like MultiplayerPeerExtension.new () in GDScript.
@@ -27,98 +32,138 @@ package Godot.MultiplayerPeerExtension is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when a packet needs to be received by the MultiplayerAPI, with R_Buffer_Size being the size
+      --  of the binary R_Buffer in bytes.
       Get_Packet :
         access function
           (Self          : in out Extended;
            R_Buffer      : System.Address;
            R_Buffer_Size : System.Address)
           return Godot.Global_Scope.Error := null;
+      --  Called when a packet needs to be sent by the MultiplayerAPI, with Buffer_Size being the size of the
+      --  binary Buffer in bytes.
       Put_Packet :
         access function
           (Self        : in out Extended;
            Buffer      : System.Address;
            Buffer_Size : Integer)
           return Godot.Global_Scope.Error := null;
+      --  Called when the available packet count is internally requested by the MultiplayerAPI.
       Get_Available_Packet_Count :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the maximum allowed packet size (in bytes) is requested by the MultiplayerAPI.
       Get_Max_Packet_Size :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when a packet needs to be received by the MultiplayerAPI, if Get_Packet isn't implemented.
+      --  Use this when extending this class via GDScript.
       Get_Packet_Script :
         access function
           (Self : in out Extended)
           return Godot.PackedByteArray := null;
+      --  Called when a packet needs to be sent by the MultiplayerAPI, if Put_Packet isn't implemented. Use
+      --  this when extending this class via GDScript.
       Put_Packet_Script :
         access function
           (Self   : in out Extended;
            Buffer : Godot.PackedByteArray)
           return Godot.Global_Scope.Error := null;
+      --  Called to get the channel over which the next available packet was received. See
+      --  MultiplayerPeer.Get_Packet_Channel.
       Get_Packet_Channel :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called to get the transfer mode the remote peer used to send the next available packet. See
+      --  MultiplayerPeer.Get_Packet_Mode.
       Get_Packet_Mode :
         access function
           (Self : in out Extended)
           return Godot.MultiplayerPeer.TransferMode := null;
+      --  Called when the channel to use is set for this MultiplayerPeer (see
+      --  MultiplayerPeer.transfer_channel).
       Set_Transfer_Channel :
         access procedure
           (Self    : in out Extended;
            Channel : Integer) := null;
+      --  Called when the transfer channel to use is read on this MultiplayerPeer (see
+      --  MultiplayerPeer.transfer_channel).
       Get_Transfer_Channel :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the transfer mode is set on this MultiplayerPeer (see MultiplayerPeer.transfer_mode).
       Set_Transfer_Mode :
         access procedure
           (Self : in out Extended;
            Mode : Godot.MultiplayerPeer.TransferMode) := null;
+      --  Called when the transfer mode to use is read on this MultiplayerPeer (see
+      --  MultiplayerPeer.transfer_mode).
       Get_Transfer_Mode :
         access function
           (Self : in out Extended)
           return Godot.MultiplayerPeer.TransferMode := null;
+      --  Called when the target peer to use is set for this MultiplayerPeer (see
+      --  MultiplayerPeer.Set_Target_Peer).
       Set_Target_Peer :
         access procedure
           (Self : in out Extended;
            Peer : Integer) := null;
+      --  Called when the ID of the MultiplayerPeer who sent the most recent packet is requested (see
+      --  MultiplayerPeer.Get_Packet_Peer).
       Get_Packet_Peer :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the "is server" status is requested on the MultiplayerAPI. See MultiplayerAPI.Is_Server.
       Is_Server :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Called when the MultiplayerAPI is polled. See MultiplayerAPI.Poll.
       Poll :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the multiplayer peer should be immediately closed (see MultiplayerPeer.Close).
       Close :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the connected Peer should be forcibly disconnected (see
+      --  MultiplayerPeer.Disconnect_Peer).
       Disconnect_Peer :
         access procedure
           (Self  : in out Extended;
            Peer  : Integer;
            Force : Boolean) := null;
+      --  Called when the unique ID of this MultiplayerPeer is requested (see MultiplayerPeer.Get_Unique_Id).
+      --  The value must be between 1 and 2147483647.
       Get_Unique_Id :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the "refuse new connections" status is set on this MultiplayerPeer (see
+      --  MultiplayerPeer.refuse_new_connections).
       Set_Refuse_New_Connections :
         access procedure
           (Self   : in out Extended;
            Enable : Boolean) := null;
+      --  Called when the "refuse new connections" status is requested on this MultiplayerPeer (see
+      --  MultiplayerPeer.refuse_new_connections).
       Is_Refusing_New_Connections :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Called to check if the server can act as a relay in the current configuration. See
+      --  MultiplayerPeer.Is_Server_Relay_Supported.
       Is_Server_Relay_Supported :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Called when the connection status is requested on the MultiplayerPeer (see
+      --  MultiplayerPeer.Get_Connection_Status).
       Get_Connection_Status :
         access function
           (Self : in out Extended)

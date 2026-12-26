@@ -12,10 +12,20 @@ package Godot.ScriptLanguage is
    type ScriptLanguage is new Godot.Object.Object with null record;
 
    type ScriptNameCasing is
+      --  Used by ProjectSettings.editor/naming/script_name_casing to set the default script name casing to
+      --  the script language's preferred casing.
      (SCRIPT_NAME_CASING_AUTO,
+      --  Used by ProjectSettings.editor/naming/script_name_casing to set the default script name casing to
+      --  PascalCase.
       SCRIPT_NAME_CASING_PASCAL_CASE,
+      --  Used by ProjectSettings.editor/naming/script_name_casing to set the default script name casing to
+      --  snake_case.
       SCRIPT_NAME_CASING_SNAKE_CASE,
+      --  Used by ProjectSettings.editor/naming/script_name_casing to set the default script name casing to
+      --  kebab-case.
       SCRIPT_NAME_CASING_KEBAB_CASE,
+      --  Used by ProjectSettings.editor/naming/script_name_casing to set the default script name casing to
+      --  camelCase.
       SCRIPT_NAME_CASING_CAMEL_CASE);
    for ScriptNameCasing use
      (SCRIPT_NAME_CASING_AUTO => 0,

@@ -10,25 +10,43 @@ limited with Godot.RenderingDevice;
 
 package Godot.RDShaderSPIRV is
 
+   --  SPIR-V intermediate representation as part of an RDShaderFile (used by RenderingDevice).
+   --
+   --  RDShaderSPIRV represents an RDShaderFile's SPIR-V (https://www.khronos.org/spir/) code for various shader
+   --  stages, as well as possible compilation error messages. SPIR-V is a low-level intermediate shader
+   --  representation. This intermediate representation is not used directly by GPUs for rendering, but it can be
+   --  compiled into binary shaders that GPUs can understand. Unlike compiled shaders, SPIR-V is portable across
+   --  GPU models and driver versions.
+   --  This object is used by RenderingDevice.
    type RDShaderSPIRV is new Godot.Resource.Resource with null record;
 
    --  A new RDShaderSPIRV, like RDShaderSPIRV.new () in GDScript.
    function Create return RDShaderSPIRV'Class;
 
+   --  Sets the SPIR-V Bytecode for the given shader Stage. Equivalent to setting one of bytecode_compute,
+   --  bytecode_fragment, bytecode_tesselation_control, bytecode_tesselation_evaluation, bytecode_vertex.
    procedure Set_Stage_Bytecode
      (Self     : Godot.RDShaderSPIRV.RDShaderSPIRV;
       Stage    : Godot.RenderingDevice.ShaderStage;
       Bytecode : Godot.PackedByteArray);
 
+   --  Equivalent to getting one of bytecode_compute, bytecode_fragment, bytecode_tesselation_control,
+   --  bytecode_tesselation_evaluation, bytecode_vertex.
    function Get_Stage_Bytecode
      (Self  : Godot.RDShaderSPIRV.RDShaderSPIRV;
       Stage : Godot.RenderingDevice.ShaderStage) return Godot.PackedByteArray;
 
+   --  Sets the compilation error message for the given shader Stage to Compile_Error. Equivalent to setting one
+   --  of compile_error_compute, compile_error_fragment, compile_error_tesselation_control,
+   --  compile_error_tesselation_evaluation, compile_error_vertex.
    procedure Set_Stage_Compile_Error
      (Self          : Godot.RDShaderSPIRV.RDShaderSPIRV;
       Stage         : Godot.RenderingDevice.ShaderStage;
       Compile_Error : Godot.GString);
 
+   --  Returns the compilation error message for the given shader Stage. Equivalent to getting one of
+   --  compile_error_compute, compile_error_fragment, compile_error_tesselation_control,
+   --  compile_error_tesselation_evaluation, compile_error_vertex.
    function Get_Stage_Compile_Error
      (Self  : Godot.RDShaderSPIRV.RDShaderSPIRV;
       Stage : Godot.RenderingDevice.ShaderStage) return Godot.GString;
@@ -44,16 +62,26 @@ package Godot.RDShaderSPIRV is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

@@ -10,13 +10,21 @@ limited with Godot.JavaClass;
 
 package Godot.JavaObject is
 
+   --  Represents an object from the Java Native Interface.
+   --
+   --  Represents an object from the Java Native Interface. It can be returned from Java methods called on
+   --  JavaClass or other JavaObjects. See JavaClassWrapper for an example.
+   --  Note: This class only works on Android. On any other platform, this class does nothing.
+   --  Note: This class is not to be confused with JavaScriptObject.
    type JavaObject is new Godot.RefCounted.RefCounted with null record;
 
    --  A new JavaObject, like JavaObject.new () in GDScript.
    function Create return JavaObject'Class;
 
+   --  Returns the JavaClass that this object is an instance of.
    function Get_Java_Class (Self : Godot.JavaObject.JavaObject) return Godot.JavaClass.JavaClass'Class;
 
+   --  Returns true if the given Method name exists in the object's Java methods.
    function Has_Java_Method (Self : Godot.JavaObject.JavaObject; Method : Godot.StringName) return Boolean;
 
    --  Make Extended, an Ada type derived from JavaObject, a new Godot class named Name. Give the procedures that

@@ -11,37 +11,58 @@ limited with Godot.RenderingDevice;
 
 package Godot.RDVertexAttribute is
 
+   --  Vertex attribute (used by RenderingDevice).
+   --
+   --  This object is used by RenderingDevice.
    type RDVertexAttribute is new Godot.RefCounted.RefCounted with null record;
 
    --  A new RDVertexAttribute, like RDVertexAttribute.new () in GDScript.
    function Create return RDVertexAttribute'Class;
 
+   --  The index of the buffer in the vertex buffer array to bind this vertex attribute. When set to -1, it
+   --  defaults to the index of the attribute.
+   --  Note: You cannot mix binding explicitly assigned attributes with implicitly assigned ones (i.e. -1).
+   --  Either all attributes must have their binding set to -1, or all must have explicit bindings.
    procedure Set_Binding (Self : Godot.RDVertexAttribute.RDVertexAttribute; P_Member : Interfaces.Unsigned_32);
 
+   --  The index of the buffer in the vertex buffer array to bind this vertex attribute. When set to -1, it
+   --  defaults to the index of the attribute.
+   --  Note: You cannot mix binding explicitly assigned attributes with implicitly assigned ones (i.e. -1).
+   --  Either all attributes must have their binding set to -1, or all must have explicit bindings.
    function Get_Binding (Self : Godot.RDVertexAttribute.RDVertexAttribute) return Interfaces.Unsigned_32;
 
+   --  The location in the shader that this attribute is bound to.
    procedure Set_Location (Self : Godot.RDVertexAttribute.RDVertexAttribute; P_Member : Interfaces.Unsigned_32);
 
+   --  The location in the shader that this attribute is bound to.
    function Get_Location (Self : Godot.RDVertexAttribute.RDVertexAttribute) return Interfaces.Unsigned_32;
 
+   --  The number of bytes between the start of the vertex buffer and the first instance of this attribute.
    procedure Set_Offset (Self : Godot.RDVertexAttribute.RDVertexAttribute; P_Member : Interfaces.Unsigned_32);
 
+   --  The number of bytes between the start of the vertex buffer and the first instance of this attribute.
    function Get_Offset (Self : Godot.RDVertexAttribute.RDVertexAttribute) return Interfaces.Unsigned_32;
 
+   --  The way that this attribute's data is interpreted when sent to a shader.
    procedure Set_Format
      (Self     : Godot.RDVertexAttribute.RDVertexAttribute;
       P_Member : Godot.RenderingDevice.DataFormat);
 
+   --  The way that this attribute's data is interpreted when sent to a shader.
    function Get_Format (Self : Godot.RDVertexAttribute.RDVertexAttribute) return Godot.RenderingDevice.DataFormat;
 
+   --  The number of bytes between the starts of consecutive instances of this attribute.
    procedure Set_Stride (Self : Godot.RDVertexAttribute.RDVertexAttribute; P_Member : Interfaces.Unsigned_32);
 
+   --  The number of bytes between the starts of consecutive instances of this attribute.
    function Get_Stride (Self : Godot.RDVertexAttribute.RDVertexAttribute) return Interfaces.Unsigned_32;
 
+   --  The rate at which this attribute is pulled from its vertex buffer.
    procedure Set_Frequency
      (Self     : Godot.RDVertexAttribute.RDVertexAttribute;
       P_Member : Godot.RenderingDevice.VertexFrequency);
 
+   --  The rate at which this attribute is pulled from its vertex buffer.
    function Get_Frequency
      (Self : Godot.RDVertexAttribute.RDVertexAttribute) return Godot.RenderingDevice.VertexFrequency;
 

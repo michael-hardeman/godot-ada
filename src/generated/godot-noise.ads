@@ -10,25 +10,40 @@ limited with Godot.Image;
 
 package Godot.Noise is
 
+   --  Abstract base class for noise generators.
+   --
+   --  This class defines the interface for noise generation libraries to inherit from.
+   --  A default Get_Seamless_Image implementation is provided for libraries that do not provide seamless noise.
+   --  This function requests a larger image from the Get_Image method, reverses the quadrants of the image, then
+   --  uses the strips of extra width to blend over the seams.
+   --  Inheriting noise classes can optionally override this function to provide a more optimal algorithm.
    type Noise is new Godot.Resource.Resource with null record;
 
+   --  Returns the 1D noise value at the given (x) coordinate.
    function Get_Noise_1d (Self : Godot.Noise.Noise; X : Float) return Float;
 
+   --  Returns the 2D noise value at the given position.
    function Get_Noise_2d
      (Self : Godot.Noise.Noise;
       X    : Float;
       Y    : Float) return Float;
 
+   --  Returns the 2D noise value at the given position.
    function Get_Noise_2dv (Self : Godot.Noise.Noise; V : Godot.Vector2) return Float;
 
+   --  Returns the 3D noise value at the given position.
    function Get_Noise_3d
      (Self : Godot.Noise.Noise;
       X    : Float;
       Y    : Float;
       Z    : Float) return Float;
 
+   --  Returns the 3D noise value at the given position.
    function Get_Noise_3dv (Self : Godot.Noise.Noise; V : Godot.Vector3) return Float;
 
+   --  Returns an Image containing 2D noise values.
+   --  Note: With Normalize set to false, the default implementation expects the noise generator to return values
+   --  in the range -1.0 to 1.0.
    function Get_Image
      (Self        : Godot.Noise.Noise;
       Width       : Integer;
@@ -37,6 +52,9 @@ package Godot.Noise is
       In_3d_Space : Boolean := False;
       Normalize   : Boolean := True) return Godot.Image.Image'Class;
 
+   --  Returns an Image containing seamless 2D noise values.
+   --  Note: With Normalize set to false, the default implementation expects the noise generator to return values
+   --  in the range -1.0 to 1.0.
    function Get_Seamless_Image
      (Self        : Godot.Noise.Noise;
       Width       : Integer;
@@ -46,6 +64,9 @@ package Godot.Noise is
       Skirt       : Float := 0.1;
       Normalize   : Boolean := True) return Godot.Image.Image'Class;
 
+   --  Returns an Array of Images containing 3D noise values for use with ImageTexture3D.Create.
+   --  Note: With Normalize set to false, the default implementation expects the noise generator to return values
+   --  in the range -1.0 to 1.0.
    --  Godot types: the result is Array[Image].
    function Get_Image_3d
      (Self      : Godot.Noise.Noise;
@@ -55,6 +76,9 @@ package Godot.Noise is
       Invert    : Boolean := False;
       Normalize : Boolean := True) return Godot.GArray;
 
+   --  Returns an Array of Images containing seamless 3D noise values for use with ImageTexture3D.Create.
+   --  Note: With Normalize set to false, the default implementation expects the noise generator to return values
+   --  in the range -1.0 to 1.0.
    --  Godot types: the result is Array[Image].
    function Get_Seamless_Image_3d
      (Self      : Godot.Noise.Noise;
@@ -76,16 +100,26 @@ package Godot.Noise is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

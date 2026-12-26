@@ -10,90 +10,134 @@ limited with Godot.SkeletonModificationStack2D;
 
 package Godot.SkeletonModification2DCCDIK is
 
+   --  A modification that uses CCDIK to manipulate a series of bones to reach a target in 2D.
+   --
+   --  This SkeletonModification2D uses an algorithm called Cyclic Coordinate Descent Inverse Kinematics, or
+   --  CCDIK, to manipulate a chain of bones in a Skeleton2D so it reaches a defined target.
+   --  CCDIK works by rotating a set of bones, typically called a "bone chain", on a single axis. Each bone is
+   --  rotated to face the target from the tip (by default), which over a chain of bones allow it to rotate
+   --  properly to reach the target. Because the bones only rotate on a single axis, CCDIK can look more robotic
+   --  than other IK solvers.
+   --  Note: The CCDIK modifier has ccdik_joints, which are the data objects that hold the data for each joint in
+   --  the CCDIK chain. This is different from a bone! CCDIK joints hold the data needed for each bone in the
+   --  bone chain used by CCDIK.
+   --  CCDIK also fully supports angle constraints, allowing for more control over how a solution is met.
    type SkeletonModification2DCCDIK is new Godot.SkeletonModification2D.SkeletonModification2D with null record;
 
    --  A new SkeletonModification2DCCDIK, like SkeletonModification2DCCDIK.new () in GDScript.
    function Create return SkeletonModification2DCCDIK'Class;
 
+   --  The NodePath to the node that is the target for the CCDIK modification. This node is what the CCDIK chain
+   --  will attempt to rotate the bone chain to.
    procedure Set_Target_Node
      (Self            : Godot.SkeletonModification2DCCDIK.SkeletonModification2DCCDIK;
       Target_Nodepath : Godot.NodePath);
 
+   --  The NodePath to the node that is the target for the CCDIK modification. This node is what the CCDIK chain
+   --  will attempt to rotate the bone chain to.
    function Get_Target_Node
      (Self : Godot.SkeletonModification2DCCDIK.SkeletonModification2DCCDIK) return Godot.NodePath;
 
+   --  The end position of the CCDIK chain. Typically, this should be a child of a Bone2D node attached to the
+   --  final Bone2D in the CCDIK chain.
    procedure Set_Tip_Node
      (Self         : Godot.SkeletonModification2DCCDIK.SkeletonModification2DCCDIK;
       Tip_Nodepath : Godot.NodePath);
 
+   --  The end position of the CCDIK chain. Typically, this should be a child of a Bone2D node attached to the
+   --  final Bone2D in the CCDIK chain.
    function Get_Tip_Node (Self : Godot.SkeletonModification2DCCDIK.SkeletonModification2DCCDIK) return Godot.NodePath;
 
+   --  The number of CCDIK joints in the CCDIK modification.
    procedure Set_Ccdik_Data_Chain_Length
      (Self   : Godot.SkeletonModification2DCCDIK.SkeletonModification2DCCDIK;
       Length : Integer);
 
+   --  The number of CCDIK joints in the CCDIK modification.
    function Get_Ccdik_Data_Chain_Length
      (Self : Godot.SkeletonModification2DCCDIK.SkeletonModification2DCCDIK) return Integer;
 
+   --  Sets the Bone2D node assigned to the CCDIK joint at Joint_Idx.
    procedure Set_Ccdik_Joint_Bone_2d_Node
      (Self             : Godot.SkeletonModification2DCCDIK.SkeletonModification2DCCDIK;
       Joint_Idx        : Integer;
       Bone_2d_Nodepath : Godot.NodePath);
 
+   --  Returns the Bone2D node assigned to the CCDIK joint at Joint_Idx.
    function Get_Ccdik_Joint_Bone_2d_Node
      (Self      : Godot.SkeletonModification2DCCDIK.SkeletonModification2DCCDIK;
       Joint_Idx : Integer) return Godot.NodePath;
 
+   --  Sets the bone index, Bone_Idx, of the CCDIK joint at Joint_Idx. When possible, this will also update the
+   --  bone2d_node of the CCDIK joint based on data provided by the linked skeleton.
    procedure Set_Ccdik_Joint_Bone_Index
      (Self      : Godot.SkeletonModification2DCCDIK.SkeletonModification2DCCDIK;
       Joint_Idx : Integer;
       Bone_Idx  : Integer);
 
+   --  Returns the index of the Bone2D node assigned to the CCDIK joint at Joint_Idx.
    function Get_Ccdik_Joint_Bone_Index
      (Self      : Godot.SkeletonModification2DCCDIK.SkeletonModification2DCCDIK;
       Joint_Idx : Integer) return Integer;
 
+   --  Sets whether the joint at Joint_Idx is set to rotate from the joint, true, or to rotate from the tip,
+   --  false.
    procedure Set_Ccdik_Joint_Rotate_From_Joint
      (Self              : Godot.SkeletonModification2DCCDIK.SkeletonModification2DCCDIK;
       Joint_Idx         : Integer;
       Rotate_From_Joint : Boolean);
 
+   --  Returns whether the joint at Joint_Idx is set to rotate from the joint, true, or to rotate from the tip,
+   --  false. The default is to rotate from the tip.
    function Get_Ccdik_Joint_Rotate_From_Joint
      (Self      : Godot.SkeletonModification2DCCDIK.SkeletonModification2DCCDIK;
       Joint_Idx : Integer) return Boolean;
 
+   --  Determines whether angle constraints on the CCDIK joint at Joint_Idx are enabled. When true, constraints
+   --  will be enabled and taken into account when solving.
    procedure Set_Ccdik_Joint_Enable_Constraint
      (Self              : Godot.SkeletonModification2DCCDIK.SkeletonModification2DCCDIK;
       Joint_Idx         : Integer;
       Enable_Constraint : Boolean);
 
+   --  Returns whether angle constraints on the CCDIK joint at Joint_Idx are enabled.
    function Get_Ccdik_Joint_Enable_Constraint
      (Self      : Godot.SkeletonModification2DCCDIK.SkeletonModification2DCCDIK;
       Joint_Idx : Integer) return Boolean;
 
+   --  Sets the minimum angle constraint for the joint at Joint_Idx.
    procedure Set_Ccdik_Joint_Constraint_Angle_Min
      (Self      : Godot.SkeletonModification2DCCDIK.SkeletonModification2DCCDIK;
       Joint_Idx : Integer;
       Angle_Min : Float);
 
+   --  Returns the minimum angle constraint for the joint at Joint_Idx.
    function Get_Ccdik_Joint_Constraint_Angle_Min
      (Self      : Godot.SkeletonModification2DCCDIK.SkeletonModification2DCCDIK;
       Joint_Idx : Integer) return Float;
 
+   --  Sets the maximum angle constraint for the joint at Joint_Idx.
    procedure Set_Ccdik_Joint_Constraint_Angle_Max
      (Self      : Godot.SkeletonModification2DCCDIK.SkeletonModification2DCCDIK;
       Joint_Idx : Integer;
       Angle_Max : Float);
 
+   --  Returns the maximum angle constraint for the joint at Joint_Idx.
    function Get_Ccdik_Joint_Constraint_Angle_Max
      (Self      : Godot.SkeletonModification2DCCDIK.SkeletonModification2DCCDIK;
       Joint_Idx : Integer) return Float;
 
+   --  Sets whether the CCDIK joint at Joint_Idx uses an inverted joint constraint.
+   --  An inverted joint constraint only constraints the CCDIK joint to the angles outside of the inputted
+   --  minimum and maximum angles. For this reason, it is referred to as an inverted joint constraint, as it
+   --  constraints the joint to the outside of the inputted values.
    procedure Set_Ccdik_Joint_Constraint_Angle_Invert
      (Self      : Godot.SkeletonModification2DCCDIK.SkeletonModification2DCCDIK;
       Joint_Idx : Integer;
       Invert    : Boolean);
 
+   --  Returns whether the CCDIK joint at Joint_Idx uses an inverted joint constraint. See
+   --  Set_Ccdik_Joint_Constraint_Angle_Invert for details.
    function Get_Ccdik_Joint_Constraint_Angle_Invert
      (Self      : Godot.SkeletonModification2DCCDIK.SkeletonModification2DCCDIK;
       Joint_Idx : Integer) return Boolean;
@@ -110,27 +154,44 @@ package Godot.SkeletonModification2DCCDIK is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Executes the given modification. This is where the modification performs whatever function it is
+      --  designed to do. (Godot's _execute; in full: Godot.SkeletonModification2D.Extension)
       Execute :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the modification is setup. This is where the modification performs initialization.
+      --  (Godot's _setup_modification; in full: Godot.SkeletonModification2D.Extension)
       Setup_Modification :
         access procedure
           (Self               : in out Extended;
            Modification_Stack : Godot.SkeletonModificationStack2D.SkeletonModificationStack2D'Class) := null;
+      --  Used for drawing editor-only modification gizmos. This function will only be called in the Godot
+      --  editor and can be overridden to draw custom gizmos. (Godot's _draw_editor_gizmo; in full:
+      --  Godot.SkeletonModification2D.Extension)
       Draw_Editor_Gizmo :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

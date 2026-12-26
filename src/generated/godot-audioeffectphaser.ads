@@ -10,29 +10,55 @@ limited with Godot.AudioEffectInstance;
 
 package Godot.AudioEffectPhaser is
 
+   --  Adds a phaser audio effect to an audio bus.
+   --  Creates several notch and peak filters that sweep across the spectrum.
+   --
+   --  A "phaser" effect creates a copy of the original audio that phase-rotates differently across the entire
+   --  frequency spectrum, with the use of a series of all-pass filter stages (6 in this effect). This copy
+   --  modulates with a low-frequency oscillator and combines with the original audio, resulting in peaks and
+   --  troughs that sweep across the spectrum.
+   --  This effect can be used to create a "glassy" or "bubbly" sound.
    type AudioEffectPhaser is new Godot.AudioEffect.AudioEffect with null record;
 
    --  A new AudioEffectPhaser, like AudioEffectPhaser.new () in GDScript.
    function Create return AudioEffectPhaser'Class;
 
+   --  Determines the minimum frequency affected by the low-frequency oscillator modulations, in Hz. Value can
+   --  range from 10 to 10000.
    procedure Set_Range_Min_Hz (Self : Godot.AudioEffectPhaser.AudioEffectPhaser; Hz : Float);
 
+   --  Determines the minimum frequency affected by the low-frequency oscillator modulations, in Hz. Value can
+   --  range from 10 to 10000.
    function Get_Range_Min_Hz (Self : Godot.AudioEffectPhaser.AudioEffectPhaser) return Float;
 
+   --  Determines the maximum frequency affected by the low-frequency oscillator modulations, in Hz. Value can
+   --  range from 10 to 10000.
    procedure Set_Range_Max_Hz (Self : Godot.AudioEffectPhaser.AudioEffectPhaser; Hz : Float);
 
+   --  Determines the maximum frequency affected by the low-frequency oscillator modulations, in Hz. Value can
+   --  range from 10 to 10000.
    function Get_Range_Max_Hz (Self : Godot.AudioEffectPhaser.AudioEffectPhaser) return Float;
 
+   --  Adjusts the rate in Hz at which the effect sweeps up and down across the frequency range. Value can range
+   --  from 0.01 to 20.
    procedure Set_Rate_Hz (Self : Godot.AudioEffectPhaser.AudioEffectPhaser; Hz : Float);
 
+   --  Adjusts the rate in Hz at which the effect sweeps up and down across the frequency range. Value can range
+   --  from 0.01 to 20.
    function Get_Rate_Hz (Self : Godot.AudioEffectPhaser.AudioEffectPhaser) return Float;
 
+   --  The volume ratio of the filtered audio that is fed back to the all-pass filters. The higher the value, the
+   --  sharper and louder the peak filters created by the effect. Value can range from 0.1 to 0.9.
    procedure Set_Feedback (Self : Godot.AudioEffectPhaser.AudioEffectPhaser; Fbk : Float);
 
+   --  The volume ratio of the filtered audio that is fed back to the all-pass filters. The higher the value, the
+   --  sharper and louder the peak filters created by the effect. Value can range from 0.1 to 0.9.
    function Get_Feedback (Self : Godot.AudioEffectPhaser.AudioEffectPhaser) return Float;
 
+   --  Intensity of the effect. Value can range from 0.1 to 4.0.
    procedure Set_Depth (Self : Godot.AudioEffectPhaser.AudioEffectPhaser; Depth : Float);
 
+   --  Intensity of the effect. Value can range from 0.1 to 4.0.
    function Get_Depth (Self : Godot.AudioEffectPhaser.AudioEffectPhaser) return Float;
 
    --  Make Extended, an Ada type derived from AudioEffectPhaser, a new Godot class named Name. Give the
@@ -47,20 +73,33 @@ package Godot.AudioEffectPhaser is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the AudioEffectInstance created when this effect is applied on a
+      --  bus in the editor's Audio panel, or through AudioServer.Add_Bus_Effect. (Godot's _instantiate; in
+      --  full: Godot.AudioEffect.Extension)
       Instantiate :
         access function
           (Self : in out Extended)
           return Godot.AudioEffectInstance.AudioEffectInstance'Class := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

@@ -10,14 +10,28 @@ limited with Godot.AudioEffectInstance;
 
 package Godot.AudioEffectPitchShift is
 
+   --  Adds a pitch-shifting audio effect to an audio bus.
+   --  Raises or lowers the pitch of the input audio.
+   --
+   --  Allows modulation of pitch without modifying speed. All frequencies can be raised or lowered with minimal
+   --  effect on transients.
    type AudioEffectPitchShift is new Godot.AudioEffect.AudioEffect with null record;
 
    type FFTSize is
+      --  Use a buffer of 256 samples for the Fast Fourier transform. Lowest latency, but least stable over
+      --  time.
      (FFT_SIZE_256,
+      --  Use a buffer of 512 samples for the Fast Fourier transform. Low latency, but less stable over time.
       FFT_SIZE_512,
+      --  Use a buffer of 1024 samples for the Fast Fourier transform. This is a compromise between latency
+      --  and stability over time.
       FFT_SIZE_1024,
+      --  Use a buffer of 2048 samples for the Fast Fourier transform. High latency, but stable over time.
       FFT_SIZE_2048,
+      --  Use a buffer of 4096 samples for the Fast Fourier transform. Highest latency, but most stable over
+      --  time.
       FFT_SIZE_4096,
+      --  Represents the size of the FFTSize enum.
       FFT_SIZE_MAX);
    for FFTSize use
      (FFT_SIZE_256 => 0,
@@ -31,18 +45,32 @@ package Godot.AudioEffectPitchShift is
    --  A new AudioEffectPitchShift, like AudioEffectPitchShift.new () in GDScript.
    function Create return AudioEffectPitchShift'Class;
 
+   --  The pitch scale to use. 1.0 is the default pitch and plays sounds unaffected. pitch_scale can range from 0
+   --  (infinitely low pitch, inaudible) to 16 (16 times higher than the initial pitch).
    procedure Set_Pitch_Scale (Self : Godot.AudioEffectPitchShift.AudioEffectPitchShift; Rate : Float);
 
+   --  The pitch scale to use. 1.0 is the default pitch and plays sounds unaffected. pitch_scale can range from 0
+   --  (infinitely low pitch, inaudible) to 16 (16 times higher than the initial pitch).
    function Get_Pitch_Scale (Self : Godot.AudioEffectPitchShift.AudioEffectPitchShift) return Float;
 
+   --  The oversampling factor to use. Higher values result in better quality, but are more demanding on the CPU
+   --  and may cause audio cracking if the CPU can't keep up.
    procedure Set_Oversampling (Self : Godot.AudioEffectPitchShift.AudioEffectPitchShift; Amount : Integer);
 
+   --  The oversampling factor to use. Higher values result in better quality, but are more demanding on the CPU
+   --  and may cause audio cracking if the CPU can't keep up.
    function Get_Oversampling (Self : Godot.AudioEffectPitchShift.AudioEffectPitchShift) return Integer;
 
+   --  The size of the Fast Fourier transform (https://en.wikipedia.org/wiki/Fast_Fourier_transform) buffer.
+   --  Higher values smooth out the effect over time, but have greater latency. The effects of this higher
+   --  latency are especially noticeable on audio signals that have sudden amplitude changes.
    procedure Set_Fft_Size
      (Self : Godot.AudioEffectPitchShift.AudioEffectPitchShift;
       Size : Godot.AudioEffectPitchShift.FFTSize);
 
+   --  The size of the Fast Fourier transform (https://en.wikipedia.org/wiki/Fast_Fourier_transform) buffer.
+   --  Higher values smooth out the effect over time, but have greater latency. The effects of this higher
+   --  latency are especially noticeable on audio signals that have sudden amplitude changes.
    function Get_Fft_Size
      (Self : Godot.AudioEffectPitchShift.AudioEffectPitchShift) return Godot.AudioEffectPitchShift.FFTSize;
 
@@ -58,20 +86,33 @@ package Godot.AudioEffectPitchShift is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the AudioEffectInstance created when this effect is applied on a
+      --  bus in the editor's Audio panel, or through AudioServer.Add_Bus_Effect. (Godot's _instantiate; in
+      --  full: Godot.AudioEffect.Extension)
       Instantiate :
         access function
           (Self : in out Extended)
           return Godot.AudioEffectInstance.AudioEffectInstance'Class := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

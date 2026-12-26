@@ -9,21 +9,26 @@ with Godot.Signals;
 
 package Godot.PhysicsServer3DRenderingServerHandler is
 
+   --  A class used to provide PhysicsServer3DExtension.Soft_Body_Update_Rendering_Server with a rendering
+   --  handler for soft bodies.
    type PhysicsServer3DRenderingServerHandler is new Godot.Object.Object with null record;
 
    --  A new PhysicsServer3DRenderingServerHandler, like PhysicsServer3DRenderingServerHandler.new () in GDScript.
    function Create return PhysicsServer3DRenderingServerHandler'Class;
 
+   --  Sets the position for the SoftBody3D vertex at the index specified by Vertex_Id.
    procedure Set_Vertex
      (Self      : Godot.PhysicsServer3DRenderingServerHandler.PhysicsServer3DRenderingServerHandler;
       Vertex_Id : Integer;
       Vertex    : Godot.Vector3);
 
+   --  Sets the normal for the SoftBody3D vertex at the index specified by Vertex_Id.
    procedure Set_Normal
      (Self      : Godot.PhysicsServer3DRenderingServerHandler.PhysicsServer3DRenderingServerHandler;
       Vertex_Id : Integer;
       Normal    : Godot.Vector3);
 
+   --  Sets the bounding box for the SoftBody3D.
    procedure Set_Aabb
      (Self       : Godot.PhysicsServer3DRenderingServerHandler.PhysicsServer3DRenderingServerHandler;
       Aabb_Value : Godot.AABB);
@@ -41,16 +46,23 @@ package Godot.PhysicsServer3DRenderingServerHandler is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called by the PhysicsServer3D to set the position for the SoftBody3D vertex at the index specified
+      --  by Vertex_Id.
+      --  Note: The Vertex parameter used to be of type const void* prior to Godot 4.2.
       Set_Vertex :
         access procedure
           (Self      : in out Extended;
            Vertex_Id : Integer;
            Vertex    : Godot.Vector3) := null;
+      --  Called by the PhysicsServer3D to set the normal for the SoftBody3D vertex at the index specified by
+      --  Vertex_Id.
+      --  Note: The Normal parameter used to be of type const void* prior to Godot 4.2.
       Set_Normal :
         access procedure
           (Self      : in out Extended;
            Vertex_Id : Integer;
            Normal    : Godot.Vector3) := null;
+      --  Called by the PhysicsServer3D to set the bounding box for the SoftBody3D.
       Set_Aabb :
         access procedure
           (Self       : in out Extended;

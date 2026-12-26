@@ -9,12 +9,20 @@ with Godot.VisualShaderNode;
 
 package Godot.VisualShaderNodeParticleAccelerator is
 
+   --  A visual shader node that accelerates particles.
+   --
+   --  Particle accelerator can be used in "process" step of particle shader. It will accelerate the particles.
+   --  Connect it to the Velocity output port.
    type VisualShaderNodeParticleAccelerator is new Godot.VisualShaderNode.VisualShaderNode with null record;
 
    type Mode is
+      --  The particles will be accelerated based on their velocity.
      (MODE_LINEAR,
+      --  The particles will be accelerated towards or away from the center.
       MODE_RADIAL,
+      --  The particles will be accelerated tangentially to the radius vector from center to their position.
       MODE_TANGENTIAL,
+      --  Represents the size of the Mode enum.
       MODE_MAX);
    for Mode use
      (MODE_LINEAR => 0,
@@ -26,10 +34,12 @@ package Godot.VisualShaderNodeParticleAccelerator is
    --  A new VisualShaderNodeParticleAccelerator, like VisualShaderNodeParticleAccelerator.new () in GDScript.
    function Create return VisualShaderNodeParticleAccelerator'Class;
 
+   --  Defines in what manner the particles will be accelerated.
    procedure Set_Mode
      (Self       : Godot.VisualShaderNodeParticleAccelerator.VisualShaderNodeParticleAccelerator;
       Mode_Value : Godot.VisualShaderNodeParticleAccelerator.Mode);
 
+   --  Defines in what manner the particles will be accelerated.
    function Get_Mode
      (Self : Godot.VisualShaderNodeParticleAccelerator.VisualShaderNodeParticleAccelerator)
      return Godot.VisualShaderNodeParticleAccelerator.Mode;
@@ -46,16 +56,26 @@ package Godot.VisualShaderNodeParticleAccelerator is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

@@ -9,11 +9,22 @@ with Godot.Signals;
 
 package Godot.Curve is
 
+   --  A mathematical curve.
+   --
+   --  This resource describes a mathematical curve by defining a set of points and tangents at each point. By
+   --  default, it ranges between 0 and 1 on the X and Y axes, but these ranges can be changed.
+   --  Please note that many resources and nodes assume they are given unit curves. A unit curve is a curve whose
+   --  domain (the X axis) is between 0 and 1. Some examples of unit curve usage are CPUParticles2D.angle_curve
+   --  and Line2D.width_curve.
    type Curve is new Godot.Resource.Resource with null record;
 
    type TangentMode is
+      --  The tangent on this side of the point is user-defined.
      (TANGENT_FREE,
+      --  The curve calculates the tangent on this side of the point as the slope halfway towards the adjacent
+      --  point.
       TANGENT_LINEAR,
+      --  The total number of available tangent modes.
       TANGENT_MODE_COUNT);
    for TangentMode use
      (TANGENT_FREE => 0,
@@ -24,10 +35,15 @@ package Godot.Curve is
    --  A new Curve, like Curve.new () in GDScript.
    function Create return Curve'Class;
 
+   --  The number of points describing the curve.
    function Get_Point_Count (Self : Godot.Curve.Curve) return Integer;
 
+   --  The number of points describing the curve.
    procedure Set_Point_Count (Self : Godot.Curve.Curve; Count : Integer);
 
+   --  Adds a point to the curve. For each side, if the *_mode is TANGENT_LINEAR, the *_tangent angle (in
+   --  degrees) uses the slope of the curve halfway to the adjacent point. Allows custom assignments to the
+   --  *_tangent angle if *_mode is set to TANGENT_FREE.
    function Add_Point
      (Self          : Godot.Curve.Curve;
       Position      : Godot.Vector2;
@@ -36,80 +52,111 @@ package Godot.Curve is
       Left_Mode     : Godot.Curve.TangentMode := Godot.Curve.TANGENT_FREE;
       Right_Mode    : Godot.Curve.TangentMode := Godot.Curve.TANGENT_FREE) return Integer;
 
+   --  Removes the point at Index from the curve.
    procedure Remove_Point (Self : Godot.Curve.Curve; Index : Integer);
 
+   --  Removes all points from the curve.
    procedure Clear_Points (Self : Godot.Curve.Curve);
 
+   --  Returns the curve coordinates for the point at Index.
    function Get_Point_Position (Self : Godot.Curve.Curve; Index : Integer) return Godot.Vector2;
 
+   --  Assigns the vertical position Y to the point at Index.
    procedure Set_Point_Value
      (Self  : Godot.Curve.Curve;
       Index : Integer;
       Y     : Float);
 
+   --  Assigns the horizontal position Offset to the point at Index.
    function Set_Point_Offset
      (Self   : Godot.Curve.Curve;
       Index  : Integer;
       Offset : Float) return Integer;
 
+   --  Returns the Y value for the point that would exist at the X position Offset along the curve.
    function Sample (Self : Godot.Curve.Curve; Offset : Float) return Float;
 
+   --  Returns the Y value for the point that would exist at the X position Offset along the curve using the
+   --  baked cache. Bakes the curve's points if not already baked.
    function Sample_Baked (Self : Godot.Curve.Curve; Offset : Float) return Float;
 
+   --  Returns the left tangent angle (in degrees) for the point at Index.
    function Get_Point_Left_Tangent (Self : Godot.Curve.Curve; Index : Integer) return Float;
 
+   --  Returns the right tangent angle (in degrees) for the point at Index.
    function Get_Point_Right_Tangent (Self : Godot.Curve.Curve; Index : Integer) return Float;
 
+   --  Returns the left TangentMode for the point at Index.
    function Get_Point_Left_Mode (Self : Godot.Curve.Curve; Index : Integer) return Godot.Curve.TangentMode;
 
+   --  Returns the right TangentMode for the point at Index.
    function Get_Point_Right_Mode (Self : Godot.Curve.Curve; Index : Integer) return Godot.Curve.TangentMode;
 
+   --  Sets the left tangent angle for the point at Index to Tangent.
    procedure Set_Point_Left_Tangent
      (Self    : Godot.Curve.Curve;
       Index   : Integer;
       Tangent : Float);
 
+   --  Sets the right tangent angle for the point at Index to Tangent.
    procedure Set_Point_Right_Tangent
      (Self    : Godot.Curve.Curve;
       Index   : Integer;
       Tangent : Float);
 
+   --  Sets the left TangentMode for the point at Index to Mode.
    procedure Set_Point_Left_Mode
      (Self  : Godot.Curve.Curve;
       Index : Integer;
       Mode  : Godot.Curve.TangentMode);
 
+   --  Sets the right TangentMode for the point at Index to Mode.
    procedure Set_Point_Right_Mode
      (Self  : Godot.Curve.Curve;
       Index : Integer;
       Mode  : Godot.Curve.TangentMode);
 
+   --  The minimum value (y-coordinate) that points can have. Tangents can cause lower values between points.
    function Get_Min_Value (Self : Godot.Curve.Curve) return Float;
 
+   --  The minimum value (y-coordinate) that points can have. Tangents can cause lower values between points.
    procedure Set_Min_Value (Self : Godot.Curve.Curve; Min : Float);
 
+   --  The maximum value (y-coordinate) that points can have. Tangents can cause higher values between points.
    function Get_Max_Value (Self : Godot.Curve.Curve) return Float;
 
+   --  The maximum value (y-coordinate) that points can have. Tangents can cause higher values between points.
    procedure Set_Max_Value (Self : Godot.Curve.Curve; Max : Float);
 
+   --  Returns the difference between min_value and max_value.
    function Get_Value_Range (Self : Godot.Curve.Curve) return Float;
 
+   --  The minimum domain (x-coordinate) that points can have.
    function Get_Min_Domain (Self : Godot.Curve.Curve) return Float;
 
+   --  The minimum domain (x-coordinate) that points can have.
    procedure Set_Min_Domain (Self : Godot.Curve.Curve; Min : Float);
 
+   --  The maximum domain (x-coordinate) that points can have.
    function Get_Max_Domain (Self : Godot.Curve.Curve) return Float;
 
+   --  The maximum domain (x-coordinate) that points can have.
    procedure Set_Max_Domain (Self : Godot.Curve.Curve; Max : Float);
 
+   --  Returns the difference between min_domain and max_domain.
    function Get_Domain_Range (Self : Godot.Curve.Curve) return Float;
 
+   --  Removes duplicate points, i.e. points that are less than 0.00001 units (engine epsilon value) away from
+   --  their neighbor on the curve.
    procedure Clean_Dupes (Self : Godot.Curve.Curve);
 
+   --  Recomputes the baked cache of points for the curve.
    procedure Bake (Self : Godot.Curve.Curve);
 
+   --  The number of points to include in the baked (i.e. cached) curve data.
    function Get_Bake_Resolution (Self : Godot.Curve.Curve) return Integer;
 
+   --  The number of points to include in the baked (i.e. cached) curve data.
    procedure Set_Bake_Resolution (Self : Godot.Curve.Curve; Resolution : Integer);
 
    --  Make Extended, an Ada type derived from Curve, a new Godot class named Name. Give the procedures that
@@ -123,16 +170,26 @@ package Godot.Curve is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

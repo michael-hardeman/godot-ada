@@ -10,15 +10,25 @@ limited with Godot.StreamPeer;
 
 package Godot.PacketPeerStream is
 
+   --  Wrapper to use a PacketPeer over a StreamPeer.
+   --
+   --  PacketStreamPeer provides a wrapper for working using packets over a stream. This allows for using packet
+   --  based code with StreamPeers. PacketPeerStream implements a custom protocol over the StreamPeer, so the
+   --  user should not read or write to the wrapped StreamPeer directly.
+   --  Note: When exporting to Android, make sure to enable the INTERNET permission in the Android export preset
+   --  before exporting the project or using remote deploy. Otherwise, network communication of any kind will be
+   --  blocked by Android.
    type PacketPeerStream is new Godot.PacketPeer.PacketPeer with null record;
 
    --  A new PacketPeerStream, like PacketPeerStream.new () in GDScript.
    function Create return PacketPeerStream'Class;
 
+   --  The wrapped StreamPeer object.
    procedure Set_Stream_Peer
      (Self : Godot.PacketPeerStream.PacketPeerStream;
       Peer : Godot.StreamPeer.StreamPeer'Class);
 
+   --  The wrapped StreamPeer object.
    function Get_Stream_Peer (Self : Godot.PacketPeerStream.PacketPeerStream) return Godot.StreamPeer.StreamPeer'Class;
 
    procedure Set_Input_Buffer_Max_Size (Self : Godot.PacketPeerStream.PacketPeerStream; Max_Size_Bytes : Integer);

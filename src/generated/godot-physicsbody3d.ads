@@ -14,8 +14,24 @@ limited with Godot.PhysicsServer3D;
 
 package Godot.PhysicsBody3D is
 
+   --  Abstract base class for 3D game objects affected by physics.
+   --
+   --  PhysicsBody3D is an abstract base class for 3D game objects affected by physics. All 3D physics bodies
+   --  inherit from it.
+   --  Warning: With a non-uniform scale, this node will likely not behave as expected. It is advised to keep its
+   --  scale the same on all axes and adjust its collision shape(s) instead.
    type PhysicsBody3D is new Godot.CollisionObject3D.CollisionObject3D with null record;
 
+   --  Moves the body along the vector Motion. In order to be frame rate independent in Node.Physics_Process or
+   --  Node.Process, Motion should be computed using delta.
+   --  The body will stop if it collides. Returns a KinematicCollision3D, which contains information about the
+   --  collision when stopped, or when touching another body along the motion.
+   --  If Test_Only is true, the body does not move but the would-be collision information is given.
+   --  Safe_Margin is the extra margin used for collision recovery (see CharacterBody3D.safe_margin for more
+   --  details).
+   --  If Recovery_As_Collision is true, any depenetration from the recovery phase is also reported as a
+   --  collision; this is used e.g. by CharacterBody3D for improving floor detection during floor snapping.
+   --  Max_Collisions allows to retrieve more than one collision result.
    function Move_And_Collide
      (Self                  : Godot.PhysicsBody3D.PhysicsBody3D;
       Motion                : Godot.Vector3;
@@ -24,6 +40,18 @@ package Godot.PhysicsBody3D is
       Recovery_As_Collision : Boolean := False;
       Max_Collisions        : Integer := 1) return Godot.KinematicCollision3D.KinematicCollision3D'Class;
 
+   --  Checks for collisions without moving the body. In order to be frame rate independent in
+   --  Node.Physics_Process or Node.Process, Motion should be computed using delta.
+   --  Virtually sets the node's position, scale and rotation to that of the given Transform3D, then tries to
+   --  move the body along the vector Motion. Returns true if a collision would stop the body from moving along
+   --  the whole path.
+   --  Collision is an optional object of type KinematicCollision3D, which contains additional information about
+   --  the collision when stopped, or when touching another body along the motion.
+   --  Safe_Margin is the extra margin used for collision recovery (see CharacterBody3D.safe_margin for more
+   --  details).
+   --  If Recovery_As_Collision is true, any depenetration from the recovery phase is also reported as a
+   --  collision; this is useful for checking whether the body would touch any other bodies.
+   --  Max_Collisions allows to retrieve more than one collision result.
    function Test_Move
      (Self                  : Godot.PhysicsBody3D.PhysicsBody3D;
       From                  : Godot.Transform3D;
@@ -42,24 +70,31 @@ package Godot.PhysicsBody3D is
       Recovery_As_Collision : Boolean := False;
       Max_Collisions        : Integer := 1) return Boolean;
 
+   --  Returns the gravity vector computed from all sources that can affect the body, including all gravity
+   --  overrides from Area3D nodes and the global world gravity.
    function Get_Gravity (Self : Godot.PhysicsBody3D.PhysicsBody3D) return Godot.Vector3;
 
+   --  Locks or unlocks the specified linear or rotational Axis depending on the value of Lock.
    procedure Set_Axis_Lock
      (Self : Godot.PhysicsBody3D.PhysicsBody3D;
       Axis : Godot.PhysicsServer3D.BodyAxis;
       Lock : Boolean);
 
+   --  Returns true if the specified linear or rotational Axis is locked.
    function Get_Axis_Lock
      (Self : Godot.PhysicsBody3D.PhysicsBody3D;
       Axis : Godot.PhysicsServer3D.BodyAxis) return Boolean;
 
+   --  Returns an array of nodes that were added as collision exceptions for this body.
    --  Godot types: the result is Array[PhysicsBody3D].
    function Get_Collision_Exceptions (Self : Godot.PhysicsBody3D.PhysicsBody3D) return Godot.GArray;
 
+   --  Adds a body to the list of bodies that this body can't collide with.
    procedure Add_Collision_Exception_With
      (Self       : Godot.PhysicsBody3D.PhysicsBody3D;
       Body_Value : Godot.Node.Node'Class);
 
+   --  Removes a body from the list of bodies that this body can't collide with.
    procedure Remove_Collision_Exception_With
      (Self       : Godot.PhysicsBody3D.PhysicsBody3D;
       Body_Value : Godot.Node.Node'Class);
@@ -75,6 +110,13 @@ package Godot.PhysicsBody3D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Detects unhandled mouse and touch InputEvents through Event when they happen while hovering over the
+      --  object. Gesture events are not detected. Camera is the Camera3D that the event originated in (for
+      --  cameras inside viewports other than the main one to be detected, the parent
+      --  Viewport.physics_object_picking needs to be set to true). Event_Position is the position hit by a
+      --  raycast from the camera to the mouse, in global space. Normal is the normal vector of the surface at
+      --  that point in world space. Shape_Idx is the index of the detected shape from PhysicsServer3D.
+      --  (Godot's _input_event; in full: Godot.CollisionObject3D.Extension)
       Input_Event :
         access procedure
           (Self           : in out Extended;
@@ -83,53 +125,96 @@ package Godot.PhysicsBody3D is
            Event_Position : Godot.Vector3;
            Normal         : Godot.Vector3;
            Shape_Idx      : Integer) := null;
+      --  Called when the mouse pointer enters any of this object's shapes. Requires input_ray_pickable to be
+      --  true and at least one collision_layer bit to be set. Note that moving between different shapes
+      --  within a single CollisionObject3D won't cause this function to be called. (Godot's _mouse_enter; in
+      --  full: Godot.CollisionObject3D.Extension)
       Mouse_Enter :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the mouse pointer exits all this object's shapes. Requires input_ray_pickable to be true
+      --  and at least one collision_layer bit to be set. Note that moving between different shapes within a
+      --  single CollisionObject3D won't cause this function to be called. (Godot's _mouse_exit; in full:
+      --  Godot.CollisionObject3D.Extension)
       Mouse_Exit :
         access procedure
           (Self : in out Extended) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

@@ -10,17 +10,38 @@ limited with Godot.InputEvent;
 
 package Godot.XROrigin3D is
 
+   --  The origin point in AR/VR.
+   --
+   --  This is a special node within the AR/VR system that maps the physical location of the center of our
+   --  tracking space to the virtual location within our game world.
+   --  Multiple origin points can be added to the scene tree, but only one can used at a time. All the
+   --  XRCamera3D, XRController3D, and XRAnchor3D nodes should be direct children of this node for spatial
+   --  tracking to work correctly.
+   --  It is the position of this node that you update when your character needs to move through your game world
+   --  while we're not moving in the real world. Movement in the real world is always in relation to this origin
+   --  point.
+   --  For example, if your character is driving a car, the XROrigin3D node should be a child node of this car.
+   --  Or, if you're implementing a teleport system to move your character, you should change the position of
+   --  this node.
    type XROrigin3D is new Godot.Node3D.Node3D with null record;
 
    --  A new XROrigin3D, like XROrigin3D.new () in GDScript.
    function Create return XROrigin3D'Class;
 
+   --  The scale of the game world compared to the real world. This is the same as XRServer.world_scale. By
+   --  default, most AR/VR platforms assume that 1 game unit corresponds to 1 real world meter.
    procedure Set_World_Scale (Self : Godot.XROrigin3D.XROrigin3D; World_Scale : Float);
 
+   --  The scale of the game world compared to the real world. This is the same as XRServer.world_scale. By
+   --  default, most AR/VR platforms assume that 1 game unit corresponds to 1 real world meter.
    function Get_World_Scale (Self : Godot.XROrigin3D.XROrigin3D) return Float;
 
+   --  If true, this origin node is currently being used by the XRServer. Only one origin point can be used at a
+   --  time.
    procedure Set_Current (Self : Godot.XROrigin3D.XROrigin3D; Enabled : Boolean);
 
+   --  If true, this origin node is currently being used by the XRServer. Only one origin point can be used at a
+   --  time.
    function Is_Current (Self : Godot.XROrigin3D.XROrigin3D) return Boolean;
 
    --  Make Extended, an Ada type derived from XROrigin3D, a new Godot class named Name. Give the procedures that
@@ -34,47 +55,82 @@ package Godot.XROrigin3D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

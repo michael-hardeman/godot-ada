@@ -9,18 +9,34 @@ with Godot.Signals;
 
 package Godot.UPNPDevice is
 
+   --  Universal Plug and Play (UPnP) device.
+   --
+   --  Universal Plug and Play (UPnP) device. See UPNP for UPnP discovery and utility functions. Provides
+   --  low-level access to UPNP control commands. Allows to manage port mappings (port forwarding) and to query
+   --  network information of the device (like local and external IP address and status). Note that methods on
+   --  this class are synchronous and block the calling thread.
    type UPNPDevice is new Godot.RefCounted.RefCounted with null record;
 
    type IGDStatus is
+      --  OK.
      (IGD_STATUS_OK,
+      --  HTTP error.
       IGD_STATUS_HTTP_ERROR,
+      --  Empty HTTP response.
       IGD_STATUS_HTTP_EMPTY,
+      --  Returned response contained no URLs.
       IGD_STATUS_NO_URLS,
+      --  Not a valid IGD.
       IGD_STATUS_NO_IGD,
+      --  Disconnected.
       IGD_STATUS_DISCONNECTED,
+      --  Unknown device.
       IGD_STATUS_UNKNOWN_DEVICE,
+      --  Invalid control.
       IGD_STATUS_INVALID_CONTROL,
+      --  Memory allocation error.
       IGD_STATUS_MALLOC_ERROR,
+      --  Unknown error.
       IGD_STATUS_UNKNOWN_ERROR);
    for IGDStatus use
      (IGD_STATUS_OK => 0,
@@ -38,10 +54,14 @@ package Godot.UPNPDevice is
    --  A new UPNPDevice, like UPNPDevice.new () in GDScript.
    function Create return UPNPDevice'Class;
 
+   --  Returns true if this is a valid IGD (InternetGatewayDevice) which potentially supports port forwarding.
    function Is_Valid_Gateway (Self : Godot.UPNPDevice.UPNPDevice) return Boolean;
 
+   --  Returns the external IP address of this UPNPDevice or an empty string.
    function Query_External_Address (Self : Godot.UPNPDevice.UPNPDevice) return Godot.GString;
 
+   --  Adds a port mapping to forward the given external port on this UPNPDevice for the given protocol to the
+   --  local machine. See UPNP.Add_Port_Mapping.
    function Add_Port_Mapping
      (Self          : Godot.UPNPDevice.UPNPDevice;
       Port          : Integer;
@@ -50,33 +70,47 @@ package Godot.UPNPDevice is
       Proto         : Godot.GString := "UDP";
       Duration      : Integer := 0) return Integer;
 
+   --  Deletes the port mapping identified by the given port and protocol combination on this device. See
+   --  UPNP.Delete_Port_Mapping.
    function Delete_Port_Mapping
      (Self  : Godot.UPNPDevice.UPNPDevice;
       Port  : Integer;
       Proto : Godot.GString := "UDP") return Integer;
 
+   --  URL to the device description.
    procedure Set_Description_Url (Self : Godot.UPNPDevice.UPNPDevice; Url : Godot.GString);
 
+   --  URL to the device description.
    function Get_Description_Url (Self : Godot.UPNPDevice.UPNPDevice) return Godot.GString;
 
+   --  Service type.
    procedure Set_Service_Type (Self : Godot.UPNPDevice.UPNPDevice; Type_Value : Godot.GString);
 
+   --  Service type.
    function Get_Service_Type (Self : Godot.UPNPDevice.UPNPDevice) return Godot.GString;
 
+   --  IDG control URL.
    procedure Set_Igd_Control_Url (Self : Godot.UPNPDevice.UPNPDevice; Url : Godot.GString);
 
+   --  IDG control URL.
    function Get_Igd_Control_Url (Self : Godot.UPNPDevice.UPNPDevice) return Godot.GString;
 
+   --  IGD service type.
    procedure Set_Igd_Service_Type (Self : Godot.UPNPDevice.UPNPDevice; Type_Value : Godot.GString);
 
+   --  IGD service type.
    function Get_Igd_Service_Type (Self : Godot.UPNPDevice.UPNPDevice) return Godot.GString;
 
+   --  Address of the local machine in the network connecting it to this UPNPDevice.
    procedure Set_Igd_Our_Addr (Self : Godot.UPNPDevice.UPNPDevice; Addr : Godot.GString);
 
+   --  Address of the local machine in the network connecting it to this UPNPDevice.
    function Get_Igd_Our_Addr (Self : Godot.UPNPDevice.UPNPDevice) return Godot.GString;
 
+   --  IGD status.
    procedure Set_Igd_Status (Self : Godot.UPNPDevice.UPNPDevice; Status : Godot.UPNPDevice.IGDStatus);
 
+   --  IGD status.
    function Get_Igd_Status (Self : Godot.UPNPDevice.UPNPDevice) return Godot.UPNPDevice.IGDStatus;
 
    --  Make Extended, an Ada type derived from UPNPDevice, a new Godot class named Name. Give the procedures that

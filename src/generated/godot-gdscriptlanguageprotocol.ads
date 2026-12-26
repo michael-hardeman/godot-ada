@@ -11,6 +11,12 @@ limited with Godot.GDScriptWorkspace;
 
 package Godot.GDScriptLanguageProtocol is
 
+   --  GDScript language server.
+   --
+   --  Provides access to certain features that are implemented in the language server.
+   --  Note: This class is not a language server client that can be used to access LSP functionality. It only
+   --  provides access to a limited set of features that is implemented using the same technical foundation as
+   --  the language server.
    type GDScriptLanguageProtocol is new Godot.JSONRPC.JSONRPC with null record;
 
    --  The engine's one instance of this class.
@@ -19,16 +25,21 @@ package Godot.GDScriptLanguageProtocol is
    --  A new GDScriptLanguageProtocol, like GDScriptLanguageProtocol.new () in GDScript.
    function Create return GDScriptLanguageProtocol'Class;
 
+   --  Returns the language server's GDScriptTextDocument instance.
    function Get_Text_Document
      (Self : Godot.GDScriptLanguageProtocol.GDScriptLanguageProtocol)
      return Godot.GDScriptTextDocument.GDScriptTextDocument'Class;
 
+   --  Returns the language server's GDScriptWorkspace instance.
    function Get_Workspace
      (Self : Godot.GDScriptLanguageProtocol.GDScriptLanguageProtocol)
      return Godot.GDScriptWorkspace.GDScriptWorkspace'Class;
 
+   --  Returns true if the language server is providing the smart resolve feature, false otherwise. The feature
+   --  can be configured through the editor settings.
    function Is_Smart_Resolve_Enabled (Self : Godot.GDScriptLanguageProtocol.GDScriptLanguageProtocol) return Boolean;
 
+   --  Returns true if the language server was initialized by a language server client, false otherwise.
    function Is_Initialized (Self : Godot.GDScriptLanguageProtocol.GDScriptLanguageProtocol) return Boolean;
 
    function Initialize

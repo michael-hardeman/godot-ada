@@ -10,41 +10,90 @@ limited with Godot.Light3D;
 
 package Godot.GLTFLight is
 
+   --  Represents a glTF light.
+   --
+   --  Represents a light as defined by the KHR_lights_punctual glTF extension.
    type GLTFLight is new Godot.Resource.Resource with null record;
 
    --  A new GLTFLight, like GLTFLight.new () in GDScript.
    function Create return GLTFLight'Class;
 
+   --  Create a new GLTFLight instance from the given Godot Light3D node.
    function From_Node (Light_Node : Godot.Light3D.Light3D'Class) return Godot.GLTFLight.GLTFLight'Class;
 
+   --  Converts this GLTFLight instance into a Godot Light3D node.
    function To_Node (Self : Godot.GLTFLight.GLTFLight) return Godot.Light3D.Light3D'Class;
 
+   --  Creates a new GLTFLight instance by parsing the given Dictionary.
    function From_Dictionary (Dictionary_Value : Godot.Dictionary) return Godot.GLTFLight.GLTFLight'Class;
 
+   --  Serializes this GLTFLight instance into a Dictionary.
    function To_Dictionary (Self : Godot.GLTFLight.GLTFLight) return Godot.Dictionary;
 
+   --  The Color of the light in linear space. Defaults to white. A black color causes the light to have no
+   --  effect.
+   --  This value is linear to match glTF, but will be converted to nonlinear sRGB when creating a Godot Light3D
+   --  node upon import, or converted to linear when exporting a Godot Light3D to glTF.
    function Get_Color (Self : Godot.GLTFLight.GLTFLight) return Godot.Color;
 
+   --  The Color of the light in linear space. Defaults to white. A black color causes the light to have no
+   --  effect.
+   --  This value is linear to match glTF, but will be converted to nonlinear sRGB when creating a Godot Light3D
+   --  node upon import, or converted to linear when exporting a Godot Light3D to glTF.
    procedure Set_Color (Self : Godot.GLTFLight.GLTFLight; Color_Value : Godot.Color);
 
+   --  The intensity of the light. This is expressed in candelas (lumens per steradian) for point and spot
+   --  lights, and lux (lumens per m2) for directional lights. When creating a Godot light, this value is
+   --  converted to a unitless multiplier.
    function Get_Intensity (Self : Godot.GLTFLight.GLTFLight) return Float;
 
+   --  The intensity of the light. This is expressed in candelas (lumens per steradian) for point and spot
+   --  lights, and lux (lumens per m2) for directional lights. When creating a Godot light, this value is
+   --  converted to a unitless multiplier.
    procedure Set_Intensity (Self : Godot.GLTFLight.GLTFLight; Intensity : Float);
 
+   --  The type of the light. The values accepted by Godot are "point", "spot", and "directional", which
+   --  correspond to Godot's OmniLight3D, SpotLight3D, and DirectionalLight3D respectively.
    function Get_Light_Type (Self : Godot.GLTFLight.GLTFLight) return Godot.GString;
 
+   --  The type of the light. The values accepted by Godot are "point", "spot", and "directional", which
+   --  correspond to Godot's OmniLight3D, SpotLight3D, and DirectionalLight3D respectively.
    procedure Set_Light_Type (Self : Godot.GLTFLight.GLTFLight; Light_Type : Godot.GString);
 
+   --  The range of the light, beyond which the light has no effect. glTF lights with no range defined behave
+   --  like physical lights (which have infinite range). When creating a Godot light, the range is clamped to
+   --  4096.0.
    function Get_Range (Self : Godot.GLTFLight.GLTFLight) return Float;
 
+   --  The range of the light, beyond which the light has no effect. glTF lights with no range defined behave
+   --  like physical lights (which have infinite range). When creating a Godot light, the range is clamped to
+   --  4096.0.
    procedure Set_Range (Self : Godot.GLTFLight.GLTFLight; Range_Value : Float);
 
+   --  The inner angle of the cone in a spotlight. Must be less than or equal to the outer cone angle.
+   --  Within this angle, the light is at full brightness. Between the inner and outer cone angles, there is a
+   --  transition from full brightness to zero brightness. When creating a Godot SpotLight3D, the ratio between
+   --  the inner and outer cone angles is used to calculate the attenuation of the light.
    function Get_Inner_Cone_Angle (Self : Godot.GLTFLight.GLTFLight) return Float;
 
+   --  The inner angle of the cone in a spotlight. Must be less than or equal to the outer cone angle.
+   --  Within this angle, the light is at full brightness. Between the inner and outer cone angles, there is a
+   --  transition from full brightness to zero brightness. When creating a Godot SpotLight3D, the ratio between
+   --  the inner and outer cone angles is used to calculate the attenuation of the light.
    procedure Set_Inner_Cone_Angle (Self : Godot.GLTFLight.GLTFLight; Inner_Cone_Angle : Float);
 
+   --  The outer angle of the cone in a spotlight. Must be greater than or equal to the inner angle.
+   --  At this angle, the light drops off to zero brightness. Between the inner and outer cone angles, there is a
+   --  transition from full brightness to zero brightness. If this angle is a half turn, then the spotlight emits
+   --  in all directions. When creating a Godot SpotLight3D, the outer cone angle is used as the angle of the
+   --  spotlight.
    function Get_Outer_Cone_Angle (Self : Godot.GLTFLight.GLTFLight) return Float;
 
+   --  The outer angle of the cone in a spotlight. Must be greater than or equal to the inner angle.
+   --  At this angle, the light drops off to zero brightness. Between the inner and outer cone angles, there is a
+   --  transition from full brightness to zero brightness. If this angle is a half turn, then the spotlight emits
+   --  in all directions. When creating a Godot SpotLight3D, the outer cone angle is used as the angle of the
+   --  spotlight.
    procedure Set_Outer_Cone_Angle (Self : Godot.GLTFLight.GLTFLight; Outer_Cone_Angle : Float);
 
    function Get_Additional_Data
@@ -67,16 +116,26 @@ package Godot.GLTFLight is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

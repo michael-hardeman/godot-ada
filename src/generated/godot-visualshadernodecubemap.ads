@@ -10,11 +10,19 @@ limited with Godot.TextureLayered;
 
 package Godot.VisualShaderNodeCubemap is
 
+   --  A Cubemap sampling node to be used within the visual shader graph.
+   --
+   --  Translated to texture(cubemap, vec3) in the shader language. Returns a color vector and alpha channel as
+   --  scalar.
    type VisualShaderNodeCubemap is new Godot.VisualShaderNode.VisualShaderNode with null record;
 
    type Source is
+      --  Use the Cubemap set via cube_map. If this is set to source, the samplerCube port is ignored.
      (SOURCE_TEXTURE,
+      --  Use the Cubemap sampler reference passed via the samplerCube port. If this is set to source, the
+      --  cube_map texture is ignored.
       SOURCE_PORT,
+      --  Represents the size of the Source enum.
       SOURCE_MAX);
    for Source use
      (SOURCE_TEXTURE => 0,
@@ -23,9 +31,15 @@ package Godot.VisualShaderNodeCubemap is
    for Source'Size use 64;
 
    type TextureType is
+      --  No hints are added to the uniform declaration.
      (TYPE_DATA,
+      --  Adds source_color as hint to the uniform declaration for proper conversion from nonlinear sRGB
+      --  encoding to linear encoding.
       TYPE_COLOR,
+      --  Adds hint_normal as hint to the uniform declaration, which internally converts the texture for
+      --  proper usage as normal map.
       TYPE_NORMAL_MAP,
+      --  Represents the size of the TextureType enum.
       TYPE_MAX);
    for TextureType use
      (TYPE_DATA => 0,
@@ -37,24 +51,30 @@ package Godot.VisualShaderNodeCubemap is
    --  A new VisualShaderNodeCubemap, like VisualShaderNodeCubemap.new () in GDScript.
    function Create return VisualShaderNodeCubemap'Class;
 
+   --  Defines which source should be used for the sampling.
    procedure Set_Source
      (Self  : Godot.VisualShaderNodeCubemap.VisualShaderNodeCubemap;
       Value : Godot.VisualShaderNodeCubemap.Source);
 
+   --  Defines which source should be used for the sampling.
    function Get_Source
      (Self : Godot.VisualShaderNodeCubemap.VisualShaderNodeCubemap) return Godot.VisualShaderNodeCubemap.Source;
 
+   --  The Cubemap texture to sample when using SOURCE_TEXTURE as source.
    procedure Set_Cube_Map
      (Self  : Godot.VisualShaderNodeCubemap.VisualShaderNodeCubemap;
       Value : Godot.TextureLayered.TextureLayered'Class);
 
+   --  The Cubemap texture to sample when using SOURCE_TEXTURE as source.
    function Get_Cube_Map
      (Self : Godot.VisualShaderNodeCubemap.VisualShaderNodeCubemap) return Godot.TextureLayered.TextureLayered'Class;
 
+   --  Defines the type of data provided by the source texture.
    procedure Set_Texture_Type
      (Self  : Godot.VisualShaderNodeCubemap.VisualShaderNodeCubemap;
       Value : Godot.VisualShaderNodeCubemap.TextureType);
 
+   --  Defines the type of data provided by the source texture.
    function Get_Texture_Type
      (Self : Godot.VisualShaderNodeCubemap.VisualShaderNodeCubemap) return Godot.VisualShaderNodeCubemap.TextureType;
 
@@ -70,16 +90,26 @@ package Godot.VisualShaderNodeCubemap is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

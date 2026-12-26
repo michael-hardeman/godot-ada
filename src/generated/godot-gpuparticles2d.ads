@@ -14,11 +14,23 @@ limited with Godot.Texture2D;
 
 package Godot.GPUParticles2D is
 
+   --  A 2D particle emitter.
+   --
+   --  2D particle node used to create a variety of particle systems and effects. GPUParticles2D features an
+   --  emitter that generates some number of particles at a given rate.
+   --  Use the process_material property to add a ParticleProcessMaterial to configure particle appearance and
+   --  behavior. Alternatively, you can add a ShaderMaterial which will be applied to all particles.
+   --  2D particles can optionally collide with LightOccluder2D, but they don't collide with PhysicsBody2D nodes.
    type GPUParticles2D is new Godot.Node2D.Node2D with null record;
 
    type DrawOrder is
+      --  Particles are drawn in the order emitted.
      (DRAW_ORDER_INDEX,
+      --  Particles are drawn in order of remaining lifetime. In other words, the particle with the highest
+      --  lifetime is drawn at the front.
       DRAW_ORDER_LIFETIME,
+      --  Particles are drawn in reverse order of remaining lifetime. In other words, the particle with the
+      --  lowest lifetime is drawn at the front.
       DRAW_ORDER_REVERSE_LIFETIME);
    for DrawOrder use
      (DRAW_ORDER_INDEX => 0,
@@ -27,10 +39,15 @@ package Godot.GPUParticles2D is
    for DrawOrder'Size use 64;
 
    type EmitFlags is
+      --  Particle starts at the specified position.
      (EMIT_FLAG_POSITION,
+      --  Particle starts with specified rotation and scale.
       EMIT_FLAG_ROTATION_SCALE,
+      --  Particle starts with the specified velocity vector, which defines the emission direction and speed.
       EMIT_FLAG_VELOCITY,
+      --  Particle starts with specified color.
       EMIT_FLAG_COLOR,
+      --  Particle starts with specified CUSTOM data.
       EMIT_FLAG_CUSTOM);
    for EmitFlags use
      (EMIT_FLAG_POSITION => 1,
@@ -43,93 +60,226 @@ package Godot.GPUParticles2D is
    --  A new GPUParticles2D, like GPUParticles2D.new () in GDScript.
    function Create return GPUParticles2D'Class;
 
+   --  If true, particles are being emitted. emitting can be used to start and stop particles from emitting.
+   --  However, if one_shot is true setting emitting to true will not restart the emission cycle unless all
+   --  active particles have finished processing. Use the finished signal to be notified once all active
+   --  particles finish processing.
+   --  Note: For one_shot emitters, due to the particles being computed on the GPU, there may be a short period
+   --  after receiving the finished signal during which setting this to true will not restart the emission cycle.
+   --  Tip: If your one_shot emitter needs to immediately restart emitting particles once finished signal is
+   --  received, consider calling Restart instead of setting emitting.
    procedure Set_Emitting (Self : Godot.GPUParticles2D.GPUParticles2D; Emitting : Boolean);
 
+   --  The number of particles to emit in one emission cycle. The effective emission rate is (amount *
+   --  amount_ratio) / lifetime particles per second. Higher values will increase GPU requirements, even if not
+   --  all particles are visible at a given time or if amount_ratio is decreased.
+   --  Note: Changing this value will cause the particle system to restart. To avoid this, change amount_ratio
+   --  instead.
    procedure Set_Amount (Self : Godot.GPUParticles2D.GPUParticles2D; Amount : Integer);
 
+   --  The amount of time each particle will exist (in seconds). The effective emission rate is (amount *
+   --  amount_ratio) / lifetime particles per second.
    procedure Set_Lifetime (Self : Godot.GPUParticles2D.GPUParticles2D; Secs : Long_Float);
 
+   --  If true, only one emission cycle occurs. If set true during a cycle, emission will stop at the cycle's
+   --  end.
    procedure Set_One_Shot (Self : Godot.GPUParticles2D.GPUParticles2D; Secs : Boolean);
 
+   --  Particle system starts as if it had already run for this many seconds.
+   --  Note: This can be very expensive if set to a high number as it requires running the particle shader a
+   --  number of times equal to the fixed_fps (or 30, if fixed_fps is 0) for every second. In extreme cases it
+   --  can even lead to a GPU crash due to the volume of work done in a single frame.
    procedure Set_Pre_Process_Time (Self : Godot.GPUParticles2D.GPUParticles2D; Secs : Long_Float);
 
+   --  How rapidly particles in an emission cycle are emitted. If greater than 0, there will be a gap in
+   --  emissions before the next cycle begins.
    procedure Set_Explosiveness_Ratio (Self : Godot.GPUParticles2D.GPUParticles2D; Ratio : Float);
 
+   --  Emission lifetime randomness ratio.
    procedure Set_Randomness_Ratio (Self : Godot.GPUParticles2D.GPUParticles2D; Ratio : Float);
 
+   --  The Rect2 that determines the node's region which needs to be visible on screen for the particle system to
+   --  be active.
+   --  Grow the rect if particles suddenly appear/disappear when the node enters/exits the screen. The Rect2 can
+   --  be grown via code or with the Particles -> Generate Visibility Rect editor tool.
    procedure Set_Visibility_Rect (Self : Godot.GPUParticles2D.GPUParticles2D; Visibility_Rect : Godot.Rect2);
 
+   --  If true, particles use the parent node's coordinate space (known as local coordinates). This will cause
+   --  particles to move and rotate along the GPUParticles2D node (and its parents) when it is moved or rotated.
+   --  If false, particles use global coordinates; they will not move or rotate along the GPUParticles2D node
+   --  (and its parents) when it is moved or rotated.
    procedure Set_Use_Local_Coordinates (Self : Godot.GPUParticles2D.GPUParticles2D; Enable : Boolean);
 
+   --  The particle system's frame rate is fixed to a value. For example, changing the value to 2 will make the
+   --  particles render at 2 frames per second. Note this does not slow down the simulation of the particle
+   --  system itself.
    procedure Set_Fixed_Fps (Self : Godot.GPUParticles2D.GPUParticles2D; Fps : Integer);
 
+   --  If true, results in fractional delta calculation which has a smoother particles display effect.
    procedure Set_Fractional_Delta (Self : Godot.GPUParticles2D.GPUParticles2D; Enable : Boolean);
 
+   --  Enables particle interpolation, which makes the particle movement smoother when their fixed_fps is lower
+   --  than the screen refresh rate.
    procedure Set_Interpolate (Self : Godot.GPUParticles2D.GPUParticles2D; Enable : Boolean);
 
+   --  Material for processing particles. Can be a ParticleProcessMaterial or a ShaderMaterial.
    procedure Set_Process_Material
      (Self           : Godot.GPUParticles2D.GPUParticles2D;
       Material_Value : Godot.Material.Material'Class);
 
+   --  Particle system's running speed scaling ratio. A value of 0 can be used to pause the particles.
    procedure Set_Speed_Scale (Self : Godot.GPUParticles2D.GPUParticles2D; Scale : Long_Float);
 
+   --  Multiplier for particle's collision radius. 1.0 corresponds to the size of the sprite. If particles appear
+   --  to sink into the ground when colliding, increase this value. If particles appear to float when colliding,
+   --  decrease this value. Only effective if ParticleProcessMaterial.collision_mode is
+   --  ParticleProcessMaterial.COLLISION_RIGID or ParticleProcessMaterial.COLLISION_HIDE_ON_CONTACT.
+   --  Note: Particles always have a spherical collision shape.
    procedure Set_Collision_Base_Size (Self : Godot.GPUParticles2D.GPUParticles2D; Size : Float);
 
+   --  Causes all the particles in this node to interpolate towards the end of their lifetime.
+   --  Note: This only works when used with a ParticleProcessMaterial. It needs to be manually implemented for
+   --  custom process shaders.
    procedure Set_Interp_To_End (Self : Godot.GPUParticles2D.GPUParticles2D; Interp : Float);
 
+   --  Requests the particles to process for extra process time during a single frame.
+   --  Process_Time defines the time that the particles will process while emitting is on. Process_Time_Residual
+   --  defines the time that particles will process with emitting turned off for the simulation. When combined
+   --  with speed_scale set to 0.0, this is useful to be able to seek a particle system timeline.
    procedure Request_Particles_Process
      (Self                  : Godot.GPUParticles2D.GPUParticles2D;
       Process_Time          : Float;
       Process_Time_Residual : Float := 0.0);
 
+   --  If true, particles are being emitted. emitting can be used to start and stop particles from emitting.
+   --  However, if one_shot is true setting emitting to true will not restart the emission cycle unless all
+   --  active particles have finished processing. Use the finished signal to be notified once all active
+   --  particles finish processing.
+   --  Note: For one_shot emitters, due to the particles being computed on the GPU, there may be a short period
+   --  after receiving the finished signal during which setting this to true will not restart the emission cycle.
+   --  Tip: If your one_shot emitter needs to immediately restart emitting particles once finished signal is
+   --  received, consider calling Restart instead of setting emitting.
    function Is_Emitting (Self : Godot.GPUParticles2D.GPUParticles2D) return Boolean;
 
+   --  The number of particles to emit in one emission cycle. The effective emission rate is (amount *
+   --  amount_ratio) / lifetime particles per second. Higher values will increase GPU requirements, even if not
+   --  all particles are visible at a given time or if amount_ratio is decreased.
+   --  Note: Changing this value will cause the particle system to restart. To avoid this, change amount_ratio
+   --  instead.
    function Get_Amount (Self : Godot.GPUParticles2D.GPUParticles2D) return Integer;
 
+   --  The amount of time each particle will exist (in seconds). The effective emission rate is (amount *
+   --  amount_ratio) / lifetime particles per second.
    function Get_Lifetime (Self : Godot.GPUParticles2D.GPUParticles2D) return Long_Float;
 
+   --  If true, only one emission cycle occurs. If set true during a cycle, emission will stop at the cycle's
+   --  end.
    function Get_One_Shot (Self : Godot.GPUParticles2D.GPUParticles2D) return Boolean;
 
+   --  Particle system starts as if it had already run for this many seconds.
+   --  Note: This can be very expensive if set to a high number as it requires running the particle shader a
+   --  number of times equal to the fixed_fps (or 30, if fixed_fps is 0) for every second. In extreme cases it
+   --  can even lead to a GPU crash due to the volume of work done in a single frame.
    function Get_Pre_Process_Time (Self : Godot.GPUParticles2D.GPUParticles2D) return Long_Float;
 
+   --  How rapidly particles in an emission cycle are emitted. If greater than 0, there will be a gap in
+   --  emissions before the next cycle begins.
    function Get_Explosiveness_Ratio (Self : Godot.GPUParticles2D.GPUParticles2D) return Float;
 
+   --  Emission lifetime randomness ratio.
    function Get_Randomness_Ratio (Self : Godot.GPUParticles2D.GPUParticles2D) return Float;
 
+   --  The Rect2 that determines the node's region which needs to be visible on screen for the particle system to
+   --  be active.
+   --  Grow the rect if particles suddenly appear/disappear when the node enters/exits the screen. The Rect2 can
+   --  be grown via code or with the Particles -> Generate Visibility Rect editor tool.
    function Get_Visibility_Rect (Self : Godot.GPUParticles2D.GPUParticles2D) return Godot.Rect2;
 
+   --  If true, particles use the parent node's coordinate space (known as local coordinates). This will cause
+   --  particles to move and rotate along the GPUParticles2D node (and its parents) when it is moved or rotated.
+   --  If false, particles use global coordinates; they will not move or rotate along the GPUParticles2D node
+   --  (and its parents) when it is moved or rotated.
    function Get_Use_Local_Coordinates (Self : Godot.GPUParticles2D.GPUParticles2D) return Boolean;
 
+   --  The particle system's frame rate is fixed to a value. For example, changing the value to 2 will make the
+   --  particles render at 2 frames per second. Note this does not slow down the simulation of the particle
+   --  system itself.
    function Get_Fixed_Fps (Self : Godot.GPUParticles2D.GPUParticles2D) return Integer;
 
+   --  If true, results in fractional delta calculation which has a smoother particles display effect.
    function Get_Fractional_Delta (Self : Godot.GPUParticles2D.GPUParticles2D) return Boolean;
 
+   --  Enables particle interpolation, which makes the particle movement smoother when their fixed_fps is lower
+   --  than the screen refresh rate.
    function Get_Interpolate (Self : Godot.GPUParticles2D.GPUParticles2D) return Boolean;
 
+   --  Material for processing particles. Can be a ParticleProcessMaterial or a ShaderMaterial.
    function Get_Process_Material (Self : Godot.GPUParticles2D.GPUParticles2D) return Godot.Material.Material'Class;
 
+   --  Particle system's running speed scaling ratio. A value of 0 can be used to pause the particles.
    function Get_Speed_Scale (Self : Godot.GPUParticles2D.GPUParticles2D) return Long_Float;
 
+   --  Multiplier for particle's collision radius. 1.0 corresponds to the size of the sprite. If particles appear
+   --  to sink into the ground when colliding, increase this value. If particles appear to float when colliding,
+   --  decrease this value. Only effective if ParticleProcessMaterial.collision_mode is
+   --  ParticleProcessMaterial.COLLISION_RIGID or ParticleProcessMaterial.COLLISION_HIDE_ON_CONTACT.
+   --  Note: Particles always have a spherical collision shape.
    function Get_Collision_Base_Size (Self : Godot.GPUParticles2D.GPUParticles2D) return Float;
 
+   --  Causes all the particles in this node to interpolate towards the end of their lifetime.
+   --  Note: This only works when used with a ParticleProcessMaterial. It needs to be manually implemented for
+   --  custom process shaders.
    function Get_Interp_To_End (Self : Godot.GPUParticles2D.GPUParticles2D) return Float;
 
+   --  Particle draw order.
    procedure Set_Draw_Order (Self : Godot.GPUParticles2D.GPUParticles2D; Order : Godot.GPUParticles2D.DrawOrder);
 
+   --  Particle draw order.
    function Get_Draw_Order (Self : Godot.GPUParticles2D.GPUParticles2D) return Godot.GPUParticles2D.DrawOrder;
 
+   --  Particle texture. If null, particles will be squares with a size of 1x1 pixels.
+   --  Note: To use a flipbook texture, assign a new CanvasItemMaterial to the GPUParticles2D's
+   --  CanvasItem.material property, then enable CanvasItemMaterial.particles_animation and set
+   --  CanvasItemMaterial.particles_anim_h_frames, CanvasItemMaterial.particles_anim_v_frames, and
+   --  CanvasItemMaterial.particles_anim_loop to match the flipbook texture.
    procedure Set_Texture (Self : Godot.GPUParticles2D.GPUParticles2D; Texture : Godot.Texture2D.Texture2D'Class);
 
+   --  Particle texture. If null, particles will be squares with a size of 1x1 pixels.
+   --  Note: To use a flipbook texture, assign a new CanvasItemMaterial to the GPUParticles2D's
+   --  CanvasItem.material property, then enable CanvasItemMaterial.particles_animation and set
+   --  CanvasItemMaterial.particles_anim_h_frames, CanvasItemMaterial.particles_anim_v_frames, and
+   --  CanvasItemMaterial.particles_anim_loop to match the flipbook texture.
    function Get_Texture (Self : Godot.GPUParticles2D.GPUParticles2D) return Godot.Texture2D.Texture2D'Class;
 
+   --  Returns a rectangle containing the positions of all existing particles.
+   --  Note: When using threaded rendering this method synchronizes the rendering thread. Calling it often may
+   --  have a negative impact on performance.
    function Capture_Rect (Self : Godot.GPUParticles2D.GPUParticles2D) return Godot.Rect2;
 
+   --  Restarts the particle emission cycle, clearing existing particles. To avoid particles vanishing from the
+   --  viewport, wait for the finished signal before calling.
+   --  Note: The finished signal is only emitted by one_shot emitters.
+   --  If Keep_Seed is true, the current random seed will be preserved. Useful for seeking and playback.
    procedure Restart (Self : Godot.GPUParticles2D.GPUParticles2D; Keep_Seed : Boolean := False);
 
+   --  Path to another GPUParticles2D node that will be used as a subemitter (see
+   --  ParticleProcessMaterial.sub_emitter_mode). Subemitters can be used to achieve effects such as fireworks,
+   --  sparks on collision, bubbles popping into water drops, and more.
+   --  Note: When sub_emitter is set, the target GPUParticles2D node will no longer emit particles on its own.
    procedure Set_Sub_Emitter (Self : Godot.GPUParticles2D.GPUParticles2D; Path : Godot.NodePath);
 
+   --  Path to another GPUParticles2D node that will be used as a subemitter (see
+   --  ParticleProcessMaterial.sub_emitter_mode). Subemitters can be used to achieve effects such as fireworks,
+   --  sparks on collision, bubbles popping into water drops, and more.
+   --  Note: When sub_emitter is set, the target GPUParticles2D node will no longer emit particles on its own.
    function Get_Sub_Emitter (Self : Godot.GPUParticles2D.GPUParticles2D) return Godot.NodePath;
 
+   --  Emits a single particle. Whether Xform, Velocity, Color and Custom are applied depends on the value of
+   --  Flags. See EmitFlags.
+   --  The default ParticleProcessMaterial needs to have ParticleProcessMaterial.particle_flag_preserve_color set
+   --  to true to correctly use the color given from this function.
+   --  Additionally, it will use the contents of Custom as (rotation, lifetime, animation, lifetime randomness).
+   --  Note: Emit_Particle is only supported on the Forward+ and Mobile rendering methods, not Compatibility.
    procedure Emit_Particle
      (Self        : Godot.GPUParticles2D.GPUParticles2D;
       Xform       : Godot.Transform2D;
@@ -138,34 +288,83 @@ package Godot.GPUParticles2D is
       Custom      : Godot.Color;
       Flags       : Interfaces.Unsigned_32);
 
+   --  If true, enables particle trails using a mesh skinning system.
+   --  Note: Unlike GPUParticles3D, the number of trail sections and subdivisions is set with the trail_sections
+   --  and trail_section_subdivisions properties.
    procedure Set_Trail_Enabled (Self : Godot.GPUParticles2D.GPUParticles2D; Enabled : Boolean);
 
+   --  The amount of time the particle's trail should represent (in seconds). Only effective if trail_enabled is
+   --  true.
    procedure Set_Trail_Lifetime (Self : Godot.GPUParticles2D.GPUParticles2D; Secs : Long_Float);
 
+   --  If true, enables particle trails using a mesh skinning system.
+   --  Note: Unlike GPUParticles3D, the number of trail sections and subdivisions is set with the trail_sections
+   --  and trail_section_subdivisions properties.
    function Is_Trail_Enabled (Self : Godot.GPUParticles2D.GPUParticles2D) return Boolean;
 
+   --  The amount of time the particle's trail should represent (in seconds). Only effective if trail_enabled is
+   --  true.
    function Get_Trail_Lifetime (Self : Godot.GPUParticles2D.GPUParticles2D) return Long_Float;
 
+   --  The number of sections to use for the particle trail rendering. Higher values can result in smoother trail
+   --  curves, at the cost of performance due to increased mesh complexity. See also trail_section_subdivisions.
+   --  Only effective if trail_enabled is true.
    procedure Set_Trail_Sections (Self : Godot.GPUParticles2D.GPUParticles2D; Sections : Integer);
 
+   --  The number of sections to use for the particle trail rendering. Higher values can result in smoother trail
+   --  curves, at the cost of performance due to increased mesh complexity. See also trail_section_subdivisions.
+   --  Only effective if trail_enabled is true.
    function Get_Trail_Sections (Self : Godot.GPUParticles2D.GPUParticles2D) return Integer;
 
+   --  The number of subdivisions to use for the particle trail rendering. Higher values can result in smoother
+   --  trail curves, at the cost of performance due to increased mesh complexity. See also trail_sections. Only
+   --  effective if trail_enabled is true.
    procedure Set_Trail_Section_Subdivisions (Self : Godot.GPUParticles2D.GPUParticles2D; Subdivisions : Integer);
 
+   --  The number of subdivisions to use for the particle trail rendering. Higher values can result in smoother
+   --  trail curves, at the cost of performance due to increased mesh complexity. See also trail_sections. Only
+   --  effective if trail_enabled is true.
    function Get_Trail_Section_Subdivisions (Self : Godot.GPUParticles2D.GPUParticles2D) return Integer;
 
+   --  Sets this node's properties to match a given CPUParticles2D node.
    procedure Convert_From_Particles (Self : Godot.GPUParticles2D.GPUParticles2D; Particles : Godot.Node.Node'Class);
 
+   --  The ratio of particles that should actually be emitted. If set to a value lower than 1.0, this will set
+   --  the amount of emitted particles throughout the lifetime to amount * amount_ratio. Unlike changing amount,
+   --  changing amount_ratio while emitting does not affect already-emitted particles and doesn't cause the
+   --  particle system to restart. amount_ratio can be used to create effects that make the number of emitted
+   --  particles vary over time.
+   --  Note: Reducing the amount_ratio has no performance benefit, since resources need to be allocated and
+   --  processed for the total amount of particles regardless of the amount_ratio. If you don't intend to change
+   --  the number of particles emitted while the particles are emitting, make sure amount_ratio is set to 1 and
+   --  change amount to your liking instead.
    procedure Set_Amount_Ratio (Self : Godot.GPUParticles2D.GPUParticles2D; Ratio : Float);
 
+   --  The ratio of particles that should actually be emitted. If set to a value lower than 1.0, this will set
+   --  the amount of emitted particles throughout the lifetime to amount * amount_ratio. Unlike changing amount,
+   --  changing amount_ratio while emitting does not affect already-emitted particles and doesn't cause the
+   --  particle system to restart. amount_ratio can be used to create effects that make the number of emitted
+   --  particles vary over time.
+   --  Note: Reducing the amount_ratio has no performance benefit, since resources need to be allocated and
+   --  processed for the total amount of particles regardless of the amount_ratio. If you don't intend to change
+   --  the number of particles emitted while the particles are emitting, make sure amount_ratio is set to 1 and
+   --  change amount to your liking instead.
    function Get_Amount_Ratio (Self : Godot.GPUParticles2D.GPUParticles2D) return Float;
 
+   --  If true, particles will use the same seed for every simulation using the seed defined in seed. This is
+   --  useful for situations where the visual outcome should be consistent across replays, for example when using
+   --  Movie Maker mode.
    procedure Set_Use_Fixed_Seed (Self : Godot.GPUParticles2D.GPUParticles2D; Use_Fixed_Seed : Boolean);
 
+   --  If true, particles will use the same seed for every simulation using the seed defined in seed. This is
+   --  useful for situations where the visual outcome should be consistent across replays, for example when using
+   --  Movie Maker mode.
    function Get_Use_Fixed_Seed (Self : Godot.GPUParticles2D.GPUParticles2D) return Boolean;
 
+   --  Sets the random seed used by the particle system. Only effective if use_fixed_seed is true.
    procedure Set_Seed (Self : Godot.GPUParticles2D.GPUParticles2D; Seed : Interfaces.Unsigned_32);
 
+   --  Sets the random seed used by the particle system. Only effective if use_fixed_seed is true.
    function Get_Seed (Self : Godot.GPUParticles2D.GPUParticles2D) return Interfaces.Unsigned_32;
 
    --  Make Extended, an Ada type derived from GPUParticles2D, a new Godot class named Name. Give the procedures
@@ -179,50 +378,87 @@ package Godot.GPUParticles2D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when CanvasItem has been requested to redraw (after Queue_Redraw is called, either manually
+      --  or by the engine). (Godot's _draw; in full: Godot.CanvasItem.Extension)
       Draw :
         access procedure
           (Self : in out Extended) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

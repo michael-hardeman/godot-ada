@@ -10,11 +10,22 @@ limited with Godot.Curve;
 
 package Godot.AnimationNodeStateMachineTransition is
 
+   --  A transition within an AnimationNodeStateMachine connecting two AnimationRootNodes.
+   --
+   --  The path generated when using AnimationNodeStateMachinePlayback.Travel is limited to the nodes connected
+   --  by AnimationNodeStateMachineTransition.
+   --  You can set the timing and conditions of the transition in detail.
    type AnimationNodeStateMachineTransition is new Godot.Resource.Resource with null record;
 
    type SwitchMode is
+      --  Switch to the next state immediately. The current state will end and blend into the beginning of the
+      --  new one.
      (SWITCH_MODE_IMMEDIATE,
+      --  Switch to the next state immediately, but will seek the new state to the playback position of the
+      --  old state.
       SWITCH_MODE_SYNC,
+      --  Wait for the current state playback to end, then switch to the beginning of the next state
+      --  animation.
       SWITCH_MODE_AT_END);
    for SwitchMode use
      (SWITCH_MODE_IMMEDIATE => 0,
@@ -23,8 +34,12 @@ package Godot.AnimationNodeStateMachineTransition is
    for SwitchMode'Size use 64;
 
    type AdvanceMode is
+      --  Don't use this transition.
      (ADVANCE_MODE_DISABLED,
+      --  Only use this transition during AnimationNodeStateMachinePlayback.Travel.
       ADVANCE_MODE_ENABLED,
+      --  Automatically use this transition if the advance_condition and advance_expression checks are true
+      --  (if assigned).
       ADVANCE_MODE_AUTO);
    for AdvanceMode use
      (ADVANCE_MODE_DISABLED => 0,
@@ -35,69 +50,115 @@ package Godot.AnimationNodeStateMachineTransition is
    --  A new AnimationNodeStateMachineTransition, like AnimationNodeStateMachineTransition.new () in GDScript.
    function Create return AnimationNodeStateMachineTransition'Class;
 
+   --  The transition type.
    procedure Set_Switch_Mode
      (Self : Godot.AnimationNodeStateMachineTransition.AnimationNodeStateMachineTransition;
       Mode : Godot.AnimationNodeStateMachineTransition.SwitchMode);
 
+   --  The transition type.
    function Get_Switch_Mode
      (Self : Godot.AnimationNodeStateMachineTransition.AnimationNodeStateMachineTransition)
      return Godot.AnimationNodeStateMachineTransition.SwitchMode;
 
+   --  Determines whether the transition should be disabled, enabled when using
+   --  AnimationNodeStateMachinePlayback.Travel, or traversed automatically if the advance_condition and
+   --  advance_expression checks are true (if assigned).
    procedure Set_Advance_Mode
      (Self : Godot.AnimationNodeStateMachineTransition.AnimationNodeStateMachineTransition;
       Mode : Godot.AnimationNodeStateMachineTransition.AdvanceMode);
 
+   --  Determines whether the transition should be disabled, enabled when using
+   --  AnimationNodeStateMachinePlayback.Travel, or traversed automatically if the advance_condition and
+   --  advance_expression checks are true (if assigned).
    function Get_Advance_Mode
      (Self : Godot.AnimationNodeStateMachineTransition.AnimationNodeStateMachineTransition)
      return Godot.AnimationNodeStateMachineTransition.AdvanceMode;
 
+   --  Turn on auto advance when this condition is set. The provided name will become a boolean parameter on the
+   --  AnimationTree that can be controlled from code (see Using AnimationTree
+   --  ($DOCS_URL/tutorials/animation/animation_tree.html#controlling-from-code)). For example, if
+   --  AnimationTree.tree_root is an AnimationNodeStateMachine and advance_condition is set to "idle":
+   --
+   --    $animation_tree.set("parameters/conditions/idle", is_on_floor and (linear_velocity.x == 0))
    procedure Set_Advance_Condition
      (Self : Godot.AnimationNodeStateMachineTransition.AnimationNodeStateMachineTransition;
       Name : Godot.StringName);
 
+   --  Turn on auto advance when this condition is set. The provided name will become a boolean parameter on the
+   --  AnimationTree that can be controlled from code (see Using AnimationTree
+   --  ($DOCS_URL/tutorials/animation/animation_tree.html#controlling-from-code)). For example, if
+   --  AnimationTree.tree_root is an AnimationNodeStateMachine and advance_condition is set to "idle":
+   --
+   --    $animation_tree.set("parameters/conditions/idle", is_on_floor and (linear_velocity.x == 0))
    function Get_Advance_Condition
      (Self : Godot.AnimationNodeStateMachineTransition.AnimationNodeStateMachineTransition) return Godot.StringName;
 
+   --  The time to cross-fade between this state and the next.
+   --  Note: AnimationNodeStateMachine transitions the current state immediately after the start of the fading.
+   --  The precise remaining time can only be inferred from the main animation. When AnimationNodeOutput is
+   --  considered as the most upstream, so the xfade_time is not scaled depending on the downstream delta. See
+   --  also AnimationNodeOneShot.fadeout_time.
    procedure Set_Xfade_Time
      (Self : Godot.AnimationNodeStateMachineTransition.AnimationNodeStateMachineTransition;
       Secs : Float);
 
+   --  The time to cross-fade between this state and the next.
+   --  Note: AnimationNodeStateMachine transitions the current state immediately after the start of the fading.
+   --  The precise remaining time can only be inferred from the main animation. When AnimationNodeOutput is
+   --  considered as the most upstream, so the xfade_time is not scaled depending on the downstream delta. See
+   --  also AnimationNodeOneShot.fadeout_time.
    function Get_Xfade_Time
      (Self : Godot.AnimationNodeStateMachineTransition.AnimationNodeStateMachineTransition) return Float;
 
+   --  Ease curve for better control over cross-fade between this state and the next. Should be a unit Curve.
    procedure Set_Xfade_Curve
      (Self        : Godot.AnimationNodeStateMachineTransition.AnimationNodeStateMachineTransition;
       Curve_Value : Godot.Curve.Curve'Class);
 
+   --  Ease curve for better control over cross-fade between this state and the next. Should be a unit Curve.
    function Get_Xfade_Curve
      (Self : Godot.AnimationNodeStateMachineTransition.AnimationNodeStateMachineTransition)
      return Godot.Curve.Curve'Class;
 
+   --  If true, breaks the loop at the end of the loop cycle for transition, even if the animation is looping.
    procedure Set_Break_Loop_At_End
      (Self   : Godot.AnimationNodeStateMachineTransition.AnimationNodeStateMachineTransition;
       Enable : Boolean);
 
+   --  If true, breaks the loop at the end of the loop cycle for transition, even if the animation is looping.
    function Is_Loop_Broken_At_End
      (Self : Godot.AnimationNodeStateMachineTransition.AnimationNodeStateMachineTransition) return Boolean;
 
+   --  If true, the destination animation is played back from the beginning when switched.
    procedure Set_Reset
      (Self  : Godot.AnimationNodeStateMachineTransition.AnimationNodeStateMachineTransition;
       Reset : Boolean);
 
+   --  If true, the destination animation is played back from the beginning when switched.
    function Is_Reset
      (Self : Godot.AnimationNodeStateMachineTransition.AnimationNodeStateMachineTransition) return Boolean;
 
+   --  Lower priority transitions are preferred when travelling through the tree via
+   --  AnimationNodeStateMachinePlayback.Travel or advance_mode is set to ADVANCE_MODE_AUTO.
    procedure Set_Priority
      (Self     : Godot.AnimationNodeStateMachineTransition.AnimationNodeStateMachineTransition;
       Priority : Integer);
 
+   --  Lower priority transitions are preferred when travelling through the tree via
+   --  AnimationNodeStateMachinePlayback.Travel or advance_mode is set to ADVANCE_MODE_AUTO.
    function Get_Priority
      (Self : Godot.AnimationNodeStateMachineTransition.AnimationNodeStateMachineTransition) return Integer;
 
+   --  Use an expression as a condition for state machine transitions. It is possible to create complex animation
+   --  advance conditions for switching between states and gives much greater flexibility for creating complex
+   --  state machines by directly interfacing with the script code.
    procedure Set_Advance_Expression
      (Self : Godot.AnimationNodeStateMachineTransition.AnimationNodeStateMachineTransition;
       Text : Godot.GString);
 
+   --  Use an expression as a condition for state machine transitions. It is possible to create complex animation
+   --  advance conditions for switching between states and gives much greater flexibility for creating complex
+   --  state machines by directly interfacing with the script code.
    function Get_Advance_Expression
      (Self : Godot.AnimationNodeStateMachineTransition.AnimationNodeStateMachineTransition) return Godot.GString;
 
@@ -113,16 +174,26 @@ package Godot.AnimationNodeStateMachineTransition is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

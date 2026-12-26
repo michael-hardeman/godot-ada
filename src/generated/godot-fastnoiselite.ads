@@ -9,14 +9,33 @@ with Godot.Signals;
 
 package Godot.FastNoiseLite is
 
+   --  Generates noise using the FastNoiseLite library.
+   --
+   --  This class generates noise using the FastNoiseLite library, which is a collection of several noise
+   --  algorithms including Cellular, Perlin, Value, and more.
+   --  Most generated noise values are in the range of [-1, 1], but not always. Some of the cellular noise
+   --  algorithms return results above 1.
    type FastNoiseLite is new Godot.Noise.Noise with null record;
 
    type NoiseType is
+      --  As opposed to TYPE_PERLIN, gradients exist in a simplex lattice rather than a grid lattice, avoiding
+      --  directional artifacts. Internally uses FastNoiseLite's OpenSimplex2 noise type.
      (TYPE_SIMPLEX,
+      --  Modified, higher quality version of TYPE_SIMPLEX, but slower. Internally uses FastNoiseLite's
+      --  OpenSimplex2S noise type.
       TYPE_SIMPLEX_SMOOTH,
+      --  Cellular includes both Worley noise and Voronoi diagrams which creates various regions of the same
+      --  value.
       TYPE_CELLULAR,
+      --  A lattice of random gradients. Their dot products are interpolated to obtain values in between the
+      --  lattices.
       TYPE_PERLIN,
+      --  Similar to value noise (TYPE_VALUE), but slower. Has more variance in peaks and valleys.
+      --  Cubic noise can be used to avoid certain artifacts when using value noise to create a bumpmap. In
+      --  general, you should always use this mode if the value noise is being used for a heightmap or
+      --  bumpmap.
       TYPE_VALUE_CUBIC,
+      --  A lattice of points are assigned random values then interpolated based on neighboring values.
       TYPE_VALUE);
    for NoiseType use
      (TYPE_SIMPLEX => 0,
@@ -28,9 +47,13 @@ package Godot.FastNoiseLite is
    for NoiseType'Size use 64;
 
    type FractalType is
+      --  No fractal noise.
      (FRACTAL_NONE,
+      --  Method using Fractional Brownian Motion to combine octaves into a fractal.
       FRACTAL_FBM,
+      --  Method of combining octaves into a fractal resulting in a "ridged" look.
       FRACTAL_RIDGED,
+      --  Method of combining octaves into a fractal with a ping pong effect.
       FRACTAL_PING_PONG);
    for FractalType use
      (FRACTAL_NONE => 0,
@@ -40,9 +63,13 @@ package Godot.FastNoiseLite is
    for FractalType'Size use 64;
 
    type CellularDistanceFunction is
+      --  Euclidean distance to the nearest point.
      (DISTANCE_EUCLIDEAN,
+      --  Squared Euclidean distance to the nearest point.
       DISTANCE_EUCLIDEAN_SQUARED,
+      --  Manhattan distance (taxicab metric) to the nearest point.
       DISTANCE_MANHATTAN,
+      --  Blend of DISTANCE_EUCLIDEAN and DISTANCE_MANHATTAN to give curved cell boundaries.
       DISTANCE_HYBRID);
    for CellularDistanceFunction use
      (DISTANCE_EUCLIDEAN => 0,
@@ -52,12 +79,19 @@ package Godot.FastNoiseLite is
    for CellularDistanceFunction'Size use 64;
 
    type CellularReturnType is
+      --  The cellular distance function will return the same value for all points within a cell.
      (RETURN_CELL_VALUE,
+      --  The cellular distance function will return a value determined by the distance to the nearest point.
       RETURN_DISTANCE,
+      --  The cellular distance function returns the distance to the second-nearest point.
       RETURN_DISTANCE2,
+      --  The distance to the nearest point is added to the distance to the second-nearest point.
       RETURN_DISTANCE2_ADD,
+      --  The distance to the nearest point is subtracted from the distance to the second-nearest point.
       RETURN_DISTANCE2_SUB,
+      --  The distance to the nearest point is multiplied with the distance to the second-nearest point.
       RETURN_DISTANCE2_MUL,
+      --  The distance to the nearest point is divided by the distance to the second-nearest point.
       RETURN_DISTANCE2_DIV);
    for CellularReturnType use
      (RETURN_CELL_VALUE => 0,
@@ -70,8 +104,12 @@ package Godot.FastNoiseLite is
    for CellularReturnType'Size use 64;
 
    type DomainWarpType is
+      --  The domain is warped using the simplex noise algorithm.
      (DOMAIN_WARP_SIMPLEX,
+      --  The domain is warped using a simplified version of the simplex noise algorithm.
       DOMAIN_WARP_SIMPLEX_REDUCED,
+      --  The domain is warped using a simple noise grid (not as smooth as the other methods, but more
+      --  performant).
       DOMAIN_WARP_BASIC_GRID);
    for DomainWarpType use
      (DOMAIN_WARP_SIMPLEX => 0,
@@ -80,8 +118,11 @@ package Godot.FastNoiseLite is
    for DomainWarpType'Size use 64;
 
    type DomainWarpFractalType is
+      --  No fractal noise for warping the space.
      (DOMAIN_WARP_FRACTAL_NONE,
+      --  Warping the space progressively, octave for octave, resulting in a more "liquified" distortion.
       DOMAIN_WARP_FRACTAL_PROGRESSIVE,
+      --  Warping the space independently for each octave, resulting in a more chaotic distortion.
       DOMAIN_WARP_FRACTAL_INDEPENDENT);
    for DomainWarpFractalType use
      (DOMAIN_WARP_FRACTAL_NONE => 0,
@@ -92,105 +133,169 @@ package Godot.FastNoiseLite is
    --  A new FastNoiseLite, like FastNoiseLite.new () in GDScript.
    function Create return FastNoiseLite'Class;
 
+   --  The noise algorithm used.
    procedure Set_Noise_Type (Self : Godot.FastNoiseLite.FastNoiseLite; Type_Value : Godot.FastNoiseLite.NoiseType);
 
+   --  The noise algorithm used.
    function Get_Noise_Type (Self : Godot.FastNoiseLite.FastNoiseLite) return Godot.FastNoiseLite.NoiseType;
 
+   --  The random number seed for all noise types.
    procedure Set_Seed (Self : Godot.FastNoiseLite.FastNoiseLite; Seed : Integer);
 
+   --  The random number seed for all noise types.
    function Get_Seed (Self : Godot.FastNoiseLite.FastNoiseLite) return Integer;
 
+   --  The frequency for all noise types. Low frequency results in smooth noise while high frequency results in
+   --  rougher, more granular noise.
    procedure Set_Frequency (Self : Godot.FastNoiseLite.FastNoiseLite; Freq : Float);
 
+   --  The frequency for all noise types. Low frequency results in smooth noise while high frequency results in
+   --  rougher, more granular noise.
    function Get_Frequency (Self : Godot.FastNoiseLite.FastNoiseLite) return Float;
 
+   --  Translate the noise input coordinates by the given Vector3.
    procedure Set_Offset (Self : Godot.FastNoiseLite.FastNoiseLite; Offset : Godot.Vector3);
 
+   --  Translate the noise input coordinates by the given Vector3.
    function Get_Offset (Self : Godot.FastNoiseLite.FastNoiseLite) return Godot.Vector3;
 
+   --  The method for combining octaves into a fractal.
    procedure Set_Fractal_Type
      (Self       : Godot.FastNoiseLite.FastNoiseLite;
       Type_Value : Godot.FastNoiseLite.FractalType);
 
+   --  The method for combining octaves into a fractal.
    function Get_Fractal_Type (Self : Godot.FastNoiseLite.FastNoiseLite) return Godot.FastNoiseLite.FractalType;
 
+   --  The number of noise layers that are sampled to get the final value for fractal noise types.
    procedure Set_Fractal_Octaves (Self : Godot.FastNoiseLite.FastNoiseLite; Octave_Count : Integer);
 
+   --  The number of noise layers that are sampled to get the final value for fractal noise types.
    function Get_Fractal_Octaves (Self : Godot.FastNoiseLite.FastNoiseLite) return Integer;
 
+   --  Frequency multiplier between subsequent octaves. Increasing this value results in higher octaves producing
+   --  noise with finer details and a rougher appearance.
    procedure Set_Fractal_Lacunarity (Self : Godot.FastNoiseLite.FastNoiseLite; Lacunarity : Float);
 
+   --  Frequency multiplier between subsequent octaves. Increasing this value results in higher octaves producing
+   --  noise with finer details and a rougher appearance.
    function Get_Fractal_Lacunarity (Self : Godot.FastNoiseLite.FastNoiseLite) return Float;
 
+   --  Determines the strength of each subsequent layer of noise in fractal noise.
+   --  A low value places more emphasis on the lower frequency base layers, while a high value puts more emphasis
+   --  on the higher frequency layers.
    procedure Set_Fractal_Gain (Self : Godot.FastNoiseLite.FastNoiseLite; Gain : Float);
 
+   --  Determines the strength of each subsequent layer of noise in fractal noise.
+   --  A low value places more emphasis on the lower frequency base layers, while a high value puts more emphasis
+   --  on the higher frequency layers.
    function Get_Fractal_Gain (Self : Godot.FastNoiseLite.FastNoiseLite) return Float;
 
+   --  Higher weighting means higher octaves have less impact if lower octaves have a large impact.
    procedure Set_Fractal_Weighted_Strength (Self : Godot.FastNoiseLite.FastNoiseLite; Weighted_Strength : Float);
 
+   --  Higher weighting means higher octaves have less impact if lower octaves have a large impact.
    function Get_Fractal_Weighted_Strength (Self : Godot.FastNoiseLite.FastNoiseLite) return Float;
 
+   --  Sets the strength of the fractal ping pong type.
    procedure Set_Fractal_Ping_Pong_Strength (Self : Godot.FastNoiseLite.FastNoiseLite; Ping_Pong_Strength : Float);
 
+   --  Sets the strength of the fractal ping pong type.
    function Get_Fractal_Ping_Pong_Strength (Self : Godot.FastNoiseLite.FastNoiseLite) return Float;
 
+   --  Determines how the distance to the nearest/second-nearest point is computed.
    procedure Set_Cellular_Distance_Function
      (Self : Godot.FastNoiseLite.FastNoiseLite;
       Func : Godot.FastNoiseLite.CellularDistanceFunction);
 
+   --  Determines how the distance to the nearest/second-nearest point is computed.
    function Get_Cellular_Distance_Function
      (Self : Godot.FastNoiseLite.FastNoiseLite) return Godot.FastNoiseLite.CellularDistanceFunction;
 
+   --  Maximum distance a point can move off of its grid position. Set to 0 for an even grid.
    procedure Set_Cellular_Jitter (Self : Godot.FastNoiseLite.FastNoiseLite; Jitter : Float);
 
+   --  Maximum distance a point can move off of its grid position. Set to 0 for an even grid.
    function Get_Cellular_Jitter (Self : Godot.FastNoiseLite.FastNoiseLite) return Float;
 
+   --  Return type from cellular noise calculations.
    procedure Set_Cellular_Return_Type
      (Self : Godot.FastNoiseLite.FastNoiseLite;
       Ret  : Godot.FastNoiseLite.CellularReturnType);
 
+   --  Return type from cellular noise calculations.
    function Get_Cellular_Return_Type
      (Self : Godot.FastNoiseLite.FastNoiseLite) return Godot.FastNoiseLite.CellularReturnType;
 
+   --  If enabled, another FastNoiseLite instance is used to warp the space, resulting in a distortion of the
+   --  noise.
    procedure Set_Domain_Warp_Enabled (Self : Godot.FastNoiseLite.FastNoiseLite; Domain_Warp_Enabled : Boolean);
 
+   --  If enabled, another FastNoiseLite instance is used to warp the space, resulting in a distortion of the
+   --  noise.
    function Is_Domain_Warp_Enabled (Self : Godot.FastNoiseLite.FastNoiseLite) return Boolean;
 
+   --  The warp algorithm.
    procedure Set_Domain_Warp_Type
      (Self             : Godot.FastNoiseLite.FastNoiseLite;
       Domain_Warp_Type : Godot.FastNoiseLite.DomainWarpType);
 
+   --  The warp algorithm.
    function Get_Domain_Warp_Type (Self : Godot.FastNoiseLite.FastNoiseLite) return Godot.FastNoiseLite.DomainWarpType;
 
+   --  Sets the maximum warp distance from the origin.
    procedure Set_Domain_Warp_Amplitude (Self : Godot.FastNoiseLite.FastNoiseLite; Domain_Warp_Amplitude : Float);
 
+   --  Sets the maximum warp distance from the origin.
    function Get_Domain_Warp_Amplitude (Self : Godot.FastNoiseLite.FastNoiseLite) return Float;
 
+   --  Frequency of the noise which warps the space. Low frequency results in smooth noise while high frequency
+   --  results in rougher, more granular noise.
    procedure Set_Domain_Warp_Frequency (Self : Godot.FastNoiseLite.FastNoiseLite; Domain_Warp_Frequency : Float);
 
+   --  Frequency of the noise which warps the space. Low frequency results in smooth noise while high frequency
+   --  results in rougher, more granular noise.
    function Get_Domain_Warp_Frequency (Self : Godot.FastNoiseLite.FastNoiseLite) return Float;
 
+   --  The method for combining octaves into a fractal which is used to warp the space.
    procedure Set_Domain_Warp_Fractal_Type
      (Self                     : Godot.FastNoiseLite.FastNoiseLite;
       Domain_Warp_Fractal_Type : Godot.FastNoiseLite.DomainWarpFractalType);
 
+   --  The method for combining octaves into a fractal which is used to warp the space.
    function Get_Domain_Warp_Fractal_Type
      (Self : Godot.FastNoiseLite.FastNoiseLite) return Godot.FastNoiseLite.DomainWarpFractalType;
 
+   --  The number of noise layers that are sampled to get the final value for the fractal noise which warps the
+   --  space.
    procedure Set_Domain_Warp_Fractal_Octaves
      (Self                     : Godot.FastNoiseLite.FastNoiseLite;
       Domain_Warp_Octave_Count : Integer);
 
+   --  The number of noise layers that are sampled to get the final value for the fractal noise which warps the
+   --  space.
    function Get_Domain_Warp_Fractal_Octaves (Self : Godot.FastNoiseLite.FastNoiseLite) return Integer;
 
+   --  The change in frequency between octaves, also known as "lacunarity", of the fractal noise which warps the
+   --  space. Increasing this value results in higher octaves, producing noise with finer details and a rougher
+   --  appearance.
    procedure Set_Domain_Warp_Fractal_Lacunarity
      (Self                   : Godot.FastNoiseLite.FastNoiseLite;
       Domain_Warp_Lacunarity : Float);
 
+   --  The change in frequency between octaves, also known as "lacunarity", of the fractal noise which warps the
+   --  space. Increasing this value results in higher octaves, producing noise with finer details and a rougher
+   --  appearance.
    function Get_Domain_Warp_Fractal_Lacunarity (Self : Godot.FastNoiseLite.FastNoiseLite) return Float;
 
+   --  Determines the strength of each subsequent layer of the noise which is used to warp the space.
+   --  A low value places more emphasis on the lower frequency base layers, while a high value puts more emphasis
+   --  on the higher frequency layers.
    procedure Set_Domain_Warp_Fractal_Gain (Self : Godot.FastNoiseLite.FastNoiseLite; Domain_Warp_Gain : Float);
 
+   --  Determines the strength of each subsequent layer of the noise which is used to warp the space.
+   --  A low value places more emphasis on the lower frequency base layers, while a high value puts more emphasis
+   --  on the higher frequency layers.
    function Get_Domain_Warp_Fractal_Gain (Self : Godot.FastNoiseLite.FastNoiseLite) return Float;
 
    --  Make Extended, an Ada type derived from FastNoiseLite, a new Godot class named Name. Give the procedures
@@ -204,16 +309,26 @@ package Godot.FastNoiseLite is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

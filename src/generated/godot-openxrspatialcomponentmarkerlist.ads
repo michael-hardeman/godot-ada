@@ -10,15 +10,25 @@ with Interfaces;
 
 package Godot.OpenXRSpatialComponentMarkerList is
 
+   --  Object for storing the queries marker result data.
+   --
+   --  Object for storing the queries marker result data when calling
+   --  OpenXRSpatialEntityExtension.Query_Snapshot.
    type OpenXRSpatialComponentMarkerList is new Godot.OpenXRSpatialComponentData.OpenXRSpatialComponentData
      with null record;
 
    type MarkerType is
+      --  Unknown or unset marker type.
      (MARKER_TYPE_UNKNOWN,
+      --  Marker based on a QR code.
       MARKER_TYPE_QRCODE,
+      --  Marker based on a micro QR code.
       MARKER_TYPE_MICRO_QRCODE,
+      --  Marker based on an ArUco code.
       MARKER_TYPE_ARUCO,
+      --  Marker based on an April Tag.
       MARKER_TYPE_APRIL_TAG,
+      --  Maximum value for this enum.
       MARKER_TYPE_MAX);
    for MarkerType use
      (MARKER_TYPE_UNKNOWN => 0,
@@ -32,14 +42,18 @@ package Godot.OpenXRSpatialComponentMarkerList is
    --  A new OpenXRSpatialComponentMarkerList, like OpenXRSpatialComponentMarkerList.new () in GDScript.
    function Create return OpenXRSpatialComponentMarkerList'Class;
 
+   --  Returns the marker type for the marker at this Index.
    function Get_Marker_Type
      (Self  : Godot.OpenXRSpatialComponentMarkerList.OpenXRSpatialComponentMarkerList;
       Index : Long_Long_Integer) return Godot.OpenXRSpatialComponentMarkerList.MarkerType;
 
+   --  Returns the marker ID for the marker at this Index. Only applicable for ArUco or April Tag markers.
    function Get_Marker_Id
      (Self  : Godot.OpenXRSpatialComponentMarkerList.OpenXRSpatialComponentMarkerList;
       Index : Long_Long_Integer) return Interfaces.Unsigned_32;
 
+   --  Returns either a String or a PackedByteArray buffer with data for the marker at this Index. Only
+   --  applicable for QR code markers.
    function Get_Marker_Data
      (Self     : Godot.OpenXRSpatialComponentMarkerList.OpenXRSpatialComponentMarkerList;
       Snapshot : Godot.RID;
@@ -57,14 +71,22 @@ package Godot.OpenXRSpatialComponentMarkerList is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Sets the expected capacity as provided by the spatial entities query system. Buffers should be
+      --  initialized with the correct storage. (Godot's _set_capacity; in full:
+      --  Godot.OpenXRSpatialComponentData.Extension)
       Set_Capacity :
         access procedure
           (Self     : in out Extended;
            Capacity : Interfaces.Unsigned_32) := null;
+      --  Return the component type for the component we store data for. (Godot's _get_component_type; in
+      --  full: Godot.OpenXRSpatialComponentData.Extension)
       Get_Component_Type :
         access function
           (Self : in out Extended)
           return Interfaces.Unsigned_64 := null;
+      --  Return a pointer to the structure data that will be submitted along with the snapshot query. This
+      --  pointer must remain valid as long as this object is instantiated. (Godot's _get_structure_data; in
+      --  full: Godot.OpenXRSpatialComponentData.Extension)
       Get_Structure_Data :
         access function
           (Self : in out Extended;

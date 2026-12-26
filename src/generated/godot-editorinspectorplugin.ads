@@ -11,15 +11,35 @@ limited with Godot.Control;
 
 package Godot.EditorInspectorPlugin is
 
+   --  Plugin for adding custom property editors on the inspector.
+   --
+   --  EditorInspectorPlugin allows adding custom property editors to EditorInspector.
+   --  When an object is edited, the Can_Handle function is called and must return true if the object type is
+   --  supported.
+   --  If supported, the function Parse_Begin will be called, allowing to place custom controls at the beginning
+   --  of the class.
+   --  Subsequently, the Parse_Category and Parse_Property are called for every category and property. They offer
+   --  the ability to add custom controls to the inspector too.
+   --  Finally, Parse_End will be called.
+   --  On each of these calls, the "add" functions can be called.
+   --  To use EditorInspectorPlugin, register it using the EditorPlugin.Add_Inspector_Plugin method first.
    type EditorInspectorPlugin is new Godot.RefCounted.RefCounted with null record;
 
    --  A new EditorInspectorPlugin, like EditorInspectorPlugin.new () in GDScript.
    function Create return EditorInspectorPlugin'Class;
 
+   --  Adds a custom control, which is not necessarily a property editor.
    procedure Add_Custom_Control
      (Self          : Godot.EditorInspectorPlugin.EditorInspectorPlugin;
       Control_Value : Godot.Control.Control'Class);
 
+   --  Adds a property editor for an individual property. The Editor control must extend EditorProperty.
+   --  There can be multiple property editors for a property. If Add_To_End is true, this newly added editor will
+   --  be displayed after all the other editors of the property whose Add_To_End is false. For example, the
+   --  editor uses this parameter to add an "Edit Region" button for Sprite2D.region_rect below the regular Rect2
+   --  editor.
+   --  Label can be used to choose a custom label for the property editor in the inspector. If left empty, the
+   --  label is computed from the name of the property instead.
    procedure Add_Property_Editor
      (Self       : Godot.EditorInspectorPlugin.EditorInspectorPlugin;
       Property   : Godot.GString;
@@ -27,6 +47,7 @@ package Godot.EditorInspectorPlugin is
       Add_To_End : Boolean := False;
       Label      : Godot.GString := "");
 
+   --  Adds an editor that allows modifying multiple properties. The Editor control must extend EditorProperty.
    procedure Add_Property_Editor_For_Multiple_Properties
      (Self       : Godot.EditorInspectorPlugin.EditorInspectorPlugin;
       Label      : Godot.GString;
@@ -45,25 +66,33 @@ package Godot.EditorInspectorPlugin is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Returns true if this object can be handled by this plugin.
       Can_Handle :
         access function
           (Self         : in out Extended;
            Object_Value : Godot.Object.Object'Class)
           return Boolean := null;
+      --  Called to allow adding controls at the beginning of the property list for Object.
       Parse_Begin :
         access procedure
           (Self         : in out Extended;
            Object_Value : Godot.Object.Object'Class) := null;
+      --  Called to allow adding controls at the beginning of a category in the property list for Object.
       Parse_Category :
         access procedure
           (Self         : in out Extended;
            Object_Value : Godot.Object.Object'Class;
            Category     : Godot.GString) := null;
+      --  Called to allow adding controls at the beginning of a group or a sub-group in the property list for
+      --  Object.
       Parse_Group :
         access procedure
           (Self         : in out Extended;
            Object_Value : Godot.Object.Object'Class;
            Group        : Godot.GString) := null;
+      --  Called to allow adding property-specific editors to the property list for Object. The added editor
+      --  control must extend EditorProperty. Returning true removes the built-in editor for this property,
+      --  otherwise allows to insert a custom editor before the built-in one.
       Parse_Property :
         access function
           (Self         : in out Extended;
@@ -75,6 +104,7 @@ package Godot.EditorInspectorPlugin is
            Usage_Flags  : Godot.Global_Scope.PropertyUsageFlags;
            Wide         : Boolean)
           return Boolean := null;
+      --  Called to allow adding controls at the end of the property list for Object.
       Parse_End :
         access procedure
           (Self         : in out Extended;

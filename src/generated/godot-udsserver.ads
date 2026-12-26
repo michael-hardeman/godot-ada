@@ -10,16 +10,27 @@ limited with Godot.StreamPeerUDS;
 
 package Godot.UDSServer is
 
+   --  A Unix Domain Socket (UDS) server.
+   --
+   --  A Unix Domain Socket (UDS) server. Listens to connections on a socket path and returns a StreamPeerUDS
+   --  when it gets an incoming connection. Unix Domain Sockets provide inter-process communication on the same
+   --  machine using the filesystem namespace.
+   --  Note: Unix Domain Sockets are only available on Unix-like systems (Linux, macOS, etc.) and are not
+   --  supported on Windows.
    type UDSServer is new Godot.SocketServer.SocketServer with null record;
 
    --  A new UDSServer, like UDSServer.new () in GDScript.
    function Create return UDSServer'Class;
 
+   --  Listens on the socket at Path. The socket file will be created at the specified path.
+   --  Note: The socket file must not already exist at the specified path. You may need to remove any existing
+   --  socket file before calling this method.
    function Listen (Self : Godot.UDSServer.UDSServer; Path : Godot.GString) return Godot.Global_Scope.Error;
 
    --  Listen, raising Godot_Error unless the result is OK.
    procedure Listen (Self : Godot.UDSServer.UDSServer; Path : Godot.GString);
 
+   --  If a connection is available, returns a StreamPeerUDS with the connection.
    function Take_Connection (Self : Godot.UDSServer.UDSServer) return Godot.StreamPeerUDS.StreamPeerUDS'Class;
 
    --  Make Extended, an Ada type derived from UDSServer, a new Godot class named Name. Give the procedures that

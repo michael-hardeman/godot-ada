@@ -9,10 +9,18 @@ with Godot.Signals;
 
 package Godot.ResourceImporter is
 
+   --  Base class for resource importers.
+   --
+   --  This is the base class for Godot's resource importers. To implement your own resource importers using
+   --  editor plugins, see EditorImportPlugin.
    type ResourceImporter is new Godot.RefCounted.RefCounted with null record;
 
    type ImportOrder is
+      --  The default import order.
      (IMPORT_ORDER_DEFAULT,
+      --  The import order for scenes, which ensures scenes are imported after all other core resources such
+      --  as textures. Custom importers should generally have an import order lower than 100 to avoid issues
+      --  when importing scenes that rely on custom resources.
       IMPORT_ORDER_SCENE);
    for ImportOrder use
      (IMPORT_ORDER_DEFAULT => 0,
@@ -31,6 +39,20 @@ package Godot.ResourceImporter is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when the engine compilation profile editor wants to check what build options an imported
+      --  resource needs. For example, ResourceImporterDynamicFont has a property called
+      --  ResourceImporterDynamicFont.multichannel_signed_distance_field, that depends on the engine to be
+      --  build with the "msdfgen" module. If that resource happened to be a custom one, it would be handled
+      --  like this:
+      --
+      --    func _get_build_dependencies(path):
+      --        var resource = load(path)
+      --        var dependencies = PackedStringArray()
+      --
+      --        if resource.multichannel_signed_distance_field:
+      --            dependencies.push_back("module_msdfgen_enabled")
+      --
+      --        return dependencies
       Get_Build_Dependencies :
         access function
           (Self : in out Extended;

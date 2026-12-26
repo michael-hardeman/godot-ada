@@ -10,15 +10,41 @@ with Interfaces;
 
 package Godot.XMLParser is
 
+   --  Provides a low-level interface for creating parsers for XML files.
+   --
+   --  Provides a low-level interface for creating parsers for XML (https://en.wikipedia.org/wiki/XML) files.
+   --  This class can serve as base to make custom XML parsers.
+   --  To parse XML, you must open a file with the Open method or a buffer with the Open_Buffer method. Then, the
+   --  Read method must be called to parse the next nodes. Most of the methods take into consideration the
+   --  currently parsed node.
+   --  Here is an example of using XMLParser to parse an SVG file (which is based on XML), printing each element
+   --  and its attributes as a dictionary:
+   --
+   --    var parser = XMLParser.new()
+   --    parser.open("path/to/file.svg")
+   --    while parser.read() != ERR_FILE_EOF:
+   --        if parser.get_node_type() == XMLParser.NODE_ELEMENT:
+   --            var node_name = parser.get_node_name()
+   --            var attributes_dict = {}
+   --            for idx in range(parser.get_attribute_count()):
+   --                attributes_dict[parser.get_attribute_name(idx)] = parser.get_attribute_value(idx)
+   --            print("The ", node_name, " element has the following attributes: ", attributes_dict)
    type XMLParser is new Godot.RefCounted.RefCounted with null record;
 
    type NodeType is
+      --  There's no node (no file or buffer opened).
      (NODE_NONE,
+      --  An element node type, also known as a tag, e.g. <title>.
       NODE_ELEMENT,
+      --  An end of element node type, e.g. </title>.
       NODE_ELEMENT_END,
+      --  A text node type, i.e. text that is not inside an element. This includes whitespace.
       NODE_TEXT,
+      --  A comment node type, e.g. <!--A comment-->.
       NODE_COMMENT,
+      --  A node type for CDATA (Character Data) sections, e.g. <![CDATA[CDATA section]]>.
       NODE_CDATA,
+      --  An unknown node type.
       NODE_UNKNOWN);
    for NodeType use
      (NODE_NONE => 0,
@@ -33,39 +59,64 @@ package Godot.XMLParser is
    --  A new XMLParser, like XMLParser.new () in GDScript.
    function Create return XMLParser'Class;
 
+   --  Parses the next node in the file. This method returns an error code.
    function Read (Self : Godot.XMLParser.XMLParser) return Godot.Global_Scope.Error;
 
    --  Read, raising Godot_Error unless the result is OK.
    procedure Read (Self : Godot.XMLParser.XMLParser);
 
+   --  Returns the type of the current node. Compare with NodeType constants.
    function Get_Node_Type (Self : Godot.XMLParser.XMLParser) return Godot.XMLParser.NodeType;
 
+   --  Returns the name of a node. This method will raise an error if the currently parsed node is a text node.
+   --  Note: The content of a NODE_CDATA node and the comment string of a NODE_COMMENT node are also considered
+   --  names.
    function Get_Node_Name (Self : Godot.XMLParser.XMLParser) return Godot.GString;
 
+   --  Returns the contents of a text node. This method will raise an error if the current parsed node is of any
+   --  other type.
    function Get_Node_Data (Self : Godot.XMLParser.XMLParser) return Godot.GString;
 
+   --  Returns the byte offset of the currently parsed node since the beginning of the file or buffer. This is
+   --  usually equivalent to the number of characters before the read position.
    function Get_Node_Offset (Self : Godot.XMLParser.XMLParser) return Interfaces.Unsigned_64;
 
+   --  Returns the number of attributes in the currently parsed element.
+   --  Note: If this method is used while the currently parsed node is not NODE_ELEMENT or NODE_ELEMENT_END, this
+   --  count will not be updated and will still reflect the last element.
    function Get_Attribute_Count (Self : Godot.XMLParser.XMLParser) return Integer;
 
+   --  Returns the name of an attribute of the currently parsed element, specified by the Idx index.
    function Get_Attribute_Name (Self : Godot.XMLParser.XMLParser; Idx : Integer) return Godot.GString;
 
+   --  Returns the value of an attribute of the currently parsed element, specified by the Idx index.
    function Get_Attribute_Value (Self : Godot.XMLParser.XMLParser; Idx : Integer) return Godot.GString;
 
+   --  Returns true if the currently parsed element has an attribute with the Name.
    function Has_Attribute (Self : Godot.XMLParser.XMLParser; Name : Godot.GString) return Boolean;
 
+   --  Returns the value of an attribute of the currently parsed element, specified by its Name. This method will
+   --  raise an error if the element has no such attribute.
    function Get_Named_Attribute_Value (Self : Godot.XMLParser.XMLParser; Name : Godot.GString) return Godot.GString;
 
+   --  Returns the value of an attribute of the currently parsed element, specified by its Name. This method will
+   --  return an empty string if the element has no such attribute.
    function Get_Named_Attribute_Value_Safe
      (Self : Godot.XMLParser.XMLParser;
       Name : Godot.GString) return Godot.GString;
 
+   --  Returns true if the currently parsed element is empty, e.g. <element />.
    function Is_Empty (Self : Godot.XMLParser.XMLParser) return Boolean;
 
+   --  Returns the current line in the parsed file, counting from 0.
    function Get_Current_Line (Self : Godot.XMLParser.XMLParser) return Integer;
 
+   --  Skips the current section. If the currently parsed node contains more inner nodes, they will be ignored
+   --  and the cursor will go to the closing of the current element.
    procedure Skip_Section (Self : Godot.XMLParser.XMLParser);
 
+   --  Moves the buffer cursor to a certain offset (since the beginning) and reads the next node there. This
+   --  method returns an error code.
    function Seek
      (Self     : Godot.XMLParser.XMLParser;
       Position : Interfaces.Unsigned_64) return Godot.Global_Scope.Error;
@@ -73,11 +124,13 @@ package Godot.XMLParser is
    --  Seek, raising Godot_Error unless the result is OK.
    procedure Seek (Self : Godot.XMLParser.XMLParser; Position : Interfaces.Unsigned_64);
 
+   --  Opens an XML File for parsing. This method returns an error code.
    function Open (Self : Godot.XMLParser.XMLParser; File : Godot.GString) return Godot.Global_Scope.Error;
 
    --  Open, raising Godot_Error unless the result is OK.
    procedure Open (Self : Godot.XMLParser.XMLParser; File : Godot.GString);
 
+   --  Opens an XML raw Buffer for parsing. This method returns an error code.
    function Open_Buffer
      (Self   : Godot.XMLParser.XMLParser;
       Buffer : Godot.PackedByteArray) return Godot.Global_Scope.Error;

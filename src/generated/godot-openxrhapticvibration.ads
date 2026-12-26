@@ -9,21 +9,33 @@ with Godot.Signals;
 
 package Godot.OpenXRHapticVibration is
 
+   --  Vibration haptic feedback.
+   --
+   --  This haptic feedback resource makes it possible to define a vibration based haptic feedback pulse that can
+   --  be triggered through actions in the OpenXR action map.
    type OpenXRHapticVibration is new Godot.OpenXRHapticBase.OpenXRHapticBase with null record;
 
    --  A new OpenXRHapticVibration, like OpenXRHapticVibration.new () in GDScript.
    function Create return OpenXRHapticVibration'Class;
 
+   --  The duration of the pulse in nanoseconds. Use -1 for a minimum duration pulse for the current XR runtime.
    procedure Set_Duration (Self : Godot.OpenXRHapticVibration.OpenXRHapticVibration; Duration : Long_Long_Integer);
 
+   --  The duration of the pulse in nanoseconds. Use -1 for a minimum duration pulse for the current XR runtime.
    function Get_Duration (Self : Godot.OpenXRHapticVibration.OpenXRHapticVibration) return Long_Long_Integer;
 
+   --  The frequency of the pulse in Hz. 0.0 will let the XR runtime chose an optimal frequency for the device
+   --  used.
    procedure Set_Frequency (Self : Godot.OpenXRHapticVibration.OpenXRHapticVibration; Frequency : Float);
 
+   --  The frequency of the pulse in Hz. 0.0 will let the XR runtime chose an optimal frequency for the device
+   --  used.
    function Get_Frequency (Self : Godot.OpenXRHapticVibration.OpenXRHapticVibration) return Float;
 
+   --  The amplitude of the pulse between 0.0 and 1.0.
    procedure Set_Amplitude (Self : Godot.OpenXRHapticVibration.OpenXRHapticVibration; Amplitude : Float);
 
+   --  The amplitude of the pulse between 0.0 and 1.0.
    function Get_Amplitude (Self : Godot.OpenXRHapticVibration.OpenXRHapticVibration) return Float;
 
    --  Make Extended, an Ada type derived from OpenXRHapticVibration, a new Godot class named Name. Give the
@@ -38,16 +50,26 @@ package Godot.OpenXRHapticVibration is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

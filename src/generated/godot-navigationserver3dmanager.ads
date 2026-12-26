@@ -9,6 +9,12 @@ with Godot.Signals;
 
 package Godot.NavigationServer3DManager is
 
+   --  A singleton for managing NavigationServer3D implementations.
+   --
+   --  NavigationServer3DManager is the API for registering NavigationServer3D implementations and setting the
+   --  default implementation.
+   --  Note: It is not possible to switch servers at runtime. This class is only used on startup at the server
+   --  initialization level.
    type NavigationServer3DManager is new Godot.Object.Object with null record;
 
    --  The engine's one instance of this class.
@@ -17,11 +23,15 @@ package Godot.NavigationServer3DManager is
    --  A new NavigationServer3DManager, like NavigationServer3DManager.new () in GDScript.
    function Create return NavigationServer3DManager'Class;
 
+   --  Registers a NavigationServer3D implementation by passing a Name and a Callable that returns a
+   --  NavigationServer3D object.
    procedure Register_Server
      (Self            : Godot.NavigationServer3DManager.NavigationServer3DManager;
       Name            : Godot.GString;
       Create_Callback : Godot.Callable);
 
+   --  Sets the default NavigationServer3D implementation to the one identified by Name, if Priority is greater
+   --  than the priority of the current default implementation.
    procedure Set_Default_Server
      (Self     : Godot.NavigationServer3DManager.NavigationServer3DManager;
       Name     : Godot.GString;

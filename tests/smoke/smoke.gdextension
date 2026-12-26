@@ -5,3 +5,5 @@ compatibility_minimum = "4.8"
 [libraries]
 linux.debug.x86_64 = "res://lib/libsmoke.so"
 linux.release.x86_64 = "res://lib/libsmoke.so"
+windows.debug.x86_64 = "res://lib/libsmoke.dll"
+windows.release.x86_64 = "res://lib/libsmoke.dll"

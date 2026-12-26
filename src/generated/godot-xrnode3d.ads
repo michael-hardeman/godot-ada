@@ -11,29 +11,58 @@ limited with Godot.XRPose;
 
 package Godot.XRNode3D is
 
+   --  A 3D node that has its position automatically updated by the XRServer.
+   --
+   --  This node can be bound to a specific pose of an XRPositionalTracker and will automatically have its
+   --  Node3D.transform updated by the XRServer. Nodes of this type must be added as children of the XROrigin3D
+   --  node.
    type XRNode3D is new Godot.Node3D.Node3D with null record;
 
    --  A new XRNode3D, like XRNode3D.new () in GDScript.
    function Create return XRNode3D'Class;
 
+   --  The name of the tracker we're bound to. Which trackers are available is not known during design time.
+   --  Godot defines a number of standard trackers such as left_hand and right_hand but others may be configured
+   --  within a given XRInterface.
    procedure Set_Tracker (Self : Godot.XRNode3D.XRNode3D; Tracker_Name : Godot.StringName);
 
+   --  The name of the tracker we're bound to. Which trackers are available is not known during design time.
+   --  Godot defines a number of standard trackers such as left_hand and right_hand but others may be configured
+   --  within a given XRInterface.
    function Get_Tracker (Self : Godot.XRNode3D.XRNode3D) return Godot.StringName;
 
+   --  The name of the pose we're bound to. Which poses a tracker supports is not known during design time.
+   --  Godot defines number of standard pose names such as aim and grip but other may be configured within a
+   --  given XRInterface.
    procedure Set_Pose_Name (Self : Godot.XRNode3D.XRNode3D; Pose : Godot.StringName);
 
+   --  The name of the pose we're bound to. Which poses a tracker supports is not known during design time.
+   --  Godot defines number of standard pose names such as aim and grip but other may be configured within a
+   --  given XRInterface.
    function Get_Pose_Name (Self : Godot.XRNode3D.XRNode3D) return Godot.StringName;
 
+   --  Enables showing the node when tracking starts, and hiding the node when tracking is lost.
    procedure Set_Show_When_Tracked (Self : Godot.XRNode3D.XRNode3D; Show : Boolean);
 
+   --  Enables showing the node when tracking starts, and hiding the node when tracking is lost.
    function Get_Show_When_Tracked (Self : Godot.XRNode3D.XRNode3D) return Boolean;
 
+   --  Returns true if the tracker has been registered and the pose is being tracked.
    function Get_Is_Active (Self : Godot.XRNode3D.XRNode3D) return Boolean;
 
+   --  Returns true if the tracker has current tracking data for the pose being tracked.
    function Get_Has_Tracking_Data (Self : Godot.XRNode3D.XRNode3D) return Boolean;
 
+   --  Returns the XRPose containing the current state of the pose being tracked. This gives access to additional
+   --  properties of this pose.
    function Get_Pose (Self : Godot.XRNode3D.XRNode3D) return Godot.XRPose.XRPose'Class;
 
+   --  Triggers a haptic pulse on a device associated with this interface.
+   --  Action_Name is the name of the action for this pulse.
+   --  Frequency is the frequency of the pulse, set to 0.0 to have the system use a default frequency.
+   --  Amplitude is the amplitude of the pulse between 0.0 and 1.0.
+   --  Duration_Sec is the duration of the pulse in seconds.
+   --  Delay_Sec is a delay in seconds before the pulse is given.
    procedure Trigger_Haptic_Pulse
      (Self         : Godot.XRNode3D.XRNode3D;
       Action_Name  : Godot.GString;
@@ -53,47 +82,82 @@ package Godot.XRNode3D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

@@ -13,10 +13,25 @@ limited with Godot.KinematicCollision3D;
 
 package Godot.CharacterBody3D is
 
+   --  A 3D physics body specialized for characters moved by script.
+   --
+   --  CharacterBody3D is a specialized class for physics bodies that are meant to be user-controlled. They are
+   --  not affected by physics at all, but they affect other physics bodies in their path. They are mainly used
+   --  to provide high-level API to move objects with wall and slope detection (Move_And_Slide method) in
+   --  addition to the general collision detection provided by PhysicsBody3D.Move_And_Collide. This makes it
+   --  useful for highly configurable physics bodies that must move in specific ways and collide with the world,
+   --  as is often the case with user-controlled characters.
+   --  For game objects that don't require complex movement or collision detection, such as moving platforms,
+   --  AnimatableBody3D is simpler to configure.
    type CharacterBody3D is new Godot.PhysicsBody3D.PhysicsBody3D with null record;
 
    type MotionMode is
+      --  Apply when notions of walls, ceiling and floor are relevant. In this mode the body motion will react
+      --  to slopes (acceleration/slowdown). This mode is suitable for grounded games like platformers.
      (MOTION_MODE_GROUNDED,
+      --  Apply when there is no notion of floor or ceiling. All collisions will be reported as on_wall. In
+      --  this mode, when you slide, the speed will always be constant. This mode is suitable for games
+      --  without ground like space games.
       MOTION_MODE_FLOATING);
    for MotionMode use
      (MOTION_MODE_GROUNDED => 0,
@@ -24,8 +39,12 @@ package Godot.CharacterBody3D is
    for MotionMode'Size use 64;
 
    type PlatformOnLeave is
+      --  Add the last platform velocity to the velocity when you leave a moving platform.
      (PLATFORM_ON_LEAVE_ADD_VELOCITY,
+      --  Add the last platform velocity to the velocity when you leave a moving platform, but any downward
+      --  motion is ignored. It's useful to keep full jump height even when the platform is moving down.
       PLATFORM_ON_LEAVE_ADD_UPWARD_VELOCITY,
+      --  Do nothing when leaving a platform.
       PLATFORM_ON_LEAVE_DO_NOTHING);
    for PlatformOnLeave use
      (PLATFORM_ON_LEAVE_ADD_VELOCITY => 0,
@@ -36,113 +55,264 @@ package Godot.CharacterBody3D is
    --  A new CharacterBody3D, like CharacterBody3D.new () in GDScript.
    function Create return CharacterBody3D'Class;
 
+   --  Moves the body based on velocity. If the body collides with another, it will slide along the other body
+   --  rather than stop immediately. If the other body is a CharacterBody3D or RigidBody3D, it will also be
+   --  affected by the motion of the other body. You can use this to make moving and rotating platforms, or to
+   --  make nodes push other nodes.
+   --  This method should be used in Node.Physics_Process (or in a method called by Node.Physics_Process), as it
+   --  uses the physics step's delta value automatically in calculations. Otherwise, the simulation will run at
+   --  an incorrect speed.
+   --  Modifies velocity if a slide collision occurred. To get the latest collision call
+   --  Get_Last_Slide_Collision, for more detailed information about collisions that occurred, use
+   --  Get_Slide_Collision.
+   --  When the body touches a moving platform, the platform's velocity is automatically added to the body
+   --  motion. If a collision occurs due to the platform's motion, it will always be first in the slide
+   --  collisions.
+   --  Returns true if the body collided, otherwise, returns false.
    function Move_And_Slide (Self : Godot.CharacterBody3D.CharacterBody3D) return Boolean;
 
+   --  Allows to manually apply a snap to the floor regardless of the body's velocity. This function does nothing
+   --  when Is_On_Floor returns true.
    procedure Apply_Floor_Snap (Self : Godot.CharacterBody3D.CharacterBody3D);
 
+   --  Current velocity vector (typically meters per second), used and modified during calls to Move_And_Slide.
+   --  Note: A common mistake is setting this property to the desired velocity multiplied by delta, which
+   --  produces a motion vector (typically in meters).
    procedure Set_Velocity (Self : Godot.CharacterBody3D.CharacterBody3D; Velocity : Godot.Vector3);
 
+   --  Current velocity vector (typically meters per second), used and modified during calls to Move_And_Slide.
+   --  Note: A common mistake is setting this property to the desired velocity multiplied by delta, which
+   --  produces a motion vector (typically in meters).
    function Get_Velocity (Self : Godot.CharacterBody3D.CharacterBody3D) return Godot.Vector3;
 
+   --  Extra margin used for collision recovery when calling Move_And_Slide.
+   --  If the body is at least this close to another body, it will consider them to be colliding and will be
+   --  pushed away before performing the actual motion.
+   --  A higher value means it's more flexible for detecting collision, which helps with consistently detecting
+   --  walls and floors.
+   --  A lower value forces the collision algorithm to use more exact detection, so it can be used in cases that
+   --  specifically require precision, e.g at very low scale to avoid visible jittering, or for stability with a
+   --  stack of character bodies.
    procedure Set_Safe_Margin (Self : Godot.CharacterBody3D.CharacterBody3D; Margin : Float);
 
+   --  Extra margin used for collision recovery when calling Move_And_Slide.
+   --  If the body is at least this close to another body, it will consider them to be colliding and will be
+   --  pushed away before performing the actual motion.
+   --  A higher value means it's more flexible for detecting collision, which helps with consistently detecting
+   --  walls and floors.
+   --  A lower value forces the collision algorithm to use more exact detection, so it can be used in cases that
+   --  specifically require precision, e.g at very low scale to avoid visible jittering, or for stability with a
+   --  stack of character bodies.
    function Get_Safe_Margin (Self : Godot.CharacterBody3D.CharacterBody3D) return Float;
 
+   --  If true, the body will not slide on slopes when calling Move_And_Slide when the body is standing still.
+   --  If false, the body will slide on floor's slopes when velocity applies a downward force.
    function Is_Floor_Stop_On_Slope_Enabled (Self : Godot.CharacterBody3D.CharacterBody3D) return Boolean;
 
+   --  If true, the body will not slide on slopes when calling Move_And_Slide when the body is standing still.
+   --  If false, the body will slide on floor's slopes when velocity applies a downward force.
    procedure Set_Floor_Stop_On_Slope_Enabled (Self : Godot.CharacterBody3D.CharacterBody3D; Enabled : Boolean);
 
+   --  If false (by default), the body will move faster on downward slopes and slower on upward slopes.
+   --  If true, the body will always move at the same speed on the ground no matter the slope. Note that you need
+   --  to use floor_snap_length to stick along a downward slope at constant speed.
    procedure Set_Floor_Constant_Speed_Enabled (Self : Godot.CharacterBody3D.CharacterBody3D; Enabled : Boolean);
 
+   --  If false (by default), the body will move faster on downward slopes and slower on upward slopes.
+   --  If true, the body will always move at the same speed on the ground no matter the slope. Note that you need
+   --  to use floor_snap_length to stick along a downward slope at constant speed.
    function Is_Floor_Constant_Speed_Enabled (Self : Godot.CharacterBody3D.CharacterBody3D) return Boolean;
 
+   --  If true, the body will be able to move on the floor only. This option avoids to be able to walk on walls,
+   --  it will however allow to slide down along them.
    procedure Set_Floor_Block_On_Wall_Enabled (Self : Godot.CharacterBody3D.CharacterBody3D; Enabled : Boolean);
 
+   --  If true, the body will be able to move on the floor only. This option avoids to be able to walk on walls,
+   --  it will however allow to slide down along them.
    function Is_Floor_Block_On_Wall_Enabled (Self : Godot.CharacterBody3D.CharacterBody3D) return Boolean;
 
+   --  If true, during a jump against the ceiling, the body will slide, if false it will be stopped and will fall
+   --  vertically.
    procedure Set_Slide_On_Ceiling_Enabled (Self : Godot.CharacterBody3D.CharacterBody3D; Enabled : Boolean);
 
+   --  If true, during a jump against the ceiling, the body will slide, if false it will be stopped and will fall
+   --  vertically.
    function Is_Slide_On_Ceiling_Enabled (Self : Godot.CharacterBody3D.CharacterBody3D) return Boolean;
 
+   --  Collision layers that will be included for detecting floor bodies that will act as moving platforms to be
+   --  followed by the CharacterBody3D. By default, all floor bodies are detected and propagate their velocity.
    procedure Set_Platform_Floor_Layers
      (Self          : Godot.CharacterBody3D.CharacterBody3D;
       Exclude_Layer : Interfaces.Unsigned_32);
 
+   --  Collision layers that will be included for detecting floor bodies that will act as moving platforms to be
+   --  followed by the CharacterBody3D. By default, all floor bodies are detected and propagate their velocity.
    function Get_Platform_Floor_Layers (Self : Godot.CharacterBody3D.CharacterBody3D) return Interfaces.Unsigned_32;
 
+   --  Collision layers that will be included for detecting wall bodies that will act as moving platforms to be
+   --  followed by the CharacterBody3D. By default, all wall bodies are ignored.
    procedure Set_Platform_Wall_Layers
      (Self          : Godot.CharacterBody3D.CharacterBody3D;
       Exclude_Layer : Interfaces.Unsigned_32);
 
+   --  Collision layers that will be included for detecting wall bodies that will act as moving platforms to be
+   --  followed by the CharacterBody3D. By default, all wall bodies are ignored.
    function Get_Platform_Wall_Layers (Self : Godot.CharacterBody3D.CharacterBody3D) return Interfaces.Unsigned_32;
 
+   --  Maximum number of times the body can change direction before it stops when calling Move_And_Slide. Must be
+   --  greater than zero.
    function Get_Max_Slides (Self : Godot.CharacterBody3D.CharacterBody3D) return Integer;
 
+   --  Maximum number of times the body can change direction before it stops when calling Move_And_Slide. Must be
+   --  greater than zero.
    procedure Set_Max_Slides (Self : Godot.CharacterBody3D.CharacterBody3D; Max_Slides : Integer);
 
+   --  Maximum angle (in radians) where a slope is still considered a floor (or a ceiling), rather than a wall,
+   --  when calling Move_And_Slide. The default value equals 45 degrees.
    function Get_Floor_Max_Angle (Self : Godot.CharacterBody3D.CharacterBody3D) return Float;
 
+   --  Maximum angle (in radians) where a slope is still considered a floor (or a ceiling), rather than a wall,
+   --  when calling Move_And_Slide. The default value equals 45 degrees.
    procedure Set_Floor_Max_Angle (Self : Godot.CharacterBody3D.CharacterBody3D; Radians : Float);
 
+   --  Sets a snapping distance. When set to a value different from 0.0, the body is kept attached to slopes when
+   --  calling Move_And_Slide. The snapping vector is determined by the given distance along the opposite
+   --  direction of the up_direction.
+   --  As long as the snapping vector is in contact with the ground and the body moves against up_direction, the
+   --  body will remain attached to the surface. Snapping is not applied if the body moves along up_direction,
+   --  meaning it contains vertical rising velocity, so it will be able to detach from the ground when jumping or
+   --  when the body is pushed up by something. If you want to apply a snap without taking into account the
+   --  velocity, use Apply_Floor_Snap.
    function Get_Floor_Snap_Length (Self : Godot.CharacterBody3D.CharacterBody3D) return Float;
 
+   --  Sets a snapping distance. When set to a value different from 0.0, the body is kept attached to slopes when
+   --  calling Move_And_Slide. The snapping vector is determined by the given distance along the opposite
+   --  direction of the up_direction.
+   --  As long as the snapping vector is in contact with the ground and the body moves against up_direction, the
+   --  body will remain attached to the surface. Snapping is not applied if the body moves along up_direction,
+   --  meaning it contains vertical rising velocity, so it will be able to detach from the ground when jumping or
+   --  when the body is pushed up by something. If you want to apply a snap without taking into account the
+   --  velocity, use Apply_Floor_Snap.
    procedure Set_Floor_Snap_Length (Self : Godot.CharacterBody3D.CharacterBody3D; Floor_Snap_Length : Float);
 
+   --  Minimum angle (in radians) where the body is allowed to slide when it encounters a wall. The default value
+   --  equals 15 degrees. When motion_mode is MOTION_MODE_GROUNDED, it only affects movement if
+   --  floor_block_on_wall is true.
    function Get_Wall_Min_Slide_Angle (Self : Godot.CharacterBody3D.CharacterBody3D) return Float;
 
+   --  Minimum angle (in radians) where the body is allowed to slide when it encounters a wall. The default value
+   --  equals 15 degrees. When motion_mode is MOTION_MODE_GROUNDED, it only affects movement if
+   --  floor_block_on_wall is true.
    procedure Set_Wall_Min_Slide_Angle (Self : Godot.CharacterBody3D.CharacterBody3D; Radians : Float);
 
+   --  Vector pointing upwards, used to determine what is a wall and what is a floor (or a ceiling) when calling
+   --  Move_And_Slide. Defaults to Vector3.UP. As the vector will be normalized it can't be equal to
+   --  Vector3.ZERO, if you want all collisions to be reported as walls, consider using MOTION_MODE_FLOATING as
+   --  motion_mode.
    function Get_Up_Direction (Self : Godot.CharacterBody3D.CharacterBody3D) return Godot.Vector3;
 
+   --  Vector pointing upwards, used to determine what is a wall and what is a floor (or a ceiling) when calling
+   --  Move_And_Slide. Defaults to Vector3.UP. As the vector will be normalized it can't be equal to
+   --  Vector3.ZERO, if you want all collisions to be reported as walls, consider using MOTION_MODE_FLOATING as
+   --  motion_mode.
    procedure Set_Up_Direction (Self : Godot.CharacterBody3D.CharacterBody3D; Up_Direction : Godot.Vector3);
 
+   --  Sets the motion mode which defines the behavior of Move_And_Slide.
    procedure Set_Motion_Mode (Self : Godot.CharacterBody3D.CharacterBody3D; Mode : Godot.CharacterBody3D.MotionMode);
 
+   --  Sets the motion mode which defines the behavior of Move_And_Slide.
    function Get_Motion_Mode (Self : Godot.CharacterBody3D.CharacterBody3D) return Godot.CharacterBody3D.MotionMode;
 
+   --  Sets the behavior to apply when you leave a moving platform. By default, to be physically accurate, when
+   --  you leave the last platform velocity is applied.
    procedure Set_Platform_On_Leave
      (Self                    : Godot.CharacterBody3D.CharacterBody3D;
       On_Leave_Apply_Velocity : Godot.CharacterBody3D.PlatformOnLeave);
 
+   --  Sets the behavior to apply when you leave a moving platform. By default, to be physically accurate, when
+   --  you leave the last platform velocity is applied.
    function Get_Platform_On_Leave
      (Self : Godot.CharacterBody3D.CharacterBody3D) return Godot.CharacterBody3D.PlatformOnLeave;
 
+   --  Returns true if the body collided with the floor on the last call of Move_And_Slide. Otherwise, returns
+   --  false. The up_direction and floor_max_angle are used to determine whether a surface is "floor" or not.
    function Is_On_Floor (Self : Godot.CharacterBody3D.CharacterBody3D) return Boolean;
 
+   --  Returns true if the body collided only with the floor on the last call of Move_And_Slide. Otherwise,
+   --  returns false. The up_direction and floor_max_angle are used to determine whether a surface is "floor" or
+   --  not.
    function Is_On_Floor_Only (Self : Godot.CharacterBody3D.CharacterBody3D) return Boolean;
 
+   --  Returns true if the body collided with the ceiling on the last call of Move_And_Slide. Otherwise, returns
+   --  false. The up_direction and floor_max_angle are used to determine whether a surface is "ceiling" or not.
    function Is_On_Ceiling (Self : Godot.CharacterBody3D.CharacterBody3D) return Boolean;
 
+   --  Returns true if the body collided only with the ceiling on the last call of Move_And_Slide. Otherwise,
+   --  returns false. The up_direction and floor_max_angle are used to determine whether a surface is "ceiling"
+   --  or not.
    function Is_On_Ceiling_Only (Self : Godot.CharacterBody3D.CharacterBody3D) return Boolean;
 
+   --  Returns true if the body collided with a wall on the last call of Move_And_Slide. Otherwise, returns
+   --  false. The up_direction and floor_max_angle are used to determine whether a surface is "wall" or not.
    function Is_On_Wall (Self : Godot.CharacterBody3D.CharacterBody3D) return Boolean;
 
+   --  Returns true if the body collided only with a wall on the last call of Move_And_Slide. Otherwise, returns
+   --  false. The up_direction and floor_max_angle are used to determine whether a surface is "wall" or not.
    function Is_On_Wall_Only (Self : Godot.CharacterBody3D.CharacterBody3D) return Boolean;
 
+   --  Returns the collision normal of the floor at the last collision point. Only valid after calling
+   --  Move_And_Slide and when Is_On_Floor returns true.
+   --  Warning: The collision normal is not always the same as the surface normal.
    function Get_Floor_Normal (Self : Godot.CharacterBody3D.CharacterBody3D) return Godot.Vector3;
 
+   --  Returns the collision normal of the wall at the last collision point. Only valid after calling
+   --  Move_And_Slide and when Is_On_Wall returns true.
+   --  Warning: The collision normal is not always the same as the surface normal.
    function Get_Wall_Normal (Self : Godot.CharacterBody3D.CharacterBody3D) return Godot.Vector3;
 
+   --  Returns the last motion applied to the CharacterBody3D during the last call to Move_And_Slide. The
+   --  movement can be split into multiple motions when sliding occurs, and this method return the last one,
+   --  which is useful to retrieve the current direction of the movement.
    function Get_Last_Motion (Self : Godot.CharacterBody3D.CharacterBody3D) return Godot.Vector3;
 
+   --  Returns the travel (position delta) that occurred during the last call to Move_And_Slide.
    function Get_Position_Delta (Self : Godot.CharacterBody3D.CharacterBody3D) return Godot.Vector3;
 
+   --  Returns the current real velocity since the last call to Move_And_Slide. For example, when you climb a
+   --  slope, you will move diagonally even though the velocity is horizontal. This method returns the diagonal
+   --  movement, as opposed to velocity which returns the requested velocity.
    function Get_Real_Velocity (Self : Godot.CharacterBody3D.CharacterBody3D) return Godot.Vector3;
 
+   --  Returns the floor's collision angle at the last collision point according to Up_Direction, which is
+   --  Vector3.UP by default. This value is always positive and only valid after calling Move_And_Slide and when
+   --  Is_On_Floor returns true.
    function Get_Floor_Angle
      (Self         : Godot.CharacterBody3D.CharacterBody3D;
       Up_Direction : Godot.Vector3 := Godot.Vector3'(0.0, 1.0, 0.0)) return Float;
 
+   --  Returns the linear velocity of the platform at the last collision point. Only valid after calling
+   --  Move_And_Slide.
    function Get_Platform_Velocity (Self : Godot.CharacterBody3D.CharacterBody3D) return Godot.Vector3;
 
+   --  Returns the angular velocity of the platform at the last collision point. Only valid after calling
+   --  Move_And_Slide.
    function Get_Platform_Angular_Velocity (Self : Godot.CharacterBody3D.CharacterBody3D) return Godot.Vector3;
 
+   --  Returns the number of times the body collided and changed direction during the last call to
+   --  Move_And_Slide.
    function Get_Slide_Collision_Count (Self : Godot.CharacterBody3D.CharacterBody3D) return Integer;
 
+   --  Returns a KinematicCollision3D, which contains information about a collision that occurred during the last
+   --  call to Move_And_Slide. Since the body can collide several times in a single call to Move_And_Slide, you
+   --  must specify the index of the collision in the range 0 to (Get_Slide_Collision_Count - 1). See also
+   --  Get_Last_Slide_Collision.
    function Get_Slide_Collision
      (Self      : Godot.CharacterBody3D.CharacterBody3D;
       Slide_Idx : Integer) return Godot.KinematicCollision3D.KinematicCollision3D'Class;
 
+   --  Returns a KinematicCollision3D if a collision occurred. The returned value contains information about the
+   --  latest collision that occurred during the last call to Move_And_Slide. Returns null if no collision
+   --  occurred. See also Get_Slide_Collision.
    function Get_Last_Slide_Collision
      (Self : Godot.CharacterBody3D.CharacterBody3D) return Godot.KinematicCollision3D.KinematicCollision3D'Class;
 
@@ -157,6 +327,13 @@ package Godot.CharacterBody3D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Detects unhandled mouse and touch InputEvents through Event when they happen while hovering over the
+      --  object. Gesture events are not detected. Camera is the Camera3D that the event originated in (for
+      --  cameras inside viewports other than the main one to be detected, the parent
+      --  Viewport.physics_object_picking needs to be set to true). Event_Position is the position hit by a
+      --  raycast from the camera to the mouse, in global space. Normal is the normal vector of the surface at
+      --  that point in world space. Shape_Idx is the index of the detected shape from PhysicsServer3D.
+      --  (Godot's _input_event; in full: Godot.CollisionObject3D.Extension)
       Input_Event :
         access procedure
           (Self           : in out Extended;
@@ -165,53 +342,96 @@ package Godot.CharacterBody3D is
            Event_Position : Godot.Vector3;
            Normal         : Godot.Vector3;
            Shape_Idx      : Integer) := null;
+      --  Called when the mouse pointer enters any of this object's shapes. Requires input_ray_pickable to be
+      --  true and at least one collision_layer bit to be set. Note that moving between different shapes
+      --  within a single CollisionObject3D won't cause this function to be called. (Godot's _mouse_enter; in
+      --  full: Godot.CollisionObject3D.Extension)
       Mouse_Enter :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the mouse pointer exits all this object's shapes. Requires input_ray_pickable to be true
+      --  and at least one collision_layer bit to be set. Note that moving between different shapes within a
+      --  single CollisionObject3D won't cause this function to be called. (Godot's _mouse_exit; in full:
+      --  Godot.CollisionObject3D.Extension)
       Mouse_Exit :
         access procedure
           (Self : in out Extended) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

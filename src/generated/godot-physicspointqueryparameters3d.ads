@@ -10,45 +10,73 @@ with Interfaces;
 
 package Godot.PhysicsPointQueryParameters3D is
 
+   --  Provides parameters for PhysicsDirectSpaceState3D.Intersect_Point.
+   --
+   --  By changing various properties of this object, such as the point position, you can configure the
+   --  parameters for PhysicsDirectSpaceState3D.Intersect_Point.
+   --  Note: For optimal performance results, it is recommended to create this object in advance, store it, and
+   --  reuse it for every subsequent query.
    type PhysicsPointQueryParameters3D is new Godot.RefCounted.RefCounted with null record;
 
    --  A new PhysicsPointQueryParameters3D, like PhysicsPointQueryParameters3D.new () in GDScript.
    function Create return PhysicsPointQueryParameters3D'Class;
 
+   --  The position being queried for, in global coordinates.
    procedure Set_Position
      (Self     : Godot.PhysicsPointQueryParameters3D.PhysicsPointQueryParameters3D;
       Position : Godot.Vector3);
 
+   --  The position being queried for, in global coordinates.
    function Get_Position
      (Self : Godot.PhysicsPointQueryParameters3D.PhysicsPointQueryParameters3D) return Godot.Vector3;
 
+   --  The physics layers the query will detect (as a bitmask). By default, all collision layers are detected.
+   --  See Collision layers and masks
+   --  ($DOCS_URL/tutorials/physics/physics_introduction.html#collision-layers-and-masks) in the documentation
+   --  for more information.
    procedure Set_Collision_Mask
      (Self           : Godot.PhysicsPointQueryParameters3D.PhysicsPointQueryParameters3D;
       Collision_Mask : Interfaces.Unsigned_32);
 
+   --  The physics layers the query will detect (as a bitmask). By default, all collision layers are detected.
+   --  See Collision layers and masks
+   --  ($DOCS_URL/tutorials/physics/physics_introduction.html#collision-layers-and-masks) in the documentation
+   --  for more information.
    function Get_Collision_Mask
      (Self : Godot.PhysicsPointQueryParameters3D.PhysicsPointQueryParameters3D) return Interfaces.Unsigned_32;
 
+   --  The list of object RIDs that will be excluded from collisions. Use CollisionObject3D.Get_Rid to get the
+   --  RID associated with a CollisionObject3D-derived node.
+   --  Note: The returned array is copied and any changes to it will not update the original property value. To
+   --  update the value you need to modify the returned array, and then assign it to the property again.
    --  Godot types: Exclude is Array[RID].
    procedure Set_Exclude
      (Self    : Godot.PhysicsPointQueryParameters3D.PhysicsPointQueryParameters3D;
       Exclude : Godot.GArray);
 
+   --  The list of object RIDs that will be excluded from collisions. Use CollisionObject3D.Get_Rid to get the
+   --  RID associated with a CollisionObject3D-derived node.
+   --  Note: The returned array is copied and any changes to it will not update the original property value. To
+   --  update the value you need to modify the returned array, and then assign it to the property again.
    --  Godot types: the result is Array[RID].
    function Get_Exclude
      (Self : Godot.PhysicsPointQueryParameters3D.PhysicsPointQueryParameters3D) return Godot.GArray;
 
+   --  If true, the query will take PhysicsBody3Ds into account.
    procedure Set_Collide_With_Bodies
      (Self   : Godot.PhysicsPointQueryParameters3D.PhysicsPointQueryParameters3D;
       Enable : Boolean);
 
+   --  If true, the query will take PhysicsBody3Ds into account.
    function Is_Collide_With_Bodies_Enabled
      (Self : Godot.PhysicsPointQueryParameters3D.PhysicsPointQueryParameters3D) return Boolean;
 
+   --  If true, the query will take Area3Ds into account.
    procedure Set_Collide_With_Areas
      (Self   : Godot.PhysicsPointQueryParameters3D.PhysicsPointQueryParameters3D;
       Enable : Boolean);
 
+   --  If true, the query will take Area3Ds into account.
    function Is_Collide_With_Areas_Enabled
      (Self : Godot.PhysicsPointQueryParameters3D.PhysicsPointQueryParameters3D) return Boolean;
 

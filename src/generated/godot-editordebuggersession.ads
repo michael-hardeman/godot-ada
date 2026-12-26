@@ -10,33 +10,50 @@ limited with Godot.Control;
 
 package Godot.EditorDebuggerSession is
 
+   --  A class to interact with the editor debugger.
+   --
+   --  This class cannot be directly instantiated and must be retrieved via an EditorDebuggerPlugin.
+   --  You can add tabs to the session UI via Add_Session_Tab, send messages via Send_Message, and toggle
+   --  EngineProfilers via Toggle_Profiler.
    type EditorDebuggerSession is new Godot.RefCounted.RefCounted with null record;
 
+   --  Sends the given Message to the attached remote instance, optionally passing additionally Data. See
+   --  EngineDebugger for how to retrieve those messages.
    procedure Send_Message
      (Self    : Godot.EditorDebuggerSession.EditorDebuggerSession;
       Message : Godot.GString;
       Data    : Godot.GArray := Godot.Empty);
 
+   --  Toggle the given Profiler on the attached remote instance, optionally passing additionally Data. See
+   --  EngineProfiler for more details.
    procedure Toggle_Profiler
      (Self     : Godot.EditorDebuggerSession.EditorDebuggerSession;
       Profiler : Godot.GString;
       Enable   : Boolean;
       Data     : Godot.GArray := Godot.Empty);
 
+   --  Returns true if the attached remote instance is currently in the debug loop.
    function Is_Breaked (Self : Godot.EditorDebuggerSession.EditorDebuggerSession) return Boolean;
 
+   --  Returns true if the attached remote instance can be debugged.
    function Is_Debuggable (Self : Godot.EditorDebuggerSession.EditorDebuggerSession) return Boolean;
 
+   --  Returns true if the debug session is currently attached to a remote instance.
    function Is_Active (Self : Godot.EditorDebuggerSession.EditorDebuggerSession) return Boolean;
 
+   --  Adds the given Control to the debug session UI in the debugger bottom panel. The Control's node name will
+   --  be used as the tab title.
    procedure Add_Session_Tab
      (Self          : Godot.EditorDebuggerSession.EditorDebuggerSession;
       Control_Value : Godot.Control.Control'Class);
 
+   --  Removes the given Control from the debug session UI in the debugger bottom panel.
    procedure Remove_Session_Tab
      (Self          : Godot.EditorDebuggerSession.EditorDebuggerSession;
       Control_Value : Godot.Control.Control'Class);
 
+   --  Enables or disables a specific breakpoint based on Enabled, updating the Editor Breakpoint Panel
+   --  accordingly.
    procedure Set_Breakpoint
      (Self    : Godot.EditorDebuggerSession.EditorDebuggerSession;
       Path    : Godot.GString;

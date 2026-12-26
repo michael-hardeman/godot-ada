@@ -11,6 +11,9 @@ limited with Godot.RenderSceneData;
 
 package Godot.RenderDataExtension is
 
+   --  This class allows for a RenderData implementation to be made in GDExtension.
+   --
+   --  This class allows for a RenderData implementation to be made in GDExtension.
    type RenderDataExtension is new Godot.RenderData.RenderData with null record;
 
    --  A new RenderDataExtension, like RenderDataExtension.new () in GDScript.
@@ -28,18 +31,22 @@ package Godot.RenderDataExtension is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Implement this in GDExtension to return the implementation's RenderSceneBuffers object.
       Get_Render_Scene_Buffers :
         access function
           (Self : in out Extended)
           return Godot.RenderSceneBuffers.RenderSceneBuffers'Class := null;
+      --  Implement this in GDExtension to return the implementation's RenderSceneDataExtension object.
       Get_Render_Scene_Data :
         access function
           (Self : in out Extended)
           return Godot.RenderSceneData.RenderSceneData'Class := null;
+      --  Implement this in GDExtension to return the RID of the implementation's environment object.
       Get_Environment :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  Implement this in GDExtension to return the RID for the implementation's camera attributes object.
       Get_Camera_Attributes :
         access function
           (Self : in out Extended)

@@ -10,15 +10,24 @@ limited with Godot.SkeletonModificationStack2D;
 
 package Godot.SkeletonModification2DStackHolder is
 
+   --  A modification that holds and executes a SkeletonModificationStack2D.
+   --
+   --  This SkeletonModification2D holds a reference to a SkeletonModificationStack2D, allowing you to use
+   --  multiple modification stacks on a single Skeleton2D.
+   --  Note: The modifications in the held SkeletonModificationStack2D will only be executed if their execution
+   --  mode matches the execution mode of the SkeletonModification2DStackHolder.
    type SkeletonModification2DStackHolder is new Godot.SkeletonModification2D.SkeletonModification2D with null record;
 
    --  A new SkeletonModification2DStackHolder, like SkeletonModification2DStackHolder.new () in GDScript.
    function Create return SkeletonModification2DStackHolder'Class;
 
+   --  Sets the SkeletonModificationStack2D that this modification is holding. This modification stack will then
+   --  be executed when this modification is executed.
    procedure Set_Held_Modification_Stack
      (Self                    : Godot.SkeletonModification2DStackHolder.SkeletonModification2DStackHolder;
       Held_Modification_Stack : Godot.SkeletonModificationStack2D.SkeletonModificationStack2D'Class);
 
+   --  Returns the SkeletonModificationStack2D that this modification is holding.
    function Get_Held_Modification_Stack
      (Self : Godot.SkeletonModification2DStackHolder.SkeletonModification2DStackHolder)
      return Godot.SkeletonModificationStack2D.SkeletonModificationStack2D'Class;
@@ -35,27 +44,44 @@ package Godot.SkeletonModification2DStackHolder is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Executes the given modification. This is where the modification performs whatever function it is
+      --  designed to do. (Godot's _execute; in full: Godot.SkeletonModification2D.Extension)
       Execute :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the modification is setup. This is where the modification performs initialization.
+      --  (Godot's _setup_modification; in full: Godot.SkeletonModification2D.Extension)
       Setup_Modification :
         access procedure
           (Self               : in out Extended;
            Modification_Stack : Godot.SkeletonModificationStack2D.SkeletonModificationStack2D'Class) := null;
+      --  Used for drawing editor-only modification gizmos. This function will only be called in the Godot
+      --  editor and can be overridden to draw custom gizmos. (Godot's _draw_editor_gizmo; in full:
+      --  Godot.SkeletonModification2D.Extension)
       Draw_Editor_Gizmo :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

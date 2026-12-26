@@ -11,10 +11,16 @@ limited with Godot.Animation;
 
 package Godot.AnimationNodeAnimation is
 
+   --  An input animation for an AnimationNodeBlendTree.
+   --
+   --  A resource to add to an AnimationNodeBlendTree. Only has one output port using the animation property.
+   --  Used as an input for AnimationNodes that blend animations together.
    type AnimationNodeAnimation is new Godot.AnimationRootNode.AnimationRootNode with null record;
 
    type PlayMode is
+      --  Plays animation in forward direction.
      (PLAY_MODE_FORWARD,
+      --  Plays animation in backward direction.
       PLAY_MODE_BACKWARD);
    for PlayMode use
      (PLAY_MODE_FORWARD => 0,
@@ -24,49 +30,89 @@ package Godot.AnimationNodeAnimation is
    --  A new AnimationNodeAnimation, like AnimationNodeAnimation.new () in GDScript.
    function Create return AnimationNodeAnimation'Class;
 
+   --  Animation to use as an output. It is one of the animations provided by AnimationTree.anim_player.
    procedure Set_Animation (Self : Godot.AnimationNodeAnimation.AnimationNodeAnimation; Name : Godot.StringName);
 
+   --  Animation to use as an output. It is one of the animations provided by AnimationTree.anim_player.
    function Get_Animation (Self : Godot.AnimationNodeAnimation.AnimationNodeAnimation) return Godot.StringName;
 
+   --  Determines the playback direction of the animation.
    procedure Set_Play_Mode
      (Self : Godot.AnimationNodeAnimation.AnimationNodeAnimation;
       Mode : Godot.AnimationNodeAnimation.PlayMode);
 
+   --  Determines the playback direction of the animation.
    function Get_Play_Mode
      (Self : Godot.AnimationNodeAnimation.AnimationNodeAnimation) return Godot.AnimationNodeAnimation.PlayMode;
 
+   --  If true, on receiving a request to play an animation from the start, the first frame is not drawn, but
+   --  only processed, and playback starts from the next frame.
+   --  See also the notes of AnimationPlayer.Play.
    procedure Set_Advance_On_Start
      (Self             : Godot.AnimationNodeAnimation.AnimationNodeAnimation;
       Advance_On_Start : Boolean);
 
+   --  If true, on receiving a request to play an animation from the start, the first frame is not drawn, but
+   --  only processed, and playback starts from the next frame.
+   --  See also the notes of AnimationPlayer.Play.
    function Is_Advance_On_Start (Self : Godot.AnimationNodeAnimation.AnimationNodeAnimation) return Boolean;
 
+   --  If true, AnimationNode provides an animation based on the Animation resource with some parameters
+   --  adjusted.
    procedure Set_Use_Custom_Timeline
      (Self                : Godot.AnimationNodeAnimation.AnimationNodeAnimation;
       Use_Custom_Timeline : Boolean);
 
+   --  If true, AnimationNode provides an animation based on the Animation resource with some parameters
+   --  adjusted.
    function Is_Using_Custom_Timeline (Self : Godot.AnimationNodeAnimation.AnimationNodeAnimation) return Boolean;
 
+   --  The length of the custom timeline.
+   --  If stretch_time_scale is true, scales the animation to this length.
    procedure Set_Timeline_Length
      (Self            : Godot.AnimationNodeAnimation.AnimationNodeAnimation;
       Timeline_Length : Long_Float);
 
+   --  The length of the custom timeline.
+   --  If stretch_time_scale is true, scales the animation to this length.
    function Get_Timeline_Length (Self : Godot.AnimationNodeAnimation.AnimationNodeAnimation) return Long_Float;
 
+   --  If true, scales the time so that the length specified in timeline_length is one cycle.
+   --  This is useful for matching the periods of walking and running animations.
+   --  If false, the original animation length is respected. If you set the loop to loop_mode, the animation will
+   --  loop in timeline_length.
    procedure Set_Stretch_Time_Scale
      (Self               : Godot.AnimationNodeAnimation.AnimationNodeAnimation;
       Stretch_Time_Scale : Boolean);
 
+   --  If true, scales the time so that the length specified in timeline_length is one cycle.
+   --  This is useful for matching the periods of walking and running animations.
+   --  If false, the original animation length is respected. If you set the loop to loop_mode, the animation will
+   --  loop in timeline_length.
    function Is_Stretching_Time_Scale (Self : Godot.AnimationNodeAnimation.AnimationNodeAnimation) return Boolean;
 
+   --  If use_custom_timeline is true, offset the start position of the animation.
+   --  This is useful for adjusting which foot steps first in 3D walking animations.
    procedure Set_Start_Offset (Self : Godot.AnimationNodeAnimation.AnimationNodeAnimation; Start_Offset : Long_Float);
 
+   --  If use_custom_timeline is true, offset the start position of the animation.
+   --  This is useful for adjusting which foot steps first in 3D walking animations.
    function Get_Start_Offset (Self : Godot.AnimationNodeAnimation.AnimationNodeAnimation) return Long_Float;
 
+   --  If use_custom_timeline is true, override the loop settings of the original Animation resource with the
+   --  value.
+   --  Note: If the Animation.loop_mode isn't set to looping, the Animation.Track_Set_Interpolation_Loop_Wrap
+   --  option will not be respected. If you cannot get the expected behavior, consider duplicating the Animation
+   --  resource and changing the loop settings.
    procedure Set_Loop_Mode
      (Self      : Godot.AnimationNodeAnimation.AnimationNodeAnimation;
       Loop_Mode : Godot.Animation.LoopMode);
 
+   --  If use_custom_timeline is true, override the loop settings of the original Animation resource with the
+   --  value.
+   --  Note: If the Animation.loop_mode isn't set to looping, the Animation.Track_Set_Interpolation_Loop_Wrap
+   --  option will not be respected. If you cannot get the expected behavior, consider duplicating the Animation
+   --  resource and changing the loop settings.
    function Get_Loop_Mode
      (Self : Godot.AnimationNodeAnimation.AnimationNodeAnimation) return Godot.Animation.LoopMode;
 
@@ -82,29 +128,49 @@ package Godot.AnimationNodeAnimation is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return all child animation
+      --  nodes in order as a name: node dictionary. (Godot's _get_child_nodes; in full:
+      --  Godot.AnimationNode.Extension)
       Get_Child_Nodes :
         access function
           (Self : in out Extended)
           return Godot.Dictionary := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return a list of the
+      --  properties on this animation node. Parameters are custom local memory used for your animation nodes,
+      --  given a resource can be reused in multiple trees. Format is similar to Object.Get_Property_List.
+      --  (Godot's _get_parameter_list; in full: Godot.AnimationNode.Extension)
       Get_Parameter_List :
         access function
           (Self : in out Extended)
           return Godot.GArray := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return a child animation
+      --  node by its Name. (Godot's _get_child_by_name; in full: Godot.AnimationNode.Extension)
       Get_Child_By_Name :
         access function
           (Self : in out Extended;
            Name : Godot.StringName)
           return Godot.AnimationNode.AnimationNode'Class := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return the default value of
+      --  a Parameter. Parameters are custom local memory used for your animation nodes, given a resource can
+      --  be reused in multiple trees. (Godot's _get_parameter_default_value; in full:
+      --  Godot.AnimationNode.Extension)
       Get_Parameter_Default_Value :
         access function
           (Self      : in out Extended;
            Parameter : Godot.StringName)
           return Godot.Variant := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return whether the
+      --  Parameter is read-only. Parameters are custom local memory used for your animation nodes, given a
+      --  resource can be reused in multiple trees. (Godot's _is_parameter_read_only; in full:
+      --  Godot.AnimationNode.Extension)
       Is_Parameter_Read_Only :
         access function
           (Self      : in out Extended;
            Parameter : Godot.StringName)
           return Boolean := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to run some code when this
+      --  animation node is processed. The Time parameter is a relative delta, unless Seek is true, in which
+      --  case it is absolute. (Godot's _process; in full: Godot.AnimationNode.Extension)
       Process :
         access function
           (Self                : in out Extended;
@@ -113,24 +179,39 @@ package Godot.AnimationNodeAnimation is
            Is_External_Seeking : Boolean;
            Test_Only           : Boolean)
           return Long_Float := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to override the text caption
+      --  for this animation node. (Godot's _get_caption; in full: Godot.AnimationNode.Extension)
       Get_Caption :
         access function
           (Self : in out Extended)
           return Godot.GString := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return whether the blend
+      --  tree editor should display filter editing on this animation node. (Godot's _has_filter; in full:
+      --  Godot.AnimationNode.Extension)
       Has_Filter :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

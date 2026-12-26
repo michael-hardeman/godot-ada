@@ -11,12 +11,29 @@ limited with Godot.PackedScene;
 
 package Godot.InstancePlaceholder is
 
+   --  Placeholder for the root Node of a PackedScene.
+   --
+   --  Turning on the option Load As Placeholder for an instantiated scene in the editor causes it to be replaced
+   --  by an InstancePlaceholder when running the game, this will not replace the node in the editor. This makes
+   --  it possible to delay actually loading the scene until calling Create_Instance. This is useful to avoid
+   --  loading large scenes all at once by loading parts of it selectively.
+   --  Note: Like Node, InstancePlaceholder does not have a transform. This causes any child nodes to be
+   --  positioned relatively to the Viewport origin, rather than their parent as displayed in the editor.
+   --  Replacing the placeholder with a scene with a transform will transform children relatively to their parent
+   --  again.
    type InstancePlaceholder is new Godot.Node.Node with null record;
 
+   --  Returns the list of properties that will be applied to the node when Create_Instance is called.
+   --  If With_Order is true, a key named .order (note the leading period) is added to the dictionary. This
+   --  .order key is an Array of String property names specifying the order in which properties will be applied
+   --  (with index 0 being the first).
    function Get_Stored_Values
      (Self       : Godot.InstancePlaceholder.InstancePlaceholder;
       With_Order : Boolean := False) return Godot.Dictionary;
 
+   --  Call this method to actually load in the node. The created node will be placed as a sibling above the
+   --  InstancePlaceholder in the scene tree. The Node's reference is also returned for convenience.
+   --  Note: Create_Instance is not thread-safe. Use Object.Call_Deferred if calling from a thread.
    function Create_Instance
      (Self         : Godot.InstancePlaceholder.InstancePlaceholder;
       Replace      : Boolean := False;
@@ -27,6 +44,8 @@ package Godot.InstancePlaceholder is
      (Self    : Godot.InstancePlaceholder.InstancePlaceholder;
       Replace : Boolean := False) return Godot.Node.Node'Class;
 
+   --  Gets the path to the PackedScene resource file that is loaded by default when calling Create_Instance. Not
+   --  thread-safe. Use Object.Call_Deferred if calling from a thread.
    function Get_Instance_Path (Self : Godot.InstancePlaceholder.InstancePlaceholder) return Godot.GString;
 
    --  Make Extended, an Ada type derived from InstancePlaceholder, a new Godot class named Name. Give the
@@ -41,47 +60,82 @@ package Godot.InstancePlaceholder is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

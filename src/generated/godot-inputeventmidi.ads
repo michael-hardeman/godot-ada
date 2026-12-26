@@ -9,41 +9,140 @@ with Godot.Signals;
 
 package Godot.InputEventMIDI is
 
+   --  Represents a MIDI message from a MIDI device, such as a musical keyboard.
+   --
+   --  InputEventMIDI stores information about messages from MIDI (https://en.wikipedia.org/wiki/MIDI) (Musical
+   --  Instrument Digital Interface) devices. These may include musical keyboards, synthesizers, and drum
+   --  machines.
+   --  MIDI messages can be received over a 5-pin MIDI connector or over USB. If your device supports both be
+   --  sure to check the settings in the device to see which output it is using.
+   --  By default, Godot does not detect MIDI devices. You need to call OS.Open_Midi_Inputs, first. You can check
+   --  which devices are detected with OS.Get_Connected_Midi_Inputs, and close the connection with
+   --  OS.Close_Midi_Inputs.
+   --
+   --    func _ready():
+   --        OS.open_midi_inputs()
+   --        print(OS.get_connected_midi_inputs())
+   --
+   --    func _input(input_event):
+   --        if input_event is InputEventMIDI:
+   --            _print_midi_info(input_event)
+   --
+   --    func _print_midi_info(midi_event):
+   --        print(midi_event)
+   --        print("Channel ", midi_event.channel)
+   --        print("Message ", midi_event.message)
+   --        print("Pitch ", midi_event.pitch)
+   --        print("Velocity ", midi_event.velocity)
+   --        print("Instrument ", midi_event.instrument)
+   --        print("Pressure ", midi_event.pressure)
+   --        print("Controller number: ", midi_event.controller_number)
+   --        print("Controller value: ", midi_event.controller_value)
+   --
+   --  Note: Godot does not support MIDI output, so there is no way to emit MIDI messages from Godot. Only MIDI
+   --  input is supported.
+   --  Note: On the Web platform, using MIDI input requires a browser permission to be granted first. This
+   --  permission request is performed when calling OS.Open_Midi_Inputs. MIDI input will not work until the user
+   --  accepts the permission request.
    type InputEventMIDI is new Godot.InputEvent.InputEvent with null record;
 
    --  A new InputEventMIDI, like InputEventMIDI.new () in GDScript.
    function Create return InputEventMIDI'Class;
 
+   --  The MIDI channel of this message, ranging from 0 to 15. MIDI channel 9 is reserved for percussion
+   --  instruments.
    procedure Set_Channel (Self : Godot.InputEventMIDI.InputEventMIDI; Channel : Integer);
 
+   --  The MIDI channel of this message, ranging from 0 to 15. MIDI channel 9 is reserved for percussion
+   --  instruments.
    function Get_Channel (Self : Godot.InputEventMIDI.InputEventMIDI) return Integer;
 
+   --  Represents the type of MIDI message (see the MIDIMessage enum).
+   --  For more information, see the MIDI message status byte list chart
+   --  (https://www.midi.org/specifications-old/item/table-2-expanded-messages-list-status-bytes).
    procedure Set_Message (Self : Godot.InputEventMIDI.InputEventMIDI; Message : Godot.Global_Scope.MIDIMessage);
 
+   --  Represents the type of MIDI message (see the MIDIMessage enum).
+   --  For more information, see the MIDI message status byte list chart
+   --  (https://www.midi.org/specifications-old/item/table-2-expanded-messages-list-status-bytes).
    function Get_Message (Self : Godot.InputEventMIDI.InputEventMIDI) return Godot.Global_Scope.MIDIMessage;
 
+   --  The pitch index number of this MIDI message. This value ranges from 0 to 127.
+   --  On a piano, the middle C is 60, followed by a C-sharp (61), then a D (62), and so on. Each octave is split
+   --  in offsets of 12. See the "MIDI note number" column of the piano key frequency chart
+   --  (https://en.wikipedia.org/wiki/Piano_key_frequencies) a full list.
    procedure Set_Pitch (Self : Godot.InputEventMIDI.InputEventMIDI; Pitch : Integer);
 
+   --  The pitch index number of this MIDI message. This value ranges from 0 to 127.
+   --  On a piano, the middle C is 60, followed by a C-sharp (61), then a D (62), and so on. Each octave is split
+   --  in offsets of 12. See the "MIDI note number" column of the piano key frequency chart
+   --  (https://en.wikipedia.org/wiki/Piano_key_frequencies) a full list.
    function Get_Pitch (Self : Godot.InputEventMIDI.InputEventMIDI) return Integer;
 
+   --  The velocity of the MIDI message. This value ranges from 0 to 127. For a musical keyboard, this
+   --  corresponds to how quickly the key was pressed, and is rarely above 110 in practice.
+   --  Note: Some MIDI devices may send a MIDI_MESSAGE_NOTE_ON message with 0 velocity and expect it to be
+   --  treated the same as a MIDI_MESSAGE_NOTE_OFF message. If necessary, this can be handled with a few lines of
+   --  code:
+   --
+   --    func _input(event):
+   --        if event is InputEventMIDI:
+   --            if event.message == MIDI_MESSAGE_NOTE_ON and event.velocity > 0:
+   --                print("Note pressed!")
    procedure Set_Velocity (Self : Godot.InputEventMIDI.InputEventMIDI; Velocity : Integer);
 
+   --  The velocity of the MIDI message. This value ranges from 0 to 127. For a musical keyboard, this
+   --  corresponds to how quickly the key was pressed, and is rarely above 110 in practice.
+   --  Note: Some MIDI devices may send a MIDI_MESSAGE_NOTE_ON message with 0 velocity and expect it to be
+   --  treated the same as a MIDI_MESSAGE_NOTE_OFF message. If necessary, this can be handled with a few lines of
+   --  code:
+   --
+   --    func _input(event):
+   --        if event is InputEventMIDI:
+   --            if event.message == MIDI_MESSAGE_NOTE_ON and event.velocity > 0:
+   --                print("Note pressed!")
    function Get_Velocity (Self : Godot.InputEventMIDI.InputEventMIDI) return Integer;
 
+   --  The instrument (also called program or preset) used on this MIDI message. This value ranges from 0 to 127.
+   --  To see what each value means, refer to the General MIDI's instrument list
+   --  (https://en.wikipedia.org/wiki/General_MIDI#Program_change_events). Keep in mind that the list is off by 1
+   --  because it does not begin from 0. A value of 0 corresponds to the acoustic grand piano.
    procedure Set_Instrument (Self : Godot.InputEventMIDI.InputEventMIDI; Instrument : Integer);
 
+   --  The instrument (also called program or preset) used on this MIDI message. This value ranges from 0 to 127.
+   --  To see what each value means, refer to the General MIDI's instrument list
+   --  (https://en.wikipedia.org/wiki/General_MIDI#Program_change_events). Keep in mind that the list is off by 1
+   --  because it does not begin from 0. A value of 0 corresponds to the acoustic grand piano.
    function Get_Instrument (Self : Godot.InputEventMIDI.InputEventMIDI) return Integer;
 
+   --  The strength of the key being pressed. This value ranges from 0 to 127.
+   --  Note: For many devices, this value is always 0. Other devices such as musical keyboards may simulate
+   --  pressure by changing the velocity, instead.
    procedure Set_Pressure (Self : Godot.InputEventMIDI.InputEventMIDI; Pressure : Integer);
 
+   --  The strength of the key being pressed. This value ranges from 0 to 127.
+   --  Note: For many devices, this value is always 0. Other devices such as musical keyboards may simulate
+   --  pressure by changing the velocity, instead.
    function Get_Pressure (Self : Godot.InputEventMIDI.InputEventMIDI) return Integer;
 
+   --  The unique number of the controller, if message is MIDI_MESSAGE_CONTROL_CHANGE, otherwise this is 0. This
+   --  value can be used to identify sliders for volume, balance, and panning, as well as switches and pedals on
+   --  the MIDI device. See the General MIDI specification
+   --  (https://en.wikipedia.org/wiki/General_MIDI#Controller_events) for a small list.
    procedure Set_Controller_Number (Self : Godot.InputEventMIDI.InputEventMIDI; Controller_Number : Integer);
 
+   --  The unique number of the controller, if message is MIDI_MESSAGE_CONTROL_CHANGE, otherwise this is 0. This
+   --  value can be used to identify sliders for volume, balance, and panning, as well as switches and pedals on
+   --  the MIDI device. See the General MIDI specification
+   --  (https://en.wikipedia.org/wiki/General_MIDI#Controller_events) for a small list.
    function Get_Controller_Number (Self : Godot.InputEventMIDI.InputEventMIDI) return Integer;
 
+   --  The value applied to the controller. If message is MIDI_MESSAGE_CONTROL_CHANGE, this value ranges from 0
+   --  to 127, otherwise it is 0. See also controller_value.
    procedure Set_Controller_Value (Self : Godot.InputEventMIDI.InputEventMIDI; Controller_Value : Integer);
 
+   --  The value applied to the controller. If message is MIDI_MESSAGE_CONTROL_CHANGE, this value ranges from 0
+   --  to 127, otherwise it is 0. See also controller_value.
    function Get_Controller_Value (Self : Godot.InputEventMIDI.InputEventMIDI) return Integer;
 
    --  Make Extended, an Ada type derived from InputEventMIDI, a new Godot class named Name. Give the procedures
@@ -57,16 +156,26 @@ package Godot.InputEventMIDI is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

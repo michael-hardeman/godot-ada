@@ -9,15 +9,24 @@ with Godot.Signals;
 
 package Godot.ShaderIncludeDB is
 
+   --  Internal database of built in shader include files.
+   --
+   --  This object contains shader fragments from Godot's internal shaders. These can be used when access to
+   --  internal uniform buffers and/or internal functions is required for instance when composing compositor
+   --  effects or compute shaders. Only fragments for the current rendering device are loaded.
    type ShaderIncludeDB is new Godot.Object.Object with null record;
 
    --  A new ShaderIncludeDB, like ShaderIncludeDB.new () in GDScript.
    function Create return ShaderIncludeDB'Class;
 
+   --  Returns a list of built-in include files that are currently registered.
    function List_Built_In_Include_Files return Godot.PackedStringArray;
 
+   --  Returns true if an include file with this name exists.
    function Has_Built_In_Include_File (Filename : Godot.GString) return Boolean;
 
+   --  Returns the code for the built-in shader fragment. You can also access this in your shader code through
+   --  #include "filename".
    function Get_Built_In_Include_File (Filename : Godot.GString) return Godot.GString;
 
    --  Make Extended, an Ada type derived from ShaderIncludeDB, a new Godot class named Name. Give the procedures

@@ -1,12 +1,3 @@
---  Leave fault signals to Godot's crash handler, which prints a backtrace and notifies the scene (NOTIFICATION_CRASH).
---  The GNAT runtime would otherwise take them over for the whole process and turn a crash in the engine into an Ada
---  exception unwinding through C++ frames. The cost: an Ada stack overflow crashes instead of raising Storage_Error.
-pragma Interrupt_State (Name => SIGSEGV, State => System);
-pragma Interrupt_State (Name => SIGBUS, State => System);
-pragma Interrupt_State (Name => SIGFPE, State => System);
-pragma Interrupt_State (Name => SIGILL, State => System);
-pragma Interrupt_State (Name => SIGABRT, State => System);
-
 --  The entry point Godot calls when it loads your library, and the hooks you register for each initialization level.
 --
 --  In your .gdextension file:
@@ -42,6 +33,8 @@ pragma Interrupt_State (Name => SIGABRT, State => System);
 --  it at once (four threads took ten times as long as one). V (I) and V.Reference (I) take no lock but finalize a
 --  reference each: about 40 times slower than V.Element (I) unless the unit says pragma Suppress (Container_Checks).
 --  In code that runs every frame, read with Element, write with Replace_Element or Swap, and loop over indices.
+with Godot.Fault_Signals;  --  for its configuration pragmas: see that unit
+pragma Unreferenced (Godot.Fault_Signals);
 private with Godot.Thin;
 
 package Godot.Extension is

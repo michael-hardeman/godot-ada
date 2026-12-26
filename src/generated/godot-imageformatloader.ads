@@ -10,11 +10,19 @@ with Interfaces;
 
 package Godot.ImageFormatLoader is
 
+   --  Base class to add support for specific image formats.
+   --
+   --  The engine supports multiple image formats out of the box (PNG, SVG, JPEG, WebP to name a few), but you
+   --  can choose to implement support for additional image formats by extending ImageFormatLoaderExtension.
    type ImageFormatLoader is new Godot.RefCounted.RefCounted with null record;
 
    type LoaderFlags is new Interfaces.Unsigned_64;
+   --  Default loading behavior. No processing is applied to the image.
    FLAG_NONE           : constant LoaderFlags := 0;
+   --  If set, the image is converted from sRGB to linear encoding.
    FLAG_FORCE_LINEAR   : constant LoaderFlags := 1;
+   --  If set, a predefined color map is applied to the image. Used when
+   --  ResourceImporterTexture.editor/convert_colors_with_editor_theme is true.
    FLAG_CONVERT_COLORS : constant LoaderFlags := 2;
 
    --  Make Extended, an Ada type derived from ImageFormatLoader, a new Godot class named Name. Give the

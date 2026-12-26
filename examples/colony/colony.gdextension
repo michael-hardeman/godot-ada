@@ -6,3 +6,5 @@ reloadable = true
 [libraries]
 linux.debug.x86_64 = "res://lib/libcolony.so"
 linux.release.x86_64 = "res://lib/libcolony.so"
+windows.debug.x86_64 = "res://lib/libcolony.dll"
+windows.release.x86_64 = "res://lib/libcolony.dll"

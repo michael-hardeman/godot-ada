@@ -139,6 +139,21 @@ linux.x86_64 = "res://lib/libminimal.so"
 
 Encapsulated standalone libraries run `adainit` when loaded (`Library_Auto_Init` defaults to `true`), so elaboration is done before Godot calls `godot_ada_init`.
 
+### 3.5 Platforms
+
+Nothing in the bindings links against Godot: every engine function comes through the `get_proc_address` pointer the entry point receives. So a platform needs only a GNAT that targets it, a library Godot can load, and a line in `.gdextension`. The generated code is the same everywhere for a given build configuration (`float_64`: single precision, 64-bit); the record layouts of the value types are checked against the engine's sizes at compile time. One unit differs by operating system: `Godot.Fault_Signals` (`src/os/posix` or `src/os/windows`, chosen by `GODOT_ADA_OS`), which leaves fault signals to Godot's crash handler.
+
+- **Linux x86_64**: the default; tested by `make test`.
+- **Windows x86_64**: tested by `make windows`, under wine only, not on a real Windows machine. Build with `gprbuild --target=x86_64-w64-mingw32 -XGODOT_ADA_OS=windows`. The encapsulated DLL imports only system DLLs (KERNEL32, ADVAPI32, the UCRT), so it ships as one file, and it exports `godot_ada_init`. Not tested: how GNAT's handling of structured exceptions (an access violation in Ada code) interacts with Godot's crash handler; hot reload, where Windows locks a loaded DLL, so the rebuilt file may not be writable while the editor runs (Godot may copy the library before loading it; not checked). Under wine, run the plain `Godot_…_win64.exe`: the `_console` wrapper can wait forever after Godot exits.
+
+Not tried, since no toolchain for them is on the development machine. My guesses:
+
+- **Linux arm64**: likely the easiest. It needs an `aarch64-linux-gnu` GNAT (a cross compiler, or the native one on the device; Alire has native GNAT for aarch64 Linux) and a `linux.debug.arm64` line. qemu-aarch64 could run a test the way wine runs the Windows one, given an arm64 Godot.
+- **macOS (arm64, x86_64)**: build on a Mac, since cross GNAT for Darwin is impractical (Alire has native GNAT for both). `Library_Kind "dynamic"` gives a `.dylib`; the `.gdextension` key is `macos.debug` / `macos.release`, ideally a universal binary made with `lipo` from the two builds. The POSIX `Godot.Fault_Signals` should do. An exported game needs the library signed (and the app notarized); the editor loads an unsigned one, though a downloaded one may need its quarantine attribute removed. GNAT on macOS has had trouble with encapsulated standalone libraries in the past; that is the first thing to check.
+- **Android (arm64-v8a)**: hard. It needs a GNAT targeting `aarch64-linux-android` and the Bionic C library, which no mainstream distribution ships; the GNAT runtime, the tasking runtime in particular, may need porting. Then an `android.debug.arm64` line and the `.so` in the export.
+- **Web**: not now. There is no production GNAT for WebAssembly (GNAT-LLVM can target it experimentally), and Godot's web export needs extensions built as Emscripten side modules, in a variant with threads and one without.
+- **iOS**: not now. iOS does not allow loading libraries at run time, so Godot links extensions statically there, and no GNAT targets iOS.
+
 ## 4. Automated update pipeline
 
 Goal: `make update GODOT=4.9-stable` → new bindings → build → smoke test.
@@ -202,11 +217,12 @@ Done, and checked in the engine (Godot 4.8):
 6. Four example games, `examples/falling_sand`, `examples/swarm_defense`, `examples/delve` (a roguelike) and `examples/colony` (a colony builder), with headless self-tests in `make test`.
 7. `tools/new_project.py` makes a new project (library project, `.gdextension`, an Ada class using the typed generics, a scene, `extension_list.cfg`); `make scaffold` builds one and runs its check. Every Godot run in the `Makefile` has a timeout, since a script that cannot load its class waits forever.
 8. Hot reload in the editor: `Godot.Registry` gives Godot a `recreate_instance_func`, which makes a fresh Ada object for each engine object that outlived the old library; Godot then restores its properties (other Ada fields start from their defaults). New projects and the examples set `reloadable = true`. `make reload` scaffolds a project whose class runs in the editor, and an editor plugin (`tests/reload`) rebuilds and reloads it three times, checking that a live instance runs the new code and keeps its property. Without the callback Godot refuses the reload, and the test fails.
+9. Doc comments: `tools/fetch_api.sh` dumps `extension_api.json` with Godot's class reference (`--dump-extension-api-with-docs`), and the generator turns each description from BBCode into plain ASCII comment text: classes, methods (a getter or setter without its own text takes its property's), constants, enum values, built-in types, constructors and methods, utility functions. References take their Ada names (`[method add_child]` becomes `Add_Child`, `[param new_node]` becomes `New_Node`); code examples keep the GDScript version only. A virtual method's full text is on the formal of the class that declares it (`Godot.Node.Extension`'s `Ready`); the classes derived from it repeat only the first paragraph, since their `Extension` generics repeat the formal. Adds about 88k lines of comments to `src/generated`.
+10. Windows (x86_64): `make windows` cross-builds the smoke test and the examples with the MinGW GNAT (`gprbuild --target=x86_64-w64-mingw32 -XGODOT_ADA_OS=windows`) and runs each in the official Windows release of Godot under wine (`tools/windows_check.sh`); all pass. See 3.5.
 4. `tools/fetch_api.sh` (checked against the official 4.8 release and its SHA512 sum), `Makefile`, `tools/test_gen.py`, smoke test.
 
 Next:
 
-- Doc comments from `--dump-extension-api-with-docs`.
 - CI: `make test` and `git diff --exit-code src/generated`.
 
 Threads: Godot calls the extension from worker threads (process thread groups, threaded loading, WorkerThreadPool). The two maps the bindings fill at run time (engine class to Ada factory, engine object to Ada instance) are protected objects, and the lazily filled caches have atomic fields. The GNAT tasking runtime is linked, so each Godot thread gets its own secondary stack and exception state the first time it enters Ada (GNAT registers it as a foreign thread and keeps that record until exit; Godot's thread pool is small and fixed). The smoke test runs 32 Ada nodes in sub-thread groups that create objects of 40 engine classes and an Ada class each frame; without either lock it fails every run. What stays with the user (documented in `Godot.Extension` and the generated `Extension` generics): protecting their own data shared between threads; registering classes and signals in `Initialize`, on the main thread; using the Ada object from `Extension.Get` only while a wrapper keeps its engine object alive and no other thread may free it; reusing their own threads rather than starting many that call Ada, since each keeps a GNAT record.
@@ -234,5 +250,5 @@ Still open:
 
 - **Minimum Godot version**: I recommend 4.8, the current release, to start; lower it later with `--minimum`. For example, `classdb_register_extension_class6` only exists since 4.7, so supporting 4.4 means layer 3 must also fall back to `…class4`.
 - **Precision**: default to `float_64` (single precision, 64-bit OS). Support `double_*` only on request, since it needs a separate build of Godot.
-- **Platforms**: Linux first. Windows needs the entry symbol exported from the DLL (GNAT usually handles this) and a `windows.*` line in `.gdextension`.
+- **Platforms**: Linux and Windows x86_64 work; see 3.5 for the rest.
 - **Hot reload** (`reloadable = true`): done, editor only; see status item 8.

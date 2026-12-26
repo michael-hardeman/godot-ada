@@ -10,11 +10,20 @@ limited with Godot.Image;
 
 package Godot.ImageTexture3D is
 
+   --  Texture with 3 dimensions.
+   --
+   --  ImageTexture3D is a 3-dimensional ImageTexture that has a width, height, and depth. See also
+   --  ImageTextureLayered.
+   --  3D textures are typically used to store density maps for FogMaterial, color correction LUTs for
+   --  Environment, vector fields for GPUParticlesAttractorVectorField3D and collision maps for
+   --  GPUParticlesCollisionSDF3D. 3D textures can also be used in custom shaders.
    type ImageTexture3D is new Godot.Texture3D.Texture3D with null record;
 
    --  A new ImageTexture3D, like ImageTexture3D.new () in GDScript.
    function Create return ImageTexture3D'Class;
 
+   --  Creates the ImageTexture3D with specified Format, Width, Height, and Depth. If Use_Mipmaps is true,
+   --  generates mipmaps for the ImageTexture3D.
    --  Godot types: Data is Array[Image].
    function Create
      (Self         : Godot.ImageTexture3D.ImageTexture3D;
@@ -35,6 +44,9 @@ package Godot.ImageTexture3D is
       Use_Mipmaps  : Boolean;
       Data         : Godot.GArray);
 
+   --  Replaces the texture's existing data with the layers specified in Data. The size of Data must match the
+   --  parameters that were used for Create. In other words, the texture cannot be resized or have its format
+   --  changed by calling Update.
    --  Godot types: Data is Array[Image].
    procedure Update (Self : Godot.ImageTexture3D.ImageTexture3D; Data : Godot.GArray);
 
@@ -49,40 +61,61 @@ package Godot.ImageTexture3D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when the Texture3D's format is queried. (Godot's _get_format; in full:
+      --  Godot.Texture3D.Extension)
       Get_Format :
         access function
           (Self : in out Extended)
           return Godot.Image.Format := null;
+      --  Called when the Texture3D's width is queried. (Godot's _get_width; in full:
+      --  Godot.Texture3D.Extension)
       Get_Width :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the Texture3D's height is queried. (Godot's _get_height; in full:
+      --  Godot.Texture3D.Extension)
       Get_Height :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the Texture3D's depth is queried. (Godot's _get_depth; in full:
+      --  Godot.Texture3D.Extension)
       Get_Depth :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the presence of mipmaps in the Texture3D is queried. (Godot's _has_mipmaps; in full:
+      --  Godot.Texture3D.Extension)
       Has_Mipmaps :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Called when the Texture3D's data is queried. (Godot's _get_data; in full: Godot.Texture3D.Extension)
       Get_Data :
         access function
           (Self : in out Extended)
           return Godot.GArray := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

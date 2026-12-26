@@ -10,48 +10,90 @@ limited with Godot.FuzzySearchMatch;
 
 package Godot.FuzzySearch is
 
+   --  Provides fuzzy string searching and matching capabilities.
+   --
+   --  The fuzzy search algorithm is designed to find target strings which mostly match a query string while
+   --  allowing for breaks, typos, and out of order matches.
+   --
+   --    var items := ["Potion of Healing", "Greater Health Potion", "Poison Vial"]
+   --    var fuzzy := FuzzySearch.new()
+   --
+   --    for result in fuzzy.search_all("health potion", items):
+   --        # Prints "Greater Health Potion", "Potion of Healing"
+   --        print(result.target)
    type FuzzySearch is new Godot.RefCounted.RefCounted with null record;
 
    --  A new FuzzySearch, like FuzzySearch.new () in GDScript.
    function Create return FuzzySearch'Class;
 
+   --  Number of leading characters to omit from matching. For example, this can be used to skip a common prefix
+   --  such as res://.
    procedure Set_Start_Offset (Self : Godot.FuzzySearch.FuzzySearch; Start_Offset : Integer);
 
+   --  Number of leading characters to omit from matching. For example, this can be used to skip a common prefix
+   --  such as res://.
    function Get_Start_Offset (Self : Godot.FuzzySearch.FuzzySearch) return Integer;
 
+   --  Maximum number of results which can be returned by Search_All.
    procedure Set_Max_Results (Self : Godot.FuzzySearch.FuzzySearch; Max_Results : Integer);
 
+   --  Maximum number of results which can be returned by Search_All.
    function Get_Max_Results (Self : Godot.FuzzySearch.FuzzySearch) return Integer;
 
+   --  Maximum number of non-matched characters in the query before skipping a target as non-matching. This
+   --  option is ignored if use_exact_tokens is true.
    procedure Set_Max_Misses (Self : Godot.FuzzySearch.FuzzySearch; Max_Misses : Integer);
 
+   --  Maximum number of non-matched characters in the query before skipping a target as non-matching. This
+   --  option is ignored if use_exact_tokens is true.
    function Get_Max_Misses (Self : Godot.FuzzySearch.FuzzySearch) return Integer;
 
+   --  If true, only targets which contain each token as a non-overlapping substring are returned. Gaps and
+   --  missed characters are not considered valid matches, but case_sensitive is still used.
    procedure Set_Use_Exact_Tokens (Self : Godot.FuzzySearch.FuzzySearch; Use_Exact_Tokens : Boolean);
 
+   --  If true, only targets which contain each token as a non-overlapping substring are returned. Gaps and
+   --  missed characters are not considered valid matches, but case_sensitive is still used.
    function Get_Use_Exact_Tokens (Self : Godot.FuzzySearch.FuzzySearch) return Boolean;
 
+   --  Whether the query character casing should be matched exactly or not.
    procedure Set_Case_Sensitive (Self : Godot.FuzzySearch.FuzzySearch; Case_Sensitive : Boolean);
 
+   --  Whether the query character casing should be matched exactly or not.
    function Get_Case_Sensitive (Self : Godot.FuzzySearch.FuzzySearch) return Boolean;
 
+   --  If true, lower quality matches are not returned by Search_All. The default filtering behavior is tuned to
+   --  keep exact matches and reject significantly broken up matches. Setting this to false can potentially
+   --  improve results when searching a small number of items.
    procedure Set_Filter_Low_Scores (Self : Godot.FuzzySearch.FuzzySearch; Filter_Low_Scores : Boolean);
 
+   --  If true, lower quality matches are not returned by Search_All. The default filtering behavior is tuned to
+   --  keep exact matches and reject significantly broken up matches. Setting this to false can potentially
+   --  improve results when searching a small number of items.
    function Get_Filter_Low_Scores (Self : Godot.FuzzySearch.FuzzySearch) return Boolean;
 
+   --  Biases the filtering cutoff score between the average score and max score. Value should be between 0 and
+   --  1.
    procedure Set_Filter_Factor (Self : Godot.FuzzySearch.FuzzySearch; Filter_Factor : Float);
 
+   --  Biases the filtering cutoff score between the average score and max score. Value should be between 0 and
+   --  1.
    function Get_Filter_Factor (Self : Godot.FuzzySearch.FuzzySearch) return Float;
 
+   --  Minimum score for filtering results returned by Search_All.
    procedure Set_Filter_Cutoff (Self : Godot.FuzzySearch.FuzzySearch; Filter_Cutoff : Float);
 
+   --  Minimum score for filtering results returned by Search_All.
    function Get_Filter_Cutoff (Self : Godot.FuzzySearch.FuzzySearch) return Float;
 
+   --  Searches the Target for Query, returning a FuzzySearchMatch instance on success or null otherwise.
    function Search
      (Self   : Godot.FuzzySearch.FuzzySearch;
       Query  : Godot.GString;
       Target : Godot.GString) return Godot.FuzzySearchMatch.FuzzySearchMatch'Class;
 
+   --  Searches all of Targets for Query and returns up to the top max_results scoring values. The results are
+   --  sorted by score in descending order. Low quality results are removed if filter_low_scores is true.
    --  Godot types: the result is Array[FuzzySearchMatch].
    function Search_All
      (Self    : Godot.FuzzySearch.FuzzySearch;

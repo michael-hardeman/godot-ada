@@ -10,10 +10,15 @@ with Interfaces;
 
 package Godot.MeshConvexDecompositionSettings is
 
+   --  Parameters to be used with a Mesh convex decomposition operation.
+   --
+   --  Parameters to be used with a Mesh convex decomposition operation.
    type MeshConvexDecompositionSettings is new Godot.RefCounted.RefCounted with null record;
 
    type Mode is
+      --  Constant for voxel-based approximate convex decomposition.
      (CONVEX_DECOMPOSITION_MODE_VOXEL,
+      --  Constant for tetrahedron-based approximate convex decomposition.
       CONVEX_DECOMPOSITION_MODE_TETRAHEDRON);
    for Mode use
      (CONVEX_DECOMPOSITION_MODE_VOXEL => 0,
@@ -23,95 +28,125 @@ package Godot.MeshConvexDecompositionSettings is
    --  A new MeshConvexDecompositionSettings, like MeshConvexDecompositionSettings.new () in GDScript.
    function Create return MeshConvexDecompositionSettings'Class;
 
+   --  Maximum concavity. Ranges from 0.0 to 1.0.
    procedure Set_Max_Concavity
      (Self          : Godot.MeshConvexDecompositionSettings.MeshConvexDecompositionSettings;
       Max_Concavity : Float);
 
+   --  Maximum concavity. Ranges from 0.0 to 1.0.
    function Get_Max_Concavity
      (Self : Godot.MeshConvexDecompositionSettings.MeshConvexDecompositionSettings) return Float;
 
+   --  Controls the bias toward clipping along symmetry planes. Ranges from 0.0 to 1.0.
    procedure Set_Symmetry_Planes_Clipping_Bias
      (Self                          : Godot.MeshConvexDecompositionSettings.MeshConvexDecompositionSettings;
       Symmetry_Planes_Clipping_Bias : Float);
 
+   --  Controls the bias toward clipping along symmetry planes. Ranges from 0.0 to 1.0.
    function Get_Symmetry_Planes_Clipping_Bias
      (Self : Godot.MeshConvexDecompositionSettings.MeshConvexDecompositionSettings) return Float;
 
+   --  Controls the bias toward clipping along revolution axes. Ranges from 0.0 to 1.0.
    procedure Set_Revolution_Axes_Clipping_Bias
      (Self                          : Godot.MeshConvexDecompositionSettings.MeshConvexDecompositionSettings;
       Revolution_Axes_Clipping_Bias : Float);
 
+   --  Controls the bias toward clipping along revolution axes. Ranges from 0.0 to 1.0.
    function Get_Revolution_Axes_Clipping_Bias
      (Self : Godot.MeshConvexDecompositionSettings.MeshConvexDecompositionSettings) return Float;
 
+   --  Controls the adaptive sampling of the generated convex-hulls. Ranges from 0.0 to 0.01.
    procedure Set_Min_Volume_Per_Convex_Hull
      (Self                       : Godot.MeshConvexDecompositionSettings.MeshConvexDecompositionSettings;
       Min_Volume_Per_Convex_Hull : Float);
 
+   --  Controls the adaptive sampling of the generated convex-hulls. Ranges from 0.0 to 0.01.
    function Get_Min_Volume_Per_Convex_Hull
      (Self : Godot.MeshConvexDecompositionSettings.MeshConvexDecompositionSettings) return Float;
 
+   --  Maximum number of voxels generated during the voxelization stage.
    procedure Set_Resolution
      (Self                       : Godot.MeshConvexDecompositionSettings.MeshConvexDecompositionSettings;
       Min_Volume_Per_Convex_Hull : Interfaces.Unsigned_32);
 
+   --  Maximum number of voxels generated during the voxelization stage.
    function Get_Resolution
      (Self : Godot.MeshConvexDecompositionSettings.MeshConvexDecompositionSettings) return Interfaces.Unsigned_32;
 
+   --  Controls the maximum number of triangles per convex-hull. Ranges from 4 to 1024.
    procedure Set_Max_Num_Vertices_Per_Convex_Hull
      (Self                             : Godot.MeshConvexDecompositionSettings.MeshConvexDecompositionSettings;
       Max_Num_Vertices_Per_Convex_Hull : Interfaces.Unsigned_32);
 
+   --  Controls the maximum number of triangles per convex-hull. Ranges from 4 to 1024.
    function Get_Max_Num_Vertices_Per_Convex_Hull
      (Self : Godot.MeshConvexDecompositionSettings.MeshConvexDecompositionSettings) return Interfaces.Unsigned_32;
 
+   --  Controls the granularity of the search for the "best" clipping plane. Ranges from 1 to 16.
    procedure Set_Plane_Downsampling
      (Self               : Godot.MeshConvexDecompositionSettings.MeshConvexDecompositionSettings;
       Plane_Downsampling : Interfaces.Unsigned_32);
 
+   --  Controls the granularity of the search for the "best" clipping plane. Ranges from 1 to 16.
    function Get_Plane_Downsampling
      (Self : Godot.MeshConvexDecompositionSettings.MeshConvexDecompositionSettings) return Interfaces.Unsigned_32;
 
+   --  Controls the precision of the convex-hull generation process during the clipping plane selection stage.
+   --  Ranges from 1 to 16.
    procedure Set_Convex_Hull_Downsampling
      (Self                     : Godot.MeshConvexDecompositionSettings.MeshConvexDecompositionSettings;
       Convex_Hull_Downsampling : Interfaces.Unsigned_32);
 
+   --  Controls the precision of the convex-hull generation process during the clipping plane selection stage.
+   --  Ranges from 1 to 16.
    function Get_Convex_Hull_Downsampling
      (Self : Godot.MeshConvexDecompositionSettings.MeshConvexDecompositionSettings) return Interfaces.Unsigned_32;
 
+   --  If true, normalizes the mesh before applying the convex decomposition.
    procedure Set_Normalize_Mesh
      (Self           : Godot.MeshConvexDecompositionSettings.MeshConvexDecompositionSettings;
       Normalize_Mesh : Boolean);
 
+   --  If true, normalizes the mesh before applying the convex decomposition.
    function Get_Normalize_Mesh
      (Self : Godot.MeshConvexDecompositionSettings.MeshConvexDecompositionSettings) return Boolean;
 
+   --  Mode for the approximate convex decomposition.
    procedure Set_Mode
      (Self       : Godot.MeshConvexDecompositionSettings.MeshConvexDecompositionSettings;
       Mode_Value : Godot.MeshConvexDecompositionSettings.Mode);
 
+   --  Mode for the approximate convex decomposition.
    function Get_Mode
      (Self : Godot.MeshConvexDecompositionSettings.MeshConvexDecompositionSettings)
      return Godot.MeshConvexDecompositionSettings.Mode;
 
+   --  If true, uses approximation for computing convex hulls.
    procedure Set_Convex_Hull_Approximation
      (Self                      : Godot.MeshConvexDecompositionSettings.MeshConvexDecompositionSettings;
       Convex_Hull_Approximation : Boolean);
 
+   --  If true, uses approximation for computing convex hulls.
    function Get_Convex_Hull_Approximation
      (Self : Godot.MeshConvexDecompositionSettings.MeshConvexDecompositionSettings) return Boolean;
 
+   --  The maximum number of convex hulls to produce from the merge operation.
    procedure Set_Max_Convex_Hulls
      (Self             : Godot.MeshConvexDecompositionSettings.MeshConvexDecompositionSettings;
       Max_Convex_Hulls : Interfaces.Unsigned_32);
 
+   --  The maximum number of convex hulls to produce from the merge operation.
    function Get_Max_Convex_Hulls
      (Self : Godot.MeshConvexDecompositionSettings.MeshConvexDecompositionSettings) return Interfaces.Unsigned_32;
 
+   --  If true, projects output convex hull vertices onto the original source mesh to increase floating-point
+   --  accuracy of the results.
    procedure Set_Project_Hull_Vertices
      (Self                  : Godot.MeshConvexDecompositionSettings.MeshConvexDecompositionSettings;
       Project_Hull_Vertices : Boolean);
 
+   --  If true, projects output convex hull vertices onto the original source mesh to increase floating-point
+   --  accuracy of the results.
    function Get_Project_Hull_Vertices
      (Self : Godot.MeshConvexDecompositionSettings.MeshConvexDecompositionSettings) return Boolean;
 

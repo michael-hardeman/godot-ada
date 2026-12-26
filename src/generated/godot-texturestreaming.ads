@@ -10,6 +10,21 @@ with Interfaces;
 
 package Godot.TextureStreaming is
 
+   --  Manages dynamic texture mipmap streaming to optimize VRAM usage.
+   --
+   --  The TextureStreaming singleton manages dynamic loading and unloading of texture mipmap levels based on
+   --  what is visible in the current frame. This allows projects with many large textures to significantly
+   --  reduce VRAM usage while maintaining visual quality for visible textures.
+   --  Texture streaming works by analyzing shader feedback to determine which textures are actively being used
+   --  and at what resolution they're being displayed. Textures that are far from the camera or not currently
+   --  visible have their higher-resolution mipmap levels unloaded, while textures being displayed up close are
+   --  loaded at higher resolutions.
+   --  The system includes a memory budget feature that automatically manages texture resolutions to stay within
+   --  a specified VRAM limit. When the budget is exceeded, the system prioritizes textures based on how recently
+   --  they were used and how much screen space they occupy.
+   --  Note: Texture streaming must be enabled in the Project Settings
+   --  (ProjectSettings.rendering/textures/streaming/enabled) and textures must be imported with streaming
+   --  support to use this feature.
    type TextureStreaming is new Godot.Object.Object with null record;
 
    --  The engine's one instance of this class.
@@ -18,24 +33,55 @@ package Godot.TextureStreaming is
    --  A new TextureStreaming, like TextureStreaming.new () in GDScript.
    function Create return TextureStreaming'Class;
 
+   --  Overrides the minimum LOD (mipmap level) that textures start at when loaded. Higher values result in lower
+   --  initial resolution. Valid values are 0 (full resolution) to 13 (lowest resolution). Values outside that
+   --  range clear the override and use the default from ProjectSettings.rendering/textures/streaming/min_lod;
+   --  when no override is active this property returns -1.
    function Get_Min_Lod_Override (Self : Godot.TextureStreaming.TextureStreaming) return Integer;
 
+   --  Overrides the minimum LOD (mipmap level) that textures start at when loaded. Higher values result in lower
+   --  initial resolution. Valid values are 0 (full resolution) to 13 (lowest resolution). Values outside that
+   --  range clear the override and use the default from ProjectSettings.rendering/textures/streaming/min_lod;
+   --  when no override is active this property returns -1.
    procedure Set_Min_Lod_Override (Self : Godot.TextureStreaming.TextureStreaming; Min_Lod : Integer);
 
+   --  Overrides the maximum LOD (mipmap level) that can be loaded for streamed textures at runtime. Lower values
+   --  allow higher resolution textures. Valid values are 0 (full resolution) to 13 (lowest resolution). Values
+   --  outside that range clear the override and use the default from
+   --  ProjectSettings.rendering/textures/streaming/max_lod; when no override is active this property returns -1.
    function Get_Max_Lod_Override (Self : Godot.TextureStreaming.TextureStreaming) return Integer;
 
+   --  Overrides the maximum LOD (mipmap level) that can be loaded for streamed textures at runtime. Lower values
+   --  allow higher resolution textures. Valid values are 0 (full resolution) to 13 (lowest resolution). Values
+   --  outside that range clear the override and use the default from
+   --  ProjectSettings.rendering/textures/streaming/max_lod; when no override is active this property returns -1.
    procedure Set_Max_Lod_Override (Self : Godot.TextureStreaming.TextureStreaming; Max_Lod : Integer);
 
+   --  Overrides the memory budget for streamed textures at runtime (in megabytes). When the budget is exceeded,
+   --  the system reduces texture resolution to stay within the limit. A value of UINT32_MAX (4294967295, the
+   --  maximum unsigned 32-bit integer) disables the override and uses the default from
+   --  ProjectSettings.rendering/textures/streaming/memory_budget_mb.
    function Get_Memory_Budget_Mb_Override
      (Self : Godot.TextureStreaming.TextureStreaming) return Interfaces.Unsigned_32;
 
+   --  Overrides the memory budget for streamed textures at runtime (in megabytes). When the budget is exceeded,
+   --  the system reduces texture resolution to stay within the limit. A value of UINT32_MAX (4294967295, the
+   --  maximum unsigned 32-bit integer) disables the override and uses the default from
+   --  ProjectSettings.rendering/textures/streaming/memory_budget_mb.
    procedure Set_Memory_Budget_Mb_Override
      (Self : Godot.TextureStreaming.TextureStreaming;
       Mb   : Interfaces.Unsigned_32);
 
+   --  Returns the current VRAM usage of streamed textures in bytes. This represents the total memory consumed by
+   --  all streamed textures at their currently loaded mipmap levels.
    function Get_Memory_Budget_Bytes_Used
      (Self : Godot.TextureStreaming.TextureStreaming) return Interfaces.Unsigned_64;
 
+   --  Forces all currently queued texture streaming operations to complete immediately, bypassing the normal
+   --  gradual transition and I/O throttling. This immediately loads or unloads mipmap levels to reach the target
+   --  resolution for all managed textures, then emits the flush_completed signal. Useful during loading screens
+   --  or when teleporting the player to ensure all textures are at their optimal resolution without a visible
+   --  transition.
    procedure Flush_Texture_Streaming (Self : Godot.TextureStreaming.TextureStreaming);
 
    --  The methods above, called on the Singleton.

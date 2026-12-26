@@ -10,6 +10,33 @@ limited with Godot.AudioEffectInstance;
 
 package Godot.AudioEffectEQ21 is
 
+   --  Adds a 21-band equalizer audio effect to an audio bus.
+   --  Gives you control over frequencies from 22 Hz to 22000 Hz. Each frequency can be modulated between -60/+24
+   --  dB.
+   --
+   --  Frequency bands:
+   --  Band 1: 22 Hz
+   --  Band 2: 32 Hz
+   --  Band 3: 44 Hz
+   --  Band 4: 63 Hz
+   --  Band 5: 90 Hz
+   --  Band 6: 125 Hz
+   --  Band 7: 175 Hz
+   --  Band 8: 250 Hz
+   --  Band 9: 350 Hz
+   --  Band 10: 500 Hz
+   --  Band 11: 700 Hz
+   --  Band 12: 1000 Hz
+   --  Band 13: 1400 Hz
+   --  Band 14: 2000 Hz
+   --  Band 15: 2800 Hz
+   --  Band 16: 4000 Hz
+   --  Band 17: 5600 Hz
+   --  Band 18: 8000 Hz
+   --  Band 19: 11000 Hz
+   --  Band 20: 16000 Hz
+   --  Band 21: 22000 Hz
+   --  See also AudioEffectEQ, AudioEffectEQ6, AudioEffectEQ10.
    type AudioEffectEQ21 is new Godot.AudioEffectEQ.AudioEffectEQ with null record;
 
    --  A new AudioEffectEQ21, like AudioEffectEQ21.new () in GDScript.
@@ -26,20 +53,33 @@ package Godot.AudioEffectEQ21 is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the AudioEffectInstance created when this effect is applied on a
+      --  bus in the editor's Audio panel, or through AudioServer.Add_Bus_Effect. (Godot's _instantiate; in
+      --  full: Godot.AudioEffect.Extension)
       Instantiate :
         access function
           (Self : in out Extended)
           return Godot.AudioEffectInstance.AudioEffectInstance'Class := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

@@ -11,10 +11,20 @@ limited with Godot.Image;
 
 package Godot.CurveTexture is
 
+   --  A 1D texture where pixel brightness corresponds to points on a curve.
+   --
+   --  A 1D texture where pixel brightness corresponds to points on a unit Curve resource, either in grayscale or
+   --  in red. This visual representation simplifies the task of saving curves as image files.
+   --  If you need to store up to 3 curves within a single texture, use CurveXYZTexture instead. See also
+   --  GradientTexture1D and GradientTexture2D.
    type CurveTexture is new Godot.Texture2D.Texture2D with null record;
 
    type TextureMode is
+      --  Store the curve equally across the red, green and blue channels. This uses more video memory, but is
+      --  more compatible with shaders that only read the green and blue values.
      (TEXTURE_MODE_RGB,
+      --  Store the curve only in the red channel. This saves video memory, but some custom shaders may not be
+      --  able to work with this.
       TEXTURE_MODE_RED);
    for TextureMode use
      (TEXTURE_MODE_RGB => 0,
@@ -24,14 +34,22 @@ package Godot.CurveTexture is
    --  A new CurveTexture, like CurveTexture.new () in GDScript.
    function Create return CurveTexture'Class;
 
+   --  The width of the texture (in pixels). Higher values make it possible to represent high-frequency data
+   --  better (such as sudden direction changes), at the cost of increased generation time and memory usage.
    procedure Set_Width (Self : Godot.CurveTexture.CurveTexture; Width : Integer);
 
+   --  The Curve that is rendered onto the texture. Should be a unit Curve.
    procedure Set_Curve (Self : Godot.CurveTexture.CurveTexture; Curve_Value : Godot.Curve.Curve'Class);
 
+   --  The Curve that is rendered onto the texture. Should be a unit Curve.
    function Get_Curve (Self : Godot.CurveTexture.CurveTexture) return Godot.Curve.Curve'Class;
 
+   --  The format the texture should be generated with. When passing a CurveTexture as an input to a Shader, this
+   --  may need to be adjusted.
    procedure Set_Texture_Mode (Self : Godot.CurveTexture.CurveTexture; Texture_Mode : Godot.CurveTexture.TextureMode);
 
+   --  The format the texture should be generated with. When passing a CurveTexture as an input to a Shader, this
+   --  may need to be adjusted.
    function Get_Texture_Mode (Self : Godot.CurveTexture.CurveTexture) return Godot.CurveTexture.TextureMode;
 
    --  Make Extended, an Ada type derived from CurveTexture, a new Godot class named Name. Give the procedures
@@ -45,40 +63,57 @@ package Godot.CurveTexture is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when Get_Image is called. (Godot's _get_image; in full: Godot.Texture2D.Extension)
       Get_Image :
         access function
           (Self : in out Extended)
           return Godot.Image.Image'Class := null;
+      --  Called when Get_Format is called. (Godot's _get_format; in full: Godot.Texture2D.Extension)
       Get_Format :
         access function
           (Self : in out Extended)
           return Godot.Image.Format := null;
+      --  Called when Get_Mipmap_Count is called. (Godot's _get_mipmap_count; in full:
+      --  Godot.Texture2D.Extension)
       Get_Mipmap_Count :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the Texture2D's width is queried. (Godot's _get_width; in full:
+      --  Godot.Texture2D.Extension)
       Get_Width :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the Texture2D's height is queried. (Godot's _get_height; in full:
+      --  Godot.Texture2D.Extension)
       Get_Height :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when a pixel's opaque state in the Texture2D is queried at the specified (x, y) position.
+      --  (Godot's _is_pixel_opaque; in full: Godot.Texture2D.Extension)
       Is_Pixel_Opaque :
         access function
           (Self : in out Extended;
            X    : Integer;
            Y    : Integer)
           return Boolean := null;
+      --  Called when the presence of an alpha channel in the Texture2D is queried. (Godot's _has_alpha; in
+      --  full: Godot.Texture2D.Extension)
       Has_Alpha :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Called when Has_Mipmaps is called. (Godot's _has_mipmaps; in full: Godot.Texture2D.Extension)
       Has_Mipmaps :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Called when the entire Texture2D is requested to be drawn over a CanvasItem, with the top-left
+      --  offset specified in Pos. Modulate specifies a multiplier for the colors being drawn, while Transpose
+      --  specifies whether drawing should be performed in column-major order instead of row-major order
+      --  (resulting in 90-degree clockwise rotation). (Godot's _draw; in full: Godot.Texture2D.Extension)
       Draw :
         access procedure
           (Self           : in out Extended;
@@ -86,6 +121,10 @@ package Godot.CurveTexture is
            Pos            : Godot.Vector2;
            Modulate       : Godot.Color;
            Transpose      : Boolean) := null;
+      --  Called when the Texture2D is requested to be drawn onto CanvasItem's specified Rect. Modulate
+      --  specifies a multiplier for the colors being drawn, while Transpose specifies whether drawing should
+      --  be performed in column-major order instead of row-major order (resulting in 90-degree clockwise
+      --  rotation). (Godot's _draw_rect; in full: Godot.Texture2D.Extension)
       Draw_Rect :
         access procedure
           (Self           : in out Extended;
@@ -94,6 +133,11 @@ package Godot.CurveTexture is
            Tile           : Boolean;
            Modulate       : Godot.Color;
            Transpose      : Boolean) := null;
+      --  Called when a part of the Texture2D specified by Src_Rect's coordinates is requested to be drawn
+      --  onto CanvasItem's specified Rect. Modulate specifies a multiplier for the colors being drawn, while
+      --  Transpose specifies whether drawing should be performed in column-major order instead of row-major
+      --  order (resulting in 90-degree clockwise rotation). (Godot's _draw_rect_region; in full:
+      --  Godot.Texture2D.Extension)
       Draw_Rect_Region :
         access procedure
           (Self           : in out Extended;
@@ -103,16 +147,26 @@ package Godot.CurveTexture is
            Modulate       : Godot.Color;
            Transpose      : Boolean;
            Clip_Uv        : Boolean) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

@@ -9,12 +9,19 @@ with Godot.VisualShaderNode;
 
 package Godot.VisualShaderNodeVectorBase is
 
+   --  A base type for the nodes that perform vector operations within the visual shader graph.
+   --
+   --  This is an abstract class. See the derived types for descriptions of the possible operations.
    type VisualShaderNodeVectorBase is new Godot.VisualShaderNode.VisualShaderNode with null record;
 
    type OpType is
+      --  A 2D vector type.
      (OP_TYPE_VECTOR_2D,
+      --  A 3D vector type.
       OP_TYPE_VECTOR_3D,
+      --  A 4D vector type.
       OP_TYPE_VECTOR_4D,
+      --  Represents the size of the OpType enum.
       OP_TYPE_MAX);
    for OpType use
      (OP_TYPE_VECTOR_2D => 0,
@@ -23,10 +30,12 @@ package Godot.VisualShaderNodeVectorBase is
       OP_TYPE_MAX => 3);
    for OpType'Size use 64;
 
+   --  A vector type that this operation is performed on.
    procedure Set_Op_Type
      (Self       : Godot.VisualShaderNodeVectorBase.VisualShaderNodeVectorBase;
       Type_Value : Godot.VisualShaderNodeVectorBase.OpType);
 
+   --  A vector type that this operation is performed on.
    function Get_Op_Type
      (Self : Godot.VisualShaderNodeVectorBase.VisualShaderNodeVectorBase)
      return Godot.VisualShaderNodeVectorBase.OpType;
@@ -43,16 +52,26 @@ package Godot.VisualShaderNodeVectorBase is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

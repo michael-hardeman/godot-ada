@@ -11,26 +11,35 @@ limited with Godot.RenderingDevice;
 
 package Godot.RDAttachmentFormat is
 
+   --  Attachment format (used by RenderingDevice).
+   --
+   --  This object is used by RenderingDevice.
    type RDAttachmentFormat is new Godot.RefCounted.RefCounted with null record;
 
    --  A new RDAttachmentFormat, like RDAttachmentFormat.new () in GDScript.
    function Create return RDAttachmentFormat'Class;
 
+   --  The attachment's data format.
    procedure Set_Format
      (Self     : Godot.RDAttachmentFormat.RDAttachmentFormat;
       P_Member : Godot.RenderingDevice.DataFormat);
 
+   --  The attachment's data format.
    function Get_Format (Self : Godot.RDAttachmentFormat.RDAttachmentFormat) return Godot.RenderingDevice.DataFormat;
 
+   --  The number of samples used when sampling the attachment.
    procedure Set_Samples
      (Self     : Godot.RDAttachmentFormat.RDAttachmentFormat;
       P_Member : Godot.RenderingDevice.TextureSamples);
 
+   --  The number of samples used when sampling the attachment.
    function Get_Samples
      (Self : Godot.RDAttachmentFormat.RDAttachmentFormat) return Godot.RenderingDevice.TextureSamples;
 
+   --  The attachment's usage flags, which determine what can be done with it.
    procedure Set_Usage_Flags (Self : Godot.RDAttachmentFormat.RDAttachmentFormat; P_Member : Interfaces.Unsigned_32);
 
+   --  The attachment's usage flags, which determine what can be done with it.
    function Get_Usage_Flags (Self : Godot.RDAttachmentFormat.RDAttachmentFormat) return Interfaces.Unsigned_32;
 
    --  Make Extended, an Ada type derived from RDAttachmentFormat, a new Godot class named Name. Give the

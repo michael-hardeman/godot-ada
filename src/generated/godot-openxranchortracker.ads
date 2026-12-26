@@ -9,15 +9,22 @@ with Godot.Signals;
 
 package Godot.OpenXRAnchorTracker is
 
+   --  Positional tracker for our spatial entity anchor extension.
+   --
+   --  Positional tracker for our OpenXR spatial entity anchor extension, it tracks a user defined location in
+   --  real space and maps it to our virtual space.
    type OpenXRAnchorTracker is new Godot.OpenXRSpatialEntityTracker.OpenXRSpatialEntityTracker with null record;
 
    --  A new OpenXRAnchorTracker, like OpenXRAnchorTracker.new () in GDScript.
    function Create return OpenXRAnchorTracker'Class;
 
+   --  Returns true if a non-zero UUID is set.
    function Has_Uuid (Self : Godot.OpenXRAnchorTracker.OpenXRAnchorTracker) return Boolean;
 
+   --  The UUID provided for persistent anchors.
    procedure Set_Uuid (Self : Godot.OpenXRAnchorTracker.OpenXRAnchorTracker; Uuid : Godot.GString);
 
+   --  The UUID provided for persistent anchors.
    function Get_Uuid (Self : Godot.OpenXRAnchorTracker.OpenXRAnchorTracker) return Godot.GString;
 
    --  Make Extended, an Ada type derived from OpenXRAnchorTracker, a new Godot class named Name. Give the

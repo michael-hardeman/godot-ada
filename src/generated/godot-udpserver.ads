@@ -11,11 +11,65 @@ limited with Godot.PacketPeerUDP;
 
 package Godot.UDPServer is
 
+   --  Helper class to implement a UDP server.
+   --
+   --  A simple server that opens a UDP socket and returns connected PacketPeerUDP upon receiving new packets.
+   --  See also PacketPeerUDP.Connect_To_Host.
+   --  After starting the server (Listen), you will need to Poll it at regular intervals (e.g. inside
+   --  Node.Process) for it to process new packets, delivering them to the appropriate PacketPeerUDP, and taking
+   --  new connections.
+   --  Below a small example of how it can be used:
+   --
+   --    # server_node.gd
+   --    class_name ServerNode
+   --    extends Node
+   --
+   --    var server = UDPServer.new()
+   --    var peers = []
+   --
+   --    func _ready():
+   --        server.listen(4242)
+   --
+   --    func _process(delta):
+   --        server.poll() # Important!
+   --        if server.is_connection_available():
+   --            var peer = server.take_connection()
+   --            var packet = peer.get_packet()
+   --            print("Accepted peer: %s:%s" % [peer.get_packet_ip(), peer.get_packet_port()])
+   --            print("Received data: %s" % [packet.get_string_from_utf8()])
+   --            # Reply so it knows we received the message.
+   --            peer.put_packet(packet)
+   --            # Keep a reference so we can keep contacting the remote peer.
+   --            peers.append(peer)
+   --
+   --        for i in range(0, peers.size()):
+   --            pass # Do something with the connected peers.
+   --
+   --
+   --    # client_node.gd
+   --    class_name ClientNode
+   --    extends Node
+   --
+   --    var udp = PacketPeerUDP.new()
+   --    var connected = false
+   --
+   --    func _ready():
+   --        udp.connect_to_host("127.0.0.1", 4242)
+   --
+   --    func _process(delta):
+   --        if !connected:
+   --            # Try to contact server
+   --            udp.put_packet("The answer is... 42!".to_utf8_buffer())
+   --        if udp.get_available_packet_count() > 0:
+   --            print("Connected: %s" % udp.get_packet().get_string_from_utf8())
+   --            connected = true
    type UDPServer is new Godot.RefCounted.RefCounted with null record;
 
    --  A new UDPServer, like UDPServer.new () in GDScript.
    function Create return UDPServer'Class;
 
+   --  Starts the server by opening a UDP socket listening on the given Port. You can optionally specify a
+   --  Bind_Address to only listen for packets sent to that address. See also PacketPeerUDP.Bind.
    function Listen
      (Self         : Godot.UDPServer.UDPServer;
       Port         : Interfaces.Unsigned_16;
@@ -27,23 +81,40 @@ package Godot.UDPServer is
       Port         : Interfaces.Unsigned_16;
       Bind_Address : Godot.GString := "*");
 
+   --  Call this method at regular intervals (e.g. inside Node.Process) to process new packets. Any packet from a
+   --  known address/port pair will be delivered to the appropriate PacketPeerUDP, while any packet received from
+   --  an unknown address/port pair will be added as a pending connection (see Is_Connection_Available and
+   --  Take_Connection). The maximum number of pending connections is defined via max_pending_connections.
    function Poll (Self : Godot.UDPServer.UDPServer) return Godot.Global_Scope.Error;
 
    --  Poll, raising Godot_Error unless the result is OK.
    procedure Poll (Self : Godot.UDPServer.UDPServer);
 
+   --  Returns true if a packet with a new address/port combination was received on the socket.
    function Is_Connection_Available (Self : Godot.UDPServer.UDPServer) return Boolean;
 
+   --  Returns the local port this server is listening to.
    function Get_Local_Port (Self : Godot.UDPServer.UDPServer) return Integer;
 
+   --  Returns true if the socket is open and listening on a port.
    function Is_Listening (Self : Godot.UDPServer.UDPServer) return Boolean;
 
+   --  Returns the first pending connection (connected to the appropriate address/port). Will return null if no
+   --  new connection is available. See also Is_Connection_Available, PacketPeerUDP.Connect_To_Host.
    function Take_Connection (Self : Godot.UDPServer.UDPServer) return Godot.PacketPeerUDP.PacketPeerUDP'Class;
 
+   --  Stops the server, closing the UDP socket if open. Will close all connected PacketPeerUDP accepted via
+   --  Take_Connection (remote peers will not be notified).
    procedure Stop (Self : Godot.UDPServer.UDPServer);
 
+   --  Define the maximum number of pending connections, during Poll, any new pending connection exceeding that
+   --  value will be automatically dropped. Setting this value to 0 effectively prevents any new pending
+   --  connection to be accepted (e.g. when all your players have connected).
    procedure Set_Max_Pending_Connections (Self : Godot.UDPServer.UDPServer; Max_Pending_Connections : Integer);
 
+   --  Define the maximum number of pending connections, during Poll, any new pending connection exceeding that
+   --  value will be automatically dropped. Setting this value to 0 effectively prevents any new pending
+   --  connection to be accepted (e.g. when all your players have connected).
    function Get_Max_Pending_Connections (Self : Godot.UDPServer.UDPServer) return Integer;
 
    --  Make Extended, an Ada type derived from UDPServer, a new Godot class named Name. Give the procedures that

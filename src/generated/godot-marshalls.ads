@@ -9,6 +9,9 @@ with Godot.Signals;
 
 package Godot.Marshalls is
 
+   --  Data transformation (marshaling) and encoding helpers.
+   --
+   --  Provides data transformation and encoding utility functions.
    type Marshalls is new Godot.Object.Object with null record;
 
    --  The engine's one instance of this class.
@@ -17,26 +20,39 @@ package Godot.Marshalls is
    --  A new Marshalls, like Marshalls.new () in GDScript.
    function Create return Marshalls'Class;
 
+   --  Returns a Base64-encoded string of the Variant Variant. If Full_Objects is true, encoding objects is
+   --  allowed (and can potentially include code).
+   --  Internally, this uses the same encoding mechanism as the @GlobalScope.Var_To_Bytes method.
    function Variant_To_Base_64
      (Self          : Godot.Marshalls.Marshalls;
       Variant_Value : Godot.Variant;
       Full_Objects  : Boolean := False) return Godot.GString;
 
+   --  Returns a decoded Variant corresponding to the Base64-encoded string Base_64_Str. If Allow_Objects is
+   --  true, decoding objects is allowed.
+   --  Internally, this uses the same decoding mechanism as the @GlobalScope.Bytes_To_Var method.
+   --  Warning: Deserialized objects can contain code which gets executed. Do not use this option if the
+   --  serialized object comes from untrusted sources to avoid potential security threats such as remote code
+   --  execution.
    function Base_64_To_Variant
      (Self          : Godot.Marshalls.Marshalls;
       Base_64_Str   : Godot.GString;
       Allow_Objects : Boolean := False) return Godot.Variant;
 
+   --  Returns a Base64-encoded string of a given PackedByteArray.
    function Raw_To_Base_64
      (Self        : Godot.Marshalls.Marshalls;
       Array_Value : Godot.PackedByteArray) return Godot.GString;
 
+   --  Returns a decoded PackedByteArray corresponding to the Base64-encoded string Base_64_Str.
    function Base_64_To_Raw
      (Self        : Godot.Marshalls.Marshalls;
       Base_64_Str : Godot.GString) return Godot.PackedByteArray;
 
+   --  Returns a Base64-encoded string of the UTF-8 string Utf_8_Str.
    function Utf_8_To_Base_64 (Self : Godot.Marshalls.Marshalls; Utf_8_Str : Godot.GString) return Godot.GString;
 
+   --  Returns a decoded string corresponding to the Base64-encoded string Base_64_Str.
    function Base_64_To_Utf_8 (Self : Godot.Marshalls.Marshalls; Base_64_Str : Godot.GString) return Godot.GString;
 
    --  The methods above, called on the Singleton.

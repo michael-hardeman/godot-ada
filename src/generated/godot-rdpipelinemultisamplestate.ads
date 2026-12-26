@@ -10,50 +10,92 @@ limited with Godot.RenderingDevice;
 
 package Godot.RDPipelineMultisampleState is
 
+   --  Pipeline multisample state (used by RenderingDevice).
+   --
+   --  RDPipelineMultisampleState is used to control how multisample or supersample antialiasing is being
+   --  performed when rendering using RenderingDevice.
    type RDPipelineMultisampleState is new Godot.RefCounted.RefCounted with null record;
 
    --  A new RDPipelineMultisampleState, like RDPipelineMultisampleState.new () in GDScript.
    function Create return RDPipelineMultisampleState'Class;
 
+   --  The number of MSAA samples (or SSAA samples if enable_sample_shading is true) to perform. Higher values
+   --  result in better antialiasing, at the cost of performance.
    procedure Set_Sample_Count
      (Self     : Godot.RDPipelineMultisampleState.RDPipelineMultisampleState;
       P_Member : Godot.RenderingDevice.TextureSamples);
 
+   --  The number of MSAA samples (or SSAA samples if enable_sample_shading is true) to perform. Higher values
+   --  result in better antialiasing, at the cost of performance.
    function Get_Sample_Count
      (Self : Godot.RDPipelineMultisampleState.RDPipelineMultisampleState) return Godot.RenderingDevice.TextureSamples;
 
+   --  If true, enables per-sample shading which replaces MSAA by SSAA. This provides higher quality antialiasing
+   --  that works with transparent (alpha scissor) edges. This has a very high performance cost. See also
+   --  min_sample_shading. See the per-sample shading Vulkan documentation
+   --  (https://registry.khronos.org/vulkan/specs/1.3-extensions/html/vkspec.html#primsrast-sampleshading) for
+   --  more details.
    procedure Set_Enable_Sample_Shading
      (Self     : Godot.RDPipelineMultisampleState.RDPipelineMultisampleState;
       P_Member : Boolean);
 
+   --  If true, enables per-sample shading which replaces MSAA by SSAA. This provides higher quality antialiasing
+   --  that works with transparent (alpha scissor) edges. This has a very high performance cost. See also
+   --  min_sample_shading. See the per-sample shading Vulkan documentation
+   --  (https://registry.khronos.org/vulkan/specs/1.3-extensions/html/vkspec.html#primsrast-sampleshading) for
+   --  more details.
    function Get_Enable_Sample_Shading
      (Self : Godot.RDPipelineMultisampleState.RDPipelineMultisampleState) return Boolean;
 
+   --  The multiplier of sample_count that determines how many samples are performed for each fragment. Must be
+   --  between 0.0 and 1.0 (inclusive). Only effective if enable_sample_shading is true. If min_sample_shading is
+   --  1.0, fragment invocation must only read from the coverage index sample. Tile image access must not be used
+   --  if enable_sample_shading is not 1.0.
    procedure Set_Min_Sample_Shading
      (Self     : Godot.RDPipelineMultisampleState.RDPipelineMultisampleState;
       P_Member : Float);
 
+   --  The multiplier of sample_count that determines how many samples are performed for each fragment. Must be
+   --  between 0.0 and 1.0 (inclusive). Only effective if enable_sample_shading is true. If min_sample_shading is
+   --  1.0, fragment invocation must only read from the coverage index sample. Tile image access must not be used
+   --  if enable_sample_shading is not 1.0.
    function Get_Min_Sample_Shading (Self : Godot.RDPipelineMultisampleState.RDPipelineMultisampleState) return Float;
 
+   --  If true, alpha to coverage is enabled. This generates a temporary coverage value based on the alpha
+   --  component of the fragment's first color output. This allows alpha transparency to make use of multisample
+   --  antialiasing.
    procedure Set_Enable_Alpha_To_Coverage
      (Self     : Godot.RDPipelineMultisampleState.RDPipelineMultisampleState;
       P_Member : Boolean);
 
+   --  If true, alpha to coverage is enabled. This generates a temporary coverage value based on the alpha
+   --  component of the fragment's first color output. This allows alpha transparency to make use of multisample
+   --  antialiasing.
    function Get_Enable_Alpha_To_Coverage
      (Self : Godot.RDPipelineMultisampleState.RDPipelineMultisampleState) return Boolean;
 
+   --  If true, alpha is forced to either 0.0 or 1.0. This allows hardening the edges of antialiased alpha
+   --  transparencies. Only relevant if enable_alpha_to_coverage is true.
    procedure Set_Enable_Alpha_To_One
      (Self     : Godot.RDPipelineMultisampleState.RDPipelineMultisampleState;
       P_Member : Boolean);
 
+   --  If true, alpha is forced to either 0.0 or 1.0. This allows hardening the edges of antialiased alpha
+   --  transparencies. Only relevant if enable_alpha_to_coverage is true.
    function Get_Enable_Alpha_To_One
      (Self : Godot.RDPipelineMultisampleState.RDPipelineMultisampleState) return Boolean;
 
+   --  The sample mask array. See the sample mask Vulkan documentation
+   --  (https://registry.khronos.org/vulkan/specs/1.3-extensions/html/vkspec.html#fragops-samplemask) for more
+   --  details.
    --  Godot types: Masks is Array[int].
    procedure Set_Sample_Masks
      (Self  : Godot.RDPipelineMultisampleState.RDPipelineMultisampleState;
       Masks : Godot.GArray);
 
+   --  The sample mask array. See the sample mask Vulkan documentation
+   --  (https://registry.khronos.org/vulkan/specs/1.3-extensions/html/vkspec.html#fragops-samplemask) for more
+   --  details.
    --  Godot types: the result is Array[int].
    function Get_Sample_Masks (Self : Godot.RDPipelineMultisampleState.RDPipelineMultisampleState) return Godot.GArray;
 

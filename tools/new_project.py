@@ -54,6 +54,8 @@ reloadable = true
 [libraries]
 linux.debug.x86_64 = "res://lib/lib{name}.so"
 linux.release.x86_64 = "res://lib/lib{name}.so"
+windows.debug.x86_64 = "res://lib/lib{name}.dll"
+windows.release.x86_64 = "res://lib/lib{name}.dll"
 ''',
         ".godot/extension_list.cfg": f"res://{name}.gdextension\n",
         ".gitignore": "obj/\nlib/\n.godot/*\n!.godot/extension_list.cfg\n",

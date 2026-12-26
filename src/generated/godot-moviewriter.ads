@@ -13,11 +13,56 @@ limited with Godot.Image;
 
 package Godot.MovieWriter is
 
+   --  Abstract class for non-real-time video recording encoders.
+   --
+   --  Godot can record videos with non-real-time simulation. Like the --fixed-fps command line argument
+   --  ($DOCS_URL/tutorials/editor/command_line_tutorial.html), this forces the reported delta in Node.Process
+   --  functions to be identical across frames, regardless of how long it actually took to render the frame. This
+   --  can be used to record high-quality videos with perfect frame pacing regardless of your hardware's
+   --  capabilities.
+   --  Godot has 3 built-in MovieWriters:
+   --  - OGV container with Theora for video and Vorbis for audio (.ogv file extension). Lossy compression,
+   --  medium file sizes, fast encoding. The lossy compression quality can be adjusted by changing
+   --  ProjectSettings.editor/movie_writer/video_quality and
+   --  ProjectSettings.editor/movie_writer/ogv/audio_quality. The resulting file can be viewed in Godot with
+   --  VideoStreamPlayer and most video players, but not web browsers as they don't support Theora.
+   --  - AVI container with MJPEG for video and uncompressed audio (.avi file extension). Lossy compression,
+   --  medium file sizes, fast encoding. The lossy compression quality can be adjusted by changing
+   --  ProjectSettings.editor/movie_writer/video_quality. The resulting file can be viewed in most video players,
+   --  but it must be converted to another format for viewing on the web or by Godot with VideoStreamPlayer.
+   --  MJPEG does not support transparency. AVI output is currently limited to a file of 4 GB in size at most.
+   --  - PNG image sequence for video and WAV for audio (.png file extension). Lossless compression, large file
+   --  sizes, slow encoding. Designed to be encoded to a video file with another tool such as FFmpeg
+   --  (https://ffmpeg.org/) after recording. Transparency is currently not supported, even if the root viewport
+   --  is set to be transparent.
+   --  If you need to encode to a different format or pipe a stream through third-party software, you can extend
+   --  the MovieWriter class to create your own movie writers. This should typically be done using GDExtension
+   --  for performance reasons.
+   --  Editor usage: A default movie file path can be specified in
+   --  ProjectSettings.editor/movie_writer/movie_file. Alternatively, for running single scenes, a movie_file
+   --  metadata can be added to the root node, specifying the path to a movie file that will be used when
+   --  recording that scene. Once a path is set, click the video reel icon in the top-right corner of the editor
+   --  to enable Movie Maker mode, then run any scene as usual. The engine will start recording as soon as the
+   --  splash screen is finished, and it will only stop recording when the engine quits. Click the video reel
+   --  icon again to disable Movie Maker mode. Note that toggling Movie Maker mode does not affect project
+   --  instances that are already running.
+   --  Note: MovieWriter is available for use in both the editor and exported projects, but it is not designed
+   --  for use by end users to record videos while playing. Players wishing to record gameplay videos should
+   --  install tools such as OBS Studio (https://obsproject.com/) or SimpleScreenRecorder
+   --  (https://www.maartenbaert.be/simplescreenrecorder/) instead.
+   --  Note: MJPEG support (.avi file extension) depends on the jpg module being enabled at compile time (default
+   --  behavior).
+   --  Note: OGV support (.ogv file extension) depends on the theora module being enabled at compile time
+   --  (default behavior). Theora compression is only available in editor binaries.
    type MovieWriter is new Godot.Object.Object with null record;
 
    --  A new MovieWriter, like MovieWriter.new () in GDScript.
    function Create return MovieWriter'Class;
 
+   --  Adds a writer to be usable by the engine. The supported file extensions can be set by overriding
+   --  Handles_File.
+   --  Note: Add_Writer must be called early enough in the engine initialization to work, as movie writing is
+   --  designed to start at the same time as the rest of the engine.
    procedure Add_Writer (Writer : Godot.MovieWriter.MovieWriter'Class);
 
    --  Make Extended, an Ada type derived from MovieWriter, a new Godot class named Name. Give the procedures
@@ -31,23 +76,42 @@ package Godot.MovieWriter is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when the audio sample rate used for recording the audio is requested by the engine. The value
+      --  returned must be specified in Hz. Defaults to 48000 Hz if Get_Audio_Mix_Rate is not overridden.
       Get_Audio_Mix_Rate :
         access function
           (Self : in out Extended)
           return Interfaces.Unsigned_32 := null;
+      --  Called when the audio speaker mode used for recording the audio is requested by the engine. This can
+      --  affect the number of output channels in the resulting audio file/stream. Defaults to
+      --  AudioServer.SPEAKER_MODE_STEREO if Get_Audio_Speaker_Mode is not overridden.
       Get_Audio_Speaker_Mode :
         access function
           (Self : in out Extended)
           return Godot.AudioServer.SpeakerMode := null;
+      --  Called when the engine determines whether this MovieWriter is able to handle the file at Path. Must
+      --  return true if this MovieWriter is able to handle the given file path, false otherwise. Typically,
+      --  Handles_File is overridden as follows to allow the user to record a file at any path with a given
+      --  file extension:
+      --
+      --    func _handles_file(path):
+      --        # Allows specifying an output file with a `.mkv` file extension (case-insensitive),
+      --        # either in the Project Settings or with the `--write-movie <path>` command line argument.
+      --        return path.get_extension().to_lower() == "mkv"
       Handles_File :
         access function
           (Self : in out Extended;
            Path : Godot.GString)
           return Boolean := null;
+      --  Returns the list of supported filename extensions for movies written with this MovieWriter.
       Get_Supported_Extensions :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called once before the engine starts writing video and audio data. Movie_Size is the width and
+      --  height of the video to save. Fps is the number of frames per second specified in the project
+      --  settings or using the --fixed-fps <fps> command line argument
+      --  ($DOCS_URL/tutorials/editor/command_line_tutorial.html).
       Write_Begin :
         access function
           (Self       : in out Extended;
@@ -55,12 +119,18 @@ package Godot.MovieWriter is
            Fps        : Interfaces.Unsigned_32;
            Base_Path  : Godot.GString)
           return Godot.Global_Scope.Error := null;
+      --  Called at the end of every rendered frame. The Frame_Image and Audio_Frame_Block function arguments
+      --  should be written to.
       Write_Frame :
         access function
           (Self              : in out Extended;
            Frame_Image       : Godot.Image.Image'Class;
            Audio_Frame_Block : System.Address)
           return Godot.Global_Scope.Error := null;
+      --  Called when the engine finishes writing. This occurs when the engine quits by pressing the window
+      --  manager's close button, or when SceneTree.Quit is called.
+      --  Note: Pressing Ctrl + C on the terminal running the editor/project does not result in Write_End
+      --  being called.
       Write_End :
         access procedure
           (Self : in out Extended) := null;

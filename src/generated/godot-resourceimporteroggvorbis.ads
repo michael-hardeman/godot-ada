@@ -10,14 +10,27 @@ limited with Godot.AudioStreamOggVorbis;
 
 package Godot.ResourceImporterOggVorbis is
 
+   --  Imports an Ogg Vorbis audio file for playback.
+   --
+   --  Ogg Vorbis is a lossy audio format, with better audio quality compared to ResourceImporterMP3 at a given
+   --  bitrate.
+   --  In most cases, it's recommended to use Ogg Vorbis over MP3. However, if you're using an MP3 sound source
+   --  with no higher quality source available, then it's recommended to use the MP3 file directly to avoid
+   --  double lossy compression.
+   --  Ogg Vorbis requires more CPU to decode than ResourceImporterWAV. If you need to play a lot of simultaneous
+   --  sounds, it's recommended to use WAV for those sounds instead, especially if targeting low-end devices.
    type ResourceImporterOggVorbis is new Godot.ResourceImporter.ResourceImporter with null record;
 
    --  A new ResourceImporterOggVorbis, like ResourceImporterOggVorbis.new () in GDScript.
    function Create return ResourceImporterOggVorbis'Class;
 
+   --  Creates a new AudioStreamOggVorbis instance from the given buffer. The buffer must contain Ogg Vorbis
+   --  data.
    function Load_From_Buffer
      (Stream_Data : Godot.PackedByteArray) return Godot.AudioStreamOggVorbis.AudioStreamOggVorbis'Class;
 
+   --  Creates a new AudioStreamOggVorbis instance from the given file path. The file must be in Ogg Vorbis
+   --  format.
    function Load_From_File (Path : Godot.GString) return Godot.AudioStreamOggVorbis.AudioStreamOggVorbis'Class;
 
    --  Make Extended, an Ada type derived from ResourceImporterOggVorbis, a new Godot class named Name. Give the
@@ -32,6 +45,11 @@ package Godot.ResourceImporterOggVorbis is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when the engine compilation profile editor wants to check what build options an imported
+      --  resource needs. For example, ResourceImporterDynamicFont has a property called
+      --  ResourceImporterDynamicFont.multichannel_signed_distance_field, that depends on the engine to be
+      --  build with the "msdfgen" module. If that resource happened to be a custom one, it would be handled
+      --  like this: (Godot's _get_build_dependencies; in full: Godot.ResourceImporter.Extension)
       Get_Build_Dependencies :
         access function
           (Self : in out Extended;

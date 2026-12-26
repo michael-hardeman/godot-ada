@@ -12,21 +12,58 @@ limited with Godot.RenderingServer;
 
 package Godot.FogVolume is
 
+   --  A region that contributes to the default volumetric fog from the world environment.
+   --
+   --  FogVolumes are used to add localized fog into the global volumetric fog effect. FogVolumes can also remove
+   --  volumetric fog from specific areas if using a FogMaterial with a negative FogMaterial.density.
+   --  Performance of FogVolumes is directly related to their relative size on the screen and the complexity of
+   --  their attached FogMaterial. It is best to keep FogVolumes relatively small and simple where possible.
+   --  Note: FogVolumes only have a visible effect if Environment.volumetric_fog_enabled is true. If you don't
+   --  want fog to be globally visible (but only within FogVolume nodes), set Environment.volumetric_fog_density
+   --  to 0.0.
    type FogVolume is new Godot.VisualInstance3D.VisualInstance3D with null record;
 
    --  A new FogVolume, like FogVolume.new () in GDScript.
    function Create return FogVolume'Class;
 
+   --  The size of the FogVolume when shape is RenderingServer.FOG_VOLUME_SHAPE_ELLIPSOID,
+   --  RenderingServer.FOG_VOLUME_SHAPE_CONE, RenderingServer.FOG_VOLUME_SHAPE_CYLINDER or
+   --  RenderingServer.FOG_VOLUME_SHAPE_BOX.
+   --  Note: Thin fog volumes may appear to flicker when the camera moves or rotates. This can be alleviated by
+   --  increasing ProjectSettings.rendering/environment/volumetric_fog/volume_depth (at a performance cost) or by
+   --  decreasing Environment.volumetric_fog_length (at no performance cost, but at the cost of lower fog range).
+   --  Alternatively, the FogVolume can be made thicker and use a lower density in the material.
+   --  Note: If shape is RenderingServer.FOG_VOLUME_SHAPE_CONE or RenderingServer.FOG_VOLUME_SHAPE_CYLINDER, the
+   --  cone/cylinder will be adjusted to fit within the size. Non-uniform scaling of cone/cylinder shapes via the
+   --  size property is not supported, but you can scale the FogVolume node instead.
    procedure Set_Size (Self : Godot.FogVolume.FogVolume; Size : Godot.Vector3);
 
+   --  The size of the FogVolume when shape is RenderingServer.FOG_VOLUME_SHAPE_ELLIPSOID,
+   --  RenderingServer.FOG_VOLUME_SHAPE_CONE, RenderingServer.FOG_VOLUME_SHAPE_CYLINDER or
+   --  RenderingServer.FOG_VOLUME_SHAPE_BOX.
+   --  Note: Thin fog volumes may appear to flicker when the camera moves or rotates. This can be alleviated by
+   --  increasing ProjectSettings.rendering/environment/volumetric_fog/volume_depth (at a performance cost) or by
+   --  decreasing Environment.volumetric_fog_length (at no performance cost, but at the cost of lower fog range).
+   --  Alternatively, the FogVolume can be made thicker and use a lower density in the material.
+   --  Note: If shape is RenderingServer.FOG_VOLUME_SHAPE_CONE or RenderingServer.FOG_VOLUME_SHAPE_CYLINDER, the
+   --  cone/cylinder will be adjusted to fit within the size. Non-uniform scaling of cone/cylinder shapes via the
+   --  size property is not supported, but you can scale the FogVolume node instead.
    function Get_Size (Self : Godot.FogVolume.FogVolume) return Godot.Vector3;
 
+   --  The shape of the FogVolume. This can be set to either RenderingServer.FOG_VOLUME_SHAPE_ELLIPSOID,
+   --  RenderingServer.FOG_VOLUME_SHAPE_CONE, RenderingServer.FOG_VOLUME_SHAPE_CYLINDER,
+   --  RenderingServer.FOG_VOLUME_SHAPE_BOX or RenderingServer.FOG_VOLUME_SHAPE_WORLD.
    procedure Set_Shape (Self : Godot.FogVolume.FogVolume; Shape : Godot.RenderingServer.FogVolumeShape);
 
+   --  The shape of the FogVolume. This can be set to either RenderingServer.FOG_VOLUME_SHAPE_ELLIPSOID,
+   --  RenderingServer.FOG_VOLUME_SHAPE_CONE, RenderingServer.FOG_VOLUME_SHAPE_CYLINDER,
+   --  RenderingServer.FOG_VOLUME_SHAPE_BOX or RenderingServer.FOG_VOLUME_SHAPE_WORLD.
    function Get_Shape (Self : Godot.FogVolume.FogVolume) return Godot.RenderingServer.FogVolumeShape;
 
+   --  The Material used by the FogVolume. Can be either a built-in FogMaterial or a custom ShaderMaterial.
    procedure Set_Material (Self : Godot.FogVolume.FogVolume; Material_Value : Godot.Material.Material'Class);
 
+   --  The Material used by the FogVolume. Can be either a built-in FogMaterial or a custom ShaderMaterial.
    function Get_Material (Self : Godot.FogVolume.FogVolume) return Godot.Material.Material'Class;
 
    --  Make Extended, an Ada type derived from FogVolume, a new Godot class named Name. Give the procedures that
@@ -44,47 +81,82 @@ package Godot.FogVolume is
         access function
           (Self : in out Extended)
           return Godot.AABB := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

@@ -10,33 +10,63 @@ limited with Godot.OpenXRAction;
 
 package Godot.OpenXRInteractionProfileMetadata is
 
+   --  Meta class registering supported devices in OpenXR.
+   --
+   --  This class allows OpenXR core and extensions to register metadata relating to supported interaction
+   --  devices such as controllers, trackers, haptic devices, etc. It is primarily used by the action map editor
+   --  and to sanitize any action map by removing extension-dependent entries when applicable.
    type OpenXRInteractionProfileMetadata is new Godot.Object.Object with null record;
 
    --  A new OpenXRInteractionProfileMetadata, like OpenXRInteractionProfileMetadata.new () in GDScript.
    function Create return OpenXRInteractionProfileMetadata'Class;
 
+   --  Allows for renaming old interaction profile paths to new paths in order to load and process older action
+   --  maps.
    procedure Register_Profile_Rename
      (Self     : Godot.OpenXRInteractionProfileMetadata.OpenXRInteractionProfileMetadata;
       Old_Name : Godot.GString;
       New_Name : Godot.GString);
 
+   --  Allows for renaming old input/output paths to new paths in order to load and process older action maps.
    procedure Register_Path_Rename
      (Self     : Godot.OpenXRInteractionProfileMetadata.OpenXRInteractionProfileMetadata;
       Old_Name : Godot.GString;
       New_Name : Godot.GString);
 
+   --  Registers a top level path to which profiles can be bound. For instance /user/hand/left refers to the bind
+   --  point for the player's left hand. Extensions can register additional top level paths, for instance a
+   --  haptic vest extension might register /user/body/vest.
+   --  Display_Name is the name shown to the user. Openxr_Path is the top level path being registered.
+   --  Openxr_Extension_Names is optional and ensures the top level path is only used if the specified extension
+   --  is available/enabled.
+   --  When a top level path ends up being bound by OpenXR, an XRPositionalTracker is instantiated to manage the
+   --  state of the device.
    procedure Register_Top_Level_Path
      (Self                   : Godot.OpenXRInteractionProfileMetadata.OpenXRInteractionProfileMetadata;
       Display_Name           : Godot.GString;
       Openxr_Path            : Godot.GString;
       Openxr_Extension_Names : Godot.GString);
 
+   --  Registers an interaction profile using its OpenXR designation (e.g.
+   --  /interaction_profiles/khr/simple_controller is the profile for OpenXR's simple controller profile).
+   --  Display_Name is the description shown to the user. Openxr_Path is the interaction profile path being
+   --  registered. Openxr_Extension_Names optionally restricts this profile to the given extension being
+   --  enabled/available. If the extension is not available, the profile and all related entries used in an
+   --  action map are filtered out.
    procedure Register_Interaction_Profile
      (Self                   : Godot.OpenXRInteractionProfileMetadata.OpenXRInteractionProfileMetadata;
       Display_Name           : Godot.GString;
       Openxr_Path            : Godot.GString;
       Openxr_Extension_Names : Godot.GString);
 
+   --  Registers an input/output path for the given Interaction_Profile. The profile should previously have been
+   --  registered using Register_Interaction_Profile. Display_Name is the description shown to the user.
+   --  Toplevel_Path specifies the bind path this input/output can be bound to (e.g. /user/hand/left or
+   --  /user/hand/right). Openxr_Path is the action input/output being registered (e.g.
+   --  /user/hand/left/input/aim/pose). Openxr_Extension_Names restricts this input/output to an
+   --  enabled/available extension, this doesn't need to repeat the extension on the profile but relates to
+   --  overlapping extension (e.g. XR_EXT_palm_pose that introduces .../input/palm_ext/pose input paths).
+   --  Action_Type defines the type of input or output provided by OpenXR.
    procedure Register_Io_Path
      (Self                   : Godot.OpenXRInteractionProfileMetadata.OpenXRInteractionProfileMetadata;
       Interaction_Profile    : Godot.GString;

@@ -10,6 +10,30 @@ limited with Godot.Resource;
 
 package Godot.EditorResourceConversionPlugin is
 
+   --  Plugin for adding custom converters from one resource format to another in the editor resource picker
+   --  context menu; for example, converting a StandardMaterial3D to a ShaderMaterial.
+   --
+   --  EditorResourceConversionPlugin is invoked when the context menu is brought up for a resource in the editor
+   --  inspector. Relevant conversion plugins will appear as menu options to convert the given resource to a
+   --  target type.
+   --  Below shows an example of a basic plugin that will convert an ImageTexture to a
+   --  PortableCompressedTexture2D.
+   --
+   --    extends EditorResourceConversionPlugin
+   --
+   --    func _handles(resource: Resource):
+   --        return resource is ImageTexture
+   --
+   --    func _converts_to():
+   --        return "PortableCompressedTexture2D"
+   --
+   --    func _convert(itex: Resource):
+   --        var ptex = PortableCompressedTexture2D.new()
+   --        ptex.create_from_image(itex.get_image(), PortableCompressedTexture2D.COMPRESSION_MODE_LOSSLESS)
+   --        return ptex
+   --
+   --  To use an EditorResourceConversionPlugin, register it using the
+   --  EditorPlugin.Add_Resource_Conversion_Plugin method first.
    type EditorResourceConversionPlugin is new Godot.RefCounted.RefCounted with null record;
 
    --  A new EditorResourceConversionPlugin, like EditorResourceConversionPlugin.new () in GDScript.
@@ -27,15 +51,20 @@ package Godot.EditorResourceConversionPlugin is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Returns the class name of the target type of Resource that this plugin converts source resources to.
       Converts_To :
         access function
           (Self : in out Extended)
           return Godot.GString := null;
+      --  Called to determine whether a particular Resource can be converted to the target resource type by
+      --  this plugin.
       Handles :
         access function
           (Self           : in out Extended;
            Resource_Value : Godot.Resource.Resource'Class)
           return Boolean := null;
+      --  Takes an input Resource and converts it to the type given in Converts_To. The returned Resource is
+      --  the result of the conversion, and the input Resource remains unchanged.
       Convert :
         access function
           (Self           : in out Extended;

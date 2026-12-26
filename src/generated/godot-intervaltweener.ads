@@ -9,6 +9,12 @@ with Godot.Tweener;
 
 package Godot.IntervalTweener is
 
+   --  Creates an idle interval in a Tween animation.
+   --
+   --  IntervalTweener is used to make delays in a tweening sequence. See Tween.Tween_Interval for more usage
+   --  information.
+   --  Note: Tween.Tween_Interval is the only correct way to create IntervalTweener. Any IntervalTweener created
+   --  manually will not function correctly.
    type IntervalTweener is new Godot.Tweener.Tweener with null record;
 
    --  A new IntervalTweener, like IntervalTweener.new () in GDScript.

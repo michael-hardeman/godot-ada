@@ -10,6 +10,9 @@ with Interfaces;
 
 package Godot.XRInterfaceExtension is
 
+   --  Base class for XR interface extensions (plugins).
+   --
+   --  External XR interface plugins should inherit from this class.
    type XRInterfaceExtension is new Godot.XRInterface.XRInterface with null record;
 
    --  A new XRInterfaceExtension, like XRInterfaceExtension.new () in GDScript.
@@ -21,6 +24,8 @@ package Godot.XRInterfaceExtension is
 
    function Get_Velocity_Texture (Self : Godot.XRInterfaceExtension.XRInterfaceExtension) return Godot.RID;
 
+   --  Blits our render results to screen optionally applying lens distortion. This can only be called while
+   --  processing _commit_views.
    procedure Add_Blit
      (Self                  : Godot.XRInterfaceExtension.XRInterfaceExtension;
       Render_Target         : Godot.RID;
@@ -35,6 +40,8 @@ package Godot.XRInterfaceExtension is
       Upscale               : Long_Float;
       Aspect_Ratio          : Long_Float);
 
+   --  Returns a valid RID for a texture to which we should render the current frame if supported by the
+   --  interface.
    function Get_Render_Target_Texture
      (Self          : Godot.XRInterfaceExtension.XRInterfaceExtension;
       Render_Target : Godot.RID) return Godot.RID;
@@ -51,59 +58,76 @@ package Godot.XRInterfaceExtension is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Returns the name of this interface.
       Get_Name :
         access function
           (Self : in out Extended)
           return Godot.StringName := null;
+      --  Returns the capabilities of this interface.
       Get_Capabilities :
         access function
           (Self : in out Extended)
           return Interfaces.Unsigned_32 := null;
+      --  Returns true if this interface has been initialized.
       Is_Initialized :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Initializes the interface, returns true on success.
       Initialize :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Uninitialize the interface.
       Uninitialize :
         access procedure
           (Self : in out Extended) := null;
+      --  Returns a Dictionary with system information related to this interface.
       Get_System_Info :
         access function
           (Self : in out Extended)
           return Godot.Dictionary := null;
+      --  Returns true if this interface supports this play area mode.
       Supports_Play_Area_Mode :
         access function
           (Self : in out Extended;
            Mode : Godot.XRInterface.PlayAreaMode)
           return Boolean := null;
+      --  Returns the play area mode that sets up our play area.
       Get_Play_Area_Mode :
         access function
           (Self : in out Extended)
           return Godot.XRInterface.PlayAreaMode := null;
+      --  Set the play area mode for this interface.
       Set_Play_Area_Mode :
         access function
           (Self : in out Extended;
            Mode : Godot.XRInterface.PlayAreaMode)
           return Boolean := null;
+      --  Returns a PackedVector3Array that represents the play areas boundaries (if applicable).
       Get_Play_Area :
         access function
           (Self : in out Extended)
           return Godot.PackedVector3Array := null;
+      --  Returns the size of our render target for this interface, this overrides the size of the Viewport
+      --  marked as the xr viewport.
       Get_Render_Target_Size :
         access function
           (Self : in out Extended)
           return Godot.Vector2 := null;
+      --  Returns the number of views this interface requires, 1 for mono, 2 for stereoscopic.
       Get_View_Count :
         access function
           (Self : in out Extended)
           return Interfaces.Unsigned_32 := null;
+      --  Returns the Transform3D that positions the XRCamera3D in the world.
       Get_Camera_Transform :
         access function
           (Self : in out Extended)
           return Godot.Transform3D := null;
+      --  Gets an array of projection matrices for each view for tracker Tracker_Name. Tracker_Name must refer
+      --  to an XRPositionalTracker used as a camera. Returns an empty array if this interface is not
+      --  responsible for this tracker.
       Get_Camera_Projections :
         access function
           (Self         : in out Extended;
@@ -112,17 +136,22 @@ package Godot.XRInterfaceExtension is
            Z_Near       : Long_Float;
            Z_Far        : Long_Float)
           return Godot.GArray := null;
+      --  Gets an array of offset transforms for each view for tracker Tracker_Name. Tracker_Name must refer
+      --  to an XRPositionalTracker used as a camera. Returns an empty array if this interface is not
+      --  responsible for this tracker.
       Get_Camera_Offsets :
         access function
           (Self         : in out Extended;
            Tracker_Name : Godot.StringName)
           return Godot.GArray := null;
+      --  Returns a Transform3D for a given view.
       Get_Transform_For_View :
         access function
           (Self          : in out Extended;
            View          : Interfaces.Unsigned_32;
            Cam_Transform : Godot.Transform3D)
           return Godot.Transform3D := null;
+      --  Returns the projection matrix for the given view as a PackedFloat64Array.
       Get_Projection_For_View :
         access function
           (Self   : in out Extended;
@@ -135,42 +164,58 @@ package Godot.XRInterfaceExtension is
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  Returns the format of the texture returned by Get_Vrs_Texture.
       Get_Vrs_Texture_Format :
         access function
           (Self : in out Extended)
           return Godot.XRInterface.VRSTextureFormat := null;
+      --  Called if this XRInterfaceExtension is active before our physics and game process is called. Most XR
+      --  interfaces will update its XRPositionalTrackers at this point in time.
       Process :
         access procedure
           (Self : in out Extended) := null;
+      --  Called if this XRInterfaceExtension is active before rendering starts. Most XR interfaces will sync
+      --  tracking at this point in time.
       Pre_Render :
         access procedure
           (Self : in out Extended) := null;
+      --  Called if this is our primary XRInterfaceExtension before we start processing a Viewport for every
+      --  active XR Viewport, returns true if that viewport should be rendered. An XR interface may return
+      --  false if the user has taken off their headset and we can pause rendering.
       Pre_Draw_Viewport :
         access function
           (Self          : in out Extended;
            Render_Target : Godot.RID)
           return Boolean := null;
+      --  Called after the XR Viewport draw logic has completed.
       Post_Draw_Viewport :
         access procedure
           (Self          : in out Extended;
            Render_Target : Godot.RID;
            Screen_Rect   : Godot.Rect2) := null;
+      --  Called if interface is active and queues have been submitted.
       End_Frame :
         access procedure
           (Self : in out Extended) := null;
+      --  Returns a PackedStringArray with tracker names configured by this interface. Note that user
+      --  configuration can override this list.
       Get_Suggested_Tracker_Names :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Returns a PackedStringArray with pose names configured by this interface. Note that user
+      --  configuration can override this list.
       Get_Suggested_Pose_Names :
         access function
           (Self         : in out Extended;
            Tracker_Name : Godot.StringName)
           return Godot.PackedStringArray := null;
+      --  Returns the current status of our tracking.
       Get_Tracking_Status :
         access function
           (Self : in out Extended)
           return Godot.XRInterface.TrackingStatus := null;
+      --  Triggers a haptic pulse to be emitted on the specified tracker.
       Trigger_Haptic_Pulse :
         access procedure
           (Self         : in out Extended;
@@ -180,26 +225,33 @@ package Godot.XRInterfaceExtension is
            Amplitude    : Long_Float;
            Duration_Sec : Long_Float;
            Delay_Sec    : Long_Float) := null;
+      --  Return true if anchor detection is enabled for this interface.
       Get_Anchor_Detection_Is_Enabled :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Enables anchor detection on this interface if supported.
       Set_Anchor_Detection_Is_Enabled :
         access procedure
           (Self    : in out Extended;
            Enabled : Boolean) := null;
+      --  Returns the camera feed ID for the CameraFeed registered with the CameraServer that should be
+      --  presented as the background on an AR capable device (if applicable).
       Get_Camera_Feed_Id :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Return color texture into which to render (if applicable).
       Get_Color_Texture :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  Return depth texture into which to render (if applicable).
       Get_Depth_Texture :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  Return velocity texture into which to render (if applicable).
       Get_Velocity_Texture :
         access function
           (Self : in out Extended)

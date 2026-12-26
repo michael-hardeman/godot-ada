@@ -9,13 +9,21 @@ with Godot.VisualShaderNode;
 
 package Godot.VisualShaderNodeBillboard is
 
+   --  A node that controls how the object faces the camera to be used within the visual shader graph.
+   --
+   --  The output port of this node needs to be connected to Model View Matrix port of VisualShaderNodeOutput.
    type VisualShaderNodeBillboard is new Godot.VisualShaderNode.VisualShaderNode with null record;
 
    type BillboardType is
+      --  Billboarding is disabled and the node does nothing.
      (BILLBOARD_TYPE_DISABLED,
+      --  A standard billboarding algorithm is enabled.
       BILLBOARD_TYPE_ENABLED,
+      --  A billboarding algorithm to rotate around Y-axis is enabled.
       BILLBOARD_TYPE_FIXED_Y,
+      --  A billboarding algorithm designed to use on particles is enabled.
       BILLBOARD_TYPE_PARTICLES,
+      --  Represents the size of the BillboardType enum.
       BILLBOARD_TYPE_MAX);
    for BillboardType use
      (BILLBOARD_TYPE_DISABLED => 0,
@@ -28,18 +36,22 @@ package Godot.VisualShaderNodeBillboard is
    --  A new VisualShaderNodeBillboard, like VisualShaderNodeBillboard.new () in GDScript.
    function Create return VisualShaderNodeBillboard'Class;
 
+   --  Controls how the object faces the camera.
    procedure Set_Billboard_Type
      (Self           : Godot.VisualShaderNodeBillboard.VisualShaderNodeBillboard;
       Billboard_Type : Godot.VisualShaderNodeBillboard.BillboardType);
 
+   --  Controls how the object faces the camera.
    function Get_Billboard_Type
      (Self : Godot.VisualShaderNodeBillboard.VisualShaderNodeBillboard)
      return Godot.VisualShaderNodeBillboard.BillboardType;
 
+   --  If true, the shader will keep the scale set for the mesh. Otherwise, the scale is lost when billboarding.
    procedure Set_Keep_Scale_Enabled
      (Self    : Godot.VisualShaderNodeBillboard.VisualShaderNodeBillboard;
       Enabled : Boolean);
 
+   --  If true, the shader will keep the scale set for the mesh. Otherwise, the scale is lost when billboarding.
    function Is_Keep_Scale_Enabled (Self : Godot.VisualShaderNodeBillboard.VisualShaderNodeBillboard) return Boolean;
 
    --  Make Extended, an Ada type derived from VisualShaderNodeBillboard, a new Godot class named Name. Give the
@@ -54,16 +66,26 @@ package Godot.VisualShaderNodeBillboard is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

@@ -9,6 +9,12 @@ with Godot.Signals;
 
 package Godot.EditorExportPlatformWeb is
 
+   --  Exporter for the Web.
+   --
+   --  The Web exporter customizes how a web build is handled. In the editor's "Export" window, it is created
+   --  when adding a new "Web" preset.
+   --  Note: Godot on Web is rendered inside a <canvas> tag. Normally, the canvas cannot be positioned or resized
+   --  manually, but otherwise acts as the main Window of the application.
    type EditorExportPlatformWeb is new Godot.EditorExportPlatform.EditorExportPlatform with null record;
 
    --  A new EditorExportPlatformWeb, like EditorExportPlatformWeb.new () in GDScript.

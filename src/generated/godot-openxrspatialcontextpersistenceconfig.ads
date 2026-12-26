@@ -10,19 +10,29 @@ with Interfaces;
 
 package Godot.OpenXRSpatialContextPersistenceConfig is
 
+   --  Configuration header for spatial persistence.
+   --
+   --  Configuration header for spatial persistence. Pass this to
+   --  OpenXRSpatialEntityExtension.Create_Spatial_Context as the next parameter to create a spatial context with
+   --  spatial persistence capabilities.
    type OpenXRSpatialContextPersistenceConfig is new Godot.OpenXRStructureBase.OpenXRStructureBase with null record;
 
    --  A new OpenXRSpatialContextPersistenceConfig, like OpenXRSpatialContextPersistenceConfig.new () in GDScript.
    function Create return OpenXRSpatialContextPersistenceConfig'Class;
 
+   --  Adds a persistence context to this configuration. You must add at least one persistence context to create
+   --  a valid configuration. You can create a persistence context by calling
+   --  OpenXRSpatialAnchorCapability.Create_Persistence_Context.
    procedure Add_Persistence_Context
      (Self                : Godot.OpenXRSpatialContextPersistenceConfig.OpenXRSpatialContextPersistenceConfig;
       Persistence_Context : Godot.RID);
 
+   --  Removes a persistence context.
    procedure Remove_Persistence_Context
      (Self                : Godot.OpenXRSpatialContextPersistenceConfig.OpenXRSpatialContextPersistenceConfig;
       Persistence_Context : Godot.RID);
 
+   --  Gets the persistence context(s) (as RIDs) received by Add_Persistence_Context.
    function Get_Persistence_Contexts
      (Self : Godot.OpenXRSpatialContextPersistenceConfig.OpenXRSpatialContextPersistenceConfig) return Godot.GArray;
 

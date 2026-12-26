@@ -9,6 +9,9 @@ with Godot.Signals;
 
 package Godot.AudioSample is
 
+   --  Base class for audio samples.
+   --
+   --  Base class for audio samples.
    type AudioSample is new Godot.RefCounted.RefCounted with null record;
 
    --  A new AudioSample, like AudioSample.new () in GDScript.

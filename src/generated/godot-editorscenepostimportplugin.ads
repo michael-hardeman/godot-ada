@@ -11,6 +11,10 @@ limited with Godot.Resource;
 
 package Godot.EditorScenePostImportPlugin is
 
+   --  Plugin to control and modifying the process of importing a scene.
+   --
+   --  This plugin type exists to modify the process of importing scenes, allowing to change the content as well
+   --  as add importer options at every stage of the process.
    type EditorScenePostImportPlugin is new Godot.RefCounted.RefCounted with null record;
 
    type InternalImportCategory is
@@ -36,15 +40,21 @@ package Godot.EditorScenePostImportPlugin is
    --  A new EditorScenePostImportPlugin, like EditorScenePostImportPlugin.new () in GDScript.
    function Create return EditorScenePostImportPlugin'Class;
 
+   --  Query the value of an option. This function can only be called from those querying visibility, or
+   --  processing.
    function Get_Option_Value
      (Self : Godot.EditorScenePostImportPlugin.EditorScenePostImportPlugin;
       Name : Godot.StringName) return Godot.Variant;
 
+   --  Add a specific import option (name and default value only). This function can only be called from
+   --  Get_Import_Options and Get_Internal_Import_Options.
    procedure Add_Import_Option
      (Self  : Godot.EditorScenePostImportPlugin.EditorScenePostImportPlugin;
       Name  : Godot.GString;
       Value : Godot.Variant);
 
+   --  Add a specific import option. This function can only be called from Get_Import_Options and
+   --  Get_Internal_Import_Options.
    procedure Add_Import_Option_Advanced
      (Self          : Godot.EditorScenePostImportPlugin.EditorScenePostImportPlugin;
       Type_Value    : Godot.Variant_Type;
@@ -66,10 +76,13 @@ package Godot.EditorScenePostImportPlugin is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override to add internal import options. These will appear in the 3D scene import dialog. Add
+      --  options via Add_Import_Option and Add_Import_Option_Advanced.
       Get_Internal_Import_Options :
         access procedure
           (Self     : in out Extended;
            Category : Integer) := null;
+      --  Should return true to show the given option, false to hide the given option, or null to ignore.
       Get_Internal_Option_Visibility :
         access function
           (Self          : in out Extended;
@@ -77,12 +90,15 @@ package Godot.EditorScenePostImportPlugin is
            For_Animation : Boolean;
            Option        : Godot.GString)
           return Godot.Variant := null;
+      --  Should return true if the 3D view of the import dialog needs to update when changing the given
+      --  option.
       Get_Internal_Option_Update_View_Required :
         access function
           (Self     : in out Extended;
            Category : Integer;
            Option   : Godot.GString)
           return Godot.Variant := null;
+      --  Process a specific node or resource for a given category.
       Internal_Process :
         access procedure
           (Self           : in out Extended;
@@ -90,10 +106,13 @@ package Godot.EditorScenePostImportPlugin is
            Base_Node      : Godot.Node.Node'Class;
            Node_Value     : Godot.Node.Node'Class;
            Resource_Value : Godot.Resource.Resource'Class) := null;
+      --  Override to add general import options. These will appear in the main import dock on the editor. Add
+      --  options via Add_Import_Option and Add_Import_Option_Advanced.
       Get_Import_Options :
         access procedure
           (Self : in out Extended;
            Path : Godot.GString) := null;
+      --  Should return true to show the given option, false to hide the given option, or null to ignore.
       Get_Option_Visibility :
         access function
           (Self          : in out Extended;
@@ -101,10 +120,15 @@ package Godot.EditorScenePostImportPlugin is
            For_Animation : Boolean;
            Option        : Godot.GString)
           return Godot.Variant := null;
+      --  Pre-process the scene. This function is called right after the scene format loader loaded the scene
+      --  and no changes have been made.
+      --  Pre-process may be used to adjust internal import options in the "nodes", "meshes", "animations" or
+      --  "materials" keys inside get_option_value("_subresources").
       Pre_Process :
         access procedure
           (Self  : in out Extended;
            Scene : Godot.Node.Node'Class) := null;
+      --  Post-process the scene. This function is called after the final scene has been configured.
       Post_Process :
         access procedure
           (Self  : in out Extended;

@@ -10,33 +10,53 @@ limited with Godot.ImporterMesh;
 
 package Godot.GLTFMesh is
 
+   --  GLTFMesh represents a glTF mesh.
+   --
+   --  GLTFMesh handles 3D mesh data imported from glTF files. It includes properties for blend channels, blend
+   --  weights, instance materials, and the mesh itself.
    type GLTFMesh is new Godot.Resource.Resource with null record;
 
    --  A new GLTFMesh, like GLTFMesh.new () in GDScript.
    function Create return GLTFMesh'Class;
 
+   --  The original name of the mesh.
    function Get_Original_Name (Self : Godot.GLTFMesh.GLTFMesh) return Godot.GString;
 
+   --  The original name of the mesh.
    procedure Set_Original_Name (Self : Godot.GLTFMesh.GLTFMesh; Original_Name : Godot.GString);
 
+   --  The ImporterMesh object representing the mesh itself.
    function Get_Mesh (Self : Godot.GLTFMesh.GLTFMesh) return Godot.ImporterMesh.ImporterMesh'Class;
 
+   --  The ImporterMesh object representing the mesh itself.
    procedure Set_Mesh (Self : Godot.GLTFMesh.GLTFMesh; Mesh : Godot.ImporterMesh.ImporterMesh'Class);
 
+   --  An array of floats representing the blend weights of the mesh.
    function Get_Blend_Weights (Self : Godot.GLTFMesh.GLTFMesh) return Godot.PackedFloat32Array;
 
+   --  An array of floats representing the blend weights of the mesh.
    procedure Set_Blend_Weights (Self : Godot.GLTFMesh.GLTFMesh; Blend_Weights : Godot.PackedFloat32Array);
 
+   --  An array of Material objects representing the materials used in the mesh.
    --  Godot types: the result is Array[Material].
    function Get_Instance_Materials (Self : Godot.GLTFMesh.GLTFMesh) return Godot.GArray;
 
+   --  An array of Material objects representing the materials used in the mesh.
    --  Godot types: Instance_Materials is Array[Material].
    procedure Set_Instance_Materials (Self : Godot.GLTFMesh.GLTFMesh; Instance_Materials : Godot.GArray);
 
+   --  Gets additional arbitrary data in this GLTFMesh instance. This can be used to keep per-node state data in
+   --  GLTFDocumentExtension classes, which is important because they are stateless.
+   --  The argument should be the GLTFDocumentExtension name (does not have to match the extension name in the
+   --  glTF file), and the return value can be anything you set. If nothing was set, the return value is null.
    function Get_Additional_Data
      (Self           : Godot.GLTFMesh.GLTFMesh;
       Extension_Name : Godot.StringName) return Godot.Variant;
 
+   --  Sets additional arbitrary data in this GLTFMesh instance. This can be used to keep per-node state data in
+   --  GLTFDocumentExtension classes, which is important because they are stateless.
+   --  The first argument should be the GLTFDocumentExtension name (does not have to match the extension name in
+   --  the glTF file), and the second argument can be anything you want.
    procedure Set_Additional_Data
      (Self            : Godot.GLTFMesh.GLTFMesh;
       Extension_Name  : Godot.StringName;
@@ -53,16 +73,26 @@ package Godot.GLTFMesh is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

@@ -9,11 +9,22 @@ with Godot.StreamPeerSocket;
 
 package Godot.StreamPeerTCP is
 
+   --  A stream peer that handles TCP connections.
+   --
+   --  A stream peer that handles TCP connections. This object can be used to connect to TCP servers, or also is
+   --  returned by a TCP server.
+   --  Note: When exporting to Android, make sure to enable the INTERNET permission in the Android export preset
+   --  before exporting the project or using remote deploy. Otherwise, network communication of any kind will be
+   --  blocked by Android.
    type StreamPeerTCP is new Godot.StreamPeerSocket.StreamPeerSocket with null record;
 
    --  A new StreamPeerTCP, like StreamPeerTCP.new () in GDScript.
    function Create return StreamPeerTCP'Class;
 
+   --  Opens the TCP socket, and binds it to the specified local address.
+   --  This method is generally not needed, and only used to force the subsequent call to Connect_To_Host to use
+   --  the specified Host and Port as source address. This can be desired in some NAT punchthrough techniques, or
+   --  when forcing the source network interface.
    function Bind
      (Self : Godot.StreamPeerTCP.StreamPeerTCP;
       Port : Integer;
@@ -25,6 +36,7 @@ package Godot.StreamPeerTCP is
       Port : Integer;
       Host : Godot.GString := "*");
 
+   --  Connects to the specified host:port pair. A hostname will be resolved if valid. Returns OK on success.
    function Connect_To_Host
      (Self : Godot.StreamPeerTCP.StreamPeerTCP;
       Host : Godot.GString;
@@ -36,12 +48,19 @@ package Godot.StreamPeerTCP is
       Host : Godot.GString;
       Port : Integer);
 
+   --  Returns the IP of this peer.
    function Get_Connected_Host (Self : Godot.StreamPeerTCP.StreamPeerTCP) return Godot.GString;
 
+   --  Returns the port of this peer.
    function Get_Connected_Port (Self : Godot.StreamPeerTCP.StreamPeerTCP) return Integer;
 
+   --  Returns the local port to which this peer is bound.
    function Get_Local_Port (Self : Godot.StreamPeerTCP.StreamPeerTCP) return Integer;
 
+   --  If Enabled is true, packets will be sent immediately. If Enabled is false (the default), packet transfers
+   --  will be delayed and combined using Nagle's algorithm (https://en.wikipedia.org/wiki/Nagle%27s_algorithm).
+   --  Note: It's recommended to leave this disabled for applications that send large packets or need to transfer
+   --  a lot of data, as enabling this can decrease the total available bandwidth.
    procedure Set_No_Delay (Self : Godot.StreamPeerTCP.StreamPeerTCP; Enabled : Boolean);
 
    --  Make Extended, an Ada type derived from StreamPeerTCP, a new Godot class named Name. Give the procedures

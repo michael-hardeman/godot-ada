@@ -12,11 +12,53 @@ limited with Godot.Image;
 
 package Godot.Cubemap is
 
+   --  Six square textures representing the faces of a cube. Commonly used as a skybox.
+   --
+   --  A cubemap is made of 6 textures organized in layers. They are typically used for faking reflections in 3D
+   --  rendering (see ReflectionProbe). It can be used to make an object look as if it's reflecting its
+   --  surroundings. This usually delivers much better performance than other reflection methods.
+   --  This resource is typically used as a uniform in custom shaders. Few core Godot methods make use of Cubemap
+   --  resources.
+   --  To create such a texture file yourself, reimport your image files using the Godot Editor import presets.
+   --  To create a Cubemap from code, use ImageTextureLayered.Create_From_Images on an instance of the Cubemap
+   --  class.
+   --  The expected image order is X+, X-, Y+, Y-, Z+, Z- (in Godot's coordinate system, so Y+ is "up" and Z- is
+   --  "forward"). You can use one of the following templates as a base:
+   --  - 2x3 cubemap template (default layout option) (https://raw.githubusercontent.com/godotengine/godot-docs/m
+   --  aster/tutorials/assets_pipeline/img/cubemap_template_2x3.webp)
+   --  - 3x2 cubemap template (https://raw.githubusercontent.com/godotengine/godot-docs/master/tutorials/assets_p
+   --  ipeline/img/cubemap_template_3x2.webp)
+   --  - 1x6 cubemap template (https://raw.githubusercontent.com/godotengine/godot-docs/master/tutorials/assets_p
+   --  ipeline/img/cubemap_template_1x6.webp)
+   --  - 6x1 cubemap template (https://raw.githubusercontent.com/godotengine/godot-docs/master/tutorials/assets_p
+   --  ipeline/img/cubemap_template_6x1.webp)
+   --  Note: Godot doesn't support using cubemaps in a PanoramaSkyMaterial. To use a cubemap as a skybox, convert
+   --  the default PanoramaSkyMaterial to a ShaderMaterial using the Convert to ShaderMaterial resource dropdown
+   --  option, then replace its code with the following:
+   --
+   --    shader_type sky;
+   --
+   --    uniform samplerCube source_panorama : filter_linear, source_color, hint_default_black;
+   --    uniform float exposure : hint_range(0, 128) = 1.0;
+   --
+   --    void sky() {
+   --        // If importing a cubemap from another engine, you may need to flip one of the `EYEDIR` components below
+   --        // by replacing it with `-EYEDIR`.
+   --        vec3 eyedir = vec3(EYEDIR.x, EYEDIR.y, EYEDIR.z);
+   --        COLOR = texture(source_panorama, eyedir).rgb * exposure;
+   --    }
+   --
+   --  After replacing the shader code and saving, specify the imported Cubemap resource in the Shader Parameters
+   --  section of the ShaderMaterial in the inspector.
+   --  Alternatively, you can use this tool
+   --  (https://danilw.github.io/GLSL-howto/cubemap_to_panorama_js/cubemap_to_panorama.html) to convert a cubemap
+   --  to an equirectangular sky map and use PanoramaSkyMaterial as usual.
    type Cubemap is new Godot.ImageTextureLayered.ImageTextureLayered with null record;
 
    --  A new Cubemap, like Cubemap.new () in GDScript.
    function Create return Cubemap'Class;
 
+   --  Creates a placeholder version of this resource (PlaceholderCubemap).
    function Create_Placeholder (Self : Godot.Cubemap.Cubemap) return Godot.Resource.Resource'Class;
 
    --  Make Extended, an Ada type derived from Cubemap, a new Godot class named Name. Give the procedures that
@@ -30,45 +72,69 @@ package Godot.Cubemap is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when the TextureLayered's format is queried. (Godot's _get_format; in full:
+      --  Godot.TextureLayered.Extension)
       Get_Format :
         access function
           (Self : in out Extended)
           return Godot.Image.Format := null;
+      --  Called when the layers' type in the TextureLayered is queried. (Godot's _get_layered_type; in full:
+      --  Godot.TextureLayered.Extension)
       Get_Layered_Type :
         access function
           (Self : in out Extended)
           return Interfaces.Unsigned_32 := null;
+      --  Called when the TextureLayered's width queried. (Godot's _get_width; in full:
+      --  Godot.TextureLayered.Extension)
       Get_Width :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the TextureLayered's height is queried. (Godot's _get_height; in full:
+      --  Godot.TextureLayered.Extension)
       Get_Height :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the number of layers in the TextureLayered is queried. (Godot's _get_layers; in full:
+      --  Godot.TextureLayered.Extension)
       Get_Layers :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the presence of mipmaps in the TextureLayered is queried. (Godot's _has_mipmaps; in
+      --  full: Godot.TextureLayered.Extension)
       Has_Mipmaps :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Called when the data for a layer in the TextureLayered is queried. (Godot's _get_layer_data; in
+      --  full: Godot.TextureLayered.Extension)
       Get_Layer_Data :
         access function
           (Self        : in out Extended;
            Layer_Index : Integer)
           return Godot.Image.Image'Class := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

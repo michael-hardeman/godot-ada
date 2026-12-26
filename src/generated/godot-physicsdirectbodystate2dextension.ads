@@ -12,6 +12,12 @@ limited with Godot.PhysicsDirectSpaceState2D;
 
 package Godot.PhysicsDirectBodyState2DExtension is
 
+   --  Provides virtual methods that can be overridden to create custom PhysicsDirectBodyState2D implementations.
+   --
+   --  This class extends PhysicsDirectBodyState2D by providing additional virtual methods that can be
+   --  overridden. When these methods are overridden, they will be called instead of the internal methods of the
+   --  physics server.
+   --  Intended for use with GDExtension to create custom implementations of PhysicsDirectBodyState2D.
    type PhysicsDirectBodyState2DExtension is new Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D
      with null record;
 
@@ -30,122 +36,162 @@ package Godot.PhysicsDirectBodyState2DExtension is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Implement to override the behavior of PhysicsDirectBodyState2D.total_gravity and its respective
+      --  getter.
       Get_Total_Gravity :
         access function
           (Self : in out Extended)
           return Godot.Vector2 := null;
+      --  Implement to override the behavior of PhysicsDirectBodyState2D.total_linear_damp and its respective
+      --  getter.
       Get_Total_Linear_Damp :
         access function
           (Self : in out Extended)
           return Float := null;
+      --  Implement to override the behavior of PhysicsDirectBodyState2D.total_angular_damp and its respective
+      --  getter.
       Get_Total_Angular_Damp :
         access function
           (Self : in out Extended)
           return Float := null;
+      --  Implement to override the behavior of PhysicsDirectBodyState2D.center_of_mass and its respective
+      --  getter.
       Get_Center_Of_Mass :
         access function
           (Self : in out Extended)
           return Godot.Vector2 := null;
+      --  Implement to override the behavior of PhysicsDirectBodyState2D.center_of_mass_local and its
+      --  respective getter.
       Get_Center_Of_Mass_Local :
         access function
           (Self : in out Extended)
           return Godot.Vector2 := null;
+      --  Implement to override the behavior of PhysicsDirectBodyState2D.inverse_mass and its respective
+      --  getter.
       Get_Inverse_Mass :
         access function
           (Self : in out Extended)
           return Float := null;
+      --  Implement to override the behavior of PhysicsDirectBodyState2D.inverse_inertia and its respective
+      --  getter.
       Get_Inverse_Inertia :
         access function
           (Self : in out Extended)
           return Float := null;
+      --  Implement to override the behavior of PhysicsDirectBodyState2D.linear_velocity and its respective
+      --  setter.
       Set_Linear_Velocity :
         access procedure
           (Self     : in out Extended;
            Velocity : Godot.Vector2) := null;
+      --  Implement to override the behavior of PhysicsDirectBodyState2D.linear_velocity and its respective
+      --  getter.
       Get_Linear_Velocity :
         access function
           (Self : in out Extended)
           return Godot.Vector2 := null;
+      --  Implement to override the behavior of PhysicsDirectBodyState2D.angular_velocity and its respective
+      --  setter.
       Set_Angular_Velocity :
         access procedure
           (Self     : in out Extended;
            Velocity : Float) := null;
+      --  Implement to override the behavior of PhysicsDirectBodyState2D.angular_velocity and its respective
+      --  getter.
       Get_Angular_Velocity :
         access function
           (Self : in out Extended)
           return Float := null;
+      --  Implement to override the behavior of PhysicsDirectBodyState2D.transform and its respective setter.
       Set_Transform :
         access procedure
           (Self      : in out Extended;
            Transform : Godot.Transform2D) := null;
+      --  Implement to override the behavior of PhysicsDirectBodyState2D.transform and its respective getter.
       Get_Transform :
         access function
           (Self : in out Extended)
           return Godot.Transform2D := null;
+      --  Overridable version of PhysicsDirectBodyState2D.Get_Velocity_At_Local_Position.
       Get_Velocity_At_Local_Position :
         access function
           (Self           : in out Extended;
            Local_Position : Godot.Vector2)
           return Godot.Vector2 := null;
+      --  Overridable version of PhysicsDirectBodyState2D.Apply_Central_Impulse.
       Apply_Central_Impulse :
         access procedure
           (Self    : in out Extended;
            Impulse : Godot.Vector2) := null;
+      --  Overridable version of PhysicsDirectBodyState2D.Apply_Impulse.
       Apply_Impulse :
         access procedure
           (Self     : in out Extended;
            Impulse  : Godot.Vector2;
            Position : Godot.Vector2) := null;
+      --  Overridable version of PhysicsDirectBodyState2D.Apply_Torque_Impulse.
       Apply_Torque_Impulse :
         access procedure
           (Self    : in out Extended;
            Impulse : Float) := null;
+      --  Overridable version of PhysicsDirectBodyState2D.Apply_Central_Force.
       Apply_Central_Force :
         access procedure
           (Self  : in out Extended;
            Force : Godot.Vector2) := null;
+      --  Overridable version of PhysicsDirectBodyState2D.Apply_Force.
       Apply_Force :
         access procedure
           (Self     : in out Extended;
            Force    : Godot.Vector2;
            Position : Godot.Vector2) := null;
+      --  Overridable version of PhysicsDirectBodyState2D.Apply_Torque.
       Apply_Torque :
         access procedure
           (Self   : in out Extended;
            Torque : Float) := null;
+      --  Overridable version of PhysicsDirectBodyState2D.Add_Constant_Central_Force.
       Add_Constant_Central_Force :
         access procedure
           (Self  : in out Extended;
            Force : Godot.Vector2) := null;
+      --  Overridable version of PhysicsDirectBodyState2D.Add_Constant_Force.
       Add_Constant_Force :
         access procedure
           (Self     : in out Extended;
            Force    : Godot.Vector2;
            Position : Godot.Vector2) := null;
+      --  Overridable version of PhysicsDirectBodyState2D.Add_Constant_Torque.
       Add_Constant_Torque :
         access procedure
           (Self   : in out Extended;
            Torque : Float) := null;
+      --  Overridable version of PhysicsDirectBodyState2D.Set_Constant_Force.
       Set_Constant_Force :
         access procedure
           (Self  : in out Extended;
            Force : Godot.Vector2) := null;
+      --  Overridable version of PhysicsDirectBodyState2D.Get_Constant_Force.
       Get_Constant_Force :
         access function
           (Self : in out Extended)
           return Godot.Vector2 := null;
+      --  Overridable version of PhysicsDirectBodyState2D.Set_Constant_Torque.
       Set_Constant_Torque :
         access procedure
           (Self   : in out Extended;
            Torque : Float) := null;
+      --  Overridable version of PhysicsDirectBodyState2D.Get_Constant_Torque.
       Get_Constant_Torque :
         access function
           (Self : in out Extended)
           return Float := null;
+      --  Implement to override the behavior of PhysicsDirectBodyState2D.sleeping and its respective setter.
       Set_Sleep_State :
         access procedure
           (Self    : in out Extended;
            Enabled : Boolean) := null;
+      --  Implement to override the behavior of PhysicsDirectBodyState2D.sleeping and its respective getter.
       Is_Sleeping :
         access function
           (Self : in out Extended)
@@ -166,72 +212,87 @@ package Godot.PhysicsDirectBodyState2DExtension is
         access function
           (Self : in out Extended)
           return Interfaces.Unsigned_32 := null;
+      --  Overridable version of PhysicsDirectBodyState2D.Get_Contact_Count.
       Get_Contact_Count :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Overridable version of PhysicsDirectBodyState2D.Get_Contact_Local_Position.
       Get_Contact_Local_Position :
         access function
           (Self        : in out Extended;
            Contact_Idx : Integer)
           return Godot.Vector2 := null;
+      --  Overridable version of PhysicsDirectBodyState2D.Get_Contact_Local_Normal.
       Get_Contact_Local_Normal :
         access function
           (Self        : in out Extended;
            Contact_Idx : Integer)
           return Godot.Vector2 := null;
+      --  Overridable version of PhysicsDirectBodyState2D.Get_Contact_Local_Shape.
       Get_Contact_Local_Shape :
         access function
           (Self        : in out Extended;
            Contact_Idx : Integer)
           return Integer := null;
+      --  Overridable version of PhysicsDirectBodyState2D.Get_Contact_Local_Velocity_At_Position.
       Get_Contact_Local_Velocity_At_Position :
         access function
           (Self        : in out Extended;
            Contact_Idx : Integer)
           return Godot.Vector2 := null;
+      --  Overridable version of PhysicsDirectBodyState2D.Get_Contact_Collider.
       Get_Contact_Collider :
         access function
           (Self        : in out Extended;
            Contact_Idx : Integer)
           return Godot.RID := null;
+      --  Overridable version of PhysicsDirectBodyState2D.Get_Contact_Collider_Position.
       Get_Contact_Collider_Position :
         access function
           (Self        : in out Extended;
            Contact_Idx : Integer)
           return Godot.Vector2 := null;
+      --  Overridable version of PhysicsDirectBodyState2D.Get_Contact_Collider_Id.
       Get_Contact_Collider_Id :
         access function
           (Self        : in out Extended;
            Contact_Idx : Integer)
           return Interfaces.Unsigned_64 := null;
+      --  Overridable version of PhysicsDirectBodyState2D.Get_Contact_Collider_Object.
       Get_Contact_Collider_Object :
         access function
           (Self        : in out Extended;
            Contact_Idx : Integer)
           return Godot.Object.Object'Class := null;
+      --  Overridable version of PhysicsDirectBodyState2D.Get_Contact_Collider_Shape.
       Get_Contact_Collider_Shape :
         access function
           (Self        : in out Extended;
            Contact_Idx : Integer)
           return Integer := null;
+      --  Overridable version of PhysicsDirectBodyState2D.Get_Contact_Collider_Velocity_At_Position.
       Get_Contact_Collider_Velocity_At_Position :
         access function
           (Self        : in out Extended;
            Contact_Idx : Integer)
           return Godot.Vector2 := null;
+      --  Overridable version of PhysicsDirectBodyState2D.Get_Contact_Impulse.
       Get_Contact_Impulse :
         access function
           (Self        : in out Extended;
            Contact_Idx : Integer)
           return Godot.Vector2 := null;
+      --  Implement to override the behavior of PhysicsDirectBodyState2D.step and its respective getter.
       Get_Step :
         access function
           (Self : in out Extended)
           return Float := null;
+      --  Overridable version of PhysicsDirectBodyState2D.Integrate_Forces.
       Integrate_Forces :
         access procedure
           (Self : in out Extended) := null;
+      --  Overridable version of PhysicsDirectBodyState2D.Get_Space_State.
       Get_Space_State :
         access function
           (Self : in out Extended)

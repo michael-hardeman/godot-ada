@@ -10,101 +10,198 @@ with Interfaces;
 
 package Godot.XRBodyTracker is
 
+   --  A tracked body in XR.
+   --
+   --  A body tracking system will create an instance of this object and add it to the XRServer. This tracking
+   --  system will then obtain skeleton data, convert it to the Godot Humanoid skeleton and store this data on
+   --  the XRBodyTracker object.
+   --  Use XRBodyModifier3D to animate a body mesh using body tracking data.
    type XRBodyTracker is new Godot.XRPositionalTracker.XRPositionalTracker with null record;
 
    type BodyFlags is new Interfaces.Unsigned_64;
+   --  Upper body tracking supported.
    BODY_FLAG_UPPER_BODY_SUPPORTED : constant BodyFlags := 1;
+   --  Lower body tracking supported.
    BODY_FLAG_LOWER_BODY_SUPPORTED : constant BodyFlags := 2;
+   --  Hand tracking supported.
    BODY_FLAG_HANDS_SUPPORTED      : constant BodyFlags := 4;
 
    type Joint is
+      --  Root joint.
      (JOINT_ROOT,
+      --  Hips joint.
       JOINT_HIPS,
+      --  Spine joint.
       JOINT_SPINE,
+      --  Chest joint.
       JOINT_CHEST,
+      --  Upper chest joint.
       JOINT_UPPER_CHEST,
+      --  Neck joint.
       JOINT_NECK,
+      --  Head joint.
       JOINT_HEAD,
+      --  Head tip joint.
       JOINT_HEAD_TIP,
+      --  Left shoulder joint.
       JOINT_LEFT_SHOULDER,
+      --  Left upper arm joint.
       JOINT_LEFT_UPPER_ARM,
+      --  Left lower arm joint.
       JOINT_LEFT_LOWER_ARM,
+      --  Right shoulder joint.
       JOINT_RIGHT_SHOULDER,
+      --  Right upper arm joint.
       JOINT_RIGHT_UPPER_ARM,
+      --  Right lower arm joint.
       JOINT_RIGHT_LOWER_ARM,
+      --  Left upper leg joint.
       JOINT_LEFT_UPPER_LEG,
+      --  Left lower leg joint.
       JOINT_LEFT_LOWER_LEG,
+      --  Left foot joint.
       JOINT_LEFT_FOOT,
+      --  Left toes joint.
       JOINT_LEFT_TOES,
+      --  Right upper leg joint.
       JOINT_RIGHT_UPPER_LEG,
+      --  Right lower leg joint.
       JOINT_RIGHT_LOWER_LEG,
+      --  Right foot joint.
       JOINT_RIGHT_FOOT,
+      --  Right toes joint.
       JOINT_RIGHT_TOES,
+      --  Left hand joint.
       JOINT_LEFT_HAND,
+      --  Left palm joint.
       JOINT_LEFT_PALM,
+      --  Left wrist joint.
       JOINT_LEFT_WRIST,
+      --  Left thumb metacarpal joint.
       JOINT_LEFT_THUMB_METACARPAL,
+      --  Left thumb phalanx proximal joint.
       JOINT_LEFT_THUMB_PHALANX_PROXIMAL,
+      --  Left thumb phalanx distal joint.
       JOINT_LEFT_THUMB_PHALANX_DISTAL,
+      --  Left thumb tip joint.
       JOINT_LEFT_THUMB_TIP,
+      --  Left index finger metacarpal joint.
       JOINT_LEFT_INDEX_FINGER_METACARPAL,
+      --  Left index finger phalanx proximal joint.
       JOINT_LEFT_INDEX_FINGER_PHALANX_PROXIMAL,
+      --  Left index finger phalanx intermediate joint.
       JOINT_LEFT_INDEX_FINGER_PHALANX_INTERMEDIATE,
+      --  Left index finger phalanx distal joint.
       JOINT_LEFT_INDEX_FINGER_PHALANX_DISTAL,
+      --  Left index finger tip joint.
       JOINT_LEFT_INDEX_FINGER_TIP,
+      --  Left middle finger metacarpal joint.
       JOINT_LEFT_MIDDLE_FINGER_METACARPAL,
+      --  Left middle finger phalanx proximal joint.
       JOINT_LEFT_MIDDLE_FINGER_PHALANX_PROXIMAL,
+      --  Left middle finger phalanx intermediate joint.
       JOINT_LEFT_MIDDLE_FINGER_PHALANX_INTERMEDIATE,
+      --  Left middle finger phalanx distal joint.
       JOINT_LEFT_MIDDLE_FINGER_PHALANX_DISTAL,
+      --  Left middle finger tip joint.
       JOINT_LEFT_MIDDLE_FINGER_TIP,
+      --  Left ring finger metacarpal joint.
       JOINT_LEFT_RING_FINGER_METACARPAL,
+      --  Left ring finger phalanx proximal joint.
       JOINT_LEFT_RING_FINGER_PHALANX_PROXIMAL,
+      --  Left ring finger phalanx intermediate joint.
       JOINT_LEFT_RING_FINGER_PHALANX_INTERMEDIATE,
+      --  Left ring finger phalanx distal joint.
       JOINT_LEFT_RING_FINGER_PHALANX_DISTAL,
+      --  Left ring finger tip joint.
       JOINT_LEFT_RING_FINGER_TIP,
+      --  Left pinky finger metacarpal joint.
       JOINT_LEFT_PINKY_FINGER_METACARPAL,
+      --  Left pinky finger phalanx proximal joint.
       JOINT_LEFT_PINKY_FINGER_PHALANX_PROXIMAL,
+      --  Left pinky finger phalanx intermediate joint.
       JOINT_LEFT_PINKY_FINGER_PHALANX_INTERMEDIATE,
+      --  Left pinky finger phalanx distal joint.
       JOINT_LEFT_PINKY_FINGER_PHALANX_DISTAL,
+      --  Left pinky finger tip joint.
       JOINT_LEFT_PINKY_FINGER_TIP,
+      --  Right hand joint.
       JOINT_RIGHT_HAND,
+      --  Right palm joint.
       JOINT_RIGHT_PALM,
+      --  Right wrist joint.
       JOINT_RIGHT_WRIST,
+      --  Right thumb metacarpal joint.
       JOINT_RIGHT_THUMB_METACARPAL,
+      --  Right thumb phalanx proximal joint.
       JOINT_RIGHT_THUMB_PHALANX_PROXIMAL,
+      --  Right thumb phalanx distal joint.
       JOINT_RIGHT_THUMB_PHALANX_DISTAL,
+      --  Right thumb tip joint.
       JOINT_RIGHT_THUMB_TIP,
+      --  Right index finger metacarpal joint.
       JOINT_RIGHT_INDEX_FINGER_METACARPAL,
+      --  Right index finger phalanx proximal joint.
       JOINT_RIGHT_INDEX_FINGER_PHALANX_PROXIMAL,
+      --  Right index finger phalanx intermediate joint.
       JOINT_RIGHT_INDEX_FINGER_PHALANX_INTERMEDIATE,
+      --  Right index finger phalanx distal joint.
       JOINT_RIGHT_INDEX_FINGER_PHALANX_DISTAL,
+      --  Right index finger tip joint.
       JOINT_RIGHT_INDEX_FINGER_TIP,
+      --  Right middle finger metacarpal joint.
       JOINT_RIGHT_MIDDLE_FINGER_METACARPAL,
+      --  Right middle finger phalanx proximal joint.
       JOINT_RIGHT_MIDDLE_FINGER_PHALANX_PROXIMAL,
+      --  Right middle finger phalanx intermediate joint.
       JOINT_RIGHT_MIDDLE_FINGER_PHALANX_INTERMEDIATE,
+      --  Right middle finger phalanx distal joint.
       JOINT_RIGHT_MIDDLE_FINGER_PHALANX_DISTAL,
+      --  Right middle finger tip joint.
       JOINT_RIGHT_MIDDLE_FINGER_TIP,
+      --  Right ring finger metacarpal joint.
       JOINT_RIGHT_RING_FINGER_METACARPAL,
+      --  Right ring finger phalanx proximal joint.
       JOINT_RIGHT_RING_FINGER_PHALANX_PROXIMAL,
+      --  Right ring finger phalanx intermediate joint.
       JOINT_RIGHT_RING_FINGER_PHALANX_INTERMEDIATE,
+      --  Right ring finger phalanx distal joint.
       JOINT_RIGHT_RING_FINGER_PHALANX_DISTAL,
+      --  Right ring finger tip joint.
       JOINT_RIGHT_RING_FINGER_TIP,
+      --  Right pinky finger metacarpal joint.
       JOINT_RIGHT_PINKY_FINGER_METACARPAL,
+      --  Right pinky finger phalanx proximal joint.
       JOINT_RIGHT_PINKY_FINGER_PHALANX_PROXIMAL,
+      --  Right pinky finger phalanx intermediate joint.
       JOINT_RIGHT_PINKY_FINGER_PHALANX_INTERMEDIATE,
+      --  Right pinky finger phalanx distal joint.
       JOINT_RIGHT_PINKY_FINGER_PHALANX_DISTAL,
+      --  Right pinky finger tip joint.
       JOINT_RIGHT_PINKY_FINGER_TIP,
+      --  Lower chest joint.
       JOINT_LOWER_CHEST,
+      --  Left scapula joint.
       JOINT_LEFT_SCAPULA,
+      --  Left wrist twist joint.
       JOINT_LEFT_WRIST_TWIST,
+      --  Right scapula joint.
       JOINT_RIGHT_SCAPULA,
+      --  Right wrist twist joint.
       JOINT_RIGHT_WRIST_TWIST,
+      --  Left foot twist joint.
       JOINT_LEFT_FOOT_TWIST,
+      --  Left heel joint.
       JOINT_LEFT_HEEL,
+      --  Left middle foot joint.
       JOINT_LEFT_MIDDLE_FOOT,
+      --  Right foot twist joint.
       JOINT_RIGHT_FOOT_TWIST,
+      --  Right heel joint.
       JOINT_RIGHT_HEEL,
+      --  Right middle foot joint.
       JOINT_RIGHT_MIDDLE_FOOT,
+      --  Represents the size of the Joint enum.
       JOINT_MAX);
    for Joint use
      (JOINT_ROOT => 0,
@@ -198,36 +295,48 @@ package Godot.XRBodyTracker is
    for Joint'Size use 64;
 
    type JointFlags is new Interfaces.Unsigned_64;
+   --  The joint's orientation data is valid.
    JOINT_FLAG_ORIENTATION_VALID   : constant JointFlags := 1;
+   --  The joint's orientation is actively tracked. May not be set if tracking has been temporarily lost.
    JOINT_FLAG_ORIENTATION_TRACKED : constant JointFlags := 2;
+   --  The joint's position data is valid.
    JOINT_FLAG_POSITION_VALID      : constant JointFlags := 4;
+   --  The joint's position is actively tracked. May not be set if tracking has been temporarily lost.
    JOINT_FLAG_POSITION_TRACKED    : constant JointFlags := 8;
 
    --  A new XRBodyTracker, like XRBodyTracker.new () in GDScript.
    function Create return XRBodyTracker'Class;
 
+   --  If true, the body tracking data is valid.
    procedure Set_Has_Tracking_Data (Self : Godot.XRBodyTracker.XRBodyTracker; Has_Data : Boolean);
 
+   --  If true, the body tracking data is valid.
    function Get_Has_Tracking_Data (Self : Godot.XRBodyTracker.XRBodyTracker) return Boolean;
 
+   --  The type of body tracking data captured.
    procedure Set_Body_Flags (Self : Godot.XRBodyTracker.XRBodyTracker; Flags : Godot.XRBodyTracker.BodyFlags);
 
+   --  The type of body tracking data captured.
    function Get_Body_Flags (Self : Godot.XRBodyTracker.XRBodyTracker) return Godot.XRBodyTracker.BodyFlags;
 
+   --  Sets flags about the validity of the tracking data for the given body joint.
    procedure Set_Joint_Flags
      (Self        : Godot.XRBodyTracker.XRBodyTracker;
       Joint_Value : Godot.XRBodyTracker.Joint;
       Flags       : Godot.XRBodyTracker.JointFlags);
 
+   --  Returns flags about the validity of the tracking data for the given body joint.
    function Get_Joint_Flags
      (Self        : Godot.XRBodyTracker.XRBodyTracker;
       Joint_Value : Godot.XRBodyTracker.Joint) return Godot.XRBodyTracker.JointFlags;
 
+   --  Sets the transform for the given body joint.
    procedure Set_Joint_Transform
      (Self        : Godot.XRBodyTracker.XRBodyTracker;
       Joint_Value : Godot.XRBodyTracker.Joint;
       Transform   : Godot.Transform3D);
 
+   --  Returns the transform for the given body joint.
    function Get_Joint_Transform
      (Self        : Godot.XRBodyTracker.XRBodyTracker;
       Joint_Value : Godot.XRBodyTracker.Joint) return Godot.Transform3D;

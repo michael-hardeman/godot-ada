@@ -10,29 +10,44 @@ limited with Godot.RDPipelineShader;
 
 package Godot.RDHitGroup is
 
+   --  Hit group (used by RenderingDevice).
+   --
+   --  Defines a hit group for use with RenderingDevice.Raytracing_Pipeline_Create.
+   --  A hit group combines shaders that are executed when a ray intersects geometry. It may include a
+   --  closest-hit shader, any-hit shader, and intersection shader.
+   --  Hit groups are referenced by index when populating hit shader binding tables using
+   --  RenderingDevice.Hit_Sbt_Range_Update.
    type RDHitGroup is new Godot.RefCounted.RefCounted with null record;
 
    --  A new RDHitGroup, like RDHitGroup.new () in GDScript.
    function Create return RDHitGroup'Class;
 
+   --  Closest-hit shader for this hit group. Executed for the closest intersection. Can be null.
    procedure Set_Closest_Hit_Shader
      (Self     : Godot.RDHitGroup.RDHitGroup;
       P_Member : Godot.RDPipelineShader.RDPipelineShader'Class);
 
+   --  Closest-hit shader for this hit group. Executed for the closest intersection. Can be null.
    function Get_Closest_Hit_Shader
      (Self : Godot.RDHitGroup.RDHitGroup) return Godot.RDPipelineShader.RDPipelineShader'Class;
 
+   --  Any-hit shader for this hit group. Executed for each potential intersection. Can be null.
    procedure Set_Any_Hit_Shader
      (Self     : Godot.RDHitGroup.RDHitGroup;
       P_Member : Godot.RDPipelineShader.RDPipelineShader'Class);
 
+   --  Any-hit shader for this hit group. Executed for each potential intersection. Can be null.
    function Get_Any_Hit_Shader
      (Self : Godot.RDHitGroup.RDHitGroup) return Godot.RDPipelineShader.RDPipelineShader'Class;
 
+   --  Intersection shader for this hit group. Required for non-triangle geometry. Must be null when using for
+   --  triangle geometry.
    procedure Set_Intersection_Shader
      (Self     : Godot.RDHitGroup.RDHitGroup;
       P_Member : Godot.RDPipelineShader.RDPipelineShader'Class);
 
+   --  Intersection shader for this hit group. Required for non-triangle geometry. Must be null when using for
+   --  triangle geometry.
    function Get_Intersection_Shader
      (Self : Godot.RDHitGroup.RDHitGroup) return Godot.RDPipelineShader.RDPipelineShader'Class;
 

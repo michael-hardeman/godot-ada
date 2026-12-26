@@ -10,17 +10,41 @@ with Interfaces;
 
 package Godot.OpenXRInterface is
 
+   --  Our OpenXR interface.
+   --
+   --  The OpenXR interface allows Godot to interact with OpenXR runtimes and make it possible to create XR
+   --  experiences and games.
+   --  Due to the needs of OpenXR this interface works slightly different than other plugin based XR interfaces.
+   --  It needs to be initialized when Godot starts. You need to enable OpenXR, settings for this can be found in
+   --  your games project settings under the XR heading. You do need to mark a viewport for use with XR in order
+   --  for Godot to know which render result should be output to the headset.
    type OpenXRInterface is new Godot.XRInterface.XRInterface with null record;
 
    type SessionState is
+      --  The state of the session is unknown, we haven't tried setting up OpenXR yet.
      (SESSION_STATE_UNKNOWN,
+      --  The initial state after the OpenXR session is created or after the session is destroyed.
       SESSION_STATE_IDLE,
+      --  OpenXR is ready to begin our session. session_begun is emitted when we change to this state.
       SESSION_STATE_READY,
+      --  The application has synched its frame loop with the runtime but we're not rendering anything.
+      --  session_synchronized is emitted when we change to this state.
       SESSION_STATE_SYNCHRONIZED,
+      --  The application has synched its frame loop with the runtime and we're rendering output to the user,
+      --  however we receive no user input. session_visible is emitted when we change to this state.
+      --  Note: This is the current state just before we get the focused state, whenever the user opens a
+      --  system menu, switches to another application, or takes off their headset.
       SESSION_STATE_VISIBLE,
+      --  The application has synched its frame loop with the runtime, we're rendering output to the user and
+      --  we're receiving XR input. session_focussed is emitted when we change to this state.
+      --  Note: This is the state OpenXR will be in when the user can fully interact with your game.
       SESSION_STATE_FOCUSED,
+      --  Our session is being stopped. session_stopping is emitted when we change to this state.
       SESSION_STATE_STOPPING,
+      --  The session is about to be lost. session_loss_pending is emitted when we change to this state.
       SESSION_STATE_LOSS_PENDING,
+      --  The OpenXR instance is about to be destroyed and we're exiting. instance_exiting is emitted when we
+      --  change to this state.
       SESSION_STATE_EXITING);
    for SessionState use
      (SESSION_STATE_UNKNOWN => 0,
@@ -35,10 +59,15 @@ package Godot.OpenXRInterface is
    for SessionState'Size use 64;
 
    type ViewConfiguration is
+      --  Our XR output configuration is monoscopic.
      (VIEW_CONFIGURATION_MONO,
+      --  Our XR output configuration is stereoscopic.
       VIEW_CONFIGURATION_STEREO,
+      --  Our XR output configuration is stereoscopic with an additional foveated inset render.
       VIEW_CONFIGURATION_STEREO_WITH_INSET,
+      --  Our XR output configuration has not yet been determined.
       VIEW_CONFIGURATION_UNSET,
+      --  Our XR output configuration is unknown.
       VIEW_CONFIGURATION_UNKNOWN);
    for ViewConfiguration use
      (VIEW_CONFIGURATION_MONO => 0,
@@ -49,8 +78,11 @@ package Godot.OpenXRInterface is
    for ViewConfiguration'Size use 64;
 
    type Hand is
+      --  Left hand.
      (HAND_LEFT,
+      --  Right hand.
       HAND_RIGHT,
+      --  Maximum value for the hand enum.
       HAND_MAX);
    for Hand use
      (HAND_LEFT => 0,
@@ -59,8 +91,12 @@ package Godot.OpenXRInterface is
    for Hand'Size use 64;
 
    type HandMotionRange is
+      --  Full hand range, if user closes their hands, we make a full fist.
      (HAND_MOTION_RANGE_UNOBSTRUCTED,
+      --  Conform to controller, if user closes their hands, the tracked data conforms to the shape of the
+      --  controller.
       HAND_MOTION_RANGE_CONFORM_TO_CONTROLLER,
+      --  Maximum value for the motion range enum.
       HAND_MOTION_RANGE_MAX);
    for HandMotionRange use
      (HAND_MOTION_RANGE_UNOBSTRUCTED => 0,
@@ -69,9 +105,14 @@ package Godot.OpenXRInterface is
    for HandMotionRange'Size use 64;
 
    type HandTrackedSource is
+      --  The source of hand tracking data is unknown (the extension is likely unsupported).
      (HAND_TRACKED_SOURCE_UNKNOWN,
+      --  The source of hand tracking is unobstructed, this means that an accurate method of hand tracking is
+      --  used, e.g. optical hand tracking, data gloves, etc.
       HAND_TRACKED_SOURCE_UNOBSTRUCTED,
+      --  The source of hand tracking is a controller, bone positions are inferred from controller inputs.
       HAND_TRACKED_SOURCE_CONTROLLER,
+      --  Represents the size of the HandTrackedSource enum.
       HAND_TRACKED_SOURCE_MAX);
    for HandTrackedSource use
      (HAND_TRACKED_SOURCE_UNKNOWN => 0,
@@ -81,32 +122,59 @@ package Godot.OpenXRInterface is
    for HandTrackedSource'Size use 64;
 
    type HandJoints is
+      --  Palm joint.
      (HAND_JOINT_PALM,
+      --  Wrist joint.
       HAND_JOINT_WRIST,
+      --  Thumb metacarpal joint.
       HAND_JOINT_THUMB_METACARPAL,
+      --  Thumb proximal joint.
       HAND_JOINT_THUMB_PROXIMAL,
+      --  Thumb distal joint.
       HAND_JOINT_THUMB_DISTAL,
+      --  Thumb tip joint.
       HAND_JOINT_THUMB_TIP,
+      --  Index finger metacarpal joint.
       HAND_JOINT_INDEX_METACARPAL,
+      --  Index finger phalanx proximal joint.
       HAND_JOINT_INDEX_PROXIMAL,
+      --  Index finger phalanx intermediate joint.
       HAND_JOINT_INDEX_INTERMEDIATE,
+      --  Index finger phalanx distal joint.
       HAND_JOINT_INDEX_DISTAL,
+      --  Index finger tip joint.
       HAND_JOINT_INDEX_TIP,
+      --  Middle finger metacarpal joint.
       HAND_JOINT_MIDDLE_METACARPAL,
+      --  Middle finger phalanx proximal joint.
       HAND_JOINT_MIDDLE_PROXIMAL,
+      --  Middle finger phalanx intermediate joint.
       HAND_JOINT_MIDDLE_INTERMEDIATE,
+      --  Middle finger phalanx distal joint.
       HAND_JOINT_MIDDLE_DISTAL,
+      --  Middle finger tip joint.
       HAND_JOINT_MIDDLE_TIP,
+      --  Ring finger metacarpal joint.
       HAND_JOINT_RING_METACARPAL,
+      --  Ring finger phalanx proximal joint.
       HAND_JOINT_RING_PROXIMAL,
+      --  Ring finger phalanx intermediate joint.
       HAND_JOINT_RING_INTERMEDIATE,
+      --  Ring finger phalanx distal joint.
       HAND_JOINT_RING_DISTAL,
+      --  Ring finger tip joint.
       HAND_JOINT_RING_TIP,
+      --  Pinky finger metacarpal joint.
       HAND_JOINT_LITTLE_METACARPAL,
+      --  Pinky finger phalanx proximal joint.
       HAND_JOINT_LITTLE_PROXIMAL,
+      --  Pinky finger phalanx intermediate joint.
       HAND_JOINT_LITTLE_INTERMEDIATE,
+      --  Pinky finger phalanx distal joint.
       HAND_JOINT_LITTLE_DISTAL,
+      --  Pinky finger tip joint.
       HAND_JOINT_LITTLE_TIP,
+      --  Represents the size of the HandJoints enum.
       HAND_JOINT_MAX);
    for HandJoints use
      (HAND_JOINT_PALM => 0,
@@ -139,9 +207,17 @@ package Godot.OpenXRInterface is
    for HandJoints'Size use 64;
 
    type PerfSettingsLevel is
+      --  The application has entered a non-XR section (head-locked / static screen), during which power
+      --  savings are to be prioritized.
      (PERF_SETTINGS_LEVEL_POWER_SAVINGS,
+      --  The application has entered a low and stable complexity section, during which reducing power is more
+      --  important than occasional late rendering frames.
       PERF_SETTINGS_LEVEL_SUSTAINED_LOW,
+      --  The application has entered a high or dynamic complexity section, during which the XR Runtime
+      --  strives for consistent XR compositing and frame rendering within a thermally sustainable range.
       PERF_SETTINGS_LEVEL_SUSTAINED_HIGH,
+      --  The application has entered a section with very high complexity, during which the XR Runtime is
+      --  allowed to step up beyond the thermally sustainable range.
       PERF_SETTINGS_LEVEL_BOOST);
    for PerfSettingsLevel use
      (PERF_SETTINGS_LEVEL_POWER_SAVINGS => 0,
@@ -151,8 +227,11 @@ package Godot.OpenXRInterface is
    for PerfSettingsLevel'Size use 64;
 
    type PerfSettingsSubDomain is
+      --  The compositing performance within the runtime has reached a new level.
      (PERF_SETTINGS_SUB_DOMAIN_COMPOSITING,
+      --  The application rendering performance has reached a new level.
       PERF_SETTINGS_SUB_DOMAIN_RENDERING,
+      --  The temperature of the device has reached a new level.
       PERF_SETTINGS_SUB_DOMAIN_THERMAL);
    for PerfSettingsSubDomain use
      (PERF_SETTINGS_SUB_DOMAIN_COMPOSITING => 0,
@@ -161,8 +240,14 @@ package Godot.OpenXRInterface is
    for PerfSettingsSubDomain'Size use 64;
 
    type PerfSettingsNotificationLevel is
+      --  The sub-domain has reached a level where no further actions other than currently applied are
+      --  necessary.
      (PERF_SETTINGS_NOTIF_LEVEL_NORMAL,
+      --  The sub-domain has reached an early warning level where the application should start proactive
+      --  mitigation actions.
       PERF_SETTINGS_NOTIF_LEVEL_WARNING,
+      --  The sub-domain has reached a critical level where the application should start drastic mitigation
+      --  actions.
       PERF_SETTINGS_NOTIF_LEVEL_IMPAIRED);
    for PerfSettingsNotificationLevel use
      (PERF_SETTINGS_NOTIF_LEVEL_NORMAL => 0,
@@ -171,125 +256,207 @@ package Godot.OpenXRInterface is
    for PerfSettingsNotificationLevel'Size use 64;
 
    type HandJointFlags is new Interfaces.Unsigned_64;
+   --  No flags are set.
    HAND_JOINT_NONE                   : constant HandJointFlags := 0;
+   --  If set, the orientation data is valid, otherwise, the orientation data is unreliable and should not be
+   --  used.
    HAND_JOINT_ORIENTATION_VALID      : constant HandJointFlags := 1;
+   --  If set, the orientation data comes from tracking data, otherwise, the orientation data contains predicted
+   --  data.
    HAND_JOINT_ORIENTATION_TRACKED    : constant HandJointFlags := 2;
+   --  If set, the positional data is valid, otherwise, the positional data is unreliable and should not be used.
    HAND_JOINT_POSITION_VALID         : constant HandJointFlags := 4;
+   --  If set, the positional data comes from tracking data, otherwise, the positional data contains predicted
+   --  data.
    HAND_JOINT_POSITION_TRACKED       : constant HandJointFlags := 8;
+   --  If set, our linear velocity data is valid, otherwise, the linear velocity data is unreliable and should
+   --  not be used.
    HAND_JOINT_LINEAR_VELOCITY_VALID  : constant HandJointFlags := 16;
+   --  If set, our angular velocity data is valid, otherwise, the angular velocity data is unreliable and should
+   --  not be used.
    HAND_JOINT_ANGULAR_VELOCITY_VALID : constant HandJointFlags := 32;
 
    --  A new OpenXRInterface, like OpenXRInterface.new () in GDScript.
    function Create return OpenXRInterface'Class;
 
+   --  Returns the current state of our OpenXR session.
    function Get_Session_State
      (Self : Godot.OpenXRInterface.OpenXRInterface) return Godot.OpenXRInterface.SessionState;
 
+   --  Returns true if OpenXR's user presence extension is supported and enabled.
+   --  Note: This only returns a valid value after OpenXR has been initialized.
    function Is_User_Presence_Supported (Self : Godot.OpenXRInterface.OpenXRInterface) return Boolean;
 
+   --  Returns true if system has detected the presence of a user in the XR experience.
    function Is_User_Present (Self : Godot.OpenXRInterface.OpenXRInterface) return Boolean;
 
+   --  Gets the active view configuration.
+   --  Note: This will only return a valid value after OpenXR is initialized.
    function Get_Active_View_Configuration
      (Self : Godot.OpenXRInterface.OpenXRInterface) return Godot.OpenXRInterface.ViewConfiguration;
 
+   --  The display refresh rate for the current HMD. Only functional if this feature is supported by the OpenXR
+   --  runtime and after the interface has been initialized.
    function Get_Display_Refresh_Rate (Self : Godot.OpenXRInterface.OpenXRInterface) return Float;
 
+   --  The display refresh rate for the current HMD. Only functional if this feature is supported by the OpenXR
+   --  runtime and after the interface has been initialized.
    procedure Set_Display_Refresh_Rate (Self : Godot.OpenXRInterface.OpenXRInterface; Refresh_Rate : Float);
 
+   --  Returns the recommended render target size from the OpenXR runtime.
+   --  This may not match the current render target size returned by XRInterface.Get_Render_Target_Size.
    function Get_Recommended_Target_Size (Self : Godot.OpenXRInterface.OpenXRInterface) return Godot.Vector2;
 
+   --  The render size multiplier for the current HMD. Must be set before the interface has been initialized.
    function Get_Render_Target_Size_Multiplier (Self : Godot.OpenXRInterface.OpenXRInterface) return Long_Float;
 
+   --  The render size multiplier for the current HMD. Must be set before the interface has been initialized.
    procedure Set_Render_Target_Size_Multiplier
      (Self       : Godot.OpenXRInterface.OpenXRInterface;
       Multiplier : Long_Float);
 
+   --  Returns true if OpenXR's foveation extension is supported. The interface must be initialized before this
+   --  returns a valid value.
+   --  Note: When using the Vulkan rendering driver, Viewport.vrs_mode must be set to Viewport.VRS_XR to support
+   --  foveation.
    function Is_Foveation_Supported (Self : Godot.OpenXRInterface.OpenXRInterface) return Boolean;
 
+   --  The foveation level, from 0 (off) to 3 (high). The interface must be initialized before this is
+   --  accessible.
    function Get_Foveation_Level (Self : Godot.OpenXRInterface.OpenXRInterface) return Integer;
 
+   --  The foveation level, from 0 (off) to 3 (high). The interface must be initialized before this is
+   --  accessible.
    procedure Set_Foveation_Level (Self : Godot.OpenXRInterface.OpenXRInterface; Foveation_Level : Integer);
 
+   --  If true, enables dynamic foveation adjustment. The interface must be initialized before this is
+   --  accessible. If enabled, foveation will automatically be adjusted between low and foveation_level.
    function Get_Foveation_Dynamic (Self : Godot.OpenXRInterface.OpenXRInterface) return Boolean;
 
+   --  If true, enables dynamic foveation adjustment. The interface must be initialized before this is
+   --  accessible. If enabled, foveation will automatically be adjusted between low and foveation_level.
    procedure Set_Foveation_Dynamic (Self : Godot.OpenXRInterface.OpenXRInterface; Foveation_Dynamic : Boolean);
 
+   --  If true, enables subsampled images with foveation, which can provide a performance boost on Vulkan.
    function Get_Foveation_With_Subsampled_Images (Self : Godot.OpenXRInterface.OpenXRInterface) return Boolean;
 
+   --  If true, enables subsampled images with foveation, which can provide a performance boost on Vulkan.
    procedure Set_Foveation_With_Subsampled_Images (Self : Godot.OpenXRInterface.OpenXRInterface; Enabled : Boolean);
 
+   --  Returns true if the given action set is active.
    function Is_Action_Set_Active (Self : Godot.OpenXRInterface.OpenXRInterface; Name : Godot.GString) return Boolean;
 
+   --  Sets the given action set as active or inactive.
    procedure Set_Action_Set_Active
      (Self   : Godot.OpenXRInterface.OpenXRInterface;
       Name   : Godot.GString;
       Active : Boolean);
 
+   --  Returns a list of action sets registered with Godot (loaded from the action map at runtime).
    function Get_Action_Sets (Self : Godot.OpenXRInterface.OpenXRInterface) return Godot.GArray;
 
+   --  Returns a list of display refresh rates supported by the current HMD. Only returned if this feature is
+   --  supported by the OpenXR runtime and after the interface has been initialized.
    function Get_Available_Display_Refresh_Rates (Self : Godot.OpenXRInterface.OpenXRInterface) return Godot.GArray;
 
+   --  If handtracking is enabled and motion range is supported, sets the currently configured motion range for
+   --  Hand to Motion_Range.
    procedure Set_Motion_Range
      (Self         : Godot.OpenXRInterface.OpenXRInterface;
       Hand_Value   : Godot.OpenXRInterface.Hand;
       Motion_Range : Godot.OpenXRInterface.HandMotionRange);
 
+   --  If handtracking is enabled and motion range is supported, gets the currently configured motion range for
+   --  Hand.
    function Get_Motion_Range
      (Self       : Godot.OpenXRInterface.OpenXRInterface;
       Hand_Value : Godot.OpenXRInterface.Hand) return Godot.OpenXRInterface.HandMotionRange;
 
+   --  If handtracking is enabled and hand tracking source is supported, gets the source of the hand tracking
+   --  data for Hand.
    function Get_Hand_Tracking_Source
      (Self       : Godot.OpenXRInterface.OpenXRInterface;
       Hand_Value : Godot.OpenXRInterface.Hand) return Godot.OpenXRInterface.HandTrackedSource;
 
+   --  If handtracking is enabled, returns flags that inform us of the validity of the tracking data.
    function Get_Hand_Joint_Flags
      (Self       : Godot.OpenXRInterface.OpenXRInterface;
       Hand_Value : Godot.OpenXRInterface.Hand;
       Joint      : Godot.OpenXRInterface.HandJoints) return Godot.OpenXRInterface.HandJointFlags;
 
+   --  If handtracking is enabled, returns the rotation of a joint (Joint) of a hand (Hand) as provided by
+   --  OpenXR.
    function Get_Hand_Joint_Rotation
      (Self       : Godot.OpenXRInterface.OpenXRInterface;
       Hand_Value : Godot.OpenXRInterface.Hand;
       Joint      : Godot.OpenXRInterface.HandJoints) return Godot.Quaternion;
 
+   --  If handtracking is enabled, returns the position of a joint (Joint) of a hand (Hand) as provided by
+   --  OpenXR. This is relative to XROrigin3D without worldscale applied!
    function Get_Hand_Joint_Position
      (Self       : Godot.OpenXRInterface.OpenXRInterface;
       Hand_Value : Godot.OpenXRInterface.Hand;
       Joint      : Godot.OpenXRInterface.HandJoints) return Godot.Vector3;
 
+   --  If handtracking is enabled, returns the radius of a joint (Joint) of a hand (Hand) as provided by OpenXR.
+   --  This is without worldscale applied!
    function Get_Hand_Joint_Radius
      (Self       : Godot.OpenXRInterface.OpenXRInterface;
       Hand_Value : Godot.OpenXRInterface.Hand;
       Joint      : Godot.OpenXRInterface.HandJoints) return Float;
 
+   --  If handtracking is enabled, returns the linear velocity of a joint (Joint) of a hand (Hand) as provided by
+   --  OpenXR. This is relative to XROrigin3D without worldscale applied!
    function Get_Hand_Joint_Linear_Velocity
      (Self       : Godot.OpenXRInterface.OpenXRInterface;
       Hand_Value : Godot.OpenXRInterface.Hand;
       Joint      : Godot.OpenXRInterface.HandJoints) return Godot.Vector3;
 
+   --  If handtracking is enabled, returns the angular velocity of a joint (Joint) of a hand (Hand) as provided
+   --  by OpenXR. This is relative to XROrigin3D!
    function Get_Hand_Joint_Angular_Velocity
      (Self       : Godot.OpenXRInterface.OpenXRInterface;
       Hand_Value : Godot.OpenXRInterface.Hand;
       Joint      : Godot.OpenXRInterface.HandJoints) return Godot.Vector3;
 
+   --  Returns true if OpenXR's hand tracking is supported and enabled.
+   --  Note: This only returns a valid value after OpenXR has been initialized.
    function Is_Hand_Tracking_Supported (Self : Godot.OpenXRInterface.OpenXRInterface) return Boolean;
 
+   --  Returns true if OpenXR's hand interaction profile is supported and enabled.
+   --  Note: This only returns a valid value after OpenXR has been initialized.
    function Is_Hand_Interaction_Supported (Self : Godot.OpenXRInterface.OpenXRInterface) return Boolean;
 
+   --  Returns the capabilities of the eye gaze interaction extension.
+   --  Note: This only returns a valid value after OpenXR has been initialized.
    function Is_Eye_Gaze_Interaction_Supported (Self : Godot.OpenXRInterface.OpenXRInterface) return Boolean;
 
+   --  The minimum radius around the focal point where full quality is guaranteed if VRS is used as a percentage
+   --  of screen size.
+   --  Note: Mobile and Forward+ renderers only. Requires Viewport.vrs_mode to be set to Viewport.VRS_XR.
    function Get_Vrs_Min_Radius (Self : Godot.OpenXRInterface.OpenXRInterface) return Float;
 
+   --  The minimum radius around the focal point where full quality is guaranteed if VRS is used as a percentage
+   --  of screen size.
+   --  Note: Mobile and Forward+ renderers only. Requires Viewport.vrs_mode to be set to Viewport.VRS_XR.
    procedure Set_Vrs_Min_Radius (Self : Godot.OpenXRInterface.OpenXRInterface; Radius : Float);
 
+   --  The strength used to calculate the VRS density map. The greater this value, the more noticeable VRS is.
+   --  This improves performance at the cost of quality.
+   --  Note: Mobile and Forward+ renderers only. Requires Viewport.vrs_mode to be set to Viewport.VRS_XR.
    function Get_Vrs_Strength (Self : Godot.OpenXRInterface.OpenXRInterface) return Float;
 
+   --  The strength used to calculate the VRS density map. The greater this value, the more noticeable VRS is.
+   --  This improves performance at the cost of quality.
+   --  Note: Mobile and Forward+ renderers only. Requires Viewport.vrs_mode to be set to Viewport.VRS_XR.
    procedure Set_Vrs_Strength (Self : Godot.OpenXRInterface.OpenXRInterface; Strength : Float);
 
+   --  Sets the CPU performance level of the OpenXR device.
    procedure Set_Cpu_Level
      (Self  : Godot.OpenXRInterface.OpenXRInterface;
       Level : Godot.OpenXRInterface.PerfSettingsLevel);
 
+   --  Sets the GPU performance level of the OpenXR device.
    procedure Set_Gpu_Level
      (Self  : Godot.OpenXRInterface.OpenXRInterface;
       Level : Godot.OpenXRInterface.PerfSettingsLevel);

@@ -10,12 +10,29 @@ limited with Godot.AudioEffectInstance;
 
 package Godot.AudioEffectFilter is
 
+   --  Base class for filters. Use effects that inherit this class instead of using it directly.
+   --
+   --  A "filter" controls the gain of frequencies, using cutoff_hz as a frequency threshold. Filters can help to
+   --  give room for each sound, and create interesting effects.
+   --  There are different types of filter that inherit this class:
+   --  Shelf filters: AudioEffectLowShelfFilter and AudioEffectHighShelfFilter
+   --  Band-pass and notch filters: AudioEffectBandPassFilter, AudioEffectBandLimitFilter, and
+   --  AudioEffectNotchFilter
+   --  Low/high-pass filters: AudioEffectLowPassFilter and AudioEffectHighPassFilter
    type AudioEffectFilter is new Godot.AudioEffect.AudioEffect with null record;
 
    type FilterDB is
+      --  Cutting off at 6 dB per octave. One octave is twice the frequency above cutoff_hz, or half the
+      --  frequency below cutoff_hz.
      (FILTER_6DB,
+      --  Cutting off at 12 dB per octave. One octave is twice the frequency above cutoff_hz, or half the
+      --  frequency below cutoff_hz.
       FILTER_12DB,
+      --  Cutting off at 18 dB per octave. One octave is twice the frequency above cutoff_hz, or half the
+      --  frequency below cutoff_hz.
       FILTER_18DB,
+      --  Cutting off at 24 dB per octave. One octave is twice the frequency above cutoff_hz, or half the
+      --  frequency below cutoff_hz.
       FILTER_24DB);
    for FilterDB use
      (FILTER_6DB => 0,
@@ -27,20 +44,44 @@ package Godot.AudioEffectFilter is
    --  A new AudioEffectFilter, like AudioEffectFilter.new () in GDScript.
    function Create return AudioEffectFilter'Class;
 
+   --  Frequency threshold for the filter, in Hz. Value can range from 1 to 20500.
    procedure Set_Cutoff (Self : Godot.AudioEffectFilter.AudioEffectFilter; Freq : Float);
 
+   --  Frequency threshold for the filter, in Hz. Value can range from 1 to 20500.
    function Get_Cutoff (Self : Godot.AudioEffectFilter.AudioEffectFilter) return Float;
 
+   --  Gain at or directly next to the cutoff_hz frequency threshold. Value can range from 0 to 1.
+   --  Its exact behavior depends on the selected filter type:
+   --  - For shelf filters, it accentuates or masks the order by increasing frequencies right next to the
+   --  cutoff_hz frequency and decreasing frequencies on the opposite side.
+   --  - For the band-pass and notch filters, it widens or narrows the filter at the cutoff_hz frequency
+   --  threshold.
+   --  - For low/high-pass filters, it increases or decreases frequencies at the cutoff_hz frequency threshold.
    procedure Set_Resonance (Self : Godot.AudioEffectFilter.AudioEffectFilter; Amount : Float);
 
+   --  Gain at or directly next to the cutoff_hz frequency threshold. Value can range from 0 to 1.
+   --  Its exact behavior depends on the selected filter type:
+   --  - For shelf filters, it accentuates or masks the order by increasing frequencies right next to the
+   --  cutoff_hz frequency and decreasing frequencies on the opposite side.
+   --  - For the band-pass and notch filters, it widens or narrows the filter at the cutoff_hz frequency
+   --  threshold.
+   --  - For low/high-pass filters, it increases or decreases frequencies at the cutoff_hz frequency threshold.
    function Get_Resonance (Self : Godot.AudioEffectFilter.AudioEffectFilter) return Float;
 
+   --  Gain of the frequencies affected by the filter. This property is only available for
+   --  AudioEffectLowShelfFilter and AudioEffectHighShelfFilter. Value can range from 0 to 4.
    procedure Set_Gain (Self : Godot.AudioEffectFilter.AudioEffectFilter; Amount : Float);
 
+   --  Gain of the frequencies affected by the filter. This property is only available for
+   --  AudioEffectLowShelfFilter and AudioEffectHighShelfFilter. Value can range from 0 to 4.
    function Get_Gain (Self : Godot.AudioEffectFilter.AudioEffectFilter) return Float;
 
+   --  Steepness of the cutoff curve in dB per octave (twice the frequency above cutoff_hz, or half the frequency
+   --  below cutoff_hz), also known as the "order" of the filter. Higher orders have a more aggressive cutoff.
    procedure Set_Db (Self : Godot.AudioEffectFilter.AudioEffectFilter; Amount : Godot.AudioEffectFilter.FilterDB);
 
+   --  Steepness of the cutoff curve in dB per octave (twice the frequency above cutoff_hz, or half the frequency
+   --  below cutoff_hz), also known as the "order" of the filter. Higher orders have a more aggressive cutoff.
    function Get_Db (Self : Godot.AudioEffectFilter.AudioEffectFilter) return Godot.AudioEffectFilter.FilterDB;
 
    --  Make Extended, an Ada type derived from AudioEffectFilter, a new Godot class named Name. Give the
@@ -55,20 +96,33 @@ package Godot.AudioEffectFilter is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the AudioEffectInstance created when this effect is applied on a
+      --  bus in the editor's Audio panel, or through AudioServer.Add_Bus_Effect. (Godot's _instantiate; in
+      --  full: Godot.AudioEffect.Extension)
       Instantiate :
         access function
           (Self : in out Extended)
           return Godot.AudioEffectInstance.AudioEffectInstance'Class := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

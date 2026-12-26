@@ -9,6 +9,10 @@ with Godot.StyleBox;
 
 package Godot.StyleBoxEmpty is
 
+   --  An empty StyleBox (does not display anything).
+   --
+   --  An empty StyleBox that can be used to display nothing instead of the default style (e.g. it can "disable"
+   --  focus styles).
    type StyleBoxEmpty is new Godot.StyleBox.StyleBox with null record;
 
    --  A new StyleBoxEmpty, like StyleBoxEmpty.new () in GDScript.
@@ -35,6 +39,11 @@ package Godot.StyleBoxEmpty is
           (Self : in out Extended;
            Rect : Godot.Rect2)
           return Godot.Rect2 := null;
+      --  Virtual method to be implemented by the user. Returns a custom minimum size that the stylebox must
+      --  respect when drawing. By default Get_Minimum_Size only takes content margins into account. This
+      --  method can be overridden to add another size restriction. A combination of the default behavior and
+      --  the output of this method will be used, to account for both sizes. (Godot's _get_minimum_size; in
+      --  full: Godot.StyleBox.Extension)
       Get_Minimum_Size :
         access function
           (Self : in out Extended)
@@ -45,16 +54,26 @@ package Godot.StyleBoxEmpty is
            Point : Godot.Vector2;
            Rect  : Godot.Rect2)
           return Boolean := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

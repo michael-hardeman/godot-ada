@@ -9,23 +9,44 @@ with Godot.Signals;
 
 package Godot.TileSetSource is
 
+   --  Exposes a set of tiles for a TileSet resource.
+   --
+   --  Exposes a set of tiles for a TileSet resource.
+   --  Tiles in a source are indexed with two IDs, coordinates ID (of type Vector2i) and an alternative ID (of
+   --  type int), named according to their use in the TileSetAtlasSource class.
+   --  Depending on the TileSet source type, those IDs might have restrictions on their values, this is why the
+   --  base TileSetSource class only exposes getters for them.
+   --  You can iterate over all tiles exposed by a TileSetSource by first iterating over coordinates IDs using
+   --  Get_Tiles_Count and Get_Tile_Id, then over alternative IDs using Get_Alternative_Tiles_Count and
+   --  Get_Alternative_Tile_Id.
+   --  Warning: TileSetSource can only be added to one TileSet at the same time. Calling TileSet.Add_Source on a
+   --  second TileSet will remove the source from the first one.
    type TileSetSource is new Godot.Resource.Resource with null record;
 
+   --  Returns how many tiles this atlas source defines (not including alternative tiles).
    function Get_Tiles_Count (Self : Godot.TileSetSource.TileSetSource) return Integer;
 
+   --  Returns the tile coordinates ID of the tile with index Index.
    function Get_Tile_Id (Self : Godot.TileSetSource.TileSetSource; Index : Integer) return Godot.Vector2i;
 
+   --  Returns if this atlas has a tile with coordinates ID Atlas_Coords.
    function Has_Tile (Self : Godot.TileSetSource.TileSetSource; Atlas_Coords : Godot.Vector2i) return Boolean;
 
+   --  Returns the number of alternatives tiles for the coordinates ID Atlas_Coords.
+   --  For TileSetAtlasSource, this always return at least 1, as the base tile with ID 0 is always part of the
+   --  alternatives list.
+   --  Returns -1 if there is not tile at the given coords.
    function Get_Alternative_Tiles_Count
      (Self         : Godot.TileSetSource.TileSetSource;
       Atlas_Coords : Godot.Vector2i) return Integer;
 
+   --  Returns the alternative ID for the tile with coordinates ID Atlas_Coords at index Index.
    function Get_Alternative_Tile_Id
      (Self         : Godot.TileSetSource.TileSetSource;
       Atlas_Coords : Godot.Vector2i;
       Index        : Integer) return Integer;
 
+   --  Returns if the base tile at coordinates Atlas_Coords has an alternative with ID Alternative_Tile.
    function Has_Alternative_Tile
      (Self             : Godot.TileSetSource.TileSetSource;
       Atlas_Coords     : Godot.Vector2i;
@@ -42,16 +63,26 @@ package Godot.TileSetSource is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

@@ -10,33 +10,56 @@ limited with Godot.CanvasItem;
 
 package Godot.StyleBox is
 
+   --  Abstract base class for defining stylized boxes for UI elements.
+   --
+   --  StyleBox is an abstract base class for drawing stylized boxes for UI elements. It is used for panels,
+   --  buttons, LineEdit backgrounds, Tree backgrounds, etc. and also for testing a transparency mask for pointer
+   --  signals. If mask test fails on a StyleBox assigned as mask to a control, clicks and motion signals will go
+   --  through it to the one below.
+   --  Note: For control nodes that have Theme Properties, the focus StyleBox is displayed over the normal, hover
+   --  or pressed StyleBox. This makes the focus StyleBox more reusable across different nodes.
    type StyleBox is new Godot.Resource.Resource with null record;
 
    --  A new StyleBox, like StyleBox.new () in GDScript.
    function Create return StyleBox'Class;
 
+   --  Returns the minimum size that this stylebox can be shrunk to.
    function Get_Minimum_Size (Self : Godot.StyleBox.StyleBox) return Godot.Vector2;
 
+   --  Sets the default value of the specified Side to Offset pixels.
    procedure Set_Content_Margin
      (Self   : Godot.StyleBox.StyleBox;
       Margin : Godot.Global_Scope.Side;
       Offset : Float);
 
+   --  Sets the default margin to Offset pixels for all sides.
    procedure Set_Content_Margin_All (Self : Godot.StyleBox.StyleBox; Offset : Float);
 
+   --  Returns the default margin of the specified Side.
    function Get_Content_Margin (Self : Godot.StyleBox.StyleBox; Margin : Godot.Global_Scope.Side) return Float;
 
+   --  Returns the content margin offset for the specified Side.
+   --  Positive values reduce size inwards, unlike Control's margin values.
    function Get_Margin (Self : Godot.StyleBox.StyleBox; Margin : Godot.Global_Scope.Side) return Float;
 
+   --  Returns the "offset" of a stylebox. This helper function returns a value equivalent to
+   --  Vector2(style.get_margin(MARGIN_LEFT), style.get_margin(MARGIN_TOP)).
    function Get_Offset (Self : Godot.StyleBox.StyleBox) return Godot.Vector2;
 
+   --  Draws this stylebox using a canvas item identified by the given RID.
+   --  The RID value can either be the result of CanvasItem.Get_Canvas_Item called on an existing
+   --  CanvasItem-derived node, or directly from creating a canvas item in the RenderingServer with
+   --  RenderingServer.Canvas_Item_Create.
    procedure Draw
      (Self        : Godot.StyleBox.StyleBox;
       Canvas_Item : Godot.RID;
       Rect        : Godot.Rect2);
 
+   --  Returns the CanvasItem that handles its CanvasItem.NOTIFICATION_DRAW or CanvasItem.Draw callback at this
+   --  moment.
    function Get_Current_Item_Drawn (Self : Godot.StyleBox.StyleBox) return Godot.CanvasItem.CanvasItem'Class;
 
+   --  Test a position in a rectangle, return whether it passes the mask test.
    function Test_Mask
      (Self  : Godot.StyleBox.StyleBox;
       Point : Godot.Vector2;
@@ -63,6 +86,10 @@ package Godot.StyleBox is
           (Self : in out Extended;
            Rect : Godot.Rect2)
           return Godot.Rect2 := null;
+      --  Virtual method to be implemented by the user. Returns a custom minimum size that the stylebox must
+      --  respect when drawing. By default Get_Minimum_Size only takes content margins into account. This
+      --  method can be overridden to add another size restriction. A combination of the default behavior and
+      --  the output of this method will be used, to account for both sizes.
       Get_Minimum_Size :
         access function
           (Self : in out Extended)
@@ -73,16 +100,26 @@ package Godot.StyleBox is
            Point : Godot.Vector2;
            Rect  : Godot.Rect2)
           return Boolean := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

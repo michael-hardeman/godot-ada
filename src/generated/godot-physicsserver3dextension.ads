@@ -14,6 +14,11 @@ limited with Godot.PhysicsServer3DRenderingServerHandler;
 
 package Godot.PhysicsServer3DExtension is
 
+   --  Provides virtual methods that can be overridden to create custom PhysicsServer3D implementations.
+   --
+   --  This class extends PhysicsServer3D by providing additional virtual methods that can be overridden. When
+   --  these methods are overridden, they will be called instead of the internal methods of the physics server.
+   --  Intended for use with GDExtension to create custom implementations of PhysicsServer3D.
    type PhysicsServer3DExtension is new Godot.PhysicsServer3D.PhysicsServer3D with null record;
 
    --  A new PhysicsServer3DExtension, like PhysicsServer3DExtension.new () in GDScript.

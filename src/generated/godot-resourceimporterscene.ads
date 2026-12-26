@@ -9,6 +9,15 @@ with Godot.Signals;
 
 package Godot.ResourceImporterScene is
 
+   --  Imports a glTF, FBX, COLLADA, or Blender 3D scene.
+   --
+   --  See also ResourceImporterOBJ, which is used for OBJ models that can be imported as an independent Mesh or
+   --  a scene.
+   --  Additional options (such as extracting individual meshes or materials to files) are available in the
+   --  Advanced Import Settings dialog. This dialog can be accessed by double-clicking a 3D scene in the
+   --  FileSystem dock or by selecting a 3D scene in the FileSystem dock, going to the Import dock and choosing
+   --  Advanced.
+   --  Note: ResourceImporterScene is not used for PackedScenes, such as .tscn and .scn files.
    type ResourceImporterScene is new Godot.ResourceImporter.ResourceImporter with null record;
 
    --  A new ResourceImporterScene, like ResourceImporterScene.new () in GDScript.
@@ -26,6 +35,11 @@ package Godot.ResourceImporterScene is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when the engine compilation profile editor wants to check what build options an imported
+      --  resource needs. For example, ResourceImporterDynamicFont has a property called
+      --  ResourceImporterDynamicFont.multichannel_signed_distance_field, that depends on the engine to be
+      --  build with the "msdfgen" module. If that resource happened to be a custom one, it would be handled
+      --  like this: (Godot's _get_build_dependencies; in full: Godot.ResourceImporter.Extension)
       Get_Build_Dependencies :
         access function
           (Self : in out Extended;

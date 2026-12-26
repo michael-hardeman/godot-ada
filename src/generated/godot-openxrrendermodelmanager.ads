@@ -10,12 +10,24 @@ limited with Godot.InputEvent;
 
 package Godot.OpenXRRenderModelManager is
 
+   --  Helper node that will automatically manage displaying render models.
+   --
+   --  This helper node will automatically manage displaying render models. It will create new OpenXRRenderModel
+   --  nodes as controllers and other hand held devices are detected, and remove those nodes when they are
+   --  deactivated.
+   --  Note: If you want more control over this logic you can alternatively call
+   --  OpenXRRenderModelExtension.Render_Model_Get_All to obtain a list of active render model ids and create
+   --  OpenXRRenderModel instances for each render model id provided.
    type OpenXRRenderModelManager is new Godot.Node3D.Node3D with null record;
 
    type RenderModelTracker is
+      --  All active render models are shown regardless of what tracker they relate to.
      (RENDER_MODEL_TRACKER_ANY,
+      --  Only active render models are shown that are not related to any tracker we manage.
       RENDER_MODEL_TRACKER_NONE_SET,
+      --  Only active render models are shown that are related to the left hand tracker.
       RENDER_MODEL_TRACKER_LEFT_HAND,
+      --  Only active render models are shown that are related to the right hand tracker.
       RENDER_MODEL_TRACKER_RIGHT_HAND);
    for RenderModelTracker use
      (RENDER_MODEL_TRACKER_ANY => 0,
@@ -27,17 +39,27 @@ package Godot.OpenXRRenderModelManager is
    --  A new OpenXRRenderModelManager, like OpenXRRenderModelManager.new () in GDScript.
    function Create return OpenXRRenderModelManager'Class;
 
+   --  Limits render models to the specified tracker. Include: 0 = All render models, 1 = Render models not
+   --  related to a tracker, 2 = Render models related to the left hand tracker, 3 = Render models related to the
+   --  right hand tracker.
    function Get_Tracker
      (Self : Godot.OpenXRRenderModelManager.OpenXRRenderModelManager)
      return Godot.OpenXRRenderModelManager.RenderModelTracker;
 
+   --  Limits render models to the specified tracker. Include: 0 = All render models, 1 = Render models not
+   --  related to a tracker, 2 = Render models related to the left hand tracker, 3 = Render models related to the
+   --  right hand tracker.
    procedure Set_Tracker
      (Self    : Godot.OpenXRRenderModelManager.OpenXRRenderModelManager;
       Tracker : Godot.OpenXRRenderModelManager.RenderModelTracker);
 
+   --  Position render models local to this pose (this will adjust the position of the render models container
+   --  node).
    function Get_Make_Local_To_Pose
      (Self : Godot.OpenXRRenderModelManager.OpenXRRenderModelManager) return Godot.GString;
 
+   --  Position render models local to this pose (this will adjust the position of the render models container
+   --  node).
    procedure Set_Make_Local_To_Pose
      (Self               : Godot.OpenXRRenderModelManager.OpenXRRenderModelManager;
       Make_Local_To_Pose : Godot.GString);
@@ -54,47 +76,82 @@ package Godot.OpenXRRenderModelManager is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

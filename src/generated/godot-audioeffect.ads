@@ -10,6 +10,13 @@ limited with Godot.AudioEffectInstance;
 
 package Godot.AudioEffect is
 
+   --  Base class for audio effect resources.
+   --
+   --  The base Resource for every audio effect. In the editor, an audio effect can be added to the current bus
+   --  layout through the Audio panel. At run-time, it is also possible to manipulate audio effects through
+   --  AudioServer.Add_Bus_Effect, AudioServer.Remove_Bus_Effect, and AudioServer.Get_Bus_Effect.
+   --  When applied on a bus, an audio effect creates a corresponding AudioEffectInstance. The instance is
+   --  directly responsible for manipulating sound, based on the original audio effect's properties.
    type AudioEffect is new Godot.Resource.Resource with null record;
 
    --  A new AudioEffect, like AudioEffect.new () in GDScript.
@@ -26,20 +33,46 @@ package Godot.AudioEffect is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the AudioEffectInstance created when this effect is applied on a
+      --  bus in the editor's Audio panel, or through AudioServer.Add_Bus_Effect.
+      --
+      --    extends AudioEffect
+      --
+      --    @export var strength = 4.0
+      --
+      --    func _instantiate():
+      --        var effect = CustomAudioEffectInstance.new()
+      --        effect.base = self
+      --
+      --        return effect
+      --
+      --  Note: It is recommended to keep a reference to the original AudioEffect in the new instance.
+      --  Depending on the implementation this allows the effect instance to listen for changes at run-time
+      --  and be modified accordingly.
       Instantiate :
         access function
           (Self : in out Extended)
           return Godot.AudioEffectInstance.AudioEffectInstance'Class := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

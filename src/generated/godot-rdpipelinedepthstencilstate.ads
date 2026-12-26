@@ -11,161 +11,221 @@ limited with Godot.RenderingDevice;
 
 package Godot.RDPipelineDepthStencilState is
 
+   --  Pipeline depth/stencil state (used by RenderingDevice).
+   --
+   --  RDPipelineDepthStencilState controls the way depth and stencil comparisons are performed when sampling
+   --  those values using RenderingDevice.
    type RDPipelineDepthStencilState is new Godot.RefCounted.RefCounted with null record;
 
    --  A new RDPipelineDepthStencilState, like RDPipelineDepthStencilState.new () in GDScript.
    function Create return RDPipelineDepthStencilState'Class;
 
+   --  If true, enables depth testing which allows objects to be automatically occluded by other objects based on
+   --  their depth. This also allows objects to be partially occluded by other objects. If false, objects will
+   --  appear in the order they were drawn (like in Godot's 2D renderer).
    procedure Set_Enable_Depth_Test
      (Self     : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState;
       P_Member : Boolean);
 
+   --  If true, enables depth testing which allows objects to be automatically occluded by other objects based on
+   --  their depth. This also allows objects to be partially occluded by other objects. If false, objects will
+   --  appear in the order they were drawn (like in Godot's 2D renderer).
    function Get_Enable_Depth_Test
      (Self : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState) return Boolean;
 
+   --  If true, writes to the depth buffer whenever the depth test returns true. Only works when
+   --  enable_depth_test is also true.
    procedure Set_Enable_Depth_Write
      (Self     : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState;
       P_Member : Boolean);
 
+   --  If true, writes to the depth buffer whenever the depth test returns true. Only works when
+   --  enable_depth_test is also true.
    function Get_Enable_Depth_Write
      (Self : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState) return Boolean;
 
+   --  The method used for comparing the previous and current depth values.
    procedure Set_Depth_Compare_Operator
      (Self     : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState;
       P_Member : Godot.RenderingDevice.CompareOperator);
 
+   --  The method used for comparing the previous and current depth values.
    function Get_Depth_Compare_Operator
      (Self : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState)
      return Godot.RenderingDevice.CompareOperator;
 
+   --  If true, each depth value will be tested to see if it is between depth_range_min and depth_range_max. If
+   --  it is outside of these values, it is discarded.
    procedure Set_Enable_Depth_Range
      (Self     : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState;
       P_Member : Boolean);
 
+   --  If true, each depth value will be tested to see if it is between depth_range_min and depth_range_max. If
+   --  it is outside of these values, it is discarded.
    function Get_Enable_Depth_Range
      (Self : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState) return Boolean;
 
+   --  The minimum depth that returns true for enable_depth_range.
    procedure Set_Depth_Range_Min
      (Self     : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState;
       P_Member : Float);
 
+   --  The minimum depth that returns true for enable_depth_range.
    function Get_Depth_Range_Min (Self : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState) return Float;
 
+   --  The maximum depth that returns true for enable_depth_range.
    procedure Set_Depth_Range_Max
      (Self     : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState;
       P_Member : Float);
 
+   --  The maximum depth that returns true for enable_depth_range.
    function Get_Depth_Range_Max (Self : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState) return Float;
 
+   --  If true, enables stencil testing. There are separate stencil buffers for front-facing triangles and
+   --  back-facing triangles. See properties that begin with "front_op" and properties with "back_op" for each.
    procedure Set_Enable_Stencil
      (Self     : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState;
       P_Member : Boolean);
 
+   --  If true, enables stencil testing. There are separate stencil buffers for front-facing triangles and
+   --  back-facing triangles. See properties that begin with "front_op" and properties with "back_op" for each.
    function Get_Enable_Stencil (Self : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState) return Boolean;
 
+   --  The operation to perform on the stencil buffer for front pixels that fail the stencil test.
    procedure Set_Front_Op_Fail
      (Self     : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState;
       P_Member : Godot.RenderingDevice.StencilOperation);
 
+   --  The operation to perform on the stencil buffer for front pixels that fail the stencil test.
    function Get_Front_Op_Fail
      (Self : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState)
      return Godot.RenderingDevice.StencilOperation;
 
+   --  The operation to perform on the stencil buffer for front pixels that pass the stencil test.
    procedure Set_Front_Op_Pass
      (Self     : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState;
       P_Member : Godot.RenderingDevice.StencilOperation);
 
+   --  The operation to perform on the stencil buffer for front pixels that pass the stencil test.
    function Get_Front_Op_Pass
      (Self : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState)
      return Godot.RenderingDevice.StencilOperation;
 
+   --  The operation to perform on the stencil buffer for front pixels that pass the stencil test but fail the
+   --  depth test.
    procedure Set_Front_Op_Depth_Fail
      (Self     : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState;
       P_Member : Godot.RenderingDevice.StencilOperation);
 
+   --  The operation to perform on the stencil buffer for front pixels that pass the stencil test but fail the
+   --  depth test.
    function Get_Front_Op_Depth_Fail
      (Self : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState)
      return Godot.RenderingDevice.StencilOperation;
 
+   --  The method used for comparing the previous front stencil value and front_op_reference.
    procedure Set_Front_Op_Compare
      (Self     : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState;
       P_Member : Godot.RenderingDevice.CompareOperator);
 
+   --  The method used for comparing the previous front stencil value and front_op_reference.
    function Get_Front_Op_Compare
      (Self : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState)
      return Godot.RenderingDevice.CompareOperator;
 
+   --  Selects which bits from the front stencil value will be compared.
    procedure Set_Front_Op_Compare_Mask
      (Self     : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState;
       P_Member : Interfaces.Unsigned_32);
 
+   --  Selects which bits from the front stencil value will be compared.
    function Get_Front_Op_Compare_Mask
      (Self : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState) return Interfaces.Unsigned_32;
 
+   --  Selects which bits from the front stencil value will be changed.
    procedure Set_Front_Op_Write_Mask
      (Self     : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState;
       P_Member : Interfaces.Unsigned_32);
 
+   --  Selects which bits from the front stencil value will be changed.
    function Get_Front_Op_Write_Mask
      (Self : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState) return Interfaces.Unsigned_32;
 
+   --  The value the previous front stencil value will be compared to.
    procedure Set_Front_Op_Reference
      (Self     : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState;
       P_Member : Interfaces.Unsigned_32);
 
+   --  The value the previous front stencil value will be compared to.
    function Get_Front_Op_Reference
      (Self : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState) return Interfaces.Unsigned_32;
 
+   --  The operation to perform on the stencil buffer for back pixels that fail the stencil test.
    procedure Set_Back_Op_Fail
      (Self     : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState;
       P_Member : Godot.RenderingDevice.StencilOperation);
 
+   --  The operation to perform on the stencil buffer for back pixels that fail the stencil test.
    function Get_Back_Op_Fail
      (Self : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState)
      return Godot.RenderingDevice.StencilOperation;
 
+   --  The operation to perform on the stencil buffer for back pixels that pass the stencil test.
    procedure Set_Back_Op_Pass
      (Self     : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState;
       P_Member : Godot.RenderingDevice.StencilOperation);
 
+   --  The operation to perform on the stencil buffer for back pixels that pass the stencil test.
    function Get_Back_Op_Pass
      (Self : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState)
      return Godot.RenderingDevice.StencilOperation;
 
+   --  The operation to perform on the stencil buffer for back pixels that pass the stencil test but fail the
+   --  depth test.
    procedure Set_Back_Op_Depth_Fail
      (Self     : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState;
       P_Member : Godot.RenderingDevice.StencilOperation);
 
+   --  The operation to perform on the stencil buffer for back pixels that pass the stencil test but fail the
+   --  depth test.
    function Get_Back_Op_Depth_Fail
      (Self : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState)
      return Godot.RenderingDevice.StencilOperation;
 
+   --  The method used for comparing the previous back stencil value and back_op_reference.
    procedure Set_Back_Op_Compare
      (Self     : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState;
       P_Member : Godot.RenderingDevice.CompareOperator);
 
+   --  The method used for comparing the previous back stencil value and back_op_reference.
    function Get_Back_Op_Compare
      (Self : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState)
      return Godot.RenderingDevice.CompareOperator;
 
+   --  Selects which bits from the back stencil value will be compared.
    procedure Set_Back_Op_Compare_Mask
      (Self     : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState;
       P_Member : Interfaces.Unsigned_32);
 
+   --  Selects which bits from the back stencil value will be compared.
    function Get_Back_Op_Compare_Mask
      (Self : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState) return Interfaces.Unsigned_32;
 
+   --  Selects which bits from the back stencil value will be changed.
    procedure Set_Back_Op_Write_Mask
      (Self     : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState;
       P_Member : Interfaces.Unsigned_32);
 
+   --  Selects which bits from the back stencil value will be changed.
    function Get_Back_Op_Write_Mask
      (Self : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState) return Interfaces.Unsigned_32;
 
+   --  The value the previous back stencil value will be compared to.
    procedure Set_Back_Op_Reference
      (Self     : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState;
       P_Member : Interfaces.Unsigned_32);
 
+   --  The value the previous back stencil value will be compared to.
    function Get_Back_Op_Reference
      (Self : Godot.RDPipelineDepthStencilState.RDPipelineDepthStencilState) return Interfaces.Unsigned_32;
 

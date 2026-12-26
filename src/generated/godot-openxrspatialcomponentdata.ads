@@ -10,15 +10,21 @@ with Interfaces;
 
 package Godot.OpenXRSpatialComponentData is
 
+   --  Object for storing OpenXR spatial entity component data.
+   --
+   --  Object for storing OpenXR spatial entity component data.
    type OpenXRSpatialComponentData is new Godot.RefCounted.RefCounted with null record;
 
    --  A new OpenXRSpatialComponentData, like OpenXRSpatialComponentData.new () in GDScript.
    function Create return OpenXRSpatialComponentData'Class;
 
+   --  Sets the expected capacity as provided by the spatial entities query system. Buffers should be initialized
+   --  with the correct storage.
    procedure Set_Capacity
      (Self     : Godot.OpenXRSpatialComponentData.OpenXRSpatialComponentData;
       Capacity : Interfaces.Unsigned_32);
 
+   --  Gets this OpenXRSpatialComponentData's XrSpatialComponentTypeEXT.
    function Get_Component_Type
      (Self : Godot.OpenXRSpatialComponentData.OpenXRSpatialComponentData) return Long_Long_Integer;
 
@@ -34,14 +40,19 @@ package Godot.OpenXRSpatialComponentData is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Sets the expected capacity as provided by the spatial entities query system. Buffers should be
+      --  initialized with the correct storage.
       Set_Capacity :
         access procedure
           (Self     : in out Extended;
            Capacity : Interfaces.Unsigned_32) := null;
+      --  Return the component type for the component we store data for.
       Get_Component_Type :
         access function
           (Self : in out Extended)
           return Interfaces.Unsigned_64 := null;
+      --  Return a pointer to the structure data that will be submitted along with the snapshot query. This
+      --  pointer must remain valid as long as this object is instantiated.
       Get_Structure_Data :
         access function
           (Self : in out Extended;

@@ -9,71 +9,99 @@ with Godot.Signals;
 
 package Godot.NavigationMeshSourceGeometryData2D is
 
+   --  Container for parsed source geometry data used in navigation mesh baking.
+   --
+   --  Container for parsed source geometry data used in navigation mesh baking.
    type NavigationMeshSourceGeometryData2D is new Godot.Resource.Resource with null record;
 
    --  A new NavigationMeshSourceGeometryData2D, like NavigationMeshSourceGeometryData2D.new () in GDScript.
    function Create return NavigationMeshSourceGeometryData2D'Class;
 
+   --  Clears the internal data.
    procedure Clear (Self : Godot.NavigationMeshSourceGeometryData2D.NavigationMeshSourceGeometryData2D);
 
+   --  Returns true when parsed source geometry data exists.
    function Has_Data
      (Self : Godot.NavigationMeshSourceGeometryData2D.NavigationMeshSourceGeometryData2D) return Boolean;
 
+   --  Sets all the traversable area outlines arrays.
    --  Godot types: Traversable_Outlines is Array[PackedVector2Array].
    procedure Set_Traversable_Outlines
      (Self                 : Godot.NavigationMeshSourceGeometryData2D.NavigationMeshSourceGeometryData2D;
       Traversable_Outlines : Godot.GArray);
 
+   --  Returns all the traversable area outlines arrays.
    --  Godot types: the result is Array[PackedVector2Array].
    function Get_Traversable_Outlines
      (Self : Godot.NavigationMeshSourceGeometryData2D.NavigationMeshSourceGeometryData2D) return Godot.GArray;
 
+   --  Sets all the obstructed area outlines arrays.
    --  Godot types: Obstruction_Outlines is Array[PackedVector2Array].
    procedure Set_Obstruction_Outlines
      (Self                 : Godot.NavigationMeshSourceGeometryData2D.NavigationMeshSourceGeometryData2D;
       Obstruction_Outlines : Godot.GArray);
 
+   --  Returns all the obstructed area outlines arrays.
    --  Godot types: the result is Array[PackedVector2Array].
    function Get_Obstruction_Outlines
      (Self : Godot.NavigationMeshSourceGeometryData2D.NavigationMeshSourceGeometryData2D) return Godot.GArray;
 
+   --  Appends another array of Traversable_Outlines at the end of the existing traversable outlines array.
    --  Godot types: Traversable_Outlines is Array[PackedVector2Array].
    procedure Append_Traversable_Outlines
      (Self                 : Godot.NavigationMeshSourceGeometryData2D.NavigationMeshSourceGeometryData2D;
       Traversable_Outlines : Godot.GArray);
 
+   --  Appends another array of Obstruction_Outlines at the end of the existing obstruction outlines array.
    --  Godot types: Obstruction_Outlines is Array[PackedVector2Array].
    procedure Append_Obstruction_Outlines
      (Self                 : Godot.NavigationMeshSourceGeometryData2D.NavigationMeshSourceGeometryData2D;
       Obstruction_Outlines : Godot.GArray);
 
+   --  Adds the outline points of a shape as traversable area.
    procedure Add_Traversable_Outline
      (Self          : Godot.NavigationMeshSourceGeometryData2D.NavigationMeshSourceGeometryData2D;
       Shape_Outline : Godot.PackedVector2Array);
 
+   --  Adds the outline points of a shape as obstructed area.
    procedure Add_Obstruction_Outline
      (Self          : Godot.NavigationMeshSourceGeometryData2D.NavigationMeshSourceGeometryData2D;
       Shape_Outline : Godot.PackedVector2Array);
 
+   --  Adds the geometry data of another NavigationMeshSourceGeometryData2D to the navigation mesh baking data.
    procedure Merge
      (Self           : Godot.NavigationMeshSourceGeometryData2D.NavigationMeshSourceGeometryData2D;
       Other_Geometry : Godot.NavigationMeshSourceGeometryData2D.NavigationMeshSourceGeometryData2D'Class);
 
+   --  Adds a projected obstruction shape to the source geometry. If Carve is true the carved shape will not be
+   --  affected by additional offsets (e.g. agent radius) of the navigation mesh baking process.
    procedure Add_Projected_Obstruction
      (Self     : Godot.NavigationMeshSourceGeometryData2D.NavigationMeshSourceGeometryData2D;
       Vertices : Godot.PackedVector2Array;
       Carve    : Boolean);
 
+   --  Clears all projected obstructions.
    procedure Clear_Projected_Obstructions
      (Self : Godot.NavigationMeshSourceGeometryData2D.NavigationMeshSourceGeometryData2D);
 
+   --  Sets the projected obstructions with an Array of Dictionaries with the following key value pairs:
+   --
+   --    "vertices" : PackedFloat32Array
+   --    "carve" : bool
    procedure Set_Projected_Obstructions
      (Self                   : Godot.NavigationMeshSourceGeometryData2D.NavigationMeshSourceGeometryData2D;
       Projected_Obstructions : Godot.GArray);
 
+   --  Returns the projected obstructions as an Array of dictionaries. Each Dictionary contains the following
+   --  entries:
+   --  - vertices - A PackedFloat32Array that defines the outline points of the projected shape.
+   --  - carve - A bool that defines how the projected shape affects the navigation mesh baking. If true the
+   --  projected shape will not be affected by addition offsets, e.g. agent radius.
    function Get_Projected_Obstructions
      (Self : Godot.NavigationMeshSourceGeometryData2D.NavigationMeshSourceGeometryData2D) return Godot.GArray;
 
+   --  Returns an axis-aligned bounding box that covers all the stored geometry data. The bounds are calculated
+   --  when calling this function with the result cached until further geometry changes are made.
    function Get_Bounds
      (Self : Godot.NavigationMeshSourceGeometryData2D.NavigationMeshSourceGeometryData2D) return Godot.Rect2;
 
@@ -89,16 +117,26 @@ package Godot.NavigationMeshSourceGeometryData2D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

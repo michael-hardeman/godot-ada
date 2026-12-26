@@ -10,13 +10,24 @@ limited with Godot.AudioEffectInstance;
 
 package Godot.AudioEffectPanner is
 
+   --  Adds a panner audio effect to an audio bus.
+   --  Pans the sound left or right.
+   --
+   --  Determines how much of the audio signal is sent to the left and right channels. This helps with audio
+   --  spatialization, giving sounds distinct places in a mix.
+   --  AudioStreamPlayer2D and AudioStreamPlayer3D handle panning automatically, following where the source of
+   --  the sound is on the screen.
    type AudioEffectPanner is new Godot.AudioEffect.AudioEffect with null record;
 
    --  A new AudioEffectPanner, like AudioEffectPanner.new () in GDScript.
    function Create return AudioEffectPanner'Class;
 
+   --  Pan position. Negative values pan the sound to the left, positive pan to the right. Value can range from
+   --  -1 to 1.
    procedure Set_Pan (Self : Godot.AudioEffectPanner.AudioEffectPanner; Cpanume : Float);
 
+   --  Pan position. Negative values pan the sound to the left, positive pan to the right. Value can range from
+   --  -1 to 1.
    function Get_Pan (Self : Godot.AudioEffectPanner.AudioEffectPanner) return Float;
 
    --  Make Extended, an Ada type derived from AudioEffectPanner, a new Godot class named Name. Give the
@@ -31,20 +42,33 @@ package Godot.AudioEffectPanner is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the AudioEffectInstance created when this effect is applied on a
+      --  bus in the editor's Audio panel, or through AudioServer.Add_Bus_Effect. (Godot's _instantiate; in
+      --  full: Godot.AudioEffect.Extension)
       Instantiate :
         access function
           (Self : in out Extended)
           return Godot.AudioEffectInstance.AudioEffectInstance'Class := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

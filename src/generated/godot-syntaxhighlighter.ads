@@ -10,19 +10,63 @@ limited with Godot.TextEdit;
 
 package Godot.SyntaxHighlighter is
 
+   --  Base class for syntax highlighters. Provides syntax highlighting data to a TextEdit.
+   --
+   --  Base class for syntax highlighters. Provides syntax highlighting data to a TextEdit. The associated
+   --  TextEdit will call into the SyntaxHighlighter on an as-needed basis.
+   --  Note: A SyntaxHighlighter instance should not be used across multiple TextEdit nodes.
    type SyntaxHighlighter is new Godot.Resource.Resource with null record;
 
    --  A new SyntaxHighlighter, like SyntaxHighlighter.new () in GDScript.
    function Create return SyntaxHighlighter'Class;
 
+   --  Returns the syntax highlighting data for the line at index Line. If the line is not cached, calls
+   --  Get_Line_Syntax_Highlighting first to calculate the data.
+   --  Each entry is a column number containing a nested Dictionary. The column number denotes the start of a
+   --  region, the region will end if another region is found, or at the end of the line. The nested Dictionary
+   --  contains the data for that region. Currently only the key "color" is supported.
+   --  Example: Possible return value. This means columns 0 to 4 should be red, and columns 5 to the end of the
+   --  line should be green:
+   --
+   --    {
+   --        0: {
+   --            "color": Color(1, 0, 0)
+   --        },
+   --        5: {
+   --            "color": Color(0, 1, 0)
+   --        }
+   --    }
+   --
+   --  Example: Sample implementation. Colors the word Godot blue.
+   --
+   --    func _get_line_syntax_highlighting(line: int) -> Dictionary:
+   --        var pattern_text = "Godot"
+   --        var result = Dictionary()
+   --        var text_edit = get_text_edit()
+   --        var line_text = text_edit.get_line(line)
+   --
+   --        var pos = line_text.find(pattern_text)
+   --        while pos != -1:
+   --            result[pos] = { "color": Color(0.0, 0.0, 1.0) }
+   --            var end_pos = pos + pattern_text.length()
+   --            pos = line_text.find(pattern_text, end_pos)
+   --            if pos != end_pos:
+   --                result[end_pos] = { "color": Color(1.0, 1.0, 1.0) }
+   --
+   --        return result
    function Get_Line_Syntax_Highlighting
      (Self : Godot.SyntaxHighlighter.SyntaxHighlighter;
       Line : Integer) return Godot.Dictionary;
 
+   --  Clears then updates the SyntaxHighlighter caches. Override Update_Cache for a callback.
+   --  Note: This is called automatically when the associated TextEdit node, updates its own cache.
    procedure Update_Cache (Self : Godot.SyntaxHighlighter.SyntaxHighlighter);
 
+   --  Clears all cached syntax highlighting data.
+   --  Then calls overridable method Clear_Highlighting_Cache.
    procedure Clear_Highlighting_Cache (Self : Godot.SyntaxHighlighter.SyntaxHighlighter);
 
+   --  Returns the associated TextEdit node.
    function Get_Text_Edit (Self : Godot.SyntaxHighlighter.SyntaxHighlighter) return Godot.TextEdit.TextEdit'Class;
 
    --  Make Extended, an Ada type derived from SyntaxHighlighter, a new Godot class named Name. Give the
@@ -37,27 +81,41 @@ package Godot.SyntaxHighlighter is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Virtual method which can be overridden to return syntax highlighting data.
+      --  See Get_Line_Syntax_Highlighting for more details.
       Get_Line_Syntax_Highlighting :
         access function
           (Self : in out Extended;
            Line : Integer)
           return Godot.Dictionary := null;
+      --  Virtual method which can be overridden to clear any local caches.
       Clear_Highlighting_Cache :
         access procedure
           (Self : in out Extended) := null;
+      --  Virtual method which can be overridden to update any local caches.
       Update_Cache :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

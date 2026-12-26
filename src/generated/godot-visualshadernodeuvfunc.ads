@@ -9,11 +9,20 @@ with Godot.VisualShaderNode;
 
 package Godot.VisualShaderNodeUVFunc is
 
+   --  Contains functions to modify texture coordinates (uv) to be used within the visual shader graph.
+   --
+   --  UV functions are similar to Vector2 functions, but the input port of this node uses the shader's UV value
+   --  by default.
    type VisualShaderNodeUVFunc is new Godot.VisualShaderNode.VisualShaderNode with null record;
 
    type Function_Kind is
+      --  Translates uv by using scale and offset values using the following formula: uv = uv + offset *
+      --  scale. uv port is connected to UV built-in by default.
      (FUNC_PANNING,
+      --  Scales uv by using scale and pivot values using the following formula: uv = (uv - pivot) * scale +
+      --  pivot. uv port is connected to UV built-in by default.
       FUNC_SCALING,
+      --  Represents the size of the Function enum.
       FUNC_MAX);
    for Function_Kind use
      (FUNC_PANNING => 0,
@@ -24,10 +33,12 @@ package Godot.VisualShaderNodeUVFunc is
    --  A new VisualShaderNodeUVFunc, like VisualShaderNodeUVFunc.new () in GDScript.
    function Create return VisualShaderNodeUVFunc'Class;
 
+   --  A function to be applied to the texture coordinates.
    procedure Set_Function
      (Self : Godot.VisualShaderNodeUVFunc.VisualShaderNodeUVFunc;
       Func : Godot.VisualShaderNodeUVFunc.Function_Kind);
 
+   --  A function to be applied to the texture coordinates.
    function Get_Function
      (Self : Godot.VisualShaderNodeUVFunc.VisualShaderNodeUVFunc) return Godot.VisualShaderNodeUVFunc.Function_Kind;
 
@@ -43,16 +54,26 @@ package Godot.VisualShaderNodeUVFunc is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

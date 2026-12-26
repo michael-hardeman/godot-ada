@@ -9,15 +9,36 @@ with Godot.Signals;
 
 package Godot.GLTFAccessor is
 
+   --  Represents a glTF accessor.
+   --
+   --  GLTFAccessor is a data structure representing a glTF accessor that would be found in the "accessors"
+   --  array. A buffer is a blob of binary data. A buffer view is a slice of a buffer. An accessor is a typed
+   --  interpretation of the data in a buffer view.
+   --  Most custom data stored in glTF does not need accessors, only buffer views (see GLTFBufferView). Accessors
+   --  are for more advanced use cases such as interleaved mesh data encoded for the GPU.
    type GLTFAccessor is new Godot.Resource.Resource with null record;
 
    type GLTFAccessorType is
+      --  Accessor type "SCALAR". For the glTF object model, this can be used to map to a single float, int,
+      --  or bool value, or a float array.
      (TYPE_SCALAR,
+      --  Accessor type "VEC2". For the glTF object model, this maps to "float2", represented in the glTF JSON
+      --  as an array of two floats.
       TYPE_VEC2,
+      --  Accessor type "VEC3". For the glTF object model, this maps to "float3", represented in the glTF JSON
+      --  as an array of three floats.
       TYPE_VEC3,
+      --  Accessor type "VEC4". For the glTF object model, this maps to "float4", represented in the glTF JSON
+      --  as an array of four floats.
       TYPE_VEC4,
+      --  Accessor type "MAT2". For the glTF object model, this maps to "float2x2", represented in the glTF
+      --  JSON as an array of four floats.
       TYPE_MAT2,
+      --  Accessor type "MAT3". For the glTF object model, this maps to "float3x3", represented in the glTF
+      --  JSON as an array of nine floats.
       TYPE_MAT3,
+      --  Accessor type "MAT4". For the glTF object model, this maps to "float4x4", represented in the glTF
+      --  JSON as an array of sixteen floats.
       TYPE_MAT4);
    for GLTFAccessorType use
      (TYPE_SCALAR => 0,
@@ -30,17 +51,49 @@ package Godot.GLTFAccessor is
    for GLTFAccessorType'Size use 64;
 
    type GLTFComponentType is
+      --  Component type "NONE". This is not a valid component type, and is used to indicate that the
+      --  component type is not set.
      (COMPONENT_TYPE_NONE,
+      --  Component type "BYTE". The value is 0x1400 which comes from OpenGL. This indicates data is stored in
+      --  1-byte or 8-bit signed integers. This is a core part of the glTF specification.
       COMPONENT_TYPE_SIGNED_BYTE,
+      --  Component type "UNSIGNED_BYTE". The value is 0x1401 which comes from OpenGL. This indicates data is
+      --  stored in 1-byte or 8-bit unsigned integers. This is a core part of the glTF specification.
       COMPONENT_TYPE_UNSIGNED_BYTE,
+      --  Component type "SHORT". The value is 0x1402 which comes from OpenGL. This indicates data is stored
+      --  in 2-byte or 16-bit signed integers. This is a core part of the glTF specification.
       COMPONENT_TYPE_SIGNED_SHORT,
+      --  Component type "UNSIGNED_SHORT". The value is 0x1403 which comes from OpenGL. This indicates data is
+      --  stored in 2-byte or 16-bit unsigned integers. This is a core part of the glTF specification.
       COMPONENT_TYPE_UNSIGNED_SHORT,
+      --  Component type "INT". The value is 0x1404 which comes from OpenGL. This indicates data is stored in
+      --  4-byte or 32-bit signed integers. This is NOT a core part of the glTF specification, and may not be
+      --  supported by all glTF importers. May be used by some extensions including KHR_interactivity.
       COMPONENT_TYPE_SIGNED_INT,
+      --  Component type "UNSIGNED_INT". The value is 0x1405 which comes from OpenGL. This indicates data is
+      --  stored in 4-byte or 32-bit unsigned integers. This is a core part of the glTF specification.
       COMPONENT_TYPE_UNSIGNED_INT,
+      --  Component type "FLOAT". The value is 0x1406 which comes from OpenGL. This indicates data is stored
+      --  in 4-byte or 32-bit floating-point numbers. This is a core part of the glTF specification.
       COMPONENT_TYPE_SINGLE_FLOAT,
+      --  Component type "DOUBLE". The value is 0x140A which comes from OpenGL. This indicates data is stored
+      --  in 8-byte or 64-bit floating-point numbers. This is NOT a core part of the glTF specification, and
+      --  may not be supported by all glTF importers. May be used by some extensions including
+      --  KHR_interactivity.
       COMPONENT_TYPE_DOUBLE_FLOAT,
+      --  Component type "HALF_FLOAT". The value is 0x140B which comes from OpenGL. This indicates data is
+      --  stored in 2-byte or 16-bit floating-point numbers. This is NOT a core part of the glTF
+      --  specification, and may not be supported by all glTF importers. May be used by some extensions
+      --  including KHR_interactivity.
       COMPONENT_TYPE_HALF_FLOAT,
+      --  Component type "LONG". The value is 0x140E which comes from OpenGL. This indicates data is stored in
+      --  8-byte or 64-bit signed integers. This is NOT a core part of the glTF specification, and may not be
+      --  supported by all glTF importers. May be used by some extensions including KHR_interactivity.
       COMPONENT_TYPE_SIGNED_LONG,
+      --  Component type "UNSIGNED_LONG". The value is 0x140F which comes from OpenGL. This indicates data is
+      --  stored in 8-byte or 64-bit unsigned integers. This is NOT a core part of the glTF specification, and
+      --  may not be supported by all glTF importers. May be used by some extensions including
+      --  KHR_interactivity.
       COMPONENT_TYPE_UNSIGNED_LONG);
    for GLTFComponentType use
      (COMPONENT_TYPE_NONE => 0,
@@ -60,81 +113,129 @@ package Godot.GLTFAccessor is
    --  A new GLTFAccessor, like GLTFAccessor.new () in GDScript.
    function Create return GLTFAccessor'Class;
 
+   --  Creates a new GLTFAccessor instance by parsing the given Dictionary.
    function From_Dictionary (Dictionary_Value : Godot.Dictionary) return Godot.GLTFAccessor.GLTFAccessor'Class;
 
+   --  Serializes this GLTFAccessor instance into a Dictionary.
    function To_Dictionary (Self : Godot.GLTFAccessor.GLTFAccessor) return Godot.Dictionary;
 
+   --  The index of the buffer view this accessor is referencing. If -1, this accessor is not referencing any
+   --  buffer view.
    function Get_Buffer_View (Self : Godot.GLTFAccessor.GLTFAccessor) return Integer;
 
+   --  The index of the buffer view this accessor is referencing. If -1, this accessor is not referencing any
+   --  buffer view.
    procedure Set_Buffer_View (Self : Godot.GLTFAccessor.GLTFAccessor; Buffer_View : Integer);
 
+   --  The offset relative to the start of the buffer view in bytes.
    function Get_Byte_Offset (Self : Godot.GLTFAccessor.GLTFAccessor) return Long_Long_Integer;
 
+   --  The offset relative to the start of the buffer view in bytes.
    procedure Set_Byte_Offset (Self : Godot.GLTFAccessor.GLTFAccessor; Byte_Offset : Long_Long_Integer);
 
+   --  The glTF component type as an enum. See GLTFComponentType for possible values. Within the core glTF
+   --  specification, a value of 5125 or "UNSIGNED_INT" must not be used for any accessor that is not referenced
+   --  by mesh.primitive.indices.
    function Get_Component_Type (Self : Godot.GLTFAccessor.GLTFAccessor) return Godot.GLTFAccessor.GLTFComponentType;
 
+   --  The glTF component type as an enum. See GLTFComponentType for possible values. Within the core glTF
+   --  specification, a value of 5125 or "UNSIGNED_INT" must not be used for any accessor that is not referenced
+   --  by mesh.primitive.indices.
    procedure Set_Component_Type
      (Self           : Godot.GLTFAccessor.GLTFAccessor;
       Component_Type : Godot.GLTFAccessor.GLTFComponentType);
 
+   --  Specifies whether integer data values are normalized before usage.
    function Get_Normalized (Self : Godot.GLTFAccessor.GLTFAccessor) return Boolean;
 
+   --  Specifies whether integer data values are normalized before usage.
    procedure Set_Normalized (Self : Godot.GLTFAccessor.GLTFAccessor; Normalized : Boolean);
 
+   --  The number of elements referenced by this accessor.
    function Get_Count (Self : Godot.GLTFAccessor.GLTFAccessor) return Long_Long_Integer;
 
+   --  The number of elements referenced by this accessor.
    procedure Set_Count (Self : Godot.GLTFAccessor.GLTFAccessor; Count : Long_Long_Integer);
 
+   --  The glTF accessor type, as an enum.
    function Get_Accessor_Type (Self : Godot.GLTFAccessor.GLTFAccessor) return Godot.GLTFAccessor.GLTFAccessorType;
 
+   --  The glTF accessor type, as an enum.
    procedure Set_Accessor_Type
      (Self          : Godot.GLTFAccessor.GLTFAccessor;
       Accessor_Type : Godot.GLTFAccessor.GLTFAccessorType);
 
+   --  The glTF accessor type, as an int. Possible values are 0 for "SCALAR", 1 for "VEC2", 2 for "VEC3", 3 for
+   --  "VEC4", 4 for "MAT2", 5 for "MAT3", and 6 for "MAT4".
    function Get_Type (Self : Godot.GLTFAccessor.GLTFAccessor) return Integer;
 
+   --  The glTF accessor type, as an int. Possible values are 0 for "SCALAR", 1 for "VEC2", 2 for "VEC3", 3 for
+   --  "VEC4", 4 for "MAT2", 5 for "MAT3", and 6 for "MAT4".
    procedure Set_Type (Self : Godot.GLTFAccessor.GLTFAccessor; Type_Value : Integer);
 
+   --  Minimum value of each component in this accessor.
    function Get_Min (Self : Godot.GLTFAccessor.GLTFAccessor) return Godot.PackedFloat64Array;
 
+   --  Minimum value of each component in this accessor.
    procedure Set_Min (Self : Godot.GLTFAccessor.GLTFAccessor; Min : Godot.PackedFloat64Array);
 
+   --  Maximum value of each component in this accessor.
    function Get_Max (Self : Godot.GLTFAccessor.GLTFAccessor) return Godot.PackedFloat64Array;
 
+   --  Maximum value of each component in this accessor.
    procedure Set_Max (Self : Godot.GLTFAccessor.GLTFAccessor; Max : Godot.PackedFloat64Array);
 
+   --  Number of deviating accessor values stored in the sparse array.
    function Get_Sparse_Count (Self : Godot.GLTFAccessor.GLTFAccessor) return Long_Long_Integer;
 
+   --  Number of deviating accessor values stored in the sparse array.
    procedure Set_Sparse_Count (Self : Godot.GLTFAccessor.GLTFAccessor; Sparse_Count : Long_Long_Integer);
 
+   --  The index of the buffer view with sparse indices. The referenced buffer view MUST NOT have its target or
+   --  byteStride properties defined. The buffer view and the optional byteOffset MUST be aligned to the
+   --  componentType byte length.
    function Get_Sparse_Indices_Buffer_View (Self : Godot.GLTFAccessor.GLTFAccessor) return Integer;
 
+   --  The index of the buffer view with sparse indices. The referenced buffer view MUST NOT have its target or
+   --  byteStride properties defined. The buffer view and the optional byteOffset MUST be aligned to the
+   --  componentType byte length.
    procedure Set_Sparse_Indices_Buffer_View
      (Self                       : Godot.GLTFAccessor.GLTFAccessor;
       Sparse_Indices_Buffer_View : Integer);
 
+   --  The offset relative to the start of the buffer view in bytes.
    function Get_Sparse_Indices_Byte_Offset (Self : Godot.GLTFAccessor.GLTFAccessor) return Long_Long_Integer;
 
+   --  The offset relative to the start of the buffer view in bytes.
    procedure Set_Sparse_Indices_Byte_Offset
      (Self                       : Godot.GLTFAccessor.GLTFAccessor;
       Sparse_Indices_Byte_Offset : Long_Long_Integer);
 
+   --  The indices component data type as an enum. Possible values are 5121 for "UNSIGNED_BYTE", 5123 for
+   --  "UNSIGNED_SHORT", and 5125 for "UNSIGNED_INT".
    function Get_Sparse_Indices_Component_Type
      (Self : Godot.GLTFAccessor.GLTFAccessor) return Godot.GLTFAccessor.GLTFComponentType;
 
+   --  The indices component data type as an enum. Possible values are 5121 for "UNSIGNED_BYTE", 5123 for
+   --  "UNSIGNED_SHORT", and 5125 for "UNSIGNED_INT".
    procedure Set_Sparse_Indices_Component_Type
      (Self                          : Godot.GLTFAccessor.GLTFAccessor;
       Sparse_Indices_Component_Type : Godot.GLTFAccessor.GLTFComponentType);
 
+   --  The index of the bufferView with sparse values. The referenced buffer view MUST NOT have its target or
+   --  byteStride properties defined.
    function Get_Sparse_Values_Buffer_View (Self : Godot.GLTFAccessor.GLTFAccessor) return Integer;
 
+   --  The index of the bufferView with sparse values. The referenced buffer view MUST NOT have its target or
+   --  byteStride properties defined.
    procedure Set_Sparse_Values_Buffer_View
      (Self                      : Godot.GLTFAccessor.GLTFAccessor;
       Sparse_Values_Buffer_View : Integer);
 
+   --  The offset relative to the start of the bufferView in bytes.
    function Get_Sparse_Values_Byte_Offset (Self : Godot.GLTFAccessor.GLTFAccessor) return Long_Long_Integer;
 
+   --  The offset relative to the start of the bufferView in bytes.
    procedure Set_Sparse_Values_Byte_Offset
      (Self                      : Godot.GLTFAccessor.GLTFAccessor;
       Sparse_Values_Byte_Offset : Long_Long_Integer);
@@ -150,16 +251,26 @@ package Godot.GLTFAccessor is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

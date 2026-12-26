@@ -10,11 +10,23 @@ limited with Godot.InputEvent;
 
 package Godot.SubViewport is
 
+   --  An interface to a game world that doesn't create a window or draw to the screen directly.
+   --
+   --  SubViewport Isolates a rectangular region of a scene to be displayed independently. This can be used, for
+   --  example, to display UI in 3D space.
+   --  Note: SubViewport is a Viewport that isn't a Window, i.e. it doesn't draw anything by itself. To display
+   --  anything, SubViewport must have a non-zero size and be either put inside a SubViewportContainer or
+   --  assigned to a ViewportTexture.
+   --  Note: InputEvents are not passed to a standalone SubViewport by default. To ensure InputEvent propagation,
+   --  a SubViewport can be placed inside of a SubViewportContainer.
    type SubViewport is new Godot.Viewport.Viewport with null record;
 
    type ClearMode is
+      --  Always clear the render target before drawing.
      (CLEAR_MODE_ALWAYS,
+      --  Never clear the render target.
       CLEAR_MODE_NEVER,
+      --  Clear the render target on the next frame, then switch to CLEAR_MODE_NEVER.
       CLEAR_MODE_ONCE);
    for ClearMode use
      (CLEAR_MODE_ALWAYS => 0,
@@ -23,10 +35,15 @@ package Godot.SubViewport is
    for ClearMode'Size use 64;
 
    type UpdateMode is
+      --  Do not update the render target.
      (UPDATE_DISABLED,
+      --  Update the render target once, then switch to UPDATE_DISABLED.
       UPDATE_ONCE,
+      --  Update the render target only when it is visible. This is the default value.
       UPDATE_WHEN_VISIBLE,
+      --  Update the render target only when its parent is visible.
       UPDATE_WHEN_PARENT_VISIBLE,
+      --  Always update the render target.
       UPDATE_ALWAYS);
    for UpdateMode use
      (UPDATE_DISABLED => 0,
@@ -39,28 +56,48 @@ package Godot.SubViewport is
    --  A new SubViewport, like SubViewport.new () in GDScript.
    function Create return SubViewport'Class;
 
+   --  The width and height of the sub-viewport. Must be set to a value greater than or equal to 2 pixels on both
+   --  dimensions. Otherwise, nothing will be displayed.
+   --  Note: If the parent node is a SubViewportContainer and its SubViewportContainer.stretch is true, the
+   --  viewport size cannot be changed manually.
    procedure Set_Size (Self : Godot.SubViewport.SubViewport; Size : Godot.Vector2i);
 
+   --  The width and height of the sub-viewport. Must be set to a value greater than or equal to 2 pixels on both
+   --  dimensions. Otherwise, nothing will be displayed.
+   --  Note: If the parent node is a SubViewportContainer and its SubViewportContainer.stretch is true, the
+   --  viewport size cannot be changed manually.
    function Get_Size (Self : Godot.SubViewport.SubViewport) return Godot.Vector2i;
 
+   --  The 2D size override of the sub-viewport. If either the width or height is 0, the override is disabled.
    procedure Set_Size_2d_Override (Self : Godot.SubViewport.SubViewport; Size : Godot.Vector2i);
 
+   --  The 2D size override of the sub-viewport. If either the width or height is 0, the override is disabled.
    function Get_Size_2d_Override (Self : Godot.SubViewport.SubViewport) return Godot.Vector2i;
 
+   --  If true, the 2D size override affects stretch as well.
    procedure Set_Size_2d_Override_Stretch (Self : Godot.SubViewport.SubViewport; Enable : Boolean);
 
+   --  If true, the 2D size override affects stretch as well.
    function Is_Size_2d_Override_Stretch_Enabled (Self : Godot.SubViewport.SubViewport) return Boolean;
 
+   --  The number of view layers we are rendering to. Set this to 2 to enable stereo rendering.
    procedure Set_View_Count (Self : Godot.SubViewport.SubViewport; View_Count : Integer);
 
+   --  The number of view layers we are rendering to. Set this to 2 to enable stereo rendering.
    function Get_View_Count (Self : Godot.SubViewport.SubViewport) return Integer;
 
+   --  The update mode when the sub-viewport is used as a render target.
    procedure Set_Update_Mode (Self : Godot.SubViewport.SubViewport; Mode : Godot.SubViewport.UpdateMode);
 
+   --  The update mode when the sub-viewport is used as a render target.
    function Get_Update_Mode (Self : Godot.SubViewport.SubViewport) return Godot.SubViewport.UpdateMode;
 
+   --  The clear mode when the sub-viewport is used as a render target.
+   --  Note: This property is intended for 2D usage.
    procedure Set_Clear_Mode (Self : Godot.SubViewport.SubViewport; Mode : Godot.SubViewport.ClearMode);
 
+   --  The clear mode when the sub-viewport is used as a render target.
+   --  Note: This property is intended for 2D usage.
    function Get_Clear_Mode (Self : Godot.SubViewport.SubViewport) return Godot.SubViewport.ClearMode;
 
    --  Make Extended, an Ada type derived from SubViewport, a new Godot class named Name. Give the procedures
@@ -74,47 +111,82 @@ package Godot.SubViewport is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

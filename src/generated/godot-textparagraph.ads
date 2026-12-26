@@ -11,41 +11,64 @@ limited with Godot.TextServer;
 
 package Godot.TextParagraph is
 
+   --  Holds a paragraph of text.
+   --
+   --  Abstraction over TextServer for handling a single paragraph of text.
    type TextParagraph is new Godot.RefCounted.RefCounted with null record;
 
    --  A new TextParagraph, like TextParagraph.new () in GDScript.
    function Create return TextParagraph'Class;
 
+   --  Clears text paragraph (removes text and inline objects).
    procedure Clear (Self : Godot.TextParagraph.TextParagraph);
 
+   --  Duplicates this TextParagraph.
    function Duplicate (Self : Godot.TextParagraph.TextParagraph) return Godot.TextParagraph.TextParagraph'Class;
 
+   --  Text writing direction.
    procedure Set_Direction (Self : Godot.TextParagraph.TextParagraph; Direction_Value : Godot.TextServer.Direction);
 
+   --  Text writing direction.
    function Get_Direction (Self : Godot.TextParagraph.TextParagraph) return Godot.TextServer.Direction;
 
+   --  Returns the text writing direction inferred by the BiDi algorithm.
    function Get_Inferred_Direction (Self : Godot.TextParagraph.TextParagraph) return Godot.TextServer.Direction;
 
+   --  Custom punctuation character list, used for word breaking. If set to empty string, server defaults are
+   --  used.
    procedure Set_Custom_Punctuation (Self : Godot.TextParagraph.TextParagraph; Custom_Punctuation : Godot.GString);
 
+   --  Custom punctuation character list, used for word breaking. If set to empty string, server defaults are
+   --  used.
    function Get_Custom_Punctuation (Self : Godot.TextParagraph.TextParagraph) return Godot.GString;
 
+   --  Text orientation.
    procedure Set_Orientation
      (Self              : Godot.TextParagraph.TextParagraph;
       Orientation_Value : Godot.TextServer.Orientation);
 
+   --  Text orientation.
    function Get_Orientation (Self : Godot.TextParagraph.TextParagraph) return Godot.TextServer.Orientation;
 
+   --  If set to true text will display invalid characters.
    procedure Set_Preserve_Invalid (Self : Godot.TextParagraph.TextParagraph; Enabled : Boolean);
 
+   --  If set to true text will display invalid characters.
    function Get_Preserve_Invalid (Self : Godot.TextParagraph.TextParagraph) return Boolean;
 
+   --  If set to true text will display control characters.
    procedure Set_Preserve_Control (Self : Godot.TextParagraph.TextParagraph; Enabled : Boolean);
 
+   --  If set to true text will display control characters.
    function Get_Preserve_Control (Self : Godot.TextParagraph.TextParagraph) return Boolean;
 
+   --  Overrides BiDi for the structured text.
+   --  Override ranges should cover full source text without overlaps. BiDi algorithm will be used on each range
+   --  separately.
    procedure Set_Bidi_Override (Self : Godot.TextParagraph.TextParagraph; Override : Godot.GArray);
 
+   --  Sets drop cap, overrides previously set drop cap. Drop cap (dropped capital) is a decorative element at
+   --  the beginning of a paragraph that is larger than the rest of the text.
    function Set_Dropcap
      (Self            : Godot.TextParagraph.TextParagraph;
       Text            : Godot.GString;
@@ -54,8 +77,10 @@ package Godot.TextParagraph is
       Dropcap_Margins : Godot.Rect2 := Godot.Rect2'((0.0, 0.0), (0.0, 0.0));
       Language        : Godot.GString := "") return Boolean;
 
+   --  Removes dropcap.
    procedure Clear_Dropcap (Self : Godot.TextParagraph.TextParagraph);
 
+   --  Adds text span and font to draw it.
    function Add_String
      (Self       : Godot.TextParagraph.TextParagraph;
       Text       : Godot.GString;
@@ -64,6 +89,8 @@ package Godot.TextParagraph is
       Language   : Godot.GString := "";
       Meta       : Godot.Variant := Godot.NIL) return Boolean;
 
+   --  Adds inline object to the text buffer, Key must be unique. In the text, object is represented as Length
+   --  object replacement characters.
    function Add_Object
      (Self         : Godot.TextParagraph.TextParagraph;
       Key          : Godot.Variant;
@@ -72,6 +99,7 @@ package Godot.TextParagraph is
       Length       : Integer := 1;
       Baseline     : Float := 0.0) return Boolean;
 
+   --  Sets new size and alignment of embedded object.
    function Resize_Object
      (Self         : Godot.TextParagraph.TextParagraph;
       Key          : Godot.Variant;
@@ -79,89 +107,132 @@ package Godot.TextParagraph is
       Inline_Align : Godot.Global_Scope.InlineAlignment := Godot.Global_Scope.INLINE_ALIGNMENT_CENTER;
       Baseline     : Float := 0.0) return Boolean;
 
+   --  Returns true if an object with Key is embedded in this shaped text buffer.
    function Has_Object (Self : Godot.TextParagraph.TextParagraph; Key : Godot.Variant) return Boolean;
 
+   --  Paragraph horizontal alignment.
    procedure Set_Alignment
      (Self      : Godot.TextParagraph.TextParagraph;
       Alignment : Godot.Global_Scope.HorizontalAlignment);
 
+   --  Paragraph horizontal alignment.
    function Get_Alignment (Self : Godot.TextParagraph.TextParagraph) return Godot.Global_Scope.HorizontalAlignment;
 
+   --  Aligns paragraph to the given tab-stops.
    procedure Tab_Align (Self : Godot.TextParagraph.TextParagraph; Tab_Stops : Godot.PackedFloat32Array);
 
+   --  Line breaking rules. For more info see TextServer.
    procedure Set_Break_Flags (Self : Godot.TextParagraph.TextParagraph; Flags : Godot.TextServer.LineBreakFlag);
 
+   --  Line breaking rules. For more info see TextServer.
    function Get_Break_Flags (Self : Godot.TextParagraph.TextParagraph) return Godot.TextServer.LineBreakFlag;
 
+   --  Line fill alignment rules.
    procedure Set_Justification_Flags
      (Self  : Godot.TextParagraph.TextParagraph;
       Flags : Godot.TextServer.JustificationFlag);
 
+   --  Line fill alignment rules.
    function Get_Justification_Flags
      (Self : Godot.TextParagraph.TextParagraph) return Godot.TextServer.JustificationFlag;
 
+   --  The clipping behavior when the text exceeds the paragraph's set width.
    procedure Set_Text_Overrun_Behavior
      (Self             : Godot.TextParagraph.TextParagraph;
       Overrun_Behavior : Godot.TextServer.OverrunBehavior);
 
+   --  The clipping behavior when the text exceeds the paragraph's set width.
    function Get_Text_Overrun_Behavior
      (Self : Godot.TextParagraph.TextParagraph) return Godot.TextServer.OverrunBehavior;
 
+   --  Ellipsis character used for text clipping.
    procedure Set_Ellipsis_Char (Self : Godot.TextParagraph.TextParagraph; Char : Godot.GString);
 
+   --  Ellipsis character used for text clipping.
    function Get_Ellipsis_Char (Self : Godot.TextParagraph.TextParagraph) return Godot.GString;
 
+   --  Paragraph width.
    procedure Set_Width (Self : Godot.TextParagraph.TextParagraph; Width : Float);
 
+   --  Paragraph width.
    function Get_Width (Self : Godot.TextParagraph.TextParagraph) return Float;
 
+   --  Returns the size of the bounding box of the paragraph, without line breaks.
    function Get_Non_Wrapped_Size (Self : Godot.TextParagraph.TextParagraph) return Godot.Vector2;
 
+   --  Returns the size of the bounding box of the paragraph.
    function Get_Size (Self : Godot.TextParagraph.TextParagraph) return Godot.Vector2;
 
+   --  Returns TextServer full string buffer RID.
    function Get_Rid (Self : Godot.TextParagraph.TextParagraph) return Godot.RID;
 
+   --  Returns TextServer line buffer RID.
    function Get_Line_Rid (Self : Godot.TextParagraph.TextParagraph; Line : Integer) return Godot.RID;
 
+   --  Returns drop cap text buffer RID.
    function Get_Dropcap_Rid (Self : Godot.TextParagraph.TextParagraph) return Godot.RID;
 
+   --  Returns the character range of the paragraph.
    function Get_Range (Self : Godot.TextParagraph.TextParagraph) return Godot.Vector2i;
 
+   --  Returns number of lines in the paragraph.
    function Get_Line_Count (Self : Godot.TextParagraph.TextParagraph) return Integer;
 
+   --  Limits the lines of text shown.
    procedure Set_Max_Lines_Visible (Self : Godot.TextParagraph.TextParagraph; Max_Lines_Visible : Integer);
 
+   --  Limits the lines of text shown.
    function Get_Max_Lines_Visible (Self : Godot.TextParagraph.TextParagraph) return Integer;
 
+   --  Additional vertical spacing between lines (in pixels), spacing is added to line descent. This value can be
+   --  negative.
    procedure Set_Line_Spacing (Self : Godot.TextParagraph.TextParagraph; Line_Spacing : Float);
 
+   --  Additional vertical spacing between lines (in pixels), spacing is added to line descent. This value can be
+   --  negative.
    function Get_Line_Spacing (Self : Godot.TextParagraph.TextParagraph) return Float;
 
+   --  Returns array of inline objects in the line.
    function Get_Line_Objects (Self : Godot.TextParagraph.TextParagraph; Line : Integer) return Godot.GArray;
 
+   --  Returns bounding rectangle of the inline object.
    function Get_Line_Object_Rect
      (Self : Godot.TextParagraph.TextParagraph;
       Line : Integer;
       Key  : Godot.Variant) return Godot.Rect2;
 
+   --  Returns size of the bounding box of the line of text. Returned size is rounded up.
    function Get_Line_Size (Self : Godot.TextParagraph.TextParagraph; Line : Integer) return Godot.Vector2;
 
+   --  Returns character range of the line.
    function Get_Line_Range (Self : Godot.TextParagraph.TextParagraph; Line : Integer) return Godot.Vector2i;
 
+   --  Returns the text line ascent (number of pixels above the baseline for horizontal layout or to the left of
+   --  baseline for vertical).
    function Get_Line_Ascent (Self : Godot.TextParagraph.TextParagraph; Line : Integer) return Float;
 
+   --  Returns the text line descent (number of pixels below the baseline for horizontal layout or to the right
+   --  of baseline for vertical).
    function Get_Line_Descent (Self : Godot.TextParagraph.TextParagraph; Line : Integer) return Float;
 
+   --  Returns width (for horizontal layout) or height (for vertical) of the line of text.
    function Get_Line_Width (Self : Godot.TextParagraph.TextParagraph; Line : Integer) return Float;
 
+   --  Returns pixel offset of the underline below the baseline.
    function Get_Line_Underline_Position (Self : Godot.TextParagraph.TextParagraph; Line : Integer) return Float;
 
+   --  Returns thickness of the underline.
    function Get_Line_Underline_Thickness (Self : Godot.TextParagraph.TextParagraph; Line : Integer) return Float;
 
+   --  Returns drop cap bounding box size.
    function Get_Dropcap_Size (Self : Godot.TextParagraph.TextParagraph) return Godot.Vector2;
 
+   --  Returns number of lines used by dropcap.
    function Get_Dropcap_Lines (Self : Godot.TextParagraph.TextParagraph) return Integer;
 
+   --  Draw all lines of the text and drop cap into a canvas item at a given position, with Color. Pos specifies
+   --  the top left corner of the bounding box. If Oversampling is greater than zero, it is used as font
+   --  oversampling factor, otherwise viewport oversampling settings are used.
    procedure Draw
      (Self         : Godot.TextParagraph.TextParagraph;
       Canvas       : Godot.RID;
@@ -170,6 +241,9 @@ package Godot.TextParagraph is
       Dc_Color     : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
       Oversampling : Float := 0.0);
 
+   --  Draw outlines of all lines of the text and drop cap into a canvas item at a given position, with Color.
+   --  Pos specifies the top left corner of the bounding box. If Oversampling is greater than zero, it is used as
+   --  font oversampling factor, otherwise viewport oversampling settings are used.
    procedure Draw_Outline
      (Self         : Godot.TextParagraph.TextParagraph;
       Canvas       : Godot.RID;
@@ -179,6 +253,9 @@ package Godot.TextParagraph is
       Dc_Color     : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
       Oversampling : Float := 0.0);
 
+   --  Draw single line of text into a canvas item at a given position, with Color. Pos specifies the top left
+   --  corner of the bounding box. If Oversampling is greater than zero, it is used as font oversampling factor,
+   --  otherwise viewport oversampling settings are used.
    procedure Draw_Line
      (Self         : Godot.TextParagraph.TextParagraph;
       Canvas       : Godot.RID;
@@ -187,6 +264,9 @@ package Godot.TextParagraph is
       Color_Value  : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
       Oversampling : Float := 0.0);
 
+   --  Draw outline of the single line of text into a canvas item at a given position, with Color. Pos specifies
+   --  the top left corner of the bounding box. If Oversampling is greater than zero, it is used as font
+   --  oversampling factor, otherwise viewport oversampling settings are used.
    procedure Draw_Line_Outline
      (Self         : Godot.TextParagraph.TextParagraph;
       Canvas       : Godot.RID;
@@ -196,6 +276,9 @@ package Godot.TextParagraph is
       Color_Value  : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
       Oversampling : Float := 0.0);
 
+   --  Draw drop cap into a canvas item at a given position, with Color. Pos specifies the top left corner of the
+   --  bounding box. If Oversampling is greater than zero, it is used as font oversampling factor, otherwise
+   --  viewport oversampling settings are used.
    procedure Draw_Dropcap
      (Self         : Godot.TextParagraph.TextParagraph;
       Canvas       : Godot.RID;
@@ -203,6 +286,9 @@ package Godot.TextParagraph is
       Color_Value  : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
       Oversampling : Float := 0.0);
 
+   --  Draw drop cap outline into a canvas item at a given position, with Color. Pos specifies the top left
+   --  corner of the bounding box. If Oversampling is greater than zero, it is used as font oversampling factor,
+   --  otherwise viewport oversampling settings are used.
    procedure Draw_Dropcap_Outline
      (Self         : Godot.TextParagraph.TextParagraph;
       Canvas       : Godot.RID;
@@ -211,6 +297,8 @@ package Godot.TextParagraph is
       Color_Value  : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0);
       Oversampling : Float := 0.0);
 
+   --  Returns caret character offset at the specified coordinates. This function always returns a valid
+   --  position.
    function Hit_Test (Self : Godot.TextParagraph.TextParagraph; Coords : Godot.Vector2) return Integer;
 
    --  Make Extended, an Ada type derived from TextParagraph, a new Godot class named Name. Give the procedures

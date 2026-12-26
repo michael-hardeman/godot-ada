@@ -9,23 +9,34 @@ with Godot.Signals;
 
 package Godot.PhysicsCollideShapeResult3D is
 
+   --  Stores the collision points of a shape collision query.
+   --
+   --  This class contains the contact points computed by PhysicsDirectSpaceState3D.Collide_Shape_Into.
+   --  Each collision is represented as a pair of points: one on the query shape and one on the colliding shape.
+   --  Note: For optimal performance results, it is recommended to create this object in advance, store it, and
+   --  reuse it for every subsequent query.
    type PhysicsCollideShapeResult3D is new Godot.RefCounted.RefCounted with null record;
 
    --  A new PhysicsCollideShapeResult3D, like PhysicsCollideShapeResult3D.new () in GDScript.
    function Create return PhysicsCollideShapeResult3D'Class;
 
+   --  The maximum number of collisions this object can store.
    function Get_Max_Collisions (Self : Godot.PhysicsCollideShapeResult3D.PhysicsCollideShapeResult3D) return Integer;
 
+   --  The maximum number of collisions this object can store.
    procedure Set_Max_Collisions
      (Self           : Godot.PhysicsCollideShapeResult3D.PhysicsCollideShapeResult3D;
       Max_Collisions : Integer);
 
+   --  Returns the number of point pairs detected by the query.
    function Get_Collision_Count (Self : Godot.PhysicsCollideShapeResult3D.PhysicsCollideShapeResult3D) return Integer;
 
+   --  Returns the collision point on the query shape for the collision at the given index.
    function Get_Point_On_Queried_Shape
      (Self            : Godot.PhysicsCollideShapeResult3D.PhysicsCollideShapeResult3D;
       Collision_Index : Integer) return Godot.Vector3;
 
+   --  Returns the collision point on the colliding shape for the collision at the given index.
    function Get_Point_On_Colliding_Shape
      (Self            : Godot.PhysicsCollideShapeResult3D.PhysicsCollideShapeResult3D;
       Collision_Index : Integer) return Godot.Vector3;

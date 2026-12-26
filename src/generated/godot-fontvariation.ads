@@ -10,48 +10,107 @@ limited with Godot.TextServer;
 
 package Godot.FontVariation is
 
+   --  A variation of a font with additional settings.
+   --
+   --  Provides OpenType variations, simulated bold / slant, and additional font settings like OpenType features
+   --  and extra spacing.
+   --  To use simulated bold font variant:
+   --
+   --    var fv = FontVariation.new()
+   --    fv.base_font = load("res://BarlowCondensed-Regular.ttf")
+   --    fv.variation_embolden = 1.2
+   --    $Label.add_theme_font_override("font", fv)
+   --    $Label.add_theme_font_size_override("font_size", 64)
+   --
+   --  To set the coordinate of multiple variation axes:
+   --
+   --    var fv = FontVariation.new();
+   --    var ts = TextServerManager.get_primary_interface()
+   --    fv.base_font = load("res://BarlowCondensed-Regular.ttf")
+   --    fv.variation_opentype = { ts.name_to_tag("wght"): 900, ts.name_to_tag("custom_hght"): 900 }
    type FontVariation is new Godot.Font.Font with null record;
 
    --  A new FontVariation, like FontVariation.new () in GDScript.
    function Create return FontVariation'Class;
 
+   --  Base font used to create a variation. If not set, default Theme font is used.
    procedure Set_Base_Font (Self : Godot.FontVariation.FontVariation; Font_Value : Godot.Font.Font'Class);
 
+   --  Base font used to create a variation. If not set, default Theme font is used.
    function Get_Base_Font (Self : Godot.FontVariation.FontVariation) return Godot.Font.Font'Class;
 
+   --  Font OpenType variation coordinates. More info: OpenType variation tags
+   --  (https://docs.microsoft.com/en-us/typography/opentype/spec/dvaraxisreg).
+   --  Note: This Dictionary uses OpenType tags as keys. Variation axes can be identified both by tags (int, e.g.
+   --  0x77678674) and names (String, e.g. wght). Some axes might be accessible by multiple names. For example,
+   --  wght refers to the same axis as weight. Tags on the other hand are unique. To convert between names and
+   --  tags, use TextServer.Name_To_Tag and TextServer.Tag_To_Name.
+   --  Note: To get available variation axes of a font, use Font.Get_Supported_Variation_List.
    procedure Set_Variation_Opentype (Self : Godot.FontVariation.FontVariation; Coords : Godot.Dictionary);
 
+   --  Font OpenType variation coordinates. More info: OpenType variation tags
+   --  (https://docs.microsoft.com/en-us/typography/opentype/spec/dvaraxisreg).
+   --  Note: This Dictionary uses OpenType tags as keys. Variation axes can be identified both by tags (int, e.g.
+   --  0x77678674) and names (String, e.g. wght). Some axes might be accessible by multiple names. For example,
+   --  wght refers to the same axis as weight. Tags on the other hand are unique. To convert between names and
+   --  tags, use TextServer.Name_To_Tag and TextServer.Tag_To_Name.
+   --  Note: To get available variation axes of a font, use Font.Get_Supported_Variation_List.
    function Get_Variation_Opentype (Self : Godot.FontVariation.FontVariation) return Godot.Dictionary;
 
+   --  If is not equal to zero, emboldens the font outlines. Negative values reduce the outline thickness.
+   --  Note: Emboldened fonts might have self-intersecting outlines, which will prevent MSDF fonts and TextMesh
+   --  from working correctly.
    procedure Set_Variation_Embolden (Self : Godot.FontVariation.FontVariation; Strength : Float);
 
+   --  If is not equal to zero, emboldens the font outlines. Negative values reduce the outline thickness.
+   --  Note: Emboldened fonts might have self-intersecting outlines, which will prevent MSDF fonts and TextMesh
+   --  from working correctly.
    function Get_Variation_Embolden (Self : Godot.FontVariation.FontVariation) return Float;
 
+   --  Active face index in the TrueType / OpenType collection file.
    procedure Set_Variation_Face_Index (Self : Godot.FontVariation.FontVariation; Face_Index : Integer);
 
+   --  Active face index in the TrueType / OpenType collection file.
    function Get_Variation_Face_Index (Self : Godot.FontVariation.FontVariation) return Integer;
 
+   --  2D transform, applied to the font outlines, can be used for slanting, flipping and rotating glyphs.
+   --  For example, to simulate italic typeface by slanting, apply the following transform Transform2D(1.0,
+   --  slant, 0.0, 1.0, 0.0, 0.0).
    procedure Set_Variation_Transform (Self : Godot.FontVariation.FontVariation; Transform : Godot.Transform2D);
 
+   --  2D transform, applied to the font outlines, can be used for slanting, flipping and rotating glyphs.
+   --  For example, to simulate italic typeface by slanting, apply the following transform Transform2D(1.0,
+   --  slant, 0.0, 1.0, 0.0, 0.0).
    function Get_Variation_Transform (Self : Godot.FontVariation.FontVariation) return Godot.Transform2D;
 
+   --  A set of OpenType feature tags. More info: OpenType feature tags
+   --  (https://docs.microsoft.com/en-us/typography/opentype/spec/featuretags).
    procedure Set_Opentype_Features (Self : Godot.FontVariation.FontVariation; Features : Godot.Dictionary);
 
+   --  Sets the spacing for Spacing to Value in pixels (not relative to the font size).
    procedure Set_Spacing
      (Self    : Godot.FontVariation.FontVariation;
       Spacing : Godot.TextServer.SpacingType;
       Value   : Integer);
 
+   --  Extra baseline offset (as a fraction of font height).
    procedure Set_Baseline_Offset (Self : Godot.FontVariation.FontVariation; Baseline_Offset : Float);
 
+   --  Extra baseline offset (as a fraction of font height).
    function Get_Baseline_Offset (Self : Godot.FontVariation.FontVariation) return Float;
 
+   --  A palette index.
    function Get_Palette_Index (Self : Godot.FontVariation.FontVariation) return Long_Long_Integer;
 
+   --  A palette index.
    procedure Set_Palette_Index (Self : Godot.FontVariation.FontVariation; Palette_Index : Long_Long_Integer);
 
+   --  An array of colors to override predefined palette. Use Color(0, 0, 0, 0), to keep predefined palette color
+   --  at specific position.
    function Get_Palette_Custom_Colors (Self : Godot.FontVariation.FontVariation) return Godot.PackedColorArray;
 
+   --  An array of colors to override predefined palette. Use Color(0, 0, 0, 0), to keep predefined palette color
+   --  at specific position.
    procedure Set_Palette_Custom_Colors (Self : Godot.FontVariation.FontVariation; Colors : Godot.PackedColorArray);
 
    --  Make Extended, an Ada type derived from FontVariation, a new Godot class named Name. Give the procedures
@@ -65,16 +124,26 @@ package Godot.FontVariation is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

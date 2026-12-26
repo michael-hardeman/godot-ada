@@ -10,23 +10,41 @@ limited with Godot.Node;
 
 package Godot.EditorSelection is
 
+   --  Manages the SceneTree selection in the editor.
+   --
+   --  This object manages the SceneTree selection in the editor.
+   --  Note: This class shouldn't be instantiated directly. Instead, access the singleton using
+   --  EditorInterface.Get_Selection.
    type EditorSelection is new Godot.Object.Object with null record;
 
    --  A new EditorSelection, like EditorSelection.new () in GDScript.
    function Create return EditorSelection'Class;
 
+   --  Clear the selection.
    procedure Clear (Self : Godot.EditorSelection.EditorSelection);
 
+   --  Adds a node to the selection.
+   --  Note: The newly selected node will not be automatically edited in the inspector. If you want to edit a
+   --  node, use EditorInterface.Edit_Node.
    procedure Add_Node (Self : Godot.EditorSelection.EditorSelection; Node_Value : Godot.Node.Node'Class);
 
+   --  Removes a node from the selection.
    procedure Remove_Node (Self : Godot.EditorSelection.EditorSelection; Node_Value : Godot.Node.Node'Class);
 
+   --  Returns the list of selected nodes.
    --  Godot types: the result is Array[Node].
    function Get_Selected_Nodes (Self : Godot.EditorSelection.EditorSelection) return Godot.GArray;
 
+   --  Returns the list of top selected nodes only, excluding any children. This is useful for performing
+   --  transform operations (moving them, rotating, etc.).
+   --  For example, if there is a node A with a child B and a sibling C, then selecting all three will cause this
+   --  method to return only A and C. Changing the global transform of A will affect the global transform of B,
+   --  so there is no need to change B separately.
    --  Godot types: the result is Array[Node].
    function Get_Top_Selected_Nodes (Self : Godot.EditorSelection.EditorSelection) return Godot.GArray;
 
+   --  Returns the list of top selected nodes only, excluding any children. This is useful for performing
+   --  transform operations (moving them, rotating, etc.). See Get_Top_Selected_Nodes.
    --  Godot types: the result is Array[Node].
    function Get_Transformable_Selected_Nodes (Self : Godot.EditorSelection.EditorSelection) return Godot.GArray;
 

@@ -14,6 +14,7 @@ make examples                  # just the example games: build, then a headless 
 make update GODOT=4.9-stable   # fetch a new release's API, regenerate, test
 make scaffold                  # make a project with tools/new_project.py, build it, run its check
 make reload                    # rebuild and hot-reload a scaffolded project three times in a headless editor
+make windows                   # cross-build the smoke test and examples for Windows, run them under wine
 make leaks                     # the smoke test under LeakSanitizer; fails on any leak
 ```
 
@@ -41,6 +42,12 @@ and existing objects run the new code. It only works in the editor (not in a run
 registered properties and engine state (position and the like) across a reload. Other record fields and package-level
 variables go back to their defaults, so make anything that must survive a `Property`. Stop any Ada tasks in
 `Deinitialize`: the old library is unloaded under them.
+
+The generated specs carry Godot's class reference as comments, so the description of a class, method, constant or
+virtual method is next to its declaration (`src/generated/godot-node2d.ads`, for example).
+
+Windows: build with `gprbuild --target=x86_64-w64-mingw32 -XGODOT_ADA_OS=windows` (MinGW GNAT); the `.gdextension`
+files already name the DLL. Other platforms are untested; `design.md` (3.5) lists what each needs.
 
 `examples/minimal` is the smallest extension. `tests/smoke` shows an Ada class (`AdaMover`) used as a scene root, and
 an Ada class with methods, properties and a signal (`AdaScripted`) extended and driven by a GDScript (`scripted.gd`).

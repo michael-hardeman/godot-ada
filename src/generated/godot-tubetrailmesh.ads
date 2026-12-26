@@ -12,41 +12,78 @@ limited with Godot.Material;
 
 package Godot.TubeTrailMesh is
 
+   --  Represents a straight tube-shaped PrimitiveMesh with variable width.
+   --
+   --  TubeTrailMesh represents a straight tube-shaped mesh with variable width. The tube is composed of a number
+   --  of cylindrical sections, each with the same section_length and number of section_rings. A curve is sampled
+   --  along the total length of the tube, meaning that the curve determines the radius of the tube along its
+   --  length.
+   --  This primitive mesh is usually used for particle trails.
    type TubeTrailMesh is new Godot.PrimitiveMesh.PrimitiveMesh with null record;
 
    --  A new TubeTrailMesh, like TubeTrailMesh.new () in GDScript.
    function Create return TubeTrailMesh'Class;
 
+   --  The baseline radius of the tube. The radius of a particular section ring is obtained by multiplying this
+   --  radius by the value of the curve at the given distance.
    procedure Set_Radius (Self : Godot.TubeTrailMesh.TubeTrailMesh; Radius : Float);
 
+   --  The baseline radius of the tube. The radius of a particular section ring is obtained by multiplying this
+   --  radius by the value of the curve at the given distance.
    function Get_Radius (Self : Godot.TubeTrailMesh.TubeTrailMesh) return Float;
 
+   --  The number of sides on the tube. For example, a value of 5 means the tube will be pentagonal. Higher
+   --  values result in a more detailed tube at the cost of performance.
    procedure Set_Radial_Steps (Self : Godot.TubeTrailMesh.TubeTrailMesh; Radial_Steps : Integer);
 
+   --  The number of sides on the tube. For example, a value of 5 means the tube will be pentagonal. Higher
+   --  values result in a more detailed tube at the cost of performance.
    function Get_Radial_Steps (Self : Godot.TubeTrailMesh.TubeTrailMesh) return Integer;
 
+   --  The total number of sections on the tube.
    procedure Set_Sections (Self : Godot.TubeTrailMesh.TubeTrailMesh; Sections : Integer);
 
+   --  The total number of sections on the tube.
    function Get_Sections (Self : Godot.TubeTrailMesh.TubeTrailMesh) return Integer;
 
+   --  The length of a section of the tube.
    procedure Set_Section_Length (Self : Godot.TubeTrailMesh.TubeTrailMesh; Section_Length : Float);
 
+   --  The length of a section of the tube.
    function Get_Section_Length (Self : Godot.TubeTrailMesh.TubeTrailMesh) return Float;
 
+   --  The number of rings in a section. The curve is sampled on each ring to determine its radius. Higher values
+   --  result in a more detailed tube at the cost of performance.
    procedure Set_Section_Rings (Self : Godot.TubeTrailMesh.TubeTrailMesh; Section_Rings : Integer);
 
+   --  The number of rings in a section. The curve is sampled on each ring to determine its radius. Higher values
+   --  result in a more detailed tube at the cost of performance.
    function Get_Section_Rings (Self : Godot.TubeTrailMesh.TubeTrailMesh) return Integer;
 
+   --  If true, generates a cap at the top of the tube. This can be set to false to speed up generation and
+   --  rendering when the cap is never seen by the camera.
    procedure Set_Cap_Top (Self : Godot.TubeTrailMesh.TubeTrailMesh; Cap_Top : Boolean);
 
+   --  If true, generates a cap at the top of the tube. This can be set to false to speed up generation and
+   --  rendering when the cap is never seen by the camera.
    function Is_Cap_Top (Self : Godot.TubeTrailMesh.TubeTrailMesh) return Boolean;
 
+   --  If true, generates a cap at the bottom of the tube. This can be set to false to speed up generation and
+   --  rendering when the cap is never seen by the camera.
    procedure Set_Cap_Bottom (Self : Godot.TubeTrailMesh.TubeTrailMesh; Cap_Bottom : Boolean);
 
+   --  If true, generates a cap at the bottom of the tube. This can be set to false to speed up generation and
+   --  rendering when the cap is never seen by the camera.
    function Is_Cap_Bottom (Self : Godot.TubeTrailMesh.TubeTrailMesh) return Boolean;
 
+   --  Determines the radius of the tube along its length. The radius of a particular section ring is obtained by
+   --  multiplying the baseline radius by the value of this curve at the given distance. For values smaller than
+   --  0, the faces will be inverted. Should be a unit Curve.
    procedure Set_Curve (Self : Godot.TubeTrailMesh.TubeTrailMesh; Curve_Value : Godot.Curve.Curve'Class);
 
+   --  Determines the radius of the tube along its length. The radius of a particular section ring is obtained by
+   --  multiplying the baseline radius by the value of this curve at the given distance. For values smaller than
+   --  0, the faces will be inverted. Should be a unit Curve.
    function Get_Curve (Self : Godot.TubeTrailMesh.TubeTrailMesh) return Godot.Curve.Curve'Class;
 
    --  Make Extended, an Ada type derived from TubeTrailMesh, a new Godot class named Name. Give the procedures
@@ -60,87 +97,128 @@ package Godot.TubeTrailMesh is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize how this primitive mesh should be generated. Should return an
+      --  Array where each element is another Array of values required for the mesh (see the Mesh.ArrayType
+      --  constants). (Godot's _create_mesh_array; in full: Godot.PrimitiveMesh.Extension)
       Create_Mesh_Array :
         access function
           (Self : in out Extended)
           return Godot.GArray := null;
+      --  Virtual method to override the surface count for a custom class extending Mesh. (Godot's
+      --  _get_surface_count; in full: Godot.Mesh.Extension)
       Get_Surface_Count :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Virtual method to override the surface array length for a custom class extending Mesh. (Godot's
+      --  _surface_get_array_len; in full: Godot.Mesh.Extension)
       Surface_Get_Array_Len :
         access function
           (Self  : in out Extended;
            Index : Integer)
           return Integer := null;
+      --  Virtual method to override the surface array index length for a custom class extending Mesh.
+      --  (Godot's _surface_get_array_index_len; in full: Godot.Mesh.Extension)
       Surface_Get_Array_Index_Len :
         access function
           (Self  : in out Extended;
            Index : Integer)
           return Integer := null;
+      --  Virtual method to override the surface arrays for a custom class extending Mesh. (Godot's
+      --  _surface_get_arrays; in full: Godot.Mesh.Extension)
       Surface_Get_Arrays :
         access function
           (Self  : in out Extended;
            Index : Integer)
           return Godot.GArray := null;
+      --  Virtual method to override the blend shape arrays for a custom class extending Mesh. (Godot's
+      --  _surface_get_blend_shape_arrays; in full: Godot.Mesh.Extension)
       Surface_Get_Blend_Shape_Arrays :
         access function
           (Self  : in out Extended;
            Index : Integer)
           return Godot.GArray := null;
+      --  Virtual method to override the surface LODs for a custom class extending Mesh. (Godot's
+      --  _surface_get_lods; in full: Godot.Mesh.Extension)
       Surface_Get_Lods :
         access function
           (Self  : in out Extended;
            Index : Integer)
           return Godot.Dictionary := null;
+      --  Virtual method to override the surface format for a custom class extending Mesh. (Godot's
+      --  _surface_get_format; in full: Godot.Mesh.Extension)
       Surface_Get_Format :
         access function
           (Self  : in out Extended;
            Index : Integer)
           return Interfaces.Unsigned_32 := null;
+      --  Virtual method to override the surface primitive type for a custom class extending Mesh. (Godot's
+      --  _surface_get_primitive_type; in full: Godot.Mesh.Extension)
       Surface_Get_Primitive_Type :
         access function
           (Self  : in out Extended;
            Index : Integer)
           return Interfaces.Unsigned_32 := null;
+      --  Virtual method to override the setting of a Material at the given Index for a custom class extending
+      --  Mesh. (Godot's _surface_set_material; in full: Godot.Mesh.Extension)
       Surface_Set_Material :
         access procedure
           (Self           : in out Extended;
            Index          : Integer;
            Material_Value : Godot.Material.Material'Class) := null;
+      --  Virtual method to override the surface material for a custom class extending Mesh. (Godot's
+      --  _surface_get_material; in full: Godot.Mesh.Extension)
       Surface_Get_Material :
         access function
           (Self  : in out Extended;
            Index : Integer)
           return Godot.Material.Material'Class := null;
+      --  Virtual method to override the number of blend shapes for a custom class extending Mesh. (Godot's
+      --  _get_blend_shape_count; in full: Godot.Mesh.Extension)
       Get_Blend_Shape_Count :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Virtual method to override the retrieval of blend shape names for a custom class extending Mesh.
+      --  (Godot's _get_blend_shape_name; in full: Godot.Mesh.Extension)
       Get_Blend_Shape_Name :
         access function
           (Self  : in out Extended;
            Index : Integer)
           return Godot.StringName := null;
+      --  Virtual method to override the names of blend shapes for a custom class extending Mesh. (Godot's
+      --  _set_blend_shape_name; in full: Godot.Mesh.Extension)
       Set_Blend_Shape_Name :
         access procedure
           (Self  : in out Extended;
            Index : Integer;
            Name  : Godot.StringName) := null;
+      --  Virtual method to override the AABB for a custom class extending Mesh. (Godot's _get_aabb; in full:
+      --  Godot.Mesh.Extension)
       Get_Aabb :
         access function
           (Self : in out Extended)
           return Godot.AABB := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

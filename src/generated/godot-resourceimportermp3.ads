@@ -9,6 +9,15 @@ with Godot.Signals;
 
 package Godot.ResourceImporterMP3 is
 
+   --  Imports an MP3 audio file for playback.
+   --
+   --  MP3 is a lossy audio format, with worse audio quality compared to ResourceImporterOggVorbis at a given
+   --  bitrate.
+   --  In most cases, it's recommended to use Ogg Vorbis over MP3. However, if you're using an MP3 sound source
+   --  with no higher quality source available, then it's recommended to use the MP3 file directly to avoid
+   --  double lossy compression.
+   --  MP3 requires more CPU to decode than ResourceImporterWAV. If you need to play a lot of simultaneous
+   --  sounds, it's recommended to use WAV for those sounds instead, especially if targeting low-end devices.
    type ResourceImporterMP3 is new Godot.ResourceImporter.ResourceImporter with null record;
 
    --  A new ResourceImporterMP3, like ResourceImporterMP3.new () in GDScript.
@@ -26,6 +35,11 @@ package Godot.ResourceImporterMP3 is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when the engine compilation profile editor wants to check what build options an imported
+      --  resource needs. For example, ResourceImporterDynamicFont has a property called
+      --  ResourceImporterDynamicFont.multichannel_signed_distance_field, that depends on the engine to be
+      --  build with the "msdfgen" module. If that resource happened to be a custom one, it would be handled
+      --  like this: (Godot's _get_build_dependencies; in full: Godot.ResourceImporter.Extension)
       Get_Build_Dependencies :
         access function
           (Self : in out Extended;

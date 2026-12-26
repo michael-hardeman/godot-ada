@@ -11,66 +11,101 @@ limited with Godot.RenderingDevice;
 
 package Godot.RDTextureFormat is
 
+   --  Texture format (used by RenderingDevice).
+   --
+   --  This object is used by RenderingDevice.
    type RDTextureFormat is new Godot.RefCounted.RefCounted with null record;
 
    --  A new RDTextureFormat, like RDTextureFormat.new () in GDScript.
    function Create return RDTextureFormat'Class;
 
+   --  The texture's pixel data format.
    procedure Set_Format (Self : Godot.RDTextureFormat.RDTextureFormat; P_Member : Godot.RenderingDevice.DataFormat);
 
+   --  The texture's pixel data format.
    function Get_Format (Self : Godot.RDTextureFormat.RDTextureFormat) return Godot.RenderingDevice.DataFormat;
 
+   --  The texture's width (in pixels).
    procedure Set_Width (Self : Godot.RDTextureFormat.RDTextureFormat; P_Member : Interfaces.Unsigned_32);
 
+   --  The texture's width (in pixels).
    function Get_Width (Self : Godot.RDTextureFormat.RDTextureFormat) return Interfaces.Unsigned_32;
 
+   --  The texture's height (in pixels).
    procedure Set_Height (Self : Godot.RDTextureFormat.RDTextureFormat; P_Member : Interfaces.Unsigned_32);
 
+   --  The texture's height (in pixels).
    function Get_Height (Self : Godot.RDTextureFormat.RDTextureFormat) return Interfaces.Unsigned_32;
 
+   --  The texture's depth (in pixels). This is always 1 for 2D textures.
    procedure Set_Depth (Self : Godot.RDTextureFormat.RDTextureFormat; P_Member : Interfaces.Unsigned_32);
 
+   --  The texture's depth (in pixels). This is always 1 for 2D textures.
    function Get_Depth (Self : Godot.RDTextureFormat.RDTextureFormat) return Interfaces.Unsigned_32;
 
+   --  The number of layers in the texture. Only relevant for 2D texture arrays.
    procedure Set_Array_Layers (Self : Godot.RDTextureFormat.RDTextureFormat; P_Member : Interfaces.Unsigned_32);
 
+   --  The number of layers in the texture. Only relevant for 2D texture arrays.
    function Get_Array_Layers (Self : Godot.RDTextureFormat.RDTextureFormat) return Interfaces.Unsigned_32;
 
+   --  The number of mipmaps available in the texture.
    procedure Set_Mipmaps (Self : Godot.RDTextureFormat.RDTextureFormat; P_Member : Interfaces.Unsigned_32);
 
+   --  The number of mipmaps available in the texture.
    function Get_Mipmaps (Self : Godot.RDTextureFormat.RDTextureFormat) return Interfaces.Unsigned_32;
 
+   --  The texture type.
    procedure Set_Texture_Type
      (Self     : Godot.RDTextureFormat.RDTextureFormat;
       P_Member : Godot.RenderingDevice.TextureType);
 
+   --  The texture type.
    function Get_Texture_Type (Self : Godot.RDTextureFormat.RDTextureFormat) return Godot.RenderingDevice.TextureType;
 
+   --  The number of samples used when sampling the texture.
    procedure Set_Samples
      (Self     : Godot.RDTextureFormat.RDTextureFormat;
       P_Member : Godot.RenderingDevice.TextureSamples);
 
+   --  The number of samples used when sampling the texture.
    function Get_Samples (Self : Godot.RDTextureFormat.RDTextureFormat) return Godot.RenderingDevice.TextureSamples;
 
+   --  The texture's usage bits, which determine what can be done using the texture.
    procedure Set_Usage_Bits
      (Self     : Godot.RDTextureFormat.RDTextureFormat;
       P_Member : Godot.RenderingDevice.TextureUsageBits);
 
+   --  The texture's usage bits, which determine what can be done using the texture.
    function Get_Usage_Bits
      (Self : Godot.RDTextureFormat.RDTextureFormat) return Godot.RenderingDevice.TextureUsageBits;
 
+   --  The texture will be used as the destination of a resolve operation.
    procedure Set_Is_Resolve_Buffer (Self : Godot.RDTextureFormat.RDTextureFormat; P_Member : Boolean);
 
+   --  The texture will be used as the destination of a resolve operation.
    function Get_Is_Resolve_Buffer (Self : Godot.RDTextureFormat.RDTextureFormat) return Boolean;
 
+   --  If a texture is discardable, its contents do not need to be preserved between frames. This flag is only
+   --  relevant when the texture is used as target in a draw list.
+   --  This information is used by RenderingDevice to figure out if a texture's contents can be discarded,
+   --  eliminating unnecessary writes to memory and boosting performance.
    procedure Set_Is_Discardable (Self : Godot.RDTextureFormat.RDTextureFormat; P_Member : Boolean);
 
+   --  If a texture is discardable, its contents do not need to be preserved between frames. This flag is only
+   --  relevant when the texture is used as target in a draw list.
+   --  This information is used by RenderingDevice to figure out if a texture's contents can be discarded,
+   --  eliminating unnecessary writes to memory and boosting performance.
    function Get_Is_Discardable (Self : Godot.RDTextureFormat.RDTextureFormat) return Boolean;
 
+   --  Adds Format as a valid format for the corresponding RDTextureView's RDTextureView.format_override
+   --  property. If any format is added as shareable, then the main format must also be added.
    procedure Add_Shareable_Format
      (Self   : Godot.RDTextureFormat.RDTextureFormat;
       Format : Godot.RenderingDevice.DataFormat);
 
+   --  Removes Format from the list of valid formats that the corresponding RDTextureView's
+   --  RDTextureView.format_override property can be set to.
    procedure Remove_Shareable_Format
      (Self   : Godot.RDTextureFormat.RDTextureFormat;
       Format : Godot.RenderingDevice.DataFormat);

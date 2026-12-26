@@ -12,11 +12,29 @@ limited with Godot.Skeleton3D;
 
 package Godot.BoneTwistDisperser3D is
 
+   --  A node that propagates and disperses the child bone's twist to the parent bones.
+   --
+   --  This BoneTwistDisperser3D allows for smooth twist interpolation between multiple bones by dispersing the
+   --  end bone's twist to the parents. This only changes the twist without changing the global position of each
+   --  joint.
+   --  This is useful for smoothly twisting bones in combination with CopyTransformModifier3D and IK.
+   --  Note: If an extracted twist is greater than 180 degrees, flipping occurs. This is similar to
+   --  ConvertTransformModifier3D.
+   --  Note: Most methods in this class take an index parameter. This parameter specifies which setting list
+   --  entry to return if the IK has multiple entries (e.g. settings/<index>/root_bone_name).
    type BoneTwistDisperser3D is new Godot.SkeletonModifier3D.SkeletonModifier3D with null record;
 
    type DisperseMode is
+      --  Assign amounts so that they monotonically increase from 0.0 to 1.0, ensuring all weights are equal.
+      --  For example, with five joints, the amounts would be 0.2, 0.4, 0.6, 0.8, and 1.0 starting from the
+      --  root bone.
      (DISPERSE_MODE_EVEN,
+      --  Assign amounts so that they monotonically increase from 0.0 to 1.0, based on the length of the bones
+      --  between joint segments. See also Set_Weight_Position.
       DISPERSE_MODE_WEIGHTED,
+      --  You can assign arbitrary amounts to the joint list. See also Set_Joint_Twist_Amount.
+      --  When Is_End_Bone_Extended is false, a child of the reference bone exists solely to determine the
+      --  twist axis, so its custom amount has absolutely no effect at all.
       DISPERSE_MODE_CUSTOM);
    for DisperseMode use
      (DISPERSE_MODE_EVEN => 0,
@@ -27,140 +45,197 @@ package Godot.BoneTwistDisperser3D is
    --  A new BoneTwistDisperser3D, like BoneTwistDisperser3D.new () in GDScript.
    function Create return BoneTwistDisperser3D'Class;
 
+   --  The number of settings.
    procedure Set_Setting_Count (Self : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D; Count : Integer);
 
+   --  The number of settings.
    function Get_Setting_Count (Self : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D) return Integer;
 
+   --  Clears all settings.
    procedure Clear_Settings (Self : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D);
 
+   --  If true, the solver retrieves the bone axis from the bone pose every frame.
+   --  If false, the solver retrieves the bone axis from the bone rest and caches it.
    procedure Set_Mutable_Bone_Axes (Self : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D; Enabled : Boolean);
 
+   --  If true, the solver retrieves the bone axis from the bone pose every frame.
+   --  If false, the solver retrieves the bone axis from the bone rest and caches it.
    function Are_Bone_Axes_Mutable (Self : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D) return Boolean;
 
+   --  Sets the root bone name of the bone chain.
    procedure Set_Root_Bone_Name
      (Self      : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
       Index     : Integer;
       Bone_Name : Godot.GString);
 
+   --  Returns the root bone name of the bone chain.
    function Get_Root_Bone_Name
      (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
       Index : Integer) return Godot.GString;
 
+   --  Sets the root bone index of the bone chain.
    procedure Set_Root_Bone
      (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
       Index : Integer;
       Bone  : Integer);
 
+   --  Returns the root bone index of the bone chain.
    function Get_Root_Bone (Self : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D; Index : Integer) return Integer;
 
+   --  Sets the end bone name of the bone chain.
+   --  Note: The end bone must be a child of the root bone.
    procedure Set_End_Bone_Name
      (Self      : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
       Index     : Integer;
       Bone_Name : Godot.GString);
 
+   --  Returns the end bone name of the bone chain.
    function Get_End_Bone_Name
      (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
       Index : Integer) return Godot.GString;
 
+   --  Sets the end bone index of the bone chain.
    procedure Set_End_Bone
      (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
       Index : Integer;
       Bone  : Integer);
 
+   --  Returns the end bone index of the bone chain.
    function Get_End_Bone (Self : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D; Index : Integer) return Integer;
 
+   --  Returns the reference bone name to extract twist of the setting at Index.
+   --  This bone is either the end of the chain or its parent, depending on Is_End_Bone_Extended.
    function Get_Reference_Bone_Name
      (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
       Index : Integer) return Godot.GString;
 
+   --  Returns the reference bone to extract twist of the setting at Index.
+   --  This bone is either the end of the chain or its parent, depending on Is_End_Bone_Extended.
    function Get_Reference_Bone
      (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
       Index : Integer) return Integer;
 
+   --  If Enabled is true, the end bone is extended to have a tail.
+   --  If Enabled is false, Get_Reference_Bone becomes a parent of the end bone and it uses the vector to the end
+   --  bone as a twist axis.
    procedure Set_Extend_End_Bone
      (Self    : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
       Index   : Integer;
       Enabled : Boolean);
 
+   --  Returns true if the end bone is extended to have a tail.
    function Is_End_Bone_Extended
      (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
       Index : Integer) return Boolean;
 
+   --  Sets the end bone tail direction of the bone chain when Is_End_Bone_Extended is true.
    procedure Set_End_Bone_Direction
      (Self           : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
       Index          : Integer;
       Bone_Direction : Godot.SkeletonModifier3D.BoneDirection);
 
+   --  Returns the tail direction of the end bone of the bone chain when Is_End_Bone_Extended is true.
    function Get_End_Bone_Direction
      (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
       Index : Integer) return Godot.SkeletonModifier3D.BoneDirection;
 
+   --  If Enabled is true, it extracts the twist amount from the difference between the bone rest and the current
+   --  bone pose.
+   --  If Enabled is false, it extracts the twist amount from the difference between Get_Twist_From and the
+   --  current bone pose. See also Set_Twist_From.
    procedure Set_Twist_From_Rest
      (Self    : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
       Index   : Integer;
       Enabled : Boolean);
 
+   --  Returns true if extracting the twist amount from the difference between the bone rest and the current bone
+   --  pose.
    function Is_Twist_From_Rest
      (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
       Index : Integer) return Boolean;
 
+   --  Sets the rotation to an arbitrary state before twisting for the current bone pose to extract the twist
+   --  when Is_Twist_From_Rest is false.
+   --  In other words, by calling Set_Twist_From by SkeletonModifier3D.modification_processed of a specific
+   --  SkeletonModifier3D, you can extract only the twists generated by modifiers processed after that but before
+   --  this BoneTwistDisperser3D.
    procedure Set_Twist_From
      (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
       Index : Integer;
       From  : Godot.Quaternion);
 
+   --  Returns the rotation to an arbitrary state before twisting for the current bone pose to extract the twist
+   --  when Is_Twist_From_Rest is false.
    function Get_Twist_From
      (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
       Index : Integer) return Godot.Quaternion;
 
+   --  Sets whether to use automatic amount assignment or to allow manual assignment.
    procedure Set_Disperse_Mode
      (Self          : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
       Index         : Integer;
       Disperse_Mode : Godot.BoneTwistDisperser3D.DisperseMode);
 
+   --  Returns whether to use automatic amount assignment or to allow manual assignment.
    function Get_Disperse_Mode
      (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
       Index : Integer) return Godot.BoneTwistDisperser3D.DisperseMode;
 
+   --  Sets the position at which to divide the segment between joints for weight assignment when
+   --  Get_Disperse_Mode is DISPERSE_MODE_WEIGHTED.
+   --  For example, when Weight_Position is 0.5, if two bone segments with a length of 1.0 exist between three
+   --  joints, weights are assigned to each joint from root to end at ratios of 0.5, 1.0, and 0.5. Then amounts
+   --  become 0.25, 0.75, and 1.0 respectively.
    procedure Set_Weight_Position
      (Self            : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
       Index           : Integer;
       Weight_Position : Float);
 
+   --  Returns the position at which to divide the segment between joints for weight assignment when
+   --  Get_Disperse_Mode is DISPERSE_MODE_WEIGHTED.
    function Get_Weight_Position
      (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
       Index : Integer) return Float;
 
+   --  Sets the damping curve when Get_Disperse_Mode is DISPERSE_MODE_CUSTOM.
    procedure Set_Damping_Curve
      (Self        : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
       Index       : Integer;
       Curve_Value : Godot.Curve.Curve'Class);
 
+   --  Returns the damping curve when Get_Disperse_Mode is DISPERSE_MODE_CUSTOM.
    function Get_Damping_Curve
      (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
       Index : Integer) return Godot.Curve.Curve'Class;
 
+   --  Returns the bone name at Joint in the bone chain's joint list.
    function Get_Joint_Bone_Name
      (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
       Index : Integer;
       Joint : Integer) return Godot.GString;
 
+   --  Returns the bone index at Joint in the bone chain's joint list.
    function Get_Joint_Bone
      (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
       Index : Integer;
       Joint : Integer) return Integer;
 
+   --  Returns the twist amount at Joint in the bone chain's joint list when Get_Disperse_Mode is
+   --  DISPERSE_MODE_CUSTOM.
    function Get_Joint_Twist_Amount
      (Self  : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
       Index : Integer;
       Joint : Integer) return Float;
 
+   --  Sets the twist amount at Joint in the bone chain's joint list when Get_Disperse_Mode is
+   --  DISPERSE_MODE_CUSTOM.
    procedure Set_Joint_Twist_Amount
      (Self         : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D;
       Index        : Integer;
       Joint        : Integer;
       Twist_Amount : Float);
 
+   --  Returns the joint count of the bone chain's joint list.
    function Get_Joint_Count (Self : Godot.BoneTwistDisperser3D.BoneTwistDisperser3D; Index : Integer) return Integer;
 
    --  Make Extended, an Ada type derived from BoneTwistDisperser3D, a new Godot class named Name. Give the
@@ -175,62 +250,107 @@ package Godot.BoneTwistDisperser3D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this virtual method to implement a custom skeleton modifier. You should do things like get
+      --  the Skeleton3D's current pose and apply the pose here. (Godot's _process_modification_with_delta; in
+      --  full: Godot.SkeletonModifier3D.Extension)
       Process_Modification_With_Delta :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Override this virtual method to implement a custom skeleton modifier. You should do things like get
+      --  the Skeleton3D's current pose and apply the pose here. (Godot's _process_modification; in full:
+      --  Godot.SkeletonModifier3D.Extension)
       Process_Modification :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the skeleton is changed. (Godot's _skeleton_changed; in full:
+      --  Godot.SkeletonModifier3D.Extension)
       Skeleton_Changed :
         access procedure
           (Self         : in out Extended;
            Old_Skeleton : Godot.Skeleton3D.Skeleton3D'Class;
            New_Skeleton : Godot.Skeleton3D.Skeleton3D'Class) := null;
+      --  Called when bone names and indices need to be validated, such as when entering the scene tree or
+      --  changing skeleton. (Godot's _validate_bone_names; in full: Godot.SkeletonModifier3D.Extension)
       Validate_Bone_Names :
         access procedure
           (Self : in out Extended) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

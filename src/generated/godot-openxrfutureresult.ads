@@ -10,11 +10,18 @@ with Interfaces;
 
 package Godot.OpenXRFutureResult is
 
+   --  Result object tracking the asynchronous result of an OpenXR Future object.
+   --
+   --  Result object tracking the asynchronous result of an OpenXR Future object, you can use this object to
+   --  track the result status.
    type OpenXRFutureResult is new Godot.RefCounted.RefCounted with null record;
 
    type ResultStatus is
+      --  The asynchronous function is running.
      (RESULT_RUNNING,
+      --  The asynchronous function has finished.
       RESULT_FINISHED,
+      --  The asynchronous function has been cancelled.
       RESULT_CANCELLED);
    for ResultStatus use
      (RESULT_RUNNING => 0,
@@ -22,15 +29,22 @@ package Godot.OpenXRFutureResult is
       RESULT_CANCELLED => 2);
    for ResultStatus'Size use 64;
 
+   --  Returns the status of this result.
    function Get_Status
      (Self : Godot.OpenXRFutureResult.OpenXRFutureResult) return Godot.OpenXRFutureResult.ResultStatus;
 
+   --  Return the XrFutureEXT value this result relates to.
    function Get_Future (Self : Godot.OpenXRFutureResult.OpenXRFutureResult) return Interfaces.Unsigned_64;
 
+   --  Cancel this future, this will interrupt and stop the asynchronous function.
    procedure Cancel_Future (Self : Godot.OpenXRFutureResult.OpenXRFutureResult);
 
+   --  Stores the result value we expose to the user.
+   --  Note: This method should only be called by an OpenXR extension that implements an asynchronous function.
    procedure Set_Result_Value (Self : Godot.OpenXRFutureResult.OpenXRFutureResult; Result_Value : Godot.Variant);
 
+   --  Returns the result value of our asynchronous function (if set by the extension). The type of this result
+   --  value depends on the function being called. Consult the documentation of the relevant function.
    function Get_Result_Value (Self : Godot.OpenXRFutureResult.OpenXRFutureResult) return Godot.Variant;
 
    --  Make Extended, an Ada type derived from OpenXRFutureResult, a new Godot class named Name. Give the

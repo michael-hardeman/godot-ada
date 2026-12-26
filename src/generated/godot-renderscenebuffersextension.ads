@@ -10,6 +10,9 @@ limited with Godot.RenderSceneBuffersConfiguration;
 
 package Godot.RenderSceneBuffersExtension is
 
+   --  This class allows for a RenderSceneBuffer implementation to be made in GDExtension.
+   --
+   --  This class allows for a RenderSceneBuffer implementation to be made in GDExtension.
    type RenderSceneBuffersExtension is new Godot.RenderSceneBuffers.RenderSceneBuffers with null record;
 
    --  A new RenderSceneBuffersExtension, like RenderSceneBuffersExtension.new () in GDScript.
@@ -27,22 +30,27 @@ package Godot.RenderSceneBuffersExtension is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Implement this in GDExtension to handle the (re)sizing of a viewport.
       Configure :
         access procedure
           (Self   : in out Extended;
            Config : Godot.RenderSceneBuffersConfiguration.RenderSceneBuffersConfiguration'Class) := null;
+      --  Implement this in GDExtension to record a new FSR sharpness value.
       Set_Fsr_Sharpness :
         access procedure
           (Self          : in out Extended;
            Fsr_Sharpness : Float) := null;
+      --  Implement this in GDExtension to change the texture mipmap bias.
       Set_Texture_Mipmap_Bias :
         access procedure
           (Self                : in out Extended;
            Texture_Mipmap_Bias : Float) := null;
+      --  Implement this in GDExtension to change the anisotropic filtering level.
       Set_Anisotropic_Filtering_Level :
         access procedure
           (Self                        : in out Extended;
            Anisotropic_Filtering_Level : Integer) := null;
+      --  Implement this in GDExtension to react to the debanding flag changing.
       Set_Use_Debanding :
         access procedure
           (Self          : in out Extended;

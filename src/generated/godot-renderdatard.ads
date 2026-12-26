@@ -9,6 +9,11 @@ with Godot.Signals;
 
 package Godot.RenderDataRD is
 
+   --  Render data implementation for the RenderingDevice based renderers.
+   --
+   --  This object manages all render data for the RenderingDevice-based renderers. See also RenderData,
+   --  RenderSceneData, and RenderSceneDataRD.
+   --  Note: This is an internal rendering server object. Do not instantiate this class from a script.
    type RenderDataRD is new Godot.RenderData.RenderData with null record;
 
    --  A new RenderDataRD, like RenderDataRD.new () in GDScript.

@@ -10,16 +10,24 @@ with Interfaces;
 
 package Godot.OpenXRSpatialCapabilityConfigurationBaseHeader is
 
+   --  Wrapper base class for OpenXR Spatial Capability Configuration headers.
+   --
+   --  Wrapper base class for OpenXR Spatial Capability Configuration headers. This class needs to be implemented
+   --  for each capability configuration structure usable within OpenXR's spatial entities system.
    type OpenXRSpatialCapabilityConfigurationBaseHeader is new Godot.RefCounted.RefCounted with null record;
 
    --  A new OpenXRSpatialCapabilityConfigurationBaseHeader, like OpenXRSpatialCapabilityConfigurationBaseHeader.new ()
    --  in GDScript.
    function Create return OpenXRSpatialCapabilityConfigurationBaseHeader'Class;
 
+   --  Returns true if this object contains a valid configuration that can be used when calling
+   --  OpenXRSpatialEntityExtension.Create_Spatial_Context.
    function Has_Valid_Configuration
      (Self : Godot.OpenXRSpatialCapabilityConfigurationBaseHeader.OpenXRSpatialCapabilityConfigurationBaseHeader)
      return Boolean;
 
+   --  Gets a pointer to the XrSpatialCapabilityConfigurationBaseHeaderEXT struct.
+   --  Note: This method is intended to be used from GDExtensions.
    function Get_Configuration
      (Self : Godot.OpenXRSpatialCapabilityConfigurationBaseHeader.OpenXRSpatialCapabilityConfigurationBaseHeader)
      return Interfaces.Unsigned_64;
@@ -38,10 +46,15 @@ package Godot.OpenXRSpatialCapabilityConfigurationBaseHeader is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Return true if this object contains a valid configuration that can be retrieved when calling
+      --  Get_Configuration.
       Has_Valid_Configuration :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Return a pointer (encoded as an int64_t) to a struct holding the spatial capability configuration
+      --  data. The memory for this struct should remain accessible as long as this object remains
+      --  instantiated.
       Get_Configuration :
         access function
           (Self : in out Extended)

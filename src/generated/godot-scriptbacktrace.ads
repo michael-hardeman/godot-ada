@@ -9,61 +9,106 @@ with Godot.Signals;
 
 package Godot.ScriptBacktrace is
 
+   --  A captured backtrace of a specific script language.
+   --
+   --  ScriptBacktrace holds an already captured backtrace of a specific script language, such as GDScript or C#,
+   --  which are captured using Engine.Capture_Script_Backtraces.
+   --  See ProjectSettings.debug/settings/gdscript/always_track_call_stacks and
+   --  ProjectSettings.debug/settings/gdscript/always_track_local_variables for ways of controlling the contents
+   --  of this class.
    type ScriptBacktrace is new Godot.RefCounted.RefCounted with null record;
 
    --  A new ScriptBacktrace, like ScriptBacktrace.new () in GDScript.
    function Create return ScriptBacktrace'Class;
 
+   --  Returns the name of the script language that this backtrace was captured from.
    function Get_Language_Name (Self : Godot.ScriptBacktrace.ScriptBacktrace) return Godot.GString;
 
+   --  Returns true if the backtrace has no stack frames.
    function Is_Empty (Self : Godot.ScriptBacktrace.ScriptBacktrace) return Boolean;
 
+   --  Returns the number of stack frames in the backtrace.
    function Get_Frame_Count (Self : Godot.ScriptBacktrace.ScriptBacktrace) return Integer;
 
+   --  Returns the name of the function called at the stack frame at the specified index.
    function Get_Frame_Function (Self : Godot.ScriptBacktrace.ScriptBacktrace; Index : Integer) return Godot.GString;
 
+   --  Returns the file name of the call site represented by the stack frame at the specified index.
    function Get_Frame_File (Self : Godot.ScriptBacktrace.ScriptBacktrace; Index : Integer) return Godot.GString;
 
+   --  Returns the line number of the call site represented by the stack frame at the specified index.
    function Get_Frame_Line (Self : Godot.ScriptBacktrace.ScriptBacktrace; Index : Integer) return Integer;
 
+   --  Returns the number of global variables (e.g. autoload singletons) in the backtrace.
+   --  Note: This will be non-zero only if the include_variables parameter was true when capturing the backtrace
+   --  with Engine.Capture_Script_Backtraces.
    function Get_Global_Variable_Count (Self : Godot.ScriptBacktrace.ScriptBacktrace) return Integer;
 
+   --  Returns the name of the global variable at the specified index.
    function Get_Global_Variable_Name
      (Self           : Godot.ScriptBacktrace.ScriptBacktrace;
       Variable_Index : Integer) return Godot.GString;
 
+   --  Returns the value of the global variable at the specified index.
+   --  Warning: With GDScript backtraces, the returned Variant will be the variable's actual value, including any
+   --  object references. This means that storing the returned Variant will prevent any such object from being
+   --  deallocated, so it's generally recommended not to do so.
    function Get_Global_Variable_Value
      (Self           : Godot.ScriptBacktrace.ScriptBacktrace;
       Variable_Index : Integer) return Godot.Variant;
 
+   --  Returns the number of local variables in the stack frame at the specified index.
+   --  Note: This will be non-zero only if the include_variables parameter was true when capturing the backtrace
+   --  with Engine.Capture_Script_Backtraces.
    function Get_Local_Variable_Count
      (Self        : Godot.ScriptBacktrace.ScriptBacktrace;
       Frame_Index : Integer) return Integer;
 
+   --  Returns the name of the local variable at the specified Variable_Index in the stack frame at the specified
+   --  Frame_Index.
    function Get_Local_Variable_Name
      (Self           : Godot.ScriptBacktrace.ScriptBacktrace;
       Frame_Index    : Integer;
       Variable_Index : Integer) return Godot.GString;
 
+   --  Returns the value of the local variable at the specified Variable_Index in the stack frame at the
+   --  specified Frame_Index.
+   --  Warning: With GDScript backtraces, the returned Variant will be the variable's actual value, including any
+   --  object references. This means that storing the returned Variant will prevent any such object from being
+   --  deallocated, so it's generally recommended not to do so.
    function Get_Local_Variable_Value
      (Self           : Godot.ScriptBacktrace.ScriptBacktrace;
       Frame_Index    : Integer;
       Variable_Index : Integer) return Godot.Variant;
 
+   --  Returns the number of member variables in the stack frame at the specified index.
+   --  Note: This will be non-zero only if the include_variables parameter was true when capturing the backtrace
+   --  with Engine.Capture_Script_Backtraces.
    function Get_Member_Variable_Count
      (Self        : Godot.ScriptBacktrace.ScriptBacktrace;
       Frame_Index : Integer) return Integer;
 
+   --  Returns the name of the member variable at the specified Variable_Index in the stack frame at the
+   --  specified Frame_Index.
    function Get_Member_Variable_Name
      (Self           : Godot.ScriptBacktrace.ScriptBacktrace;
       Frame_Index    : Integer;
       Variable_Index : Integer) return Godot.GString;
 
+   --  Returns the value of the member variable at the specified Variable_Index in the stack frame at the
+   --  specified Frame_Index.
+   --  Warning: With GDScript backtraces, the returned Variant will be the variable's actual value, including any
+   --  object references. This means that storing the returned Variant will prevent any such object from being
+   --  deallocated, so it's generally recommended not to do so.
    function Get_Member_Variable_Value
      (Self           : Godot.ScriptBacktrace.ScriptBacktrace;
       Frame_Index    : Integer;
       Variable_Index : Integer) return Godot.Variant;
 
+   --  Converts the backtrace to a String, where the entire string will be indented by Indent_All number of
+   --  spaces, and the individual stack frames will be additionally indented by Indent_Frames number of spaces.
+   --  Note: Calling Object.To_String on a ScriptBacktrace will produce the same output as calling Format with
+   --  all parameters left at their default values.
    function Format
      (Self          : Godot.ScriptBacktrace.ScriptBacktrace;
       Indent_All    : Integer := 0;

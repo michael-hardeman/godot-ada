@@ -10,10 +10,28 @@ limited with Godot.InputEvent;
 
 package Godot.Timer is
 
+   --  A countdown timer.
+   --
+   --  The Timer node is a countdown timer and is the simplest way to handle time-based logic in the engine. When
+   --  a timer reaches the end of its wait_time, it will emit the timeout signal.
+   --  After a timer enters the scene tree, it can be manually started with Start. A timer node is also started
+   --  automatically if autostart is true.
+   --  Without requiring much code, a timer node can be added and configured in the editor. The timeout signal it
+   --  emits can also be connected through the Signals dock in the editor:
+   --
+   --    func _on_timer_timeout():
+   --        print("Time to attack!")
+   --
+   --  Note: To create a one-shot timer without instantiating a node, use SceneTree.Create_Timer.
+   --  Note: Timers are affected by Engine.time_scale unless ignore_time_scale is true. The higher the time
+   --  scale, the sooner timers will end. How often a timer processes may depend on the framerate or
+   --  Engine.physics_ticks_per_second.
    type Timer is new Godot.Node.Node with null record;
 
    type TimerProcessCallback is
+      --  Update the timer every physics process frame (see Node.NOTIFICATION_INTERNAL_PHYSICS_PROCESS).
      (TIMER_PROCESS_PHYSICS,
+      --  Update the timer every process (rendered) frame (see Node.NOTIFICATION_INTERNAL_PROCESS).
       TIMER_PROCESS_IDLE);
    for TimerProcessCallback use
      (TIMER_PROCESS_PHYSICS => 0,
@@ -23,36 +41,76 @@ package Godot.Timer is
    --  A new Timer, like Timer.new () in GDScript.
    function Create return Timer'Class;
 
+   --  The time required for the timer to end, in seconds. This property can also be set every time Start is
+   --  called.
+   --  Note: Timers can only process once per physics or process frame (depending on the process_callback). An
+   --  unstable framerate may cause the timer to end inconsistently, which is especially noticeable if the wait
+   --  time is lower than roughly 0.05 seconds. For very short timers, it is recommended to write your own code
+   --  instead of using a Timer node. Timers are also affected by Engine.time_scale.
    procedure Set_Wait_Time (Self : Godot.Timer.Timer; Time_Sec : Long_Float);
 
+   --  The time required for the timer to end, in seconds. This property can also be set every time Start is
+   --  called.
+   --  Note: Timers can only process once per physics or process frame (depending on the process_callback). An
+   --  unstable framerate may cause the timer to end inconsistently, which is especially noticeable if the wait
+   --  time is lower than roughly 0.05 seconds. For very short timers, it is recommended to write your own code
+   --  instead of using a Timer node. Timers are also affected by Engine.time_scale.
    function Get_Wait_Time (Self : Godot.Timer.Timer) return Long_Float;
 
+   --  If true, the timer will stop after reaching the end. Otherwise, as by default, the timer will
+   --  automatically restart.
    procedure Set_One_Shot (Self : Godot.Timer.Timer; Enable : Boolean);
 
+   --  If true, the timer will stop after reaching the end. Otherwise, as by default, the timer will
+   --  automatically restart.
    function Is_One_Shot (Self : Godot.Timer.Timer) return Boolean;
 
+   --  If true, the timer will start immediately when it enters the scene tree.
+   --  Note: After the timer enters the tree, this property is automatically set to false.
+   --  Note: This property does nothing when the timer is running in the editor.
    procedure Set_Autostart (Self : Godot.Timer.Timer; Enable : Boolean);
 
+   --  If true, the timer will start immediately when it enters the scene tree.
+   --  Note: After the timer enters the tree, this property is automatically set to false.
+   --  Note: This property does nothing when the timer is running in the editor.
    function Has_Autostart (Self : Godot.Timer.Timer) return Boolean;
 
+   --  Starts the timer, or resets the timer if it was started already. Fails if the timer is not inside the
+   --  scene tree. If Time_Sec is greater than 0, this value is used for the wait_time.
+   --  Note: This method does not resume a paused timer. See paused.
    procedure Start (Self : Godot.Timer.Timer; Time_Sec : Long_Float := -1.0);
 
+   --  Stops the timer. See also paused. Unlike Start, this can safely be called if the timer is not inside the
+   --  scene tree.
+   --  Note: Calling Stop does not emit the timeout signal, as the timer is not considered to have timed out. If
+   --  this is desired, use $Timer.timeout.emit() after calling Stop to manually emit the signal.
    procedure Stop (Self : Godot.Timer.Timer);
 
+   --  If true, the timer is paused. A paused timer does not process until this property is set back to false,
+   --  even when Start is called. See also Stop.
    procedure Set_Paused (Self : Godot.Timer.Timer; Paused : Boolean);
 
+   --  If true, the timer is paused. A paused timer does not process until this property is set back to false,
+   --  even when Start is called. See also Stop.
    function Is_Paused (Self : Godot.Timer.Timer) return Boolean;
 
+   --  If true, the timer will ignore Engine.time_scale and update with the real, elapsed time.
    procedure Set_Ignore_Time_Scale (Self : Godot.Timer.Timer; Ignore : Boolean);
 
+   --  If true, the timer will ignore Engine.time_scale and update with the real, elapsed time.
    function Is_Ignoring_Time_Scale (Self : Godot.Timer.Timer) return Boolean;
 
+   --  Returns true if the timer is stopped or has not started.
    function Is_Stopped (Self : Godot.Timer.Timer) return Boolean;
 
+   --  The timer's remaining time in seconds. This is always 0 if the timer is stopped.
+   --  Note: This property is read-only and cannot be modified. It is based on wait_time.
    function Get_Time_Left (Self : Godot.Timer.Timer) return Long_Float;
 
+   --  Specifies when the timer is updated during the main loop.
    procedure Set_Timer_Process_Callback (Self : Godot.Timer.Timer; Callback : Godot.Timer.TimerProcessCallback);
 
+   --  Specifies when the timer is updated during the main loop.
    function Get_Timer_Process_Callback (Self : Godot.Timer.Timer) return Godot.Timer.TimerProcessCallback;
 
    --  Make Extended, an Ada type derived from Timer, a new Godot class named Name. Give the procedures that
@@ -66,47 +124,82 @@ package Godot.Timer is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

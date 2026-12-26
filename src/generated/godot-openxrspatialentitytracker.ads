@@ -10,11 +10,18 @@ limited with Godot.OpenXRStructureBase;
 
 package Godot.OpenXRSpatialEntityTracker is
 
+   --  Base class for Positional trackers managed by OpenXR's spatial entity extensions.
+   --
+   --  These are trackers created and managed by OpenXR's spatial entity extensions that give access to specific
+   --  data related to OpenXR's spatial entities. They will always be of type TRACKER_ANCHOR.
    type OpenXRSpatialEntityTracker is new Godot.XRPositionalTracker.XRPositionalTracker with null record;
 
    type EntityTrackingState is
+      --  This anchor has stopped tracking.
      (ENTITY_TRACKING_STATE_STOPPED,
+      --  Tracking is currently paused.
       ENTITY_TRACKING_STATE_PAUSED,
+      --  This anchor is currently being tracked.
       ENTITY_TRACKING_STATE_TRACKING);
    for EntityTrackingState use
      (ENTITY_TRACKING_STATE_STOPPED => 1,
@@ -25,32 +32,43 @@ package Godot.OpenXRSpatialEntityTracker is
    --  A new OpenXRSpatialEntityTracker, like OpenXRSpatialEntityTracker.new () in GDScript.
    function Create return OpenXRSpatialEntityTracker'Class;
 
+   --  Sets the spatial context used to create this tracker.
    procedure Set_Spatial_Context
      (Self            : Godot.OpenXRSpatialEntityTracker.OpenXRSpatialEntityTracker;
       Spatial_Context : Godot.RID);
 
+   --  Gets the spatial context used to create this OpenXRSpatialEntityTracker.
    function Get_Spatial_Context (Self : Godot.OpenXRSpatialEntityTracker.OpenXRSpatialEntityTracker) return Godot.RID;
 
+   --  The spatial entity associated with this tracker.
    procedure Set_Entity (Self : Godot.OpenXRSpatialEntityTracker.OpenXRSpatialEntityTracker; Entity : Godot.RID);
 
+   --  The spatial entity associated with this tracker.
    function Get_Entity (Self : Godot.OpenXRSpatialEntityTracker.OpenXRSpatialEntityTracker) return Godot.RID;
 
+   --  The spatial tracking state for this tracker.
    procedure Set_Spatial_Tracking_State
      (Self                   : Godot.OpenXRSpatialEntityTracker.OpenXRSpatialEntityTracker;
       Spatial_Tracking_State : Godot.OpenXRSpatialEntityTracker.EntityTrackingState);
 
+   --  The spatial tracking state for this tracker.
    function Get_Spatial_Tracking_State
      (Self : Godot.OpenXRSpatialEntityTracker.OpenXRSpatialEntityTracker)
      return Godot.OpenXRSpatialEntityTracker.EntityTrackingState;
 
+   --  Gets the head OpenXRStructureBase in the next-chain.
+   --  See also Add_Next and Remove_Next.
    function Get_Next
      (Self : Godot.OpenXRSpatialEntityTracker.OpenXRSpatialEntityTracker)
      return Godot.OpenXRStructureBase.OpenXRStructureBase'Class;
 
+   --  Adds a new OpenXRStructureBase to the next-chain.
+   --  Get_Next will return this Next until either Add_Next is called again or it's removed in Remove_Next.
    procedure Add_Next
      (Self : Godot.OpenXRSpatialEntityTracker.OpenXRSpatialEntityTracker;
       Next : Godot.OpenXRStructureBase.OpenXRStructureBase'Class);
 
+   --  Removes a Next object previously added in Add_Next from the next-chain.
    procedure Remove_Next
      (Self : Godot.OpenXRSpatialEntityTracker.OpenXRSpatialEntityTracker;
       Next : Godot.OpenXRStructureBase.OpenXRStructureBase'Class);

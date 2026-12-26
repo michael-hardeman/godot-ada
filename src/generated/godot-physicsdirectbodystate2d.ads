@@ -11,154 +11,241 @@ limited with Godot.PhysicsDirectSpaceState2D;
 
 package Godot.PhysicsDirectBodyState2D is
 
+   --  Provides direct access to a physics body in the PhysicsServer2D.
+   --
+   --  Provides direct access to a physics body in the PhysicsServer2D, allowing safe changes to physics
+   --  properties. This object is passed via the direct state callback of RigidBody2D, and is intended for
+   --  changing the direct state of that body. See RigidBody2D.Integrate_Forces.
    type PhysicsDirectBodyState2D is new Godot.Object.Object with null record;
 
+   --  The total gravity vector being currently applied to this body.
    function Get_Total_Gravity (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D) return Godot.Vector2;
 
+   --  The rate at which the body stops moving, if there are not any other forces moving it.
    function Get_Total_Linear_Damp (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D) return Float;
 
+   --  The rate at which the body stops rotating, if there are not any other forces moving it.
    function Get_Total_Angular_Damp (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D) return Float;
 
+   --  The body's center of mass position relative to the body's center in the global coordinate system.
    function Get_Center_Of_Mass (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D) return Godot.Vector2;
 
+   --  The body's center of mass position in the body's local coordinate system.
    function Get_Center_Of_Mass_Local
      (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D) return Godot.Vector2;
 
+   --  The inverse of the mass of the body.
    function Get_Inverse_Mass (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D) return Float;
 
+   --  The inverse of the inertia of the body.
    function Get_Inverse_Inertia (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D) return Float;
 
+   --  The body's linear velocity in pixels per second.
    procedure Set_Linear_Velocity
      (Self     : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D;
       Velocity : Godot.Vector2);
 
+   --  The body's linear velocity in pixels per second.
    function Get_Linear_Velocity (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D) return Godot.Vector2;
 
+   --  The body's rotational velocity in radians per second.
    procedure Set_Angular_Velocity (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D; Velocity : Float);
 
+   --  The body's rotational velocity in radians per second.
    function Get_Angular_Velocity (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D) return Float;
 
+   --  The body's transformation matrix.
    procedure Set_Transform
      (Self      : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D;
       Transform : Godot.Transform2D);
 
+   --  The body's transformation matrix.
    function Get_Transform (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D) return Godot.Transform2D;
 
+   --  Returns the body's velocity at the given relative position.
+   --  Local_Position is the offset from the body origin in global coordinates.
    function Get_Velocity_At_Local_Position
      (Self           : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D;
       Local_Position : Godot.Vector2) return Godot.Vector2;
 
+   --  Applies a directional impulse without affecting rotation.
+   --  An impulse is time-independent! Applying an impulse every frame would result in a framerate-dependent
+   --  force. For this reason, it should only be used when simulating one-time impacts (use the "_force"
+   --  functions otherwise).
+   --  This is equivalent to using Apply_Impulse at the body's center of mass.
    procedure Apply_Central_Impulse
      (Self    : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D;
       Impulse : Godot.Vector2);
 
+   --  Applies a rotational impulse to the body without affecting the position.
+   --  An impulse is time-independent! Applying an impulse every frame would result in a framerate-dependent
+   --  force. For this reason, it should only be used when simulating one-time impacts (use the "_force"
+   --  functions otherwise).
+   --  Note: inverse_inertia is required for this to work. To have inverse_inertia, an active CollisionShape2D
+   --  must be a child of the node, or you can manually set inverse_inertia.
    procedure Apply_Torque_Impulse (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D; Impulse : Float);
 
+   --  Applies a positioned impulse to the body.
+   --  An impulse is time-independent! Applying an impulse every frame would result in a framerate-dependent
+   --  force. For this reason, it should only be used when simulating one-time impacts (use the "_force"
+   --  functions otherwise).
+   --  Position is the offset from the body origin in global coordinates.
    procedure Apply_Impulse
      (Self     : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D;
       Impulse  : Godot.Vector2;
       Position : Godot.Vector2 := Godot.Vector2'(0.0, 0.0));
 
+   --  Applies a directional force without affecting rotation. A force is time dependent and meant to be applied
+   --  every physics update.
+   --  This is equivalent to using Apply_Force at the body's center of mass.
    procedure Apply_Central_Force
      (Self  : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D;
       Force : Godot.Vector2 := Godot.Vector2'(0.0, 0.0));
 
+   --  Applies a positioned force to the body. A force is time dependent and meant to be applied every physics
+   --  update.
+   --  Position is the offset from the body origin in global coordinates.
    procedure Apply_Force
      (Self     : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D;
       Force    : Godot.Vector2;
       Position : Godot.Vector2 := Godot.Vector2'(0.0, 0.0));
 
+   --  Applies a rotational force without affecting position. A force is time dependent and meant to be applied
+   --  every physics update.
+   --  Note: inverse_inertia is required for this to work. To have inverse_inertia, an active CollisionShape2D
+   --  must be a child of the node, or you can manually set inverse_inertia.
    procedure Apply_Torque (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D; Torque : Float);
 
+   --  Adds a constant directional force without affecting rotation that keeps being applied over time until
+   --  cleared with constant_force = Vector2(0, 0).
+   --  This is equivalent to using Add_Constant_Force at the body's center of mass.
    procedure Add_Constant_Central_Force
      (Self  : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D;
       Force : Godot.Vector2 := Godot.Vector2'(0.0, 0.0));
 
+   --  Adds a constant positioned force to the body that keeps being applied over time until cleared with
+   --  constant_force = Vector2(0, 0).
+   --  Position is the offset from the body origin in global coordinates.
    procedure Add_Constant_Force
      (Self     : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D;
       Force    : Godot.Vector2;
       Position : Godot.Vector2 := Godot.Vector2'(0.0, 0.0));
 
+   --  Adds a constant rotational force without affecting position that keeps being applied over time until
+   --  cleared with constant_torque = 0.
    procedure Add_Constant_Torque (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D; Torque : Float);
 
+   --  Sets the body's total constant positional forces applied during each physics update.
+   --  See Add_Constant_Force and Add_Constant_Central_Force.
    procedure Set_Constant_Force
      (Self  : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D;
       Force : Godot.Vector2);
 
+   --  Returns the body's total constant positional forces applied during each physics update.
+   --  See Add_Constant_Force and Add_Constant_Central_Force.
    function Get_Constant_Force (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D) return Godot.Vector2;
 
+   --  Sets the body's total constant rotational forces applied during each physics update.
+   --  See Add_Constant_Torque.
    procedure Set_Constant_Torque (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D; Torque : Float);
 
+   --  Returns the body's total constant rotational forces applied during each physics update.
+   --  See Add_Constant_Torque.
    function Get_Constant_Torque (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D) return Float;
 
+   --  If true, this body is currently sleeping (not active).
    procedure Set_Sleep_State (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D; Enabled : Boolean);
 
+   --  If true, this body is currently sleeping (not active).
    function Is_Sleeping (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D) return Boolean;
 
+   --  The body's collision layer.
    procedure Set_Collision_Layer
      (Self  : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D;
       Layer : Interfaces.Unsigned_32);
 
+   --  The body's collision layer.
    function Get_Collision_Layer
      (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D) return Interfaces.Unsigned_32;
 
+   --  The body's collision mask.
    procedure Set_Collision_Mask
      (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D;
       Mask : Interfaces.Unsigned_32);
 
+   --  The body's collision mask.
    function Get_Collision_Mask
      (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D) return Interfaces.Unsigned_32;
 
+   --  Returns the number of contacts this body has with other bodies.
+   --  Note: By default, this returns 0 unless bodies are configured to monitor contacts. See
+   --  RigidBody2D.contact_monitor.
    function Get_Contact_Count (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D) return Integer;
 
+   --  Returns the position of the contact point on the body in the global coordinate system.
    function Get_Contact_Local_Position
      (Self        : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D;
       Contact_Idx : Integer) return Godot.Vector2;
 
+   --  Returns the local normal at the contact point.
    function Get_Contact_Local_Normal
      (Self        : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D;
       Contact_Idx : Integer) return Godot.Vector2;
 
+   --  Returns the local shape index of the collision.
    function Get_Contact_Local_Shape
      (Self        : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D;
       Contact_Idx : Integer) return Integer;
 
+   --  Returns the velocity vector at the body's contact point.
    function Get_Contact_Local_Velocity_At_Position
      (Self        : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D;
       Contact_Idx : Integer) return Godot.Vector2;
 
+   --  Returns the collider's RID.
    function Get_Contact_Collider
      (Self        : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D;
       Contact_Idx : Integer) return Godot.RID;
 
+   --  Returns the position of the contact point on the collider in the global coordinate system.
    function Get_Contact_Collider_Position
      (Self        : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D;
       Contact_Idx : Integer) return Godot.Vector2;
 
+   --  Returns the collider's object id.
    function Get_Contact_Collider_Id
      (Self        : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D;
       Contact_Idx : Integer) return Interfaces.Unsigned_64;
 
+   --  Returns the collider object. This depends on how it was created (will return a scene node if such was used
+   --  to create it).
    function Get_Contact_Collider_Object
      (Self        : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D;
       Contact_Idx : Integer) return Godot.Object.Object'Class;
 
+   --  Returns the collider's shape index.
    function Get_Contact_Collider_Shape
      (Self        : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D;
       Contact_Idx : Integer) return Integer;
 
+   --  Returns the velocity vector at the collider's contact point.
    function Get_Contact_Collider_Velocity_At_Position
      (Self        : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D;
       Contact_Idx : Integer) return Godot.Vector2;
 
+   --  Returns the impulse created by the contact.
    function Get_Contact_Impulse
      (Self        : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D;
       Contact_Idx : Integer) return Godot.Vector2;
 
+   --  The timestep (delta) used for the simulation.
    function Get_Step (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D) return Float;
 
+   --  Updates the body's linear and angular velocity by applying gravity and damping for the equivalent of one
+   --  physics tick.
    procedure Integrate_Forces (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D);
 
+   --  Returns the current state of the space, useful for queries.
    function Get_Space_State
      (Self : Godot.PhysicsDirectBodyState2D.PhysicsDirectBodyState2D)
      return Godot.PhysicsDirectSpaceState2D.PhysicsDirectSpaceState2D'Class;

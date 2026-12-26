@@ -11,39 +11,55 @@ limited with Godot.OpenXRIPBindingModifier;
 
 package Godot.OpenXRInteractionProfile is
 
+   --  Suggested bindings object for OpenXR.
+   --
+   --  This object stores suggested bindings for an interaction profile. Interaction profiles define the metadata
+   --  for a tracked XR device such as an XR controller.
+   --  For more information see the interaction profiles info in the OpenXR specification
+   --  (https://www.khronos.org/registry/OpenXR/specs/1.0/html/xrspec.html#semantic-path-interaction-profiles).
    type OpenXRInteractionProfile is new Godot.Resource.Resource with null record;
 
    --  A new OpenXRInteractionProfile, like OpenXRInteractionProfile.new () in GDScript.
    function Create return OpenXRInteractionProfile'Class;
 
+   --  The interaction profile path identifying the XR device.
    procedure Set_Interaction_Profile_Path
      (Self                     : Godot.OpenXRInteractionProfile.OpenXRInteractionProfile;
       Interaction_Profile_Path : Godot.GString);
 
+   --  The interaction profile path identifying the XR device.
    function Get_Interaction_Profile_Path
      (Self : Godot.OpenXRInteractionProfile.OpenXRInteractionProfile) return Godot.GString;
 
+   --  Get the number of bindings in this interaction profile.
    function Get_Binding_Count (Self : Godot.OpenXRInteractionProfile.OpenXRInteractionProfile) return Integer;
 
+   --  Retrieve the binding at this index.
    function Get_Binding
      (Self  : Godot.OpenXRInteractionProfile.OpenXRInteractionProfile;
       Index : Integer) return Godot.OpenXRIPBinding.OpenXRIPBinding'Class;
 
+   --  Action bindings for this interaction profile.
    procedure Set_Bindings (Self : Godot.OpenXRInteractionProfile.OpenXRInteractionProfile; Bindings : Godot.GArray);
 
+   --  Action bindings for this interaction profile.
    function Get_Bindings (Self : Godot.OpenXRInteractionProfile.OpenXRInteractionProfile) return Godot.GArray;
 
+   --  Get the number of binding modifiers in this interaction profile.
    function Get_Binding_Modifier_Count
      (Self : Godot.OpenXRInteractionProfile.OpenXRInteractionProfile) return Integer;
 
+   --  Get the OpenXRBindingModifier at this index.
    function Get_Binding_Modifier
      (Self  : Godot.OpenXRInteractionProfile.OpenXRInteractionProfile;
       Index : Integer) return Godot.OpenXRIPBindingModifier.OpenXRIPBindingModifier'Class;
 
+   --  Binding modifiers for this interaction profile.
    procedure Set_Binding_Modifiers
      (Self              : Godot.OpenXRInteractionProfile.OpenXRInteractionProfile;
       Binding_Modifiers : Godot.GArray);
 
+   --  Binding modifiers for this interaction profile.
    function Get_Binding_Modifiers
      (Self : Godot.OpenXRInteractionProfile.OpenXRInteractionProfile) return Godot.GArray;
 
@@ -59,16 +75,26 @@ package Godot.OpenXRInteractionProfile is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

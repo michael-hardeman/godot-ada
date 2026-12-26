@@ -9,11 +9,40 @@ with Godot.Signals;
 
 package Godot.HashingContext is
 
+   --  Provides functionality for computing cryptographic hashes chunk by chunk.
+   --
+   --  The HashingContext class provides an interface for computing cryptographic hashes over multiple
+   --  iterations. Useful for computing hashes of big files (so you don't have to load them all in memory),
+   --  network streams, and data streams in general (so you don't have to hold buffers).
+   --  The HashType enum shows the supported hashing algorithms.
+   --
+   --    const CHUNK_SIZE = 1024
+   --
+   --    func hash_file(path):
+   --        # Check that file exists.
+   --        if not FileAccess.file_exists(path):
+   --            return
+   --        # Start an SHA-256 context.
+   --        var ctx = HashingContext.new()
+   --        ctx.start(HashingContext.HASH_SHA256)
+   --        # Open the file to hash.
+   --        var file = FileAccess.open(path, FileAccess.READ)
+   --        # Update the context after reading each chunk.
+   --        while file.get_position() < file.get_length():
+   --            var remaining = file.get_length() - file.get_position()
+   --            ctx.update(file.get_buffer(min(remaining, CHUNK_SIZE)))
+   --        # Get the computed hash.
+   --        var res = ctx.finish()
+   --        # Print the result as hex string and array.
+   --        printt(res.hex_encode(), Array(res))
    type HashingContext is new Godot.RefCounted.RefCounted with null record;
 
    type HashType is
+      --  Hashing algorithm: MD5.
      (HASH_MD5,
+      --  Hashing algorithm: SHA-1.
       HASH_SHA1,
+      --  Hashing algorithm: SHA-256.
       HASH_SHA256);
    for HashType use
      (HASH_MD5 => 0,
@@ -24,6 +53,8 @@ package Godot.HashingContext is
    --  A new HashingContext, like HashingContext.new () in GDScript.
    function Create return HashingContext'Class;
 
+   --  Starts a new hash computation of the given Type_Value (e.g. HASH_SHA256 to start computation of an
+   --  SHA-256).
    function Start
      (Self       : Godot.HashingContext.HashingContext;
       Type_Value : Godot.HashingContext.HashType) return Godot.Global_Scope.Error;
@@ -31,6 +62,7 @@ package Godot.HashingContext is
    --  Start, raising Godot_Error unless the result is OK.
    procedure Start (Self : Godot.HashingContext.HashingContext; Type_Value : Godot.HashingContext.HashType);
 
+   --  Updates the computation with the given Chunk of data.
    function Update
      (Self  : Godot.HashingContext.HashingContext;
       Chunk : Godot.PackedByteArray) return Godot.Global_Scope.Error;
@@ -38,6 +70,7 @@ package Godot.HashingContext is
    --  Update, raising Godot_Error unless the result is OK.
    procedure Update (Self : Godot.HashingContext.HashingContext; Chunk : Godot.PackedByteArray);
 
+   --  Closes the current context, and return the computed hash.
    function Finish (Self : Godot.HashingContext.HashingContext) return Godot.PackedByteArray;
 
    --  Make Extended, an Ada type derived from HashingContext, a new Godot class named Name. Give the procedures

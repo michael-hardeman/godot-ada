@@ -106,6 +106,8 @@ package Godot.ScriptExtension is
           (Self   : in out Extended;
            Method : Godot.StringName)
           return Boolean := null;
+      --  Return the expected argument count for the given Method, or null if it can't be determined (which
+      --  will then fall back to the default behavior).
       Get_Script_Method_Argument_Count :
         access function
           (Self   : in out Extended;
@@ -124,6 +126,10 @@ package Godot.ScriptExtension is
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Returns true if the script is an abstract script. Abstract scripts cannot be instantiated directly,
+      --  instead other scripts should inherit them. Abstract scripts will be either unselectable or hidden in
+      --  the Create New Node dialog (unselectable if there are non-abstract classes inheriting it, otherwise
+      --  hidden).
       Is_Abstract :
         access function
           (Self : in out Extended)
@@ -188,16 +194,26 @@ package Godot.ScriptExtension is
           (Self         : in out Extended;
            Object_Value : Godot.Object.Object'Class)
           return Boolean := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

@@ -9,6 +9,7 @@ with Godot.Signals;
 
 package Godot.EditorExportPlatformIOS is
 
+   --  Exporter for iOS.
    type EditorExportPlatformIOS is new Godot.EditorExportPlatformAppleEmbedded.EditorExportPlatformAppleEmbedded
      with null record;
 

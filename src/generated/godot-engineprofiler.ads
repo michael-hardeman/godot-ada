@@ -9,6 +9,11 @@ with Godot.Signals;
 
 package Godot.EngineProfiler is
 
+   --  Base class for creating custom profilers.
+   --
+   --  This class can be used to implement custom profilers that are able to interact with the engine and editor
+   --  debugger.
+   --  See EngineDebugger and EditorDebuggerPlugin for more information.
    type EngineProfiler is new Godot.RefCounted.RefCounted with null record;
 
    --  A new EngineProfiler, like EngineProfiler.new () in GDScript.
@@ -25,15 +30,20 @@ package Godot.EngineProfiler is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when the profiler is enabled/disabled, along with a set of Options.
       Toggle :
         access procedure
           (Self    : in out Extended;
            Enable  : Boolean;
            Options : Godot.GArray) := null;
+      --  Called when data is added to profiler using EngineDebugger.Profiler_Add_Frame_Data.
       Add_Frame :
         access procedure
           (Self : in out Extended;
            Data : Godot.GArray) := null;
+      --  Called once every engine iteration when the profiler is active with information about the current
+      --  frame. All time values are in seconds. Lower values represent faster processing times and are
+      --  therefore considered better.
       Tick :
         access procedure
           (Self               : in out Extended;

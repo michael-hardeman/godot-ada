@@ -9,13 +9,21 @@ with Godot.VisualShaderNode;
 
 package Godot.VisualShaderNodeDerivativeFunc is
 
+   --  Calculates a derivative within the visual shader graph.
+   --
+   --  This node is only available in Fragment and Light visual shaders.
    type VisualShaderNodeDerivativeFunc is new Godot.VisualShaderNode.VisualShaderNode with null record;
 
    type OpType is
+      --  A floating-point scalar.
      (OP_TYPE_SCALAR,
+      --  A 2D vector type.
       OP_TYPE_VECTOR_2D,
+      --  A 3D vector type.
       OP_TYPE_VECTOR_3D,
+      --  A 4D vector type.
       OP_TYPE_VECTOR_4D,
+      --  Represents the size of the OpType enum.
       OP_TYPE_MAX);
    for OpType use
      (OP_TYPE_SCALAR => 0,
@@ -26,9 +34,13 @@ package Godot.VisualShaderNodeDerivativeFunc is
    for OpType'Size use 64;
 
    type Function_Kind is
+      --  Sum of absolute derivative in x and y.
      (FUNC_SUM,
+      --  Derivative in x using local differencing.
       FUNC_X,
+      --  Derivative in y using local differencing.
       FUNC_Y,
+      --  Represents the size of the Function enum.
       FUNC_MAX);
    for Function_Kind use
      (FUNC_SUM => 0,
@@ -38,9 +50,18 @@ package Godot.VisualShaderNodeDerivativeFunc is
    for Function_Kind'Size use 64;
 
    type Precision is
+      --  No precision is specified, the GPU driver is allowed to use whatever level of precision it chooses.
+      --  This is the default option and is equivalent to using dFdx() or dFdy() in text shaders.
      (PRECISION_NONE,
+      --  The derivative will be calculated using the current fragment's neighbors (which may not include the
+      --  current fragment). This tends to be faster than using PRECISION_FINE, but may not be suitable when
+      --  more precision is needed. This is equivalent to using dFdxCoarse() or dFdyCoarse() in text shaders.
       PRECISION_COARSE,
+      --  The derivative will be calculated using the current fragment and its immediate neighbors. This tends
+      --  to be slower than using PRECISION_COARSE, but may be necessary when more precision is needed. This
+      --  is equivalent to using dFdxFine() or dFdyFine() in text shaders.
       PRECISION_FINE,
+      --  Represents the size of the Precision enum.
       PRECISION_MAX);
    for Precision use
      (PRECISION_NONE => 0,
@@ -52,26 +73,34 @@ package Godot.VisualShaderNodeDerivativeFunc is
    --  A new VisualShaderNodeDerivativeFunc, like VisualShaderNodeDerivativeFunc.new () in GDScript.
    function Create return VisualShaderNodeDerivativeFunc'Class;
 
+   --  A type of operands and returned value.
    procedure Set_Op_Type
      (Self       : Godot.VisualShaderNodeDerivativeFunc.VisualShaderNodeDerivativeFunc;
       Type_Value : Godot.VisualShaderNodeDerivativeFunc.OpType);
 
+   --  A type of operands and returned value.
    function Get_Op_Type
      (Self : Godot.VisualShaderNodeDerivativeFunc.VisualShaderNodeDerivativeFunc)
      return Godot.VisualShaderNodeDerivativeFunc.OpType;
 
+   --  A derivative function type.
    procedure Set_Function
      (Self : Godot.VisualShaderNodeDerivativeFunc.VisualShaderNodeDerivativeFunc;
       Func : Godot.VisualShaderNodeDerivativeFunc.Function_Kind);
 
+   --  A derivative function type.
    function Get_Function
      (Self : Godot.VisualShaderNodeDerivativeFunc.VisualShaderNodeDerivativeFunc)
      return Godot.VisualShaderNodeDerivativeFunc.Function_Kind;
 
+   --  Sets the level of precision to use for the derivative function. When using the Compatibility renderer,
+   --  this setting has no effect.
    procedure Set_Precision
      (Self            : Godot.VisualShaderNodeDerivativeFunc.VisualShaderNodeDerivativeFunc;
       Precision_Value : Godot.VisualShaderNodeDerivativeFunc.Precision);
 
+   --  Sets the level of precision to use for the derivative function. When using the Compatibility renderer,
+   --  this setting has no effect.
    function Get_Precision
      (Self : Godot.VisualShaderNodeDerivativeFunc.VisualShaderNodeDerivativeFunc)
      return Godot.VisualShaderNodeDerivativeFunc.Precision;
@@ -88,16 +117,26 @@ package Godot.VisualShaderNodeDerivativeFunc is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

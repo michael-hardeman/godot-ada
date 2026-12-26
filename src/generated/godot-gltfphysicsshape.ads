@@ -12,58 +12,101 @@ limited with Godot.Shape3D;
 
 package Godot.GLTFPhysicsShape is
 
+   --  Represents a glTF physics shape.
+   --
+   --  Represents a physics shape as defined by the OMI_physics_shape or OMI_collider glTF extensions. This class
+   --  is an intermediary between the glTF data and Godot's nodes, and it's abstracted in a way that allows
+   --  adding support for different glTF physics extensions in the future.
    type GLTFPhysicsShape is new Godot.Resource.Resource with null record;
 
    --  A new GLTFPhysicsShape, like GLTFPhysicsShape.new () in GDScript.
    function Create return GLTFPhysicsShape'Class;
 
+   --  Creates a new GLTFPhysicsShape instance from the given Godot CollisionShape3D node.
    function From_Node
      (Shape_Node : Godot.CollisionShape3D.CollisionShape3D'Class)
      return Godot.GLTFPhysicsShape.GLTFPhysicsShape'Class;
 
+   --  Converts this GLTFPhysicsShape instance into a Godot CollisionShape3D node.
    function To_Node
      (Self         : Godot.GLTFPhysicsShape.GLTFPhysicsShape;
       Cache_Shapes : Boolean := False) return Godot.CollisionShape3D.CollisionShape3D'Class;
 
+   --  Creates a new GLTFPhysicsShape instance from the given Godot Shape3D resource.
    function From_Resource
      (Shape_Resource : Godot.Shape3D.Shape3D'Class) return Godot.GLTFPhysicsShape.GLTFPhysicsShape'Class;
 
+   --  Converts this GLTFPhysicsShape instance into a Godot Shape3D resource.
    function To_Resource
      (Self         : Godot.GLTFPhysicsShape.GLTFPhysicsShape;
       Cache_Shapes : Boolean := False) return Godot.Shape3D.Shape3D'Class;
 
+   --  Creates a new GLTFPhysicsShape instance by parsing the given Dictionary.
    function From_Dictionary
      (Dictionary_Value : Godot.Dictionary) return Godot.GLTFPhysicsShape.GLTFPhysicsShape'Class;
 
+   --  Serializes this GLTFPhysicsShape instance into a Dictionary in the format defined by OMI_physics_shape.
    function To_Dictionary (Self : Godot.GLTFPhysicsShape.GLTFPhysicsShape) return Godot.Dictionary;
 
+   --  The type of shape this shape represents. Valid values are "box", "capsule", "cylinder", "sphere",
+   --  "convex", and "trimesh".
    function Get_Shape_Type (Self : Godot.GLTFPhysicsShape.GLTFPhysicsShape) return Godot.GString;
 
+   --  The type of shape this shape represents. Valid values are "box", "capsule", "cylinder", "sphere",
+   --  "convex", and "trimesh".
    procedure Set_Shape_Type (Self : Godot.GLTFPhysicsShape.GLTFPhysicsShape; Shape_Type : Godot.GString);
 
+   --  The size of the shape, in meters. This is only used when the shape type is "box", and it represents the
+   --  "diameter" of the box. This value should not be negative.
    function Get_Size (Self : Godot.GLTFPhysicsShape.GLTFPhysicsShape) return Godot.Vector3;
 
+   --  The size of the shape, in meters. This is only used when the shape type is "box", and it represents the
+   --  "diameter" of the box. This value should not be negative.
    procedure Set_Size (Self : Godot.GLTFPhysicsShape.GLTFPhysicsShape; Size : Godot.Vector3);
 
+   --  The radius of the shape, in meters. This is only used when the shape type is "capsule", "cylinder", or
+   --  "sphere". This value should not be negative.
    function Get_Radius (Self : Godot.GLTFPhysicsShape.GLTFPhysicsShape) return Float;
 
+   --  The radius of the shape, in meters. This is only used when the shape type is "capsule", "cylinder", or
+   --  "sphere". This value should not be negative.
    procedure Set_Radius (Self : Godot.GLTFPhysicsShape.GLTFPhysicsShape; Radius : Float);
 
+   --  The height of the shape, in meters. This is only used when the shape type is "capsule" or "cylinder". This
+   --  value should not be negative, and for "capsule" it should be at least twice the radius.
    function Get_Height (Self : Godot.GLTFPhysicsShape.GLTFPhysicsShape) return Float;
 
+   --  The height of the shape, in meters. This is only used when the shape type is "capsule" or "cylinder". This
+   --  value should not be negative, and for "capsule" it should be at least twice the radius.
    procedure Set_Height (Self : Godot.GLTFPhysicsShape.GLTFPhysicsShape; Height : Float);
 
+   --  If true, indicates that this shape is a trigger. For Godot, this means that the shape should be a child of
+   --  an Area3D node.
+   --  This is the only variable not used in the To_Node method, it's intended to be used alongside when deciding
+   --  where to add the generated node as a child.
    function Get_Is_Trigger (Self : Godot.GLTFPhysicsShape.GLTFPhysicsShape) return Boolean;
 
+   --  If true, indicates that this shape is a trigger. For Godot, this means that the shape should be a child of
+   --  an Area3D node.
+   --  This is the only variable not used in the To_Node method, it's intended to be used alongside when deciding
+   --  where to add the generated node as a child.
    procedure Set_Is_Trigger (Self : Godot.GLTFPhysicsShape.GLTFPhysicsShape; Is_Trigger : Boolean);
 
+   --  The index of the shape's mesh in the glTF file. This is only used when the shape type is "convex" (convex
+   --  hull) or "trimesh" (concave trimesh).
    function Get_Mesh_Index (Self : Godot.GLTFPhysicsShape.GLTFPhysicsShape) return Integer;
 
+   --  The index of the shape's mesh in the glTF file. This is only used when the shape type is "convex" (convex
+   --  hull) or "trimesh" (concave trimesh).
    procedure Set_Mesh_Index (Self : Godot.GLTFPhysicsShape.GLTFPhysicsShape; Mesh_Index : Integer);
 
+   --  The ImporterMesh resource of the shape. This is only used when the shape type is "convex" (convex hull) or
+   --  "trimesh" (concave trimesh).
    function Get_Importer_Mesh
      (Self : Godot.GLTFPhysicsShape.GLTFPhysicsShape) return Godot.ImporterMesh.ImporterMesh'Class;
 
+   --  The ImporterMesh resource of the shape. This is only used when the shape type is "convex" (convex hull) or
+   --  "trimesh" (concave trimesh).
    procedure Set_Importer_Mesh
      (Self          : Godot.GLTFPhysicsShape.GLTFPhysicsShape;
       Importer_Mesh : Godot.ImporterMesh.ImporterMesh'Class);
@@ -80,16 +123,26 @@ package Godot.GLTFPhysicsShape is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

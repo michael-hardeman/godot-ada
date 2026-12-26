@@ -10,11 +10,33 @@ limited with Godot.HashingContext;
 
 package Godot.HMACContext is
 
+   --  Used to create an HMAC for a message using a key.
+   --
+   --  The HMACContext class is useful for advanced HMAC use cases, such as streaming the message as it supports
+   --  creating the message over time rather than providing it all at once.
+   --
+   --    extends Node
+   --    var ctx = HMACContext.new()
+   --
+   --    func _ready():
+   --        var key = "supersecret".to_utf8_buffer()
+   --        var err = ctx.start(HashingContext.HASH_SHA256, key)
+   --        assert(err == OK)
+   --        var msg1 = "this is ".to_utf8_buffer()
+   --        var msg2 = "super duper secret".to_utf8_buffer()
+   --        err = ctx.update(msg1)
+   --        assert(err == OK)
+   --        err = ctx.update(msg2)
+   --        assert(err == OK)
+   --        var hmac = ctx.finish()
+   --        print(hmac.hex_encode())
    type HMACContext is new Godot.RefCounted.RefCounted with null record;
 
    --  A new HMACContext, like HMACContext.new () in GDScript.
    function Create return HMACContext'Class;
 
+   --  Initializes the HMACContext. This method cannot be called again on the same HMACContext until Finish has
+   --  been called.
    function Start
      (Self      : Godot.HMACContext.HMACContext;
       Hash_Type : Godot.HashingContext.HashType;
@@ -26,6 +48,8 @@ package Godot.HMACContext is
       Hash_Type : Godot.HashingContext.HashType;
       Key       : Godot.PackedByteArray);
 
+   --  Updates the message to be HMACed. This can be called multiple times before Finish is called to append Data
+   --  to the message, but cannot be called until Start has been called.
    function Update
      (Self : Godot.HMACContext.HMACContext;
       Data : Godot.PackedByteArray) return Godot.Global_Scope.Error;
@@ -33,6 +57,7 @@ package Godot.HMACContext is
    --  Update, raising Godot_Error unless the result is OK.
    procedure Update (Self : Godot.HMACContext.HMACContext; Data : Godot.PackedByteArray);
 
+   --  Returns the resulting HMAC. If the HMAC failed, an empty PackedByteArray is returned.
    function Finish (Self : Godot.HMACContext.HMACContext) return Godot.PackedByteArray;
 
    --  Make Extended, an Ada type derived from HMACContext, a new Godot class named Name. Give the procedures

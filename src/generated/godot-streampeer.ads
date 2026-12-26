@@ -10,8 +10,17 @@ with Interfaces;
 
 package Godot.StreamPeer is
 
+   --  Abstract base class for interacting with streams.
+   --
+   --  StreamPeer is an abstract base class mostly used for stream-based protocols (such as TCP). It provides an
+   --  API for sending and receiving data through streams as raw data or strings.
+   --  Note: When exporting to Android, make sure to enable the INTERNET permission in the Android export preset
+   --  before exporting the project or using remote deploy. Otherwise, network communication of any kind will be
+   --  blocked by Android.
    type StreamPeer is new Godot.RefCounted.RefCounted with null record;
 
+   --  Sends a chunk of data through the connection, blocking if necessary until the data is done sending. This
+   --  function returns an Error code.
    function Put_Data
      (Self : Godot.StreamPeer.StreamPeer;
       Data : Godot.PackedByteArray) return Godot.Global_Scope.Error;
@@ -19,75 +28,132 @@ package Godot.StreamPeer is
    --  Put_Data, raising Godot_Error unless the result is OK.
    procedure Put_Data (Self : Godot.StreamPeer.StreamPeer; Data : Godot.PackedByteArray);
 
+   --  Sends a chunk of data through the connection. If all the data could not be sent at once, only part of it
+   --  will. This function returns two values, an Error code and an integer, describing how much data was
+   --  actually sent.
    function Put_Partial_Data (Self : Godot.StreamPeer.StreamPeer; Data : Godot.PackedByteArray) return Godot.GArray;
 
+   --  Returns a chunk data with the received bytes, as an Array containing two elements: an Error constant and a
+   --  PackedByteArray. Bytes is the number of bytes to be received. If not enough bytes are available, the
+   --  function will block until the desired amount is received.
    function Get_Data (Self : Godot.StreamPeer.StreamPeer; Bytes : Integer) return Godot.GArray;
 
+   --  Returns a chunk data with the received bytes, as an Array containing two elements: an Error constant and a
+   --  PackedByteArray. Bytes is the number of bytes to be received. If not enough bytes are available, the
+   --  function will return how many were actually received.
    function Get_Partial_Data (Self : Godot.StreamPeer.StreamPeer; Bytes : Integer) return Godot.GArray;
 
+   --  Returns the number of bytes this StreamPeer has available.
    function Get_Available_Bytes (Self : Godot.StreamPeer.StreamPeer) return Integer;
 
+   --  If true, this StreamPeer will using big-endian format for encoding and decoding.
    procedure Set_Big_Endian (Self : Godot.StreamPeer.StreamPeer; Enable : Boolean);
 
+   --  If true, this StreamPeer will using big-endian format for encoding and decoding.
    function Is_Big_Endian_Enabled (Self : Godot.StreamPeer.StreamPeer) return Boolean;
 
+   --  Puts a signed byte into the stream.
    procedure Put_8 (Self : Godot.StreamPeer.StreamPeer; Value : Interfaces.Integer_8);
 
+   --  Puts an unsigned byte into the stream.
    procedure Put_U_8 (Self : Godot.StreamPeer.StreamPeer; Value : Interfaces.Unsigned_8);
 
+   --  Puts a signed 16-bit value into the stream.
    procedure Put_16 (Self : Godot.StreamPeer.StreamPeer; Value : Interfaces.Integer_16);
 
+   --  Puts an unsigned 16-bit value into the stream.
    procedure Put_U_16 (Self : Godot.StreamPeer.StreamPeer; Value : Interfaces.Unsigned_16);
 
+   --  Puts a signed 32-bit value into the stream.
    procedure Put_32 (Self : Godot.StreamPeer.StreamPeer; Value : Integer);
 
+   --  Puts an unsigned 32-bit value into the stream.
    procedure Put_U_32 (Self : Godot.StreamPeer.StreamPeer; Value : Interfaces.Unsigned_32);
 
+   --  Puts a signed 64-bit value into the stream.
    procedure Put_64 (Self : Godot.StreamPeer.StreamPeer; Value : Long_Long_Integer);
 
+   --  Puts an unsigned 64-bit value into the stream.
    procedure Put_U_64 (Self : Godot.StreamPeer.StreamPeer; Value : Interfaces.Unsigned_64);
 
+   --  Puts a half-precision float into the stream.
    procedure Put_Half (Self : Godot.StreamPeer.StreamPeer; Value : Float);
 
+   --  Puts a single-precision float into the stream.
    procedure Put_Float (Self : Godot.StreamPeer.StreamPeer; Value : Float);
 
+   --  Puts a double-precision float into the stream.
    procedure Put_Double (Self : Godot.StreamPeer.StreamPeer; Value : Long_Float);
 
+   --  Puts a zero-terminated ASCII string into the stream prepended by a 32-bit unsigned integer representing
+   --  its size.
+   --  Note: To put an ASCII string without prepending its size, you can use Put_Data:
+   --
+   --    put_data("Hello world".to_ascii_buffer())
    procedure Put_String (Self : Godot.StreamPeer.StreamPeer; Value : Godot.GString);
 
+   --  Puts a zero-terminated UTF-8 string into the stream prepended by a 32 bits unsigned integer representing
+   --  its size.
+   --  Note: To put a UTF-8 string without prepending its size, you can use Put_Data:
+   --
+   --    put_data("Hello world".to_utf8_buffer())
    procedure Put_Utf_8_String (Self : Godot.StreamPeer.StreamPeer; Value : Godot.GString);
 
+   --  Puts a Variant into the stream. If Full_Objects is true encoding objects is allowed (and can potentially
+   --  include code).
+   --  Internally, this uses the same encoding mechanism as the @GlobalScope.Var_To_Bytes method.
    procedure Put_Var
      (Self         : Godot.StreamPeer.StreamPeer;
       Value        : Godot.Variant;
       Full_Objects : Boolean := False);
 
+   --  Gets a signed byte from the stream.
    function Get_8 (Self : Godot.StreamPeer.StreamPeer) return Interfaces.Integer_8;
 
+   --  Gets an unsigned byte from the stream.
    function Get_U_8 (Self : Godot.StreamPeer.StreamPeer) return Interfaces.Unsigned_8;
 
+   --  Gets a signed 16-bit value from the stream.
    function Get_16 (Self : Godot.StreamPeer.StreamPeer) return Interfaces.Integer_16;
 
+   --  Gets an unsigned 16-bit value from the stream.
    function Get_U_16 (Self : Godot.StreamPeer.StreamPeer) return Interfaces.Unsigned_16;
 
+   --  Gets a signed 32-bit value from the stream.
    function Get_32 (Self : Godot.StreamPeer.StreamPeer) return Integer;
 
+   --  Gets an unsigned 32-bit value from the stream.
    function Get_U_32 (Self : Godot.StreamPeer.StreamPeer) return Interfaces.Unsigned_32;
 
+   --  Gets a signed 64-bit value from the stream.
    function Get_64 (Self : Godot.StreamPeer.StreamPeer) return Long_Long_Integer;
 
+   --  Gets an unsigned 64-bit value from the stream.
    function Get_U_64 (Self : Godot.StreamPeer.StreamPeer) return Interfaces.Unsigned_64;
 
+   --  Gets a half-precision float from the stream.
    function Get_Half (Self : Godot.StreamPeer.StreamPeer) return Float;
 
+   --  Gets a single-precision float from the stream.
    function Get_Float (Self : Godot.StreamPeer.StreamPeer) return Float;
 
+   --  Gets a double-precision float from the stream.
    function Get_Double (Self : Godot.StreamPeer.StreamPeer) return Long_Float;
 
+   --  Gets an ASCII string with byte-length Bytes from the stream. If Bytes is negative (default) the length
+   --  will be read from the stream using the reverse process of Put_String.
    function Get_String (Self : Godot.StreamPeer.StreamPeer; Bytes : Integer := -1) return Godot.GString;
 
+   --  Gets a UTF-8 string with byte-length Bytes from the stream (this decodes the string sent as UTF-8). If
+   --  Bytes is negative (default) the length will be read from the stream using the reverse process of
+   --  Put_Utf_8_String.
    function Get_Utf_8_String (Self : Godot.StreamPeer.StreamPeer; Bytes : Integer := -1) return Godot.GString;
 
+   --  Gets a Variant from the stream. If Allow_Objects is true, decoding objects is allowed.
+   --  Internally, this uses the same decoding mechanism as the @GlobalScope.Bytes_To_Var method.
+   --  Warning: Deserialized objects can contain code which gets executed. Do not use this option if the
+   --  serialized object comes from untrusted sources to avoid potential security threats such as remote code
+   --  execution.
    function Get_Var (Self : Godot.StreamPeer.StreamPeer; Allow_Objects : Boolean := False) return Godot.Variant;
 
    --  Make Extended, an Ada type derived from StreamPeer, a new Godot class named Name. Give the procedures that

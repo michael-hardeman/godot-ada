@@ -13,203 +13,437 @@ limited with Godot.NavigationPathQueryResult2D;
 
 package Godot.NavigationAgent2D is
 
+   --  A 2D agent used to pathfind to a position while avoiding obstacles.
+   --
+   --  A 2D agent used to pathfind to a position while avoiding static and dynamic obstacles. The calculation can
+   --  be used by the parent node to dynamically move it along the path. Requires navigation data to work
+   --  correctly.
+   --  Dynamic obstacles are avoided using RVO collision avoidance. Avoidance is computed before physics, so the
+   --  pathfinding information can be used safely in the physics step.
+   --  Note: After setting the target_position property, the Get_Next_Path_Position method must be used once
+   --  every physics frame to update the internal path logic of the navigation agent. The vector position it
+   --  returns should be used as the next movement position for the agent's parent node.
+   --  Note: Several methods of this class, such as Get_Next_Path_Position, can trigger a new path calculation.
+   --  Calling these in your callback to an agent's signal, such as waypoint_reached, can cause infinite
+   --  recursion. It is recommended to call these methods in the physics step or, alternatively, delay their call
+   --  until the end of the frame (see Object.Call_Deferred or Object.CONNECT_DEFERRED).
    type NavigationAgent2D is new Godot.Node.Node with null record;
 
    --  A new NavigationAgent2D, like NavigationAgent2D.new () in GDScript.
    function Create return NavigationAgent2D'Class;
 
+   --  Returns the RID of this agent on the NavigationServer2D.
    function Get_Rid (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Godot.RID;
 
+   --  If true the agent is registered for an RVO avoidance callback on the NavigationServer2D. When velocity is
+   --  used and the processing is completed a safe_velocity Vector2 is received with a signal connection to
+   --  velocity_computed. Avoidance processing with many registered agents has a significant performance cost and
+   --  should only be enabled on agents that currently require it.
    procedure Set_Avoidance_Enabled (Self : Godot.NavigationAgent2D.NavigationAgent2D; Enabled : Boolean);
 
+   --  If true the agent is registered for an RVO avoidance callback on the NavigationServer2D. When velocity is
+   --  used and the processing is completed a safe_velocity Vector2 is received with a signal connection to
+   --  velocity_computed. Avoidance processing with many registered agents has a significant performance cost and
+   --  should only be enabled on agents that currently require it.
    function Get_Avoidance_Enabled (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Boolean;
 
+   --  The distance threshold before a path point is considered to be reached. This allows agents to not have to
+   --  hit a path point on the path exactly, but only to reach its general area. If this value is set too high,
+   --  the NavigationAgent will skip points on the path, which can lead to it leaving the navigation mesh. If
+   --  this value is set too low, the NavigationAgent will be stuck in a repath loop because it will constantly
+   --  overshoot the distance to the next point on each physics frame update.
    procedure Set_Path_Desired_Distance (Self : Godot.NavigationAgent2D.NavigationAgent2D; Desired_Distance : Float);
 
+   --  The distance threshold before a path point is considered to be reached. This allows agents to not have to
+   --  hit a path point on the path exactly, but only to reach its general area. If this value is set too high,
+   --  the NavigationAgent will skip points on the path, which can lead to it leaving the navigation mesh. If
+   --  this value is set too low, the NavigationAgent will be stuck in a repath loop because it will constantly
+   --  overshoot the distance to the next point on each physics frame update.
    function Get_Path_Desired_Distance (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Float;
 
+   --  The distance threshold before the target is considered to be reached. On reaching the target,
+   --  target_reached is emitted and navigation ends (see Is_Navigation_Finished and navigation_finished).
+   --  You can make navigation end early by setting this property to a value greater than path_desired_distance
+   --  (navigation will end before reaching the last waypoint).
+   --  You can also make navigation end closer to the target than each individual path position by setting this
+   --  property to a value lower than path_desired_distance (navigation won't immediately end when reaching the
+   --  last waypoint). However, if the value set is too low, the agent will be stuck in a repath loop because it
+   --  will constantly overshoot the distance to the target on each physics frame update.
    procedure Set_Target_Desired_Distance (Self : Godot.NavigationAgent2D.NavigationAgent2D; Desired_Distance : Float);
 
+   --  The distance threshold before the target is considered to be reached. On reaching the target,
+   --  target_reached is emitted and navigation ends (see Is_Navigation_Finished and navigation_finished).
+   --  You can make navigation end early by setting this property to a value greater than path_desired_distance
+   --  (navigation will end before reaching the last waypoint).
+   --  You can also make navigation end closer to the target than each individual path position by setting this
+   --  property to a value lower than path_desired_distance (navigation won't immediately end when reaching the
+   --  last waypoint). However, if the value set is too low, the agent will be stuck in a repath loop because it
+   --  will constantly overshoot the distance to the target on each physics frame update.
    function Get_Target_Desired_Distance (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Float;
 
+   --  The radius of the avoidance agent. This is the "body" of the avoidance agent and not the avoidance
+   --  maneuver starting radius (which is controlled by neighbor_distance).
+   --  Does not affect normal pathfinding. To change an actor's pathfinding radius bake NavigationPolygon
+   --  resources with a different NavigationPolygon.agent_radius property and use different navigation maps for
+   --  each actor size.
    procedure Set_Radius (Self : Godot.NavigationAgent2D.NavigationAgent2D; Radius : Float);
 
+   --  The radius of the avoidance agent. This is the "body" of the avoidance agent and not the avoidance
+   --  maneuver starting radius (which is controlled by neighbor_distance).
+   --  Does not affect normal pathfinding. To change an actor's pathfinding radius bake NavigationPolygon
+   --  resources with a different NavigationPolygon.agent_radius property and use different navigation maps for
+   --  each actor size.
    function Get_Radius (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Float;
 
+   --  The distance to search for other agents.
    procedure Set_Neighbor_Distance (Self : Godot.NavigationAgent2D.NavigationAgent2D; Neighbor_Distance : Float);
 
+   --  The distance to search for other agents.
    function Get_Neighbor_Distance (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Float;
 
+   --  The maximum number of neighbors for the agent to consider.
    procedure Set_Max_Neighbors (Self : Godot.NavigationAgent2D.NavigationAgent2D; Max_Neighbors : Integer);
 
+   --  The maximum number of neighbors for the agent to consider.
    function Get_Max_Neighbors (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Integer;
 
+   --  The minimal amount of time for which this agent's velocities, that are computed with the collision
+   --  avoidance algorithm, are safe with respect to other agents. The larger the number, the sooner the agent
+   --  will respond to other agents, but less freedom in choosing its velocities. A too high value will slow down
+   --  agent movement considerably. Must be positive.
    procedure Set_Time_Horizon_Agents (Self : Godot.NavigationAgent2D.NavigationAgent2D; Time_Horizon : Float);
 
+   --  The minimal amount of time for which this agent's velocities, that are computed with the collision
+   --  avoidance algorithm, are safe with respect to other agents. The larger the number, the sooner the agent
+   --  will respond to other agents, but less freedom in choosing its velocities. A too high value will slow down
+   --  agent movement considerably. Must be positive.
    function Get_Time_Horizon_Agents (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Float;
 
+   --  The minimal amount of time for which this agent's velocities, that are computed with the collision
+   --  avoidance algorithm, are safe with respect to static avoidance obstacles. The larger the number, the
+   --  sooner the agent will respond to static avoidance obstacles, but less freedom in choosing its velocities.
+   --  A too high value will slow down agent movement considerably. Must be positive.
    procedure Set_Time_Horizon_Obstacles (Self : Godot.NavigationAgent2D.NavigationAgent2D; Time_Horizon : Float);
 
+   --  The minimal amount of time for which this agent's velocities, that are computed with the collision
+   --  avoidance algorithm, are safe with respect to static avoidance obstacles. The larger the number, the
+   --  sooner the agent will respond to static avoidance obstacles, but less freedom in choosing its velocities.
+   --  A too high value will slow down agent movement considerably. Must be positive.
    function Get_Time_Horizon_Obstacles (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Float;
 
+   --  The maximum speed that an agent can move.
    procedure Set_Max_Speed (Self : Godot.NavigationAgent2D.NavigationAgent2D; Max_Speed : Float);
 
+   --  The maximum speed that an agent can move.
    function Get_Max_Speed (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Float;
 
+   --  The maximum distance the agent is allowed away from the ideal path to the final position. This can happen
+   --  due to trying to avoid collisions. When the maximum distance is exceeded, it recalculates the ideal path.
    procedure Set_Path_Max_Distance (Self : Godot.NavigationAgent2D.NavigationAgent2D; Max_Speed : Float);
 
+   --  The maximum distance the agent is allowed away from the ideal path to the final position. This can happen
+   --  due to trying to avoid collisions. When the maximum distance is exceeded, it recalculates the ideal path.
    function Get_Path_Max_Distance (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Float;
 
+   --  A bitfield determining which navigation layers of navigation regions this agent will use to calculate a
+   --  path. Changing it during runtime will clear the current navigation path and generate a new one, according
+   --  to the new navigation layers.
    procedure Set_Navigation_Layers
      (Self              : Godot.NavigationAgent2D.NavigationAgent2D;
       Navigation_Layers : Interfaces.Unsigned_32);
 
+   --  A bitfield determining which navigation layers of navigation regions this agent will use to calculate a
+   --  path. Changing it during runtime will clear the current navigation path and generate a new one, according
+   --  to the new navigation layers.
    function Get_Navigation_Layers (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Interfaces.Unsigned_32;
 
+   --  Based on Value, enables or disables the specified layer in the navigation_layers bitmask, given a
+   --  Layer_Number between 1 and 32.
    procedure Set_Navigation_Layer_Value
      (Self         : Godot.NavigationAgent2D.NavigationAgent2D;
       Layer_Number : Integer;
       Value        : Boolean);
 
+   --  Returns whether or not the specified layer of the navigation_layers bitmask is enabled, given a
+   --  Layer_Number between 1 and 32.
    function Get_Navigation_Layer_Value
      (Self         : Godot.NavigationAgent2D.NavigationAgent2D;
       Layer_Number : Integer) return Boolean;
 
+   --  The pathfinding algorithm used in the path query.
    procedure Set_Pathfinding_Algorithm
      (Self                  : Godot.NavigationAgent2D.NavigationAgent2D;
       Pathfinding_Algorithm : Godot.NavigationPathQueryParameters2D.PathfindingAlgorithm);
 
+   --  The pathfinding algorithm used in the path query.
    function Get_Pathfinding_Algorithm
      (Self : Godot.NavigationAgent2D.NavigationAgent2D)
      return Godot.NavigationPathQueryParameters2D.PathfindingAlgorithm;
 
+   --  The path postprocessing applied to the raw path corridor found by the pathfinding_algorithm.
    procedure Set_Path_Postprocessing
      (Self                : Godot.NavigationAgent2D.NavigationAgent2D;
       Path_Postprocessing : Godot.NavigationPathQueryParameters2D.PathPostProcessing);
 
+   --  The path postprocessing applied to the raw path corridor found by the pathfinding_algorithm.
    function Get_Path_Postprocessing
      (Self : Godot.NavigationAgent2D.NavigationAgent2D)
      return Godot.NavigationPathQueryParameters2D.PathPostProcessing;
 
+   --  Additional information to return with the navigation path.
    procedure Set_Path_Metadata_Flags
      (Self  : Godot.NavigationAgent2D.NavigationAgent2D;
       Flags : Godot.NavigationPathQueryParameters2D.PathMetadataFlags);
 
+   --  Additional information to return with the navigation path.
    function Get_Path_Metadata_Flags
      (Self : Godot.NavigationAgent2D.NavigationAgent2D)
      return Godot.NavigationPathQueryParameters2D.PathMetadataFlags;
 
+   --  Sets the RID of the navigation map this NavigationAgent node should use and also updates the agent on the
+   --  NavigationServer.
    procedure Set_Navigation_Map (Self : Godot.NavigationAgent2D.NavigationAgent2D; Navigation_Map : Godot.RID);
 
+   --  Returns the RID of the navigation map for this NavigationAgent node. This function returns always the map
+   --  set on the NavigationAgent node and not the map of the abstract agent on the NavigationServer. If the
+   --  agent map is changed directly with the NavigationServer API the NavigationAgent node will not be aware of
+   --  the map change. Use Set_Navigation_Map to change the navigation map for the NavigationAgent and also
+   --  update the agent on the NavigationServer.
    function Get_Navigation_Map (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Godot.RID;
 
+   --  If set, a new navigation path from the current agent position to the target_position is requested from the
+   --  NavigationServer.
    procedure Set_Target_Position (Self : Godot.NavigationAgent2D.NavigationAgent2D; Position : Godot.Vector2);
 
+   --  If set, a new navigation path from the current agent position to the target_position is requested from the
+   --  NavigationServer.
    function Get_Target_Position (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Godot.Vector2;
 
+   --  If true a simplified version of the path will be returned with less critical path points removed. The
+   --  simplification amount is controlled by simplify_epsilon. The simplification uses a variant of
+   --  Ramer-Douglas-Peucker algorithm for curve point decimation.
+   --  Path simplification can be helpful to mitigate various path following issues that can arise with certain
+   --  agent types and script behaviors. E.g. "steering" agents or avoidance in "open fields".
    procedure Set_Simplify_Path (Self : Godot.NavigationAgent2D.NavigationAgent2D; Enabled : Boolean);
 
+   --  If true a simplified version of the path will be returned with less critical path points removed. The
+   --  simplification amount is controlled by simplify_epsilon. The simplification uses a variant of
+   --  Ramer-Douglas-Peucker algorithm for curve point decimation.
+   --  Path simplification can be helpful to mitigate various path following issues that can arise with certain
+   --  agent types and script behaviors. E.g. "steering" agents or avoidance in "open fields".
    function Get_Simplify_Path (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Boolean;
 
+   --  The path simplification amount in world units.
    procedure Set_Simplify_Epsilon (Self : Godot.NavigationAgent2D.NavigationAgent2D; Epsilon : Float);
 
+   --  The path simplification amount in world units.
    function Get_Simplify_Epsilon (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Float;
 
+   --  The maximum allowed length of the returned path in world units. A path will be clipped when going over
+   --  this length.
    procedure Set_Path_Return_Max_Length (Self : Godot.NavigationAgent2D.NavigationAgent2D; Length : Float);
 
+   --  The maximum allowed length of the returned path in world units. A path will be clipped when going over
+   --  this length.
    function Get_Path_Return_Max_Length (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Float;
 
+   --  The maximum allowed radius in world units that the returned path can be from the path start. The path will
+   --  be clipped when going over this radius. Compared to path_return_max_length, this allows the agent to go
+   --  that much further, if they need to walk around a corner.
+   --  Note: This will perform a sphere clip considering only the actual navigation mesh path points with the
+   --  first path position being the sphere's center.
    procedure Set_Path_Return_Max_Radius (Self : Godot.NavigationAgent2D.NavigationAgent2D; Radius : Float);
 
+   --  The maximum allowed radius in world units that the returned path can be from the path start. The path will
+   --  be clipped when going over this radius. Compared to path_return_max_length, this allows the agent to go
+   --  that much further, if they need to walk around a corner.
+   --  Note: This will perform a sphere clip considering only the actual navigation mesh path points with the
+   --  first path position being the sphere's center.
    function Get_Path_Return_Max_Radius (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Float;
 
+   --  The maximum number of polygons that are searched before the pathfinding cancels the search for a path to
+   --  the (possibly unreachable or very far away) target position polygon. In this case the pathfinding resets
+   --  and builds a path from the start polygon to the polygon that was found closest to the target position so
+   --  far. A value of 0 or below counts as unlimited. In case of unlimited the pathfinding will search all
+   --  polygons connected with the start polygon until either the target position polygon is found or all
+   --  available polygon search options are exhausted.
    procedure Set_Path_Search_Max_Polygons (Self : Godot.NavigationAgent2D.NavigationAgent2D; Max_Polygons : Integer);
 
+   --  The maximum number of polygons that are searched before the pathfinding cancels the search for a path to
+   --  the (possibly unreachable or very far away) target position polygon. In this case the pathfinding resets
+   --  and builds a path from the start polygon to the polygon that was found closest to the target position so
+   --  far. A value of 0 or below counts as unlimited. In case of unlimited the pathfinding will search all
+   --  polygons connected with the start polygon until either the target position polygon is found or all
+   --  available polygon search options are exhausted.
    function Get_Path_Search_Max_Polygons (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Integer;
 
+   --  The maximum distance a searched polygon can be away from the start polygon before the pathfinding cancels
+   --  the search for a path to the (possibly unreachable or very far away) target position polygon. In this case
+   --  the pathfinding resets and builds a path from the start polygon to the polygon that was found closest to
+   --  the target position so far. A value of 0 or below counts as unlimited. In case of unlimited the
+   --  pathfinding will search all polygons connected with the start polygon until either the target position
+   --  polygon is found or all available polygon search options are exhausted.
    procedure Set_Path_Search_Max_Distance (Self : Godot.NavigationAgent2D.NavigationAgent2D; Distance : Float);
 
+   --  The maximum distance a searched polygon can be away from the start polygon before the pathfinding cancels
+   --  the search for a path to the (possibly unreachable or very far away) target position polygon. In this case
+   --  the pathfinding resets and builds a path from the start polygon to the polygon that was found closest to
+   --  the target position so far. A value of 0 or below counts as unlimited. In case of unlimited the
+   --  pathfinding will search all polygons connected with the start polygon until either the target position
+   --  polygon is found or all available polygon search options are exhausted.
    function Get_Path_Search_Max_Distance (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Float;
 
+   --  Returns the length of the currently calculated path. The returned value is 0.0, if the path is still
+   --  calculating or no calculation has been requested yet.
    function Get_Path_Length (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Float;
 
+   --  Returns the next position in global coordinates that can be moved to, making sure that there are no static
+   --  objects in the way. If the agent does not have a navigation path, it will return the position of the
+   --  agent's parent. The use of this function once every physics frame is required to update the internal path
+   --  logic of the NavigationAgent.
    function Get_Next_Path_Position (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Godot.Vector2;
 
+   --  Replaces the internal velocity in the collision avoidance simulation with Velocity. When an agent is
+   --  teleported to a new position this function should be used in the same frame. If called frequently this
+   --  function can get agents stuck.
    procedure Set_Velocity_Forced (Self : Godot.NavigationAgent2D.NavigationAgent2D; Velocity : Godot.Vector2);
 
+   --  Sets the new wanted velocity for the agent. The avoidance simulation will try to fulfill this velocity if
+   --  possible but will modify it to avoid collision with other agents and obstacles. When an agent is
+   --  teleported to a new position, use Set_Velocity_Forced as well to reset the internal simulation velocity.
    procedure Set_Velocity (Self : Godot.NavigationAgent2D.NavigationAgent2D; Velocity : Godot.Vector2);
 
+   --  Sets the new wanted velocity for the agent. The avoidance simulation will try to fulfill this velocity if
+   --  possible but will modify it to avoid collision with other agents and obstacles. When an agent is
+   --  teleported to a new position, use Set_Velocity_Forced as well to reset the internal simulation velocity.
    function Get_Velocity (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Godot.Vector2;
 
+   --  Returns the distance to the target position, using the agent's global position. The user must set
+   --  target_position in order for this to be accurate.
    function Distance_To_Target (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Float;
 
+   --  Returns the path query result for the path the agent is currently following.
    function Get_Current_Navigation_Result
      (Self : Godot.NavigationAgent2D.NavigationAgent2D)
      return Godot.NavigationPathQueryResult2D.NavigationPathQueryResult2D'Class;
 
+   --  Returns this agent's current path from start to finish in global coordinates. The path only updates when
+   --  the target position is changed or the agent requires a repath. The path array is not intended to be used
+   --  in direct path movement as the agent has its own internal path logic that would get corrupted by changing
+   --  the path array manually. Use the intended Get_Next_Path_Position once every physics frame to receive the
+   --  next path point for the agent's movement as this function also updates the internal path logic.
    function Get_Current_Navigation_Path
      (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Godot.PackedVector2Array;
 
+   --  Returns which index the agent is currently on in the navigation path's PackedVector2Array.
    function Get_Current_Navigation_Path_Index (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Integer;
 
+   --  Returns true if the agent reached the target, i.e. the agent moved within target_desired_distance of the
+   --  target_position. It may not always be possible to reach the target but it should always be possible to
+   --  reach the final position. See Get_Final_Position.
    function Is_Target_Reached (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Boolean;
 
+   --  Returns true if Get_Final_Position is within target_desired_distance of the target_position.
    function Is_Target_Reachable (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Boolean;
 
+   --  Returns true if the agent's navigation has finished. If the target is reachable, navigation ends when the
+   --  target is reached. If the target is unreachable, navigation ends when the last waypoint of the path is
+   --  reached.
+   --  Note: While true prefer to stop calling update functions like Get_Next_Path_Position. This avoids
+   --  jittering the standing agent due to calling repeated path updates.
    function Is_Navigation_Finished (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Boolean;
 
+   --  Returns the reachable final position of the current navigation path in global coordinates. This position
+   --  can change if the agent needs to update the navigation path which makes the agent emit the path_changed
+   --  signal.
    function Get_Final_Position (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Godot.Vector2;
 
+   --  A bitfield determining the avoidance layers for this NavigationAgent. Other agents with a matching bit on
+   --  the avoidance_mask will avoid this agent.
    procedure Set_Avoidance_Layers (Self : Godot.NavigationAgent2D.NavigationAgent2D; Layers : Interfaces.Unsigned_32);
 
+   --  A bitfield determining the avoidance layers for this NavigationAgent. Other agents with a matching bit on
+   --  the avoidance_mask will avoid this agent.
    function Get_Avoidance_Layers (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Interfaces.Unsigned_32;
 
+   --  A bitfield determining what other avoidance agents and obstacles this NavigationAgent will avoid when a
+   --  bit matches at least one of their avoidance_layers.
    procedure Set_Avoidance_Mask (Self : Godot.NavigationAgent2D.NavigationAgent2D; Mask : Interfaces.Unsigned_32);
 
+   --  A bitfield determining what other avoidance agents and obstacles this NavigationAgent will avoid when a
+   --  bit matches at least one of their avoidance_layers.
    function Get_Avoidance_Mask (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Interfaces.Unsigned_32;
 
+   --  Based on Value, enables or disables the specified layer in the avoidance_layers bitmask, given a
+   --  Layer_Number between 1 and 32.
    procedure Set_Avoidance_Layer_Value
      (Self         : Godot.NavigationAgent2D.NavigationAgent2D;
       Layer_Number : Integer;
       Value        : Boolean);
 
+   --  Returns whether or not the specified layer of the avoidance_layers bitmask is enabled, given a
+   --  Layer_Number between 1 and 32.
    function Get_Avoidance_Layer_Value
      (Self         : Godot.NavigationAgent2D.NavigationAgent2D;
       Layer_Number : Integer) return Boolean;
 
+   --  Based on Value, enables or disables the specified mask in the avoidance_mask bitmask, given a Mask_Number
+   --  between 1 and 32.
    procedure Set_Avoidance_Mask_Value
      (Self        : Godot.NavigationAgent2D.NavigationAgent2D;
       Mask_Number : Integer;
       Value       : Boolean);
 
+   --  Returns whether or not the specified mask of the avoidance_mask bitmask is enabled, given a Mask_Number
+   --  between 1 and 32.
    function Get_Avoidance_Mask_Value
      (Self        : Godot.NavigationAgent2D.NavigationAgent2D;
       Mask_Number : Integer) return Boolean;
 
+   --  The agent does not adjust the velocity for other agents that would match the avoidance_mask but have a
+   --  lower avoidance_priority. This in turn makes the other agents with lower priority adjust their velocities
+   --  even more to avoid collision with this agent.
    procedure Set_Avoidance_Priority (Self : Godot.NavigationAgent2D.NavigationAgent2D; Priority : Float);
 
+   --  The agent does not adjust the velocity for other agents that would match the avoidance_mask but have a
+   --  lower avoidance_priority. This in turn makes the other agents with lower priority adjust their velocities
+   --  even more to avoid collision with this agent.
    function Get_Avoidance_Priority (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Float;
 
+   --  If true shows debug visuals for this agent.
    procedure Set_Debug_Enabled (Self : Godot.NavigationAgent2D.NavigationAgent2D; Enabled : Boolean);
 
+   --  If true shows debug visuals for this agent.
    function Get_Debug_Enabled (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Boolean;
 
+   --  If true uses the defined debug_path_custom_color for this agent instead of global color.
    procedure Set_Debug_Use_Custom (Self : Godot.NavigationAgent2D.NavigationAgent2D; Enabled : Boolean);
 
+   --  If true uses the defined debug_path_custom_color for this agent instead of global color.
    function Get_Debug_Use_Custom (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Boolean;
 
+   --  If debug_use_custom is true uses this color for this agent instead of global color.
    procedure Set_Debug_Path_Custom_Color
      (Self        : Godot.NavigationAgent2D.NavigationAgent2D;
       Color_Value : Godot.Color);
 
+   --  If debug_use_custom is true uses this color for this agent instead of global color.
    function Get_Debug_Path_Custom_Color (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Godot.Color;
 
+   --  If debug_use_custom is true uses this rasterized point size for rendering path points for this agent
+   --  instead of global point size.
    procedure Set_Debug_Path_Custom_Point_Size (Self : Godot.NavigationAgent2D.NavigationAgent2D; Point_Size : Float);
 
+   --  If debug_use_custom is true uses this rasterized point size for rendering path points for this agent
+   --  instead of global point size.
    function Get_Debug_Path_Custom_Point_Size (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Float;
 
+   --  If debug_use_custom is true uses this line width for rendering paths for this agent instead of global line
+   --  width.
    procedure Set_Debug_Path_Custom_Line_Width (Self : Godot.NavigationAgent2D.NavigationAgent2D; Line_Width : Float);
 
+   --  If debug_use_custom is true uses this line width for rendering paths for this agent instead of global line
+   --  width.
    function Get_Debug_Path_Custom_Line_Width (Self : Godot.NavigationAgent2D.NavigationAgent2D) return Float;
 
    --  Make Extended, an Ada type derived from NavigationAgent2D, a new Godot class named Name. Give the
@@ -224,47 +458,82 @@ package Godot.NavigationAgent2D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

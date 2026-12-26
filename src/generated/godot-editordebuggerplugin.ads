@@ -11,15 +11,79 @@ limited with Godot.Script;
 
 package Godot.EditorDebuggerPlugin is
 
+   --  A base class to implement debugger plugins.
+   --
+   --  EditorDebuggerPlugin provides functions related to the editor side of the debugger.
+   --  To interact with the debugger, an instance of this class must be added to the editor via
+   --  EditorPlugin.Add_Debugger_Plugin.
+   --  Once added, the Setup_Session callback will be called for every EditorDebuggerSession available to the
+   --  plugin, and when new ones are created (the sessions may be inactive during this stage).
+   --  You can retrieve the available EditorDebuggerSessions via Get_Sessions or get a specific one via
+   --  Get_Session.
+   --
+   --    @tool
+   --    extends EditorPlugin
+   --
+   --    class ExampleEditorDebugger extends EditorDebuggerPlugin:
+   --
+   --        func _has_capture(capture):
+   --            # Return true if you wish to handle messages with the prefix "my_plugin:".
+   --            return capture == "my_plugin"
+   --
+   --        func _capture(message, data, session_id):
+   --            if message == "my_plugin:ping":
+   --                get_session(session_id).send_message("my_plugin:echo", data)
+   --                return true
+   --            return false
+   --
+   --        func _setup_session(session_id):
+   --            # Add a new tab in the debugger session UI containing a label.
+   --            var label = Label.new()
+   --            label.name = "Example plugin" # Will be used as the tab title.
+   --            label.text = "Example plugin"
+   --            var session = get_session(session_id)
+   --            # Listens to the session started and stopped signals.
+   --            session.started.connect(func (): print("Session started"))
+   --            session.stopped.connect(func (): print("Session stopped"))
+   --            session.add_session_tab(label)
+   --
+   --    var debugger = ExampleEditorDebugger.new()
+   --
+   --    func _enter_tree():
+   --        add_debugger_plugin(debugger)
+   --
+   --    func _exit_tree():
+   --        remove_debugger_plugin(debugger)
+   --
+   --  To connect on the running game side, use the EngineDebugger singleton:
+   --
+   --    extends Node
+   --
+   --    func _ready():
+   --        EngineDebugger.register_message_capture("my_plugin", _capture)
+   --        EngineDebugger.send_message("my_plugin:ping", ["test"])
+   --
+   --    func _capture(message, data):
+   --        # Note that the "my_plugin:" prefix is not used here.
+   --        if message == "echo":
+   --            prints("Echo received:", data)
+   --            return true
+   --        return false
+   --
+   --  Note: While the game is running, @GlobalScope.Print and similar functions called in the editor do not
+   --  print anything, the Output Log prints only game messages.
    type EditorDebuggerPlugin is new Godot.RefCounted.RefCounted with null record;
 
    --  A new EditorDebuggerPlugin, like EditorDebuggerPlugin.new () in GDScript.
    function Create return EditorDebuggerPlugin'Class;
 
+   --  Returns the EditorDebuggerSession with the given Id.
    function Get_Session
      (Self : Godot.EditorDebuggerPlugin.EditorDebuggerPlugin;
       Id   : Integer) return Godot.EditorDebuggerSession.EditorDebuggerSession'Class;
 
+   --  Returns an array of EditorDebuggerSession currently available to this debugger plugin.
+   --  Note: Sessions in the array may be inactive, check their state via EditorDebuggerSession.Is_Active.
    function Get_Sessions (Self : Godot.EditorDebuggerPlugin.EditorDebuggerPlugin) return Godot.GArray;
 
    --  Make Extended, an Ada type derived from EditorDebuggerPlugin, a new Godot class named Name. Give the
@@ -34,15 +98,22 @@ package Godot.EditorDebuggerPlugin is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to be notified whenever a new EditorDebuggerSession is created. Note that the
+      --  session may be inactive during this stage.
       Setup_Session :
         access procedure
           (Self       : in out Extended;
            Session_Id : Integer) := null;
+      --  Override this method to enable receiving messages from the debugger. If Capture is "my_message" then
+      --  messages starting with "my_message:" will be passed to the Capture method.
       Has_Capture :
         access function
           (Self    : in out Extended;
            Capture : Godot.GString)
           return Boolean := null;
+      --  Override this method to process incoming messages. The Session_Id is the ID of the
+      --  EditorDebuggerSession that received the Message. Use Get_Session to retrieve the session. This
+      --  method should return true if the message is recognized.
       Capture :
         access function
           (Self       : in out Extended;
@@ -50,14 +121,18 @@ package Godot.EditorDebuggerPlugin is
            Data       : Godot.GArray;
            Session_Id : Integer)
           return Boolean := null;
+      --  Override this method to be notified when a breakpoint line has been clicked in the debugger
+      --  breakpoint panel.
       Goto_Script_Line :
         access procedure
           (Self         : in out Extended;
            Script_Value : Godot.Script.Script'Class;
            Line         : Integer) := null;
+      --  Override this method to be notified when all breakpoints are cleared in the editor.
       Breakpoints_Cleared_In_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to be notified when a breakpoint is set in the editor.
       Breakpoint_Set_In_Tree :
         access procedure
           (Self         : in out Extended;

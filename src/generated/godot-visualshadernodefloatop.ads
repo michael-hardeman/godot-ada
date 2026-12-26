@@ -9,19 +9,34 @@ with Godot.VisualShaderNode;
 
 package Godot.VisualShaderNodeFloatOp is
 
+   --  A floating-point scalar operator to be used within the visual shader graph.
+   --
+   --  Applies operator to two floating-point inputs: a and b.
    type VisualShaderNodeFloatOp is new Godot.VisualShaderNode.VisualShaderNode with null record;
 
    type Operator is
+      --  Sums two numbers using a + b.
      (OP_ADD,
+      --  Subtracts two numbers using a - b.
       OP_SUB,
+      --  Multiplies two numbers using a * b.
       OP_MUL,
+      --  Divides two numbers using a / b.
       OP_DIV,
+      --  Calculates the remainder of two numbers. Translates to mod(a, b) in the Godot Shader Language.
       OP_MOD,
+      --  Raises the a to the power of b. Translates to pow(a, b) in the Godot Shader Language.
       OP_POW,
+      --  Returns the greater of two numbers. Translates to max(a, b) in the Godot Shader Language.
       OP_MAX,
+      --  Returns the lesser of two numbers. Translates to min(a, b) in the Godot Shader Language.
       OP_MIN,
+      --  Returns the arc-tangent of the parameters. Translates to atan(a, b) in the Godot Shader Language.
       OP_ATAN2,
+      --  Generates a step function by comparing b(x) to a(edge). Returns 0.0 if x is smaller than edge and
+      --  otherwise 1.0. Translates to step(a, b) in the Godot Shader Language.
       OP_STEP,
+      --  Represents the size of the Operator enum.
       OP_ENUM_SIZE);
    for Operator use
      (OP_ADD => 0,
@@ -40,10 +55,12 @@ package Godot.VisualShaderNodeFloatOp is
    --  A new VisualShaderNodeFloatOp, like VisualShaderNodeFloatOp.new () in GDScript.
    function Create return VisualShaderNodeFloatOp'Class;
 
+   --  An operator to be applied to the inputs.
    procedure Set_Operator
      (Self : Godot.VisualShaderNodeFloatOp.VisualShaderNodeFloatOp;
       Op   : Godot.VisualShaderNodeFloatOp.Operator);
 
+   --  An operator to be applied to the inputs.
    function Get_Operator
      (Self : Godot.VisualShaderNodeFloatOp.VisualShaderNodeFloatOp) return Godot.VisualShaderNodeFloatOp.Operator;
 
@@ -59,16 +76,26 @@ package Godot.VisualShaderNodeFloatOp is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

@@ -9,6 +9,10 @@ with Godot.Signals;
 
 package Godot.EditorExportPlatformAppleEmbedded is
 
+   --  Base class for the Apple embedded platform exporters (iOS and visionOS).
+   --
+   --  The base class for Apple embedded platform exporters. These include iOS and visionOS, but not macOS. See
+   --  the classes inheriting from this one for more details.
    type EditorExportPlatformAppleEmbedded is new Godot.EditorExportPlatform.EditorExportPlatform with null record;
 
    --  Make Extended, an Ada type derived from EditorExportPlatformAppleEmbedded, a new Godot class named Name.

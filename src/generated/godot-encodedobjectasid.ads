@@ -10,13 +10,24 @@ with Interfaces;
 
 package Godot.EncodedObjectAsID is
 
+   --  Holds a reference to an Object's instance ID.
+   --
+   --  Utility class which holds a reference to the internal identifier of an Object instance, as given by
+   --  Object.Get_Instance_Id. This ID can then be used to retrieve the object instance with
+   --  @GlobalScope.Instance_From_Id.
+   --  This class is used internally by the editor inspector and script debugger, but can also be used in plugins
+   --  to pass and display objects as their IDs.
    type EncodedObjectAsID is new Godot.RefCounted.RefCounted with null record;
 
    --  A new EncodedObjectAsID, like EncodedObjectAsID.new () in GDScript.
    function Create return EncodedObjectAsID'Class;
 
+   --  The Object identifier stored in this EncodedObjectAsID instance. The object instance can be retrieved with
+   --  @GlobalScope.Instance_From_Id.
    procedure Set_Object_Id (Self : Godot.EncodedObjectAsID.EncodedObjectAsID; Id : Interfaces.Unsigned_64);
 
+   --  The Object identifier stored in this EncodedObjectAsID instance. The object instance can be retrieved with
+   --  @GlobalScope.Instance_From_Id.
    function Get_Object_Id (Self : Godot.EncodedObjectAsID.EncodedObjectAsID) return Interfaces.Unsigned_64;
 
    --  Make Extended, an Ada type derived from EncodedObjectAsID, a new Godot class named Name. Give the

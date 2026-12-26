@@ -10,21 +10,37 @@ limited with Godot.AudioEffectInstance;
 
 package Godot.AudioEffectStereoEnhance is
 
+   --  Adds a stereo manipulation audio effect to an audio bus.
+   --  Controls gain of the side channels, and widens the stereo image.
+   --
+   --  Adjusts gain of the left and right channels, and makes mono sounds stereo through phase shifting.
    type AudioEffectStereoEnhance is new Godot.AudioEffect.AudioEffect with null record;
 
    --  A new AudioEffectStereoEnhance, like AudioEffectStereoEnhance.new () in GDScript.
    function Create return AudioEffectStereoEnhance'Class;
 
+   --  Gain of the side channels, if they exist. A value of 0 will downmix stereo to mono. Value can range from 0
+   --  to 4.
    procedure Set_Pan_Pullout (Self : Godot.AudioEffectStereoEnhance.AudioEffectStereoEnhance; Amount : Float);
 
+   --  Gain of the side channels, if they exist. A value of 0 will downmix stereo to mono. Value can range from 0
+   --  to 4.
    function Get_Pan_Pullout (Self : Godot.AudioEffectStereoEnhance.AudioEffectStereoEnhance) return Float;
 
+   --  Widens the stereo image through phase shifting in conjunction with surround. Just delays the right channel
+   --  if surround is 0. Value is in milliseconds, and can range from 0 to 50.
    procedure Set_Time_Pullout (Self : Godot.AudioEffectStereoEnhance.AudioEffectStereoEnhance; Amount : Float);
 
+   --  Widens the stereo image through phase shifting in conjunction with surround. Just delays the right channel
+   --  if surround is 0. Value is in milliseconds, and can range from 0 to 50.
    function Get_Time_Pullout (Self : Godot.AudioEffectStereoEnhance.AudioEffectStereoEnhance) return Float;
 
+   --  Widens the stereo image through phase shifting in conjunction with time_pullout_ms. Just pans sound to the
+   --  left channel if time_pullout_ms is 0. Value can range from 0 to 1.
    procedure Set_Surround (Self : Godot.AudioEffectStereoEnhance.AudioEffectStereoEnhance; Amount : Float);
 
+   --  Widens the stereo image through phase shifting in conjunction with time_pullout_ms. Just pans sound to the
+   --  left channel if time_pullout_ms is 0. Value can range from 0 to 1.
    function Get_Surround (Self : Godot.AudioEffectStereoEnhance.AudioEffectStereoEnhance) return Float;
 
    --  Make Extended, an Ada type derived from AudioEffectStereoEnhance, a new Godot class named Name. Give the
@@ -39,20 +55,33 @@ package Godot.AudioEffectStereoEnhance is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the AudioEffectInstance created when this effect is applied on a
+      --  bus in the editor's Audio panel, or through AudioServer.Add_Bus_Effect. (Godot's _instantiate; in
+      --  full: Godot.AudioEffect.Extension)
       Instantiate :
         access function
           (Self : in out Extended)
           return Godot.AudioEffectInstance.AudioEffectInstance'Class := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

@@ -11,34 +11,52 @@ limited with Godot.AudioSamplePlayback;
 
 package Godot.AudioStreamPlayback is
 
+   --  Meta class for playing back audio.
+   --
+   --  Can play, loop, pause a scroll through audio. See AudioStream and AudioStreamOggVorbis for usage.
    type AudioStreamPlayback is new Godot.RefCounted.RefCounted with null record;
 
    --  A new AudioStreamPlayback, like AudioStreamPlayback.new () in GDScript.
    function Create return AudioStreamPlayback'Class;
 
+   --  Associates AudioSamplePlayback to this AudioStreamPlayback for playing back the audio sample of this
+   --  stream.
    procedure Set_Sample_Playback
      (Self            : Godot.AudioStreamPlayback.AudioStreamPlayback;
       Playback_Sample : Godot.AudioSamplePlayback.AudioSamplePlayback'Class);
 
+   --  Returns the AudioSamplePlayback associated with this AudioStreamPlayback for playing back the audio sample
+   --  of this stream.
    function Get_Sample_Playback
      (Self : Godot.AudioStreamPlayback.AudioStreamPlayback)
      return Godot.AudioSamplePlayback.AudioSamplePlayback'Class;
 
+   --  Mixes up to Frames of audio from the stream from the current position, at a rate of Rate_Scale, advancing
+   --  the stream.
+   --  Returns a PackedVector2Array where each element holds the left and right channel volume levels of each
+   --  frame.
+   --  Note: Can return fewer frames than requested, make sure to use the size of the return value.
    function Mix_Audio
      (Self       : Godot.AudioStreamPlayback.AudioStreamPlayback;
       Rate_Scale : Float;
       Frames     : Integer) return Godot.PackedVector2Array;
 
+   --  Starts the stream from the given From_Pos, in seconds.
    procedure Start (Self : Godot.AudioStreamPlayback.AudioStreamPlayback; From_Pos : Long_Float := 0.0);
 
+   --  Seeks the stream at the given Time, in seconds.
    procedure Seek (Self : Godot.AudioStreamPlayback.AudioStreamPlayback; Time : Long_Float := 0.0);
 
+   --  Stops the stream.
    procedure Stop (Self : Godot.AudioStreamPlayback.AudioStreamPlayback);
 
+   --  Returns the number of times the stream has looped.
    function Get_Loop_Count (Self : Godot.AudioStreamPlayback.AudioStreamPlayback) return Integer;
 
+   --  Returns the current position in the stream, in seconds.
    function Get_Playback_Position (Self : Godot.AudioStreamPlayback.AudioStreamPlayback) return Long_Float;
 
+   --  Returns true if the stream is playing.
    function Is_Playing (Self : Godot.AudioStreamPlayback.AudioStreamPlayback) return Boolean;
 
    --  Make Extended, an Ada type derived from AudioStreamPlayback, a new Godot class named Name. Give the
@@ -53,29 +71,43 @@ package Godot.AudioStreamPlayback is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize what happens when the playback starts at the given position, such
+      --  as by calling AudioStreamPlayer.Play.
       Start :
         access procedure
           (Self     : in out Extended;
            From_Pos : Long_Float) := null;
+      --  Override this method to customize what happens when the playback is stopped, such as by calling
+      --  AudioStreamPlayer.Stop.
       Stop :
         access procedure
           (Self : in out Extended) := null;
+      --  Overridable method. Should return true if this playback is active and playing its audio stream.
       Is_Playing :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Overridable method. Should return how many times this audio stream has looped. Most built-in
+      --  playbacks always return 0.
       Get_Loop_Count :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Overridable method. Should return the current progress along the audio stream, in seconds.
       Get_Playback_Position :
         access function
           (Self : in out Extended)
           return Long_Float := null;
+      --  Override this method to customize what happens when seeking this audio stream at the given Position,
+      --  such as by calling AudioStreamPlayer.Seek.
       Seek :
         access procedure
           (Self     : in out Extended;
            Position : Long_Float) := null;
+      --  Override this method to customize how the audio stream is mixed. This method is called even if the
+      --  playback is not active.
+      --  Note: It is not useful to override this method in GDScript or C#. Only GDExtension can take
+      --  advantage of it.
       Mix :
         access function
           (Self       : in out Extended;
@@ -83,14 +115,19 @@ package Godot.AudioStreamPlayback is
            Rate_Scale : Float;
            Frames     : Integer)
           return Integer := null;
+      --  Overridable method. Called whenever the audio stream is mixed if the playback is active and
+      --  AudioServer.Set_Enable_Tagging_Used_Audio_Streams has been set to true. Editor plugins may use this
+      --  method to "tag" the current position along the audio stream and display it in a preview.
       Tag_Used_Streams :
         access procedure
           (Self : in out Extended) := null;
+      --  Set the current value of a playback parameter by name (see AudioStream.Get_Parameter_List).
       Set_Parameter :
         access procedure
           (Self  : in out Extended;
            Name  : Godot.StringName;
            Value : Godot.Variant) := null;
+      --  Return the current value of a playback parameter by name (see AudioStream.Get_Parameter_List).
       Get_Parameter :
         access function
           (Self : in out Extended;

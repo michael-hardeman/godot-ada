@@ -9,75 +9,105 @@ with Godot.VisualShaderNodeResizableBase;
 
 package Godot.VisualShaderNodeGroupBase is
 
+   --  Base class for a family of nodes with variable number of input and output ports within the visual shader
+   --  graph.
+   --
+   --  Currently, has no direct usage, use the derived classes instead.
    type VisualShaderNodeGroupBase is new Godot.VisualShaderNodeResizableBase.VisualShaderNodeResizableBase
      with null record;
 
+   --  Defines all input ports using a String formatted as a colon-separated list: id,type,name; (see
+   --  Add_Input_Port).
    procedure Set_Inputs (Self : Godot.VisualShaderNodeGroupBase.VisualShaderNodeGroupBase; Inputs : Godot.GString);
 
+   --  Returns a String description of the input ports as a colon-separated list using the format id,type,name;
+   --  (see Add_Input_Port).
    function Get_Inputs (Self : Godot.VisualShaderNodeGroupBase.VisualShaderNodeGroupBase) return Godot.GString;
 
+   --  Defines all output ports using a String formatted as a colon-separated list: id,type,name; (see
+   --  Add_Output_Port).
    procedure Set_Outputs (Self : Godot.VisualShaderNodeGroupBase.VisualShaderNodeGroupBase; Outputs : Godot.GString);
 
+   --  Returns a String description of the output ports as a colon-separated list using the format id,type,name;
+   --  (see Add_Output_Port).
    function Get_Outputs (Self : Godot.VisualShaderNodeGroupBase.VisualShaderNodeGroupBase) return Godot.GString;
 
+   --  Returns true if the specified port name does not override an existed port name and is valid within the
+   --  shader.
    function Is_Valid_Port_Name
      (Self : Godot.VisualShaderNodeGroupBase.VisualShaderNodeGroupBase;
       Name : Godot.GString) return Boolean;
 
+   --  Adds an input port with the specified Type_Value (see VisualShaderNode.PortType) and Name.
    procedure Add_Input_Port
      (Self       : Godot.VisualShaderNodeGroupBase.VisualShaderNodeGroupBase;
       Id         : Integer;
       Type_Value : Integer;
       Name       : Godot.GString);
 
+   --  Removes the specified input port.
    procedure Remove_Input_Port (Self : Godot.VisualShaderNodeGroupBase.VisualShaderNodeGroupBase; Id : Integer);
 
+   --  Returns the number of input ports in use. Alternative for Get_Free_Input_Port_Id.
    function Get_Input_Port_Count (Self : Godot.VisualShaderNodeGroupBase.VisualShaderNodeGroupBase) return Integer;
 
+   --  Returns true if the specified input port exists.
    function Has_Input_Port
      (Self : Godot.VisualShaderNodeGroupBase.VisualShaderNodeGroupBase;
       Id   : Integer) return Boolean;
 
+   --  Removes all previously specified input ports.
    procedure Clear_Input_Ports (Self : Godot.VisualShaderNodeGroupBase.VisualShaderNodeGroupBase);
 
+   --  Adds an output port with the specified Type_Value (see VisualShaderNode.PortType) and Name.
    procedure Add_Output_Port
      (Self       : Godot.VisualShaderNodeGroupBase.VisualShaderNodeGroupBase;
       Id         : Integer;
       Type_Value : Integer;
       Name       : Godot.GString);
 
+   --  Removes the specified output port.
    procedure Remove_Output_Port (Self : Godot.VisualShaderNodeGroupBase.VisualShaderNodeGroupBase; Id : Integer);
 
+   --  Returns the number of output ports in use. Alternative for Get_Free_Output_Port_Id.
    function Get_Output_Port_Count (Self : Godot.VisualShaderNodeGroupBase.VisualShaderNodeGroupBase) return Integer;
 
+   --  Returns true if the specified output port exists.
    function Has_Output_Port
      (Self : Godot.VisualShaderNodeGroupBase.VisualShaderNodeGroupBase;
       Id   : Integer) return Boolean;
 
+   --  Removes all previously specified output ports.
    procedure Clear_Output_Ports (Self : Godot.VisualShaderNodeGroupBase.VisualShaderNodeGroupBase);
 
+   --  Renames the specified input port.
    procedure Set_Input_Port_Name
      (Self : Godot.VisualShaderNodeGroupBase.VisualShaderNodeGroupBase;
       Id   : Integer;
       Name : Godot.GString);
 
+   --  Sets the specified input port's type (see VisualShaderNode.PortType).
    procedure Set_Input_Port_Type
      (Self       : Godot.VisualShaderNodeGroupBase.VisualShaderNodeGroupBase;
       Id         : Integer;
       Type_Value : Integer);
 
+   --  Renames the specified output port.
    procedure Set_Output_Port_Name
      (Self : Godot.VisualShaderNodeGroupBase.VisualShaderNodeGroupBase;
       Id   : Integer;
       Name : Godot.GString);
 
+   --  Sets the specified output port's type (see VisualShaderNode.PortType).
    procedure Set_Output_Port_Type
      (Self       : Godot.VisualShaderNodeGroupBase.VisualShaderNodeGroupBase;
       Id         : Integer;
       Type_Value : Integer);
 
+   --  Returns a free input port ID which can be used in Add_Input_Port.
    function Get_Free_Input_Port_Id (Self : Godot.VisualShaderNodeGroupBase.VisualShaderNodeGroupBase) return Integer;
 
+   --  Returns a free output port ID which can be used in Add_Output_Port.
    function Get_Free_Output_Port_Id (Self : Godot.VisualShaderNodeGroupBase.VisualShaderNodeGroupBase) return Integer;
 
    --  Make Extended, an Ada type derived from VisualShaderNodeGroupBase, a new Godot class named Name. Give the
@@ -92,16 +122,26 @@ package Godot.VisualShaderNodeGroupBase is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

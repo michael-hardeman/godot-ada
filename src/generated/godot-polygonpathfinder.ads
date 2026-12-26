@@ -14,6 +14,14 @@ package Godot.PolygonPathFinder is
    --  A new PolygonPathFinder, like PolygonPathFinder.new () in GDScript.
    function Create return PolygonPathFinder'Class;
 
+   --  Sets up PolygonPathFinder with an array of points that define the vertices of the polygon, and an array of
+   --  indices that determine the edges of the polygon.
+   --  The length of Connections must be even, returns an error if odd.
+   --
+   --    var polygon_path_finder = PolygonPathFinder.new()
+   --    var points = [Vector2(0.0, 0.0), Vector2(1.0, 0.0), Vector2(0.0, 1.0)]
+   --    var connections = [0, 1, 1, 2, 2, 0]
+   --    polygon_path_finder.setup(points, connections)
    procedure Setup
      (Self        : Godot.PolygonPathFinder.PolygonPathFinder;
       Points      : Godot.PackedVector2Array;
@@ -33,6 +41,14 @@ package Godot.PolygonPathFinder is
      (Self  : Godot.PolygonPathFinder.PolygonPathFinder;
       Point : Godot.Vector2) return Godot.Vector2;
 
+   --  Returns true if Point falls inside the polygon area.
+   --
+   --    var polygon_path_finder = PolygonPathFinder.new()
+   --    var points = [Vector2(0.0, 0.0), Vector2(1.0, 0.0), Vector2(0.0, 1.0)]
+   --    var connections = [0, 1, 1, 2, 2, 0]
+   --    polygon_path_finder.setup(points, connections)
+   --    print(polygon_path_finder.is_point_inside(Vector2(0.2, 0.2))) # Prints true
+   --    print(polygon_path_finder.is_point_inside(Vector2(1.0, 1.0))) # Prints false
    function Is_Point_Inside (Self : Godot.PolygonPathFinder.PolygonPathFinder; Point : Godot.Vector2) return Boolean;
 
    procedure Set_Point_Penalty
@@ -56,16 +72,26 @@ package Godot.PolygonPathFinder is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

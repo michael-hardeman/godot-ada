@@ -10,24 +10,58 @@ limited with Godot.Shader;
 
 package Godot.Material is
 
+   --  Virtual base class for applying visual properties to an object, such as color and roughness.
+   --
+   --  Material is a base resource used for coloring and shading geometry. All materials inherit from it and
+   --  almost all VisualInstance3D derived nodes carry a Material. A few flags and parameters are shared between
+   --  all material types and are configured here.
+   --  Importantly, you can inherit from Material to create your own custom material type in script or in
+   --  GDExtension.
    type Material is new Godot.Resource.Resource with null record;
 
+   --  Maximum value for the render_priority parameter.
    RENDER_PRIORITY_MAX : constant := 127;
+   --  Minimum value for the render_priority parameter.
    RENDER_PRIORITY_MIN : constant := -128;
 
    --  A new Material, like Material.new () in GDScript.
    function Create return Material'Class;
 
+   --  Sets the Material to be used for the next pass. This renders the object again using a different material.
+   --  Note: next_pass materials are not necessarily drawn immediately after the source Material. Draw order is
+   --  determined by material properties, render_priority, and distance to camera.
+   --  Note: This only applies to StandardMaterial3Ds and ShaderMaterials with type "Spatial".
    procedure Set_Next_Pass (Self : Godot.Material.Material; Next_Pass : Godot.Material.Material'Class);
 
+   --  Sets the Material to be used for the next pass. This renders the object again using a different material.
+   --  Note: next_pass materials are not necessarily drawn immediately after the source Material. Draw order is
+   --  determined by material properties, render_priority, and distance to camera.
+   --  Note: This only applies to StandardMaterial3Ds and ShaderMaterials with type "Spatial".
    function Get_Next_Pass (Self : Godot.Material.Material) return Godot.Material.Material'Class;
 
+   --  Sets the render priority for objects in 3D scenes. Higher priority objects will be sorted in front of
+   --  lower priority objects. In other words, all objects with render_priority 1 will render on top of all
+   --  objects with render_priority 0.
+   --  Note: This only applies to StandardMaterial3Ds and ShaderMaterials with type "Spatial".
+   --  Note: This will not impact how transparent objects are sorted relative to opaque objects or how dynamic
+   --  meshes will be sorted relative to other opaque meshes. This is because all transparent objects are drawn
+   --  after all opaque objects and all dynamic opaque meshes are drawn before other opaque meshes.
    procedure Set_Render_Priority (Self : Godot.Material.Material; Priority : Integer);
 
+   --  Sets the render priority for objects in 3D scenes. Higher priority objects will be sorted in front of
+   --  lower priority objects. In other words, all objects with render_priority 1 will render on top of all
+   --  objects with render_priority 0.
+   --  Note: This only applies to StandardMaterial3Ds and ShaderMaterials with type "Spatial".
+   --  Note: This will not impact how transparent objects are sorted relative to opaque objects or how dynamic
+   --  meshes will be sorted relative to other opaque meshes. This is because all transparent objects are drawn
+   --  after all opaque objects and all dynamic opaque meshes are drawn before other opaque meshes.
    function Get_Render_Priority (Self : Godot.Material.Material) return Integer;
 
+   --  Only available when running in the editor. Opens a popup that visualizes the generated shader code,
+   --  including all variants and internal shader code. See also Shader.Inspect_Native_Shader_Code.
    procedure Inspect_Native_Shader_Code (Self : Godot.Material.Material);
 
+   --  Creates a placeholder version of this resource (PlaceholderMaterial).
    function Create_Placeholder (Self : Godot.Material.Material) return Godot.Resource.Resource'Class;
 
    --  Make Extended, an Ada type derived from Material, a new Godot class named Name. Give the procedures that
@@ -41,32 +75,50 @@ package Godot.Material is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Only exposed for the purpose of overriding. You cannot call this function directly. Used internally
+      --  by various editor tools. Used to access the RID of the Material's Shader.
       Get_Shader_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  Only exposed for the purpose of overriding. You cannot call this function directly. Used internally
+      --  by various editor tools.
       Get_Shader_Mode :
         access function
           (Self : in out Extended)
           return Godot.Shader.Mode := null;
+      --  Only exposed for the purpose of overriding. You cannot call this function directly. Used internally
+      --  to determine if next_pass should be shown in the editor or not.
       Can_Do_Next_Pass :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Only exposed for the purpose of overriding. You cannot call this function directly. Used internally
+      --  to determine if render_priority should be shown in the editor or not.
       Can_Use_Render_Priority :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

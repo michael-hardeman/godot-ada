@@ -11,11 +11,31 @@ limited with Godot.FileAccess;
 
 package Godot.ZIPPacker is
 
+   --  Allows the creation of ZIP files.
+   --
+   --  This class implements a writer that allows storing the multiple blobs in a ZIP archive. See also ZIPReader
+   --  and PCKPacker.
+   --
+   --    # Create a ZIP archive with a single file at its root.
+   --    func write_zip_file():
+   --        var writer = ZIPPacker.new()
+   --        var err = writer.open("user://archive.zip")
+   --        if err != OK:
+   --            return err
+   --        writer.start_file("hello.txt")
+   --        writer.write_file("Hello World".to_utf8_buffer())
+   --        writer.close_file()
+   --
+   --        writer.close()
+   --        return OK
    type ZIPPacker is new Godot.RefCounted.RefCounted with null record;
 
    type ZipAppend is
+      --  Create a new zip archive at the given path.
      (APPEND_CREATE,
+      --  Append a new zip archive to the end of the already existing file at the given path.
       APPEND_CREATEAFTER,
+      --  Add new files to the existing zip archive at the given path.
       APPEND_ADDINZIP);
    for ZipAppend use
      (APPEND_CREATE => 0,
@@ -24,9 +44,20 @@ package Godot.ZIPPacker is
    for ZipAppend'Size use 64;
 
    type CompressionLevel is
+      --  Start a file with the default Deflate compression level (6). This is a good compromise between speed
+      --  and file size.
      (COMPRESSION_DEFAULT,
+      --  Start a file with no compression. This is also known as the "Store" compression mode and is the
+      --  fastest method of packing files inside a ZIP archive. Consider using this mode for files that are
+      --  already compressed (such as JPEG, PNG, MP3, or Ogg Vorbis files).
       COMPRESSION_NONE,
+      --  Start a file with the fastest Deflate compression level (1). This is fast to compress, but results
+      --  in larger file sizes than COMPRESSION_DEFAULT. Decompression speed is generally unaffected by the
+      --  chosen compression level.
       COMPRESSION_FAST,
+      --  Start a file with the best Deflate compression level (9). This is slow to compress, but results in
+      --  smaller file sizes than COMPRESSION_DEFAULT. Decompression speed is generally unaffected by the
+      --  chosen compression level.
       COMPRESSION_BEST);
    for CompressionLevel use
      (COMPRESSION_DEFAULT => -1,
@@ -38,6 +69,8 @@ package Godot.ZIPPacker is
    --  A new ZIPPacker, like ZIPPacker.new () in GDScript.
    function Create return ZIPPacker'Class;
 
+   --  Opens a zip file for writing at the given path using the specified write mode.
+   --  This must be called before everything else.
    function Open
      (Self   : Godot.ZIPPacker.ZIPPacker;
       Path   : Godot.GString;
@@ -49,10 +82,15 @@ package Godot.ZIPPacker is
       Path   : Godot.GString;
       Append : Godot.ZIPPacker.ZipAppend := Godot.ZIPPacker.APPEND_CREATE);
 
+   --  The compression level used when Start_File is called. Use ZIPPacker.CompressionLevel as a reference.
    procedure Set_Compression_Level (Self : Godot.ZIPPacker.ZIPPacker; Compression_Level : Integer);
 
+   --  The compression level used when Start_File is called. Use ZIPPacker.CompressionLevel as a reference.
    function Get_Compression_Level (Self : Godot.ZIPPacker.ZIPPacker) return Integer;
 
+   --  Adds directory to the archive. If Modified_Time is set to 0, current system time is used.
+   --  Note: Directories are automatically created when Start_File is called, use this function before adding
+   --  files to create directories with custom permissions and modification time.
    function Add_Directory
      (Self          : Godot.ZIPPacker.ZIPPacker;
       Path          : Godot.GString;
@@ -78,6 +116,9 @@ package Godot.ZIPPacker is
       Path          : Godot.GString;
       Modified_Time : Interfaces.Unsigned_64 := 0);
 
+   --  Starts writing to a file within the archive. Only one file can be written at the same time. If
+   --  Modified_Time is set to 0, current system time is used.
+   --  Must be called after Open.
    function Start_File
      (Self          : Godot.ZIPPacker.ZIPPacker;
       Path          : Godot.GString;
@@ -103,6 +144,8 @@ package Godot.ZIPPacker is
       Path          : Godot.GString;
       Modified_Time : Interfaces.Unsigned_64 := 0);
 
+   --  Write the given Data to the file.
+   --  Needs to be called after Start_File.
    function Write_File
      (Self : Godot.ZIPPacker.ZIPPacker;
       Data : Godot.PackedByteArray) return Godot.Global_Scope.Error;
@@ -110,11 +153,14 @@ package Godot.ZIPPacker is
    --  Write_File, raising Godot_Error unless the result is OK.
    procedure Write_File (Self : Godot.ZIPPacker.ZIPPacker; Data : Godot.PackedByteArray);
 
+   --  Stops writing to a file within the archive.
+   --  It will fail if there is no open file.
    function Close_File (Self : Godot.ZIPPacker.ZIPPacker) return Godot.Global_Scope.Error;
 
    --  Close_File, raising Godot_Error unless the result is OK.
    procedure Close_File (Self : Godot.ZIPPacker.ZIPPacker);
 
+   --  Closes the underlying resources used by this instance.
    function Close (Self : Godot.ZIPPacker.ZIPPacker) return Godot.Global_Scope.Error;
 
    --  Close, raising Godot_Error unless the result is OK.

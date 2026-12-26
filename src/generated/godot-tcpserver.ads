@@ -11,11 +11,25 @@ limited with Godot.StreamPeerTCP;
 
 package Godot.TCPServer is
 
+   --  A TCP server.
+   --
+   --  A TCP server. Listens to connections on a port and returns a StreamPeerTCP when it gets an incoming
+   --  connection.
+   --  Note: When exporting to Android, make sure to enable the INTERNET permission in the Android export preset
+   --  before exporting the project or using remote deploy. Otherwise, network communication of any kind will be
+   --  blocked by Android.
    type TCPServer is new Godot.SocketServer.SocketServer with null record;
 
    --  A new TCPServer, like TCPServer.new () in GDScript.
    function Create return TCPServer'Class;
 
+   --  Listen on the Port binding to Bind_Address.
+   --  If Bind_Address is set as "*" (default), the server will listen on all available addresses (both IPv4 and
+   --  IPv6).
+   --  If Bind_Address is set as "0.0.0.0" (for IPv4) or "::" (for IPv6), the server will listen on all available
+   --  addresses matching that IP type.
+   --  If Bind_Address is set to any valid address (e.g. "192.168.1.101", "::1", etc.), the server will only
+   --  listen on the interface with that address (or fail if no interface with the given address exists).
    function Listen
      (Self         : Godot.TCPServer.TCPServer;
       Port         : Interfaces.Unsigned_16;
@@ -27,8 +41,10 @@ package Godot.TCPServer is
       Port         : Interfaces.Unsigned_16;
       Bind_Address : Godot.GString := "*");
 
+   --  Returns the local port this server is listening to.
    function Get_Local_Port (Self : Godot.TCPServer.TCPServer) return Integer;
 
+   --  If a connection is available, returns a StreamPeerTCP with the connection.
    function Take_Connection (Self : Godot.TCPServer.TCPServer) return Godot.StreamPeerTCP.StreamPeerTCP'Class;
 
    --  Make Extended, an Ada type derived from TCPServer, a new Godot class named Name. Give the procedures that

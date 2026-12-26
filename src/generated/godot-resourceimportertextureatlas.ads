@@ -9,6 +9,13 @@ with Godot.Signals;
 
 package Godot.ResourceImporterTextureAtlas is
 
+   --  Imports a collection of textures from a PNG image into an optimized AtlasTexture for 2D rendering.
+   --
+   --  This imports a collection of textures from a PNG image into an AtlasTexture or 2D ArrayMesh. This can be
+   --  used to save memory when importing 2D animations from spritesheets. Texture atlases are only supported in
+   --  2D rendering, not 3D. See also ResourceImporterTexture and ResourceImporterLayeredTexture.
+   --  Note: ResourceImporterTextureAtlas does not handle importing TileSetAtlasSource, which is created using
+   --  the TileSet editor instead.
    type ResourceImporterTextureAtlas is new Godot.ResourceImporter.ResourceImporter with null record;
 
    --  A new ResourceImporterTextureAtlas, like ResourceImporterTextureAtlas.new () in GDScript.
@@ -26,6 +33,11 @@ package Godot.ResourceImporterTextureAtlas is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when the engine compilation profile editor wants to check what build options an imported
+      --  resource needs. For example, ResourceImporterDynamicFont has a property called
+      --  ResourceImporterDynamicFont.multichannel_signed_distance_field, that depends on the engine to be
+      --  build with the "msdfgen" module. If that resource happened to be a custom one, it would be handled
+      --  like this: (Godot's _get_build_dependencies; in full: Godot.ResourceImporter.Extension)
       Get_Build_Dependencies :
         access function
           (Self : in out Extended;

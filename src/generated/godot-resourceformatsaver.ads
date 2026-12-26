@@ -11,6 +11,16 @@ limited with Godot.Resource;
 
 package Godot.ResourceFormatSaver is
 
+   --  Saves a specific resource type to a file.
+   --
+   --  The engine can save resources when you do it from the editor, or when you use the ResourceSaver singleton.
+   --  This is accomplished thanks to multiple ResourceFormatSavers, each handling its own format and called
+   --  automatically by the engine.
+   --  By default, Godot saves resources as .tres (text-based), .res (binary) or another built-in format, but you
+   --  can choose to create your own format by extending this class. Be sure to respect the documented return
+   --  types and values. You should give it a global class name with class_name for it to be registered. Like
+   --  built-in ResourceFormatSavers, it will be called automatically when saving resources of its recognized
+   --  type(s). You may also implement a ResourceFormatLoader.
    type ResourceFormatSaver is new Godot.RefCounted.RefCounted with null record;
 
    --  A new ResourceFormatSaver, like ResourceFormatSaver.new () in GDScript.
@@ -28,6 +38,9 @@ package Godot.ResourceFormatSaver is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Saves the given resource object to a file at the target Path. Flags is a bitmask composed with
+      --  ResourceSaver.SaverFlags constants.
+      --  Returns OK on success, or an Error constant in case of failure.
       Save :
         access function
           (Self           : in out Extended;
@@ -35,22 +48,30 @@ package Godot.ResourceFormatSaver is
            Path           : Godot.GString;
            Flags          : Interfaces.Unsigned_32)
           return Godot.Global_Scope.Error := null;
+      --  Sets a new UID for the resource at the given Path. Returns OK on success, or an Error constant in
+      --  case of failure.
       Set_Uid :
         access function
           (Self : in out Extended;
            Path : Godot.GString;
            Uid  : Long_Long_Integer)
           return Godot.Global_Scope.Error := null;
+      --  Returns whether the given resource object can be saved by this saver.
       Recognize :
         access function
           (Self           : in out Extended;
            Resource_Value : Godot.Resource.Resource'Class)
           return Boolean := null;
+      --  Returns the list of extensions available for saving the resource object, provided it is recognized
+      --  (see Recognize).
       Get_Recognized_Extensions :
         access function
           (Self           : in out Extended;
            Resource_Value : Godot.Resource.Resource'Class)
           return Godot.PackedStringArray := null;
+      --  Returns true if this saver handles a given save path and false otherwise.
+      --  If this method is not implemented, the default behavior returns whether the path's extension is
+      --  within the ones provided by Get_Recognized_Extensions.
       Recognize_Path :
         access function
           (Self           : in out Extended;

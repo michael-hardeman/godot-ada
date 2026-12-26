@@ -11,57 +11,121 @@ limited with Godot.InputEvent;
 
 package Godot.NavigationObstacle2D is
 
+   --  2D obstacle used to affect navigation mesh baking or constrain velocities of avoidance controlled agents.
+   --
+   --  An obstacle needs a navigation map and outline vertices defined to work correctly. The outlines can not
+   --  cross or overlap.
+   --  Obstacles can be included in the navigation mesh baking process when affect_navigation_mesh is enabled.
+   --  They do not add walkable geometry, instead their role is to discard other source geometry inside the
+   --  shape. This can be used to prevent navigation mesh from appearing in unwanted places. If
+   --  carve_navigation_mesh is enabled the baked shape will not be affected by offsets of the navigation mesh
+   --  baking, e.g. the agent radius.
+   --  With avoidance_enabled the obstacle can constrain the avoidance velocities of avoidance using agents. If
+   --  the obstacle's vertices are wound in clockwise order, avoidance agents will be pushed in by the obstacle,
+   --  otherwise, avoidance agents will be pushed out. Obstacles using vertices and avoidance can warp to a new
+   --  position but should not be moved every single frame as each change requires a rebuild of the avoidance
+   --  map.
    type NavigationObstacle2D is new Godot.Node2D.Node2D with null record;
 
    --  A new NavigationObstacle2D, like NavigationObstacle2D.new () in GDScript.
    function Create return NavigationObstacle2D'Class;
 
+   --  Returns the RID of this obstacle on the NavigationServer2D.
    function Get_Rid (Self : Godot.NavigationObstacle2D.NavigationObstacle2D) return Godot.RID;
 
+   --  If true the obstacle affects avoidance using agents.
    procedure Set_Avoidance_Enabled (Self : Godot.NavigationObstacle2D.NavigationObstacle2D; Enabled : Boolean);
 
+   --  If true the obstacle affects avoidance using agents.
    function Get_Avoidance_Enabled (Self : Godot.NavigationObstacle2D.NavigationObstacle2D) return Boolean;
 
+   --  Sets the RID of the navigation map this NavigationObstacle node should use and also updates the obstacle
+   --  on the NavigationServer.
    procedure Set_Navigation_Map (Self : Godot.NavigationObstacle2D.NavigationObstacle2D; Navigation_Map : Godot.RID);
 
+   --  Returns the RID of the navigation map for this NavigationObstacle node. This function returns always the
+   --  map set on the NavigationObstacle node and not the map of the abstract obstacle on the NavigationServer.
+   --  If the obstacle map is changed directly with the NavigationServer API the NavigationObstacle node will not
+   --  be aware of the map change. Use Set_Navigation_Map to change the navigation map for the NavigationObstacle
+   --  and also update the obstacle on the NavigationServer.
    function Get_Navigation_Map (Self : Godot.NavigationObstacle2D.NavigationObstacle2D) return Godot.RID;
 
+   --  Sets the avoidance radius for the obstacle.
    procedure Set_Radius (Self : Godot.NavigationObstacle2D.NavigationObstacle2D; Radius : Float);
 
+   --  Sets the avoidance radius for the obstacle.
    function Get_Radius (Self : Godot.NavigationObstacle2D.NavigationObstacle2D) return Float;
 
+   --  The wanted velocity for the obstacle, used by other agents to better predict the obstacle if it is moved
+   --  with a velocity regularly (every frame), instead of warped to a new position.
+   --  Note: This property only affects avoidance for the obstacle's radius. Does nothing for the obstacle's
+   --  static vertices.
    procedure Set_Velocity (Self : Godot.NavigationObstacle2D.NavigationObstacle2D; Velocity : Godot.Vector2);
 
+   --  The wanted velocity for the obstacle, used by other agents to better predict the obstacle if it is moved
+   --  with a velocity regularly (every frame), instead of warped to a new position.
+   --  Note: This property only affects avoidance for the obstacle's radius. Does nothing for the obstacle's
+   --  static vertices.
    function Get_Velocity (Self : Godot.NavigationObstacle2D.NavigationObstacle2D) return Godot.Vector2;
 
+   --  The outline vertices of the obstacle. If the vertices are winded in clockwise order, agents will be pushed
+   --  in by the obstacle, otherwise they will be pushed out. Outlines cannot be crossed or overlap. If the
+   --  obstacle is warped to a new position, agents cannot predict this movement and may get trapped inside the
+   --  obstacle.
    procedure Set_Vertices
      (Self     : Godot.NavigationObstacle2D.NavigationObstacle2D;
       Vertices : Godot.PackedVector2Array);
 
+   --  The outline vertices of the obstacle. If the vertices are winded in clockwise order, agents will be pushed
+   --  in by the obstacle, otherwise they will be pushed out. Outlines cannot be crossed or overlap. If the
+   --  obstacle is warped to a new position, agents cannot predict this movement and may get trapped inside the
+   --  obstacle.
    function Get_Vertices (Self : Godot.NavigationObstacle2D.NavigationObstacle2D) return Godot.PackedVector2Array;
 
+   --  A bitfield determining the avoidance layers for this obstacle. Agents with a matching bit on the their
+   --  avoidance mask will avoid this obstacle.
    procedure Set_Avoidance_Layers
      (Self   : Godot.NavigationObstacle2D.NavigationObstacle2D;
       Layers : Interfaces.Unsigned_32);
 
+   --  A bitfield determining the avoidance layers for this obstacle. Agents with a matching bit on the their
+   --  avoidance mask will avoid this obstacle.
    function Get_Avoidance_Layers
      (Self : Godot.NavigationObstacle2D.NavigationObstacle2D) return Interfaces.Unsigned_32;
 
+   --  Based on Value, enables or disables the specified layer in the avoidance_layers bitmask, given a
+   --  Layer_Number between 1 and 32.
    procedure Set_Avoidance_Layer_Value
      (Self         : Godot.NavigationObstacle2D.NavigationObstacle2D;
       Layer_Number : Integer;
       Value        : Boolean);
 
+   --  Returns whether or not the specified layer of the avoidance_layers bitmask is enabled, given a
+   --  Layer_Number between 1 and 32.
    function Get_Avoidance_Layer_Value
      (Self         : Godot.NavigationObstacle2D.NavigationObstacle2D;
       Layer_Number : Integer) return Boolean;
 
+   --  If enabled and parsed in a navigation mesh baking process the obstacle will discard source geometry inside
+   --  its vertices defined shape.
    procedure Set_Affect_Navigation_Mesh (Self : Godot.NavigationObstacle2D.NavigationObstacle2D; Enabled : Boolean);
 
+   --  If enabled and parsed in a navigation mesh baking process the obstacle will discard source geometry inside
+   --  its vertices defined shape.
    function Get_Affect_Navigation_Mesh (Self : Godot.NavigationObstacle2D.NavigationObstacle2D) return Boolean;
 
+   --  If enabled the obstacle vertices will carve into the baked navigation mesh with the shape unaffected by
+   --  additional offsets (e.g. agent radius).
+   --  It will still be affected by further postprocessing of the baking process, like edge and polygon
+   --  simplification.
+   --  Requires affect_navigation_mesh to be enabled.
    procedure Set_Carve_Navigation_Mesh (Self : Godot.NavigationObstacle2D.NavigationObstacle2D; Enabled : Boolean);
 
+   --  If enabled the obstacle vertices will carve into the baked navigation mesh with the shape unaffected by
+   --  additional offsets (e.g. agent radius).
+   --  It will still be affected by further postprocessing of the baking process, like edge and polygon
+   --  simplification.
+   --  Requires affect_navigation_mesh to be enabled.
    function Get_Carve_Navigation_Mesh (Self : Godot.NavigationObstacle2D.NavigationObstacle2D) return Boolean;
 
    --  Make Extended, an Ada type derived from NavigationObstacle2D, a new Godot class named Name. Give the
@@ -76,50 +140,87 @@ package Godot.NavigationObstacle2D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when CanvasItem has been requested to redraw (after Queue_Redraw is called, either manually
+      --  or by the engine). (Godot's _draw; in full: Godot.CanvasItem.Extension)
       Draw :
         access procedure
           (Self : in out Extended) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

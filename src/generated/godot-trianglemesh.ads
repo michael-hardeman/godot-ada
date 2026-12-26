@@ -9,22 +9,48 @@ with Godot.Signals;
 
 package Godot.TriangleMesh is
 
+   --  Triangle geometry for efficient, physicsless intersection queries.
+   --
+   --  Creates a bounding volume hierarchy (BVH) tree structure around triangle geometry.
+   --  The triangle BVH tree can be used for efficient intersection queries without involving a physics engine.
+   --  For example, this can be used in editor tools to select objects with complex shapes based on the mouse
+   --  cursor position.
+   --  Performance: Creating the BVH tree for complex geometry is a slow process and best done in a background
+   --  thread.
    type TriangleMesh is new Godot.RefCounted.RefCounted with null record;
 
    --  A new TriangleMesh, like TriangleMesh.new () in GDScript.
    function Create return TriangleMesh'Class;
 
+   --  Creates the BVH tree from an array of faces. Each 3 vertices of the input Faces array represent one
+   --  triangle (face).
+   --  Returns true if the tree is successfully built, false otherwise.
    function Create_From_Faces
      (Self  : Godot.TriangleMesh.TriangleMesh;
       Faces : Godot.PackedVector3Array) return Boolean;
 
+   --  Returns a copy of the geometry faces. Each 3 vertices of the array represent one triangle (face).
    function Get_Faces (Self : Godot.TriangleMesh.TriangleMesh) return Godot.PackedVector3Array;
 
+   --  Tests for intersection with a segment going from Begin_Value to End_Value.
+   --  If an intersection with a triangle happens returns a Dictionary with the following fields:
+   --  position: The position on the intersected triangle.
+   --  normal: The normal of the intersected triangle.
+   --  face_index: The index of the intersected triangle.
+   --  Returns an empty Dictionary if no intersection happens.
+   --  See also Intersect_Ray, which is similar but uses an infinite-length ray.
    function Intersect_Segment
      (Self        : Godot.TriangleMesh.TriangleMesh;
       Begin_Value : Godot.Vector3;
       End_Value   : Godot.Vector3) return Godot.Dictionary;
 
+   --  Tests for intersection with a ray starting at Begin_Value and facing Dir and extending toward infinity.
+   --  If an intersection with a triangle happens, returns a Dictionary with the following fields:
+   --  position: The position on the intersected triangle.
+   --  normal: The normal of the intersected triangle.
+   --  face_index: The index of the intersected triangle.
+   --  Returns an empty Dictionary if no intersection happens.
+   --  See also Intersect_Segment, which is similar but uses a finite-length segment.
    function Intersect_Ray
      (Self        : Godot.TriangleMesh.TriangleMesh;
       Begin_Value : Godot.Vector3;

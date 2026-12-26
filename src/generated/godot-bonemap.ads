@@ -10,24 +10,38 @@ limited with Godot.SkeletonProfile;
 
 package Godot.BoneMap is
 
+   --  Describes a mapping of bone names for retargeting Skeleton3D into common names defined by a
+   --  SkeletonProfile.
+   --
+   --  This class contains a dictionary that uses a list of bone names in SkeletonProfile as key names.
+   --  By assigning the actual Skeleton3D bone name as the key value, it maps the Skeleton3D to the
+   --  SkeletonProfile.
    type BoneMap is new Godot.Resource.Resource with null record;
 
    --  A new BoneMap, like BoneMap.new () in GDScript.
    function Create return BoneMap'Class;
 
+   --  A SkeletonProfile of the mapping target. Key names in the BoneMap are synchronized with it.
    function Get_Profile (Self : Godot.BoneMap.BoneMap) return Godot.SkeletonProfile.SkeletonProfile'Class;
 
+   --  A SkeletonProfile of the mapping target. Key names in the BoneMap are synchronized with it.
    procedure Set_Profile (Self : Godot.BoneMap.BoneMap; Profile : Godot.SkeletonProfile.SkeletonProfile'Class);
 
+   --  Returns a skeleton bone name is mapped to Profile_Bone_Name.
+   --  In the retargeting process, the returned bone name is the bone name of the source skeleton.
    function Get_Skeleton_Bone_Name
      (Self              : Godot.BoneMap.BoneMap;
       Profile_Bone_Name : Godot.StringName) return Godot.StringName;
 
+   --  Maps a skeleton bone name to Profile_Bone_Name.
+   --  In the retargeting process, the setting bone name is the bone name of the source skeleton.
    procedure Set_Skeleton_Bone_Name
      (Self               : Godot.BoneMap.BoneMap;
       Profile_Bone_Name  : Godot.StringName;
       Skeleton_Bone_Name : Godot.StringName);
 
+   --  Returns a profile bone name having Skeleton_Bone_Name. If not found, an empty StringName will be returned.
+   --  In the retargeting process, the returned bone name is the bone name of the target skeleton.
    function Find_Profile_Bone_Name
      (Self               : Godot.BoneMap.BoneMap;
       Skeleton_Bone_Name : Godot.StringName) return Godot.StringName;
@@ -43,16 +57,26 @@ package Godot.BoneMap is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

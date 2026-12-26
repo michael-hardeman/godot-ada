@@ -10,48 +10,69 @@ limited with Godot.Translation;
 
 package Godot.TranslationDomain is
 
+   --  A self-contained collection of Translation resources.
+   --
+   --  TranslationDomain is a self-contained collection of Translation resources. Translations can be added to or
+   --  removed from it.
+   --  If you're working with the main translation domain, it is more convenient to use the wrap methods on
+   --  TranslationServer.
    type TranslationDomain is new Godot.RefCounted.RefCounted with null record;
 
    --  A new TranslationDomain, like TranslationDomain.new () in GDScript.
    function Create return TranslationDomain'Class;
 
+   --  Returns the Translation instance that best matches Locale. Returns null if there are no matches.
    function Get_Translation_Object
      (Self   : Godot.TranslationDomain.TranslationDomain;
       Locale : Godot.GString) return Godot.Translation.Translation'Class;
 
+   --  Adds a translation.
    procedure Add_Translation
      (Self              : Godot.TranslationDomain.TranslationDomain;
       Translation_Value : Godot.Translation.Translation'Class);
 
+   --  Removes the given translation.
    procedure Remove_Translation
      (Self              : Godot.TranslationDomain.TranslationDomain;
       Translation_Value : Godot.Translation.Translation'Class);
 
+   --  Removes all translations.
    procedure Clear (Self : Godot.TranslationDomain.TranslationDomain);
 
+   --  Returns all available Translation instances as added by Add_Translation.
    --  Godot types: the result is Array[Translation].
    function Get_Translations (Self : Godot.TranslationDomain.TranslationDomain) return Godot.GArray;
 
+   --  Returns true if there are any Translation instances that match Locale (see
+   --  TranslationServer.Compare_Locales). If Exact is true, only instances whose locale exactly equals Locale
+   --  are considered.
    function Has_Translation_For_Locale
      (Self   : Godot.TranslationDomain.TranslationDomain;
       Locale : Godot.GString;
       Exact  : Boolean) return Boolean;
 
+   --  Returns true if this translation domain contains the given Translation.
    function Has_Translation
      (Self              : Godot.TranslationDomain.TranslationDomain;
       Translation_Value : Godot.Translation.Translation'Class) return Boolean;
 
+   --  Returns the Translation instances that match Locale (see TranslationServer.Compare_Locales). If Exact is
+   --  true, only instances whose locale exactly equals Locale will be returned.
    --  Godot types: the result is Array[Translation].
    function Find_Translations
      (Self   : Godot.TranslationDomain.TranslationDomain;
       Locale : Godot.GString;
       Exact  : Boolean) return Godot.GArray;
 
+   --  Returns the current locale's translation for the given message and context.
    function Translate
      (Self    : Godot.TranslationDomain.TranslationDomain;
       Message : Godot.StringName;
       Context : Godot.StringName := "") return Godot.StringName;
 
+   --  Returns the current locale's translation for the given message, plural message and context.
+   --  The number N is the number or quantity of the plural object. It will be used to guide the translation
+   --  system to fetch the correct plural form for the selected language.
    function Translate_Plural
      (Self           : Godot.TranslationDomain.TranslationDomain;
       Message        : Godot.StringName;
@@ -59,62 +80,159 @@ package Godot.TranslationDomain is
       N              : Integer;
       Context        : Godot.StringName := "") return Godot.StringName;
 
+   --  Returns the locale override of the domain. Returns an empty string if locale override is disabled.
    function Get_Locale_Override (Self : Godot.TranslationDomain.TranslationDomain) return Godot.GString;
 
+   --  Sets the locale override of the domain.
+   --  If Locale is an empty string, locale override is disabled. Otherwise, Locale will be standardized to match
+   --  known locales (e.g. en-US would be matched to en_US).
+   --  Note: Calling this method does not automatically update texts in the scene tree. Please propagate the
+   --  MainLoop.NOTIFICATION_TRANSLATION_CHANGED signal manually.
    procedure Set_Locale_Override (Self : Godot.TranslationDomain.TranslationDomain; Locale : Godot.GString);
 
+   --  If true, translation is enabled. Otherwise, Translate and Translate_Plural will return the input message
+   --  unchanged regardless of the current locale.
    function Is_Enabled (Self : Godot.TranslationDomain.TranslationDomain) return Boolean;
 
+   --  If true, translation is enabled. Otherwise, Translate and Translate_Plural will return the input message
+   --  unchanged regardless of the current locale.
    procedure Set_Enabled (Self : Godot.TranslationDomain.TranslationDomain; Enabled : Boolean);
 
+   --  If true, enables pseudolocalization for the project. This can be used to spot untranslatable strings or
+   --  layout issues that may occur once the project is localized to languages that have longer strings than the
+   --  source language.
+   --  Note: Updating this property does not automatically update texts in the scene tree. Please propagate the
+   --  MainLoop.NOTIFICATION_TRANSLATION_CHANGED notification manually after you have finished modifying
+   --  pseudolocalization related options.
    function Is_Pseudolocalization_Enabled (Self : Godot.TranslationDomain.TranslationDomain) return Boolean;
 
+   --  If true, enables pseudolocalization for the project. This can be used to spot untranslatable strings or
+   --  layout issues that may occur once the project is localized to languages that have longer strings than the
+   --  source language.
+   --  Note: Updating this property does not automatically update texts in the scene tree. Please propagate the
+   --  MainLoop.NOTIFICATION_TRANSLATION_CHANGED notification manually after you have finished modifying
+   --  pseudolocalization related options.
    procedure Set_Pseudolocalization_Enabled (Self : Godot.TranslationDomain.TranslationDomain; Enabled : Boolean);
 
+   --  Replace all characters with their accented variants during pseudolocalization.
+   --  Note: Updating this property does not automatically update texts in the scene tree. Please propagate the
+   --  MainLoop.NOTIFICATION_TRANSLATION_CHANGED notification manually after you have finished modifying
+   --  pseudolocalization related options.
    function Is_Pseudolocalization_Accents_Enabled (Self : Godot.TranslationDomain.TranslationDomain) return Boolean;
 
+   --  Replace all characters with their accented variants during pseudolocalization.
+   --  Note: Updating this property does not automatically update texts in the scene tree. Please propagate the
+   --  MainLoop.NOTIFICATION_TRANSLATION_CHANGED notification manually after you have finished modifying
+   --  pseudolocalization related options.
    procedure Set_Pseudolocalization_Accents_Enabled
      (Self    : Godot.TranslationDomain.TranslationDomain;
       Enabled : Boolean);
 
+   --  Double vowels in strings during pseudolocalization to simulate the lengthening of text due to
+   --  localization.
+   --  Note: Updating this property does not automatically update texts in the scene tree. Please propagate the
+   --  MainLoop.NOTIFICATION_TRANSLATION_CHANGED notification manually after you have finished modifying
+   --  pseudolocalization related options.
    function Is_Pseudolocalization_Double_Vowels_Enabled
      (Self : Godot.TranslationDomain.TranslationDomain) return Boolean;
 
+   --  Double vowels in strings during pseudolocalization to simulate the lengthening of text due to
+   --  localization.
+   --  Note: Updating this property does not automatically update texts in the scene tree. Please propagate the
+   --  MainLoop.NOTIFICATION_TRANSLATION_CHANGED notification manually after you have finished modifying
+   --  pseudolocalization related options.
    procedure Set_Pseudolocalization_Double_Vowels_Enabled
      (Self    : Godot.TranslationDomain.TranslationDomain;
       Enabled : Boolean);
 
+   --  If true, emulate bidirectional (right-to-left) text when pseudolocalization is enabled. This can be used
+   --  to spot issues with RTL layout and UI mirroring that will crop up if the project is localized to RTL
+   --  languages such as Arabic or Hebrew.
+   --  Note: Updating this property does not automatically update texts in the scene tree. Please propagate the
+   --  MainLoop.NOTIFICATION_TRANSLATION_CHANGED notification manually after you have finished modifying
+   --  pseudolocalization related options.
    function Is_Pseudolocalization_Fake_Bidi_Enabled (Self : Godot.TranslationDomain.TranslationDomain) return Boolean;
 
+   --  If true, emulate bidirectional (right-to-left) text when pseudolocalization is enabled. This can be used
+   --  to spot issues with RTL layout and UI mirroring that will crop up if the project is localized to RTL
+   --  languages such as Arabic or Hebrew.
+   --  Note: Updating this property does not automatically update texts in the scene tree. Please propagate the
+   --  MainLoop.NOTIFICATION_TRANSLATION_CHANGED notification manually after you have finished modifying
+   --  pseudolocalization related options.
    procedure Set_Pseudolocalization_Fake_Bidi_Enabled
      (Self    : Godot.TranslationDomain.TranslationDomain;
       Enabled : Boolean);
 
+   --  Replace all characters in the string with *. Useful for finding non-localizable strings.
+   --  Note: Updating this property does not automatically update texts in the scene tree. Please propagate the
+   --  MainLoop.NOTIFICATION_TRANSLATION_CHANGED notification manually after you have finished modifying
+   --  pseudolocalization related options.
    function Is_Pseudolocalization_Override_Enabled (Self : Godot.TranslationDomain.TranslationDomain) return Boolean;
 
+   --  Replace all characters in the string with *. Useful for finding non-localizable strings.
+   --  Note: Updating this property does not automatically update texts in the scene tree. Please propagate the
+   --  MainLoop.NOTIFICATION_TRANSLATION_CHANGED notification manually after you have finished modifying
+   --  pseudolocalization related options.
    procedure Set_Pseudolocalization_Override_Enabled
      (Self    : Godot.TranslationDomain.TranslationDomain;
       Enabled : Boolean);
 
+   --  Skip placeholders for string formatting like %s or %f during pseudolocalization. Useful to identify
+   --  strings which need additional control characters to display correctly.
+   --  Note: Updating this property does not automatically update texts in the scene tree. Please propagate the
+   --  MainLoop.NOTIFICATION_TRANSLATION_CHANGED notification manually after you have finished modifying
+   --  pseudolocalization related options.
    function Is_Pseudolocalization_Skip_Placeholders_Enabled
      (Self : Godot.TranslationDomain.TranslationDomain) return Boolean;
 
+   --  Skip placeholders for string formatting like %s or %f during pseudolocalization. Useful to identify
+   --  strings which need additional control characters to display correctly.
+   --  Note: Updating this property does not automatically update texts in the scene tree. Please propagate the
+   --  MainLoop.NOTIFICATION_TRANSLATION_CHANGED notification manually after you have finished modifying
+   --  pseudolocalization related options.
    procedure Set_Pseudolocalization_Skip_Placeholders_Enabled
      (Self    : Godot.TranslationDomain.TranslationDomain;
       Enabled : Boolean);
 
+   --  The expansion ratio to use during pseudolocalization. A value of 0.3 is sufficient for most practical
+   --  purposes, and will increase the length of each string by 30%.
+   --  Note: Updating this property does not automatically update texts in the scene tree. Please propagate the
+   --  MainLoop.NOTIFICATION_TRANSLATION_CHANGED notification manually after you have finished modifying
+   --  pseudolocalization related options.
    function Get_Pseudolocalization_Expansion_Ratio (Self : Godot.TranslationDomain.TranslationDomain) return Float;
 
+   --  The expansion ratio to use during pseudolocalization. A value of 0.3 is sufficient for most practical
+   --  purposes, and will increase the length of each string by 30%.
+   --  Note: Updating this property does not automatically update texts in the scene tree. Please propagate the
+   --  MainLoop.NOTIFICATION_TRANSLATION_CHANGED notification manually after you have finished modifying
+   --  pseudolocalization related options.
    procedure Set_Pseudolocalization_Expansion_Ratio (Self : Godot.TranslationDomain.TranslationDomain; Ratio : Float);
 
+   --  Prefix that will be prepended to the pseudolocalized string.
+   --  Note: Updating this property does not automatically update texts in the scene tree. Please propagate the
+   --  MainLoop.NOTIFICATION_TRANSLATION_CHANGED notification manually after you have finished modifying
+   --  pseudolocalization related options.
    function Get_Pseudolocalization_Prefix (Self : Godot.TranslationDomain.TranslationDomain) return Godot.GString;
 
+   --  Prefix that will be prepended to the pseudolocalized string.
+   --  Note: Updating this property does not automatically update texts in the scene tree. Please propagate the
+   --  MainLoop.NOTIFICATION_TRANSLATION_CHANGED notification manually after you have finished modifying
+   --  pseudolocalization related options.
    procedure Set_Pseudolocalization_Prefix (Self : Godot.TranslationDomain.TranslationDomain; Prefix : Godot.GString);
 
+   --  Suffix that will be appended to the pseudolocalized string.
+   --  Note: Updating this property does not automatically update texts in the scene tree. Please propagate the
+   --  MainLoop.NOTIFICATION_TRANSLATION_CHANGED notification manually after you have finished modifying
+   --  pseudolocalization related options.
    function Get_Pseudolocalization_Suffix (Self : Godot.TranslationDomain.TranslationDomain) return Godot.GString;
 
+   --  Suffix that will be appended to the pseudolocalized string.
+   --  Note: Updating this property does not automatically update texts in the scene tree. Please propagate the
+   --  MainLoop.NOTIFICATION_TRANSLATION_CHANGED notification manually after you have finished modifying
+   --  pseudolocalization related options.
    procedure Set_Pseudolocalization_Suffix (Self : Godot.TranslationDomain.TranslationDomain; Suffix : Godot.GString);
 
+   --  Returns the pseudolocalized string based on the Message passed in.
    function Pseudolocalize
      (Self    : Godot.TranslationDomain.TranslationDomain;
       Message : Godot.StringName) return Godot.StringName;

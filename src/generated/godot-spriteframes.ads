@@ -10,11 +10,23 @@ limited with Godot.Texture2D;
 
 package Godot.SpriteFrames is
 
+   --  Sprite frame library for AnimatedSprite2D and AnimatedSprite3D.
+   --
+   --  Sprite frame library for an AnimatedSprite2D or AnimatedSprite3D node. Contains frames and animation data
+   --  for playback.
    type SpriteFrames is new Godot.Resource.Resource with null record;
 
    type LoopMode is
+      --  The animation plays once and stops when it reaches the end, or the start if played in reverse.
      (LOOP_NONE,
+      --  The animation restarts from the beginning when it reaches the end, or from the end if played in
+      --  reverse, repeating continuously.
       LOOP_LINEAR,
+      --  The animation alternates direction each time it reaches the end or start, playing forward and then
+      --  in reverse repeatedly.
+      --  Note: Both AnimatedSprite2D and AnimatedSprite3D play the first/last frame for its duration only
+      --  once at each end of the animation loop (instead of twice, once per forward/backward animation
+      --  direction).
       LOOP_PINGPONG);
    for LoopMode use
      (LOOP_NONE => 0,
@@ -25,47 +37,64 @@ package Godot.SpriteFrames is
    --  A new SpriteFrames, like SpriteFrames.new () in GDScript.
    function Create return SpriteFrames'Class;
 
+   --  Adds a new Anim animation to the library.
    procedure Add_Animation (Self : Godot.SpriteFrames.SpriteFrames; Anim : Godot.StringName);
 
+   --  Returns true if the Anim animation exists.
    function Has_Animation (Self : Godot.SpriteFrames.SpriteFrames; Anim : Godot.StringName) return Boolean;
 
+   --  Duplicates the animation Anim_From to a new animation named Anim_To. Fails if Anim_To already exists, or
+   --  if Anim_From does not exist.
    procedure Duplicate_Animation
      (Self      : Godot.SpriteFrames.SpriteFrames;
       Anim_From : Godot.StringName;
       Anim_To   : Godot.StringName);
 
+   --  Removes the Anim animation.
    procedure Remove_Animation (Self : Godot.SpriteFrames.SpriteFrames; Anim : Godot.StringName);
 
+   --  Changes the Anim animation's name to Newname.
    procedure Rename_Animation
      (Self    : Godot.SpriteFrames.SpriteFrames;
       Anim    : Godot.StringName;
       Newname : Godot.StringName);
 
+   --  Returns an array containing the names associated to each animation. Values are placed in alphabetical
+   --  order.
    function Get_Animation_Names (Self : Godot.SpriteFrames.SpriteFrames) return Godot.PackedStringArray;
 
+   --  Sets the speed for the Anim animation in frames per second.
    procedure Set_Animation_Speed
      (Self : Godot.SpriteFrames.SpriteFrames;
       Anim : Godot.StringName;
       Fps  : Long_Float);
 
+   --  Returns the speed in frames per second for the Anim animation.
    function Get_Animation_Speed (Self : Godot.SpriteFrames.SpriteFrames; Anim : Godot.StringName) return Long_Float;
 
+   --  If Loop_Value is false equivalent to set_animation_loop_mode(LOOP_NONE).
+   --  If Loop_Value is true equivalent to set_animation_loop_mode(LOOP_LINEAR).
    procedure Set_Animation_Loop
      (Self       : Godot.SpriteFrames.SpriteFrames;
       Anim       : Godot.StringName;
       Loop_Value : Boolean);
 
+   --  Returns true if get_animation_loop_mode(anim) == LOOP_LINEAR. Otherwise, returns false.
    function Get_Animation_Loop (Self : Godot.SpriteFrames.SpriteFrames; Anim : Godot.StringName) return Boolean;
 
+   --  Sets the Loop_Mode for the Anim animation.
    procedure Set_Animation_Loop_Mode
      (Self      : Godot.SpriteFrames.SpriteFrames;
       Anim      : Godot.StringName;
       Loop_Mode : Godot.SpriteFrames.LoopMode);
 
+   --  Returns the loop mode for the Anim animation.
    function Get_Animation_Loop_Mode
      (Self : Godot.SpriteFrames.SpriteFrames;
       Anim : Godot.StringName) return Godot.SpriteFrames.LoopMode;
 
+   --  Adds a frame to the Anim animation. If At_Position is -1, the frame will be added to the end of the
+   --  animation. Duration specifies the relative duration, see Get_Frame_Duration for details.
    procedure Add_Frame
      (Self        : Godot.SpriteFrames.SpriteFrames;
       Anim        : Godot.StringName;
@@ -73,6 +102,8 @@ package Godot.SpriteFrames is
       Duration    : Float := 1.0;
       At_Position : Integer := -1);
 
+   --  Sets the Texture and the Duration of the frame Idx in the Anim animation. Duration specifies the relative
+   --  duration, see Get_Frame_Duration for details.
    procedure Set_Frame
      (Self     : Godot.SpriteFrames.SpriteFrames;
       Anim     : Godot.StringName;
@@ -80,25 +111,38 @@ package Godot.SpriteFrames is
       Texture  : Godot.Texture2D.Texture2D'Class;
       Duration : Float := 1.0);
 
+   --  Removes the Anim animation's frame Idx.
    procedure Remove_Frame
      (Self : Godot.SpriteFrames.SpriteFrames;
       Anim : Godot.StringName;
       Idx  : Integer);
 
+   --  Returns the number of frames for the Anim animation.
    function Get_Frame_Count (Self : Godot.SpriteFrames.SpriteFrames; Anim : Godot.StringName) return Integer;
 
+   --  Returns the texture of the frame Idx in the Anim animation.
    function Get_Frame_Texture
      (Self : Godot.SpriteFrames.SpriteFrames;
       Anim : Godot.StringName;
       Idx  : Integer) return Godot.Texture2D.Texture2D'Class;
 
+   --  Returns a relative duration of the frame Idx in the Anim animation (defaults to 1.0). For example, a frame
+   --  with a duration of 2.0 is displayed twice as long as a frame with a duration of 1.0. You can calculate the
+   --  absolute duration (in seconds) of a frame using the following formula:
+   --
+   --    absolute_duration = relative_duration / (animation_fps * abs(playing_speed))
+   --
+   --  In this example, playing_speed refers to either AnimatedSprite2D.Get_Playing_Speed or
+   --  AnimatedSprite3D.Get_Playing_Speed.
    function Get_Frame_Duration
      (Self : Godot.SpriteFrames.SpriteFrames;
       Anim : Godot.StringName;
       Idx  : Integer) return Float;
 
+   --  Removes all frames from the Anim animation.
    procedure Clear (Self : Godot.SpriteFrames.SpriteFrames; Anim : Godot.StringName);
 
+   --  Removes all animations. An empty default animation will be created.
    procedure Clear_All (Self : Godot.SpriteFrames.SpriteFrames);
 
    --  Make Extended, an Ada type derived from SpriteFrames, a new Godot class named Name. Give the procedures
@@ -112,16 +156,26 @@ package Godot.SpriteFrames is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

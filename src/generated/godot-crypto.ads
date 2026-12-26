@@ -12,15 +12,63 @@ limited with Godot.X509Certificate;
 
 package Godot.Crypto is
 
+   --  Provides access to advanced cryptographic functionalities.
+   --
+   --  The Crypto class provides access to advanced cryptographic functionalities.
+   --  Currently, this includes asymmetric key encryption/decryption, signing/verification, and generating
+   --  cryptographically secure random bytes, RSA keys, HMAC digests, and self-signed X509Certificates.
+   --
+   --    var crypto = Crypto.new()
+   --
+   --    # Generate new RSA key.
+   --    var key = crypto.generate_rsa(4096)
+   --
+   --    # Generate new self-signed certificate with the given key.
+   --    var cert = crypto.generate_self_signed_certificate(key, "CN=mydomain.com,O=My Game Company,C=IT")
+   --
+   --    # Save key and certificate in the user folder.
+   --    key.save("user://generated.key")
+   --    cert.save("user://generated.crt")
+   --
+   --    # Encryption
+   --    var data = "Some data"
+   --    var encrypted = crypto.encrypt(key, data.to_utf8_buffer())
+   --
+   --    # Decryption
+   --    var decrypted = crypto.decrypt(key, encrypted)
+   --
+   --    # Signing
+   --    var signature = crypto.sign(HashingContext.HASH_SHA256, data.sha256_buffer(), key)
+   --
+   --    # Verifying
+   --    var verified = crypto.verify(HashingContext.HASH_SHA256, data.sha256_buffer(), signature, key)
+   --
+   --    # Checks
+   --    assert(verified)
+   --    assert(data.to_utf8_buffer() == decrypted)
    type Crypto is new Godot.RefCounted.RefCounted with null record;
 
    --  A new Crypto, like Crypto.new () in GDScript.
    function Create return Crypto'Class;
 
+   --  Generates a PackedByteArray of cryptographically secure random bytes with given Size.
    function Generate_Random_Bytes (Self : Godot.Crypto.Crypto; Size : Integer) return Godot.PackedByteArray;
 
+   --  Generates an RSA CryptoKey that can be used for creating self-signed certificates and passed to
+   --  StreamPeerTLS.Accept_Stream.
    function Generate_Rsa (Self : Godot.Crypto.Crypto; Size : Integer) return Godot.CryptoKey.CryptoKey'Class;
 
+   --  Generates a self-signed X509Certificate from the given CryptoKey and Issuer_Name. The certificate validity
+   --  will be defined by Not_Before and Not_After (first valid date and last valid date). The Issuer_Name must
+   --  contain at least "CN=" (common name, i.e. the domain name), "O=" (organization, i.e. your company name),
+   --  "C=" (country, i.e. 2 lettered ISO-3166 code of the country the organization is based in).
+   --  A small example to generate an RSA key and an X509 self-signed certificate.
+   --
+   --    var crypto = Crypto.new()
+   --    # Generate 4096 bits RSA key.
+   --    var key = crypto.generate_rsa(4096)
+   --    # Generate self-signed certificate using the given key.
+   --    var cert = crypto.generate_self_signed_certificate(key, "CN=example.com,O=A Game Company,C=IT")
    function Generate_Self_Signed_Certificate
      (Self        : Godot.Crypto.Crypto;
       Key         : Godot.CryptoKey.CryptoKey'Class;
@@ -28,12 +76,14 @@ package Godot.Crypto is
       Not_Before  : Godot.GString := "20140101000000";
       Not_After   : Godot.GString := "20340101000000") return Godot.X509Certificate.X509Certificate'Class;
 
+   --  Sign a given Hash of type Hash_Type with the provided private Key.
    function Sign
      (Self      : Godot.Crypto.Crypto;
       Hash_Type : Godot.HashingContext.HashType;
       Hash      : Godot.PackedByteArray;
       Key       : Godot.CryptoKey.CryptoKey'Class) return Godot.PackedByteArray;
 
+   --  Verify that a given Signature for Hash of type Hash_Type against the provided public Key.
    function Verify
      (Self      : Godot.Crypto.Crypto;
       Hash_Type : Godot.HashingContext.HashType;
@@ -41,22 +91,33 @@ package Godot.Crypto is
       Signature : Godot.PackedByteArray;
       Key       : Godot.CryptoKey.CryptoKey'Class) return Boolean;
 
+   --  Encrypt the given Plaintext with the provided public Key.
+   --  Note: The maximum size of accepted plaintext is limited by the key size.
    function Encrypt
      (Self      : Godot.Crypto.Crypto;
       Key       : Godot.CryptoKey.CryptoKey'Class;
       Plaintext : Godot.PackedByteArray) return Godot.PackedByteArray;
 
+   --  Decrypt the given Ciphertext with the provided private Key.
+   --  Note: The maximum size of accepted ciphertext is limited by the key size.
    function Decrypt
      (Self       : Godot.Crypto.Crypto;
       Key        : Godot.CryptoKey.CryptoKey'Class;
       Ciphertext : Godot.PackedByteArray) return Godot.PackedByteArray;
 
+   --  Generates an HMAC (https://en.wikipedia.org/wiki/HMAC) digest of Msg using Key. The Hash_Type parameter is
+   --  the hashing algorithm that is used for the inner and outer hashes.
+   --  Currently, only HashingContext.HASH_SHA256 and HashingContext.HASH_SHA1 are supported.
    function Hmac_Digest
      (Self      : Godot.Crypto.Crypto;
       Hash_Type : Godot.HashingContext.HashType;
       Key       : Godot.PackedByteArray;
       Msg       : Godot.PackedByteArray) return Godot.PackedByteArray;
 
+   --  Compares two PackedByteArrays for equality without leaking timing information in order to prevent timing
+   --  attacks.
+   --  See this blog post (https://paragonie.com/blog/2015/11/preventing-timing-attacks-on-string-comparison-with
+   --  -double-hmac-strategy) for more information.
    function Constant_Time_Compare
      (Self     : Godot.Crypto.Crypto;
       Trusted  : Godot.PackedByteArray;

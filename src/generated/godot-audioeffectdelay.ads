@@ -10,61 +10,101 @@ limited with Godot.AudioEffectInstance;
 
 package Godot.AudioEffectDelay is
 
+   --  Adds a delay audio effect to an audio bus.
+   --  Emulates an echo by playing the input audio back after a period of time.
+   --
+   --  A "delay" effect plays the input audio signal back after a period of time. Each repetition is called a
+   --  "delay tap" or simply "tap". Delay taps may be played back multiple times to create the sound of a
+   --  repeating, decaying echo. Delay effects range from a subtle echo to a pronounced blending of previous
+   --  sounds with new sounds.
+   --  See also AudioEffectReverb for a blurry, continuous echo.
    type AudioEffectDelay is new Godot.AudioEffect.AudioEffect with null record;
 
    --  A new AudioEffectDelay, like AudioEffectDelay.new () in GDScript.
    function Create return AudioEffectDelay'Class;
 
+   --  The volume ratio of the original audio. Value can range from 0 to 1.
    procedure Set_Dry (Self : Godot.AudioEffectDelay.AudioEffectDelay; Amount : Float);
 
+   --  The volume ratio of the original audio. Value can range from 0 to 1.
    function Get_Dry (Self : Godot.AudioEffectDelay.AudioEffectDelay) return Float;
 
+   --  If true, the first tap will be enabled.
    procedure Set_Tap_1_Active (Self : Godot.AudioEffectDelay.AudioEffectDelay; Amount : Boolean);
 
+   --  If true, the first tap will be enabled.
    function Is_Tap_1_Active (Self : Godot.AudioEffectDelay.AudioEffectDelay) return Boolean;
 
+   --  First tap delay time in milliseconds, compared to the original audio. Value can range from 0 to 1500.
    procedure Set_Tap_1_Delay_Ms (Self : Godot.AudioEffectDelay.AudioEffectDelay; Amount : Float);
 
+   --  First tap delay time in milliseconds, compared to the original audio. Value can range from 0 to 1500.
    function Get_Tap_1_Delay_Ms (Self : Godot.AudioEffectDelay.AudioEffectDelay) return Float;
 
+   --  Gain for the first tap, in dB. Value can range from -60 to 0.
    procedure Set_Tap_1_Level_Db (Self : Godot.AudioEffectDelay.AudioEffectDelay; Amount : Float);
 
+   --  Gain for the first tap, in dB. Value can range from -60 to 0.
    function Get_Tap_1_Level_Db (Self : Godot.AudioEffectDelay.AudioEffectDelay) return Float;
 
+   --  Pan position for the first tap. Negative values pan the sound to the left, positive pan to the right.
+   --  Value can range from -1 to 1.
    procedure Set_Tap_1_Pan (Self : Godot.AudioEffectDelay.AudioEffectDelay; Amount : Float);
 
+   --  Pan position for the first tap. Negative values pan the sound to the left, positive pan to the right.
+   --  Value can range from -1 to 1.
    function Get_Tap_1_Pan (Self : Godot.AudioEffectDelay.AudioEffectDelay) return Float;
 
+   --  If true, the second tap will be enabled.
    procedure Set_Tap_2_Active (Self : Godot.AudioEffectDelay.AudioEffectDelay; Amount : Boolean);
 
+   --  If true, the second tap will be enabled.
    function Is_Tap_2_Active (Self : Godot.AudioEffectDelay.AudioEffectDelay) return Boolean;
 
+   --  Second tap delay time in milliseconds, compared to the original audio. Value can range from 0 to 1500.
    procedure Set_Tap_2_Delay_Ms (Self : Godot.AudioEffectDelay.AudioEffectDelay; Amount : Float);
 
+   --  Second tap delay time in milliseconds, compared to the original audio. Value can range from 0 to 1500.
    function Get_Tap_2_Delay_Ms (Self : Godot.AudioEffectDelay.AudioEffectDelay) return Float;
 
+   --  Gain for the second tap, in dB. Value can range from -60 to 0.
    procedure Set_Tap_2_Level_Db (Self : Godot.AudioEffectDelay.AudioEffectDelay; Amount : Float);
 
+   --  Gain for the second tap, in dB. Value can range from -60 to 0.
    function Get_Tap_2_Level_Db (Self : Godot.AudioEffectDelay.AudioEffectDelay) return Float;
 
+   --  Pan position for the second tap. Negative values pan the sound to the left, positive pan to the right.
+   --  Value can range from -1 to 1.
    procedure Set_Tap_2_Pan (Self : Godot.AudioEffectDelay.AudioEffectDelay; Amount : Float);
 
+   --  Pan position for the second tap. Negative values pan the sound to the left, positive pan to the right.
+   --  Value can range from -1 to 1.
    function Get_Tap_2_Pan (Self : Godot.AudioEffectDelay.AudioEffectDelay) return Float;
 
+   --  If true, feedback is enabled, repeating taps after they are played.
    procedure Set_Feedback_Active (Self : Godot.AudioEffectDelay.AudioEffectDelay; Amount : Boolean);
 
+   --  If true, feedback is enabled, repeating taps after they are played.
    function Is_Feedback_Active (Self : Godot.AudioEffectDelay.AudioEffectDelay) return Boolean;
 
+   --  Feedback delay time in milliseconds. Value can range from 0 to 1500.
    procedure Set_Feedback_Delay_Ms (Self : Godot.AudioEffectDelay.AudioEffectDelay; Amount : Float);
 
+   --  Feedback delay time in milliseconds. Value can range from 0 to 1500.
    function Get_Feedback_Delay_Ms (Self : Godot.AudioEffectDelay.AudioEffectDelay) return Float;
 
+   --  Gain for feedback, in dB. Value can range from -60 to 0.
    procedure Set_Feedback_Level_Db (Self : Godot.AudioEffectDelay.AudioEffectDelay; Amount : Float);
 
+   --  Gain for feedback, in dB. Value can range from -60 to 0.
    function Get_Feedback_Level_Db (Self : Godot.AudioEffectDelay.AudioEffectDelay) return Float;
 
+   --  Low-pass filter for feedback, in Hz. Frequencies above this value are filtered out. Value can range from 1
+   --  to 16000.
    procedure Set_Feedback_Lowpass (Self : Godot.AudioEffectDelay.AudioEffectDelay; Amount : Float);
 
+   --  Low-pass filter for feedback, in Hz. Frequencies above this value are filtered out. Value can range from 1
+   --  to 16000.
    function Get_Feedback_Lowpass (Self : Godot.AudioEffectDelay.AudioEffectDelay) return Float;
 
    --  Make Extended, an Ada type derived from AudioEffectDelay, a new Godot class named Name. Give the
@@ -79,20 +119,33 @@ package Godot.AudioEffectDelay is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the AudioEffectInstance created when this effect is applied on a
+      --  bus in the editor's Audio panel, or through AudioServer.Add_Bus_Effect. (Godot's _instantiate; in
+      --  full: Godot.AudioEffect.Extension)
       Instantiate :
         access function
           (Self : in out Extended)
           return Godot.AudioEffectInstance.AudioEffectInstance'Class := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

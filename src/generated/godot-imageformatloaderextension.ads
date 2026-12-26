@@ -11,13 +11,22 @@ limited with Godot.Image;
 
 package Godot.ImageFormatLoaderExtension is
 
+   --  Base class for creating ImageFormatLoader extensions (adding support for extra image formats).
+   --
+   --  The engine supports multiple image formats out of the box (PNG, SVG, JPEG, WebP to name a few), but you
+   --  can choose to implement support for additional image formats by extending this class.
+   --  Be sure to respect the documented return types and values. You should create an instance of it, and call
+   --  Add_Format_Loader to register that loader during the initialization phase.
    type ImageFormatLoaderExtension is new Godot.ImageFormatLoader.ImageFormatLoader with null record;
 
    --  A new ImageFormatLoaderExtension, like ImageFormatLoaderExtension.new () in GDScript.
    function Create return ImageFormatLoaderExtension'Class;
 
+   --  Add this format loader to the engine, allowing it to recognize the file extensions returned by
+   --  Get_Recognized_Extensions.
    procedure Add_Format_Loader (Self : Godot.ImageFormatLoaderExtension.ImageFormatLoaderExtension);
 
+   --  Remove this format loader from the engine.
    procedure Remove_Format_Loader (Self : Godot.ImageFormatLoaderExtension.ImageFormatLoaderExtension);
 
    --  Make Extended, an Ada type derived from ImageFormatLoaderExtension, a new Godot class named Name. Give the
@@ -32,10 +41,13 @@ package Godot.ImageFormatLoaderExtension is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Returns the list of file extensions for this image format. Files with the given extensions will be
+      --  treated as image file and loaded using this class.
       Get_Recognized_Extensions :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Loads the content of Fileaccess into the provided Image.
       Load_Image :
         access function
           (Self             : in out Extended;

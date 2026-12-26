@@ -10,6 +10,9 @@ with Interfaces;
 
 package Godot.RenderSceneDataExtension is
 
+   --  This class allows for a RenderSceneData implementation to be made in GDExtension.
+   --
+   --  This class allows for a RenderSceneData implementation to be made in GDExtension.
    type RenderSceneDataExtension is new Godot.RenderSceneData.RenderSceneData with null record;
 
    --  A new RenderSceneDataExtension, like RenderSceneDataExtension.new () in GDScript.
@@ -27,28 +30,35 @@ package Godot.RenderSceneDataExtension is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Implement this in GDExtension to return the camera Transform3D.
       Get_Cam_Transform :
         access function
           (Self : in out Extended)
           return Godot.Transform3D := null;
+      --  Implement this in GDExtension to return the camera Projection.
       Get_Cam_Projection :
         access function
           (Self : in out Extended)
           return Godot.Projection := null;
+      --  Implement this in GDExtension to return the view count.
       Get_View_Count :
         access function
           (Self : in out Extended)
           return Interfaces.Unsigned_32 := null;
+      --  Implement this in GDExtension to return the eye offset for the given View.
       Get_View_Eye_Offset :
         access function
           (Self : in out Extended;
            View : Interfaces.Unsigned_32)
           return Godot.Vector3 := null;
+      --  Implement this in GDExtension to return the view Projection for the given View.
       Get_View_Projection :
         access function
           (Self : in out Extended;
            View : Interfaces.Unsigned_32)
           return Godot.Projection := null;
+      --  Implement this in GDExtension to return the RID of the uniform buffer containing the scene data as a
+      --  UBO.
       Get_Uniform_Buffer :
         access function
           (Self : in out Extended)

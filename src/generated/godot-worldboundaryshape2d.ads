@@ -9,17 +9,37 @@ with Godot.Signals;
 
 package Godot.WorldBoundaryShape2D is
 
+   --  A 2D world boundary (half-plane) shape used for physics collision.
+   --
+   --  A 2D world boundary shape, intended for use in physics. WorldBoundaryShape2D works like an infinite
+   --  straight line that forces all physics bodies to stay above it. The line's normal determines which
+   --  direction is considered as "above" and in the editor, the smaller line over it represents this direction.
+   --  It can for example be used for endless flat floors.
    type WorldBoundaryShape2D is new Godot.Shape2D.Shape2D with null record;
 
    --  A new WorldBoundaryShape2D, like WorldBoundaryShape2D.new () in GDScript.
    function Create return WorldBoundaryShape2D'Class;
 
+   --  The line's normal, typically a unit vector. Its direction indicates the non-colliding half-plane. Can be
+   --  of any length but zero. Defaults to Vector2.UP.
    procedure Set_Normal (Self : Godot.WorldBoundaryShape2D.WorldBoundaryShape2D; Normal : Godot.Vector2);
 
+   --  The line's normal, typically a unit vector. Its direction indicates the non-colliding half-plane. Can be
+   --  of any length but zero. Defaults to Vector2.UP.
    function Get_Normal (Self : Godot.WorldBoundaryShape2D.WorldBoundaryShape2D) return Godot.Vector2;
 
+   --  The distance from the origin to the line, expressed in terms of normal (according to its direction and
+   --  magnitude). Actual absolute distance from the origin to the line can be calculated as abs(distance) /
+   --  normal.length().
+   --  In the scalar equation of the line ax + by = d, this is d, while the (a, b) coordinates are represented by
+   --  the normal property.
    procedure Set_Distance (Self : Godot.WorldBoundaryShape2D.WorldBoundaryShape2D; Distance : Float);
 
+   --  The distance from the origin to the line, expressed in terms of normal (according to its direction and
+   --  magnitude). Actual absolute distance from the origin to the line can be calculated as abs(distance) /
+   --  normal.length().
+   --  In the scalar equation of the line ax + by = d, this is d, while the (a, b) coordinates are represented by
+   --  the normal property.
    function Get_Distance (Self : Godot.WorldBoundaryShape2D.WorldBoundaryShape2D) return Float;
 
    --  Make Extended, an Ada type derived from WorldBoundaryShape2D, a new Godot class named Name. Give the
@@ -34,16 +54,26 @@ package Godot.WorldBoundaryShape2D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

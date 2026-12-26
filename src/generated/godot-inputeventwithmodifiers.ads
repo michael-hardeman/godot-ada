@@ -9,34 +9,58 @@ with Godot.Signals;
 
 package Godot.InputEventWithModifiers is
 
+   --  Abstract base class for input events affected by modifier keys like Shift and Alt.
+   --
+   --  Stores information about mouse, keyboard, and touch gesture input events. This includes information about
+   --  which modifier keys are pressed, such as Shift or Alt. See Node.Input.
+   --  Note: Modifier keys are considered modifiers only when used in combination with another key. As a result,
+   --  their corresponding member variables, such as ctrl_pressed, will return false if the key is pressed on its
+   --  own.
    type InputEventWithModifiers is new Godot.InputEventFromWindow.InputEventFromWindow with null record;
 
+   --  Automatically use Meta (Cmd) on macOS and Ctrl on other platforms. If true, ctrl_pressed and meta_pressed
+   --  cannot be set.
    procedure Set_Command_Or_Control_Autoremap
      (Self   : Godot.InputEventWithModifiers.InputEventWithModifiers;
       Enable : Boolean);
 
+   --  Automatically use Meta (Cmd) on macOS and Ctrl on other platforms. If true, ctrl_pressed and meta_pressed
+   --  cannot be set.
    function Is_Command_Or_Control_Autoremap
      (Self : Godot.InputEventWithModifiers.InputEventWithModifiers) return Boolean;
 
+   --  On macOS, returns true if Meta (Cmd) is pressed.
+   --  On other platforms, returns true if Ctrl is pressed.
    function Is_Command_Or_Control_Pressed
      (Self : Godot.InputEventWithModifiers.InputEventWithModifiers) return Boolean;
 
+   --  State of the Alt modifier.
    procedure Set_Alt_Pressed (Self : Godot.InputEventWithModifiers.InputEventWithModifiers; Pressed : Boolean);
 
+   --  State of the Alt modifier.
    function Is_Alt_Pressed (Self : Godot.InputEventWithModifiers.InputEventWithModifiers) return Boolean;
 
+   --  State of the Shift modifier.
    procedure Set_Shift_Pressed (Self : Godot.InputEventWithModifiers.InputEventWithModifiers; Pressed : Boolean);
 
+   --  State of the Shift modifier.
    function Is_Shift_Pressed (Self : Godot.InputEventWithModifiers.InputEventWithModifiers) return Boolean;
 
+   --  State of the Ctrl modifier.
    procedure Set_Ctrl_Pressed (Self : Godot.InputEventWithModifiers.InputEventWithModifiers; Pressed : Boolean);
 
+   --  State of the Ctrl modifier.
    function Is_Ctrl_Pressed (Self : Godot.InputEventWithModifiers.InputEventWithModifiers) return Boolean;
 
+   --  State of the Meta modifier. On Windows and Linux, this represents the Windows key (sometimes called "meta"
+   --  or "super" on Linux). On macOS, this represents the Command key.
    procedure Set_Meta_Pressed (Self : Godot.InputEventWithModifiers.InputEventWithModifiers; Pressed : Boolean);
 
+   --  State of the Meta modifier. On Windows and Linux, this represents the Windows key (sometimes called "meta"
+   --  or "super" on Linux). On macOS, this represents the Command key.
    function Is_Meta_Pressed (Self : Godot.InputEventWithModifiers.InputEventWithModifiers) return Boolean;
 
+   --  Returns the keycode combination of modifier keys.
    function Get_Modifiers_Mask
      (Self : Godot.InputEventWithModifiers.InputEventWithModifiers) return Godot.Global_Scope.KeyModifierMask;
 
@@ -52,16 +76,26 @@ package Godot.InputEventWithModifiers is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

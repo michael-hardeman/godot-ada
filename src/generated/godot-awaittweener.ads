@@ -9,11 +9,19 @@ with Godot.Tweener;
 
 package Godot.AwaitTweener is
 
+   --  Awaits a specified signal.
+   --
+   --  AwaitTweener is used to await a specified signal, allowing asynchronous steps in Tween animation. See
+   --  Tween.Tween_Await for more usage information.
+   --  The Tweener.finished signal is emitted when either the awaited signal is received, when timeout is
+   --  reached, or when the target object is freed.
    type AwaitTweener is new Godot.Tweener.Tweener with null record;
 
    --  A new AwaitTweener, like AwaitTweener.new () in GDScript.
    function Create return AwaitTweener'Class;
 
+   --  Sets the maximum time an AwaitTweener can wait for the signal. Can be used as a safeguard for signals that
+   --  may never be emitted. If not specified, the tweener will wait indefinitely.
    function Set_Timeout
      (Self    : Godot.AwaitTweener.AwaitTweener;
       Timeout : Long_Float) return Godot.AwaitTweener.AwaitTweener'Class;

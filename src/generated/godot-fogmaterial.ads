@@ -11,35 +11,76 @@ limited with Godot.Texture3D;
 
 package Godot.FogMaterial is
 
+   --  A material that controls how volumetric fog is rendered, to be assigned to a FogVolume.
+   --
+   --  A Material resource that can be used by FogVolumes to draw volumetric effects.
+   --  If you need more advanced effects, use a custom fog shader
+   --  ($DOCS_URL/tutorials/shaders/shader_reference/fog_shader.html).
    type FogMaterial is new Godot.Material.Material with null record;
 
    --  A new FogMaterial, like FogMaterial.new () in GDScript.
    function Create return FogMaterial'Class;
 
+   --  The density of the FogVolume. Denser objects are more opaque, but may suffer from under-sampling artifacts
+   --  that look like stripes. Negative values can be used to subtract fog from other FogVolumes or global
+   --  volumetric fog.
+   --  Note: Due to limited precision, density values between -0.001 and 0.001 (exclusive) act like 0.0. This
+   --  does not apply to Environment.volumetric_fog_density.
    procedure Set_Density (Self : Godot.FogMaterial.FogMaterial; Density : Float);
 
+   --  The density of the FogVolume. Denser objects are more opaque, but may suffer from under-sampling artifacts
+   --  that look like stripes. Negative values can be used to subtract fog from other FogVolumes or global
+   --  volumetric fog.
+   --  Note: Due to limited precision, density values between -0.001 and 0.001 (exclusive) act like 0.0. This
+   --  does not apply to Environment.volumetric_fog_density.
    function Get_Density (Self : Godot.FogMaterial.FogMaterial) return Float;
 
+   --  The single-scattering Color of the FogVolume. Internally, albedo is converted into single-scattering,
+   --  which is additively blended with other FogVolumes and the Environment.volumetric_fog_albedo.
    procedure Set_Albedo (Self : Godot.FogMaterial.FogMaterial; Albedo : Godot.Color);
 
+   --  The single-scattering Color of the FogVolume. Internally, albedo is converted into single-scattering,
+   --  which is additively blended with other FogVolumes and the Environment.volumetric_fog_albedo.
    function Get_Albedo (Self : Godot.FogMaterial.FogMaterial) return Godot.Color;
 
+   --  The Color of the light emitted by the FogVolume. Emitted light will not cast light or shadows on other
+   --  objects, but can be useful for modulating the Color of the FogVolume independently from light sources.
    procedure Set_Emission (Self : Godot.FogMaterial.FogMaterial; Emission : Godot.Color);
 
+   --  The Color of the light emitted by the FogVolume. Emitted light will not cast light or shadows on other
+   --  objects, but can be useful for modulating the Color of the FogVolume independently from light sources.
    function Get_Emission (Self : Godot.FogMaterial.FogMaterial) return Godot.Color;
 
+   --  The rate by which the height-based fog decreases in density as height increases in world space. A high
+   --  falloff will result in a sharp transition, while a low falloff will result in a smoother transition. A
+   --  value of 0.0 results in uniform-density fog. The height threshold is determined by the height of the
+   --  associated FogVolume.
    procedure Set_Height_Falloff (Self : Godot.FogMaterial.FogMaterial; Height_Falloff : Float);
 
+   --  The rate by which the height-based fog decreases in density as height increases in world space. A high
+   --  falloff will result in a sharp transition, while a low falloff will result in a smoother transition. A
+   --  value of 0.0 results in uniform-density fog. The height threshold is determined by the height of the
+   --  associated FogVolume.
    function Get_Height_Falloff (Self : Godot.FogMaterial.FogMaterial) return Float;
 
+   --  The hardness of the edges of the FogVolume. A higher value will result in softer edges, while a lower
+   --  value will result in harder edges.
    procedure Set_Edge_Fade (Self : Godot.FogMaterial.FogMaterial; Edge_Fade : Float);
 
+   --  The hardness of the edges of the FogVolume. A higher value will result in softer edges, while a lower
+   --  value will result in harder edges.
    function Get_Edge_Fade (Self : Godot.FogMaterial.FogMaterial) return Float;
 
+   --  The 3D texture that is used to scale the density of the FogVolume. This can be used to vary fog density
+   --  within the FogVolume with any kind of static pattern. For animated effects, consider using a custom fog
+   --  shader ($DOCS_URL/tutorials/shaders/shader_reference/fog_shader.html).
    procedure Set_Density_Texture
      (Self            : Godot.FogMaterial.FogMaterial;
       Density_Texture : Godot.Texture3D.Texture3D'Class);
 
+   --  The 3D texture that is used to scale the density of the FogVolume. This can be used to vary fog density
+   --  within the FogVolume with any kind of static pattern. For animated effects, consider using a custom fog
+   --  shader ($DOCS_URL/tutorials/shaders/shader_reference/fog_shader.html).
    function Get_Density_Texture (Self : Godot.FogMaterial.FogMaterial) return Godot.Texture3D.Texture3D'Class;
 
    --  Make Extended, an Ada type derived from FogMaterial, a new Godot class named Name. Give the procedures
@@ -53,32 +94,53 @@ package Godot.FogMaterial is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Only exposed for the purpose of overriding. You cannot call this function directly. Used internally
+      --  by various editor tools. Used to access the RID of the Material's Shader. (Godot's _get_shader_rid;
+      --  in full: Godot.Material.Extension)
       Get_Shader_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  Only exposed for the purpose of overriding. You cannot call this function directly. Used internally
+      --  by various editor tools. (Godot's _get_shader_mode; in full: Godot.Material.Extension)
       Get_Shader_Mode :
         access function
           (Self : in out Extended)
           return Godot.Shader.Mode := null;
+      --  Only exposed for the purpose of overriding. You cannot call this function directly. Used internally
+      --  to determine if next_pass should be shown in the editor or not. (Godot's _can_do_next_pass; in full:
+      --  Godot.Material.Extension)
       Can_Do_Next_Pass :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Only exposed for the purpose of overriding. You cannot call this function directly. Used internally
+      --  to determine if render_priority should be shown in the editor or not. (Godot's
+      --  _can_use_render_priority; in full: Godot.Material.Extension)
       Can_Use_Render_Priority :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

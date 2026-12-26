@@ -10,14 +10,23 @@ with Interfaces;
 
 package Godot.OpenXRSpatialCapabilityConfigurationAprilTag is
 
+   --  Configuration header for April tag markers.
+   --
+   --  Configuration header for April tag markers. Pass this to
+   --  OpenXRSpatialEntityExtension.Create_Spatial_Context to create a spatial context that can detect April
+   --  tags.
    type OpenXRSpatialCapabilityConfigurationAprilTag
      is new Godot.OpenXRSpatialCapabilityConfigurationBaseHeader.OpenXRSpatialCapabilityConfigurationBaseHeader
      with null record;
 
    type AprilTagDict is
+      --  4 by 4 bits, minimum Hamming distance between any two codes = 5, 30 codes.
      (APRIL_TAG_DICT_16H5,
+      --  5 by 5 bits, minimum Hamming distance between any two codes = 9, 35 codes.
       APRIL_TAG_DICT_25H9,
+      --  6 by 6 bits, minimum Hamming distance between any two codes = 10, 2320 codes.
       APRIL_TAG_DICT_36H10,
+      --  6 by 6 bits, minimum Hamming distance between any two codes = 11, 587 codes.
       APRIL_TAG_DICT_36H11);
    for AprilTagDict use
      (APRIL_TAG_DICT_16H5 => 1,
@@ -30,14 +39,20 @@ package Godot.OpenXRSpatialCapabilityConfigurationAprilTag is
    --  GDScript.
    function Create return OpenXRSpatialCapabilityConfigurationAprilTag'Class;
 
+   --  Returns the components enabled by this configuration.
+   --  Note: Only valid after this configuration was used to create a spatial context.
    function Get_Enabled_Components
      (Self : Godot.OpenXRSpatialCapabilityConfigurationAprilTag.OpenXRSpatialCapabilityConfigurationAprilTag)
      return Godot.PackedInt64Array;
 
+   --  Dictionary to use to decode April tags.
+   --  Note: Must be set before using this configuration to create a spatial context.
    procedure Set_April_Dict
      (Self       : Godot.OpenXRSpatialCapabilityConfigurationAprilTag.OpenXRSpatialCapabilityConfigurationAprilTag;
       April_Dict : Godot.OpenXRSpatialCapabilityConfigurationAprilTag.AprilTagDict);
 
+   --  Dictionary to use to decode April tags.
+   --  Note: Must be set before using this configuration to create a spatial context.
    function Get_April_Dict
      (Self : Godot.OpenXRSpatialCapabilityConfigurationAprilTag.OpenXRSpatialCapabilityConfigurationAprilTag)
      return Godot.OpenXRSpatialCapabilityConfigurationAprilTag.AprilTagDict;
@@ -56,10 +71,17 @@ package Godot.OpenXRSpatialCapabilityConfigurationAprilTag is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Return true if this object contains a valid configuration that can be retrieved when calling
+      --  Get_Configuration. (Godot's _has_valid_configuration; in full:
+      --  Godot.OpenXRSpatialCapabilityConfigurationBaseHeader.Extension)
       Has_Valid_Configuration :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Return a pointer (encoded as an int64_t) to a struct holding the spatial capability configuration
+      --  data. The memory for this struct should remain accessible as long as this object remains
+      --  instantiated. (Godot's _get_configuration; in full:
+      --  Godot.OpenXRSpatialCapabilityConfigurationBaseHeader.Extension)
       Get_Configuration :
         access function
           (Self : in out Extended)

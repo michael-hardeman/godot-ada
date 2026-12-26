@@ -11,38 +11,59 @@ with Interfaces;
 
 package Godot.KinematicCollision2D is
 
+   --  Holds collision data from the movement of a PhysicsBody2D.
+   --
+   --  Holds collision data from the movement of a PhysicsBody2D, usually from PhysicsBody2D.Move_And_Collide.
+   --  When a PhysicsBody2D is moved, it stops if it detects a collision with another body. If a collision is
+   --  detected, a KinematicCollision2D object is returned.
+   --  The collision data includes the colliding object, the remaining motion, and the collision position. This
+   --  data can be used to determine a custom response to the collision.
    type KinematicCollision2D is new Godot.RefCounted.RefCounted with null record;
 
    --  A new KinematicCollision2D, like KinematicCollision2D.new () in GDScript.
    function Create return KinematicCollision2D'Class;
 
+   --  Returns the point of collision in global coordinates.
    function Get_Position (Self : Godot.KinematicCollision2D.KinematicCollision2D) return Godot.Vector2;
 
+   --  Returns the colliding body's shape's normal at the point of collision.
    function Get_Normal (Self : Godot.KinematicCollision2D.KinematicCollision2D) return Godot.Vector2;
 
+   --  Returns the moving object's travel before collision.
    function Get_Travel (Self : Godot.KinematicCollision2D.KinematicCollision2D) return Godot.Vector2;
 
+   --  Returns the moving object's remaining movement vector.
    function Get_Remainder (Self : Godot.KinematicCollision2D.KinematicCollision2D) return Godot.Vector2;
 
+   --  Returns the collision angle according to Up_Direction, which is Vector2.UP by default. This value is
+   --  always positive.
    function Get_Angle
      (Self         : Godot.KinematicCollision2D.KinematicCollision2D;
       Up_Direction : Godot.Vector2 := Godot.Vector2'(0.0, -1.0)) return Float;
 
+   --  Returns the colliding body's length of overlap along the collision normal.
    function Get_Depth (Self : Godot.KinematicCollision2D.KinematicCollision2D) return Float;
 
+   --  Returns the moving object's colliding shape.
    function Get_Local_Shape (Self : Godot.KinematicCollision2D.KinematicCollision2D) return Godot.Object.Object'Class;
 
+   --  Returns the colliding body's attached Object.
    function Get_Collider (Self : Godot.KinematicCollision2D.KinematicCollision2D) return Godot.Object.Object'Class;
 
+   --  Returns the unique instance ID of the colliding body's attached Object. See Object.Get_Instance_Id.
    function Get_Collider_Id (Self : Godot.KinematicCollision2D.KinematicCollision2D) return Interfaces.Unsigned_64;
 
+   --  Returns the colliding body's RID used by the PhysicsServer2D.
    function Get_Collider_Rid (Self : Godot.KinematicCollision2D.KinematicCollision2D) return Godot.RID;
 
+   --  Returns the colliding body's shape.
    function Get_Collider_Shape
      (Self : Godot.KinematicCollision2D.KinematicCollision2D) return Godot.Object.Object'Class;
 
+   --  Returns the colliding body's shape index. See CollisionObject2D.
    function Get_Collider_Shape_Index (Self : Godot.KinematicCollision2D.KinematicCollision2D) return Integer;
 
+   --  Returns the colliding body's velocity.
    function Get_Collider_Velocity (Self : Godot.KinematicCollision2D.KinematicCollision2D) return Godot.Vector2;
 
    --  Make Extended, an Ada type derived from KinematicCollision2D, a new Godot class named Name. Give the

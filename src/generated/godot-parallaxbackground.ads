@@ -10,33 +10,59 @@ limited with Godot.InputEvent;
 
 package Godot.ParallaxBackground is
 
+   --  A node used to create a parallax scrolling background.
+   --
+   --  A ParallaxBackground uses one or more ParallaxLayer child nodes to create a parallax effect. Each
+   --  ParallaxLayer can move at a different speed using ParallaxLayer.motion_offset. This creates an illusion of
+   --  depth in a 2D game. If not used with a Camera2D, you must manually calculate the scroll_offset.
+   --  Note: Each ParallaxBackground is drawn on one specific Viewport and cannot be shared between multiple
+   --  Viewports, see CanvasLayer.custom_viewport. When using multiple Viewports, for example in a split-screen
+   --  game, you need create an individual ParallaxBackground for each Viewport you want it to be drawn on.
    type ParallaxBackground is new Godot.CanvasLayer.CanvasLayer with null record;
 
    --  A new ParallaxBackground, like ParallaxBackground.new () in GDScript.
    function Create return ParallaxBackground'Class;
 
+   --  The ParallaxBackground's scroll value. Calculated automatically when using a Camera2D, but can be used to
+   --  manually manage scrolling when no camera is present.
    procedure Set_Scroll_Offset (Self : Godot.ParallaxBackground.ParallaxBackground; Offset : Godot.Vector2);
 
+   --  The ParallaxBackground's scroll value. Calculated automatically when using a Camera2D, but can be used to
+   --  manually manage scrolling when no camera is present.
    function Get_Scroll_Offset (Self : Godot.ParallaxBackground.ParallaxBackground) return Godot.Vector2;
 
+   --  The base position offset for all ParallaxLayer children.
    procedure Set_Scroll_Base_Offset (Self : Godot.ParallaxBackground.ParallaxBackground; Offset : Godot.Vector2);
 
+   --  The base position offset for all ParallaxLayer children.
    function Get_Scroll_Base_Offset (Self : Godot.ParallaxBackground.ParallaxBackground) return Godot.Vector2;
 
+   --  The base motion scale for all ParallaxLayer children.
    procedure Set_Scroll_Base_Scale (Self : Godot.ParallaxBackground.ParallaxBackground; Scale : Godot.Vector2);
 
+   --  The base motion scale for all ParallaxLayer children.
    function Get_Scroll_Base_Scale (Self : Godot.ParallaxBackground.ParallaxBackground) return Godot.Vector2;
 
+   --  Top-left limits for scrolling to begin. If the camera is outside of this limit, the background will stop
+   --  scrolling. Must be lower than scroll_limit_end to work.
    procedure Set_Limit_Begin (Self : Godot.ParallaxBackground.ParallaxBackground; Offset : Godot.Vector2);
 
+   --  Top-left limits for scrolling to begin. If the camera is outside of this limit, the background will stop
+   --  scrolling. Must be lower than scroll_limit_end to work.
    function Get_Limit_Begin (Self : Godot.ParallaxBackground.ParallaxBackground) return Godot.Vector2;
 
+   --  Bottom-right limits for scrolling to end. If the camera is outside of this limit, the background will stop
+   --  scrolling. Must be higher than scroll_limit_begin to work.
    procedure Set_Limit_End (Self : Godot.ParallaxBackground.ParallaxBackground; Offset : Godot.Vector2);
 
+   --  Bottom-right limits for scrolling to end. If the camera is outside of this limit, the background will stop
+   --  scrolling. Must be higher than scroll_limit_begin to work.
    function Get_Limit_End (Self : Godot.ParallaxBackground.ParallaxBackground) return Godot.Vector2;
 
+   --  If true, elements in ParallaxLayer child aren't affected by the zoom level of the camera.
    procedure Set_Ignore_Camera_Zoom (Self : Godot.ParallaxBackground.ParallaxBackground; Ignore : Boolean);
 
+   --  If true, elements in ParallaxLayer child aren't affected by the zoom level of the camera.
    function Is_Ignore_Camera_Zoom (Self : Godot.ParallaxBackground.ParallaxBackground) return Boolean;
 
    --  Make Extended, an Ada type derived from ParallaxBackground, a new Godot class named Name. Give the
@@ -51,47 +77,82 @@ package Godot.ParallaxBackground is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

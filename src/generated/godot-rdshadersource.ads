@@ -10,24 +10,38 @@ limited with Godot.RenderingDevice;
 
 package Godot.RDShaderSource is
 
+   --  Shader source code (used by RenderingDevice).
+   --
+   --  Shader source code in text form.
+   --  See also RDShaderFile. RDShaderSource is only meant to be used with the RenderingDevice API. It should not
+   --  be confused with Godot's own Shader resource, which is what Godot's various nodes use for high-level
+   --  shader programming.
    type RDShaderSource is new Godot.RefCounted.RefCounted with null record;
 
    --  A new RDShaderSource, like RDShaderSource.new () in GDScript.
    function Create return RDShaderSource'Class;
 
+   --  Sets Source code for the specified shader Stage. Equivalent to setting one of source_compute,
+   --  source_fragment, source_tesselation_control, source_tesselation_evaluation or source_vertex.
+   --  Note: If you set the compute shader source code using this method directly, remember to remove the
+   --  Godot-specific hint #[compute].
    procedure Set_Stage_Source
      (Self   : Godot.RDShaderSource.RDShaderSource;
       Stage  : Godot.RenderingDevice.ShaderStage;
       Source : Godot.GString);
 
+   --  Returns source code for the specified shader Stage. Equivalent to getting one of source_compute,
+   --  source_fragment, source_tesselation_control, source_tesselation_evaluation or source_vertex.
    function Get_Stage_Source
      (Self  : Godot.RDShaderSource.RDShaderSource;
       Stage : Godot.RenderingDevice.ShaderStage) return Godot.GString;
 
+   --  The language the shader is written in.
    procedure Set_Language
      (Self     : Godot.RDShaderSource.RDShaderSource;
       Language : Godot.RenderingDevice.ShaderLanguage);
 
+   --  The language the shader is written in.
    function Get_Language (Self : Godot.RDShaderSource.RDShaderSource) return Godot.RenderingDevice.ShaderLanguage;
 
    --  Make Extended, an Ada type derived from RDShaderSource, a new Godot class named Name. Give the procedures

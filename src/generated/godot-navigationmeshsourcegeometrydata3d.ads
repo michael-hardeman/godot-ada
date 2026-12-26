@@ -10,56 +10,85 @@ limited with Godot.Mesh;
 
 package Godot.NavigationMeshSourceGeometryData3D is
 
+   --  Container for parsed source geometry data used in navigation mesh baking.
+   --
+   --  Container for parsed source geometry data used in navigation mesh baking.
    type NavigationMeshSourceGeometryData3D is new Godot.Resource.Resource with null record;
 
    --  A new NavigationMeshSourceGeometryData3D, like NavigationMeshSourceGeometryData3D.new () in GDScript.
    function Create return NavigationMeshSourceGeometryData3D'Class;
 
+   --  Sets the parsed source geometry data vertices. The vertices need to be matched with appropriated indices.
+   --  Warning: Inappropriate data can crash the baking process of the involved third-party libraries.
    procedure Set_Vertices
      (Self     : Godot.NavigationMeshSourceGeometryData3D.NavigationMeshSourceGeometryData3D;
       Vertices : Godot.PackedFloat32Array);
 
+   --  Returns the parsed source geometry data vertices array.
    function Get_Vertices
      (Self : Godot.NavigationMeshSourceGeometryData3D.NavigationMeshSourceGeometryData3D)
      return Godot.PackedFloat32Array;
 
+   --  Sets the parsed source geometry data indices. The indices need to be matched with appropriated vertices.
+   --  Warning: Inappropriate data can crash the baking process of the involved third-party libraries.
    procedure Set_Indices
      (Self    : Godot.NavigationMeshSourceGeometryData3D.NavigationMeshSourceGeometryData3D;
       Indices : Godot.PackedInt32Array);
 
+   --  Returns the parsed source geometry data indices array.
    function Get_Indices
      (Self : Godot.NavigationMeshSourceGeometryData3D.NavigationMeshSourceGeometryData3D)
      return Godot.PackedInt32Array;
 
+   --  Appends arrays of Vertices and Indices at the end of the existing arrays. Adds the existing index as an
+   --  offset to the appended indices.
    procedure Append_Arrays
      (Self     : Godot.NavigationMeshSourceGeometryData3D.NavigationMeshSourceGeometryData3D;
       Vertices : Godot.PackedFloat32Array;
       Indices  : Godot.PackedInt32Array);
 
+   --  Clears the internal data.
    procedure Clear (Self : Godot.NavigationMeshSourceGeometryData3D.NavigationMeshSourceGeometryData3D);
 
+   --  Returns true when parsed source geometry data exists.
    function Has_Data
      (Self : Godot.NavigationMeshSourceGeometryData3D.NavigationMeshSourceGeometryData3D) return Boolean;
 
+   --  Adds the geometry data of a Mesh resource to the navigation mesh baking data. The mesh must have valid
+   --  triangulated mesh data to be considered. Since NavigationMesh resources have no transform, all vertex
+   --  positions need to be offset by the node's transform using Xform.
    procedure Add_Mesh
      (Self       : Godot.NavigationMeshSourceGeometryData3D.NavigationMeshSourceGeometryData3D;
       Mesh_Value : Godot.Mesh.Mesh'Class;
       Xform      : Godot.Transform3D);
 
+   --  Adds an Array the size of Mesh.ARRAY_MAX and with vertices at index Mesh.ARRAY_VERTEX and indices at index
+   --  Mesh.ARRAY_INDEX to the navigation mesh baking data. The array must have valid triangulated mesh data to
+   --  be considered. Since NavigationMesh resources have no transform, all vertex positions need to be offset by
+   --  the node's transform using Xform.
    procedure Add_Mesh_Array
      (Self       : Godot.NavigationMeshSourceGeometryData3D.NavigationMeshSourceGeometryData3D;
       Mesh_Array : Godot.GArray;
       Xform      : Godot.Transform3D);
 
+   --  Adds an array of vertex positions to the geometry data for navigation mesh baking to form triangulated
+   --  faces. For each face the array must have three vertex positions in clockwise winding order. Since
+   --  NavigationMesh resources have no transform, all vertex positions need to be offset by the node's transform
+   --  using Xform.
    procedure Add_Faces
      (Self  : Godot.NavigationMeshSourceGeometryData3D.NavigationMeshSourceGeometryData3D;
       Faces : Godot.PackedVector3Array;
       Xform : Godot.Transform3D);
 
+   --  Adds the geometry data of another NavigationMeshSourceGeometryData3D to the navigation mesh baking data.
    procedure Merge
      (Self           : Godot.NavigationMeshSourceGeometryData3D.NavigationMeshSourceGeometryData3D;
       Other_Geometry : Godot.NavigationMeshSourceGeometryData3D.NavigationMeshSourceGeometryData3D'Class);
 
+   --  Adds a projected obstruction shape to the source geometry. The Vertices are considered projected on an
+   --  xz-axes plane, placed at the global y-axis Elevation and extruded by Height. If Carve is true the carved
+   --  shape will not be affected by additional offsets (e.g. agent radius) of the navigation mesh baking
+   --  process.
    procedure Add_Projected_Obstruction
      (Self      : Godot.NavigationMeshSourceGeometryData3D.NavigationMeshSourceGeometryData3D;
       Vertices  : Godot.PackedVector3Array;
@@ -67,16 +96,32 @@ package Godot.NavigationMeshSourceGeometryData3D is
       Height    : Float;
       Carve     : Boolean);
 
+   --  Clears all projected obstructions.
    procedure Clear_Projected_Obstructions
      (Self : Godot.NavigationMeshSourceGeometryData3D.NavigationMeshSourceGeometryData3D);
 
+   --  Sets the projected obstructions with an Array of Dictionaries with the following key value pairs:
+   --
+   --    "vertices" : PackedFloat32Array
+   --    "elevation" : float
+   --    "height" : float
+   --    "carve" : bool
    procedure Set_Projected_Obstructions
      (Self                   : Godot.NavigationMeshSourceGeometryData3D.NavigationMeshSourceGeometryData3D;
       Projected_Obstructions : Godot.GArray);
 
+   --  Returns the projected obstructions as an Array of dictionaries. Each Dictionary contains the following
+   --  entries:
+   --  - vertices - A PackedFloat32Array that defines the outline points of the projected shape.
+   --  - elevation - A float that defines the projected shape placement on the y-axis.
+   --  - height - A float that defines how much the projected shape is extruded along the y-axis.
+   --  - carve - A bool that defines how the obstacle affects the navigation mesh baking. If true the projected
+   --  shape will not be affected by addition offsets, e.g. agent radius.
    function Get_Projected_Obstructions
      (Self : Godot.NavigationMeshSourceGeometryData3D.NavigationMeshSourceGeometryData3D) return Godot.GArray;
 
+   --  Returns an axis-aligned bounding box that covers all the stored geometry data. The bounds are calculated
+   --  when calling this function with the result cached until further geometry changes are made.
    function Get_Bounds
      (Self : Godot.NavigationMeshSourceGeometryData3D.NavigationMeshSourceGeometryData3D) return Godot.AABB;
 
@@ -92,16 +137,26 @@ package Godot.NavigationMeshSourceGeometryData3D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

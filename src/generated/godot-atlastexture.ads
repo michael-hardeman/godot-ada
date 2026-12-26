@@ -10,25 +10,49 @@ limited with Godot.Image;
 
 package Godot.AtlasTexture is
 
+   --  A texture that crops out part of another Texture2D.
+   --
+   --  Texture2D resource that draws only part of its atlas texture, as defined by the region. An additional
+   --  margin can also be set, which is useful for small adjustments.
+   --  Multiple AtlasTexture resources can be cropped from the same atlas. Packing many smaller textures into a
+   --  singular large texture helps to optimize video memory costs and render calls.
+   --  Note: AtlasTexture cannot be used in an AnimatedTexture, and will not tile properly in nodes such as
+   --  TextureRect or Sprite2D. To tile an AtlasTexture, modify its region instead.
    type AtlasTexture is new Godot.Texture2D.Texture2D with null record;
 
    --  A new AtlasTexture, like AtlasTexture.new () in GDScript.
    function Create return AtlasTexture'Class;
 
+   --  The texture that contains the atlas. Can be any type inheriting from Texture2D, including another
+   --  AtlasTexture.
    procedure Set_Atlas (Self : Godot.AtlasTexture.AtlasTexture; Atlas : Godot.Texture2D.Texture2D'Class);
 
+   --  The texture that contains the atlas. Can be any type inheriting from Texture2D, including another
+   --  AtlasTexture.
    function Get_Atlas (Self : Godot.AtlasTexture.AtlasTexture) return Godot.Texture2D.Texture2D'Class;
 
+   --  The region used to draw the atlas. If either dimension of the region's size is 0, the value from atlas
+   --  size will be used for that axis instead.
+   --  Note: The image size is always an integer, so the actual region size is rounded down.
    procedure Set_Region (Self : Godot.AtlasTexture.AtlasTexture; Region : Godot.Rect2);
 
+   --  The region used to draw the atlas. If either dimension of the region's size is 0, the value from atlas
+   --  size will be used for that axis instead.
+   --  Note: The image size is always an integer, so the actual region size is rounded down.
    function Get_Region (Self : Godot.AtlasTexture.AtlasTexture) return Godot.Rect2;
 
+   --  The margin around the region. Useful for small adjustments. If the Rect2.size of this property ("w" and
+   --  "h" in the editor) is set, the drawn texture is resized to fit within the margin.
    procedure Set_Margin (Self : Godot.AtlasTexture.AtlasTexture; Margin : Godot.Rect2);
 
+   --  The margin around the region. Useful for small adjustments. If the Rect2.size of this property ("w" and
+   --  "h" in the editor) is set, the drawn texture is resized to fit within the margin.
    function Get_Margin (Self : Godot.AtlasTexture.AtlasTexture) return Godot.Rect2;
 
+   --  If true, the area outside of the region is clipped to avoid bleeding of the surrounding texture pixels.
    procedure Set_Filter_Clip (Self : Godot.AtlasTexture.AtlasTexture; Enable : Boolean);
 
+   --  If true, the area outside of the region is clipped to avoid bleeding of the surrounding texture pixels.
    function Has_Filter_Clip (Self : Godot.AtlasTexture.AtlasTexture) return Boolean;
 
    --  Make Extended, an Ada type derived from AtlasTexture, a new Godot class named Name. Give the procedures
@@ -42,40 +66,57 @@ package Godot.AtlasTexture is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when Get_Image is called. (Godot's _get_image; in full: Godot.Texture2D.Extension)
       Get_Image :
         access function
           (Self : in out Extended)
           return Godot.Image.Image'Class := null;
+      --  Called when Get_Format is called. (Godot's _get_format; in full: Godot.Texture2D.Extension)
       Get_Format :
         access function
           (Self : in out Extended)
           return Godot.Image.Format := null;
+      --  Called when Get_Mipmap_Count is called. (Godot's _get_mipmap_count; in full:
+      --  Godot.Texture2D.Extension)
       Get_Mipmap_Count :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the Texture2D's width is queried. (Godot's _get_width; in full:
+      --  Godot.Texture2D.Extension)
       Get_Width :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the Texture2D's height is queried. (Godot's _get_height; in full:
+      --  Godot.Texture2D.Extension)
       Get_Height :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when a pixel's opaque state in the Texture2D is queried at the specified (x, y) position.
+      --  (Godot's _is_pixel_opaque; in full: Godot.Texture2D.Extension)
       Is_Pixel_Opaque :
         access function
           (Self : in out Extended;
            X    : Integer;
            Y    : Integer)
           return Boolean := null;
+      --  Called when the presence of an alpha channel in the Texture2D is queried. (Godot's _has_alpha; in
+      --  full: Godot.Texture2D.Extension)
       Has_Alpha :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Called when Has_Mipmaps is called. (Godot's _has_mipmaps; in full: Godot.Texture2D.Extension)
       Has_Mipmaps :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Called when the entire Texture2D is requested to be drawn over a CanvasItem, with the top-left
+      --  offset specified in Pos. Modulate specifies a multiplier for the colors being drawn, while Transpose
+      --  specifies whether drawing should be performed in column-major order instead of row-major order
+      --  (resulting in 90-degree clockwise rotation). (Godot's _draw; in full: Godot.Texture2D.Extension)
       Draw :
         access procedure
           (Self           : in out Extended;
@@ -83,6 +124,10 @@ package Godot.AtlasTexture is
            Pos            : Godot.Vector2;
            Modulate       : Godot.Color;
            Transpose      : Boolean) := null;
+      --  Called when the Texture2D is requested to be drawn onto CanvasItem's specified Rect. Modulate
+      --  specifies a multiplier for the colors being drawn, while Transpose specifies whether drawing should
+      --  be performed in column-major order instead of row-major order (resulting in 90-degree clockwise
+      --  rotation). (Godot's _draw_rect; in full: Godot.Texture2D.Extension)
       Draw_Rect :
         access procedure
           (Self           : in out Extended;
@@ -91,6 +136,11 @@ package Godot.AtlasTexture is
            Tile           : Boolean;
            Modulate       : Godot.Color;
            Transpose      : Boolean) := null;
+      --  Called when a part of the Texture2D specified by Src_Rect's coordinates is requested to be drawn
+      --  onto CanvasItem's specified Rect. Modulate specifies a multiplier for the colors being drawn, while
+      --  Transpose specifies whether drawing should be performed in column-major order instead of row-major
+      --  order (resulting in 90-degree clockwise rotation). (Godot's _draw_rect_region; in full:
+      --  Godot.Texture2D.Extension)
       Draw_Rect_Region :
         access procedure
           (Self           : in out Extended;
@@ -100,16 +150,26 @@ package Godot.AtlasTexture is
            Modulate       : Godot.Color;
            Transpose      : Boolean;
            Clip_Uv        : Boolean) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

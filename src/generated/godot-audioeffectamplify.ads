@@ -10,17 +10,32 @@ limited with Godot.AudioEffectInstance;
 
 package Godot.AudioEffectAmplify is
 
+   --  Adds a volume manipulation audio effect to an audio bus.
+   --
+   --  Increases or decreases the volume being routed through the audio bus.
    type AudioEffectAmplify is new Godot.AudioEffect.AudioEffect with null record;
 
    --  A new AudioEffectAmplify, like AudioEffectAmplify.new () in GDScript.
    function Create return AudioEffectAmplify'Class;
 
+   --  Amount of amplification in dB. Positive values make the sound louder, negative values make it quieter.
+   --  Value can range from -80 to 24.
    procedure Set_Volume_Db (Self : Godot.AudioEffectAmplify.AudioEffectAmplify; Volume : Float);
 
+   --  Amount of amplification in dB. Positive values make the sound louder, negative values make it quieter.
+   --  Value can range from -80 to 24.
    function Get_Volume_Db (Self : Godot.AudioEffectAmplify.AudioEffectAmplify) return Float;
 
+   --  Amount of amplification as a linear value.
+   --  Note: This member modifies volume_db for convenience. The returned value is equivalent to the result of
+   --  @GlobalScope.Db_To_Linear on volume_db. Setting this member is equivalent to setting volume_db to the
+   --  result of @GlobalScope.Linear_To_Db on a value.
    procedure Set_Volume_Linear (Self : Godot.AudioEffectAmplify.AudioEffectAmplify; Volume : Float);
 
+   --  Amount of amplification as a linear value.
+   --  Note: This member modifies volume_db for convenience. The returned value is equivalent to the result of
+   --  @GlobalScope.Db_To_Linear on volume_db. Setting this member is equivalent to setting volume_db to the
+   --  result of @GlobalScope.Linear_To_Db on a value.
    function Get_Volume_Linear (Self : Godot.AudioEffectAmplify.AudioEffectAmplify) return Float;
 
    --  Make Extended, an Ada type derived from AudioEffectAmplify, a new Godot class named Name. Give the
@@ -35,20 +50,33 @@ package Godot.AudioEffectAmplify is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the AudioEffectInstance created when this effect is applied on a
+      --  bus in the editor's Audio panel, or through AudioServer.Add_Bus_Effect. (Godot's _instantiate; in
+      --  full: Godot.AudioEffect.Extension)
       Instantiate :
         access function
           (Self : in out Extended)
           return Godot.AudioEffectInstance.AudioEffectInstance'Class := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

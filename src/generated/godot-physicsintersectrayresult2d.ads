@@ -11,23 +11,39 @@ with Interfaces;
 
 package Godot.PhysicsIntersectRayResult2D is
 
+   --  Stores the result of a ray intersection query.
+   --
+   --  This object contains the intersection information produced by
+   --  PhysicsDirectSpaceState2D.Intersect_Ray_Into.
+   --  After calling PhysicsDirectSpaceState2D.Intersect_Ray_Into, the fields of this object will be populated
+   --  with the hit information if the ray intersects a shape. If no intersection occurred, the values remain
+   --  unchanged from the previous state.
+   --  Note: For optimal performance results, it is recommended to create this object in advance, store it, and
+   --  reuse it for every subsequent query.
    type PhysicsIntersectRayResult2D is new Godot.RefCounted.RefCounted with null record;
 
    --  A new PhysicsIntersectRayResult2D, like PhysicsIntersectRayResult2D.new () in GDScript.
    function Create return PhysicsIntersectRayResult2D'Class;
 
+   --  The intersection point.
    function Get_Position (Self : Godot.PhysicsIntersectRayResult2D.PhysicsIntersectRayResult2D) return Godot.Vector2;
 
+   --  The object's surface normal at the intersection point, or Vector2(0, 0) if the ray starts inside the shape
+   --  and PhysicsRayQueryParameters2D.hit_from_inside is true.
    function Get_Normal (Self : Godot.PhysicsIntersectRayResult2D.PhysicsIntersectRayResult2D) return Godot.Vector2;
 
+   --  The intersecting object's RID.
    function Get_Collider_Rid (Self : Godot.PhysicsIntersectRayResult2D.PhysicsIntersectRayResult2D) return Godot.RID;
 
+   --  The colliding object's ID.
    function Get_Collider_Id
      (Self : Godot.PhysicsIntersectRayResult2D.PhysicsIntersectRayResult2D) return Interfaces.Unsigned_64;
 
+   --  The colliding object.
    function Get_Collider
      (Self : Godot.PhysicsIntersectRayResult2D.PhysicsIntersectRayResult2D) return Godot.Object.Object'Class;
 
+   --  The shape index of the colliding shape.
    function Get_Collider_Shape (Self : Godot.PhysicsIntersectRayResult2D.PhysicsIntersectRayResult2D) return Integer;
 
    --  Make Extended, an Ada type derived from PhysicsIntersectRayResult2D, a new Godot class named Name. Give

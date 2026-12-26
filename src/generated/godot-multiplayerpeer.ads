@@ -10,14 +10,28 @@ with Interfaces;
 
 package Godot.MultiplayerPeer is
 
+   --  Abstract class for specialized PacketPeers used by the MultiplayerAPI.
+   --
+   --  Manages the connection with one or more remote peers acting as server or client and assigning unique IDs
+   --  to each of them. See also MultiplayerAPI.
+   --  Note: The MultiplayerAPI protocol is an implementation detail and isn't meant to be used by non-Godot
+   --  servers. It may change without notice.
+   --  Note: When exporting to Android, make sure to enable the INTERNET permission in the Android export preset
+   --  before exporting the project or using remote deploy. Otherwise, network communication of any kind will be
+   --  blocked by Android.
    type MultiplayerPeer is new Godot.PacketPeer.PacketPeer with null record;
 
+   --  Packets are sent to all connected peers.
    TARGET_PEER_BROADCAST : constant := 0;
+   --  Packets are sent to the remote peer acting as server.
    TARGET_PEER_SERVER : constant := 1;
 
    type ConnectionStatus is
+      --  The MultiplayerPeer is disconnected.
      (CONNECTION_DISCONNECTED,
+      --  The MultiplayerPeer is currently connecting to a server.
       CONNECTION_CONNECTING,
+      --  This MultiplayerPeer is connected.
       CONNECTION_CONNECTED);
    for ConnectionStatus use
      (CONNECTION_DISCONNECTED => 0,
@@ -26,8 +40,20 @@ package Godot.MultiplayerPeer is
    for ConnectionStatus'Size use 64;
 
    type TransferMode is
+      --  Packets are not acknowledged, no resend attempts are made for lost packets. Packets may arrive in
+      --  any order. Potentially faster than TRANSFER_MODE_UNRELIABLE_ORDERED. Use for non-critical data, and
+      --  always consider whether the order matters.
      (TRANSFER_MODE_UNRELIABLE,
+      --  Packets are not acknowledged, no resend attempts are made for lost packets. Packets are received in
+      --  the order they were sent in. Potentially faster than TRANSFER_MODE_RELIABLE. Use for non-critical
+      --  data or data that would be outdated if received late due to resend attempt(s) anyway, for example
+      --  movement and positional data.
       TRANSFER_MODE_UNRELIABLE_ORDERED,
+      --  Packets must be received and resend attempts should be made until the packets are acknowledged.
+      --  Packets must be received in the order they were sent in. Most reliable transfer mode, but
+      --  potentially the slowest due to the overhead. Use for critical data that must be transmitted and
+      --  arrive in order, for example an ability being triggered or a chat message. Consider carefully if the
+      --  information really is critical, and use sparingly.
       TRANSFER_MODE_RELIABLE);
    for TransferMode use
      (TRANSFER_MODE_UNRELIABLE => 0,
@@ -35,45 +61,88 @@ package Godot.MultiplayerPeer is
       TRANSFER_MODE_RELIABLE => 2);
    for TransferMode'Size use 64;
 
+   --  The channel to use to send packets. Many network APIs such as ENet and WebRTC allow the creation of
+   --  multiple independent channels which behaves, in a way, like separate connections. This means that reliable
+   --  data will only block delivery of other packets on that channel, and ordering will only be in respect to
+   --  the channel the packet is being sent on. Using different channels to send different and independent state
+   --  updates is a common way to optimize network usage and decrease latency in fast-paced games.
+   --  Note: The default channel (0) actually works as 3 separate channels (one for each TransferMode) so that
+   --  TRANSFER_MODE_RELIABLE and TRANSFER_MODE_UNRELIABLE_ORDERED does not interact with each other by default.
+   --  Refer to the specific network API documentation (e.g. ENet or WebRTC) to learn how to set up channels
+   --  correctly.
    procedure Set_Transfer_Channel (Self : Godot.MultiplayerPeer.MultiplayerPeer; Channel : Integer);
 
+   --  The channel to use to send packets. Many network APIs such as ENet and WebRTC allow the creation of
+   --  multiple independent channels which behaves, in a way, like separate connections. This means that reliable
+   --  data will only block delivery of other packets on that channel, and ordering will only be in respect to
+   --  the channel the packet is being sent on. Using different channels to send different and independent state
+   --  updates is a common way to optimize network usage and decrease latency in fast-paced games.
+   --  Note: The default channel (0) actually works as 3 separate channels (one for each TransferMode) so that
+   --  TRANSFER_MODE_RELIABLE and TRANSFER_MODE_UNRELIABLE_ORDERED does not interact with each other by default.
+   --  Refer to the specific network API documentation (e.g. ENet or WebRTC) to learn how to set up channels
+   --  correctly.
    function Get_Transfer_Channel (Self : Godot.MultiplayerPeer.MultiplayerPeer) return Integer;
 
+   --  The manner in which to send packets to the target peer. See the Set_Target_Peer method.
    procedure Set_Transfer_Mode
      (Self : Godot.MultiplayerPeer.MultiplayerPeer;
       Mode : Godot.MultiplayerPeer.TransferMode);
 
+   --  The manner in which to send packets to the target peer. See the Set_Target_Peer method.
    function Get_Transfer_Mode
      (Self : Godot.MultiplayerPeer.MultiplayerPeer) return Godot.MultiplayerPeer.TransferMode;
 
+   --  Sets the peer to which packets will be sent.
+   --  The Id can be one of: TARGET_PEER_BROADCAST to send to all connected peers, TARGET_PEER_SERVER to send to
+   --  the peer acting as server, a valid peer ID to send to that specific peer, a negative peer ID to send to
+   --  all peers except that one. By default, the target peer is TARGET_PEER_BROADCAST.
    procedure Set_Target_Peer (Self : Godot.MultiplayerPeer.MultiplayerPeer; Id : Integer);
 
+   --  Returns the ID of the MultiplayerPeer who sent the next available packet. See
+   --  PacketPeer.Get_Available_Packet_Count.
    function Get_Packet_Peer (Self : Godot.MultiplayerPeer.MultiplayerPeer) return Integer;
 
+   --  Returns the channel over which the next available packet was received. See
+   --  PacketPeer.Get_Available_Packet_Count.
    function Get_Packet_Channel (Self : Godot.MultiplayerPeer.MultiplayerPeer) return Integer;
 
+   --  Returns the transfer mode the remote peer used to send the next available packet. See
+   --  PacketPeer.Get_Available_Packet_Count.
    function Get_Packet_Mode (Self : Godot.MultiplayerPeer.MultiplayerPeer) return Godot.MultiplayerPeer.TransferMode;
 
+   --  Waits up to 1 second to receive a new network event.
    procedure Poll (Self : Godot.MultiplayerPeer.MultiplayerPeer);
 
+   --  Immediately close the multiplayer peer returning to the state CONNECTION_DISCONNECTED. Connected peers
+   --  will be dropped without emitting peer_disconnected.
    procedure Close (Self : Godot.MultiplayerPeer.MultiplayerPeer);
 
+   --  Disconnects the given Peer from this host. If Force is true the peer_disconnected signal will not be
+   --  emitted for this peer.
    procedure Disconnect_Peer
      (Self  : Godot.MultiplayerPeer.MultiplayerPeer;
       Peer  : Integer;
       Force : Boolean := False);
 
+   --  Returns the current state of the connection.
    function Get_Connection_Status
      (Self : Godot.MultiplayerPeer.MultiplayerPeer) return Godot.MultiplayerPeer.ConnectionStatus;
 
+   --  Returns the ID of this MultiplayerPeer.
    function Get_Unique_Id (Self : Godot.MultiplayerPeer.MultiplayerPeer) return Integer;
 
+   --  Returns a randomly generated integer that can be used as a network unique ID.
    function Generate_Unique_Id (Self : Godot.MultiplayerPeer.MultiplayerPeer) return Interfaces.Unsigned_32;
 
+   --  If true, this MultiplayerPeer refuses new connections.
    procedure Set_Refuse_New_Connections (Self : Godot.MultiplayerPeer.MultiplayerPeer; Enable : Boolean);
 
+   --  If true, this MultiplayerPeer refuses new connections.
    function Is_Refusing_New_Connections (Self : Godot.MultiplayerPeer.MultiplayerPeer) return Boolean;
 
+   --  Returns true if the server can act as a relay in the current configuration. That is, if the higher level
+   --  MultiplayerAPI should notify connected clients of other peers, and implement a relay protocol to allow
+   --  communication between them.
    function Is_Server_Relay_Supported (Self : Godot.MultiplayerPeer.MultiplayerPeer) return Boolean;
 
    --  Make Extended, an Ada type derived from MultiplayerPeer, a new Godot class named Name. Give the procedures

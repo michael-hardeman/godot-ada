@@ -10,11 +10,22 @@ limited with Godot.Image;
 
 package Godot.StreamedTexture2D is
 
+   --  A texture that supports dynamic mipmap streaming for optimized VRAM usage.
+   --
+   --  StreamedTexture2D is a texture type that supports dynamic mipmap streaming. When texture streaming is
+   --  enabled in the Project Settings (ProjectSettings.rendering/textures/streaming/enabled), these textures can
+   --  have their mipmap levels dynamically loaded and unloaded based on usage.
+   --  The texture streaming system monitors which textures are visible in each frame and at what resolution
+   --  they're being displayed. Textures that are far from the camera or not currently visible have their
+   --  higher-resolution mipmap levels unloaded to save VRAM, while textures being displayed up close are loaded
+   --  at higher resolutions.
+   --  This texture type is automatically created when importing images with the streaming-compatible importer.
    type StreamedTexture2D is new Godot.Texture2D.Texture2D with null record;
 
    --  A new StreamedTexture2D, like StreamedTexture2D.new () in GDScript.
    function Create return StreamedTexture2D'Class;
 
+   --  Loads the texture from the specified Path.
    function Load
      (Self : Godot.StreamedTexture2D.StreamedTexture2D;
       Path : Godot.GString) return Godot.Global_Scope.Error;
@@ -22,14 +33,27 @@ package Godot.StreamedTexture2D is
    --  Load, raising Godot_Error unless the result is OK.
    procedure Load (Self : Godot.StreamedTexture2D.StreamedTexture2D; Path : Godot.GString);
 
+   --  The StreamedTexture2D's file path to a .stex file.
    function Get_Load_Path (Self : Godot.StreamedTexture2D.StreamedTexture2D) return Godot.GString;
 
+   --  Overrides the maximum LOD (mipmap level) that can be loaded for this specific texture. Lower values allow
+   --  higher resolution. A value of 0 uses the global setting from
+   --  ProjectSettings.rendering/textures/streaming/max_lod. Values 1 to 14 correspond to LOD levels 0 to 13.
    procedure Set_Max_Lod_Override (Self : Godot.StreamedTexture2D.StreamedTexture2D; Max_Lod : Integer);
 
+   --  Overrides the maximum LOD (mipmap level) that can be loaded for this specific texture. Lower values allow
+   --  higher resolution. A value of 0 uses the global setting from
+   --  ProjectSettings.rendering/textures/streaming/max_lod. Values 1 to 14 correspond to LOD levels 0 to 13.
    function Get_Max_Lod_Override (Self : Godot.StreamedTexture2D.StreamedTexture2D) return Integer;
 
+   --  Overrides the minimum LOD (mipmap level) this texture starts at when loaded. Higher values result in lower
+   --  initial resolution. A value of 0 uses the global setting from
+   --  ProjectSettings.rendering/textures/streaming/min_lod. Values 1 to 14 correspond to LOD levels 0 to 13.
    procedure Set_Min_Lod_Override (Self : Godot.StreamedTexture2D.StreamedTexture2D; Min_Lod : Integer);
 
+   --  Overrides the minimum LOD (mipmap level) this texture starts at when loaded. Higher values result in lower
+   --  initial resolution. A value of 0 uses the global setting from
+   --  ProjectSettings.rendering/textures/streaming/min_lod. Values 1 to 14 correspond to LOD levels 0 to 13.
    function Get_Min_Lod_Override (Self : Godot.StreamedTexture2D.StreamedTexture2D) return Integer;
 
    --  Make Extended, an Ada type derived from StreamedTexture2D, a new Godot class named Name. Give the
@@ -44,40 +68,57 @@ package Godot.StreamedTexture2D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when Get_Image is called. (Godot's _get_image; in full: Godot.Texture2D.Extension)
       Get_Image :
         access function
           (Self : in out Extended)
           return Godot.Image.Image'Class := null;
+      --  Called when Get_Format is called. (Godot's _get_format; in full: Godot.Texture2D.Extension)
       Get_Format :
         access function
           (Self : in out Extended)
           return Godot.Image.Format := null;
+      --  Called when Get_Mipmap_Count is called. (Godot's _get_mipmap_count; in full:
+      --  Godot.Texture2D.Extension)
       Get_Mipmap_Count :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the Texture2D's width is queried. (Godot's _get_width; in full:
+      --  Godot.Texture2D.Extension)
       Get_Width :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the Texture2D's height is queried. (Godot's _get_height; in full:
+      --  Godot.Texture2D.Extension)
       Get_Height :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when a pixel's opaque state in the Texture2D is queried at the specified (x, y) position.
+      --  (Godot's _is_pixel_opaque; in full: Godot.Texture2D.Extension)
       Is_Pixel_Opaque :
         access function
           (Self : in out Extended;
            X    : Integer;
            Y    : Integer)
           return Boolean := null;
+      --  Called when the presence of an alpha channel in the Texture2D is queried. (Godot's _has_alpha; in
+      --  full: Godot.Texture2D.Extension)
       Has_Alpha :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Called when Has_Mipmaps is called. (Godot's _has_mipmaps; in full: Godot.Texture2D.Extension)
       Has_Mipmaps :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Called when the entire Texture2D is requested to be drawn over a CanvasItem, with the top-left
+      --  offset specified in Pos. Modulate specifies a multiplier for the colors being drawn, while Transpose
+      --  specifies whether drawing should be performed in column-major order instead of row-major order
+      --  (resulting in 90-degree clockwise rotation). (Godot's _draw; in full: Godot.Texture2D.Extension)
       Draw :
         access procedure
           (Self           : in out Extended;
@@ -85,6 +126,10 @@ package Godot.StreamedTexture2D is
            Pos            : Godot.Vector2;
            Modulate       : Godot.Color;
            Transpose      : Boolean) := null;
+      --  Called when the Texture2D is requested to be drawn onto CanvasItem's specified Rect. Modulate
+      --  specifies a multiplier for the colors being drawn, while Transpose specifies whether drawing should
+      --  be performed in column-major order instead of row-major order (resulting in 90-degree clockwise
+      --  rotation). (Godot's _draw_rect; in full: Godot.Texture2D.Extension)
       Draw_Rect :
         access procedure
           (Self           : in out Extended;
@@ -93,6 +138,11 @@ package Godot.StreamedTexture2D is
            Tile           : Boolean;
            Modulate       : Godot.Color;
            Transpose      : Boolean) := null;
+      --  Called when a part of the Texture2D specified by Src_Rect's coordinates is requested to be drawn
+      --  onto CanvasItem's specified Rect. Modulate specifies a multiplier for the colors being drawn, while
+      --  Transpose specifies whether drawing should be performed in column-major order instead of row-major
+      --  order (resulting in 90-degree clockwise rotation). (Godot's _draw_rect_region; in full:
+      --  Godot.Texture2D.Extension)
       Draw_Rect_Region :
         access procedure
           (Self           : in out Extended;
@@ -102,16 +152,26 @@ package Godot.StreamedTexture2D is
            Modulate       : Godot.Color;
            Transpose      : Boolean;
            Clip_Uv        : Boolean) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

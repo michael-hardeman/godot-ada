@@ -11,24 +11,40 @@ limited with Godot.Image;
 
 package Godot.Texture3D is
 
+   --  Base class for 3-dimensional textures.
+   --
+   --  Base class for ImageTexture3D and CompressedTexture3D. Cannot be used directly, but contains all the
+   --  functions necessary for accessing the derived resource types. Texture3D is the base class for all
+   --  3-dimensional texture types. See also TextureLayered.
+   --  All images need to have the same width, height and number of mipmap levels.
+   --  To create such a texture file yourself, reimport your image files using the Godot Editor import presets.
    type Texture3D is new Godot.Texture.Texture with null record;
 
    --  A new Texture3D, like Texture3D.new () in GDScript.
    function Create return Texture3D'Class;
 
+   --  Returns the current format being used by this texture.
    function Get_Format (Self : Godot.Texture3D.Texture3D) return Godot.Image.Format;
 
+   --  Returns the Texture3D's width in pixels. Width is typically represented by the X axis.
    function Get_Width (Self : Godot.Texture3D.Texture3D) return Integer;
 
+   --  Returns the Texture3D's height in pixels. Width is typically represented by the Y axis.
    function Get_Height (Self : Godot.Texture3D.Texture3D) return Integer;
 
+   --  Returns the Texture3D's depth in pixels. Depth is typically represented by the Z axis (a dimension not
+   --  present in Texture2D).
    function Get_Depth (Self : Godot.Texture3D.Texture3D) return Integer;
 
+   --  Returns true if the Texture3D has generated mipmaps.
    function Has_Mipmaps (Self : Godot.Texture3D.Texture3D) return Boolean;
 
+   --  Returns the Texture3D's data as an array of Images. Each Image represents a slice of the Texture3D, with
+   --  different slices mapping to different depth (Z axis) levels.
    --  Godot types: the result is Array[Image].
    function Get_Data (Self : Godot.Texture3D.Texture3D) return Godot.GArray;
 
+   --  Creates a placeholder version of this resource (PlaceholderTexture3D).
    function Create_Placeholder (Self : Godot.Texture3D.Texture3D) return Godot.Resource.Resource'Class;
 
    --  Make Extended, an Ada type derived from Texture3D, a new Godot class named Name. Give the procedures that
@@ -42,40 +58,56 @@ package Godot.Texture3D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when the Texture3D's format is queried.
       Get_Format :
         access function
           (Self : in out Extended)
           return Godot.Image.Format := null;
+      --  Called when the Texture3D's width is queried.
       Get_Width :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the Texture3D's height is queried.
       Get_Height :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the Texture3D's depth is queried.
       Get_Depth :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the presence of mipmaps in the Texture3D is queried.
       Has_Mipmaps :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Called when the Texture3D's data is queried.
       Get_Data :
         access function
           (Self : in out Extended)
           return Godot.GArray := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

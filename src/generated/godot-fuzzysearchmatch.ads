@@ -9,23 +9,36 @@ with Godot.Signals;
 
 package Godot.FuzzySearchMatch is
 
+   --  Result returned by FuzzySearch containing match information.
    type FuzzySearchMatch is new Godot.RefCounted.RefCounted with null record;
 
    --  A new FuzzySearchMatch, like FuzzySearchMatch.new () in GDScript.
    function Create return FuzzySearchMatch'Class;
 
+   --  Target string which was matched against.
    procedure Set_Target (Self : Godot.FuzzySearchMatch.FuzzySearchMatch; Target : Godot.GString);
 
+   --  Target string which was matched against.
    function Get_Target (Self : Godot.FuzzySearchMatch.FuzzySearchMatch) return Godot.GString;
 
+   --  Match score determined by FuzzySearch. Scores are not normalized and generally should not be directly
+   --  compared between different queries.
    procedure Set_Score (Self : Godot.FuzzySearchMatch.FuzzySearchMatch; Score : Integer);
 
+   --  Match score determined by FuzzySearch. Scores are not normalized and generally should not be directly
+   --  compared between different queries.
    function Get_Score (Self : Godot.FuzzySearchMatch.FuzzySearchMatch) return Integer;
 
+   --  The original index of target in the provided array of targets when using FuzzySearch.Search_All otherwise
+   --  -1.
    procedure Set_Original_Index (Self : Godot.FuzzySearchMatch.FuzzySearchMatch; Original_Index : Integer);
 
+   --  The original index of target in the provided array of targets when using FuzzySearch.Search_All otherwise
+   --  -1.
    function Get_Original_Index (Self : Godot.FuzzySearchMatch.FuzzySearchMatch) return Integer;
 
+   --  Returns each matched substring interval of target. The Vector2i.x component is the start of the interval
+   --  and the Vector2i.y component is the length, corresponding to the arguments for String.Substr.
    --  Godot types: the result is Array[Vector2i].
    function Get_Matched_Substrings (Self : Godot.FuzzySearchMatch.FuzzySearchMatch) return Godot.GArray;
 

@@ -11,57 +11,82 @@ limited with Godot.OpenXRInteractionProfile;
 
 package Godot.OpenXRActionMap is
 
+   --  Collection of OpenXRActionSet and OpenXRInteractionProfile resources for the OpenXR module.
+   --
+   --  OpenXR uses an action system similar to Godots Input map system to bind inputs and outputs on various
+   --  types of XR controllers to named actions. OpenXR specifies more detail on these inputs and outputs than
+   --  Godot supports.
+   --  Another important distinction is that OpenXR offers no control over these bindings. The bindings we
+   --  register are suggestions, it is up to the XR runtime to offer users the ability to change these bindings.
+   --  This allows the XR runtime to fill in the gaps if new hardware becomes available.
+   --  The action map therefore needs to be loaded at startup and can't be changed afterwards. This resource is a
+   --  container for the entire action map.
    type OpenXRActionMap is new Godot.Resource.Resource with null record;
 
    --  A new OpenXRActionMap, like OpenXRActionMap.new () in GDScript.
    function Create return OpenXRActionMap'Class;
 
+   --  Collection of OpenXRActionSets that are part of this action map.
    procedure Set_Action_Sets (Self : Godot.OpenXRActionMap.OpenXRActionMap; Action_Sets : Godot.GArray);
 
+   --  Collection of OpenXRActionSets that are part of this action map.
    function Get_Action_Sets (Self : Godot.OpenXRActionMap.OpenXRActionMap) return Godot.GArray;
 
+   --  Retrieve the number of actions sets in our action map.
    function Get_Action_Set_Count (Self : Godot.OpenXRActionMap.OpenXRActionMap) return Integer;
 
+   --  Retrieve an action set by name.
    function Find_Action_Set
      (Self : Godot.OpenXRActionMap.OpenXRActionMap;
       Name : Godot.GString) return Godot.OpenXRActionSet.OpenXRActionSet'Class;
 
+   --  Retrieve the action set at this index.
    function Get_Action_Set
      (Self : Godot.OpenXRActionMap.OpenXRActionMap;
       Idx  : Integer) return Godot.OpenXRActionSet.OpenXRActionSet'Class;
 
+   --  Add an action set.
    procedure Add_Action_Set
      (Self       : Godot.OpenXRActionMap.OpenXRActionMap;
       Action_Set : Godot.OpenXRActionSet.OpenXRActionSet'Class);
 
+   --  Remove an action set.
    procedure Remove_Action_Set
      (Self       : Godot.OpenXRActionMap.OpenXRActionMap;
       Action_Set : Godot.OpenXRActionSet.OpenXRActionSet'Class);
 
+   --  Collection of OpenXRInteractionProfiles that are part of this action map.
    procedure Set_Interaction_Profiles
      (Self                 : Godot.OpenXRActionMap.OpenXRActionMap;
       Interaction_Profiles : Godot.GArray);
 
+   --  Collection of OpenXRInteractionProfiles that are part of this action map.
    function Get_Interaction_Profiles (Self : Godot.OpenXRActionMap.OpenXRActionMap) return Godot.GArray;
 
+   --  Retrieve the number of interaction profiles in our action map.
    function Get_Interaction_Profile_Count (Self : Godot.OpenXRActionMap.OpenXRActionMap) return Integer;
 
+   --  Find an interaction profile by its name (path).
    function Find_Interaction_Profile
      (Self : Godot.OpenXRActionMap.OpenXRActionMap;
       Name : Godot.GString) return Godot.OpenXRInteractionProfile.OpenXRInteractionProfile'Class;
 
+   --  Get the interaction profile at this index.
    function Get_Interaction_Profile
      (Self : Godot.OpenXRActionMap.OpenXRActionMap;
       Idx  : Integer) return Godot.OpenXRInteractionProfile.OpenXRInteractionProfile'Class;
 
+   --  Add an interaction profile.
    procedure Add_Interaction_Profile
      (Self                : Godot.OpenXRActionMap.OpenXRActionMap;
       Interaction_Profile : Godot.OpenXRInteractionProfile.OpenXRInteractionProfile'Class);
 
+   --  Remove an interaction profile.
    procedure Remove_Interaction_Profile
      (Self                : Godot.OpenXRActionMap.OpenXRActionMap;
       Interaction_Profile : Godot.OpenXRInteractionProfile.OpenXRInteractionProfile'Class);
 
+   --  Setup this action set with our default actions.
    procedure Create_Default_Action_Sets (Self : Godot.OpenXRActionMap.OpenXRActionMap);
 
    --  Make Extended, an Ada type derived from OpenXRActionMap, a new Godot class named Name. Give the procedures
@@ -75,16 +100,26 @@ package Godot.OpenXRActionMap is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

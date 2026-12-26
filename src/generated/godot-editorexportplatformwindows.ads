@@ -9,6 +9,10 @@ with Godot.Signals;
 
 package Godot.EditorExportPlatformWindows is
 
+   --  Exporter for Windows.
+   --
+   --  The Windows exporter customizes how a Windows build is handled. In the editor's "Export" window, it is
+   --  created when adding a new "Windows" preset.
    type EditorExportPlatformWindows is new Godot.EditorExportPlatformPC.EditorExportPlatformPC with null record;
 
    --  A new EditorExportPlatformWindows, like EditorExportPlatformWindows.new () in GDScript.

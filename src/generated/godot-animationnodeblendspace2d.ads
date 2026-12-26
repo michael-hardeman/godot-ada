@@ -10,11 +10,30 @@ with Godot.Signals;
 
 package Godot.AnimationNodeBlendSpace2D is
 
+   --  A set of AnimationRootNodes placed on 2D coordinates, crossfading between the three adjacent ones. Used by
+   --  AnimationTree.
+   --
+   --  A resource used by AnimationNodeBlendTree.
+   --  AnimationNodeBlendSpace2D represents a virtual 2D space on which AnimationRootNodes are placed. Outputs
+   --  the linear blend of the three adjacent animations using a Vector2 weight. Adjacent in this context means
+   --  the three AnimationRootNodes making up the triangle that contains the current value.
+   --  You can add vertices to the blend space with Add_Blend_Point and automatically triangulate it by setting
+   --  auto_triangles to true. Otherwise, use Add_Triangle and Remove_Triangle to triangulate the blend space by
+   --  hand.
+   --  Optionally, signals can be used by setting an AnimationNodeObserverBlendSpace through AnimationTree.
+   --
+   --    var observer = tree.get("parameters/BlendSpace/observer")
+   --    observer.closest_point_changed.connect(on_closest_point_changed)
    type AnimationNodeBlendSpace2D is new Godot.AnimationRootNode.AnimationRootNode with null record;
 
    type BlendMode is
+      --  The interpolation between animations is linear.
      (BLEND_MODE_INTERPOLATED,
+      --  The blend space plays the animation of the animation node which blending position is closest to.
+      --  Useful for frame-by-frame 2D animations.
       BLEND_MODE_DISCRETE,
+      --  Similar to BLEND_MODE_DISCRETE, but starts the new animation at the last animation's playback
+      --  position.
       BLEND_MODE_DISCRETE_CARRY);
    for BlendMode use
      (BLEND_MODE_INTERPOLATED => 0,
@@ -23,9 +42,22 @@ package Godot.AnimationNodeBlendSpace2D is
    for BlendMode'Size use 64;
 
    type SyncMode is
+      --  Inactive animations are frozen and do not advance.
      (SYNC_MODE_NONE,
+      --  Inactive animations advance with a weight of 0. This is equivalent to the previous sync = true
+      --  behavior.
       SYNC_MODE_INDEPENDENT,
+      --  All animations are time-scaled so they stay in sync, with the cycle length dynamically computed from
+      --  active blend weights. This is self-normalizing: a solo animation plays at normal speed.
+      --  Note: If you apply AnimationNodeTimeSeek to the result when handling animations of different
+      --  lengths, synchronization will be broken. In such cases, it is recommended to use
+      --  AnimationNodeAnimation.use_custom_timeline to align the animation lengths.
       SYNC_MODE_CYCLIC_MUTABLE,
+      --  All animations are time-scaled so they complete one cycle in cyclic_length seconds, keeping them in
+      --  sync regardless of their individual lengths.
+      --  Note: If you apply AnimationNodeTimeSeek to the result when handling animations of different
+      --  lengths, synchronization will be broken. In such cases, it is recommended to use
+      --  AnimationNodeAnimation.use_custom_timeline to align the animation lengths.
       SYNC_MODE_CYCLIC_CONSTANT);
    for SyncMode use
      (SYNC_MODE_NONE => 0,
@@ -37,6 +69,11 @@ package Godot.AnimationNodeBlendSpace2D is
    --  A new AnimationNodeBlendSpace2D, like AnimationNodeBlendSpace2D.new () in GDScript.
    function Create return AnimationNodeBlendSpace2D'Class;
 
+   --  Adds a new point with Name that represents a Node at the position set by Pos. You can insert it at a
+   --  specific index using the At_Index argument. If you use the default value for At_Index, the point is
+   --  inserted at the end of the blend points array.
+   --  Note: If no name is provided, safe index is used as reference. In the future, empty names will be
+   --  deprecated, so explicitly passing a name is recommended.
    procedure Add_Blend_Point
      (Self     : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D;
       Node     : Godot.AnimationRootNode.AnimationRootNode'Class;
@@ -44,46 +81,61 @@ package Godot.AnimationNodeBlendSpace2D is
       At_Index : Integer := -1;
       Name     : Godot.StringName := "");
 
+   --  Updates the position of the point at index Point in the blend space.
    procedure Set_Blend_Point_Position
      (Self  : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D;
       Point : Integer;
       Pos   : Godot.Vector2);
 
+   --  Returns the position of the point at index Point.
    function Get_Blend_Point_Position
      (Self  : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D;
       Point : Integer) return Godot.Vector2;
 
+   --  Changes the AnimationNode referenced by the point at index Point.
    procedure Set_Blend_Point_Node
      (Self  : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D;
       Point : Integer;
       Node  : Godot.AnimationRootNode.AnimationRootNode'Class);
 
+   --  Returns the AnimationRootNode referenced by the point at index Point.
    function Get_Blend_Point_Node
      (Self  : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D;
       Point : Integer) return Godot.AnimationRootNode.AnimationRootNode'Class;
 
+   --  Sets the name of the blend point at index Point. If the name conflicts with an existing point, a unique
+   --  name will be generated automatically.
    procedure Set_Blend_Point_Name
      (Self  : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D;
       Point : Integer;
       Name  : Godot.StringName);
 
+   --  Returns the name of the blend point at index Point.
    function Get_Blend_Point_Name
      (Self  : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D;
       Point : Integer) return Godot.StringName;
 
+   --  Returns the index of the blend point with the given Name. Returns -1 if no blend point with that name is
+   --  found.
    function Find_Blend_Point_By_Name
      (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D;
       Name : Godot.StringName) return Integer;
 
+   --  Removes the point at index Point from the blend space.
    procedure Remove_Blend_Point (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D; Point : Integer);
 
+   --  Returns the number of points in the blend space.
    function Get_Blend_Point_Count (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D) return Integer;
 
+   --  Swaps the blend points at indices From_Index and To_Index, exchanging their positions and properties.
    procedure Reorder_Blend_Point
      (Self       : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D;
       From_Index : Integer;
       To_Index   : Integer);
 
+   --  Creates a new triangle using three points X, Y, and Z. Triangles can overlap. You can insert the triangle
+   --  at a specific index using the At_Index argument. If you use the default value for At_Index, the point is
+   --  inserted at the end of the blend points array.
    procedure Add_Triangle
      (Self     : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D;
       X        : Integer;
@@ -91,67 +143,96 @@ package Godot.AnimationNodeBlendSpace2D is
       Z        : Integer;
       At_Index : Integer := -1);
 
+   --  Returns the position of the point at index Point in the triangle of index Triangle.
    function Get_Triangle_Point
      (Self     : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D;
       Triangle : Integer;
       Point    : Integer) return Integer;
 
+   --  Removes the triangle at index Triangle from the blend space.
    procedure Remove_Triangle (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D; Triangle : Integer);
 
+   --  Returns the number of triangles in the blend space.
    function Get_Triangle_Count (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D) return Integer;
 
+   --  The blend space's X and Y axes' lower limit for the points' position. See Add_Blend_Point.
    procedure Set_Min_Space
      (Self      : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D;
       Min_Space : Godot.Vector2);
 
+   --  The blend space's X and Y axes' lower limit for the points' position. See Add_Blend_Point.
    function Get_Min_Space (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D) return Godot.Vector2;
 
+   --  The blend space's X and Y axes' upper limit for the points' position. See Add_Blend_Point.
    procedure Set_Max_Space
      (Self      : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D;
       Max_Space : Godot.Vector2);
 
+   --  The blend space's X and Y axes' upper limit for the points' position. See Add_Blend_Point.
    function Get_Max_Space (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D) return Godot.Vector2;
 
+   --  Position increment to snap to when moving a point.
    procedure Set_Snap (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D; Snap : Godot.Vector2);
 
+   --  Position increment to snap to when moving a point.
    function Get_Snap (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D) return Godot.Vector2;
 
+   --  Name of the blend space's X axis.
    procedure Set_X_Label (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D; Text : Godot.GString);
 
+   --  Name of the blend space's X axis.
    function Get_X_Label (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D) return Godot.GString;
 
+   --  Name of the blend space's Y axis.
    procedure Set_Y_Label (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D; Text : Godot.GString);
 
+   --  Name of the blend space's Y axis.
    function Get_Y_Label (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D) return Godot.GString;
 
+   --  If true, the blend space is triangulated automatically. The mesh updates every time you add or remove
+   --  points with Add_Blend_Point and Remove_Blend_Point.
    procedure Set_Auto_Triangles (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D; Enable : Boolean);
 
+   --  If true, the blend space is triangulated automatically. The mesh updates every time you add or remove
+   --  points with Add_Blend_Point and Remove_Blend_Point.
    function Get_Auto_Triangles (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D) return Boolean;
 
+   --  Controls the interpolation between animations.
    procedure Set_Blend_Mode
      (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D;
       Mode : Godot.AnimationNodeBlendSpace2D.BlendMode);
 
+   --  Controls the interpolation between animations.
    function Get_Blend_Mode
      (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D)
      return Godot.AnimationNodeBlendSpace2D.BlendMode;
 
+   --  If true, sync mode is enabled (equivalent to SYNC_MODE_INDEPENDENT). This property is kept for backward
+   --  compatibility.
    procedure Set_Use_Sync (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D; Enable : Boolean);
 
+   --  If true, sync mode is enabled (equivalent to SYNC_MODE_INDEPENDENT). This property is kept for backward
+   --  compatibility.
    function Is_Using_Sync (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D) return Boolean;
 
+   --  Controls how animations are synced when blended. See SyncMode for available options.
    procedure Set_Sync_Mode
      (Self      : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D;
       Sync_Mode : Godot.AnimationNodeBlendSpace2D.SyncMode);
 
+   --  Controls how animations are synced when blended. See SyncMode for available options.
    function Get_Sync_Mode
      (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D)
      return Godot.AnimationNodeBlendSpace2D.SyncMode;
 
+   --  The cycle length in seconds used by SYNC_MODE_CYCLIC_CONSTANT. All animations are time-scaled so they
+   --  complete one full cycle in this duration. Must be greater than 0 for cyclic sync to take effect.
    procedure Set_Cyclic_Length
      (Self   : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D;
       Length : Long_Float);
 
+   --  The cycle length in seconds used by SYNC_MODE_CYCLIC_CONSTANT. All animations are time-scaled so they
+   --  complete one full cycle in this duration. Must be greater than 0 for cyclic sync to take effect.
    function Get_Cyclic_Length (Self : Godot.AnimationNodeBlendSpace2D.AnimationNodeBlendSpace2D) return Long_Float;
 
    --  Make Extended, an Ada type derived from AnimationNodeBlendSpace2D, a new Godot class named Name. Give the
@@ -166,29 +247,49 @@ package Godot.AnimationNodeBlendSpace2D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return all child animation
+      --  nodes in order as a name: node dictionary. (Godot's _get_child_nodes; in full:
+      --  Godot.AnimationNode.Extension)
       Get_Child_Nodes :
         access function
           (Self : in out Extended)
           return Godot.Dictionary := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return a list of the
+      --  properties on this animation node. Parameters are custom local memory used for your animation nodes,
+      --  given a resource can be reused in multiple trees. Format is similar to Object.Get_Property_List.
+      --  (Godot's _get_parameter_list; in full: Godot.AnimationNode.Extension)
       Get_Parameter_List :
         access function
           (Self : in out Extended)
           return Godot.GArray := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return a child animation
+      --  node by its Name. (Godot's _get_child_by_name; in full: Godot.AnimationNode.Extension)
       Get_Child_By_Name :
         access function
           (Self : in out Extended;
            Name : Godot.StringName)
           return Godot.AnimationNode.AnimationNode'Class := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return the default value of
+      --  a Parameter. Parameters are custom local memory used for your animation nodes, given a resource can
+      --  be reused in multiple trees. (Godot's _get_parameter_default_value; in full:
+      --  Godot.AnimationNode.Extension)
       Get_Parameter_Default_Value :
         access function
           (Self      : in out Extended;
            Parameter : Godot.StringName)
           return Godot.Variant := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return whether the
+      --  Parameter is read-only. Parameters are custom local memory used for your animation nodes, given a
+      --  resource can be reused in multiple trees. (Godot's _is_parameter_read_only; in full:
+      --  Godot.AnimationNode.Extension)
       Is_Parameter_Read_Only :
         access function
           (Self      : in out Extended;
            Parameter : Godot.StringName)
           return Boolean := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to run some code when this
+      --  animation node is processed. The Time parameter is a relative delta, unless Seek is true, in which
+      --  case it is absolute. (Godot's _process; in full: Godot.AnimationNode.Extension)
       Process :
         access function
           (Self                : in out Extended;
@@ -197,24 +298,39 @@ package Godot.AnimationNodeBlendSpace2D is
            Is_External_Seeking : Boolean;
            Test_Only           : Boolean)
           return Long_Float := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to override the text caption
+      --  for this animation node. (Godot's _get_caption; in full: Godot.AnimationNode.Extension)
       Get_Caption :
         access function
           (Self : in out Extended)
           return Godot.GString := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return whether the blend
+      --  tree editor should display filter editing on this animation node. (Godot's _has_filter; in full:
+      --  Godot.AnimationNode.Extension)
       Has_Filter :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

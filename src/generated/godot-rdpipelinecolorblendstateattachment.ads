@@ -10,93 +10,184 @@ limited with Godot.RenderingDevice;
 
 package Godot.RDPipelineColorBlendStateAttachment is
 
+   --  Pipeline color blend state attachment (used by RenderingDevice).
+   --
+   --  Controls how blending between source and destination fragments is performed when using RenderingDevice.
+   --  For reference, this is how common user-facing blend modes are implemented in Godot's 2D renderer:
+   --  Mix:
+   --
+   --    var attachment = RDPipelineColorBlendStateAttachment.new()
+   --    attachment.enable_blend = true
+   --    attachment.color_blend_op = RenderingDevice.BLEND_OP_ADD
+   --    attachment.src_color_blend_factor = RenderingDevice.BLEND_FACTOR_SRC_ALPHA
+   --    attachment.dst_color_blend_factor = RenderingDevice.BLEND_FACTOR_ONE_MINUS_SRC_ALPHA
+   --    attachment.alpha_blend_op = RenderingDevice.BLEND_OP_ADD
+   --    attachment.src_alpha_blend_factor = RenderingDevice.BLEND_FACTOR_ONE
+   --    attachment.dst_alpha_blend_factor = RenderingDevice.BLEND_FACTOR_ONE_MINUS_SRC_ALPHA
+   --
+   --  Add:
+   --
+   --    var attachment = RDPipelineColorBlendStateAttachment.new()
+   --    attachment.enable_blend = true
+   --    attachment.alpha_blend_op = RenderingDevice.BLEND_OP_ADD
+   --    attachment.color_blend_op = RenderingDevice.BLEND_OP_ADD
+   --    attachment.src_color_blend_factor = RenderingDevice.BLEND_FACTOR_SRC_ALPHA
+   --    attachment.dst_color_blend_factor = RenderingDevice.BLEND_FACTOR_ONE
+   --    attachment.src_alpha_blend_factor = RenderingDevice.BLEND_FACTOR_SRC_ALPHA
+   --    attachment.dst_alpha_blend_factor = RenderingDevice.BLEND_FACTOR_ONE
+   --
+   --  Subtract:
+   --
+   --    var attachment = RDPipelineColorBlendStateAttachment.new()
+   --    attachment.enable_blend = true
+   --    attachment.alpha_blend_op = RenderingDevice.BLEND_OP_REVERSE_SUBTRACT
+   --    attachment.color_blend_op = RenderingDevice.BLEND_OP_REVERSE_SUBTRACT
+   --    attachment.src_color_blend_factor = RenderingDevice.BLEND_FACTOR_SRC_ALPHA
+   --    attachment.dst_color_blend_factor = RenderingDevice.BLEND_FACTOR_ONE
+   --    attachment.src_alpha_blend_factor = RenderingDevice.BLEND_FACTOR_SRC_ALPHA
+   --    attachment.dst_alpha_blend_factor = RenderingDevice.BLEND_FACTOR_ONE
+   --
+   --  Multiply:
+   --
+   --    var attachment = RDPipelineColorBlendStateAttachment.new()
+   --    attachment.enable_blend = true
+   --    attachment.alpha_blend_op = RenderingDevice.BLEND_OP_ADD
+   --    attachment.color_blend_op = RenderingDevice.BLEND_OP_ADD
+   --    attachment.src_color_blend_factor = RenderingDevice.BLEND_FACTOR_DST_COLOR
+   --    attachment.dst_color_blend_factor = RenderingDevice.BLEND_FACTOR_ZERO
+   --    attachment.src_alpha_blend_factor = RenderingDevice.BLEND_FACTOR_DST_ALPHA
+   --    attachment.dst_alpha_blend_factor = RenderingDevice.BLEND_FACTOR_ZERO
+   --
+   --  Pre-multiplied alpha:
+   --
+   --    var attachment = RDPipelineColorBlendStateAttachment.new()
+   --    attachment.enable_blend = true
+   --    attachment.alpha_blend_op = RenderingDevice.BLEND_OP_ADD
+   --    attachment.color_blend_op = RenderingDevice.BLEND_OP_ADD
+   --    attachment.src_color_blend_factor = RenderingDevice.BLEND_FACTOR_ONE
+   --    attachment.dst_color_blend_factor = RenderingDevice.BLEND_FACTOR_ONE_MINUS_SRC_ALPHA
+   --    attachment.src_alpha_blend_factor = RenderingDevice.BLEND_FACTOR_ONE
+   --    attachment.dst_alpha_blend_factor = RenderingDevice.BLEND_FACTOR_ONE_MINUS_SRC_ALPHA
    type RDPipelineColorBlendStateAttachment is new Godot.RefCounted.RefCounted with null record;
 
    --  A new RDPipelineColorBlendStateAttachment, like RDPipelineColorBlendStateAttachment.new () in GDScript.
    function Create return RDPipelineColorBlendStateAttachment'Class;
 
+   --  Convenience method to perform standard mix blending with straight (non-premultiplied) alpha. This sets
+   --  enable_blend to true, src_color_blend_factor to RenderingDevice.BLEND_FACTOR_SRC_ALPHA,
+   --  dst_color_blend_factor to RenderingDevice.BLEND_FACTOR_ONE_MINUS_SRC_ALPHA, src_alpha_blend_factor to
+   --  RenderingDevice.BLEND_FACTOR_SRC_ALPHA and dst_alpha_blend_factor to
+   --  RenderingDevice.BLEND_FACTOR_ONE_MINUS_SRC_ALPHA.
    procedure Set_As_Mix (Self : Godot.RDPipelineColorBlendStateAttachment.RDPipelineColorBlendStateAttachment);
 
+   --  If true, performs blending between the source and destination according to the factors defined in
+   --  src_color_blend_factor, dst_color_blend_factor, src_alpha_blend_factor and dst_alpha_blend_factor. The
+   --  blend modes color_blend_op and alpha_blend_op are also taken into account, with write_r, write_g, write_b
+   --  and write_a controlling the output.
    procedure Set_Enable_Blend
      (Self     : Godot.RDPipelineColorBlendStateAttachment.RDPipelineColorBlendStateAttachment;
       P_Member : Boolean);
 
+   --  If true, performs blending between the source and destination according to the factors defined in
+   --  src_color_blend_factor, dst_color_blend_factor, src_alpha_blend_factor and dst_alpha_blend_factor. The
+   --  blend modes color_blend_op and alpha_blend_op are also taken into account, with write_r, write_g, write_b
+   --  and write_a controlling the output.
    function Get_Enable_Blend
      (Self : Godot.RDPipelineColorBlendStateAttachment.RDPipelineColorBlendStateAttachment) return Boolean;
 
+   --  Controls how the blend factor for the color channels is determined based on the source's fragments.
    procedure Set_Src_Color_Blend_Factor
      (Self     : Godot.RDPipelineColorBlendStateAttachment.RDPipelineColorBlendStateAttachment;
       P_Member : Godot.RenderingDevice.BlendFactor);
 
+   --  Controls how the blend factor for the color channels is determined based on the source's fragments.
    function Get_Src_Color_Blend_Factor
      (Self : Godot.RDPipelineColorBlendStateAttachment.RDPipelineColorBlendStateAttachment)
      return Godot.RenderingDevice.BlendFactor;
 
+   --  Controls how the blend factor for the color channels is determined based on the destination's fragments.
    procedure Set_Dst_Color_Blend_Factor
      (Self     : Godot.RDPipelineColorBlendStateAttachment.RDPipelineColorBlendStateAttachment;
       P_Member : Godot.RenderingDevice.BlendFactor);
 
+   --  Controls how the blend factor for the color channels is determined based on the destination's fragments.
    function Get_Dst_Color_Blend_Factor
      (Self : Godot.RDPipelineColorBlendStateAttachment.RDPipelineColorBlendStateAttachment)
      return Godot.RenderingDevice.BlendFactor;
 
+   --  The blend mode to use for the red/green/blue color channels.
    procedure Set_Color_Blend_Op
      (Self     : Godot.RDPipelineColorBlendStateAttachment.RDPipelineColorBlendStateAttachment;
       P_Member : Godot.RenderingDevice.BlendOperation);
 
+   --  The blend mode to use for the red/green/blue color channels.
    function Get_Color_Blend_Op
      (Self : Godot.RDPipelineColorBlendStateAttachment.RDPipelineColorBlendStateAttachment)
      return Godot.RenderingDevice.BlendOperation;
 
+   --  Controls how the blend factor for the alpha channel is determined based on the source's fragments.
    procedure Set_Src_Alpha_Blend_Factor
      (Self     : Godot.RDPipelineColorBlendStateAttachment.RDPipelineColorBlendStateAttachment;
       P_Member : Godot.RenderingDevice.BlendFactor);
 
+   --  Controls how the blend factor for the alpha channel is determined based on the source's fragments.
    function Get_Src_Alpha_Blend_Factor
      (Self : Godot.RDPipelineColorBlendStateAttachment.RDPipelineColorBlendStateAttachment)
      return Godot.RenderingDevice.BlendFactor;
 
+   --  Controls how the blend factor for the alpha channel is determined based on the destination's fragments.
    procedure Set_Dst_Alpha_Blend_Factor
      (Self     : Godot.RDPipelineColorBlendStateAttachment.RDPipelineColorBlendStateAttachment;
       P_Member : Godot.RenderingDevice.BlendFactor);
 
+   --  Controls how the blend factor for the alpha channel is determined based on the destination's fragments.
    function Get_Dst_Alpha_Blend_Factor
      (Self : Godot.RDPipelineColorBlendStateAttachment.RDPipelineColorBlendStateAttachment)
      return Godot.RenderingDevice.BlendFactor;
 
+   --  The blend mode to use for the alpha channel.
    procedure Set_Alpha_Blend_Op
      (Self     : Godot.RDPipelineColorBlendStateAttachment.RDPipelineColorBlendStateAttachment;
       P_Member : Godot.RenderingDevice.BlendOperation);
 
+   --  The blend mode to use for the alpha channel.
    function Get_Alpha_Blend_Op
      (Self : Godot.RDPipelineColorBlendStateAttachment.RDPipelineColorBlendStateAttachment)
      return Godot.RenderingDevice.BlendOperation;
 
+   --  If true, writes the new red color channel to the final result.
    procedure Set_Write_R
      (Self     : Godot.RDPipelineColorBlendStateAttachment.RDPipelineColorBlendStateAttachment;
       P_Member : Boolean);
 
+   --  If true, writes the new red color channel to the final result.
    function Get_Write_R
      (Self : Godot.RDPipelineColorBlendStateAttachment.RDPipelineColorBlendStateAttachment) return Boolean;
 
+   --  If true, writes the new green color channel to the final result.
    procedure Set_Write_G
      (Self     : Godot.RDPipelineColorBlendStateAttachment.RDPipelineColorBlendStateAttachment;
       P_Member : Boolean);
 
+   --  If true, writes the new green color channel to the final result.
    function Get_Write_G
      (Self : Godot.RDPipelineColorBlendStateAttachment.RDPipelineColorBlendStateAttachment) return Boolean;
 
+   --  If true, writes the new blue color channel to the final result.
    procedure Set_Write_B
      (Self     : Godot.RDPipelineColorBlendStateAttachment.RDPipelineColorBlendStateAttachment;
       P_Member : Boolean);
 
+   --  If true, writes the new blue color channel to the final result.
    function Get_Write_B
      (Self : Godot.RDPipelineColorBlendStateAttachment.RDPipelineColorBlendStateAttachment) return Boolean;
 
+   --  If true, writes the new alpha channel to the final result.
    procedure Set_Write_A
      (Self     : Godot.RDPipelineColorBlendStateAttachment.RDPipelineColorBlendStateAttachment;
       P_Member : Boolean);
 
+   --  If true, writes the new alpha channel to the final result.
    function Get_Write_A
      (Self : Godot.RDPipelineColorBlendStateAttachment.RDPipelineColorBlendStateAttachment) return Boolean;
 

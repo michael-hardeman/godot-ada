@@ -9,11 +9,24 @@ with Godot.StreamPeer;
 
 package Godot.StreamPeerGZIP is
 
+   --  A stream peer that handles GZIP and deflate compression/decompression.
+   --
+   --  This class allows to compress or decompress data using GZIP/deflate in a streaming fashion. This is
+   --  particularly useful when compressing or decompressing files that have to be sent through the network
+   --  without needing to allocate them all in memory.
+   --  After starting the stream via Start_Compression (or Start_Decompression), calling
+   --  StreamPeer.Put_Partial_Data on this stream will compress (or decompress) the data, writing it to the
+   --  internal buffer. Calling StreamPeer.Get_Available_Bytes will return the pending bytes in the internal
+   --  buffer, and StreamPeer.Get_Partial_Data will retrieve the compressed (or decompressed) bytes from it. When
+   --  the stream is over, you must call Finish to ensure the internal buffer is properly flushed (make sure to
+   --  call StreamPeer.Get_Available_Bytes on last time to check if more data needs to be read after that).
    type StreamPeerGZIP is new Godot.StreamPeer.StreamPeer with null record;
 
    --  A new StreamPeerGZIP, like StreamPeerGZIP.new () in GDScript.
    function Create return StreamPeerGZIP'Class;
 
+   --  Start the stream in compression mode with the given Buffer_Size, if Use_Deflate is true uses deflate
+   --  instead of GZIP.
    function Start_Compression
      (Self        : Godot.StreamPeerGZIP.StreamPeerGZIP;
       Use_Deflate : Boolean := False;
@@ -25,6 +38,8 @@ package Godot.StreamPeerGZIP is
       Use_Deflate : Boolean := False;
       Buffer_Size : Integer := 65535);
 
+   --  Start the stream in decompression mode with the given Buffer_Size, if Use_Deflate is true uses deflate
+   --  instead of GZIP.
    function Start_Decompression
      (Self        : Godot.StreamPeerGZIP.StreamPeerGZIP;
       Use_Deflate : Boolean := False;
@@ -36,11 +51,14 @@ package Godot.StreamPeerGZIP is
       Use_Deflate : Boolean := False;
       Buffer_Size : Integer := 65535);
 
+   --  Finalizes the stream, compressing any buffered chunk left.
+   --  You must call it only when you are compressing.
    function Finish (Self : Godot.StreamPeerGZIP.StreamPeerGZIP) return Godot.Global_Scope.Error;
 
    --  Finish, raising Godot_Error unless the result is OK.
    procedure Finish (Self : Godot.StreamPeerGZIP.StreamPeerGZIP);
 
+   --  Clears this stream, resetting the internal state.
    procedure Clear (Self : Godot.StreamPeerGZIP.StreamPeerGZIP);
 
    --  Make Extended, an Ada type derived from StreamPeerGZIP, a new Godot class named Name. Give the procedures

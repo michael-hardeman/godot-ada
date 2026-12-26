@@ -9,11 +9,19 @@ with Godot.Tweener;
 
 package Godot.SubtweenTweener is
 
+   --  Runs a Tween nested within another Tween.
+   --
+   --  SubtweenTweener is used to execute a Tween as one step in a sequence defined by another Tween. See
+   --  Tween.Tween_Subtween for more usage information.
+   --  Note: Tween.Tween_Subtween is the only correct way to create SubtweenTweener. Any SubtweenTweener created
+   --  manually will not function correctly.
    type SubtweenTweener is new Godot.Tweener.Tweener with null record;
 
    --  A new SubtweenTweener, like SubtweenTweener.new () in GDScript.
    function Create return SubtweenTweener'Class;
 
+   --  Sets the time in seconds after which the SubtweenTweener will start running the subtween. By default
+   --  there's no delay.
    function Set_Delay
      (Self        : Godot.SubtweenTweener.SubtweenTweener;
       Delay_Value : Long_Float) return Godot.SubtweenTweener.SubtweenTweener'Class;

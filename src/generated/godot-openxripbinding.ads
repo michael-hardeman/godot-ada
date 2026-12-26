@@ -11,41 +11,65 @@ limited with Godot.OpenXRActionBindingModifier;
 
 package Godot.OpenXRIPBinding is
 
+   --  Defines a binding between an OpenXRAction and an XR input or output.
+   --
+   --  This binding resource binds an OpenXRAction to an input or output. As most controllers have left hand and
+   --  right versions that are handled by the same interaction profile we can specify multiple bindings. For
+   --  instance an action "Fire" could be bound to both "/user/hand/left/input/trigger" and
+   --  "/user/hand/right/input/trigger". This would require two binding entries.
    type OpenXRIPBinding is new Godot.Resource.Resource with null record;
 
    --  A new OpenXRIPBinding, like OpenXRIPBinding.new () in GDScript.
    function Create return OpenXRIPBinding'Class;
 
+   --  OpenXRAction that is bound to binding_path.
    procedure Set_Action
      (Self   : Godot.OpenXRIPBinding.OpenXRIPBinding;
       Action : Godot.OpenXRAction.OpenXRAction'Class);
 
+   --  OpenXRAction that is bound to binding_path.
    function Get_Action (Self : Godot.OpenXRIPBinding.OpenXRIPBinding) return Godot.OpenXRAction.OpenXRAction'Class;
 
+   --  Binding path that defines the input or output bound to action.
+   --  Note: Binding paths are suggestions, an XR runtime may choose to bind the action to a different input or
+   --  output emulating this input or output.
    procedure Set_Binding_Path (Self : Godot.OpenXRIPBinding.OpenXRIPBinding; Binding_Path : Godot.GString);
 
+   --  Binding path that defines the input or output bound to action.
+   --  Note: Binding paths are suggestions, an XR runtime may choose to bind the action to a different input or
+   --  output emulating this input or output.
    function Get_Binding_Path (Self : Godot.OpenXRIPBinding.OpenXRIPBinding) return Godot.GString;
 
+   --  Get the number of binding modifiers for this binding.
    function Get_Binding_Modifier_Count (Self : Godot.OpenXRIPBinding.OpenXRIPBinding) return Integer;
 
+   --  Get the OpenXRBindingModifier at this index.
    function Get_Binding_Modifier
      (Self  : Godot.OpenXRIPBinding.OpenXRIPBinding;
       Index : Integer) return Godot.OpenXRActionBindingModifier.OpenXRActionBindingModifier'Class;
 
+   --  Binding modifiers for this binding.
    procedure Set_Binding_Modifiers (Self : Godot.OpenXRIPBinding.OpenXRIPBinding; Binding_Modifiers : Godot.GArray);
 
+   --  Binding modifiers for this binding.
    function Get_Binding_Modifiers (Self : Godot.OpenXRIPBinding.OpenXRIPBinding) return Godot.GArray;
 
+   --  Paths that define the inputs or outputs bound on the device.
    procedure Set_Paths (Self : Godot.OpenXRIPBinding.OpenXRIPBinding; Paths : Godot.PackedStringArray);
 
+   --  Paths that define the inputs or outputs bound on the device.
    function Get_Paths (Self : Godot.OpenXRIPBinding.OpenXRIPBinding) return Godot.PackedStringArray;
 
+   --  Get the number of input/output paths in this binding.
    function Get_Path_Count (Self : Godot.OpenXRIPBinding.OpenXRIPBinding) return Integer;
 
+   --  Returns true if this input/output path is part of this binding.
    function Has_Path (Self : Godot.OpenXRIPBinding.OpenXRIPBinding; Path : Godot.GString) return Boolean;
 
+   --  Add an input/output path to this binding.
    procedure Add_Path (Self : Godot.OpenXRIPBinding.OpenXRIPBinding; Path : Godot.GString);
 
+   --  Removes this input/output path from this binding.
    procedure Remove_Path (Self : Godot.OpenXRIPBinding.OpenXRIPBinding; Path : Godot.GString);
 
    --  Make Extended, an Ada type derived from OpenXRIPBinding, a new Godot class named Name. Give the procedures
@@ -59,16 +83,26 @@ package Godot.OpenXRIPBinding is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

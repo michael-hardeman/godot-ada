@@ -11,28 +11,45 @@ limited with Godot.OpenXRSpatialComponentMarkerList;
 
 package Godot.OpenXRMarkerTracker is
 
+   --  Spatial entity tracker for our spatial entity marker tracking extension.
+   --
+   --  Spatial entity tracker for our OpenXR spatial entity marker tracking extension. These trackers identify
+   --  entities in our real space detected by a visual marker such as a QRCode or ArUco code, and map their
+   --  location to our virtual space.
    type OpenXRMarkerTracker is new Godot.OpenXRSpatialEntityTracker.OpenXRSpatialEntityTracker with null record;
 
    --  A new OpenXRMarkerTracker, like OpenXRMarkerTracker.new () in GDScript.
    function Create return OpenXRMarkerTracker'Class;
 
+   --  The bounds size for this marker.
    procedure Set_Bounds_Size (Self : Godot.OpenXRMarkerTracker.OpenXRMarkerTracker; Bounds_Size : Godot.Vector2);
 
+   --  The bounds size for this marker.
    function Get_Bounds_Size (Self : Godot.OpenXRMarkerTracker.OpenXRMarkerTracker) return Godot.Vector2;
 
+   --  The type of marker.
    procedure Set_Marker_Type
      (Self        : Godot.OpenXRMarkerTracker.OpenXRMarkerTracker;
       Marker_Type : Godot.OpenXRSpatialComponentMarkerList.MarkerType);
 
+   --  The type of marker.
    function Get_Marker_Type
      (Self : Godot.OpenXRMarkerTracker.OpenXRMarkerTracker) return Godot.OpenXRSpatialComponentMarkerList.MarkerType;
 
+   --  The marker ID for this marker, this is only returned for ArUco and April Tag markers. Call Get_Marker_Data
+   --  for QRCode markers.
    procedure Set_Marker_Id (Self : Godot.OpenXRMarkerTracker.OpenXRMarkerTracker; Marker_Id : Interfaces.Unsigned_32);
 
+   --  The marker ID for this marker, this is only returned for ArUco and April Tag markers. Call Get_Marker_Data
+   --  for QRCode markers.
    function Get_Marker_Id (Self : Godot.OpenXRMarkerTracker.OpenXRMarkerTracker) return Interfaces.Unsigned_32;
 
+   --  Sets the marker data for this marker.
+   --  Note: This should only be set by marker discovery logic.
    procedure Set_Marker_Data (Self : Godot.OpenXRMarkerTracker.OpenXRMarkerTracker; Marker_Data : Godot.Variant);
 
+   --  Returns the marker data for this marker. This can return a String or PackedByteArray. Only applicable to
+   --  QR Code based markers.
    function Get_Marker_Data (Self : Godot.OpenXRMarkerTracker.OpenXRMarkerTracker) return Godot.Variant;
 
    --  Make Extended, an Ada type derived from OpenXRMarkerTracker, a new Godot class named Name. Give the

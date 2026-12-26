@@ -10,23 +10,34 @@ limited with Godot.RenderingDevice;
 
 package Godot.RDUniform is
 
+   --  Shader uniform (used by RenderingDevice).
+   --
+   --  This object is used by RenderingDevice.
    type RDUniform is new Godot.RefCounted.RefCounted with null record;
 
    --  A new RDUniform, like RDUniform.new () in GDScript.
    function Create return RDUniform'Class;
 
+   --  The uniform's data type.
    procedure Set_Uniform_Type (Self : Godot.RDUniform.RDUniform; P_Member : Godot.RenderingDevice.UniformType);
 
+   --  The uniform's data type.
    function Get_Uniform_Type (Self : Godot.RDUniform.RDUniform) return Godot.RenderingDevice.UniformType;
 
+   --  The uniform's binding.
    procedure Set_Binding (Self : Godot.RDUniform.RDUniform; P_Member : Integer);
 
+   --  The uniform's binding.
    function Get_Binding (Self : Godot.RDUniform.RDUniform) return Integer;
 
+   --  Binds the given id to the uniform. The data associated with the id is then used when the uniform is passed
+   --  to a shader.
    procedure Add_Id (Self : Godot.RDUniform.RDUniform; Id : Godot.RID);
 
+   --  Unbinds all ids currently bound to the uniform.
    procedure Clear_Ids (Self : Godot.RDUniform.RDUniform);
 
+   --  Returns an array of all ids currently bound to the uniform.
    --  Godot types: the result is Array[RID].
    function Get_Ids (Self : Godot.RDUniform.RDUniform) return Godot.GArray;
 

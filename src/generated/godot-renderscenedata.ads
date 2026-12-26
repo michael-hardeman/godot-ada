@@ -10,22 +10,38 @@ with Interfaces;
 
 package Godot.RenderSceneData is
 
+   --  Abstract render data object, holds scene data related to rendering a single frame of a viewport.
+   --
+   --  Abstract scene data object, exists for the duration of rendering a single viewport. See also
+   --  RenderSceneDataRD, RenderData, and RenderDataRD.
+   --  Note: This is an internal rendering server object. Do not instantiate this class from a script.
    type RenderSceneData is new Godot.Object.Object with null record;
 
+   --  Returns the camera transform used to render this frame.
+   --  Note: If more than one view is rendered, this will return a centered transform.
    function Get_Cam_Transform (Self : Godot.RenderSceneData.RenderSceneData) return Godot.Transform3D;
 
+   --  Returns the camera projection used to render this frame.
+   --  Note: If more than one view is rendered, this will return a combined projection.
    function Get_Cam_Projection (Self : Godot.RenderSceneData.RenderSceneData) return Godot.Projection;
 
+   --  Returns the number of views being rendered.
    function Get_View_Count (Self : Godot.RenderSceneData.RenderSceneData) return Interfaces.Unsigned_32;
 
+   --  Returns the eye offset per view used to render this frame. This is the offset between our camera transform
+   --  and the eye transform.
    function Get_View_Eye_Offset
      (Self : Godot.RenderSceneData.RenderSceneData;
       View : Interfaces.Unsigned_32) return Godot.Vector3;
 
+   --  Returns the view projection per view used to render this frame.
+   --  Note: If a single view is rendered, this returns the camera projection. If more than one view is rendered,
+   --  this will return a projection for the given view including the eye offset.
    function Get_View_Projection
      (Self : Godot.RenderSceneData.RenderSceneData;
       View : Interfaces.Unsigned_32) return Godot.Projection;
 
+   --  Return the RID of the uniform buffer containing the scene data as a UBO.
    function Get_Uniform_Buffer (Self : Godot.RenderSceneData.RenderSceneData) return Godot.RID;
 
    --  Make Extended, an Ada type derived from RenderSceneData, a new Godot class named Name. Give the procedures

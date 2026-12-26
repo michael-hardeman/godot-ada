@@ -9,29 +9,60 @@ with Godot.Signals;
 
 package Godot.CameraAttributes is
 
+   --  Parent class for camera settings.
+   --
+   --  Controls camera-specific attributes such as depth of field and exposure override.
+   --  When used in a WorldEnvironment it provides default settings for exposure, auto-exposure, and depth of
+   --  field that will be used by all cameras without their own CameraAttributes, including the editor camera.
+   --  When used in a Camera3D it will override any CameraAttributes set in the WorldEnvironment. When used in
+   --  VoxelGI or LightmapGI, only the exposure settings will be used.
+   --  See also Environment for general 3D environment settings.
+   --  This is a pure virtual class that is inherited by CameraAttributesPhysical and CameraAttributesPractical.
    type CameraAttributes is new Godot.Resource.Resource with null record;
 
    --  A new CameraAttributes, like CameraAttributes.new () in GDScript.
    function Create return CameraAttributes'Class;
 
+   --  Multiplier for the exposure amount. A higher value results in a brighter image.
    procedure Set_Exposure_Multiplier (Self : Godot.CameraAttributes.CameraAttributes; Multiplier : Float);
 
+   --  Multiplier for the exposure amount. A higher value results in a brighter image.
    function Get_Exposure_Multiplier (Self : Godot.CameraAttributes.CameraAttributes) return Float;
 
+   --  Sensitivity of camera sensors, measured in ISO. A higher sensitivity results in a brighter image.
+   --  If auto_exposure_enabled is true, this can be used as a method of exposure compensation, doubling the
+   --  value will increase the exposure value (measured in EV100) by 1 stop.
+   --  Note: Only available when ProjectSettings.rendering/lights_and_shadows/use_physical_light_units is
+   --  enabled.
    procedure Set_Exposure_Sensitivity (Self : Godot.CameraAttributes.CameraAttributes; Sensitivity : Float);
 
+   --  Sensitivity of camera sensors, measured in ISO. A higher sensitivity results in a brighter image.
+   --  If auto_exposure_enabled is true, this can be used as a method of exposure compensation, doubling the
+   --  value will increase the exposure value (measured in EV100) by 1 stop.
+   --  Note: Only available when ProjectSettings.rendering/lights_and_shadows/use_physical_light_units is
+   --  enabled.
    function Get_Exposure_Sensitivity (Self : Godot.CameraAttributes.CameraAttributes) return Float;
 
+   --  If true, enables the tonemapping auto exposure mode of the scene renderer. If true, the renderer will
+   --  automatically determine the exposure setting to adapt to the scene's illumination and the observed light.
+   --  Note: Auto-exposure is only supported in the Forward+ rendering method, not Mobile or Compatibility.
    procedure Set_Auto_Exposure_Enabled (Self : Godot.CameraAttributes.CameraAttributes; Enabled : Boolean);
 
+   --  If true, enables the tonemapping auto exposure mode of the scene renderer. If true, the renderer will
+   --  automatically determine the exposure setting to adapt to the scene's illumination and the observed light.
+   --  Note: Auto-exposure is only supported in the Forward+ rendering method, not Mobile or Compatibility.
    function Is_Auto_Exposure_Enabled (Self : Godot.CameraAttributes.CameraAttributes) return Boolean;
 
+   --  The speed of the auto exposure effect. Affects the time needed for the camera to perform auto exposure.
    procedure Set_Auto_Exposure_Speed (Self : Godot.CameraAttributes.CameraAttributes; Exposure_Speed : Float);
 
+   --  The speed of the auto exposure effect. Affects the time needed for the camera to perform auto exposure.
    function Get_Auto_Exposure_Speed (Self : Godot.CameraAttributes.CameraAttributes) return Float;
 
+   --  The scale of the auto exposure effect. Affects the intensity of auto exposure.
    procedure Set_Auto_Exposure_Scale (Self : Godot.CameraAttributes.CameraAttributes; Exposure_Grey : Float);
 
+   --  The scale of the auto exposure effect. Affects the intensity of auto exposure.
    function Get_Auto_Exposure_Scale (Self : Godot.CameraAttributes.CameraAttributes) return Float;
 
    --  Make Extended, an Ada type derived from CameraAttributes, a new Godot class named Name. Give the
@@ -46,16 +77,26 @@ package Godot.CameraAttributes is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

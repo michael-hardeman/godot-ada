@@ -4,6 +4,7 @@
 # make examples                  build the example games and run their headless self-tests
 # make scaffold                  make a project with tools/new_project.py, build it and run its check
 # make leaks                     smoke test under LeakSanitizer: fails on any leak, Ada's or the engine's
+# make windows                   cross-build the smoke test and examples for Windows, run them under wine
 #
 # GODOT_BINARY is the engine that runs the smoke test; it must be the release in GODOT or newer.
 
@@ -16,7 +17,7 @@ LSAN ?= $(shell gcc -print-file-name=liblsan.so)
 
 EXAMPLES = falling_sand swarm_defense delve colony
 
-.PHONY: test generate update generator-test build smoke scaffold reload leaks fetch examples $(EXAMPLES)
+.PHONY: test generate update generator-test build smoke scaffold reload leaks windows fetch examples $(EXAMPLES)
 
 test: generator-test build smoke scaffold reload examples
 
@@ -75,6 +76,9 @@ reload: build
 		&& cd $$dir && timeout $(GODOT_TIMEOUT) $(GODOT_BINARY) --headless --editor --path . > reload.log 2>&1; \
 		status=$$?; grep -v "^\[" $$dir/reload.log; \
 		grep -q "^RELOAD PASS$$" $$dir/reload.log && [ $$status -eq 0 ] && rm -rf $$(dirname $$dir)
+
+windows:
+	GODOT_TIMEOUT=$(GODOT_TIMEOUT) tools/windows_check.sh $(GODOT)
 
 leaks: build
 	rm -f tests/smoke/lib/libsmoke.so*

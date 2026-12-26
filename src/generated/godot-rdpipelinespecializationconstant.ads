@@ -10,22 +10,37 @@ with Interfaces;
 
 package Godot.RDPipelineSpecializationConstant is
 
+   --  Pipeline specialization constant (used by RenderingDevice).
+   --
+   --  A specialization constant is a way to create additional variants of shaders without actually increasing
+   --  the number of shader versions that are compiled. This allows improving performance by reducing the number
+   --  of shader versions and reducing if branching, while still allowing shaders to be flexible for different
+   --  use cases.
+   --  This object is used by RenderingDevice.
    type RDPipelineSpecializationConstant is new Godot.RefCounted.RefCounted with null record;
 
    --  A new RDPipelineSpecializationConstant, like RDPipelineSpecializationConstant.new () in GDScript.
    function Create return RDPipelineSpecializationConstant'Class;
 
+   --  The specialization constant's value. Only bool, int and float types are valid for specialization
+   --  constants.
    procedure Set_Value
      (Self  : Godot.RDPipelineSpecializationConstant.RDPipelineSpecializationConstant;
       Value : Godot.Variant);
 
+   --  The specialization constant's value. Only bool, int and float types are valid for specialization
+   --  constants.
    function Get_Value
      (Self : Godot.RDPipelineSpecializationConstant.RDPipelineSpecializationConstant) return Godot.Variant;
 
+   --  The identifier of the specialization constant. This is a value starting from 0 and that increments for
+   --  every different specialization constant for a given shader.
    procedure Set_Constant_Id
      (Self        : Godot.RDPipelineSpecializationConstant.RDPipelineSpecializationConstant;
       Constant_Id : Interfaces.Unsigned_32);
 
+   --  The identifier of the specialization constant. This is a value starting from 0 and that increments for
+   --  every different specialization constant for a given shader.
    function Get_Constant_Id
      (Self : Godot.RDPipelineSpecializationConstant.RDPipelineSpecializationConstant) return Interfaces.Unsigned_32;
 

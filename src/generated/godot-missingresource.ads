@@ -9,17 +9,28 @@ with Godot.Signals;
 
 package Godot.MissingResource is
 
+   --  An internal editor class intended for keeping the data of unrecognized resources.
+   --
+   --  This is an internal editor class intended for keeping data of resources of unknown type (most likely this
+   --  type was supplied by an extension that is no longer loaded). It can't be manually instantiated or placed
+   --  in a scene.
+   --  Warning: Ignore missing resources unless you know what you are doing. Existing properties on a missing
+   --  resource can be freely modified in code, regardless of the type they are intended to be.
    type MissingResource is new Godot.Resource.Resource with null record;
 
    --  A new MissingResource, like MissingResource.new () in GDScript.
    function Create return MissingResource'Class;
 
+   --  The name of the class this resource was supposed to be (see Object.Get_Class).
    procedure Set_Original_Class (Self : Godot.MissingResource.MissingResource; Name : Godot.GString);
 
+   --  The name of the class this resource was supposed to be (see Object.Get_Class).
    function Get_Original_Class (Self : Godot.MissingResource.MissingResource) return Godot.GString;
 
+   --  If set to true, allows new properties to be added on top of the existing ones with Object.Set.
    procedure Set_Recording_Properties (Self : Godot.MissingResource.MissingResource; Enable : Boolean);
 
+   --  If set to true, allows new properties to be added on top of the existing ones with Object.Set.
    function Is_Recording_Properties (Self : Godot.MissingResource.MissingResource) return Boolean;
 
    --  Make Extended, an Ada type derived from MissingResource, a new Godot class named Name. Give the procedures
@@ -33,16 +44,26 @@ package Godot.MissingResource is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

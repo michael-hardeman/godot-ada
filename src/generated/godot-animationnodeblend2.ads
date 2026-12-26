@@ -10,6 +10,11 @@ with Godot.Signals;
 
 package Godot.AnimationNodeBlend2 is
 
+   --  Blends two animations linearly inside of an AnimationNodeBlendTree.
+   --
+   --  A resource to add to an AnimationNodeBlendTree. Blends two animations linearly based on the amount value.
+   --  In general, the blend value should be in the [0.0, 1.0] range. Values outside of this range can blend
+   --  amplified or inverted animations, however, AnimationNodeAdd2 works better for this purpose.
    type AnimationNodeBlend2 is new Godot.AnimationNodeSync.AnimationNodeSync with null record;
 
    --  A new AnimationNodeBlend2, like AnimationNodeBlend2.new () in GDScript.
@@ -27,29 +32,49 @@ package Godot.AnimationNodeBlend2 is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return all child animation
+      --  nodes in order as a name: node dictionary. (Godot's _get_child_nodes; in full:
+      --  Godot.AnimationNode.Extension)
       Get_Child_Nodes :
         access function
           (Self : in out Extended)
           return Godot.Dictionary := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return a list of the
+      --  properties on this animation node. Parameters are custom local memory used for your animation nodes,
+      --  given a resource can be reused in multiple trees. Format is similar to Object.Get_Property_List.
+      --  (Godot's _get_parameter_list; in full: Godot.AnimationNode.Extension)
       Get_Parameter_List :
         access function
           (Self : in out Extended)
           return Godot.GArray := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return a child animation
+      --  node by its Name. (Godot's _get_child_by_name; in full: Godot.AnimationNode.Extension)
       Get_Child_By_Name :
         access function
           (Self : in out Extended;
            Name : Godot.StringName)
           return Godot.AnimationNode.AnimationNode'Class := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return the default value of
+      --  a Parameter. Parameters are custom local memory used for your animation nodes, given a resource can
+      --  be reused in multiple trees. (Godot's _get_parameter_default_value; in full:
+      --  Godot.AnimationNode.Extension)
       Get_Parameter_Default_Value :
         access function
           (Self      : in out Extended;
            Parameter : Godot.StringName)
           return Godot.Variant := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return whether the
+      --  Parameter is read-only. Parameters are custom local memory used for your animation nodes, given a
+      --  resource can be reused in multiple trees. (Godot's _is_parameter_read_only; in full:
+      --  Godot.AnimationNode.Extension)
       Is_Parameter_Read_Only :
         access function
           (Self      : in out Extended;
            Parameter : Godot.StringName)
           return Boolean := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to run some code when this
+      --  animation node is processed. The Time parameter is a relative delta, unless Seek is true, in which
+      --  case it is absolute. (Godot's _process; in full: Godot.AnimationNode.Extension)
       Process :
         access function
           (Self                : in out Extended;
@@ -58,24 +83,39 @@ package Godot.AnimationNodeBlend2 is
            Is_External_Seeking : Boolean;
            Test_Only           : Boolean)
           return Long_Float := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to override the text caption
+      --  for this animation node. (Godot's _get_caption; in full: Godot.AnimationNode.Extension)
       Get_Caption :
         access function
           (Self : in out Extended)
           return Godot.GString := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return whether the blend
+      --  tree editor should display filter editing on this animation node. (Godot's _has_filter; in full:
+      --  Godot.AnimationNode.Extension)
       Has_Filter :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

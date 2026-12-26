@@ -9,13 +9,24 @@ with Godot.VisualShaderNode;
 
 package Godot.VisualShaderNodeParameter is
 
+   --  A base type for the parameters within the visual shader graph.
+   --
+   --  A parameter represents a variable in the shader which is set externally, i.e. from the ShaderMaterial.
+   --  Parameters are exposed as properties in the ShaderMaterial and can be assigned from the Inspector or from
+   --  a script.
    type VisualShaderNodeParameter is new Godot.VisualShaderNode.VisualShaderNode with null record;
 
    type Qualifier is
+      --  The parameter will be tied to the ShaderMaterial using this shader.
      (QUAL_NONE,
+      --  The parameter will use a global value, defined in Project Settings.
       QUAL_GLOBAL,
+      --  The parameter will be tied to the node with attached ShaderMaterial using this shader.
       QUAL_INSTANCE,
+      --  The parameter will be tied to the node with attached ShaderMaterial using this shader. Enables
+      --  setting a instance_index property.
       QUAL_INSTANCE_INDEX,
+      --  Represents the size of the Qualifier enum.
       QUAL_MAX);
    for Qualifier use
      (QUAL_NONE => 0,
@@ -25,25 +36,31 @@ package Godot.VisualShaderNodeParameter is
       QUAL_MAX => 4);
    for Qualifier'Size use 64;
 
+   --  Name of the parameter, by which it can be accessed through the ShaderMaterial properties.
    procedure Set_Parameter_Name
      (Self : Godot.VisualShaderNodeParameter.VisualShaderNodeParameter;
       Name : Godot.GString);
 
+   --  Name of the parameter, by which it can be accessed through the ShaderMaterial properties.
    function Get_Parameter_Name
      (Self : Godot.VisualShaderNodeParameter.VisualShaderNodeParameter) return Godot.GString;
 
+   --  Defines the scope of the parameter.
    procedure Set_Qualifier
      (Self            : Godot.VisualShaderNodeParameter.VisualShaderNodeParameter;
       Qualifier_Value : Godot.VisualShaderNodeParameter.Qualifier);
 
+   --  Defines the scope of the parameter.
    function Get_Qualifier
      (Self : Godot.VisualShaderNodeParameter.VisualShaderNodeParameter)
      return Godot.VisualShaderNodeParameter.Qualifier;
 
+   --  The index within 0-15 range, which is used to avoid clashes when shader used on multiple materials.
    procedure Set_Instance_Index
      (Self           : Godot.VisualShaderNodeParameter.VisualShaderNodeParameter;
       Instance_Index : Integer);
 
+   --  The index within 0-15 range, which is used to avoid clashes when shader used on multiple materials.
    function Get_Instance_Index (Self : Godot.VisualShaderNodeParameter.VisualShaderNodeParameter) return Integer;
 
    --  Make Extended, an Ada type derived from VisualShaderNodeParameter, a new Godot class named Name. Give the
@@ -58,16 +75,26 @@ package Godot.VisualShaderNodeParameter is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

@@ -11,12 +11,45 @@ limited with Godot.InputEvent;
 
 package Godot.GPUParticlesCollision3D is
 
+   --  Abstract base class for 3D particle collision shapes affecting GPUParticles3D nodes.
+   --
+   --  Particle collision shapes can be used to make particles stop or bounce against them.
+   --  Particle collision shapes work in real-time and can be moved, rotated and scaled during gameplay. Unlike
+   --  attractors, non-uniform scaling of collision shapes is not supported.
+   --  Particle collision shapes can be temporarily disabled by hiding them.
+   --  Note: ParticleProcessMaterial.collision_mode must be ParticleProcessMaterial.COLLISION_RIGID or
+   --  ParticleProcessMaterial.COLLISION_HIDE_ON_CONTACT on the GPUParticles3D's process material for collision
+   --  to work.
+   --  Note: Particle collision only affects GPUParticles3D, not CPUParticles3D.
+   --  Note: Particles pushed by a collider that is being moved will not be interpolated, which can result in
+   --  visible stuttering. This can be alleviated by setting GPUParticles3D.fixed_fps to 0 or a value that
+   --  matches or exceeds the target framerate.
    type GPUParticlesCollision3D is new Godot.VisualInstance3D.VisualInstance3D with null record;
 
+   --  The particle rendering layers (VisualInstance3D.layers) that will be affected by the collision shape. By
+   --  default, all particles that have ParticleProcessMaterial.collision_mode set to
+   --  ParticleProcessMaterial.COLLISION_RIGID or ParticleProcessMaterial.COLLISION_HIDE_ON_CONTACT will be
+   --  affected by a collision shape.
+   --  After configuring particle nodes accordingly, specific layers can be unchecked to prevent certain
+   --  particles from being affected by colliders. For example, this can be used if you're using a collider as
+   --  part of a spell effect but don't want the collider to affect unrelated weather particles at the same
+   --  position.
+   --  Particle collision can also be disabled on a per-process material basis by setting
+   --  ParticleProcessMaterial.collision_mode on the GPUParticles3D node.
    procedure Set_Cull_Mask
      (Self : Godot.GPUParticlesCollision3D.GPUParticlesCollision3D;
       Mask : Interfaces.Unsigned_32);
 
+   --  The particle rendering layers (VisualInstance3D.layers) that will be affected by the collision shape. By
+   --  default, all particles that have ParticleProcessMaterial.collision_mode set to
+   --  ParticleProcessMaterial.COLLISION_RIGID or ParticleProcessMaterial.COLLISION_HIDE_ON_CONTACT will be
+   --  affected by a collision shape.
+   --  After configuring particle nodes accordingly, specific layers can be unchecked to prevent certain
+   --  particles from being affected by colliders. For example, this can be used if you're using a collider as
+   --  part of a spell effect but don't want the collider to affect unrelated weather particles at the same
+   --  position.
+   --  Particle collision can also be disabled on a per-process material basis by setting
+   --  ParticleProcessMaterial.collision_mode on the GPUParticles3D node.
    function Get_Cull_Mask
      (Self : Godot.GPUParticlesCollision3D.GPUParticlesCollision3D) return Interfaces.Unsigned_32;
 
@@ -36,47 +69,82 @@ package Godot.GPUParticlesCollision3D is
         access function
           (Self : in out Extended)
           return Godot.AABB := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

@@ -9,21 +9,44 @@ with Godot.Signals;
 
 package Godot.CapsuleShape3D is
 
+   --  A 3D capsule shape used for physics collision.
+   --
+   --  A 3D capsule shape, intended for use in physics. Usually used to provide a shape for a CollisionShape3D.
+   --  Performance: CapsuleShape3D is fast to check collisions against. It is faster than CylinderShape3D, but
+   --  slower than SphereShape3D and BoxShape3D.
    type CapsuleShape3D is new Godot.Shape3D.Shape3D with null record;
 
    --  A new CapsuleShape3D, like CapsuleShape3D.new () in GDScript.
    function Create return CapsuleShape3D'Class;
 
+   --  The capsule's radius.
+   --  Note: The radius of a capsule cannot be greater than half of its height. Otherwise, the capsule becomes a
+   --  sphere. If the radius is greater than half of the height, the properties adjust to a valid value.
    procedure Set_Radius (Self : Godot.CapsuleShape3D.CapsuleShape3D; Radius : Float);
 
+   --  The capsule's radius.
+   --  Note: The radius of a capsule cannot be greater than half of its height. Otherwise, the capsule becomes a
+   --  sphere. If the radius is greater than half of the height, the properties adjust to a valid value.
    function Get_Radius (Self : Godot.CapsuleShape3D.CapsuleShape3D) return Float;
 
+   --  The capsule's full height, including the hemispheres.
+   --  Note: The height of a capsule must be at least twice its radius. Otherwise, the capsule becomes a sphere.
+   --  If the height is less than twice the radius, the properties adjust to a valid value.
    procedure Set_Height (Self : Godot.CapsuleShape3D.CapsuleShape3D; Height : Float);
 
+   --  The capsule's full height, including the hemispheres.
+   --  Note: The height of a capsule must be at least twice its radius. Otherwise, the capsule becomes a sphere.
+   --  If the height is less than twice the radius, the properties adjust to a valid value.
    function Get_Height (Self : Godot.CapsuleShape3D.CapsuleShape3D) return Float;
 
+   --  The capsule's height, excluding the hemispheres. This is the height of the central cylindrical part in the
+   --  middle of the capsule, and is the distance between the centers of the two hemispheres. This is a wrapper
+   --  for height.
    procedure Set_Mid_Height (Self : Godot.CapsuleShape3D.CapsuleShape3D; Mid_Height : Float);
 
+   --  The capsule's height, excluding the hemispheres. This is the height of the central cylindrical part in the
+   --  middle of the capsule, and is the distance between the centers of the two hemispheres. This is a wrapper
+   --  for height.
    function Get_Mid_Height (Self : Godot.CapsuleShape3D.CapsuleShape3D) return Float;
 
    --  Make Extended, an Ada type derived from CapsuleShape3D, a new Godot class named Name. Give the procedures
@@ -37,16 +60,26 @@ package Godot.CapsuleShape3D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

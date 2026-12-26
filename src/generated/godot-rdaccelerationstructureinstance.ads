@@ -11,51 +11,71 @@ limited with Godot.RenderingDevice;
 
 package Godot.RDAccelerationStructureInstance is
 
+   --  Acceleration structure instance (used by RenderingDevice).
+   --
+   --  RDAccelerationStructureInstance describes an instance of a Bottom-Level Acceleration Structure (BLAS) used
+   --  in the RenderingDevice.Tlas_Build method.
    type RDAccelerationStructureInstance is new Godot.RefCounted.RefCounted with null record;
 
    --  A new RDAccelerationStructureInstance, like RDAccelerationStructureInstance.new () in GDScript.
    function Create return RDAccelerationStructureInstance'Class;
 
+   --  Transform applied to the referenced BLAS for this instance.
    procedure Set_Transform
      (Self     : Godot.RDAccelerationStructureInstance.RDAccelerationStructureInstance;
       P_Member : Godot.Transform3D);
 
+   --  Transform applied to the referenced BLAS for this instance.
    function Get_Transform
      (Self : Godot.RDAccelerationStructureInstance.RDAccelerationStructureInstance) return Godot.Transform3D;
 
+   --  Custom instance ID that can be accessed in GLSL using gl_InstanceCustomIndexEXT.
    procedure Set_Id
      (Self     : Godot.RDAccelerationStructureInstance.RDAccelerationStructureInstance;
       P_Member : Interfaces.Unsigned_32);
 
+   --  Custom instance ID that can be accessed in GLSL using gl_InstanceCustomIndexEXT.
    function Get_Id
      (Self : Godot.RDAccelerationStructureInstance.RDAccelerationStructureInstance) return Interfaces.Unsigned_32;
 
+   --  Visibility mask used to control which rays can intersect this instance.
    procedure Set_Mask
      (Self     : Godot.RDAccelerationStructureInstance.RDAccelerationStructureInstance;
       P_Member : Interfaces.Unsigned_8);
 
+   --  Visibility mask used to control which rays can intersect this instance.
    function Get_Mask
      (Self : Godot.RDAccelerationStructureInstance.RDAccelerationStructureInstance) return Interfaces.Unsigned_8;
 
+   --  Hit shader binding table range used for this instance, allocated using the
+   --  RenderingDevice.Hit_Sbt_Range_Alloc method.
    procedure Set_Hit_Sbt_Range
      (Self     : Godot.RDAccelerationStructureInstance.RDAccelerationStructureInstance;
       P_Member : Long_Long_Integer);
 
+   --  Hit shader binding table range used for this instance, allocated using the
+   --  RenderingDevice.Hit_Sbt_Range_Alloc method.
    function Get_Hit_Sbt_Range
      (Self : Godot.RDAccelerationStructureInstance.RDAccelerationStructureInstance) return Long_Long_Integer;
 
+   --  Flags for the instance.
    procedure Set_Flags
      (Self     : Godot.RDAccelerationStructureInstance.RDAccelerationStructureInstance;
       P_Member : Godot.RenderingDevice.AccelerationStructureInstanceFlagBits);
 
+   --  Flags for the instance.
    function Get_Flags
      (Self : Godot.RDAccelerationStructureInstance.RDAccelerationStructureInstance)
      return Godot.RenderingDevice.AccelerationStructureInstanceFlagBits;
 
+   --  The BLAS referenced by this instance. If null, the instance is treated as a placeholder but still
+   --  contributes to gl_InstanceIndex in GLSL.
    procedure Set_Blas
      (Self     : Godot.RDAccelerationStructureInstance.RDAccelerationStructureInstance;
       P_Member : Godot.RID);
 
+   --  The BLAS referenced by this instance. If null, the instance is treated as a placeholder but still
+   --  contributes to gl_InstanceIndex in GLSL.
    function Get_Blas (Self : Godot.RDAccelerationStructureInstance.RDAccelerationStructureInstance) return Godot.RID;
 
    --  Make Extended, an Ada type derived from RDAccelerationStructureInstance, a new Godot class named Name.

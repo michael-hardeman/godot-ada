@@ -9,11 +9,17 @@ with Godot.Signals;
 
 package Godot.SceneReplicationConfig is
 
+   --  Configuration for properties to synchronize with a MultiplayerSynchronizer.
    type SceneReplicationConfig is new Godot.Resource.Resource with null record;
 
    type ReplicationMode is
+      --  Do not keep the given property synchronized.
      (REPLICATION_MODE_NEVER,
+      --  Replicate the given property on process by constantly sending updates using unreliable transfer
+      --  mode.
       REPLICATION_MODE_ALWAYS,
+      --  Replicate the given property on process by sending updates using reliable transfer mode when its
+      --  value changes.
       REPLICATION_MODE_ON_CHANGE);
    for ReplicationMode use
      (REPLICATION_MODE_NEVER => 0,
@@ -24,55 +30,73 @@ package Godot.SceneReplicationConfig is
    --  A new SceneReplicationConfig, like SceneReplicationConfig.new () in GDScript.
    function Create return SceneReplicationConfig'Class;
 
+   --  Returns a list of synchronized property NodePaths.
    --  Godot types: the result is Array[NodePath].
    function Get_Properties (Self : Godot.SceneReplicationConfig.SceneReplicationConfig) return Godot.GArray;
 
+   --  Adds the property identified by the given Path to the list of the properties being synchronized,
+   --  optionally passing an Index.
+   --  Note: For details on restrictions and limitations on property synchronization, see
+   --  MultiplayerSynchronizer.
    procedure Add_Property
      (Self  : Godot.SceneReplicationConfig.SceneReplicationConfig;
       Path  : Godot.NodePath;
       Index : Integer := -1);
 
+   --  Returns true if the given Path is configured for synchronization.
    function Has_Property
      (Self : Godot.SceneReplicationConfig.SceneReplicationConfig;
       Path : Godot.NodePath) return Boolean;
 
+   --  Removes the property identified by the given Path from the configuration.
    procedure Remove_Property (Self : Godot.SceneReplicationConfig.SceneReplicationConfig; Path : Godot.NodePath);
 
+   --  Finds the index of the given Path.
    function Property_Get_Index
      (Self : Godot.SceneReplicationConfig.SceneReplicationConfig;
       Path : Godot.NodePath) return Integer;
 
+   --  Returns true if the property identified by the given Path is configured to be synchronized on spawn.
    function Property_Get_Spawn
      (Self : Godot.SceneReplicationConfig.SceneReplicationConfig;
       Path : Godot.NodePath) return Boolean;
 
+   --  Sets whether the property identified by the given Path is configured to be synchronized on spawn.
    procedure Property_Set_Spawn
      (Self    : Godot.SceneReplicationConfig.SceneReplicationConfig;
       Path    : Godot.NodePath;
       Enabled : Boolean);
 
+   --  Returns the replication mode for the property identified by the given Path.
    function Property_Get_Replication_Mode
      (Self : Godot.SceneReplicationConfig.SceneReplicationConfig;
       Path : Godot.NodePath) return Godot.SceneReplicationConfig.ReplicationMode;
 
+   --  Sets the synchronization mode for the property identified by the given Path.
    procedure Property_Set_Replication_Mode
      (Self : Godot.SceneReplicationConfig.SceneReplicationConfig;
       Path : Godot.NodePath;
       Mode : Godot.SceneReplicationConfig.ReplicationMode);
 
+   --  Returns true if the property identified by the given Path is configured to be synchronized on process.
    function Property_Get_Sync
      (Self : Godot.SceneReplicationConfig.SceneReplicationConfig;
       Path : Godot.NodePath) return Boolean;
 
+   --  Sets whether the property identified by the given Path is configured to be synchronized on process.
    procedure Property_Set_Sync
      (Self    : Godot.SceneReplicationConfig.SceneReplicationConfig;
       Path    : Godot.NodePath;
       Enabled : Boolean);
 
+   --  Returns true if the property identified by the given Path is configured to be reliably synchronized when
+   --  changes are detected on process.
    function Property_Get_Watch
      (Self : Godot.SceneReplicationConfig.SceneReplicationConfig;
       Path : Godot.NodePath) return Boolean;
 
+   --  Sets whether the property identified by the given Path is configured to be reliably synchronized when
+   --  changes are detected on process.
    procedure Property_Set_Watch
      (Self    : Godot.SceneReplicationConfig.SceneReplicationConfig;
       Path    : Godot.NodePath;
@@ -90,16 +114,26 @@ package Godot.SceneReplicationConfig is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

@@ -1265,8 +1265,8 @@ package Godot.Thin is
    --
    --  For example:
    --
-   --    GDExtensionBool my_extension_init(GDExtensionInterfaceGetProcAddress p_get_proc_address,
-   --  GDExtensionClassLibraryPtr p_library, GDExtensionInitialization *r_initialization);
+   --    GDExtensionBool my_extension_init(GDExtensionInterfaceGetProcAddress p_get_proc_address, GDExtensionClassLibrar
+   --  yPtr p_library, GDExtensionInitialization *r_initialization);
    --
    --  This function's name must be specified as the 'entry_symbol' in the .gdextension file.
    --
@@ -1280,8 +1280,8 @@ package Godot.Thin is
    --
    --  For example:
    --
-   --    GDExtensionInterfaceGetGodotVersion get_godot_version =
-   --  (GDExtensionInterfaceGetGodotVersion)p_get_proc_address("get_godot_version");
+   --    GDExtensionInterfaceGetGodotVersion get_godot_version = (GDExtensionInterfaceGetGodotVersion)p_get_proc_address
+   --  ("get_godot_version");
    --
    --  (Note that snippet may cause "cast between incompatible function types" on some compilers, you can
    --  silence this by adding an intermediary `void*` cast.)

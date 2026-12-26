@@ -10,14 +10,23 @@ limited with Godot.Shader;
 
 package Godot.BlitMaterial is
 
+   --  A material that processes blit calls to a DrawableTexture.
+   --
+   --  A material resource that can be used by DrawableTextures when processing blit calls to draw.
    type BlitMaterial is new Godot.Material.Material with null record;
 
    type BlendMode is
+      --  Mix blending mode. Colors are assumed to be independent of the alpha (opacity) value.
      (BLEND_MODE_MIX,
+      --  Additive blending mode.
       BLEND_MODE_ADD,
+      --  Subtractive blending mode.
       BLEND_MODE_SUB,
+      --  Multiplicative blending mode.
       BLEND_MODE_MUL,
+      --  No blending mode, direct color copy.
       BLEND_MODE_DISABLED,
+      --  Mix blending mode. Colors are assumed to be premultiplied by the alpha (opacity) value.
       BLEND_MODE_PREMULTIPLIED_ALPHA);
    for BlendMode use
      (BLEND_MODE_MIX => 0,
@@ -31,8 +40,10 @@ package Godot.BlitMaterial is
    --  A new BlitMaterial, like BlitMaterial.new () in GDScript.
    function Create return BlitMaterial'Class;
 
+   --  The manner in which the newly blitted texture is blended with the original DrawableTexture.
    procedure Set_Blend_Mode (Self : Godot.BlitMaterial.BlitMaterial; Blend_Mode : Godot.BlitMaterial.BlendMode);
 
+   --  The manner in which the newly blitted texture is blended with the original DrawableTexture.
    function Get_Blend_Mode (Self : Godot.BlitMaterial.BlitMaterial) return Godot.BlitMaterial.BlendMode;
 
    --  Make Extended, an Ada type derived from BlitMaterial, a new Godot class named Name. Give the procedures
@@ -46,32 +57,53 @@ package Godot.BlitMaterial is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Only exposed for the purpose of overriding. You cannot call this function directly. Used internally
+      --  by various editor tools. Used to access the RID of the Material's Shader. (Godot's _get_shader_rid;
+      --  in full: Godot.Material.Extension)
       Get_Shader_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  Only exposed for the purpose of overriding. You cannot call this function directly. Used internally
+      --  by various editor tools. (Godot's _get_shader_mode; in full: Godot.Material.Extension)
       Get_Shader_Mode :
         access function
           (Self : in out Extended)
           return Godot.Shader.Mode := null;
+      --  Only exposed for the purpose of overriding. You cannot call this function directly. Used internally
+      --  to determine if next_pass should be shown in the editor or not. (Godot's _can_do_next_pass; in full:
+      --  Godot.Material.Extension)
       Can_Do_Next_Pass :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Only exposed for the purpose of overriding. You cannot call this function directly. Used internally
+      --  to determine if render_priority should be shown in the editor or not. (Godot's
+      --  _can_use_render_priority; in full: Godot.Material.Extension)
       Can_Use_Render_Priority :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

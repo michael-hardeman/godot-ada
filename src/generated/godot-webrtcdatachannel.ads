@@ -12,7 +12,11 @@ package Godot.WebRTCDataChannel is
    type WebRTCDataChannel is new Godot.PacketPeer.PacketPeer with null record;
 
    type WriteMode is
+      --  Tells the channel to send data over this channel as text. An external peer (non-Godot) would receive
+      --  this as a string.
      (WRITE_MODE_TEXT,
+      --  Tells the channel to send data over this channel as binary. An external peer (non-Godot) would
+      --  receive this as array buffer or blob.
       WRITE_MODE_BINARY);
    for WriteMode use
      (WRITE_MODE_TEXT => 0,
@@ -20,9 +24,14 @@ package Godot.WebRTCDataChannel is
    for WriteMode'Size use 64;
 
    type ChannelState is
+      --  The channel was created, but it's still trying to connect.
      (STATE_CONNECTING,
+      --  The channel is currently open, and data can flow over it.
       STATE_OPEN,
+      --  The channel is being closed, no new messages will be accepted, but those already in queue will be
+      --  flushed.
       STATE_CLOSING,
+      --  The channel was closed, or connection failed.
       STATE_CLOSED);
    for ChannelState use
      (STATE_CONNECTING => 0,
@@ -31,39 +40,57 @@ package Godot.WebRTCDataChannel is
       STATE_CLOSED => 3);
    for ChannelState'Size use 64;
 
+   --  Reserved, but not used for now.
    function Poll (Self : Godot.WebRTCDataChannel.WebRTCDataChannel) return Godot.Global_Scope.Error;
 
    --  Poll, raising Godot_Error unless the result is OK.
    procedure Poll (Self : Godot.WebRTCDataChannel.WebRTCDataChannel);
 
+   --  Closes this data channel, notifying the other peer.
    procedure Close (Self : Godot.WebRTCDataChannel.WebRTCDataChannel);
 
+   --  Returns true if the last received packet was transferred as text. See write_mode.
    function Was_String_Packet (Self : Godot.WebRTCDataChannel.WebRTCDataChannel) return Boolean;
 
+   --  The transfer mode to use when sending outgoing packet. Either text or binary.
    procedure Set_Write_Mode
      (Self       : Godot.WebRTCDataChannel.WebRTCDataChannel;
       Write_Mode : Godot.WebRTCDataChannel.WriteMode);
 
+   --  The transfer mode to use when sending outgoing packet. Either text or binary.
    function Get_Write_Mode
      (Self : Godot.WebRTCDataChannel.WebRTCDataChannel) return Godot.WebRTCDataChannel.WriteMode;
 
+   --  Returns the current state of this channel.
    function Get_Ready_State
      (Self : Godot.WebRTCDataChannel.WebRTCDataChannel) return Godot.WebRTCDataChannel.ChannelState;
 
+   --  Returns the label assigned to this channel during creation.
    function Get_Label (Self : Godot.WebRTCDataChannel.WebRTCDataChannel) return Godot.GString;
 
+   --  Returns true if this channel was created with ordering enabled (default).
    function Is_Ordered (Self : Godot.WebRTCDataChannel.WebRTCDataChannel) return Boolean;
 
+   --  Returns the ID assigned to this channel during creation (or auto-assigned during negotiation).
+   --  If the channel is not negotiated out-of-band the ID will only be available after the connection is
+   --  established (will return 65535 until then).
    function Get_Id (Self : Godot.WebRTCDataChannel.WebRTCDataChannel) return Integer;
 
+   --  Returns the maxPacketLifeTime value assigned to this channel during creation.
+   --  Will be 65535 if not specified.
    function Get_Max_Packet_Life_Time (Self : Godot.WebRTCDataChannel.WebRTCDataChannel) return Integer;
 
+   --  Returns the maxRetransmits value assigned to this channel during creation.
+   --  Will be 65535 if not specified.
    function Get_Max_Retransmits (Self : Godot.WebRTCDataChannel.WebRTCDataChannel) return Integer;
 
+   --  Returns the sub-protocol assigned to this channel during creation. An empty string if not specified.
    function Get_Protocol (Self : Godot.WebRTCDataChannel.WebRTCDataChannel) return Godot.GString;
 
+   --  Returns true if this channel was created with out-of-band configuration.
    function Is_Negotiated (Self : Godot.WebRTCDataChannel.WebRTCDataChannel) return Boolean;
 
+   --  Returns the number of bytes currently queued to be sent over this channel.
    function Get_Buffered_Amount (Self : Godot.WebRTCDataChannel.WebRTCDataChannel) return Integer;
 
    --  Make Extended, an Ada type derived from WebRTCDataChannel, a new Godot class named Name. Give the

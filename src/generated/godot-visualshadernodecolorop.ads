@@ -9,18 +9,73 @@ with Godot.VisualShaderNode;
 
 package Godot.VisualShaderNodeColorOp is
 
+   --  A Color operator to be used within the visual shader graph.
+   --
+   --  Applies operator to two color inputs.
    type VisualShaderNodeColorOp is new Godot.VisualShaderNode.VisualShaderNode with null record;
 
    type Operator is
+      --  Produce a screen effect with the following formula:
+      --
+      --    result = vec3(1.0) - (vec3(1.0) - a) * (vec3(1.0) - b);
      (OP_SCREEN,
+      --  Produce a difference effect with the following formula:
+      --
+      --    result = abs(a - b);
       OP_DIFFERENCE,
+      --  Produce a darken effect with the following formula:
+      --
+      --    result = min(a, b);
       OP_DARKEN,
+      --  Produce a lighten effect with the following formula:
+      --
+      --    result = max(a, b);
       OP_LIGHTEN,
+      --  Produce an overlay effect with the following formula:
+      --
+      --    for (int i = 0; i < 3; i++) {
+      --        float base = a[i];
+      --        float blend = b[i];
+      --        if (base < 0.5) {
+      --            result[i] = 2.0 * base * blend;
+      --        } else {
+      --            result[i] = 1.0 - 2.0 * (1.0 - blend) * (1.0 - base);
+      --        }
+      --    }
       OP_OVERLAY,
+      --  Produce a dodge effect with the following formula:
+      --
+      --    result = a / (vec3(1.0) - b);
       OP_DODGE,
+      --  Produce a burn effect with the following formula:
+      --
+      --    result = vec3(1.0) - (vec3(1.0) - a) / b;
       OP_BURN,
+      --  Produce a soft light effect with the following formula:
+      --
+      --    for (int i = 0; i < 3; i++) {
+      --        float base = a[i];
+      --        float blend = b[i];
+      --        if (base < 0.5) {
+      --            result[i] = base * (blend + 0.5);
+      --        } else {
+      --            result[i] = 1.0 - (1.0 - base) * (1.0 - (blend - 0.5));
+      --        }
+      --    }
       OP_SOFT_LIGHT,
+      --  Produce a hard light effect with the following formula:
+      --
+      --    for (int i = 0; i < 3; i++) {
+      --        float base = a[i];
+      --        float blend = b[i];
+      --        if (base < 0.5) {
+      --            result[i] = base * (2.0 * blend);
+      --        } else {
+      --            result[i] = 1.0 - (1.0 - base) * (1.0 - 2.0 * (blend - 0.5));
+      --        }
+      --    }
       OP_HARD_LIGHT,
+      --  Represents the size of the Operator enum.
       OP_MAX);
    for Operator use
      (OP_SCREEN => 0,
@@ -38,10 +93,12 @@ package Godot.VisualShaderNodeColorOp is
    --  A new VisualShaderNodeColorOp, like VisualShaderNodeColorOp.new () in GDScript.
    function Create return VisualShaderNodeColorOp'Class;
 
+   --  An operator to be applied to the inputs.
    procedure Set_Operator
      (Self : Godot.VisualShaderNodeColorOp.VisualShaderNodeColorOp;
       Op   : Godot.VisualShaderNodeColorOp.Operator);
 
+   --  An operator to be applied to the inputs.
    function Get_Operator
      (Self : Godot.VisualShaderNodeColorOp.VisualShaderNodeColorOp) return Godot.VisualShaderNodeColorOp.Operator;
 
@@ -57,16 +114,26 @@ package Godot.VisualShaderNodeColorOp is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

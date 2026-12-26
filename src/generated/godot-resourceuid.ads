@@ -9,41 +9,70 @@ with Godot.Signals;
 
 package Godot.ResourceUID is
 
+   --  A singleton that manages the unique identifiers of all resources within a project.
+   --
+   --  Resource UIDs (Unique IDentifiers) allow the engine to keep references between resources intact, even if
+   --  files are renamed or moved. They can be accessed with uid://.
+   --  ResourceUID keeps track of all registered resource UIDs in a project, generates new UIDs, and converts
+   --  between their string and integer representations.
    type ResourceUID is new Godot.Object.Object with null record;
 
+   --  The value to use for an invalid UID, for example if the resource could not be loaded.
+   --  Its text representation is uid://<invalid>.
    INVALID_ID : constant := -1;
 
    --  The engine's one instance of this class.
    function Singleton return ResourceUID;
 
+   --  Converts the given UID to a uid:// string value.
    function Id_To_Text (Self : Godot.ResourceUID.ResourceUID; Id : Long_Long_Integer) return Godot.GString;
 
+   --  Extracts the UID value from the given uid:// string.
    function Text_To_Id (Self : Godot.ResourceUID.ResourceUID; Text_Id : Godot.GString) return Long_Long_Integer;
 
+   --  Generates a random resource UID which is guaranteed to be unique within the list of currently loaded UIDs.
+   --  In order for this UID to be registered, you must call Add_Id or Set_Id.
    function Create_Id (Self : Godot.ResourceUID.ResourceUID) return Long_Long_Integer;
 
+   --  Like Create_Id, but the UID is seeded with the provided Path and project name. UIDs generated for that
+   --  path will be always the same within the current project.
    function Create_Id_For_Path (Self : Godot.ResourceUID.ResourceUID; Path : Godot.GString) return Long_Long_Integer;
 
+   --  Returns whether the given UID value is known to the cache.
    function Has_Id (Self : Godot.ResourceUID.ResourceUID; Id : Long_Long_Integer) return Boolean;
 
+   --  Adds a new UID value which is mapped to the given resource path.
+   --  Fails with an error if the UID already exists, so be sure to check Has_Id beforehand, or use Set_Id
+   --  instead.
    procedure Add_Id
      (Self : Godot.ResourceUID.ResourceUID;
       Id   : Long_Long_Integer;
       Path : Godot.GString);
 
+   --  Updates the resource path of an existing UID.
+   --  Fails with an error if the UID does not exist, so be sure to check Has_Id beforehand, or use Add_Id
+   --  instead.
    procedure Set_Id
      (Self : Godot.ResourceUID.ResourceUID;
       Id   : Long_Long_Integer;
       Path : Godot.GString);
 
+   --  Returns the path that the given UID value refers to.
+   --  Fails with an error if the UID does not exist, so be sure to check Has_Id beforehand.
    function Get_Id_Path (Self : Godot.ResourceUID.ResourceUID; Id : Long_Long_Integer) return Godot.GString;
 
+   --  Removes a loaded UID value from the cache.
+   --  Fails with an error if the UID does not exist, so be sure to check Has_Id beforehand.
    procedure Remove_Id (Self : Godot.ResourceUID.ResourceUID; Id : Long_Long_Integer);
 
+   --  Converts the provided Uid to a path. Prints an error if the UID is invalid.
    function Uid_To_Path (Uid : Godot.GString) return Godot.GString;
 
+   --  Converts the provided resource Path to a UID. Returns the unchanged path if it has no associated UID.
    function Path_To_Uid (Path : Godot.GString) return Godot.GString;
 
+   --  Returns a path, converting Path_Or_Uid if necessary. Fails and returns an empty string if an invalid UID
+   --  is provided.
    function Ensure_Path (Path_Or_Uid : Godot.GString) return Godot.GString;
 
    --  The methods above, called on the Singleton.

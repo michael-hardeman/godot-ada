@@ -10,16 +10,27 @@ limited with Godot.CameraFeed;
 
 package Godot.CameraServer is
 
+   --  Server keeping track of different cameras accessible in Godot.
+   --
+   --  The CameraServer keeps track of different cameras accessible in Godot. These are external cameras such as
+   --  webcams or the cameras on your phone.
+   --  It is notably used to provide AR modules with a video feed from the camera.
+   --  Note: This class is currently only implemented on Linux, Android, macOS, and iOS. On other platforms no
+   --  CameraFeeds will be available. To get a CameraFeed on iOS, enable EditorExportPlatformIOS.modules/camera.
    type CameraServer is new Godot.Object.Object with null record;
 
    type FeedImage is
+      --  The RGBA camera image.
      (FEED_RGBA_IMAGE,
+      --  The CbCr component camera image.
       FEED_CBCR_IMAGE);
    for FeedImage use
      (FEED_RGBA_IMAGE => 0,
       FEED_CBCR_IMAGE => 1);
    for FeedImage'Size use 64;
+   --  The YCbCr (https://en.wikipedia.org/wiki/YCbCr) camera image.
    FEED_YCBCR_IMAGE : constant FeedImage := FEED_RGBA_IMAGE;
+   --  The Y component camera image.
    FEED_Y_IMAGE : constant FeedImage := FEED_RGBA_IMAGE;
 
    --  The engine's one instance of this class.
@@ -28,21 +39,48 @@ package Godot.CameraServer is
    --  A new CameraServer, like CameraServer.new () in GDScript.
    function Create return CameraServer'Class;
 
+   --  If true, the server is actively monitoring available camera feeds.
+   --  This has a performance cost, so only set it to true when you're actively accessing the camera.
+   --  Note: After setting it to true, you can receive updated camera feeds through the camera_feeds_updated
+   --  signal.
+   --
+   --    func _ready():
+   --        CameraServer.camera_feeds_updated.connect(_on_camera_feeds_updated)
+   --        CameraServer.monitoring_feeds = true
+   --
+   --    func _on_camera_feeds_updated():
+   --        var feeds = CameraServer.feeds()
    procedure Set_Monitoring_Feeds (Self : Godot.CameraServer.CameraServer; Is_Monitoring_Feeds : Boolean);
 
+   --  If true, the server is actively monitoring available camera feeds.
+   --  This has a performance cost, so only set it to true when you're actively accessing the camera.
+   --  Note: After setting it to true, you can receive updated camera feeds through the camera_feeds_updated
+   --  signal.
+   --
+   --    func _ready():
+   --        CameraServer.camera_feeds_updated.connect(_on_camera_feeds_updated)
+   --        CameraServer.monitoring_feeds = true
+   --
+   --    func _on_camera_feeds_updated():
+   --        var feeds = CameraServer.feeds()
    function Is_Monitoring_Feeds (Self : Godot.CameraServer.CameraServer) return Boolean;
 
+   --  Returns the CameraFeed corresponding to the camera with the given Index.
    function Get_Feed
      (Self  : Godot.CameraServer.CameraServer;
       Index : Integer) return Godot.CameraFeed.CameraFeed'Class;
 
+   --  Returns the number of CameraFeeds registered.
    function Get_Feed_Count (Self : Godot.CameraServer.CameraServer) return Integer;
 
+   --  Returns an array of CameraFeeds.
    --  Godot types: the result is Array[CameraFeed].
    function Feeds (Self : Godot.CameraServer.CameraServer) return Godot.GArray;
 
+   --  Adds the camera Feed to the camera server.
    procedure Add_Feed (Self : Godot.CameraServer.CameraServer; Feed : Godot.CameraFeed.CameraFeed'Class);
 
+   --  Removes the specified camera Feed.
    procedure Remove_Feed (Self : Godot.CameraServer.CameraServer; Feed : Godot.CameraFeed.CameraFeed'Class);
 
    --  The methods above, called on the Singleton.

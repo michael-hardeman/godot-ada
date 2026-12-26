@@ -11,6 +11,13 @@ with System;
 
 package Godot.PhysicsDirectSpaceState2DExtension is
 
+   --  Provides virtual methods that can be overridden to create custom PhysicsDirectSpaceState2D
+   --  implementations.
+   --
+   --  This class extends PhysicsDirectSpaceState2D by providing additional virtual methods that can be
+   --  overridden. When these methods are overridden, they will be called instead of the internal methods of the
+   --  physics server.
+   --  Intended for use with GDExtension to create custom implementations of PhysicsDirectSpaceState2D.
    type PhysicsDirectSpaceState2DExtension is new Godot.PhysicsDirectSpaceState2D.PhysicsDirectSpaceState2D
      with null record;
 

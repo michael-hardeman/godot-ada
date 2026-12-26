@@ -10,6 +10,11 @@ limited with Godot.TextServer;
 
 package Godot.TextServerManager is
 
+   --  A singleton for managing TextServer implementations.
+   --
+   --  TextServerManager is the API backend for loading, enumerating, and switching TextServers.
+   --  Note: Switching text server at runtime is possible, but will invalidate all fonts and text buffers. Make
+   --  sure to unload all controls, fonts, and themes before doing so.
    type TextServerManager is new Godot.Object.Object with null record;
 
    --  The engine's one instance of this class.
@@ -18,31 +23,39 @@ package Godot.TextServerManager is
    --  A new TextServerManager, like TextServerManager.new () in GDScript.
    function Create return TextServerManager'Class;
 
+   --  Registers a TextServer interface.
    procedure Add_Interface
      (Self            : Godot.TextServerManager.TextServerManager;
       Interface_Value : Godot.TextServer.TextServer'Class);
 
+   --  Returns the number of interfaces currently registered.
    function Get_Interface_Count (Self : Godot.TextServerManager.TextServerManager) return Integer;
 
+   --  Removes an interface. All fonts and shaped text caches should be freed before removing an interface.
    procedure Remove_Interface
      (Self            : Godot.TextServerManager.TextServerManager;
       Interface_Value : Godot.TextServer.TextServer'Class);
 
+   --  Returns the interface registered at a given index.
    function Get_Interface
      (Self : Godot.TextServerManager.TextServerManager;
       Idx  : Integer) return Godot.TextServer.TextServer'Class;
 
+   --  Returns a list of available interfaces, with the index and name of each interface.
    --  Godot types: the result is Array[Dictionary].
    function Get_Interfaces (Self : Godot.TextServerManager.TextServerManager) return Godot.GArray;
 
+   --  Finds an interface by its Name.
    function Find_Interface
      (Self : Godot.TextServerManager.TextServerManager;
       Name : Godot.GString) return Godot.TextServer.TextServer'Class;
 
+   --  Sets the primary TextServer interface.
    procedure Set_Primary_Interface
      (Self  : Godot.TextServerManager.TextServerManager;
       Index : Godot.TextServer.TextServer'Class);
 
+   --  Returns the primary TextServer interface currently in use.
    function Get_Primary_Interface
      (Self : Godot.TextServerManager.TextServerManager) return Godot.TextServer.TextServer'Class;
 

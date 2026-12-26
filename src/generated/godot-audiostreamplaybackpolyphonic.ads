@@ -12,10 +12,25 @@ limited with Godot.AudioStream;
 
 package Godot.AudioStreamPlaybackPolyphonic is
 
+   --  Playback instance for AudioStreamPolyphonic.
+   --
+   --  Playback instance for AudioStreamPolyphonic. After setting the stream property of AudioStreamPlayer,
+   --  AudioStreamPlayer2D, or AudioStreamPlayer3D, the playback instance can be obtained by calling
+   --  AudioStreamPlayer.Get_Stream_Playback, AudioStreamPlayer2D.Get_Stream_Playback or
+   --  AudioStreamPlayer3D.Get_Stream_Playback methods.
    type AudioStreamPlaybackPolyphonic is new Godot.AudioStreamPlayback.AudioStreamPlayback with null record;
 
+   --  Returned by Play_Stream in case it could not allocate a stream for playback.
    INVALID_ID : constant := -1;
 
+   --  Play an AudioStream at a given offset, volume, pitch scale, playback type, and bus. Playback starts
+   --  immediately.
+   --  The return value is a unique integer ID that is associated to this playback stream and which can be used
+   --  to control it.
+   --  This ID becomes invalid when the stream ends (if it does not loop), when the AudioStreamPlaybackPolyphonic
+   --  is stopped, or when Stop_Stream is called.
+   --  This function returns INVALID_ID if the amount of streams currently playing equals
+   --  AudioStreamPolyphonic.polyphony. If you need a higher amount of maximum polyphony, raise this value.
    function Play_Stream
      (Self          : Godot.AudioStreamPlaybackPolyphonic.AudioStreamPlaybackPolyphonic;
       Stream        : Godot.AudioStream.AudioStream'Class;
@@ -34,20 +49,26 @@ package Godot.AudioStreamPlaybackPolyphonic is
       Pitch_Scale : Float := 1.0;
       Bus         : Godot.StringName := "Master") return Long_Long_Integer;
 
+   --  Change the stream volume (in db). The Stream argument is an integer ID returned by Play_Stream.
    procedure Set_Stream_Volume
      (Self      : Godot.AudioStreamPlaybackPolyphonic.AudioStreamPlaybackPolyphonic;
       Stream    : Long_Long_Integer;
       Volume_Db : Float);
 
+   --  Change the stream pitch scale. The Stream argument is an integer ID returned by Play_Stream.
    procedure Set_Stream_Pitch_Scale
      (Self        : Godot.AudioStreamPlaybackPolyphonic.AudioStreamPlaybackPolyphonic;
       Stream      : Long_Long_Integer;
       Pitch_Scale : Float);
 
+   --  Returns true if the stream associated with the given integer ID is still playing. Check Play_Stream for
+   --  information on when this ID becomes invalid.
    function Is_Stream_Playing
      (Self   : Godot.AudioStreamPlaybackPolyphonic.AudioStreamPlaybackPolyphonic;
       Stream : Long_Long_Integer) return Boolean;
 
+   --  Stop a stream. The Stream argument is an integer ID returned by Play_Stream, which becomes invalid after
+   --  calling this function.
    procedure Stop_Stream
      (Self   : Godot.AudioStreamPlaybackPolyphonic.AudioStreamPlaybackPolyphonic;
       Stream : Long_Long_Integer);
@@ -64,29 +85,44 @@ package Godot.AudioStreamPlaybackPolyphonic is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize what happens when the playback starts at the given position, such
+      --  as by calling AudioStreamPlayer.Play. (Godot's _start; in full: Godot.AudioStreamPlayback.Extension)
       Start :
         access procedure
           (Self     : in out Extended;
            From_Pos : Long_Float) := null;
+      --  Override this method to customize what happens when the playback is stopped, such as by calling
+      --  AudioStreamPlayer.Stop. (Godot's _stop; in full: Godot.AudioStreamPlayback.Extension)
       Stop :
         access procedure
           (Self : in out Extended) := null;
+      --  Overridable method. Should return true if this playback is active and playing its audio stream.
+      --  (Godot's _is_playing; in full: Godot.AudioStreamPlayback.Extension)
       Is_Playing :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Overridable method. Should return how many times this audio stream has looped. Most built-in
+      --  playbacks always return 0. (Godot's _get_loop_count; in full: Godot.AudioStreamPlayback.Extension)
       Get_Loop_Count :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Overridable method. Should return the current progress along the audio stream, in seconds. (Godot's
+      --  _get_playback_position; in full: Godot.AudioStreamPlayback.Extension)
       Get_Playback_Position :
         access function
           (Self : in out Extended)
           return Long_Float := null;
+      --  Override this method to customize what happens when seeking this audio stream at the given Position,
+      --  such as by calling AudioStreamPlayer.Seek. (Godot's _seek; in full:
+      --  Godot.AudioStreamPlayback.Extension)
       Seek :
         access procedure
           (Self     : in out Extended;
            Position : Long_Float) := null;
+      --  Override this method to customize how the audio stream is mixed. This method is called even if the
+      --  playback is not active. (Godot's _mix; in full: Godot.AudioStreamPlayback.Extension)
       Mix :
         access function
           (Self       : in out Extended;
@@ -94,14 +130,22 @@ package Godot.AudioStreamPlaybackPolyphonic is
            Rate_Scale : Float;
            Frames     : Integer)
           return Integer := null;
+      --  Overridable method. Called whenever the audio stream is mixed if the playback is active and
+      --  AudioServer.Set_Enable_Tagging_Used_Audio_Streams has been set to true. Editor plugins may use this
+      --  method to "tag" the current position along the audio stream and display it in a preview. (Godot's
+      --  _tag_used_streams; in full: Godot.AudioStreamPlayback.Extension)
       Tag_Used_Streams :
         access procedure
           (Self : in out Extended) := null;
+      --  Set the current value of a playback parameter by name (see AudioStream.Get_Parameter_List). (Godot's
+      --  _set_parameter; in full: Godot.AudioStreamPlayback.Extension)
       Set_Parameter :
         access procedure
           (Self  : in out Extended;
            Name  : Godot.StringName;
            Value : Godot.Variant) := null;
+      --  Return the current value of a playback parameter by name (see AudioStream.Get_Parameter_List).
+      --  (Godot's _get_parameter; in full: Godot.AudioStreamPlayback.Extension)
       Get_Parameter :
         access function
           (Self : in out Extended;

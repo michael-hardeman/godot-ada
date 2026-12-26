@@ -9,13 +9,21 @@ with Godot.VisualShaderNodeParameter;
 
 package Godot.VisualShaderNodeIntParameter is
 
+   --  A visual shader node for shader parameter (uniform) of type int.
+   --
+   --  A VisualShaderNodeParameter of type int. Offers additional customization for range of accepted values.
    type VisualShaderNodeIntParameter is new Godot.VisualShaderNodeParameter.VisualShaderNodeParameter with null record;
 
    type Hint is
+      --  The parameter will not constrain its value.
      (HINT_NONE,
+      --  The parameter's value must be within the specified min/max range.
       HINT_RANGE,
+      --  The parameter's value must be within the specified range, with the given step between values.
       HINT_RANGE_STEP,
+      --  The parameter uses an enum to associate preset values to names in the editor.
       HINT_ENUM,
+      --  Represents the size of the Hint enum.
       HINT_MAX);
    for Hint use
      (HINT_NONE => 0,
@@ -28,44 +36,66 @@ package Godot.VisualShaderNodeIntParameter is
    --  A new VisualShaderNodeIntParameter, like VisualShaderNodeIntParameter.new () in GDScript.
    function Create return VisualShaderNodeIntParameter'Class;
 
+   --  Range hint of this node. Use it to customize valid parameter range.
    procedure Set_Hint
      (Self       : Godot.VisualShaderNodeIntParameter.VisualShaderNodeIntParameter;
       Hint_Value : Godot.VisualShaderNodeIntParameter.Hint);
 
+   --  Range hint of this node. Use it to customize valid parameter range.
    function Get_Hint
      (Self : Godot.VisualShaderNodeIntParameter.VisualShaderNodeIntParameter)
      return Godot.VisualShaderNodeIntParameter.Hint;
 
+   --  The minimum value this parameter can take. hint must be either HINT_RANGE or HINT_RANGE_STEP for this to
+   --  take effect.
    procedure Set_Min (Self : Godot.VisualShaderNodeIntParameter.VisualShaderNodeIntParameter; Value : Integer);
 
+   --  The minimum value this parameter can take. hint must be either HINT_RANGE or HINT_RANGE_STEP for this to
+   --  take effect.
    function Get_Min (Self : Godot.VisualShaderNodeIntParameter.VisualShaderNodeIntParameter) return Integer;
 
+   --  The maximum value this parameter can take. hint must be either HINT_RANGE or HINT_RANGE_STEP for this to
+   --  take effect.
    procedure Set_Max (Self : Godot.VisualShaderNodeIntParameter.VisualShaderNodeIntParameter; Value : Integer);
 
+   --  The maximum value this parameter can take. hint must be either HINT_RANGE or HINT_RANGE_STEP for this to
+   --  take effect.
    function Get_Max (Self : Godot.VisualShaderNodeIntParameter.VisualShaderNodeIntParameter) return Integer;
 
+   --  The step between parameter's values. Forces the parameter to be a multiple of the given value. hint must
+   --  be HINT_RANGE_STEP for this to take effect.
    procedure Set_Step (Self : Godot.VisualShaderNodeIntParameter.VisualShaderNodeIntParameter; Value : Integer);
 
+   --  The step between parameter's values. Forces the parameter to be a multiple of the given value. hint must
+   --  be HINT_RANGE_STEP for this to take effect.
    function Get_Step (Self : Godot.VisualShaderNodeIntParameter.VisualShaderNodeIntParameter) return Integer;
 
+   --  The names used for the enum select in the editor. hint must be HINT_ENUM for this to take effect.
    procedure Set_Enum_Names
      (Self  : Godot.VisualShaderNodeIntParameter.VisualShaderNodeIntParameter;
       Names : Godot.PackedStringArray);
 
+   --  The names used for the enum select in the editor. hint must be HINT_ENUM for this to take effect.
    function Get_Enum_Names
      (Self : Godot.VisualShaderNodeIntParameter.VisualShaderNodeIntParameter) return Godot.PackedStringArray;
 
+   --  If true, the node will have a custom default value.
    procedure Set_Default_Value_Enabled
      (Self    : Godot.VisualShaderNodeIntParameter.VisualShaderNodeIntParameter;
       Enabled : Boolean);
 
+   --  If true, the node will have a custom default value.
    function Is_Default_Value_Enabled
      (Self : Godot.VisualShaderNodeIntParameter.VisualShaderNodeIntParameter) return Boolean;
 
+   --  Default value of this parameter, which will be used if not set externally. default_value_enabled must be
+   --  enabled; defaults to 0 otherwise.
    procedure Set_Default_Value
      (Self  : Godot.VisualShaderNodeIntParameter.VisualShaderNodeIntParameter;
       Value : Integer);
 
+   --  Default value of this parameter, which will be used if not set externally. default_value_enabled must be
+   --  enabled; defaults to 0 otherwise.
    function Get_Default_Value (Self : Godot.VisualShaderNodeIntParameter.VisualShaderNodeIntParameter) return Integer;
 
    --  Make Extended, an Ada type derived from VisualShaderNodeIntParameter, a new Godot class named Name. Give
@@ -80,16 +110,26 @@ package Godot.VisualShaderNodeIntParameter is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

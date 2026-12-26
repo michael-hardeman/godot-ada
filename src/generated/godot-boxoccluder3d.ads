@@ -9,13 +9,19 @@ with Godot.Signals;
 
 package Godot.BoxOccluder3D is
 
+   --  Cuboid shape for use with occlusion culling in OccluderInstance3D.
+   --
+   --  BoxOccluder3D stores a cuboid shape that can be used by the engine's occlusion culling system.
+   --  See OccluderInstance3D's documentation for instructions on setting up occlusion culling.
    type BoxOccluder3D is new Godot.Occluder3D.Occluder3D with null record;
 
    --  A new BoxOccluder3D, like BoxOccluder3D.new () in GDScript.
    function Create return BoxOccluder3D'Class;
 
+   --  The box's size in 3D units.
    procedure Set_Size (Self : Godot.BoxOccluder3D.BoxOccluder3D; Size : Godot.Vector3);
 
+   --  The box's size in 3D units.
    function Get_Size (Self : Godot.BoxOccluder3D.BoxOccluder3D) return Godot.Vector3;
 
    --  Make Extended, an Ada type derived from BoxOccluder3D, a new Godot class named Name. Give the procedures
@@ -29,16 +35,26 @@ package Godot.BoxOccluder3D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

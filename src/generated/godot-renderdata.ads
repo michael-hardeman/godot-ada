@@ -11,16 +11,25 @@ limited with Godot.RenderSceneData;
 
 package Godot.RenderData is
 
+   --  Abstract render data object, holds frame data related to rendering a single frame of a viewport.
+   --
+   --  Abstract render data object, exists for the duration of rendering a single viewport. See also
+   --  RenderDataRD, RenderSceneData, and RenderSceneDataRD.
+   --  Note: This is an internal rendering server object. Do not instantiate this class from a script.
    type RenderData is new Godot.Object.Object with null record;
 
+   --  Returns the RenderSceneBuffers object managing the scene buffers for rendering this viewport.
    function Get_Render_Scene_Buffers
      (Self : Godot.RenderData.RenderData) return Godot.RenderSceneBuffers.RenderSceneBuffers'Class;
 
+   --  Returns the RenderSceneData object managing this frames scene data.
    function Get_Render_Scene_Data
      (Self : Godot.RenderData.RenderData) return Godot.RenderSceneData.RenderSceneData'Class;
 
+   --  Returns the RID of the environment object in the RenderingServer being used to render this viewport.
    function Get_Environment (Self : Godot.RenderData.RenderData) return Godot.RID;
 
+   --  Returns the RID of the camera attributes object in the RenderingServer being used to render this viewport.
    function Get_Camera_Attributes (Self : Godot.RenderData.RenderData) return Godot.RID;
 
    --  Make Extended, an Ada type derived from RenderData, a new Godot class named Name. Give the procedures that

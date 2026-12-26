@@ -12,11 +12,70 @@ limited with Godot.TLSOptions;
 
 package Godot.DTLSServer is
 
+   --  Helper class to implement a DTLS server.
+   --
+   --  This class is used to store the state of a DTLS server. Upon Setup it converts connected PacketPeerUDP to
+   --  PacketPeerDTLS accepting them via Take_Connection as DTLS clients. Under the hood, this class is used to
+   --  store the DTLS state and cookies of the server. The reason of why the state and cookies are needed is
+   --  outside of the scope of this documentation.
+   --  Below a small example of how to use it:
+   --
+   --    # server_node.gd
+   --    extends Node
+   --
+   --    var dtls = DTLSServer.new()
+   --    var server = UDPServer.new()
+   --    var peers = []
+   --
+   --    func _ready():
+   --        server.listen(4242)
+   --        var key = load("key.key") # Your private key.
+   --        var cert = load("cert.crt") # Your X509 certificate.
+   --        dtls.setup(TlsOptions.server(key, cert))
+   --
+   --    func _process(delta):
+   --        while server.is_connection_available():
+   --            var peer = server.take_connection()
+   --            var dtls_peer = dtls.take_connection(peer)
+   --            if dtls_peer.get_status() != PacketPeerDTLS.STATUS_HANDSHAKING:
+   --                continue # It is normal that 50% of the connections fails due to cookie exchange.
+   --            print("Peer connected!")
+   --            peers.append(dtls_peer)
+   --
+   --        for p in peers:
+   --            p.poll() # Must poll to update the state.
+   --            if p.get_status() == PacketPeerDTLS.STATUS_CONNECTED:
+   --                while p.get_available_packet_count() > 0:
+   --                    print("Received message from client: %s" % p.get_packet().get_string_from_utf8())
+   --                    p.put_packet("Hello DTLS client".to_utf8_buffer())
+   --
+   --
+   --    # client_node.gd
+   --    extends Node
+   --
+   --    var dtls = PacketPeerDTLS.new()
+   --    var udp = PacketPeerUDP.new()
+   --    var connected = false
+   --
+   --    func _ready():
+   --        udp.connect_to_host("127.0.0.1", 4242)
+   --        dtls.connect_to_peer(udp, false) # Use true in production for certificate validation!
+   --
+   --    func _process(delta):
+   --        dtls.poll()
+   --        if dtls.get_status() == PacketPeerDTLS.STATUS_CONNECTED:
+   --            if !connected:
+   --                # Try to contact server
+   --                dtls.put_packet("The answer is... 42!".to_utf8_buffer())
+   --            while dtls.get_available_packet_count() > 0:
+   --                print("Connected: %s" % dtls.get_packet().get_string_from_utf8())
+   --                connected = true
    type DTLSServer is new Godot.RefCounted.RefCounted with null record;
 
    --  A new DTLSServer, like DTLSServer.new () in GDScript.
    function Create return DTLSServer'Class;
 
+   --  Setup the DTLS server to use the given Server_Options. See TLSOptions.Server.
    function Setup
      (Self           : Godot.DTLSServer.DTLSServer;
       Server_Options : Godot.TLSOptions.TLSOptions'Class) return Godot.Global_Scope.Error;
@@ -24,6 +83,10 @@ package Godot.DTLSServer is
    --  Setup, raising Godot_Error unless the result is OK.
    procedure Setup (Self : Godot.DTLSServer.DTLSServer; Server_Options : Godot.TLSOptions.TLSOptions'Class);
 
+   --  Try to initiate the DTLS handshake with the given Udp_Peer which must be already connected (see
+   --  PacketPeerUDP.Connect_To_Host).
+   --  Note: You must check that the state of the return PacketPeerUDP is PacketPeerDTLS.STATUS_HANDSHAKING, as
+   --  it is normal that 50% of the new connections will be invalid due to cookie exchange.
    function Take_Connection
      (Self     : Godot.DTLSServer.DTLSServer;
       Udp_Peer : Godot.PacketPeerUDP.PacketPeerUDP'Class) return Godot.PacketPeerDTLS.PacketPeerDTLS'Class;

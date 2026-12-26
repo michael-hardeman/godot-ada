@@ -10,11 +10,20 @@ limited with Godot.Texture2D;
 
 package Godot.SkeletonProfile is
 
+   --  Base class for a profile of a virtual skeleton used as a target for retargeting.
+   --
+   --  This resource is used in EditorScenePostImport. Some parameters are referring to bones in Skeleton3D,
+   --  Skin, Animation, and some other nodes are rewritten based on the parameters of SkeletonProfile.
+   --  Note: These parameters need to be set only when creating a custom profile. In SkeletonProfileHumanoid,
+   --  they are defined internally as read-only values.
    type SkeletonProfile is new Godot.Resource.Resource with null record;
 
    type TailDirection is
+      --  Direction to the average coordinates of bone children.
      (TAIL_DIRECTION_AVERAGE_CHILDREN,
+      --  Direction to the coordinates of specified bone child.
       TAIL_DIRECTION_SPECIFIC_CHILD,
+      --  Direction is not calculated.
       TAIL_DIRECTION_END);
    for TailDirection use
      (TAIL_DIRECTION_AVERAGE_CHILDREN => 0,
@@ -25,99 +34,152 @@ package Godot.SkeletonProfile is
    --  A new SkeletonProfile, like SkeletonProfile.new () in GDScript.
    function Create return SkeletonProfile'Class;
 
+   --  A bone name that will be used as the root bone in AnimationTree. This should be the bone of the parent of
+   --  hips that exists at the world origin.
    procedure Set_Root_Bone (Self : Godot.SkeletonProfile.SkeletonProfile; Bone_Name : Godot.StringName);
 
+   --  A bone name that will be used as the root bone in AnimationTree. This should be the bone of the parent of
+   --  hips that exists at the world origin.
    function Get_Root_Bone (Self : Godot.SkeletonProfile.SkeletonProfile) return Godot.StringName;
 
+   --  A bone name which will use model's height as the coefficient for normalization. For example,
+   --  SkeletonProfileHumanoid defines it as Hips.
    procedure Set_Scale_Base_Bone (Self : Godot.SkeletonProfile.SkeletonProfile; Bone_Name : Godot.StringName);
 
+   --  A bone name which will use model's height as the coefficient for normalization. For example,
+   --  SkeletonProfileHumanoid defines it as Hips.
    function Get_Scale_Base_Bone (Self : Godot.SkeletonProfile.SkeletonProfile) return Godot.StringName;
 
+   --  The amount of groups of bones in retargeting section's BoneMap editor. For example,
+   --  SkeletonProfileHumanoid has 4 groups.
+   --  This property exists to separate the bone list into several sections in the editor.
    procedure Set_Group_Size (Self : Godot.SkeletonProfile.SkeletonProfile; Size : Integer);
 
+   --  The amount of groups of bones in retargeting section's BoneMap editor. For example,
+   --  SkeletonProfileHumanoid has 4 groups.
+   --  This property exists to separate the bone list into several sections in the editor.
    function Get_Group_Size (Self : Godot.SkeletonProfile.SkeletonProfile) return Integer;
 
+   --  Returns the name of the group at Group_Idx that will be the drawing group in the BoneMap editor.
    function Get_Group_Name
      (Self      : Godot.SkeletonProfile.SkeletonProfile;
       Group_Idx : Integer) return Godot.StringName;
 
+   --  Sets the name of the group at Group_Idx that will be the drawing group in the BoneMap editor.
    procedure Set_Group_Name
      (Self       : Godot.SkeletonProfile.SkeletonProfile;
       Group_Idx  : Integer;
       Group_Name : Godot.StringName);
 
+   --  Returns the texture of the group at Group_Idx that will be the drawing group background image in the
+   --  BoneMap editor.
    function Get_Texture
      (Self      : Godot.SkeletonProfile.SkeletonProfile;
       Group_Idx : Integer) return Godot.Texture2D.Texture2D'Class;
 
+   --  Sets the texture of the group at Group_Idx that will be the drawing group background image in the BoneMap
+   --  editor.
    procedure Set_Texture
      (Self      : Godot.SkeletonProfile.SkeletonProfile;
       Group_Idx : Integer;
       Texture   : Godot.Texture2D.Texture2D'Class);
 
+   --  The amount of bones in retargeting section's BoneMap editor. For example, SkeletonProfileHumanoid has 56
+   --  bones.
+   --  The size of elements in BoneMap updates when changing this property in its assigned SkeletonProfile.
    procedure Set_Bone_Size (Self : Godot.SkeletonProfile.SkeletonProfile; Size : Integer);
 
+   --  The amount of bones in retargeting section's BoneMap editor. For example, SkeletonProfileHumanoid has 56
+   --  bones.
+   --  The size of elements in BoneMap updates when changing this property in its assigned SkeletonProfile.
    function Get_Bone_Size (Self : Godot.SkeletonProfile.SkeletonProfile) return Integer;
 
+   --  Returns the bone index that matches Bone_Name as its name.
    function Find_Bone (Self : Godot.SkeletonProfile.SkeletonProfile; Bone_Name : Godot.StringName) return Integer;
 
+   --  Returns the name of the bone at Bone_Idx that will be the key name in the BoneMap.
+   --  In the retargeting process, the returned bone name is the bone name of the target skeleton.
    function Get_Bone_Name (Self : Godot.SkeletonProfile.SkeletonProfile; Bone_Idx : Integer) return Godot.StringName;
 
+   --  Sets the name of the bone at Bone_Idx that will be the key name in the BoneMap.
+   --  In the retargeting process, the setting bone name is the bone name of the target skeleton.
    procedure Set_Bone_Name
      (Self      : Godot.SkeletonProfile.SkeletonProfile;
       Bone_Idx  : Integer;
       Bone_Name : Godot.StringName);
 
+   --  Returns the name of the bone which is the parent to the bone at Bone_Idx. The result is empty if the bone
+   --  has no parent.
    function Get_Bone_Parent
      (Self     : Godot.SkeletonProfile.SkeletonProfile;
       Bone_Idx : Integer) return Godot.StringName;
 
+   --  Sets the bone with name Bone_Parent as the parent of the bone at Bone_Idx. If an empty string is passed,
+   --  then the bone has no parent.
    procedure Set_Bone_Parent
      (Self        : Godot.SkeletonProfile.SkeletonProfile;
       Bone_Idx    : Integer;
       Bone_Parent : Godot.StringName);
 
+   --  Returns the tail direction of the bone at Bone_Idx.
    function Get_Tail_Direction
      (Self     : Godot.SkeletonProfile.SkeletonProfile;
       Bone_Idx : Integer) return Godot.SkeletonProfile.TailDirection;
 
+   --  Sets the tail direction of the bone at Bone_Idx.
+   --  Note: This only specifies the method of calculation. The actual coordinates required should be stored in
+   --  an external skeleton, so the calculation itself needs to be done externally.
    procedure Set_Tail_Direction
      (Self           : Godot.SkeletonProfile.SkeletonProfile;
       Bone_Idx       : Integer;
       Tail_Direction : Godot.SkeletonProfile.TailDirection);
 
+   --  Returns the name of the bone which is the tail of the bone at Bone_Idx.
    function Get_Bone_Tail (Self : Godot.SkeletonProfile.SkeletonProfile; Bone_Idx : Integer) return Godot.StringName;
 
+   --  Sets the bone with name Bone_Tail as the tail of the bone at Bone_Idx.
    procedure Set_Bone_Tail
      (Self      : Godot.SkeletonProfile.SkeletonProfile;
       Bone_Idx  : Integer;
       Bone_Tail : Godot.StringName);
 
+   --  Returns the reference pose transform for bone Bone_Idx.
    function Get_Reference_Pose
      (Self     : Godot.SkeletonProfile.SkeletonProfile;
       Bone_Idx : Integer) return Godot.Transform3D;
 
+   --  Sets the reference pose transform for bone Bone_Idx.
    procedure Set_Reference_Pose
      (Self      : Godot.SkeletonProfile.SkeletonProfile;
       Bone_Idx  : Integer;
       Bone_Name : Godot.Transform3D);
 
+   --  Returns the offset of the bone at Bone_Idx that will be the button position in the BoneMap editor.
+   --  This is the offset with origin at the top left corner of the square.
    function Get_Handle_Offset (Self : Godot.SkeletonProfile.SkeletonProfile; Bone_Idx : Integer) return Godot.Vector2;
 
+   --  Sets the offset of the bone at Bone_Idx that will be the button position in the BoneMap editor.
+   --  This is the offset with origin at the top left corner of the square.
    procedure Set_Handle_Offset
      (Self          : Godot.SkeletonProfile.SkeletonProfile;
       Bone_Idx      : Integer;
       Handle_Offset : Godot.Vector2);
 
+   --  Returns the group of the bone at Bone_Idx.
    function Get_Group (Self : Godot.SkeletonProfile.SkeletonProfile; Bone_Idx : Integer) return Godot.StringName;
 
+   --  Sets the group of the bone at Bone_Idx.
    procedure Set_Group
      (Self     : Godot.SkeletonProfile.SkeletonProfile;
       Bone_Idx : Integer;
       Group    : Godot.StringName);
 
+   --  Returns whether the bone at Bone_Idx is required for retargeting.
+   --  This value is used by the bone map editor. If this method returns true, and no bone is assigned, the
+   --  handle color will be red on the bone map editor.
    function Is_Required (Self : Godot.SkeletonProfile.SkeletonProfile; Bone_Idx : Integer) return Boolean;
 
+   --  Sets the required status for bone Bone_Idx to Required.
    procedure Set_Required
      (Self     : Godot.SkeletonProfile.SkeletonProfile;
       Bone_Idx : Integer;
@@ -134,16 +196,26 @@ package Godot.SkeletonProfile is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

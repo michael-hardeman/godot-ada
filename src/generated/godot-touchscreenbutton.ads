@@ -13,10 +13,23 @@ limited with Godot.Texture2D;
 
 package Godot.TouchScreenButton is
 
+   --  Button for touch screen devices for gameplay use.
+   --
+   --  TouchScreenButton allows you to create on-screen buttons for touch devices. It's intended for gameplay
+   --  use, such as a unit you have to touch to move. Unlike Button, TouchScreenButton supports multitouch out of
+   --  the box. Several TouchScreenButtons can be pressed at the same time with touch input.
+   --  This node inherits from Node2D. Unlike with Control nodes, you cannot set anchors on it. If you want to
+   --  create menus or user interfaces, you may want to use Button nodes instead. To make button nodes react to
+   --  touch events, you can enable ProjectSettings.input_devices/pointing/emulate_mouse_from_touch in the
+   --  Project Settings.
+   --  You can configure TouchScreenButton to be visible only on touch devices, helping you develop your game
+   --  both for desktop and mobile devices.
    type TouchScreenButton is new Godot.Node2D.Node2D with null record;
 
    type VisibilityMode is
+      --  Always visible.
      (VISIBILITY_ALWAYS,
+      --  Visible on touch screens only.
       VISIBILITY_TOUCHSCREEN_ONLY);
    for VisibilityMode use
      (VISIBILITY_ALWAYS => 0,
@@ -26,51 +39,76 @@ package Godot.TouchScreenButton is
    --  A new TouchScreenButton, like TouchScreenButton.new () in GDScript.
    function Create return TouchScreenButton'Class;
 
+   --  The button's texture for the normal state.
    procedure Set_Texture_Normal
      (Self    : Godot.TouchScreenButton.TouchScreenButton;
       Texture : Godot.Texture2D.Texture2D'Class);
 
+   --  The button's texture for the normal state.
    function Get_Texture_Normal
      (Self : Godot.TouchScreenButton.TouchScreenButton) return Godot.Texture2D.Texture2D'Class;
 
+   --  The button's texture for the pressed state.
    procedure Set_Texture_Pressed
      (Self    : Godot.TouchScreenButton.TouchScreenButton;
       Texture : Godot.Texture2D.Texture2D'Class);
 
+   --  The button's texture for the pressed state.
    function Get_Texture_Pressed
      (Self : Godot.TouchScreenButton.TouchScreenButton) return Godot.Texture2D.Texture2D'Class;
 
+   --  The button's bitmask.
    procedure Set_Bitmask (Self : Godot.TouchScreenButton.TouchScreenButton; Bitmask : Godot.BitMap.BitMap'Class);
 
+   --  The button's bitmask.
    function Get_Bitmask (Self : Godot.TouchScreenButton.TouchScreenButton) return Godot.BitMap.BitMap'Class;
 
+   --  The button's shape.
    procedure Set_Shape (Self : Godot.TouchScreenButton.TouchScreenButton; Shape : Godot.Shape2D.Shape2D'Class);
 
+   --  The button's shape.
    function Get_Shape (Self : Godot.TouchScreenButton.TouchScreenButton) return Godot.Shape2D.Shape2D'Class;
 
+   --  If true, the button's shape is centered in the provided texture. If no texture is used, this property has
+   --  no effect.
    procedure Set_Shape_Centered (Self : Godot.TouchScreenButton.TouchScreenButton; Bool : Boolean);
 
+   --  If true, the button's shape is centered in the provided texture. If no texture is used, this property has
+   --  no effect.
    function Is_Shape_Centered (Self : Godot.TouchScreenButton.TouchScreenButton) return Boolean;
 
+   --  If true, the button's shape is visible in the editor.
    procedure Set_Shape_Visible (Self : Godot.TouchScreenButton.TouchScreenButton; Bool : Boolean);
 
+   --  If true, the button's shape is visible in the editor.
    function Is_Shape_Visible (Self : Godot.TouchScreenButton.TouchScreenButton) return Boolean;
 
+   --  The button's action. Actions can be handled with InputEventAction.
    procedure Set_Action (Self : Godot.TouchScreenButton.TouchScreenButton; Action : Godot.GString);
 
+   --  The button's action. Actions can be handled with InputEventAction.
    function Get_Action (Self : Godot.TouchScreenButton.TouchScreenButton) return Godot.GString;
 
+   --  The button's visibility mode.
    procedure Set_Visibility_Mode
      (Self : Godot.TouchScreenButton.TouchScreenButton;
       Mode : Godot.TouchScreenButton.VisibilityMode);
 
+   --  The button's visibility mode.
    function Get_Visibility_Mode
      (Self : Godot.TouchScreenButton.TouchScreenButton) return Godot.TouchScreenButton.VisibilityMode;
 
+   --  If true, the pressed and released signals are emitted whenever a pressed finger goes in and out of the
+   --  button, even if the pressure started outside the active area of the button.
+   --  Note: This is a "pass-by" (not "bypass") press mode.
    procedure Set_Passby_Press (Self : Godot.TouchScreenButton.TouchScreenButton; Enabled : Boolean);
 
+   --  If true, the pressed and released signals are emitted whenever a pressed finger goes in and out of the
+   --  button, even if the pressure started outside the active area of the button.
+   --  Note: This is a "pass-by" (not "bypass") press mode.
    function Is_Passby_Press_Enabled (Self : Godot.TouchScreenButton.TouchScreenButton) return Boolean;
 
+   --  Returns true if this button is currently pressed.
    function Is_Pressed (Self : Godot.TouchScreenButton.TouchScreenButton) return Boolean;
 
    --  Make Extended, an Ada type derived from TouchScreenButton, a new Godot class named Name. Give the
@@ -85,50 +123,87 @@ package Godot.TouchScreenButton is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when CanvasItem has been requested to redraw (after Queue_Redraw is called, either manually
+      --  or by the engine). (Godot's _draw; in full: Godot.CanvasItem.Extension)
       Draw :
         access procedure
           (Self : in out Extended) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

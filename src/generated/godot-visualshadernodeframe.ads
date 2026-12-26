@@ -9,35 +9,55 @@ with Godot.VisualShaderNodeResizableBase;
 
 package Godot.VisualShaderNodeFrame is
 
+   --  A frame other visual shader nodes can be attached to for better organization.
+   --
+   --  A rectangular frame that can be used to group visual shader nodes together to improve organization.
+   --  Nodes attached to the frame will move with it when it is dragged and it can automatically resize to
+   --  enclose all attached nodes.
+   --  Its title, description and color can be customized.
    type VisualShaderNodeFrame is new Godot.VisualShaderNodeResizableBase.VisualShaderNodeResizableBase with null record;
 
    --  A new VisualShaderNodeFrame, like VisualShaderNodeFrame.new () in GDScript.
    function Create return VisualShaderNodeFrame'Class;
 
+   --  The title of the node.
    procedure Set_Title (Self : Godot.VisualShaderNodeFrame.VisualShaderNodeFrame; Title : Godot.GString);
 
+   --  The title of the node.
    function Get_Title (Self : Godot.VisualShaderNodeFrame.VisualShaderNodeFrame) return Godot.GString;
 
+   --  If true, the frame will be tinted with the color specified in tint_color.
    procedure Set_Tint_Color_Enabled (Self : Godot.VisualShaderNodeFrame.VisualShaderNodeFrame; Enable : Boolean);
 
+   --  If true, the frame will be tinted with the color specified in tint_color.
    function Is_Tint_Color_Enabled (Self : Godot.VisualShaderNodeFrame.VisualShaderNodeFrame) return Boolean;
 
+   --  The color of the frame when tint_color_enabled is true.
    procedure Set_Tint_Color (Self : Godot.VisualShaderNodeFrame.VisualShaderNodeFrame; Color_Value : Godot.Color);
 
+   --  The color of the frame when tint_color_enabled is true.
    function Get_Tint_Color (Self : Godot.VisualShaderNodeFrame.VisualShaderNodeFrame) return Godot.Color;
 
+   --  If true, the frame will automatically resize to enclose all attached nodes.
    procedure Set_Autoshrink_Enabled (Self : Godot.VisualShaderNodeFrame.VisualShaderNodeFrame; Enable : Boolean);
 
+   --  If true, the frame will automatically resize to enclose all attached nodes.
    function Is_Autoshrink_Enabled (Self : Godot.VisualShaderNodeFrame.VisualShaderNodeFrame) return Boolean;
 
+   --  Adds a node to the list of nodes attached to the frame. Should not be called directly, use the
+   --  VisualShader.Attach_Node_To_Frame method instead.
    procedure Add_Attached_Node (Self : Godot.VisualShaderNodeFrame.VisualShaderNodeFrame; Node : Integer);
 
+   --  Removes a node from the list of nodes attached to the frame. Should not be called directly, use the
+   --  VisualShader.Detach_Node_From_Frame method instead.
    procedure Remove_Attached_Node (Self : Godot.VisualShaderNodeFrame.VisualShaderNodeFrame; Node : Integer);
 
+   --  The list of nodes attached to the frame.
    procedure Set_Attached_Nodes
      (Self           : Godot.VisualShaderNodeFrame.VisualShaderNodeFrame;
       Attached_Nodes : Godot.PackedInt32Array);
 
+   --  The list of nodes attached to the frame.
    function Get_Attached_Nodes
      (Self : Godot.VisualShaderNodeFrame.VisualShaderNodeFrame) return Godot.PackedInt32Array;
 
@@ -53,16 +73,26 @@ package Godot.VisualShaderNodeFrame is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

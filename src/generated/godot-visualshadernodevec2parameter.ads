@@ -9,22 +9,29 @@ with Godot.VisualShaderNodeParameter;
 
 package Godot.VisualShaderNodeVec2Parameter is
 
+   --  A Vector2 parameter to be used within the visual shader graph.
+   --
+   --  Translated to uniform vec2 in the shader language.
    type VisualShaderNodeVec2Parameter is new Godot.VisualShaderNodeParameter.VisualShaderNodeParameter with null record;
 
    --  A new VisualShaderNodeVec2Parameter, like VisualShaderNodeVec2Parameter.new () in GDScript.
    function Create return VisualShaderNodeVec2Parameter'Class;
 
+   --  Enables usage of the default_value.
    procedure Set_Default_Value_Enabled
      (Self    : Godot.VisualShaderNodeVec2Parameter.VisualShaderNodeVec2Parameter;
       Enabled : Boolean);
 
+   --  Enables usage of the default_value.
    function Is_Default_Value_Enabled
      (Self : Godot.VisualShaderNodeVec2Parameter.VisualShaderNodeVec2Parameter) return Boolean;
 
+   --  A default value to be assigned within the shader.
    procedure Set_Default_Value
      (Self  : Godot.VisualShaderNodeVec2Parameter.VisualShaderNodeVec2Parameter;
       Value : Godot.Vector2);
 
+   --  A default value to be assigned within the shader.
    function Get_Default_Value
      (Self : Godot.VisualShaderNodeVec2Parameter.VisualShaderNodeVec2Parameter) return Godot.Vector2;
 
@@ -40,16 +47,26 @@ package Godot.VisualShaderNodeVec2Parameter is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

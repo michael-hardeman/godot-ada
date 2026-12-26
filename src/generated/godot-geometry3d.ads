@@ -9,6 +9,10 @@ with Godot.Signals;
 
 package Godot.Geometry3D is
 
+   --  Provides methods for some common 3D geometric operations.
+   --
+   --  Provides a set of helper functions to create geometric shapes, compute intersections between shapes, and
+   --  process various other geometric operations in 3D.
    type Geometry3D is new Godot.Object.Object with null record;
 
    --  The engine's one instance of this class.
@@ -17,14 +21,21 @@ package Godot.Geometry3D is
    --  A new Geometry3D, like Geometry3D.new () in GDScript.
    function Create return Geometry3D'Class;
 
+   --  Calculates and returns all the vertex points of a convex shape defined by an array of Planes.
    --  Godot types: Planes is Array[Plane].
    function Compute_Convex_Mesh_Points
      (Self   : Godot.Geometry3D.Geometry3D;
       Planes : Godot.GArray) return Godot.PackedVector3Array;
 
+   --  Returns an array with 6 Planes that describe the sides of a box centered at the origin. The box size is
+   --  defined by Extents, which represents one (positive) corner of the box (i.e. half its actual size).
    --  Godot types: the result is Array[Plane].
    function Build_Box_Planes (Self : Godot.Geometry3D.Geometry3D; Extents : Godot.Vector3) return Godot.GArray;
 
+   --  Returns an array of Planes closely bounding a faceted cylinder centered at the origin with radius Radius
+   --  and height Height. The parameter Sides defines how many planes will be generated for the round part of the
+   --  cylinder. The parameter Axis describes the axis along which the cylinder is oriented (0 for X, 1 for Y, 2
+   --  for Z).
    --  Godot types: the result is Array[Plane].
    function Build_Cylinder_Planes
      (Self   : Godot.Geometry3D.Geometry3D;
@@ -33,6 +44,10 @@ package Godot.Geometry3D is
       Sides  : Integer;
       Axis   : Godot.Vector3_Axis := Godot.AXIS_Z) return Godot.GArray;
 
+   --  Returns an array of Planes closely bounding a faceted capsule centered at the origin with radius Radius
+   --  and height Height. The parameter Sides defines how many planes will be generated for the side part of the
+   --  capsule, whereas Lats gives the number of latitudinal steps at the bottom and top of the capsule. The
+   --  parameter Axis describes the axis along which the capsule is oriented (0 for X, 1 for Y, 2 for Z).
    --  Godot types: the result is Array[Plane].
    function Build_Capsule_Planes
      (Self   : Godot.Geometry3D.Geometry3D;
@@ -42,6 +57,9 @@ package Godot.Geometry3D is
       Lats   : Integer;
       Axis   : Godot.Vector3_Axis := Godot.AXIS_Z) return Godot.GArray;
 
+   --  Given the two 3D segments (P_1, P_2) and (Q_1, Q_2), finds those two points on the two segments that are
+   --  closest to each other. Returns a PackedVector3Array that contains this point on (P_1, P_2) as well the
+   --  accompanying point on (Q_1, Q_2).
    function Get_Closest_Points_Between_Segments
      (Self : Godot.Geometry3D.Geometry3D;
       P_1  : Godot.Vector3;
@@ -49,18 +67,28 @@ package Godot.Geometry3D is
       Q_1  : Godot.Vector3;
       Q_2  : Godot.Vector3) return Godot.PackedVector3Array;
 
+   --  Returns the 3D point on the 3D segment (S_1, S_2) that is closest to Point. The returned point will always
+   --  be inside the specified segment.
    function Get_Closest_Point_To_Segment
      (Self  : Godot.Geometry3D.Geometry3D;
       Point : Godot.Vector3;
       S_1   : Godot.Vector3;
       S_2   : Godot.Vector3) return Godot.Vector3;
 
+   --  Returns the 3D point on the 3D line defined by (S_1, S_2) that is closest to Point. The returned point can
+   --  be inside the segment (S_1, S_2) or outside of it, i.e. somewhere on the line extending from the segment.
    function Get_Closest_Point_To_Segment_Uncapped
      (Self  : Godot.Geometry3D.Geometry3D;
       Point : Godot.Vector3;
       S_1   : Godot.Vector3;
       S_2   : Godot.Vector3) return Godot.Vector3;
 
+   --  Returns a Vector3 containing weights based on how close a 3D position (Point) is to a triangle's different
+   --  vertices (A, B and C). This is useful for interpolating between the data of different vertices in a
+   --  triangle. One example use case is using this to smoothly rotate over a mesh instead of relying solely on
+   --  face normals.
+   --  Here is a more detailed explanation of barycentric coordinates.
+   --  (https://en.wikipedia.org/wiki/Barycentric_coordinate_system)
    function Get_Triangle_Barycentric_Coords
      (Self  : Godot.Geometry3D.Geometry3D;
       Point : Godot.Vector3;
@@ -68,6 +96,8 @@ package Godot.Geometry3D is
       B     : Godot.Vector3;
       C     : Godot.Vector3) return Godot.Vector3;
 
+   --  Tests if the 3D ray starting at From with the direction of Dir intersects the triangle specified by A, B
+   --  and C. If yes, returns the point of intersection as Vector3. If no intersection takes place, returns null.
    function Ray_Intersects_Triangle
      (Self : Godot.Geometry3D.Geometry3D;
       From : Godot.Vector3;
@@ -76,6 +106,8 @@ package Godot.Geometry3D is
       B    : Godot.Vector3;
       C    : Godot.Vector3) return Godot.Variant;
 
+   --  Tests if the segment (From, To) intersects the triangle A, B, C. If yes, returns the point of intersection
+   --  as Vector3. If no intersection takes place, returns null.
    function Segment_Intersects_Triangle
      (Self : Godot.Geometry3D.Geometry3D;
       From : Godot.Vector3;
@@ -84,6 +116,9 @@ package Godot.Geometry3D is
       B    : Godot.Vector3;
       C    : Godot.Vector3) return Godot.Variant;
 
+   --  Checks if the segment (From, To) intersects the sphere that is located at Sphere_Position and has radius
+   --  Sphere_Radius. If no, returns an empty PackedVector3Array. If yes, returns a PackedVector3Array containing
+   --  the point of intersection and the sphere's normal at the point of intersection.
    function Segment_Intersects_Sphere
      (Self            : Godot.Geometry3D.Geometry3D;
       From            : Godot.Vector3;
@@ -91,6 +126,9 @@ package Godot.Geometry3D is
       Sphere_Position : Godot.Vector3;
       Sphere_Radius   : Float) return Godot.PackedVector3Array;
 
+   --  Checks if the segment (From, To) intersects the cylinder with height Height that is centered at the origin
+   --  and has radius Radius. If no, returns an empty PackedVector3Array. If an intersection takes place, the
+   --  returned array contains the point of intersection and the cylinder's normal at the point of intersection.
    function Segment_Intersects_Cylinder
      (Self   : Godot.Geometry3D.Geometry3D;
       From   : Godot.Vector3;
@@ -98,6 +136,9 @@ package Godot.Geometry3D is
       Height : Float;
       Radius : Float) return Godot.PackedVector3Array;
 
+   --  Given a convex hull defined though the Planes in the array Planes, tests if the segment (From, To)
+   --  intersects with that hull. If an intersection is found, returns a PackedVector3Array containing the point
+   --  the intersection and the hull's normal. Otherwise, returns an empty array.
    --  Godot types: Planes is Array[Plane].
    function Segment_Intersects_Convex
      (Self   : Godot.Geometry3D.Geometry3D;
@@ -105,11 +146,18 @@ package Godot.Geometry3D is
       To     : Godot.Vector3;
       Planes : Godot.GArray) return Godot.PackedVector3Array;
 
+   --  Clips the polygon defined by the points in Points against the Plane and returns the points of the clipped
+   --  polygon.
    function Clip_Polygon
      (Self        : Godot.Geometry3D.Geometry3D;
       Points      : Godot.PackedVector3Array;
       Plane_Value : Godot.Plane) return Godot.PackedVector3Array;
 
+   --  Tetrahedralizes the volume specified by a discrete set of Points in 3D space, ensuring that no point lies
+   --  within the circumsphere of any resulting tetrahedron. The method returns a PackedInt32Array where each
+   --  tetrahedron consists of four consecutive point indices into the Points array (resulting in an array with n
+   --  * 4 elements, where n is the number of tetrahedra found). If the tetrahedralization is unsuccessful, an
+   --  empty PackedInt32Array is returned.
    function Tetrahedralize_Delaunay
      (Self   : Godot.Geometry3D.Geometry3D;
       Points : Godot.PackedVector3Array) return Godot.PackedInt32Array;

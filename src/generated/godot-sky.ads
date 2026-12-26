@@ -10,16 +10,28 @@ limited with Godot.Material;
 
 package Godot.Sky is
 
+   --  Defines a 3D environment's background by using a Material.
+   --
+   --  The Sky class uses a Material to render a 3D environment's background and the light it emits by updating
+   --  the reflection/radiance cubemaps.
    type Sky is new Godot.Resource.Resource with null record;
 
    type RadianceSize is
+      --  Radiance texture size is 32x32 pixels.
      (RADIANCE_SIZE_32,
+      --  Radiance texture size is 64x64 pixels.
       RADIANCE_SIZE_64,
+      --  Radiance texture size is 128x128 pixels.
       RADIANCE_SIZE_128,
+      --  Radiance texture size is 256x256 pixels.
       RADIANCE_SIZE_256,
+      --  Radiance texture size is 512x512 pixels.
       RADIANCE_SIZE_512,
+      --  Radiance texture size is 1024x1024 pixels.
       RADIANCE_SIZE_1024,
+      --  Radiance texture size is 2048x2048 pixels.
       RADIANCE_SIZE_2048,
+      --  Represents the size of the RadianceSize enum.
       RADIANCE_SIZE_MAX);
    for RadianceSize use
      (RADIANCE_SIZE_32 => 0,
@@ -33,9 +45,28 @@ package Godot.Sky is
    for RadianceSize'Size use 64;
 
    type ProcessMode is
+      --  Automatically selects the appropriate process mode based on your sky shader. If your shader uses
+      --  TIME or POSITION, this will use PROCESS_MODE_REALTIME. If your shader uses any of the LIGHT_*
+      --  variables or any custom uniforms, this uses PROCESS_MODE_INCREMENTAL. Otherwise, this defaults to
+      --  PROCESS_MODE_QUALITY.
      (PROCESS_MODE_AUTOMATIC,
+      --  Uses high quality importance sampling to process the radiance map. In general, this results in much
+      --  higher quality than PROCESS_MODE_REALTIME but takes much longer to generate. This should not be used
+      --  if you plan on changing the sky at runtime. If you are finding that the reflection is not blurry
+      --  enough and is showing sparkles or fireflies, try increasing
+      --  ProjectSettings.rendering/reflections/sky_reflections/ggx_samples.
       PROCESS_MODE_QUALITY,
+      --  Uses the same high quality importance sampling to process the radiance map as PROCESS_MODE_QUALITY,
+      --  but updates over several frames. The number of frames is determined by
+      --  ProjectSettings.rendering/reflections/sky_reflections/roughness_layers. Use this when you need
+      --  highest quality radiance maps, but have a sky that updates slowly.
       PROCESS_MODE_INCREMENTAL,
+      --  Uses the fast filtering algorithm to process the radiance map. In general this results in lower
+      --  quality, but substantially faster run times. If you need better quality, but still need to update
+      --  the sky every frame, consider turning on
+      --  ProjectSettings.rendering/reflections/sky_reflections/fast_filter_high_quality.
+      --  Note: The fast filtering algorithm is limited to 256x256 cubemaps, so radiance_size must be set to
+      --  RADIANCE_SIZE_256. Otherwise, a warning is printed and the overridden radiance size is ignored.
       PROCESS_MODE_REALTIME);
    for ProcessMode use
      (PROCESS_MODE_AUTOMATIC => 0,
@@ -47,16 +78,34 @@ package Godot.Sky is
    --  A new Sky, like Sky.new () in GDScript.
    function Create return Sky'Class;
 
+   --  The Sky's radiance map size. The higher the radiance map size, the more detailed the lighting from the Sky
+   --  will be.
+   --  Note: Some hardware will have trouble with higher radiance sizes, especially RADIANCE_SIZE_512 and above.
+   --  Only use such high values on high-end hardware.
    procedure Set_Radiance_Size (Self : Godot.Sky.Sky; Size : Godot.Sky.RadianceSize);
 
+   --  The Sky's radiance map size. The higher the radiance map size, the more detailed the lighting from the Sky
+   --  will be.
+   --  Note: Some hardware will have trouble with higher radiance sizes, especially RADIANCE_SIZE_512 and above.
+   --  Only use such high values on high-end hardware.
    function Get_Radiance_Size (Self : Godot.Sky.Sky) return Godot.Sky.RadianceSize;
 
+   --  The method for generating the radiance map from the sky. The radiance map is a cubemap with increasingly
+   --  blurry versions of the sky corresponding to different levels of roughness. Radiance maps can be expensive
+   --  to calculate.
    procedure Set_Process_Mode (Self : Godot.Sky.Sky; Mode : Godot.Sky.ProcessMode);
 
+   --  The method for generating the radiance map from the sky. The radiance map is a cubemap with increasingly
+   --  blurry versions of the sky corresponding to different levels of roughness. Radiance maps can be expensive
+   --  to calculate.
    function Get_Process_Mode (Self : Godot.Sky.Sky) return Godot.Sky.ProcessMode;
 
+   --  Material used to draw the background. Can be PanoramaSkyMaterial, ProceduralSkyMaterial,
+   --  PhysicalSkyMaterial, or even a ShaderMaterial if you want to use your own custom shader.
    procedure Set_Material (Self : Godot.Sky.Sky; Material_Value : Godot.Material.Material'Class);
 
+   --  Material used to draw the background. Can be PanoramaSkyMaterial, ProceduralSkyMaterial,
+   --  PhysicalSkyMaterial, or even a ShaderMaterial if you want to use your own custom shader.
    function Get_Material (Self : Godot.Sky.Sky) return Godot.Material.Material'Class;
 
    --  Make Extended, an Ada type derived from Sky, a new Godot class named Name. Give the procedures that
@@ -70,16 +119,26 @@ package Godot.Sky is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

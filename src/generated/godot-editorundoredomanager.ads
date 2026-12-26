@@ -10,11 +10,34 @@ limited with Godot.UndoRedo;
 
 package Godot.EditorUndoRedoManager is
 
+   --  Manages undo history of scenes opened in the editor.
+   --
+   --  EditorUndoRedoManager is a manager for UndoRedo objects associated with edited scenes. Each scene has its
+   --  own undo history and EditorUndoRedoManager ensures that each action performed in the editor gets
+   --  associated with a proper scene. For actions not related to scenes (ProjectSettings edits, external
+   --  resources, etc.), a separate global history is used.
+   --  The usage is mostly the same as UndoRedo. You create and commit actions and the manager automatically
+   --  decides under-the-hood what scenes it belongs to. The scene is deduced based on the first operation in an
+   --  action, using the object from the operation. The rules are as follows:
+   --  - If the object is a Node, use the currently edited scene;
+   --  - If the object is a built-in resource, use the scene from its path;
+   --  - If the object is external resource or anything else, use global history.
+   --  This guessing can sometimes yield false results, so you can provide a custom context object when creating
+   --  an action.
+   --  EditorUndoRedoManager is intended to be used by Godot editor plugins. You can obtain it using
+   --  EditorPlugin.Get_Undo_Redo. For non-editor uses or plugins that don't need to integrate with the editor's
+   --  undo history, use UndoRedo instead.
+   --  The manager's API is mostly the same as in UndoRedo, so you can refer to its documentation for more
+   --  examples. The main difference is that EditorUndoRedoManager uses object + method name for actions, instead
+   --  of Callable.
    type EditorUndoRedoManager is new Godot.Object.Object with null record;
 
    type SpecialHistory is
+      --  Invalid "null" history. It's a special value, not associated with any object.
      (INVALID_HISTORY,
+      --  History associated with remote inspector. Used when live editing a running project.
       REMOTE_HISTORY,
+      --  Global history not associated with any scene, but with external resources etc.
       GLOBAL_HISTORY);
    for SpecialHistory use
      (INVALID_HISTORY => -99,
@@ -22,6 +45,17 @@ package Godot.EditorUndoRedoManager is
       GLOBAL_HISTORY => 0);
    for SpecialHistory'Size use 64;
 
+   --  Create a new action. After this is called, do all your calls to Add_Do_Method, Add_Undo_Method,
+   --  Add_Do_Property, and Add_Undo_Property, then commit the action with Commit_Action.
+   --  The way actions are merged is dictated by the Merge_Mode argument.
+   --  If Custom_Context object is provided, it will be used for deducing target history (instead of using the
+   --  first operation).
+   --  The way undo operation are ordered in actions is dictated by Backward_Undo_Ops. When Backward_Undo_Ops is
+   --  false undo option are ordered in the same order they were added. Which means the first operation to be
+   --  added will be the first to be undone.
+   --  If Mark_Unsaved is false, the action will not mark the history as unsaved. This is useful for example for
+   --  actions that change a selection, or a setting that will be saved automatically. Otherwise, this should be
+   --  left to true if the action requires saving by the user or if it can cause data loss when left unsaved.
    procedure Create_Action
      (Self              : Godot.EditorUndoRedoManager.EditorUndoRedoManager;
       Name              : Godot.GString;
@@ -37,52 +71,91 @@ package Godot.EditorUndoRedoManager is
       Backward_Undo_Ops : Boolean := False;
       Mark_Unsaved      : Boolean := True);
 
+   --  Commits the action. If Execute is true (default), all "do" methods/properties are called/set when this
+   --  function is called.
    procedure Commit_Action (Self : Godot.EditorUndoRedoManager.EditorUndoRedoManager; Execute : Boolean := True);
 
+   --  Returns true if the EditorUndoRedoManager is currently committing the action, i.e. running its "do" method
+   --  or property change (see Commit_Action).
    function Is_Committing_Action (Self : Godot.EditorUndoRedoManager.EditorUndoRedoManager) return Boolean;
 
+   --  Forces the next operation (e.g. Add_Do_Method) to use the action's history rather than guessing it from
+   --  the object. This is sometimes needed when a history can't be correctly determined, like for a nested
+   --  resource that doesn't have a path yet.
+   --  This method should only be used when absolutely necessary, otherwise it might cause invalid history state.
+   --  For most of complex cases, the custom_context parameter of Create_Action is sufficient.
    procedure Force_Fixed_History (Self : Godot.EditorUndoRedoManager.EditorUndoRedoManager);
 
+   --  Register a method that will be called when the action is committed (i.e. the "do" action).
+   --  If this is the first operation, the Object will be used to deduce target undo history.
    procedure Add_Do_Method
      (Self         : Godot.EditorUndoRedoManager.EditorUndoRedoManager;
       Object_Value : Godot.Object.Object'Class;
       Method       : Godot.StringName;
       Arguments    : Godot.Variant_Array := Godot.NO_VARIANTS);
 
+   --  Register a method that will be called when the action is undone (i.e. the "undo" action).
+   --  If this is the first operation, the Object will be used to deduce target undo history.
    procedure Add_Undo_Method
      (Self         : Godot.EditorUndoRedoManager.EditorUndoRedoManager;
       Object_Value : Godot.Object.Object'Class;
       Method       : Godot.StringName;
       Arguments    : Godot.Variant_Array := Godot.NO_VARIANTS);
 
+   --  Register a property value change for "do".
+   --  If this is the first operation, the Object will be used to deduce target undo history.
    procedure Add_Do_Property
      (Self         : Godot.EditorUndoRedoManager.EditorUndoRedoManager;
       Object_Value : Godot.Object.Object'Class;
       Property     : Godot.StringName;
       Value        : Godot.Variant);
 
+   --  Register a property value change for "undo".
+   --  If this is the first operation, the Object will be used to deduce target undo history.
    procedure Add_Undo_Property
      (Self         : Godot.EditorUndoRedoManager.EditorUndoRedoManager;
       Object_Value : Godot.Object.Object'Class;
       Property     : Godot.StringName;
       Value        : Godot.Variant);
 
+   --  Register a reference for "do" that will be erased if the "do" history is lost. This is useful mostly for
+   --  new nodes created for the "do" call. Do not use for resources.
    procedure Add_Do_Reference
      (Self         : Godot.EditorUndoRedoManager.EditorUndoRedoManager;
       Object_Value : Godot.Object.Object'Class);
 
+   --  Register a reference for "undo" that will be erased if the "undo" history is lost. This is useful mostly
+   --  for nodes removed with the "do" call (not the "undo" call!).
    procedure Add_Undo_Reference
      (Self         : Godot.EditorUndoRedoManager.EditorUndoRedoManager;
       Object_Value : Godot.Object.Object'Class);
 
+   --  Returns the history ID deduced from the given Object. It can be used with Get_History_Undo_Redo.
    function Get_Object_History_Id
      (Self         : Godot.EditorUndoRedoManager.EditorUndoRedoManager;
       Object_Value : Godot.Object.Object'Class) return Integer;
 
+   --  Returns the UndoRedo object associated with the given history Id.
+   --  Id above 0 are mapped to the opened scene tabs (but it doesn't match their order). Id of 0 or lower have
+   --  special meaning (see SpecialHistory).
+   --  Best used with Get_Object_History_Id. This method is only provided in case you need some more advanced
+   --  methods of UndoRedo (but keep in mind that directly operating on the UndoRedo object might affect editor's
+   --  stability).
    function Get_History_Undo_Redo
      (Self : Godot.EditorUndoRedoManager.EditorUndoRedoManager;
       Id   : Integer) return Godot.UndoRedo.UndoRedo'Class;
 
+   --  Clears the given undo history. You can clear history for a specific scene, global history, or for all
+   --  histories at once (except REMOTE_HISTORY) if Id is INVALID_HISTORY.
+   --  If Increase_Version is true, the undo history version will be increased, marking it as unsaved. Useful for
+   --  operations that modify the scene, but don't support undo.
+   --
+   --    var scene_root = EditorInterface.get_edited_scene_root()
+   --    var undo_redo = EditorInterface.get_editor_undo_redo()
+   --    undo_redo.clear_history(undo_redo.get_object_history_id(scene_root))
+   --
+   --  Note: If you want to mark an edited scene as unsaved without clearing its history, use
+   --  EditorInterface.Mark_Scene_As_Unsaved instead.
    procedure Clear_History
      (Self             : Godot.EditorUndoRedoManager.EditorUndoRedoManager;
       Id               : Integer := -99;

@@ -11,6 +11,17 @@ with Interfaces;
 
 package Godot.EditorSceneFormatImporterBlend is
 
+   --  Importer for Blender's .blend scene file format.
+   --
+   --  Imports Blender scenes in the .blend file format through the glTF 2.0 3D import pipeline. This importer
+   --  requires Blender to be installed by the user, so that it can be used to export the scene as glTF 2.0.
+   --  The location of the Blender binary is set via the EditorSettings.filesystem/import/blender/blender_path
+   --  setting.
+   --  This importer is only used if ProjectSettings.filesystem/import/blender/enabled is enabled, otherwise
+   --  .blend files present in the project folder are not imported.
+   --  Blend import requires Blender 3.0.
+   --  Internally, the EditorSceneFormatImporterBlend uses the Blender glTF "Use Original" mode to reference
+   --  external textures.
    type EditorSceneFormatImporterBlend is new Godot.EditorSceneFormatImporter.EditorSceneFormatImporter
      with null record;
 
@@ -29,10 +40,14 @@ package Godot.EditorSceneFormatImporterBlend is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Return supported file extensions for this scene importer. (Godot's _get_extensions; in full:
+      --  Godot.EditorSceneFormatImporter.Extension)
       Get_Extensions :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Perform the bulk of the scene import logic here, for example using GLTFDocument or FBXDocument.
+      --  (Godot's _import_scene; in full: Godot.EditorSceneFormatImporter.Extension)
       Import_Scene :
         access function
           (Self    : in out Extended;
@@ -40,10 +55,15 @@ package Godot.EditorSceneFormatImporterBlend is
            Flags   : Interfaces.Unsigned_32;
            Options : Godot.Dictionary)
           return Godot.Object.Object'Class := null;
+      --  Override to add general import options. These will appear in the main import dock on the editor. Add
+      --  options via Add_Import_Option and Add_Import_Option_Advanced. (Godot's _get_import_options; in full:
+      --  Godot.EditorSceneFormatImporter.Extension)
       Get_Import_Options :
         access procedure
           (Self : in out Extended;
            Path : Godot.GString) := null;
+      --  Should return true to show the given option, false to hide the given option, or null to ignore.
+      --  (Godot's _get_option_visibility; in full: Godot.EditorSceneFormatImporter.Extension)
       Get_Option_Visibility :
         access function
           (Self          : in out Extended;

@@ -10,21 +10,31 @@ with Interfaces;
 
 package Godot.OpenXRStructureBase is
 
+   --  Object for storing OpenXR structure data.
+   --
+   --  Object for storing OpenXR structure data that is passed when calling into OpenXR APIs.
    type OpenXRStructureBase is new Godot.RefCounted.RefCounted with null record;
 
    --  A new OpenXRStructureBase, like OpenXRStructureBase.new () in GDScript.
    function Create return OpenXRStructureBase'Class;
 
+   --  Returns the structure pointer (any OpenXR structure that has an XrStructureType) used for this structure.
+   --  The pointer is valid as long as the instance exists.
    function Get_Header
      (Self : Godot.OpenXRStructureBase.OpenXRStructureBase;
       Next : Interfaces.Unsigned_64) return Interfaces.Unsigned_64;
 
+   --  Returns the structure type (OpenXR XrStructureType) used for this structure.
    function Get_Structure_Type (Self : Godot.OpenXRStructureBase.OpenXRStructureBase) return Interfaces.Unsigned_64;
 
+   --  Setting another structure object here chains these structures together to extend the API functionality.
+   --  Consult the OpenXR documentation for which structures can be used with a given API call.
    procedure Set_Next
      (Self   : Godot.OpenXRStructureBase.OpenXRStructureBase;
       Entity : Godot.OpenXRStructureBase.OpenXRStructureBase'Class);
 
+   --  Setting another structure object here chains these structures together to extend the API functionality.
+   --  Consult the OpenXR documentation for which structures can be used with a given API call.
    function Get_Next
      (Self : Godot.OpenXRStructureBase.OpenXRStructureBase)
      return Godot.OpenXRStructureBase.OpenXRStructureBase'Class;

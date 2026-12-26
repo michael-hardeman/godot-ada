@@ -10,50 +10,94 @@ limited with Godot.JavaScriptObject;
 
 package Godot.JavaScriptBridge is
 
+   --  Singleton that connects the engine with the browser's JavaScript context in Web export.
+   --
+   --  The JavaScriptBridge singleton is implemented only in the Web export. It's used to access the browser's
+   --  JavaScript context. This allows interaction with embedding pages or calling third-party JavaScript APIs.
+   --  Note: This singleton can be disabled at build-time to improve security. By default, the JavaScriptBridge
+   --  singleton is enabled. Official export templates also have the JavaScriptBridge singleton enabled. See
+   --  Compiling for the Web ($DOCS_URL/engine_details/development/compiling/compiling_for_web.html) in the
+   --  documentation for more information.
    type JavaScriptBridge is new Godot.Object.Object with null record;
 
    --  The engine's one instance of this class.
    function Singleton return JavaScriptBridge;
 
+   --  Execute the string Code as JavaScript code within the browser window. This is a call to the actual global
+   --  JavaScript function [code skip-lint]eval()[/code].
+   --  If Use_Global_Execution_Context is true, the code will be evaluated in the global execution context.
+   --  Otherwise, it is evaluated in the execution context of a function within the engine's runtime environment.
    function Eval
      (Self                         : Godot.JavaScriptBridge.JavaScriptBridge;
       Code                         : Godot.GString;
       Use_Global_Execution_Context : Boolean := False) return Godot.Variant;
 
+   --  Returns an interface to a JavaScript object that can be used by scripts. The Interface_Value must be a
+   --  valid property of the JavaScript window. The callback must accept a single Array argument, which will
+   --  contain the JavaScript arguments. See JavaScriptObject for usage.
    function Get_Interface
      (Self            : Godot.JavaScriptBridge.JavaScriptBridge;
       Interface_Value : Godot.GString) return Godot.JavaScriptObject.JavaScriptObject'Class;
 
+   --  Creates a reference to a Callable that can be used as a callback by JavaScript. The reference must be kept
+   --  until the callback happens, or it won't be called at all. See JavaScriptObject for usage.
+   --  Note: The callback function must take exactly one Array argument, which is going to be the JavaScript
+   --  arguments object (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/arguments)
+   --  converted to an array.
    function Create_Callback
      (Self           : Godot.JavaScriptBridge.JavaScriptBridge;
       Callable_Value : Godot.Callable) return Godot.JavaScriptObject.JavaScriptObject'Class;
 
+   --  Returns true if the given Javascript_Object is of type ArrayBuffer
+   --  (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer), DataView
+   --  (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView), or one of the
+   --  many typed array objects
+   --  (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray).
    function Is_Js_Buffer
      (Self              : Godot.JavaScriptBridge.JavaScriptBridge;
       Javascript_Object : Godot.JavaScriptObject.JavaScriptObject'Class) return Boolean;
 
+   --  Returns a copy of Javascript_Buffer's contents as a PackedByteArray. See also Is_Js_Buffer.
    function Js_Buffer_To_Packed_Byte_Array
      (Self              : Godot.JavaScriptBridge.JavaScriptBridge;
       Javascript_Buffer : Godot.JavaScriptObject.JavaScriptObject'Class) return Godot.PackedByteArray;
 
+   --  Creates a new JavaScript object using the new constructor. The Object must a valid property of the
+   --  JavaScript window. See JavaScriptObject for usage.
    function Create_Object
      (Self      : Godot.JavaScriptBridge.JavaScriptBridge;
       Object    : Godot.GString;
       Arguments : Godot.Variant_Array := Godot.NO_VARIANTS) return Godot.Variant;
 
+   --  Prompts the user to download a file containing the specified Buffer. The file will have the given Name and
+   --  Mime type.
+   --  Note: The browser may override the MIME type (https://en.wikipedia.org/wiki/Media_type) provided based on
+   --  the file Name's extension.
+   --  Note: Browsers might block the download if Download_Buffer is not being called from a user interaction
+   --  (e.g. button click).
+   --  Note: Browsers might ask the user for permission or block the download if multiple download requests are
+   --  made in a quick succession.
    procedure Download_Buffer
      (Self   : Godot.JavaScriptBridge.JavaScriptBridge;
       Buffer : Godot.PackedByteArray;
       Name   : Godot.GString;
       Mime   : Godot.GString := "application/octet-stream");
 
+   --  Returns true if a new version of the progressive web app is waiting to be activated.
+   --  Note: Only relevant when exported as a Progressive Web App.
    function Pwa_Needs_Update (Self : Godot.JavaScriptBridge.JavaScriptBridge) return Boolean;
 
+   --  Performs the live update of the progressive web app. Forcing the new version to be installed and the page
+   --  to be reloaded.
+   --  Note: Your application will be reloaded in all browser tabs.
+   --  Note: Only relevant when exported as a Progressive Web App and Pwa_Needs_Update returns true.
    function Pwa_Update (Self : Godot.JavaScriptBridge.JavaScriptBridge) return Godot.Global_Scope.Error;
 
    --  Pwa_Update, raising Godot_Error unless the result is OK.
    procedure Pwa_Update (Self : Godot.JavaScriptBridge.JavaScriptBridge);
 
+   --  Force synchronization of the persistent file system (when enabled).
+   --  Note: This is only useful for modules or extensions that can't use FileAccess to write files.
    procedure Force_Fs_Sync (Self : Godot.JavaScriptBridge.JavaScriptBridge);
 
    --  The methods above, called on the Singleton.

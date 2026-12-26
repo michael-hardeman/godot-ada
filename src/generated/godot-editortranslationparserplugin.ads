@@ -9,6 +9,61 @@ with Godot.Signals;
 
 package Godot.EditorTranslationParserPlugin is
 
+   --  Plugin for adding custom parsers to extract strings that are to be translated from custom files (.csv,
+   --  .json etc.).
+   --
+   --  EditorTranslationParserPlugin is invoked when a file is being parsed to extract strings that require
+   --  translation. To define the parsing and string extraction logic, override the Parse_File method in script.
+   --  The return value should be an Array of PackedStringArrays, one for each extracted translatable string.
+   --  Each entry should contain [msgid, msgctxt, msgid_plural, comment, source_line], where all except msgid are
+   --  optional. Empty strings will be ignored.
+   --  The extracted strings will be written into a translation template file selected by user under "Template
+   --  Generation" in "Localization" tab in "Project Settings" menu.
+   --  Below shows an example of a custom parser that extracts strings from a CSV file to write into a template.
+   --
+   --    @tool
+   --    extends EditorTranslationParserPlugin
+   --
+   --    func _parse_file(path):
+   --        var ret: Array[PackedStringArray] = []
+   --        var file = FileAccess.open(path, FileAccess.READ)
+   --        var text = file.get_as_text()
+   --        var split_strs = text.split(",", false)
+   --        for s in split_strs:
+   --            ret.append(PackedStringArray([s]))
+   --            #print("Extracted string: " + s)
+   --
+   --        return ret
+   --
+   --    func _get_recognized_extensions():
+   --        return ["csv"]
+   --
+   --  To add a translatable string associated with a context, plural, comment, or source line:
+   --
+   --    # This will add a message with msgid "Test 1", msgctxt "context", msgid_plural "test 1 plurals", comment "test 
+   --  1 comment", and source line "7".
+   --    ret.append(PackedStringArray(["Test 1", "context", "test 1 plurals", "test 1 comment", "7"]))
+   --    # This will add a message with msgid "A test without context" and msgid_plural "plurals".
+   --    ret.append(PackedStringArray(["A test without context", "", "plurals"]))
+   --    # This will add a message with msgid "Only with context" and msgctxt "a friendly context".
+   --    ret.append(PackedStringArray(["Only with context", "a friendly context"]))
+   --
+   --  Note: If you override parsing logic for standard script types (GDScript, C#, etc.), it would be better to
+   --  load the path argument using ResourceLoader.Load. This is because built-in scripts are loaded as Resource
+   --  type, not FileAccess type. For example:
+   --
+   --    func _parse_file(path):
+   --        var res = ResourceLoader.load(path, "Script")
+   --        var text = res.source_code
+   --        # Parsing logic.
+   --
+   --    func _get_recognized_extensions():
+   --        return ["gd"]
+   --
+   --  Alternatively, the plugin can directly modify the final list of strings, by implementing
+   --  Customize_Strings.
+   --  To use EditorTranslationParserPlugin, register it using the EditorPlugin.Add_Translation_Parser_Plugin
+   --  method first.
    type EditorTranslationParserPlugin is new Godot.RefCounted.RefCounted with null record;
 
    --  A new EditorTranslationParserPlugin, like EditorTranslationParserPlugin.new () in GDScript.
@@ -26,15 +81,32 @@ package Godot.EditorTranslationParserPlugin is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to define a custom parsing logic to extract the translatable strings.
       Parse_File :
         access function
           (Self : in out Extended;
            Path : Godot.GString)
           return Godot.GArray := null;
+      --  Gets the list of file extensions to associate with this parser, e.g. ["csv"].
       Get_Recognized_Extensions :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called after parsing all files. You can modify the Strings array to add or remove entries from the
+      --  final list of strings, then return it after modifications. Each entry is a PackedStringArray like
+      --  explained in the EditorTranslationParserPlugin's description.
+      --
+      --    @tool
+      --    extends EditorTranslationParserPlugin
+      --
+      --    func _customize_strings(strings):
+      --        # Add new string.
+      --        strings.append(["Test 1", "context", "test 1 plurals", "test 1 comment"])
+      --
+      --        # Remove all strings that begin with $.
+      --        strings = strings.filter(func(s): return not s[0].begins_with("$"))
+      --
+      --        return strings
       Customize_Strings :
         access function
           (Self    : in out Extended;

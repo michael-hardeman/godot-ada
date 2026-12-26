@@ -12,31 +12,46 @@ limited with Godot.PhysicsDirectSpaceState3D;
 
 package Godot.World3D is
 
+   --  A resource that holds all components of a 3D world, such as a visual scenario and a physics space.
+   --
+   --  Class that has everything pertaining to a world: A physics space, a visual scenario, and a sound space. 3D
+   --  nodes register their resources into the current 3D world.
    type World3D is new Godot.Resource.Resource with null record;
 
    --  A new World3D, like World3D.new () in GDScript.
    function Create return World3D'Class;
 
+   --  The World3D's physics space.
    function Get_Space (Self : Godot.World3D.World3D) return Godot.RID;
 
+   --  The RID of this world's navigation map. Used by the NavigationServer3D.
    function Get_Navigation_Map (Self : Godot.World3D.World3D) return Godot.RID;
 
+   --  The World3D's visual scenario.
    function Get_Scenario (Self : Godot.World3D.World3D) return Godot.RID;
 
+   --  The World3D's Environment.
    procedure Set_Environment (Self : Godot.World3D.World3D; Env : Godot.Environment.Environment'Class);
 
+   --  The World3D's Environment.
    function Get_Environment (Self : Godot.World3D.World3D) return Godot.Environment.Environment'Class;
 
+   --  The World3D's fallback environment will be used if environment fails or is missing.
    procedure Set_Fallback_Environment (Self : Godot.World3D.World3D; Env : Godot.Environment.Environment'Class);
 
+   --  The World3D's fallback environment will be used if environment fails or is missing.
    function Get_Fallback_Environment (Self : Godot.World3D.World3D) return Godot.Environment.Environment'Class;
 
+   --  The default CameraAttributes resource to use if none set on the Camera3D.
    procedure Set_Camera_Attributes
      (Self       : Godot.World3D.World3D;
       Attributes : Godot.CameraAttributes.CameraAttributes'Class);
 
+   --  The default CameraAttributes resource to use if none set on the Camera3D.
    function Get_Camera_Attributes (Self : Godot.World3D.World3D) return Godot.CameraAttributes.CameraAttributes'Class;
 
+   --  Direct access to the world's physics 3D space state. Used for querying current and potential collisions.
+   --  When using multi-threaded physics, access is limited to Node.Physics_Process in the main thread.
    function Get_Direct_Space_State
      (Self : Godot.World3D.World3D) return Godot.PhysicsDirectSpaceState3D.PhysicsDirectSpaceState3D'Class;
 
@@ -51,16 +66,26 @@ package Godot.World3D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

@@ -10,18 +10,32 @@ limited with Godot.AudioEffectInstance;
 
 package Godot.AudioEffectEQ is
 
+   --  Base class for audio equalizers (EQ). Gives you control over frequencies.
+   --  Use it to create a custom equalizer if AudioEffectEQ6, AudioEffectEQ10, or AudioEffectEQ21 don't fit your
+   --  needs.
+   --
+   --  An "equalizer" gives you control over the gain of frequencies in the entire spectrum, by allowing their
+   --  adjustment through bands. A band is a point in the frequency spectrum, and each band means a division of
+   --  the spectrum that can be adjusted.
+   --  Use equalizers to compensate for existing deficiencies in the audio, make room for other elements, or
+   --  remove undesirable frequencies. AudioEffectEQs are useful on the Master bus to balance the entire mix or
+   --  give it more character. They are also useful when a game is run on a mobile device, to adjust the mix to
+   --  that kind of speakers (it can be disabled when headphones are plugged in).
    type AudioEffectEQ is new Godot.AudioEffect.AudioEffect with null record;
 
    --  A new AudioEffectEQ, like AudioEffectEQ.new () in GDScript.
    function Create return AudioEffectEQ'Class;
 
+   --  Sets band's gain at the specified index, in dB.
    procedure Set_Band_Gain_Db
      (Self      : Godot.AudioEffectEQ.AudioEffectEQ;
       Band_Idx  : Integer;
       Volume_Db : Float);
 
+   --  Returns the band's gain at the specified index, in dB.
    function Get_Band_Gain_Db (Self : Godot.AudioEffectEQ.AudioEffectEQ; Band_Idx : Integer) return Float;
 
+   --  Returns the number of bands of the equalizer.
    function Get_Band_Count (Self : Godot.AudioEffectEQ.AudioEffectEQ) return Integer;
 
    --  Make Extended, an Ada type derived from AudioEffectEQ, a new Godot class named Name. Give the procedures
@@ -35,20 +49,33 @@ package Godot.AudioEffectEQ is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the AudioEffectInstance created when this effect is applied on a
+      --  bus in the editor's Audio panel, or through AudioServer.Add_Bus_Effect. (Godot's _instantiate; in
+      --  full: Godot.AudioEffect.Extension)
       Instantiate :
         access function
           (Self : in out Extended)
           return Godot.AudioEffectInstance.AudioEffectInstance'Class := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

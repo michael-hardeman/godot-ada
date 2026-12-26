@@ -9,12 +9,20 @@ with Godot.Signals;
 
 package Godot.Geometry2D is
 
+   --  Provides methods for some common 2D geometric operations.
+   --
+   --  Provides a set of helper functions to create geometric shapes, compute intersections between shapes, and
+   --  process various other geometric operations in 2D.
    type Geometry2D is new Godot.Object.Object with null record;
 
    type PolyBooleanOperation is
+      --  Create regions where either subject or clip polygons (or both) are filled.
      (OPERATION_UNION,
+      --  Create regions where subject polygons are filled except where clip polygons are filled.
       OPERATION_DIFFERENCE,
+      --  Create regions where both subject and clip polygons are filled.
       OPERATION_INTERSECTION,
+      --  Create regions where either subject or clip polygons are filled but not where both are filled.
       OPERATION_XOR);
    for PolyBooleanOperation use
      (OPERATION_UNION => 0,
@@ -24,8 +32,14 @@ package Godot.Geometry2D is
    for PolyBooleanOperation'Size use 64;
 
    type PolyJoinType is
+      --  Squaring is applied uniformally at all convex edge joins at 1 * delta.
      (JOIN_SQUARE,
+      --  While flattened paths can never perfectly trace an arc, they are approximated by a series of arc
+      --  chords.
       JOIN_ROUND,
+      --  There's a necessary limit to mitered joins since offsetting edges that join at very acute angles
+      --  will produce excessively long and narrow "spikes". For any given edge join, when miter offsetting
+      --  would exceed that maximum distance, "square" joining is applied.
       JOIN_MITER);
    for PolyJoinType use
      (JOIN_SQUARE => 0,
@@ -34,10 +48,15 @@ package Godot.Geometry2D is
    for PolyJoinType'Size use 64;
 
    type PolyEndType is
+      --  Endpoints are joined using the PolyJoinType value and the path filled as a polygon.
      (END_POLYGON,
+      --  Endpoints are joined using the PolyJoinType value and the path filled as a polyline.
       END_JOINED,
+      --  Endpoints are squared off with no extension.
       END_BUTT,
+      --  Endpoints are squared off and extended by delta units.
       END_SQUARE,
+      --  Endpoints are rounded off and extended by delta units.
       END_ROUND);
    for PolyEndType use
      (END_POLYGON => 0,
@@ -53,12 +72,18 @@ package Godot.Geometry2D is
    --  A new Geometry2D, like Geometry2D.new () in GDScript.
    function Create return Geometry2D'Class;
 
+   --  Returns true if Point is inside the circle or if it's located exactly on the circle's boundary, otherwise
+   --  returns false.
    function Is_Point_In_Circle
      (Self            : Godot.Geometry2D.Geometry2D;
       Point           : Godot.Vector2;
       Circle_Position : Godot.Vector2;
       Circle_Radius   : Float) return Boolean;
 
+   --  Given the 2D segment (Segment_From, Segment_To), returns the position on the segment (as a number between
+   --  0 and 1) at which the segment hits the circle that is located at position Circle_Position and has radius
+   --  Circle_Radius. If the segment does not intersect the circle, -1 is returned (this is also the case if the
+   --  line extending the segment would intersect the circle, but the segment does not).
    function Segment_Intersects_Circle
      (Self            : Godot.Geometry2D.Geometry2D;
       Segment_From    : Godot.Vector2;
@@ -66,6 +91,9 @@ package Godot.Geometry2D is
       Circle_Position : Godot.Vector2;
       Circle_Radius   : Float) return Float;
 
+   --  Checks if two line segments intersect, with line a between From_A and To_A and line b between From_B and
+   --  To_B. If the line segments intersect, the point of intersection is returned as a Vector2. If no
+   --  intersection takes place, null is returned.
    function Segment_Intersects_Segment
      (Self   : Godot.Geometry2D.Geometry2D;
       From_A : Godot.Vector2;
@@ -73,6 +101,21 @@ package Godot.Geometry2D is
       From_B : Godot.Vector2;
       To_B   : Godot.Vector2) return Godot.Variant;
 
+   --  Returns the point of intersection between the two lines (From_A, Dir_A) and (From_B, Dir_B). Returns a
+   --  Vector2, or null if the lines are parallel.
+   --  from and dir are not endpoints of a line segment or ray but the slope (dir) and a known point (from) on
+   --  that line. To get the intersection between two line segments, use Segment_Intersects_Segment.
+   --
+   --    var from_a = Vector2.ZERO
+   --    var dir_a = Vector2.RIGHT
+   --    var from_b = Vector2.DOWN
+   --
+   --    # Returns Vector2(1, 0)
+   --    Geometry2D.line_intersects_line(from_a, dir_a, from_b, Vector2(1, -1))
+   --    # Returns Vector2(-1, 0)
+   --    Geometry2D.line_intersects_line(from_a, dir_a, from_b, Vector2(-1, -1))
+   --    # Returns null
+   --    Geometry2D.line_intersects_line(from_a, dir_a, from_b, Vector2.RIGHT)
    function Line_Intersects_Line
      (Self   : Godot.Geometry2D.Geometry2D;
       From_A : Godot.Vector2;
@@ -80,6 +123,9 @@ package Godot.Geometry2D is
       From_B : Godot.Vector2;
       Dir_B  : Godot.Vector2) return Godot.Variant;
 
+   --  Given the two 2D segments (P_1, Q_1) and (P_2, Q_2), finds those two points on the two segments that are
+   --  closest to each other. Returns a PackedVector2Array that contains this point on (P_1, Q_1) as well the
+   --  accompanying point on (P_2, Q_2).
    function Get_Closest_Points_Between_Segments
      (Self : Godot.Geometry2D.Geometry2D;
       P_1  : Godot.Vector2;
@@ -87,18 +133,23 @@ package Godot.Geometry2D is
       P_2  : Godot.Vector2;
       Q_2  : Godot.Vector2) return Godot.PackedVector2Array;
 
+   --  Returns the 2D point on the 2D segment (S_1, S_2) that is closest to Point. The returned point will always
+   --  be inside the specified segment.
    function Get_Closest_Point_To_Segment
      (Self  : Godot.Geometry2D.Geometry2D;
       Point : Godot.Vector2;
       S_1   : Godot.Vector2;
       S_2   : Godot.Vector2) return Godot.Vector2;
 
+   --  Returns the 2D point on the 2D line defined by (S_1, S_2) that is closest to Point. The returned point can
+   --  be inside the segment (S_1, S_2) or outside of it, i.e. somewhere on the line extending from the segment.
    function Get_Closest_Point_To_Segment_Uncapped
      (Self  : Godot.Geometry2D.Geometry2D;
       Point : Godot.Vector2;
       S_1   : Godot.Vector2;
       S_2   : Godot.Vector2) return Godot.Vector2;
 
+   --  Returns if Point is inside the triangle specified by A, B and C.
    function Point_Is_Inside_Triangle
      (Self  : Godot.Geometry2D.Geometry2D;
       Point : Godot.Vector2;
@@ -106,68 +157,123 @@ package Godot.Geometry2D is
       B     : Godot.Vector2;
       C     : Godot.Vector2) return Boolean;
 
+   --  Returns true if Polygon's vertices are ordered in clockwise order, otherwise returns false.
+   --  Note: Assumes a Cartesian coordinate system where +x is right and +y is up. If using screen coordinates
+   --  (+y is down), the result will need to be flipped (i.e. a true result will indicate counter-clockwise).
    function Is_Polygon_Clockwise
      (Self    : Godot.Geometry2D.Geometry2D;
       Polygon : Godot.PackedVector2Array) return Boolean;
 
+   --  Returns true if Point is inside Polygon or if it's located exactly on polygon's boundary, otherwise
+   --  returns false.
    function Is_Point_In_Polygon
      (Self    : Godot.Geometry2D.Geometry2D;
       Point   : Godot.Vector2;
       Polygon : Godot.PackedVector2Array) return Boolean;
 
+   --  Triangulates the polygon specified by the points in Polygon. Returns a PackedInt32Array where each
+   --  triangle consists of three consecutive point indices into Polygon (i.e. the returned array will have n * 3
+   --  elements, with n being the number of found triangles). Output triangles will always be counter clockwise,
+   --  and the contour will be flipped if it's clockwise. If the triangulation did not succeed, an empty
+   --  PackedInt32Array is returned.
    function Triangulate_Polygon
      (Self    : Godot.Geometry2D.Geometry2D;
       Polygon : Godot.PackedVector2Array) return Godot.PackedInt32Array;
 
+   --  Triangulates the area specified by discrete set of Points such that no point is inside the circumcircle of
+   --  any resulting triangle. Returns a PackedInt32Array where each triangle consists of three consecutive point
+   --  indices into Points (i.e. the returned array will have n * 3 elements, with n being the number of found
+   --  triangles). If the triangulation did not succeed, an empty PackedInt32Array is returned.
    function Triangulate_Delaunay
      (Self   : Godot.Geometry2D.Geometry2D;
       Points : Godot.PackedVector2Array) return Godot.PackedInt32Array;
 
+   --  Given an array of Vector2s, returns the convex hull as a list of points in counterclockwise order. The
+   --  last point is the same as the first one.
    function Convex_Hull
      (Self   : Godot.Geometry2D.Geometry2D;
       Points : Godot.PackedVector2Array) return Godot.PackedVector2Array;
 
+   --  Decomposes the Polygon into multiple convex hulls and returns an array of PackedVector2Array.
    --  Godot types: the result is Array[PackedVector2Array].
    function Decompose_Polygon_In_Convex
      (Self    : Godot.Geometry2D.Geometry2D;
       Polygon : Godot.PackedVector2Array) return Godot.GArray;
 
+   --  Merges (combines) Polygon_A and Polygon_B and returns an array of merged polygons. This performs
+   --  OPERATION_UNION between polygons.
+   --  The operation may result in an outer polygon (boundary) and multiple inner polygons (holes) produced which
+   --  could be distinguished by calling Is_Polygon_Clockwise.
    --  Godot types: the result is Array[PackedVector2Array].
    function Merge_Polygons
      (Self      : Godot.Geometry2D.Geometry2D;
       Polygon_A : Godot.PackedVector2Array;
       Polygon_B : Godot.PackedVector2Array) return Godot.GArray;
 
+   --  Clips Polygon_A against Polygon_B and returns an array of clipped polygons. This performs
+   --  OPERATION_DIFFERENCE between polygons. Returns an empty array if Polygon_B completely overlaps Polygon_A.
+   --  If Polygon_B is enclosed by Polygon_A, returns an outer polygon (boundary) and inner polygon (hole) which
+   --  could be distinguished by calling Is_Polygon_Clockwise.
    --  Godot types: the result is Array[PackedVector2Array].
    function Clip_Polygons
      (Self      : Godot.Geometry2D.Geometry2D;
       Polygon_A : Godot.PackedVector2Array;
       Polygon_B : Godot.PackedVector2Array) return Godot.GArray;
 
+   --  Intersects Polygon_A with Polygon_B and returns an array of intersected polygons. This performs
+   --  OPERATION_INTERSECTION between polygons. In other words, returns common area shared by polygons. Returns
+   --  an empty array if no intersection occurs.
+   --  The operation may result in an outer polygon (boundary) and inner polygon (hole) produced which could be
+   --  distinguished by calling Is_Polygon_Clockwise.
    --  Godot types: the result is Array[PackedVector2Array].
    function Intersect_Polygons
      (Self      : Godot.Geometry2D.Geometry2D;
       Polygon_A : Godot.PackedVector2Array;
       Polygon_B : Godot.PackedVector2Array) return Godot.GArray;
 
+   --  Mutually excludes common area defined by intersection of Polygon_A and Polygon_B (see Intersect_Polygons)
+   --  and returns an array of excluded polygons. This performs OPERATION_XOR between polygons. In other words,
+   --  returns all but common area between polygons.
+   --  The operation may result in an outer polygon (boundary) and inner polygon (hole) produced which could be
+   --  distinguished by calling Is_Polygon_Clockwise.
    --  Godot types: the result is Array[PackedVector2Array].
    function Exclude_Polygons
      (Self      : Godot.Geometry2D.Geometry2D;
       Polygon_A : Godot.PackedVector2Array;
       Polygon_B : Godot.PackedVector2Array) return Godot.GArray;
 
+   --  Clips Polyline against Polygon and returns an array of clipped polylines. This performs
+   --  OPERATION_DIFFERENCE between the polyline and the polygon. This operation can be thought of as cutting a
+   --  line with a closed shape.
    --  Godot types: the result is Array[PackedVector2Array].
    function Clip_Polyline_With_Polygon
      (Self     : Godot.Geometry2D.Geometry2D;
       Polyline : Godot.PackedVector2Array;
       Polygon  : Godot.PackedVector2Array) return Godot.GArray;
 
+   --  Intersects Polyline with Polygon and returns an array of intersected polylines. This performs
+   --  OPERATION_INTERSECTION between the polyline and the polygon. This operation can be thought of as chopping
+   --  a line with a closed shape.
    --  Godot types: the result is Array[PackedVector2Array].
    function Intersect_Polyline_With_Polygon
      (Self     : Godot.Geometry2D.Geometry2D;
       Polyline : Godot.PackedVector2Array;
       Polygon  : Godot.PackedVector2Array) return Godot.GArray;
 
+   --  Inflates or deflates Polygon by Delta_Value units (pixels). If Delta_Value is positive, makes the polygon
+   --  grow outward. If Delta_Value is negative, shrinks the polygon inward. Returns an array of polygons because
+   --  inflating/deflating may result in multiple discrete polygons. Returns an empty array if Delta_Value is
+   --  negative and the absolute value of it approximately exceeds the minimum bounding rectangle dimensions of
+   --  the polygon.
+   --  Each polygon's vertices will be rounded as determined by Join_Type.
+   --  The operation may result in an outer polygon (boundary) and inner polygon (hole) produced which could be
+   --  distinguished by calling Is_Polygon_Clockwise.
+   --  Note: To translate the polygon's vertices specifically, multiply them to a Transform2D:
+   --
+   --    var polygon = PackedVector2Array([Vector2(0, 0), Vector2(100, 0), Vector2(100, 100), Vector2(0, 100)])
+   --    var offset = Vector2(50, 50)
+   --    polygon = Transform2D(0, offset) * polygon
+   --    print(polygon) # Prints [(50.0, 50.0), (150.0, 50.0), (150.0, 150.0), (50.0, 150.0)]
    --  Godot types: the result is Array[PackedVector2Array].
    function Offset_Polygon
      (Self        : Godot.Geometry2D.Geometry2D;
@@ -175,6 +281,13 @@ package Godot.Geometry2D is
       Delta_Value : Float;
       Join_Type   : Godot.Geometry2D.PolyJoinType := Godot.Geometry2D.JOIN_SQUARE) return Godot.GArray;
 
+   --  Inflates or deflates Polyline by Delta_Value units (pixels), producing polygons. If Delta_Value is
+   --  positive, makes the polyline grow outward. Returns an array of polygons because inflating/deflating may
+   --  result in multiple discrete polygons. If Delta_Value is negative, returns an empty array.
+   --  Each polygon's vertices will be rounded as determined by Join_Type.
+   --  Each polygon's endpoints will be rounded as determined by End_Type.
+   --  The operation may result in an outer polygon (boundary) and inner polygon (hole) produced which could be
+   --  distinguished by calling Is_Polygon_Clockwise.
    --  Godot types: the result is Array[PackedVector2Array].
    function Offset_Polyline
      (Self        : Godot.Geometry2D.Geometry2D;
@@ -183,8 +296,19 @@ package Godot.Geometry2D is
       Join_Type   : Godot.Geometry2D.PolyJoinType := Godot.Geometry2D.JOIN_SQUARE;
       End_Type    : Godot.Geometry2D.PolyEndType := Godot.Geometry2D.END_SQUARE) return Godot.GArray;
 
+   --  Given an array of Vector2s representing tiles, builds an atlas. The returned dictionary has two keys:
+   --  points is a PackedVector2Array that specifies the positions of each tile, size contains the overall size
+   --  of the whole atlas as Vector2i.
    function Make_Atlas (Self : Godot.Geometry2D.Geometry2D; Sizes : Godot.PackedVector2Array) return Godot.Dictionary;
 
+   --  Returns the Bresenham line (https://en.wikipedia.org/wiki/Bresenham%27s_line_algorithm) between the From
+   --  and To points. A Bresenham line is a series of pixels that draws a line and is always 1-pixel thick on
+   --  every row and column of the drawing (never more, never less).
+   --  Example code to draw a line between two Marker2D nodes using a series of CanvasItem.Draw_Rect calls:
+   --
+   --    func _draw():
+   --        for pixel in Geometry2D.bresenham_line($MarkerA.position, $MarkerB.position):
+   --            draw_rect(Rect2(pixel, Vector2.ONE), Color.WHITE)
    --  Godot types: the result is Array[Vector2i].
    function Bresenham_Line
      (Self : Godot.Geometry2D.Geometry2D;

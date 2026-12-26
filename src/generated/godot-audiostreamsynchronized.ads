@@ -10,31 +10,43 @@ limited with Godot.AudioStreamPlayback;
 
 package Godot.AudioStreamSynchronized is
 
+   --  Stream that can be fitted with sub-streams, which will be played in-sync.
+   --
+   --  This is a stream that can be fitted with sub-streams, which will be played in-sync. The streams begin at
+   --  exactly the same time when play is pressed, and will end when the last of them ends. If one of the
+   --  sub-streams loops, then playback will continue.
    type AudioStreamSynchronized is new Godot.AudioStream.AudioStream with null record;
 
+   --  Maximum amount of streams that can be synchronized.
    MAX_STREAMS : constant := 32;
 
    --  A new AudioStreamSynchronized, like AudioStreamSynchronized.new () in GDScript.
    function Create return AudioStreamSynchronized'Class;
 
+   --  Set the total amount of streams that will be played back synchronized.
    procedure Set_Stream_Count (Self : Godot.AudioStreamSynchronized.AudioStreamSynchronized; Stream_Count : Integer);
 
+   --  Set the total amount of streams that will be played back synchronized.
    function Get_Stream_Count (Self : Godot.AudioStreamSynchronized.AudioStreamSynchronized) return Integer;
 
+   --  Set one of the synchronized streams, by index.
    procedure Set_Sync_Stream
      (Self         : Godot.AudioStreamSynchronized.AudioStreamSynchronized;
       Stream_Index : Integer;
       Audio_Stream : Godot.AudioStream.AudioStream'Class);
 
+   --  Get one of the synchronized streams, by index.
    function Get_Sync_Stream
      (Self         : Godot.AudioStreamSynchronized.AudioStreamSynchronized;
       Stream_Index : Integer) return Godot.AudioStream.AudioStream'Class;
 
+   --  Set the volume of one of the synchronized streams, by index.
    procedure Set_Sync_Stream_Volume
      (Self         : Godot.AudioStreamSynchronized.AudioStreamSynchronized;
       Stream_Index : Integer;
       Volume_Db    : Float);
 
+   --  Get the volume of one of the synchronized streams, by index.
    function Get_Sync_Stream_Volume
      (Self         : Godot.AudioStreamSynchronized.AudioStreamSynchronized;
       Stream_Index : Integer) return Float;
@@ -51,56 +63,93 @@ package Godot.AudioStreamSynchronized is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the returned value of Instantiate_Playback. Should return a new
+      --  AudioStreamPlayback created when the stream is played (such as by an AudioStreamPlayer). (Godot's
+      --  _instantiate_playback; in full: Godot.AudioStream.Extension)
       Instantiate_Playback :
         access function
           (Self : in out Extended)
           return Godot.AudioStreamPlayback.AudioStreamPlayback'Class := null;
+      --  Override this method to customize the name assigned to this audio stream. (Godot's _get_stream_name;
+      --  in full: Godot.AudioStream.Extension)
       Get_Stream_Name :
         access function
           (Self : in out Extended)
           return Godot.GString := null;
+      --  Override this method to customize the returned value of Get_Length. Should return the length of this
+      --  audio stream, in seconds. (Godot's _get_length; in full: Godot.AudioStream.Extension)
       Get_Length :
         access function
           (Self : in out Extended)
           return Long_Float := null;
+      --  Override this method to customize the returned value of Is_Monophonic. Should return true if this
+      --  audio stream only supports one channel. (Godot's _is_monophonic; in full:
+      --  Godot.AudioStream.Extension)
       Is_Monophonic :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Overridable method. Should return the tempo of this audio stream, in beats per minute (BPM). Used by
+      --  the engine to determine the position of every beat. (Godot's _get_bpm; in full:
+      --  Godot.AudioStream.Extension)
       Get_Bpm :
         access function
           (Self : in out Extended)
           return Long_Float := null;
+      --  Overridable method. Should return the total number of beats of this audio stream. Used by the engine
+      --  to determine the position of every beat. (Godot's _get_beat_count; in full:
+      --  Godot.AudioStream.Extension)
       Get_Beat_Count :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Override this method to customize the tags for this audio stream. Should return a Dictionary of
+      --  strings with the tag as the key and its content as the value. (Godot's _get_tags; in full:
+      --  Godot.AudioStream.Extension)
       Get_Tags :
         access function
           (Self : in out Extended)
           return Godot.Dictionary := null;
+      --  Return the controllable parameters of this stream. This array contains dictionaries with a property
+      --  info description format (see Object.Get_Property_List). Additionally, the default value for this
+      --  parameter must be added tho each dictionary in "default_value" field. (Godot's _get_parameter_list;
+      --  in full: Godot.AudioStream.Extension)
       Get_Parameter_List :
         access function
           (Self : in out Extended)
           return Godot.GArray := null;
+      --  Override this method to return true if this stream has a loop. (Godot's _has_loop; in full:
+      --  Godot.AudioStream.Extension)
       Has_Loop :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Override this method to return the bar beats of this stream. (Godot's _get_bar_beats; in full:
+      --  Godot.AudioStream.Extension)
       Get_Bar_Beats :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

@@ -10,21 +10,40 @@ limited with Godot.AudioEffectInstance;
 
 package Godot.AudioEffectHardLimiter is
 
+   --  Adds a limiter audio effect to an audio bus.
+   --  Prevents audio signals from exceeding a specified volume level.
+   --
+   --  A "limiter" disallows audio signals from exceeding a given volume threshold level in dB. Hard limiters
+   --  predict volume peaks, and will smoothly apply gain reduction when a peak crosses the ceiling threshold
+   --  level to prevent clipping. It preserves the waveform and prevents it from crossing the ceiling threshold
+   --  level. Adding one in the Master bus is recommended as a safety measure to prevent sudden volume peaks from
+   --  occurring, and to prevent distortion caused by clipping, when the volume exceeds 0 dB.
+   --  If clipping is desired, consider AudioEffectDistortion.MODE_CLIP.
    type AudioEffectHardLimiter is new Godot.AudioEffect.AudioEffect with null record;
 
    --  A new AudioEffectHardLimiter, like AudioEffectHardLimiter.new () in GDScript.
    function Create return AudioEffectHardLimiter'Class;
 
+   --  The waveform's maximum allowed value, in dB. This value can range from -24 to 0.
+   --  The default value of -0.3 prevents potential inter-sample peaks (ISP) from crossing over 0 dB, which can
+   --  cause slight distortion on some older hardware.
    procedure Set_Ceiling_Db (Self : Godot.AudioEffectHardLimiter.AudioEffectHardLimiter; Ceiling : Float);
 
+   --  The waveform's maximum allowed value, in dB. This value can range from -24 to 0.
+   --  The default value of -0.3 prevents potential inter-sample peaks (ISP) from crossing over 0 dB, which can
+   --  cause slight distortion on some older hardware.
    function Get_Ceiling_Db (Self : Godot.AudioEffectHardLimiter.AudioEffectHardLimiter) return Float;
 
+   --  Gain before limiting, in dB. Value can range from -24 to 24.
    procedure Set_Pre_Gain_Db (Self : Godot.AudioEffectHardLimiter.AudioEffectHardLimiter; Pre_Gain : Float);
 
+   --  Gain before limiting, in dB. Value can range from -24 to 24.
    function Get_Pre_Gain_Db (Self : Godot.AudioEffectHardLimiter.AudioEffectHardLimiter) return Float;
 
+   --  Time it takes in seconds for the gain reduction to fully release. Value can range from 0.01 to 3.
    procedure Set_Release (Self : Godot.AudioEffectHardLimiter.AudioEffectHardLimiter; Release : Float);
 
+   --  Time it takes in seconds for the gain reduction to fully release. Value can range from 0.01 to 3.
    function Get_Release (Self : Godot.AudioEffectHardLimiter.AudioEffectHardLimiter) return Float;
 
    --  Make Extended, an Ada type derived from AudioEffectHardLimiter, a new Godot class named Name. Give the
@@ -39,20 +58,33 @@ package Godot.AudioEffectHardLimiter is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the AudioEffectInstance created when this effect is applied on a
+      --  bus in the editor's Audio panel, or through AudioServer.Add_Bus_Effect. (Godot's _instantiate; in
+      --  full: Godot.AudioEffect.Extension)
       Instantiate :
         access function
           (Self : in out Extended)
           return Godot.AudioEffectInstance.AudioEffectInstance'Class := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

@@ -9,17 +9,29 @@ with Godot.VisualShaderNode;
 
 package Godot.VisualShaderNodeSwitch is
 
+   --  A selector function for use within the visual shader graph.
+   --
+   --  Returns an associated value of the op_type type if the provided boolean value is true or false.
    type VisualShaderNodeSwitch is new Godot.VisualShaderNode.VisualShaderNode with null record;
 
    type OpType is
+      --  A floating-point scalar.
      (OP_TYPE_FLOAT,
+      --  An integer scalar.
       OP_TYPE_INT,
+      --  An unsigned integer scalar.
       OP_TYPE_UINT,
+      --  A 2D vector type.
       OP_TYPE_VECTOR_2D,
+      --  A 3D vector type.
       OP_TYPE_VECTOR_3D,
+      --  A 4D vector type.
       OP_TYPE_VECTOR_4D,
+      --  A boolean type.
       OP_TYPE_BOOLEAN,
+      --  A transform type.
       OP_TYPE_TRANSFORM,
+      --  Represents the size of the OpType enum.
       OP_TYPE_MAX);
    for OpType use
      (OP_TYPE_FLOAT => 0,
@@ -36,10 +48,12 @@ package Godot.VisualShaderNodeSwitch is
    --  A new VisualShaderNodeSwitch, like VisualShaderNodeSwitch.new () in GDScript.
    function Create return VisualShaderNodeSwitch'Class;
 
+   --  A type of operands and returned value.
    procedure Set_Op_Type
      (Self       : Godot.VisualShaderNodeSwitch.VisualShaderNodeSwitch;
       Type_Value : Godot.VisualShaderNodeSwitch.OpType);
 
+   --  A type of operands and returned value.
    function Get_Op_Type
      (Self : Godot.VisualShaderNodeSwitch.VisualShaderNodeSwitch) return Godot.VisualShaderNodeSwitch.OpType;
 
@@ -55,16 +69,26 @@ package Godot.VisualShaderNodeSwitch is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

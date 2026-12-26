@@ -14,13 +14,24 @@ limited with Godot.TriangleMesh;
 
 package Godot.Label3D is
 
+   --  A node for displaying plain text in 3D space.
+   --
+   --  A node for displaying plain text in 3D space. By adjusting various properties of this node, you can
+   --  configure things such as the text's appearance and whether it always faces the camera.
    type Label3D is new Godot.GeometryInstance3D.GeometryInstance3D with null record;
 
    type DrawFlags is
+      --  If set, lights in the environment affect the label.
      (FLAG_SHADED,
+      --  If set, text can be seen from the back as well. If not, the text is invisible when looking at it
+      --  from behind.
       FLAG_DOUBLE_SIDED,
+      --  Disables the depth test, so this object is drawn on top of all others. However, objects drawn after
+      --  it in the draw order may cover it.
       FLAG_DISABLE_DEPTH_TEST,
+      --  Label is scaled by depth so that it always appears the same size on screen.
       FLAG_FIXED_SIZE,
+      --  Represents the size of the DrawFlags enum.
       FLAG_MAX);
    for DrawFlags use
      (FLAG_SHADED => 0,
@@ -31,9 +42,28 @@ package Godot.Label3D is
    for DrawFlags'Size use 64;
 
    type AlphaCutMode is
+      --  This mode performs standard alpha blending. It can display translucent areas, but transparency
+      --  sorting issues may be visible when multiple transparent materials are overlapping.
+      --  GeometryInstance3D.cast_shadow has no effect when this transparency mode is used; the Label3D will
+      --  never cast shadows.
      (ALPHA_CUT_DISABLED,
+      --  This mode only allows fully transparent or fully opaque pixels. Harsh edges will be visible unless
+      --  some form of screen-space antialiasing is enabled (see
+      --  ProjectSettings.rendering/anti_aliasing/quality/screen_space_aa). This mode is also known as alpha
+      --  testing or 1-bit transparency.
+      --  Note: This mode might have issues with anti-aliased fonts and outlines, try adjusting
+      --  alpha_scissor_threshold or using MSDF font.
+      --  Note: When using text with overlapping glyphs (e.g., cursive scripts), this mode might have
+      --  transparency sorting issues between the main text and the outline.
       ALPHA_CUT_DISCARD,
+      --  This mode draws fully opaque pixels in the depth prepass. This is slower than ALPHA_CUT_DISABLED or
+      --  ALPHA_CUT_DISCARD, but it allows displaying translucent areas and smooth edges while using proper
+      --  sorting.
+      --  Note: When using text with overlapping glyphs (e.g., cursive scripts), this mode might have
+      --  transparency sorting issues between the main text and the outline.
       ALPHA_CUT_OPAQUE_PREPASS,
+      --  This mode draws cuts off all values below a spatially-deterministic threshold, the rest will remain
+      --  opaque.
       ALPHA_CUT_HASH);
    for AlphaCutMode use
      (ALPHA_CUT_DISABLED => 0,
@@ -45,138 +75,234 @@ package Godot.Label3D is
    --  A new Label3D, like Label3D.new () in GDScript.
    function Create return Label3D'Class;
 
+   --  Controls the text's horizontal alignment. Supports left, center, right, and fill (also known as justify).
    procedure Set_Horizontal_Alignment
      (Self      : Godot.Label3D.Label3D;
       Alignment : Godot.Global_Scope.HorizontalAlignment);
 
+   --  Controls the text's horizontal alignment. Supports left, center, right, and fill (also known as justify).
    function Get_Horizontal_Alignment (Self : Godot.Label3D.Label3D) return Godot.Global_Scope.HorizontalAlignment;
 
+   --  Controls the text's vertical alignment. Supports top, center, and bottom.
    procedure Set_Vertical_Alignment (Self : Godot.Label3D.Label3D; Alignment : Godot.Global_Scope.VerticalAlignment);
 
+   --  Controls the text's vertical alignment. Supports top, center, and bottom.
    function Get_Vertical_Alignment (Self : Godot.Label3D.Label3D) return Godot.Global_Scope.VerticalAlignment;
 
+   --  Text Color of the Label3D.
    procedure Set_Modulate (Self : Godot.Label3D.Label3D; Modulate : Godot.Color);
 
+   --  Text Color of the Label3D.
    function Get_Modulate (Self : Godot.Label3D.Label3D) return Godot.Color;
 
+   --  The tint of text outline.
    procedure Set_Outline_Modulate (Self : Godot.Label3D.Label3D; Modulate : Godot.Color);
 
+   --  The tint of text outline.
    function Get_Outline_Modulate (Self : Godot.Label3D.Label3D) return Godot.Color;
 
+   --  The text to display on screen.
    procedure Set_Text (Self : Godot.Label3D.Label3D; Text : Godot.GString);
 
+   --  The text to display on screen.
    function Get_Text (Self : Godot.Label3D.Label3D) return Godot.GString;
 
+   --  Base text writing direction.
    procedure Set_Text_Direction (Self : Godot.Label3D.Label3D; Direction_Value : Godot.TextServer.Direction);
 
+   --  Base text writing direction.
    function Get_Text_Direction (Self : Godot.Label3D.Label3D) return Godot.TextServer.Direction;
 
+   --  Language code used for line-breaking and text shaping algorithms. If left empty, the current locale is
+   --  used instead.
    procedure Set_Language (Self : Godot.Label3D.Label3D; Language : Godot.GString);
 
+   --  Language code used for line-breaking and text shaping algorithms. If left empty, the current locale is
+   --  used instead.
    function Get_Language (Self : Godot.Label3D.Label3D) return Godot.GString;
 
+   --  Set BiDi algorithm override for the structured text.
    procedure Set_Structured_Text_Bidi_Override
      (Self   : Godot.Label3D.Label3D;
       Parser : Godot.TextServer.StructuredTextParser);
 
+   --  Set BiDi algorithm override for the structured text.
    function Get_Structured_Text_Bidi_Override
      (Self : Godot.Label3D.Label3D) return Godot.TextServer.StructuredTextParser;
 
+   --  Set additional options for BiDi override.
    procedure Set_Structured_Text_Bidi_Override_Options (Self : Godot.Label3D.Label3D; Args : Godot.GArray);
 
+   --  Set additional options for BiDi override.
    function Get_Structured_Text_Bidi_Override_Options (Self : Godot.Label3D.Label3D) return Godot.GArray;
 
+   --  If true, all the text displays as UPPERCASE.
    procedure Set_Uppercase (Self : Godot.Label3D.Label3D; Enable : Boolean);
 
+   --  If true, all the text displays as UPPERCASE.
    function Is_Uppercase (Self : Godot.Label3D.Label3D) return Boolean;
 
+   --  Sets the render priority for the text. Higher priority objects will be sorted in front of lower priority
+   --  objects.
+   --  Note: This only applies if alpha_cut is set to ALPHA_CUT_DISABLED (default value).
+   --  Note: This only applies to sorting of transparent objects. This will not impact how transparent objects
+   --  are sorted relative to opaque objects. This is because opaque objects are not sorted, while transparent
+   --  objects are sorted from back to front (subject to priority).
    procedure Set_Render_Priority (Self : Godot.Label3D.Label3D; Priority : Integer);
 
+   --  Sets the render priority for the text. Higher priority objects will be sorted in front of lower priority
+   --  objects.
+   --  Note: This only applies if alpha_cut is set to ALPHA_CUT_DISABLED (default value).
+   --  Note: This only applies to sorting of transparent objects. This will not impact how transparent objects
+   --  are sorted relative to opaque objects. This is because opaque objects are not sorted, while transparent
+   --  objects are sorted from back to front (subject to priority).
    function Get_Render_Priority (Self : Godot.Label3D.Label3D) return Integer;
 
+   --  Sets the render priority for the text outline. Higher priority objects will be sorted in front of lower
+   --  priority objects.
+   --  Note: This only applies if alpha_cut is set to ALPHA_CUT_DISABLED (default value).
+   --  Note: This only applies to sorting of transparent objects. This will not impact how transparent objects
+   --  are sorted relative to opaque objects. This is because opaque objects are not sorted, while transparent
+   --  objects are sorted from back to front (subject to priority).
    procedure Set_Outline_Render_Priority (Self : Godot.Label3D.Label3D; Priority : Integer);
 
+   --  Sets the render priority for the text outline. Higher priority objects will be sorted in front of lower
+   --  priority objects.
+   --  Note: This only applies if alpha_cut is set to ALPHA_CUT_DISABLED (default value).
+   --  Note: This only applies to sorting of transparent objects. This will not impact how transparent objects
+   --  are sorted relative to opaque objects. This is because opaque objects are not sorted, while transparent
+   --  objects are sorted from back to front (subject to priority).
    function Get_Outline_Render_Priority (Self : Godot.Label3D.Label3D) return Integer;
 
+   --  Font configuration used to display text.
    procedure Set_Font (Self : Godot.Label3D.Label3D; Font_Value : Godot.Font.Font'Class);
 
+   --  Font configuration used to display text.
    function Get_Font (Self : Godot.Label3D.Label3D) return Godot.Font.Font'Class;
 
+   --  Font size of the Label3D's text. To make the font look more detailed when up close, increase font_size
+   --  while decreasing pixel_size at the same time.
+   --  Higher font sizes require more time to render new characters, which can cause stuttering during gameplay.
    procedure Set_Font_Size (Self : Godot.Label3D.Label3D; Size : Integer);
 
+   --  Font size of the Label3D's text. To make the font look more detailed when up close, increase font_size
+   --  while decreasing pixel_size at the same time.
+   --  Higher font sizes require more time to render new characters, which can cause stuttering during gameplay.
    function Get_Font_Size (Self : Godot.Label3D.Label3D) return Integer;
 
+   --  Text outline size.
    procedure Set_Outline_Size (Self : Godot.Label3D.Label3D; Outline_Size : Integer);
 
+   --  Text outline size.
    function Get_Outline_Size (Self : Godot.Label3D.Label3D) return Integer;
 
+   --  Additional vertical spacing between lines (in pixels), spacing is added to line descent. This value can be
+   --  negative.
    procedure Set_Line_Spacing (Self : Godot.Label3D.Label3D; Line_Spacing : Float);
 
+   --  Additional vertical spacing between lines (in pixels), spacing is added to line descent. This value can be
+   --  negative.
    function Get_Line_Spacing (Self : Godot.Label3D.Label3D) return Float;
 
+   --  If set to something other than TextServer.AUTOWRAP_OFF, the text gets wrapped inside the node's bounding
+   --  rectangle. If you resize the node, it will change its height automatically to show all the text.
    procedure Set_Autowrap_Mode (Self : Godot.Label3D.Label3D; Autowrap_Mode : Godot.TextServer.AutowrapMode);
 
+   --  If set to something other than TextServer.AUTOWRAP_OFF, the text gets wrapped inside the node's bounding
+   --  rectangle. If you resize the node, it will change its height automatically to show all the text.
    function Get_Autowrap_Mode (Self : Godot.Label3D.Label3D) return Godot.TextServer.AutowrapMode;
 
+   --  Autowrap space trimming flags. See TextServer.BREAK_TRIM_START_EDGE_SPACES and
+   --  TextServer.BREAK_TRIM_END_EDGE_SPACES for more info.
    procedure Set_Autowrap_Trim_Flags
      (Self                : Godot.Label3D.Label3D;
       Autowrap_Trim_Flags : Godot.TextServer.LineBreakFlag);
 
+   --  Autowrap space trimming flags. See TextServer.BREAK_TRIM_START_EDGE_SPACES and
+   --  TextServer.BREAK_TRIM_END_EDGE_SPACES for more info.
    function Get_Autowrap_Trim_Flags (Self : Godot.Label3D.Label3D) return Godot.TextServer.LineBreakFlag;
 
+   --  Line fill alignment rules.
    procedure Set_Justification_Flags
      (Self                : Godot.Label3D.Label3D;
       Justification_Flags : Godot.TextServer.JustificationFlag);
 
+   --  Line fill alignment rules.
    function Get_Justification_Flags (Self : Godot.Label3D.Label3D) return Godot.TextServer.JustificationFlag;
 
+   --  Text width (in pixels), used for autowrap and fill alignment.
    procedure Set_Width (Self : Godot.Label3D.Label3D; Width : Float);
 
+   --  Text width (in pixels), used for autowrap and fill alignment.
    function Get_Width (Self : Godot.Label3D.Label3D) return Float;
 
+   --  The size of one pixel's width on the label to scale it in 3D. To make the font look more detailed when up
+   --  close, increase font_size while decreasing pixel_size at the same time.
    procedure Set_Pixel_Size (Self : Godot.Label3D.Label3D; Pixel_Size : Float);
 
+   --  The size of one pixel's width on the label to scale it in 3D. To make the font look more detailed when up
+   --  close, increase font_size while decreasing pixel_size at the same time.
    function Get_Pixel_Size (Self : Godot.Label3D.Label3D) return Float;
 
+   --  The text drawing offset (in pixels).
    procedure Set_Offset (Self : Godot.Label3D.Label3D; Offset : Godot.Vector2);
 
+   --  The text drawing offset (in pixels).
    function Get_Offset (Self : Godot.Label3D.Label3D) return Godot.Vector2;
 
+   --  If true, the specified Flag will be enabled.
    procedure Set_Draw_Flag
      (Self    : Godot.Label3D.Label3D;
       Flag    : Godot.Label3D.DrawFlags;
       Enabled : Boolean);
 
+   --  Returns the value of the specified flag.
    function Get_Draw_Flag (Self : Godot.Label3D.Label3D; Flag : Godot.Label3D.DrawFlags) return Boolean;
 
+   --  The billboard mode to use for the label.
    procedure Set_Billboard_Mode (Self : Godot.Label3D.Label3D; Mode : Godot.BaseMaterial3D.BillboardMode);
 
+   --  The billboard mode to use for the label.
    function Get_Billboard_Mode (Self : Godot.Label3D.Label3D) return Godot.BaseMaterial3D.BillboardMode;
 
+   --  The alpha cutting mode to use for the sprite.
    procedure Set_Alpha_Cut_Mode (Self : Godot.Label3D.Label3D; Mode : Godot.Label3D.AlphaCutMode);
 
+   --  The alpha cutting mode to use for the sprite.
    function Get_Alpha_Cut_Mode (Self : Godot.Label3D.Label3D) return Godot.Label3D.AlphaCutMode;
 
+   --  Threshold at which the alpha scissor will discard values.
    procedure Set_Alpha_Scissor_Threshold (Self : Godot.Label3D.Label3D; Threshold : Float);
 
+   --  Threshold at which the alpha scissor will discard values.
    function Get_Alpha_Scissor_Threshold (Self : Godot.Label3D.Label3D) return Float;
 
+   --  The hashing scale for Alpha Hash. Recommended values between 0 and 2.
    procedure Set_Alpha_Hash_Scale (Self : Godot.Label3D.Label3D; Threshold : Float);
 
+   --  The hashing scale for Alpha Hash. Recommended values between 0 and 2.
    function Get_Alpha_Hash_Scale (Self : Godot.Label3D.Label3D) return Float;
 
+   --  The type of alpha antialiasing to apply.
    procedure Set_Alpha_Antialiasing (Self : Godot.Label3D.Label3D; Alpha_Aa : Godot.BaseMaterial3D.AlphaAntiAliasing);
 
+   --  The type of alpha antialiasing to apply.
    function Get_Alpha_Antialiasing (Self : Godot.Label3D.Label3D) return Godot.BaseMaterial3D.AlphaAntiAliasing;
 
+   --  Threshold at which antialiasing will be applied on the alpha channel.
    procedure Set_Alpha_Antialiasing_Edge (Self : Godot.Label3D.Label3D; Edge : Float);
 
+   --  Threshold at which antialiasing will be applied on the alpha channel.
    function Get_Alpha_Antialiasing_Edge (Self : Godot.Label3D.Label3D) return Float;
 
+   --  Filter flags for the texture.
    procedure Set_Texture_Filter (Self : Godot.Label3D.Label3D; Mode : Godot.BaseMaterial3D.TextureFilter);
 
+   --  Filter flags for the texture.
    function Get_Texture_Filter (Self : Godot.Label3D.Label3D) return Godot.BaseMaterial3D.TextureFilter;
 
+   --  Returns a TriangleMesh with the label's vertices following its current configuration (such as its
+   --  pixel_size).
    function Generate_Triangle_Mesh (Self : Godot.Label3D.Label3D) return Godot.TriangleMesh.TriangleMesh'Class;
 
    --  Make Extended, an Ada type derived from Label3D, a new Godot class named Name. Give the procedures that
@@ -194,47 +320,82 @@ package Godot.Label3D is
         access function
           (Self : in out Extended)
           return Godot.AABB := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

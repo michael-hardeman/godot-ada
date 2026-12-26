@@ -9,6 +9,12 @@ with Godot.Signals;
 
 package Godot.PhysicsServer3DManager is
 
+   --  A singleton for managing PhysicsServer3D implementations.
+   --
+   --  PhysicsServer3DManager is the API for registering PhysicsServer3D implementations and for setting the
+   --  default implementation.
+   --  Note: It is not possible to switch physics servers at runtime. This class is only used on startup at the
+   --  server initialization level, by Godot itself and possibly by GDExtensions.
    type PhysicsServer3DManager is new Godot.Object.Object with null record;
 
    --  The engine's one instance of this class.
@@ -17,11 +23,15 @@ package Godot.PhysicsServer3DManager is
    --  A new PhysicsServer3DManager, like PhysicsServer3DManager.new () in GDScript.
    function Create return PhysicsServer3DManager'Class;
 
+   --  Register a PhysicsServer3D implementation by passing a Name and a Callable that returns a PhysicsServer3D
+   --  object.
    procedure Register_Server
      (Self            : Godot.PhysicsServer3DManager.PhysicsServer3DManager;
       Name            : Godot.GString;
       Create_Callback : Godot.Callable);
 
+   --  Set the default PhysicsServer3D implementation to the one identified by Name, if Priority is greater than
+   --  the priority of the current default implementation.
    procedure Set_Default_Server
      (Self     : Godot.PhysicsServer3DManager.PhysicsServer3DManager;
       Name     : Godot.GString;

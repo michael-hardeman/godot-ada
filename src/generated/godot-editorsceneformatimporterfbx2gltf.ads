@@ -11,6 +11,12 @@ with Interfaces;
 
 package Godot.EditorSceneFormatImporterFBX2GLTF is
 
+   --  Importer for the .fbx scene file format.
+   --
+   --  Imports Autodesk FBX 3D scenes by way of converting them to glTF 2.0 using the FBX2glTF command line tool.
+   --  The location of the FBX2glTF binary is set via the EditorSettings.filesystem/import/fbx/fbx2gltf_path
+   --  editor setting.
+   --  This importer is only used if ProjectSettings.filesystem/import/fbx2gltf/enabled is set to true.
    type EditorSceneFormatImporterFBX2GLTF is new Godot.EditorSceneFormatImporter.EditorSceneFormatImporter
      with null record;
 
@@ -29,10 +35,14 @@ package Godot.EditorSceneFormatImporterFBX2GLTF is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Return supported file extensions for this scene importer. (Godot's _get_extensions; in full:
+      --  Godot.EditorSceneFormatImporter.Extension)
       Get_Extensions :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Perform the bulk of the scene import logic here, for example using GLTFDocument or FBXDocument.
+      --  (Godot's _import_scene; in full: Godot.EditorSceneFormatImporter.Extension)
       Import_Scene :
         access function
           (Self    : in out Extended;
@@ -40,10 +50,15 @@ package Godot.EditorSceneFormatImporterFBX2GLTF is
            Flags   : Interfaces.Unsigned_32;
            Options : Godot.Dictionary)
           return Godot.Object.Object'Class := null;
+      --  Override to add general import options. These will appear in the main import dock on the editor. Add
+      --  options via Add_Import_Option and Add_Import_Option_Advanced. (Godot's _get_import_options; in full:
+      --  Godot.EditorSceneFormatImporter.Extension)
       Get_Import_Options :
         access procedure
           (Self : in out Extended;
            Path : Godot.GString) := null;
+      --  Should return true to show the given option, false to hide the given option, or null to ignore.
+      --  (Godot's _get_option_visibility; in full: Godot.EditorSceneFormatImporter.Extension)
       Get_Option_Visibility :
         access function
           (Self          : in out Extended;

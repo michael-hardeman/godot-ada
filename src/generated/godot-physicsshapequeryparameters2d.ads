@@ -11,69 +11,133 @@ limited with Godot.Resource;
 
 package Godot.PhysicsShapeQueryParameters2D is
 
+   --  Provides parameters for PhysicsDirectSpaceState2D's methods.
+   --
+   --  By changing various properties of this object, such as the shape, you can configure the parameters for
+   --  PhysicsDirectSpaceState2D's methods.
+   --  Note: For optimal performance results, it is recommended to create this object in advance, store it, and
+   --  reuse it for every subsequent query.
    type PhysicsShapeQueryParameters2D is new Godot.RefCounted.RefCounted with null record;
 
    --  A new PhysicsShapeQueryParameters2D, like PhysicsShapeQueryParameters2D.new () in GDScript.
    function Create return PhysicsShapeQueryParameters2D'Class;
 
+   --  The Shape2D that will be used for collision/intersection queries. This stores the actual reference which
+   --  avoids the shape to be released while being used for queries, so always prefer using this over shape_rid.
    procedure Set_Shape
      (Self  : Godot.PhysicsShapeQueryParameters2D.PhysicsShapeQueryParameters2D;
       Shape : Godot.Resource.Resource'Class);
 
+   --  The Shape2D that will be used for collision/intersection queries. This stores the actual reference which
+   --  avoids the shape to be released while being used for queries, so always prefer using this over shape_rid.
    function Get_Shape
      (Self : Godot.PhysicsShapeQueryParameters2D.PhysicsShapeQueryParameters2D) return Godot.Resource.Resource'Class;
 
+   --  The queried shape's RID that will be used for collision/intersection queries. Use this over shape if you
+   --  want to optimize for performance using the Servers API:
+   --
+   --    var shape_rid = PhysicsServer2D.circle_shape_create()
+   --    var radius = 64
+   --    PhysicsServer2D.shape_set_data(shape_rid, radius)
+   --
+   --    var params = PhysicsShapeQueryParameters2D.new()
+   --    params.shape_rid = shape_rid
+   --
+   --    # Execute physics queries here...
+   --
+   --    # Release the shape when done with physics queries.
+   --    PhysicsServer2D.free_rid(shape_rid)
    procedure Set_Shape_Rid
      (Self  : Godot.PhysicsShapeQueryParameters2D.PhysicsShapeQueryParameters2D;
       Shape : Godot.RID);
 
+   --  The queried shape's RID that will be used for collision/intersection queries. Use this over shape if you
+   --  want to optimize for performance using the Servers API:
+   --
+   --    var shape_rid = PhysicsServer2D.circle_shape_create()
+   --    var radius = 64
+   --    PhysicsServer2D.shape_set_data(shape_rid, radius)
+   --
+   --    var params = PhysicsShapeQueryParameters2D.new()
+   --    params.shape_rid = shape_rid
+   --
+   --    # Execute physics queries here...
+   --
+   --    # Release the shape when done with physics queries.
+   --    PhysicsServer2D.free_rid(shape_rid)
    function Get_Shape_Rid (Self : Godot.PhysicsShapeQueryParameters2D.PhysicsShapeQueryParameters2D) return Godot.RID;
 
+   --  The queried shape's transform matrix.
    procedure Set_Transform
      (Self      : Godot.PhysicsShapeQueryParameters2D.PhysicsShapeQueryParameters2D;
       Transform : Godot.Transform2D);
 
+   --  The queried shape's transform matrix.
    function Get_Transform
      (Self : Godot.PhysicsShapeQueryParameters2D.PhysicsShapeQueryParameters2D) return Godot.Transform2D;
 
+   --  The motion of the shape being queried for.
    procedure Set_Motion
      (Self   : Godot.PhysicsShapeQueryParameters2D.PhysicsShapeQueryParameters2D;
       Motion : Godot.Vector2);
 
+   --  The motion of the shape being queried for.
    function Get_Motion
      (Self : Godot.PhysicsShapeQueryParameters2D.PhysicsShapeQueryParameters2D) return Godot.Vector2;
 
+   --  The collision margin for the shape.
    procedure Set_Margin (Self : Godot.PhysicsShapeQueryParameters2D.PhysicsShapeQueryParameters2D; Margin : Float);
 
+   --  The collision margin for the shape.
    function Get_Margin (Self : Godot.PhysicsShapeQueryParameters2D.PhysicsShapeQueryParameters2D) return Float;
 
+   --  The physics layers the query will detect (as a bitmask). By default, all collision layers are detected.
+   --  See Collision layers and masks
+   --  ($DOCS_URL/tutorials/physics/physics_introduction.html#collision-layers-and-masks) in the documentation
+   --  for more information.
    procedure Set_Collision_Mask
      (Self           : Godot.PhysicsShapeQueryParameters2D.PhysicsShapeQueryParameters2D;
       Collision_Mask : Interfaces.Unsigned_32);
 
+   --  The physics layers the query will detect (as a bitmask). By default, all collision layers are detected.
+   --  See Collision layers and masks
+   --  ($DOCS_URL/tutorials/physics/physics_introduction.html#collision-layers-and-masks) in the documentation
+   --  for more information.
    function Get_Collision_Mask
      (Self : Godot.PhysicsShapeQueryParameters2D.PhysicsShapeQueryParameters2D) return Interfaces.Unsigned_32;
 
+   --  The list of object RIDs that will be excluded from collisions. Use CollisionObject2D.Get_Rid to get the
+   --  RID associated with a CollisionObject2D-derived node.
+   --  Note: The returned array is copied and any changes to it will not update the original property value. To
+   --  update the value you need to modify the returned array, and then assign it to the property again.
    --  Godot types: Exclude is Array[RID].
    procedure Set_Exclude
      (Self    : Godot.PhysicsShapeQueryParameters2D.PhysicsShapeQueryParameters2D;
       Exclude : Godot.GArray);
 
+   --  The list of object RIDs that will be excluded from collisions. Use CollisionObject2D.Get_Rid to get the
+   --  RID associated with a CollisionObject2D-derived node.
+   --  Note: The returned array is copied and any changes to it will not update the original property value. To
+   --  update the value you need to modify the returned array, and then assign it to the property again.
    --  Godot types: the result is Array[RID].
    function Get_Exclude
      (Self : Godot.PhysicsShapeQueryParameters2D.PhysicsShapeQueryParameters2D) return Godot.GArray;
 
+   --  If true, the query will take PhysicsBody2Ds into account.
    procedure Set_Collide_With_Bodies
      (Self   : Godot.PhysicsShapeQueryParameters2D.PhysicsShapeQueryParameters2D;
       Enable : Boolean);
 
+   --  If true, the query will take PhysicsBody2Ds into account.
    function Is_Collide_With_Bodies_Enabled
      (Self : Godot.PhysicsShapeQueryParameters2D.PhysicsShapeQueryParameters2D) return Boolean;
 
+   --  If true, the query will take Area2Ds into account.
    procedure Set_Collide_With_Areas
      (Self   : Godot.PhysicsShapeQueryParameters2D.PhysicsShapeQueryParameters2D;
       Enable : Boolean);
 
+   --  If true, the query will take Area2Ds into account.
    function Is_Collide_With_Areas_Enabled
      (Self : Godot.PhysicsShapeQueryParameters2D.PhysicsShapeQueryParameters2D) return Boolean;
 

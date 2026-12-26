@@ -9,17 +9,42 @@ with Godot.Signals;
 
 package Godot.ConvexPolygonShape2D is
 
+   --  A 2D convex polygon shape used for physics collision.
+   --
+   --  A 2D convex polygon shape, intended for use in physics. Used internally in CollisionPolygon2D when it's in
+   --  CollisionPolygon2D.BUILD_SOLIDS mode.
+   --  ConvexPolygonShape2D is solid, which means it detects collisions from objects that are fully inside it,
+   --  unlike ConcavePolygonShape2D which is hollow. This makes it more suitable for both detection and physics.
+   --  Convex decomposition: A concave polygon can be split up into several convex polygons. This allows dynamic
+   --  physics bodies to have complex concave collisions (at a performance cost) and can be achieved by using
+   --  several ConvexPolygonShape2D nodes or by using the CollisionPolygon2D node in
+   --  CollisionPolygon2D.BUILD_SOLIDS mode. To generate a collision polygon from a sprite, select the Sprite2D
+   --  node, go to the Sprite2D menu that appears above the viewport, and choose Create Polygon2D Sibling.
+   --  Performance: ConvexPolygonShape2D is faster to check collisions against compared to ConcavePolygonShape2D,
+   --  but it is slower than primitive collision shapes such as CircleShape2D and RectangleShape2D. Its use
+   --  should generally be limited to medium-sized objects that cannot have their collision accurately
+   --  represented by primitive shapes.
    type ConvexPolygonShape2D is new Godot.Shape2D.Shape2D with null record;
 
    --  A new ConvexPolygonShape2D, like ConvexPolygonShape2D.new () in GDScript.
    function Create return ConvexPolygonShape2D'Class;
 
+   --  Based on the set of points provided, this assigns the points property using the convex hull algorithm,
+   --  removing all unneeded points. See Geometry2D.Convex_Hull for details.
    procedure Set_Point_Cloud
      (Self        : Godot.ConvexPolygonShape2D.ConvexPolygonShape2D;
       Point_Cloud : Godot.PackedVector2Array);
 
+   --  The polygon's list of vertices that form a convex hull. Can be in either clockwise or counterclockwise
+   --  order.
+   --  Warning: Only set this property to a list of points that actually form a convex hull. Use Set_Point_Cloud
+   --  to generate the convex hull of an arbitrary set of points.
    procedure Set_Points (Self : Godot.ConvexPolygonShape2D.ConvexPolygonShape2D; Points : Godot.PackedVector2Array);
 
+   --  The polygon's list of vertices that form a convex hull. Can be in either clockwise or counterclockwise
+   --  order.
+   --  Warning: Only set this property to a list of points that actually form a convex hull. Use Set_Point_Cloud
+   --  to generate the convex hull of an arbitrary set of points.
    function Get_Points (Self : Godot.ConvexPolygonShape2D.ConvexPolygonShape2D) return Godot.PackedVector2Array;
 
    --  Make Extended, an Ada type derived from ConvexPolygonShape2D, a new Godot class named Name. Give the
@@ -34,16 +59,26 @@ package Godot.ConvexPolygonShape2D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

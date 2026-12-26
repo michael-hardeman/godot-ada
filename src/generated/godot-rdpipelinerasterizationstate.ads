@@ -11,85 +11,116 @@ limited with Godot.RenderingDevice;
 
 package Godot.RDPipelineRasterizationState is
 
+   --  Pipeline rasterization state (used by RenderingDevice).
+   --
+   --  This object is used by RenderingDevice.
    type RDPipelineRasterizationState is new Godot.RefCounted.RefCounted with null record;
 
    --  A new RDPipelineRasterizationState, like RDPipelineRasterizationState.new () in GDScript.
    function Create return RDPipelineRasterizationState'Class;
 
+   --  If true, clamps depth values according to the minimum and maximum depth of the associated viewport.
    procedure Set_Enable_Depth_Clamp
      (Self     : Godot.RDPipelineRasterizationState.RDPipelineRasterizationState;
       P_Member : Boolean);
 
+   --  If true, clamps depth values according to the minimum and maximum depth of the associated viewport.
    function Get_Enable_Depth_Clamp
      (Self : Godot.RDPipelineRasterizationState.RDPipelineRasterizationState) return Boolean;
 
+   --  If true, primitives are discarded immediately before the rasterization stage.
    procedure Set_Discard_Primitives
      (Self     : Godot.RDPipelineRasterizationState.RDPipelineRasterizationState;
       P_Member : Boolean);
 
+   --  If true, primitives are discarded immediately before the rasterization stage.
    function Get_Discard_Primitives
      (Self : Godot.RDPipelineRasterizationState.RDPipelineRasterizationState) return Boolean;
 
+   --  If true, performs wireframe rendering for triangles instead of flat or textured rendering.
    procedure Set_Wireframe
      (Self     : Godot.RDPipelineRasterizationState.RDPipelineRasterizationState;
       P_Member : Boolean);
 
+   --  If true, performs wireframe rendering for triangles instead of flat or textured rendering.
    function Get_Wireframe (Self : Godot.RDPipelineRasterizationState.RDPipelineRasterizationState) return Boolean;
 
+   --  The cull mode to use when drawing polygons, which determines whether front faces or backfaces are hidden.
    procedure Set_Cull_Mode
      (Self     : Godot.RDPipelineRasterizationState.RDPipelineRasterizationState;
       P_Member : Godot.RenderingDevice.PolygonCullMode);
 
+   --  The cull mode to use when drawing polygons, which determines whether front faces or backfaces are hidden.
    function Get_Cull_Mode
      (Self : Godot.RDPipelineRasterizationState.RDPipelineRasterizationState)
      return Godot.RenderingDevice.PolygonCullMode;
 
+   --  The winding order to use to determine which face of a triangle is considered its front face.
    procedure Set_Front_Face
      (Self     : Godot.RDPipelineRasterizationState.RDPipelineRasterizationState;
       P_Member : Godot.RenderingDevice.PolygonFrontFace);
 
+   --  The winding order to use to determine which face of a triangle is considered its front face.
    function Get_Front_Face
      (Self : Godot.RDPipelineRasterizationState.RDPipelineRasterizationState)
      return Godot.RenderingDevice.PolygonFrontFace;
 
+   --  If true, each generated depth value will by offset by some amount. The specific amount is generated per
+   --  polygon based on the values of depth_bias_slope_factor and depth_bias_constant_factor.
    procedure Set_Depth_Bias_Enabled
      (Self     : Godot.RDPipelineRasterizationState.RDPipelineRasterizationState;
       P_Member : Boolean);
 
+   --  If true, each generated depth value will by offset by some amount. The specific amount is generated per
+   --  polygon based on the values of depth_bias_slope_factor and depth_bias_constant_factor.
    function Get_Depth_Bias_Enabled
      (Self : Godot.RDPipelineRasterizationState.RDPipelineRasterizationState) return Boolean;
 
+   --  A constant offset added to each depth value. Applied after depth_bias_slope_factor.
    procedure Set_Depth_Bias_Constant_Factor
      (Self     : Godot.RDPipelineRasterizationState.RDPipelineRasterizationState;
       P_Member : Float);
 
+   --  A constant offset added to each depth value. Applied after depth_bias_slope_factor.
    function Get_Depth_Bias_Constant_Factor
      (Self : Godot.RDPipelineRasterizationState.RDPipelineRasterizationState) return Float;
 
+   --  A limit for how much each depth value can be offset. If negative, it serves as a minimum value, but if
+   --  positive, it serves as a maximum value.
    procedure Set_Depth_Bias_Clamp
      (Self     : Godot.RDPipelineRasterizationState.RDPipelineRasterizationState;
       P_Member : Float);
 
+   --  A limit for how much each depth value can be offset. If negative, it serves as a minimum value, but if
+   --  positive, it serves as a maximum value.
    function Get_Depth_Bias_Clamp
      (Self : Godot.RDPipelineRasterizationState.RDPipelineRasterizationState) return Float;
 
+   --  A constant scale applied to the slope of each polygon's depth. Applied before depth_bias_constant_factor.
    procedure Set_Depth_Bias_Slope_Factor
      (Self     : Godot.RDPipelineRasterizationState.RDPipelineRasterizationState;
       P_Member : Float);
 
+   --  A constant scale applied to the slope of each polygon's depth. Applied before depth_bias_constant_factor.
    function Get_Depth_Bias_Slope_Factor
      (Self : Godot.RDPipelineRasterizationState.RDPipelineRasterizationState) return Float;
 
+   --  The line width to use when drawing lines (in pixels). Thick lines may not be supported on all hardware.
    procedure Set_Line_Width
      (Self     : Godot.RDPipelineRasterizationState.RDPipelineRasterizationState;
       P_Member : Float);
 
+   --  The line width to use when drawing lines (in pixels). Thick lines may not be supported on all hardware.
    function Get_Line_Width (Self : Godot.RDPipelineRasterizationState.RDPipelineRasterizationState) return Float;
 
+   --  The number of control points to use when drawing a patch with tessellation enabled. Higher values result
+   --  in higher quality at the cost of performance.
    procedure Set_Patch_Control_Points
      (Self     : Godot.RDPipelineRasterizationState.RDPipelineRasterizationState;
       P_Member : Interfaces.Unsigned_32);
 
+   --  The number of control points to use when drawing a patch with tessellation enabled. Higher values result
+   --  in higher quality at the cost of performance.
    function Get_Patch_Control_Points
      (Self : Godot.RDPipelineRasterizationState.RDPipelineRasterizationState) return Interfaces.Unsigned_32;
 

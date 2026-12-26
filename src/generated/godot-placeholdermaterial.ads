@@ -10,6 +10,13 @@ limited with Godot.Shader;
 
 package Godot.PlaceholderMaterial is
 
+   --  Placeholder class for a material.
+   --
+   --  This class is used when loading a project that uses a Material subclass in 2 conditions:
+   --  - When running the project exported in dedicated server mode, only the texture's dimensions are kept (as
+   --  they may be relied upon for gameplay purposes or positioning of other elements). This allows reducing the
+   --  exported PCK's size significantly.
+   --  - When this subclass is missing due to using a different engine version or build (e.g. modules disabled).
    type PlaceholderMaterial is new Godot.Material.Material with null record;
 
    --  A new PlaceholderMaterial, like PlaceholderMaterial.new () in GDScript.
@@ -27,32 +34,53 @@ package Godot.PlaceholderMaterial is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Only exposed for the purpose of overriding. You cannot call this function directly. Used internally
+      --  by various editor tools. Used to access the RID of the Material's Shader. (Godot's _get_shader_rid;
+      --  in full: Godot.Material.Extension)
       Get_Shader_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  Only exposed for the purpose of overriding. You cannot call this function directly. Used internally
+      --  by various editor tools. (Godot's _get_shader_mode; in full: Godot.Material.Extension)
       Get_Shader_Mode :
         access function
           (Self : in out Extended)
           return Godot.Shader.Mode := null;
+      --  Only exposed for the purpose of overriding. You cannot call this function directly. Used internally
+      --  to determine if next_pass should be shown in the editor or not. (Godot's _can_do_next_pass; in full:
+      --  Godot.Material.Extension)
       Can_Do_Next_Pass :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Only exposed for the purpose of overriding. You cannot call this function directly. Used internally
+      --  to determine if render_priority should be shown in the editor or not. (Godot's
+      --  _can_use_render_priority; in full: Godot.Material.Extension)
       Can_Use_Render_Priority :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

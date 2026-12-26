@@ -10,6 +10,15 @@ limited with Godot.Image;
 
 package Godot.PortableCompressedTexture2D is
 
+   --  Provides a compressed texture for disk and/or VRAM in a way that is portable.
+   --
+   --  This class allows storing compressed textures as self contained (not imported) resources.
+   --  For 2D usage (compressed on disk, uncompressed on VRAM), the lossy and lossless modes are recommended. For
+   --  3D usage (compressed on VRAM) it depends on the target platform.
+   --  If you intend to only use desktop, S3TC or BPTC are recommended. For only mobile, ETC2 is recommended.
+   --  For portable, self contained 3D textures that work on both desktop and mobile, Basis Universal is
+   --  recommended (although it has a small quality cost and longer compression time as a tradeoff).
+   --  This resource is intended to be created from code.
    type PortableCompressedTexture2D is new Godot.Texture2D.Texture2D with null record;
 
    type CompressionMode is
@@ -33,6 +42,10 @@ package Godot.PortableCompressedTexture2D is
    --  A new PortableCompressedTexture2D, like PortableCompressedTexture2D.new () in GDScript.
    function Create return PortableCompressedTexture2D'Class;
 
+   --  Initializes the compressed texture from a base image. The compression mode must be provided.
+   --  Normal_Map is recommended to ensure optimum quality if this image will be used as a normal map.
+   --  If lossy compression is requested, the quality setting can optionally be provided. This maps to Lossy WebP
+   --  compression quality.
    procedure Create_From_Image
      (Self             : Godot.PortableCompressedTexture2D.PortableCompressedTexture2D;
       Image_Value      : Godot.Image.Image'Class;
@@ -40,31 +53,48 @@ package Godot.PortableCompressedTexture2D is
       Normal_Map       : Boolean := False;
       Lossy_Quality    : Float := 0.8);
 
+   --  Return the compression mode used (valid after initialized).
    function Get_Compression_Mode
      (Self : Godot.PortableCompressedTexture2D.PortableCompressedTexture2D)
      return Godot.PortableCompressedTexture2D.CompressionMode;
 
+   --  Allows overriding the texture's size (for 2D only).
    procedure Set_Size_Override
      (Self : Godot.PortableCompressedTexture2D.PortableCompressedTexture2D;
       Size : Godot.Vector2);
 
+   --  Allows overriding the texture's size (for 2D only).
    function Get_Size_Override
      (Self : Godot.PortableCompressedTexture2D.PortableCompressedTexture2D) return Godot.Vector2;
 
+   --  If true, when running in the editor, this texture will keep the source-compressed data in memory, allowing
+   --  the data to persist after loading. Otherwise, the source-compressed data is lost after loading and the
+   --  texture can't be re-saved.
+   --  Note: This property must be set before Create_From_Image for this to work.
    procedure Set_Keep_Compressed_Buffer
      (Self : Godot.PortableCompressedTexture2D.PortableCompressedTexture2D;
       Keep : Boolean);
 
+   --  If true, when running in the editor, this texture will keep the source-compressed data in memory, allowing
+   --  the data to persist after loading. Otherwise, the source-compressed data is lost after loading and the
+   --  texture can't be re-saved.
+   --  Note: This property must be set before Create_From_Image for this to work.
    function Is_Keeping_Compressed_Buffer
      (Self : Godot.PortableCompressedTexture2D.PortableCompressedTexture2D) return Boolean;
 
+   --  Sets the compressor parameters for Basis Universal compression. See also the settings in
+   --  ResourceImporterTexture.
+   --  Note: This method must be called before Create_From_Image for this to work.
    procedure Set_Basisu_Compressor_Params
      (Self             : Godot.PortableCompressedTexture2D.PortableCompressedTexture2D;
       Uastc_Level      : Integer;
       Rdo_Quality_Loss : Float);
 
+   --  If Keep is true, overrides the flag globally for all textures of this type. This is used primarily by the
+   --  editor.
    procedure Set_Keep_All_Compressed_Buffers (Keep : Boolean);
 
+   --  Returns true if the flag is overridden for all textures of this type.
    function Is_Keeping_All_Compressed_Buffers return Boolean;
 
    --  Make Extended, an Ada type derived from PortableCompressedTexture2D, a new Godot class named Name. Give
@@ -79,40 +109,57 @@ package Godot.PortableCompressedTexture2D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when Get_Image is called. (Godot's _get_image; in full: Godot.Texture2D.Extension)
       Get_Image :
         access function
           (Self : in out Extended)
           return Godot.Image.Image'Class := null;
+      --  Called when Get_Format is called. (Godot's _get_format; in full: Godot.Texture2D.Extension)
       Get_Format :
         access function
           (Self : in out Extended)
           return Godot.Image.Format := null;
+      --  Called when Get_Mipmap_Count is called. (Godot's _get_mipmap_count; in full:
+      --  Godot.Texture2D.Extension)
       Get_Mipmap_Count :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the Texture2D's width is queried. (Godot's _get_width; in full:
+      --  Godot.Texture2D.Extension)
       Get_Width :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when the Texture2D's height is queried. (Godot's _get_height; in full:
+      --  Godot.Texture2D.Extension)
       Get_Height :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Called when a pixel's opaque state in the Texture2D is queried at the specified (x, y) position.
+      --  (Godot's _is_pixel_opaque; in full: Godot.Texture2D.Extension)
       Is_Pixel_Opaque :
         access function
           (Self : in out Extended;
            X    : Integer;
            Y    : Integer)
           return Boolean := null;
+      --  Called when the presence of an alpha channel in the Texture2D is queried. (Godot's _has_alpha; in
+      --  full: Godot.Texture2D.Extension)
       Has_Alpha :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Called when Has_Mipmaps is called. (Godot's _has_mipmaps; in full: Godot.Texture2D.Extension)
       Has_Mipmaps :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Called when the entire Texture2D is requested to be drawn over a CanvasItem, with the top-left
+      --  offset specified in Pos. Modulate specifies a multiplier for the colors being drawn, while Transpose
+      --  specifies whether drawing should be performed in column-major order instead of row-major order
+      --  (resulting in 90-degree clockwise rotation). (Godot's _draw; in full: Godot.Texture2D.Extension)
       Draw :
         access procedure
           (Self           : in out Extended;
@@ -120,6 +167,10 @@ package Godot.PortableCompressedTexture2D is
            Pos            : Godot.Vector2;
            Modulate       : Godot.Color;
            Transpose      : Boolean) := null;
+      --  Called when the Texture2D is requested to be drawn onto CanvasItem's specified Rect. Modulate
+      --  specifies a multiplier for the colors being drawn, while Transpose specifies whether drawing should
+      --  be performed in column-major order instead of row-major order (resulting in 90-degree clockwise
+      --  rotation). (Godot's _draw_rect; in full: Godot.Texture2D.Extension)
       Draw_Rect :
         access procedure
           (Self           : in out Extended;
@@ -128,6 +179,11 @@ package Godot.PortableCompressedTexture2D is
            Tile           : Boolean;
            Modulate       : Godot.Color;
            Transpose      : Boolean) := null;
+      --  Called when a part of the Texture2D specified by Src_Rect's coordinates is requested to be drawn
+      --  onto CanvasItem's specified Rect. Modulate specifies a multiplier for the colors being drawn, while
+      --  Transpose specifies whether drawing should be performed in column-major order instead of row-major
+      --  order (resulting in 90-degree clockwise rotation). (Godot's _draw_rect_region; in full:
+      --  Godot.Texture2D.Extension)
       Draw_Rect_Region :
         access procedure
           (Self           : in out Extended;
@@ -137,16 +193,26 @@ package Godot.PortableCompressedTexture2D is
            Modulate       : Godot.Color;
            Transpose      : Boolean;
            Clip_Uv        : Boolean) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

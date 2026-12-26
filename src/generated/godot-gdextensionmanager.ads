@@ -11,13 +11,23 @@ limited with Godot.GDExtension;
 
 package Godot.GDExtensionManager is
 
+   --  Provides access to GDExtension functionality.
+   --
+   --  The GDExtensionManager loads, initializes, and keeps track of all available GDExtension libraries in the
+   --  project.
+   --  Note: Do not worry about GDExtension unless you know what you are doing.
    type GDExtensionManager is new Godot.Object.Object with null record;
 
    type LoadStatus is
+      --  The extension has loaded successfully.
      (LOAD_STATUS_OK,
+      --  The extension has failed to load, possibly because it does not exist or has missing dependencies.
       LOAD_STATUS_FAILED,
+      --  The extension has already been loaded.
       LOAD_STATUS_ALREADY_LOADED,
+      --  The extension has not been loaded.
       LOAD_STATUS_NOT_LOADED,
+      --  The extension requires the application to restart to fully load.
       LOAD_STATUS_NEEDS_RESTART);
    for LoadStatus use
      (LOAD_STATUS_OK => 0,
@@ -30,29 +40,43 @@ package Godot.GDExtensionManager is
    --  The engine's one instance of this class.
    function Singleton return GDExtensionManager;
 
+   --  Loads an extension by absolute file path. The Path needs to point to a valid GDExtension. Returns
+   --  LOAD_STATUS_OK if successful.
    function Load_Extension
      (Self : Godot.GDExtensionManager.GDExtensionManager;
       Path : Godot.GString) return Godot.GDExtensionManager.LoadStatus;
 
+   --  Loads the extension already in address space via the given path and initialization function. The Path
+   --  needs to be unique and start with "libgodot://". Returns LOAD_STATUS_OK if successful.
    function Load_Extension_From_Function
      (Self      : Godot.GDExtensionManager.GDExtensionManager;
       Path      : Godot.GString;
       Init_Func : System.Address) return Godot.GDExtensionManager.LoadStatus;
 
+   --  Reloads the extension at the given file path. The Path needs to point to a valid GDExtension, otherwise
+   --  this method may return either LOAD_STATUS_NOT_LOADED or LOAD_STATUS_FAILED.
+   --  Note: You can only reload extensions in the editor. In release builds, this method always fails and
+   --  returns LOAD_STATUS_FAILED.
    function Reload_Extension
      (Self : Godot.GDExtensionManager.GDExtensionManager;
       Path : Godot.GString) return Godot.GDExtensionManager.LoadStatus;
 
+   --  Unloads an extension by file path. The Path needs to point to an already loaded GDExtension, otherwise
+   --  this method returns LOAD_STATUS_NOT_LOADED.
    function Unload_Extension
      (Self : Godot.GDExtensionManager.GDExtensionManager;
       Path : Godot.GString) return Godot.GDExtensionManager.LoadStatus;
 
+   --  Returns true if the extension at the given file Path has already been loaded successfully. See also
+   --  Get_Loaded_Extensions.
    function Is_Extension_Loaded
      (Self : Godot.GDExtensionManager.GDExtensionManager;
       Path : Godot.GString) return Boolean;
 
+   --  Returns the file paths of all currently loaded extensions.
    function Get_Loaded_Extensions (Self : Godot.GDExtensionManager.GDExtensionManager) return Godot.PackedStringArray;
 
+   --  Returns the GDExtension at the given file Path, or null if it has not been loaded or does not exist.
    function Get_Extension
      (Self : Godot.GDExtensionManager.GDExtensionManager;
       Path : Godot.GString) return Godot.GDExtension.GDExtension'Class;

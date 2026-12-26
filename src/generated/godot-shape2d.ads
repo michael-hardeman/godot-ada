@@ -9,18 +9,36 @@ with Godot.Signals;
 
 package Godot.Shape2D is
 
+   --  Abstract base class for 2D shapes used for physics collision.
+   --
+   --  Abstract base class for all 2D shapes, intended for use in physics.
+   --  Performance: Primitive shapes, especially CircleShape2D, are fast to check collisions against.
+   --  ConvexPolygonShape2D is slower, and ConcavePolygonShape2D is the slowest.
    type Shape2D is new Godot.Resource.Resource with null record;
 
+   --  The shape's custom solver bias. Defines how much bodies react to enforce contact separation when this
+   --  shape is involved.
+   --  When set to 0, the default value from ProjectSettings.physics/2d/solver/default_contact_bias is used.
    procedure Set_Custom_Solver_Bias (Self : Godot.Shape2D.Shape2D; Bias : Float);
 
+   --  The shape's custom solver bias. Defines how much bodies react to enforce contact separation when this
+   --  shape is involved.
+   --  When set to 0, the default value from ProjectSettings.physics/2d/solver/default_contact_bias is used.
    function Get_Custom_Solver_Bias (Self : Godot.Shape2D.Shape2D) return Float;
 
+   --  Returns true if this shape is colliding with another.
+   --  This method needs the transformation matrix for this shape (Local_Xform), the shape to check collisions
+   --  with (With_Shape), and the transformation matrix of that shape (Shape_Xform).
    function Collide
      (Self        : Godot.Shape2D.Shape2D;
       Local_Xform : Godot.Transform2D;
       With_Shape  : Godot.Shape2D.Shape2D'Class;
       Shape_Xform : Godot.Transform2D) return Boolean;
 
+   --  Returns whether this shape would collide with another, if a given movement was applied.
+   --  This method needs the transformation matrix for this shape (Local_Xform), the movement to test on this
+   --  shape (Local_Motion), the shape to check collisions with (With_Shape), the transformation matrix of that
+   --  shape (Shape_Xform), and the movement to test onto the other object (Shape_Motion).
    function Collide_With_Motion
      (Self         : Godot.Shape2D.Shape2D;
       Local_Xform  : Godot.Transform2D;
@@ -29,12 +47,32 @@ package Godot.Shape2D is
       Shape_Xform  : Godot.Transform2D;
       Shape_Motion : Godot.Vector2) return Boolean;
 
+   --  Returns a list of contact point pairs where this shape touches another.
+   --  If there are no collisions, the returned list is empty. Otherwise, the returned list contains contact
+   --  points arranged in pairs, with entries alternating between points on the boundary of this shape and points
+   --  on the boundary of With_Shape.
+   --  A collision pair A, B can be used to calculate the collision normal with (B - A).normalized(), and the
+   --  collision depth with (B - A).length(). This information is typically used to separate shapes, particularly
+   --  in collision solvers.
+   --  This method needs the transformation matrix for this shape (Local_Xform), the shape to check collisions
+   --  with (With_Shape), and the transformation matrix of that shape (Shape_Xform).
    function Collide_And_Get_Contacts
      (Self        : Godot.Shape2D.Shape2D;
       Local_Xform : Godot.Transform2D;
       With_Shape  : Godot.Shape2D.Shape2D'Class;
       Shape_Xform : Godot.Transform2D) return Godot.PackedVector2Array;
 
+   --  Returns a list of contact point pairs where this shape would touch another, if a given movement was
+   --  applied.
+   --  If there would be no collisions, the returned list is empty. Otherwise, the returned list contains contact
+   --  points arranged in pairs, with entries alternating between points on the boundary of this shape and points
+   --  on the boundary of With_Shape.
+   --  A collision pair A, B can be used to calculate the collision normal with (B - A).normalized(), and the
+   --  collision depth with (B - A).length(). This information is typically used to separate shapes, particularly
+   --  in collision solvers.
+   --  This method needs the transformation matrix for this shape (Local_Xform), the movement to test on this
+   --  shape (Local_Motion), the shape to check collisions with (With_Shape), the transformation matrix of that
+   --  shape (Shape_Xform), and the movement to test onto the other object (Shape_Motion).
    function Collide_With_Motion_And_Get_Contacts
      (Self         : Godot.Shape2D.Shape2D;
       Local_Xform  : Godot.Transform2D;
@@ -43,11 +81,14 @@ package Godot.Shape2D is
       Shape_Xform  : Godot.Transform2D;
       Shape_Motion : Godot.Vector2) return Godot.PackedVector2Array;
 
+   --  Draws a solid shape onto a CanvasItem with the RenderingServer API filled with the specified Color. The
+   --  exact drawing method is specific for each shape and cannot be configured.
    procedure Draw
      (Self        : Godot.Shape2D.Shape2D;
       Canvas_Item : Godot.RID;
       Color_Value : Godot.Color);
 
+   --  Returns a Rect2 representing the shapes boundary.
    function Get_Rect (Self : Godot.Shape2D.Shape2D) return Godot.Rect2;
 
    --  Make Extended, an Ada type derived from Shape2D, a new Godot class named Name. Give the procedures that
@@ -61,16 +102,26 @@ package Godot.Shape2D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

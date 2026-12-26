@@ -11,6 +11,10 @@ limited with Godot.ScriptLanguage;
 
 package Godot.EngineDebugger is
 
+   --  Exposes the internal debugger.
+   --
+   --  EngineDebugger handles the communication between the editor and the running game. It is active in the
+   --  running game. Messages can be sent/received through it. It also manages the profilers.
    type EngineDebugger is new Godot.Object.Object with null record;
 
    --  The engine's one instance of this class.
@@ -19,82 +23,114 @@ package Godot.EngineDebugger is
    --  A new EngineDebugger, like EngineDebugger.new () in GDScript.
    function Create return EngineDebugger'Class;
 
+   --  Returns true if the debugger is active otherwise false.
    function Is_Active (Self : Godot.EngineDebugger.EngineDebugger) return Boolean;
 
+   --  Registers a profiler with the given Name. See EngineProfiler for more information.
    procedure Register_Profiler
      (Self     : Godot.EngineDebugger.EngineDebugger;
       Name     : Godot.StringName;
       Profiler : Godot.EngineProfiler.EngineProfiler'Class);
 
+   --  Unregisters a profiler with given Name.
    procedure Unregister_Profiler (Self : Godot.EngineDebugger.EngineDebugger; Name : Godot.StringName);
 
+   --  Returns true if a profiler with the given name is present and active otherwise false.
    function Is_Profiling (Self : Godot.EngineDebugger.EngineDebugger; Name : Godot.StringName) return Boolean;
 
+   --  Returns true if a profiler with the given name is present otherwise false.
    function Has_Profiler (Self : Godot.EngineDebugger.EngineDebugger; Name : Godot.StringName) return Boolean;
 
+   --  Calls the add callable of the profiler with given Name and Data.
    procedure Profiler_Add_Frame_Data
      (Self : Godot.EngineDebugger.EngineDebugger;
       Name : Godot.StringName;
       Data : Godot.GArray);
 
+   --  Calls the toggle callable of the profiler with given Name and Arguments. Enables/Disables the same
+   --  profiler depending on Enable argument.
    procedure Profiler_Enable
      (Self      : Godot.EngineDebugger.EngineDebugger;
       Name      : Godot.StringName;
       Enable    : Boolean;
       Arguments : Godot.GArray := Godot.Empty);
 
+   --  Registers a message capture with given Name. If Name is "my_message" then messages starting with
+   --  "my_message:" will be called with the given callable.
+   --  The callable must accept a message string and a data array as argument. The callable should return true if
+   --  the message is recognized.
+   --  Note: The callable will receive the message with the prefix stripped, unlike EditorDebuggerPlugin.Capture.
+   --  See the EditorDebuggerPlugin description for an example.
    procedure Register_Message_Capture
      (Self           : Godot.EngineDebugger.EngineDebugger;
       Name           : Godot.StringName;
       Callable_Value : Godot.Callable);
 
+   --  Unregisters the message capture with given Name.
    procedure Unregister_Message_Capture (Self : Godot.EngineDebugger.EngineDebugger; Name : Godot.StringName);
 
+   --  Returns true if a capture with the given name is present otherwise false.
    function Has_Capture (Self : Godot.EngineDebugger.EngineDebugger; Name : Godot.StringName) return Boolean;
 
+   --  Forces a processing loop of debugger events. The purpose of this method is just processing events every
+   --  now and then when the script might get too busy, so that bugs like infinite loops can be caught.
    procedure Line_Poll (Self : Godot.EngineDebugger.EngineDebugger);
 
+   --  Sends a message with given Message and Data array.
    procedure Send_Message
      (Self    : Godot.EngineDebugger.EngineDebugger;
       Message : Godot.GString;
       Data    : Godot.GArray);
 
+   --  Starts a debug break in script execution, optionally specifying whether the program can continue based on
+   --  Can_Continue and whether the break was due to a breakpoint.
    procedure Debug
      (Self                : Godot.EngineDebugger.EngineDebugger;
       Can_Continue        : Boolean := True;
       Is_Error_Breakpoint : Boolean := False);
 
+   --  Starts a debug break in script execution, optionally specifying whether the program can continue based on
+   --  Can_Continue and whether the break was due to a breakpoint.
    procedure Script_Debug
      (Self                : Godot.EngineDebugger.EngineDebugger;
       Language            : Godot.ScriptLanguage.ScriptLanguage'Class;
       Can_Continue        : Boolean := True;
       Is_Error_Breakpoint : Boolean := False);
 
+   --  Sets the current debugging lines that remain.
    procedure Set_Lines_Left (Self : Godot.EngineDebugger.EngineDebugger; Lines : Integer);
 
+   --  Returns the number of lines that remain.
    function Get_Lines_Left (Self : Godot.EngineDebugger.EngineDebugger) return Integer;
 
+   --  Sets the current debugging depth.
    procedure Set_Depth (Self : Godot.EngineDebugger.EngineDebugger; Depth : Integer);
 
+   --  Returns the current debug depth.
    function Get_Depth (Self : Godot.EngineDebugger.EngineDebugger) return Integer;
 
+   --  Returns true if the given Source and Line represent an existing breakpoint.
    function Is_Breakpoint
      (Self   : Godot.EngineDebugger.EngineDebugger;
       Line   : Integer;
       Source : Godot.StringName) return Boolean;
 
+   --  Returns true if the debugger is skipping breakpoints otherwise false.
    function Is_Skipping_Breakpoints (Self : Godot.EngineDebugger.EngineDebugger) return Boolean;
 
+   --  Inserts a new breakpoint with the given Source and Line.
    procedure Insert_Breakpoint
      (Self   : Godot.EngineDebugger.EngineDebugger;
       Line   : Integer;
       Source : Godot.StringName);
 
+   --  Removes a breakpoint with the given Source and Line.
    procedure Remove_Breakpoint
      (Self   : Godot.EngineDebugger.EngineDebugger;
       Line   : Integer;
       Source : Godot.StringName);
 
+   --  Clears all breakpoints.
    procedure Clear_Breakpoints (Self : Godot.EngineDebugger.EngineDebugger);
 
    --  The methods above, called on the Singleton.

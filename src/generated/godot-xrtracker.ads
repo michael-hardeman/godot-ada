@@ -10,18 +10,45 @@ limited with Godot.XRServer;
 
 package Godot.XRTracker is
 
+   --  A tracked object.
+   --
+   --  This object is the base of all XR trackers.
    type XRTracker is new Godot.RefCounted.RefCounted with null record;
 
+   --  The type of tracker.
    function Get_Tracker_Type (Self : Godot.XRTracker.XRTracker) return Godot.XRServer.TrackerType;
 
+   --  The type of tracker.
    procedure Set_Tracker_Type (Self : Godot.XRTracker.XRTracker; Type_Value : Godot.XRServer.TrackerType);
 
+   --  The unique name of this tracker. The trackers that are available differ between various XR runtimes and
+   --  can often be configured by the user. Godot maintains a number of reserved names that it expects the
+   --  XRInterface to implement if applicable:
+   --  - "head" identifies the XRPositionalTracker of the player's head
+   --  - "left_hand" identifies the XRControllerTracker in the player's left hand
+   --  - "right_hand" identifies the XRControllerTracker in the player's right hand
+   --  - "/user/hand_tracker/left" identifies the XRHandTracker for the player's left hand
+   --  - "/user/hand_tracker/right" identifies the XRHandTracker for the player's right hand
+   --  - "/user/body_tracker" identifies the XRBodyTracker for the player's body
+   --  - "/user/face_tracker" identifies the XRFaceTracker for the player's face
    function Get_Tracker_Name (Self : Godot.XRTracker.XRTracker) return Godot.StringName;
 
+   --  The unique name of this tracker. The trackers that are available differ between various XR runtimes and
+   --  can often be configured by the user. Godot maintains a number of reserved names that it expects the
+   --  XRInterface to implement if applicable:
+   --  - "head" identifies the XRPositionalTracker of the player's head
+   --  - "left_hand" identifies the XRControllerTracker in the player's left hand
+   --  - "right_hand" identifies the XRControllerTracker in the player's right hand
+   --  - "/user/hand_tracker/left" identifies the XRHandTracker for the player's left hand
+   --  - "/user/hand_tracker/right" identifies the XRHandTracker for the player's right hand
+   --  - "/user/body_tracker" identifies the XRBodyTracker for the player's body
+   --  - "/user/face_tracker" identifies the XRFaceTracker for the player's face
    procedure Set_Tracker_Name (Self : Godot.XRTracker.XRTracker; Name : Godot.StringName);
 
+   --  The description of this tracker.
    function Get_Tracker_Desc (Self : Godot.XRTracker.XRTracker) return Godot.GString;
 
+   --  The description of this tracker.
    procedure Set_Tracker_Desc (Self : Godot.XRTracker.XRTracker; Description : Godot.GString);
 
    --  Make Extended, an Ada type derived from XRTracker, a new Godot class named Name. Give the procedures that

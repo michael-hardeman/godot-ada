@@ -10,11 +10,19 @@ with Interfaces;
 
 package Godot.FramebufferCacheRD is
 
+   --  Framebuffer cache manager for Rendering Device based renderers.
+   --
+   --  Framebuffer cache manager for RenderingDevice-based renderers. Provides a way to create a framebuffer and
+   --  reuse it in subsequent calls for as long as the used textures exists. Framebuffers will automatically be
+   --  cleaned up when dependent objects are freed.
    type FramebufferCacheRD is new Godot.Object.Object with null record;
 
    --  A new FramebufferCacheRD, like FramebufferCacheRD.new () in GDScript.
    function Create return FramebufferCacheRD'Class;
 
+   --  Creates, or obtains a cached, framebuffer. Textures lists textures accessed. Passes defines the subpasses
+   --  and texture allocation, if left empty a single pass is created and textures are allocated depending on
+   --  their usage flags. Views defines the number of views used when rendering.
    --  Godot types: Textures is Array[RID]; Passes is Array[RDFramebufferPass].
    function Get_Cache_Multipass
      (Textures : Godot.GArray;

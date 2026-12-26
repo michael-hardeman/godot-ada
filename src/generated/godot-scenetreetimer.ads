@@ -9,10 +9,29 @@ with Godot.Signals;
 
 package Godot.SceneTreeTimer is
 
+   --  One-shot timer.
+   --
+   --  A one-shot timer managed by the scene tree, which emits timeout on completion. See also
+   --  SceneTree.Create_Timer.
+   --  As opposed to Timer, it does not require the instantiation of a node. Commonly used to create a one-shot
+   --  delay timer as in the following example:
+   --
+   --    func some_function():
+   --        print("Timer started.")
+   --        await get_tree().create_timer(1.0).timeout
+   --        print("Timer ended.")
+   --
+   --  The timer will be dereferenced after its time elapses. To preserve the timer, you can keep a reference to
+   --  it. See RefCounted.
+   --  Note: The timer is processed after all of the nodes in the current frame, i.e. node's Node.Process method
+   --  would be called before the timer (or Node.Physics_Process if process_in_physics in SceneTree.Create_Timer
+   --  has been set to true).
    type SceneTreeTimer is new Godot.RefCounted.RefCounted with null record;
 
+   --  The time remaining (in seconds).
    procedure Set_Time_Left (Self : Godot.SceneTreeTimer.SceneTreeTimer; Time : Long_Float);
 
+   --  The time remaining (in seconds).
    function Get_Time_Left (Self : Godot.SceneTreeTimer.SceneTreeTimer) return Long_Float;
 
    --  Make Extended, an Ada type derived from SceneTreeTimer, a new Godot class named Name. Give the procedures

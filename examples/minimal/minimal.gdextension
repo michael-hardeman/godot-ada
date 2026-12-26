@@ -6,3 +6,5 @@ reloadable = true
 [libraries]
 linux.debug.x86_64 = "res://lib/libminimal.so"
 linux.release.x86_64 = "res://lib/libminimal.so"
+windows.debug.x86_64 = "res://lib/libminimal.dll"
+windows.release.x86_64 = "res://lib/libminimal.dll"

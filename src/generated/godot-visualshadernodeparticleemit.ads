@@ -9,13 +9,23 @@ with Godot.VisualShaderNode;
 
 package Godot.VisualShaderNodeParticleEmit is
 
+   --  A visual shader node that forces to emit a particle from a sub-emitter.
+   --
+   --  This node calls the internal emit_subparticle method. It will emit a particle from the configured
+   --  sub-emitter and also allows to customize how it's emitted. Requires a sub-emitter assigned to the
+   --  particles node that is using this shader.
    type VisualShaderNodeParticleEmit is new Godot.VisualShaderNode.VisualShaderNode with null record;
 
    type EmitFlags is
+      --  If enabled, the particle starts with the position defined by this node.
      (EMIT_FLAG_POSITION,
+      --  If enabled, the particle starts with the rotation and scale defined by this node.
       EMIT_FLAG_ROT_SCALE,
+      --  If enabled,the particle starts with the velocity defined by this node.
       EMIT_FLAG_VELOCITY,
+      --  If enabled, the particle starts with the color defined by this node.
       EMIT_FLAG_COLOR,
+      --  If enabled, the particle starts with the CUSTOM data defined by this node.
       EMIT_FLAG_CUSTOM);
    for EmitFlags use
      (EMIT_FLAG_POSITION => 1,
@@ -28,10 +38,12 @@ package Godot.VisualShaderNodeParticleEmit is
    --  A new VisualShaderNodeParticleEmit, like VisualShaderNodeParticleEmit.new () in GDScript.
    function Create return VisualShaderNodeParticleEmit'Class;
 
+   --  Flags used to override the properties defined in the sub-emitter's process material.
    procedure Set_Flags
      (Self  : Godot.VisualShaderNodeParticleEmit.VisualShaderNodeParticleEmit;
       Flags : Godot.VisualShaderNodeParticleEmit.EmitFlags);
 
+   --  Flags used to override the properties defined in the sub-emitter's process material.
    function Get_Flags
      (Self : Godot.VisualShaderNodeParticleEmit.VisualShaderNodeParticleEmit)
      return Godot.VisualShaderNodeParticleEmit.EmitFlags;
@@ -48,16 +60,26 @@ package Godot.VisualShaderNodeParticleEmit is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

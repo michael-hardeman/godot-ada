@@ -11,81 +11,109 @@ limited with Godot.RenderingServer;
 
 package Godot.RenderSceneBuffersConfiguration is
 
+   --  Configuration object used to setup a RenderSceneBuffers object.
+   --
+   --  This configuration object is created and populated by the render engine on a viewport change and used to
+   --  (re)configure a RenderSceneBuffers object.
    type RenderSceneBuffersConfiguration is new Godot.RefCounted.RefCounted with null record;
 
    --  A new RenderSceneBuffersConfiguration, like RenderSceneBuffersConfiguration.new () in GDScript.
    function Create return RenderSceneBuffersConfiguration'Class;
 
+   --  The render target associated with these buffer.
    function Get_Render_Target
      (Self : Godot.RenderSceneBuffersConfiguration.RenderSceneBuffersConfiguration) return Godot.RID;
 
+   --  The render target associated with these buffer.
    procedure Set_Render_Target
      (Self          : Godot.RenderSceneBuffersConfiguration.RenderSceneBuffersConfiguration;
       Render_Target : Godot.RID);
 
+   --  The size of the 3D render buffer used for rendering.
    function Get_Internal_Size
      (Self : Godot.RenderSceneBuffersConfiguration.RenderSceneBuffersConfiguration) return Godot.Vector2i;
 
+   --  The size of the 3D render buffer used for rendering.
    procedure Set_Internal_Size
      (Self          : Godot.RenderSceneBuffersConfiguration.RenderSceneBuffersConfiguration;
       Internal_Size : Godot.Vector2i);
 
+   --  The target (upscale) size if scaling is used.
    function Get_Target_Size
      (Self : Godot.RenderSceneBuffersConfiguration.RenderSceneBuffersConfiguration) return Godot.Vector2i;
 
+   --  The target (upscale) size if scaling is used.
    procedure Set_Target_Size
      (Self        : Godot.RenderSceneBuffersConfiguration.RenderSceneBuffersConfiguration;
       Target_Size : Godot.Vector2i);
 
+   --  The number of views we're rendering.
    function Get_View_Count
      (Self : Godot.RenderSceneBuffersConfiguration.RenderSceneBuffersConfiguration) return Interfaces.Unsigned_32;
 
+   --  The number of views we're rendering.
    procedure Set_View_Count
      (Self       : Godot.RenderSceneBuffersConfiguration.RenderSceneBuffersConfiguration;
       View_Count : Interfaces.Unsigned_32);
 
+   --  The requested scaling mode with which we upscale/downscale if internal_size and target_size are not equal.
    function Get_Scaling_3d_Mode
      (Self : Godot.RenderSceneBuffersConfiguration.RenderSceneBuffersConfiguration)
      return Godot.RenderingServer.ViewportScaling3DMode;
 
+   --  The requested scaling mode with which we upscale/downscale if internal_size and target_size are not equal.
    procedure Set_Scaling_3d_Mode
      (Self            : Godot.RenderSceneBuffersConfiguration.RenderSceneBuffersConfiguration;
       Scaling_3d_Mode : Godot.RenderingServer.ViewportScaling3DMode);
 
+   --  The MSAA mode we're using for 3D rendering.
    function Get_Msaa_3d
      (Self : Godot.RenderSceneBuffersConfiguration.RenderSceneBuffersConfiguration)
      return Godot.RenderingServer.ViewportMSAA;
 
+   --  The MSAA mode we're using for 3D rendering.
    procedure Set_Msaa_3d
      (Self    : Godot.RenderSceneBuffersConfiguration.RenderSceneBuffersConfiguration;
       Msaa_3d : Godot.RenderingServer.ViewportMSAA);
 
+   --  The requested screen space AA applied in post processing.
    function Get_Screen_Space_Aa
      (Self : Godot.RenderSceneBuffersConfiguration.RenderSceneBuffersConfiguration)
      return Godot.RenderingServer.ViewportScreenSpaceAA;
 
+   --  The requested screen space AA applied in post processing.
    procedure Set_Screen_Space_Aa
      (Self            : Godot.RenderSceneBuffersConfiguration.RenderSceneBuffersConfiguration;
       Screen_Space_Aa : Godot.RenderingServer.ViewportScreenSpaceAA);
 
+   --  FSR Sharpness applicable if FSR upscaling is used.
    function Get_Fsr_Sharpness
      (Self : Godot.RenderSceneBuffersConfiguration.RenderSceneBuffersConfiguration) return Float;
 
+   --  FSR Sharpness applicable if FSR upscaling is used.
    procedure Set_Fsr_Sharpness
      (Self          : Godot.RenderSceneBuffersConfiguration.RenderSceneBuffersConfiguration;
       Fsr_Sharpness : Float);
 
+   --  Bias applied to mipmaps.
+   --  Note: This property is only supported in the Forward+ and Mobile renderers, not Compatibility. In
+   --  Compatibility, this property is always treated as if it was set to 0.0.
    function Get_Texture_Mipmap_Bias
      (Self : Godot.RenderSceneBuffersConfiguration.RenderSceneBuffersConfiguration) return Float;
 
+   --  Bias applied to mipmaps.
+   --  Note: This property is only supported in the Forward+ and Mobile renderers, not Compatibility. In
+   --  Compatibility, this property is always treated as if it was set to 0.0.
    procedure Set_Texture_Mipmap_Bias
      (Self                : Godot.RenderSceneBuffersConfiguration.RenderSceneBuffersConfiguration;
       Texture_Mipmap_Bias : Float);
 
+   --  Level of the anisotropic filter.
    function Get_Anisotropic_Filtering_Level
      (Self : Godot.RenderSceneBuffersConfiguration.RenderSceneBuffersConfiguration)
      return Godot.RenderingServer.ViewportAnisotropicFiltering;
 
+   --  Level of the anisotropic filter.
    procedure Set_Anisotropic_Filtering_Level
      (Self                        : Godot.RenderSceneBuffersConfiguration.RenderSceneBuffersConfiguration;
       Anisotropic_Filtering_Level : Godot.RenderingServer.ViewportAnisotropicFiltering);

@@ -11,12 +11,52 @@ limited with Godot.Curve;
 
 package Godot.AnimationNodeOneShot is
 
+   --  Plays an animation once in an AnimationNodeBlendTree.
+   --
+   --  A resource to add to an AnimationNodeBlendTree. This animation node will execute a sub-animation and
+   --  return once it finishes. Blend times for fading in and out can be customized, as well as filters.
+   --  After setting the request and changing the animation playback, the one-shot node automatically clears the
+   --  request on the next process frame by setting its request value to ONE_SHOT_REQUEST_NONE.
+   --
+   --    # Play child animation connected to "shot" port.
+   --    animation_tree.set("parameters/OneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+   --    # Alternative syntax (same result as above).
+   --    animation_tree["parameters/OneShot/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
+   --
+   --    # Abort child animation connected to "shot" port.
+   --    animation_tree.set("parameters/OneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
+   --    # Alternative syntax (same result as above).
+   --    animation_tree["parameters/OneShot/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT
+   --
+   --    # Abort child animation with fading out connected to "shot" port.
+   --    animation_tree.set("parameters/OneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
+   --    # Alternative syntax (same result as above).
+   --    animation_tree["parameters/OneShot/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT
+   --
+   --    # Get current state (read-only).
+   --    animation_tree.get("parameters/OneShot/active")
+   --    # Alternative syntax (same result as above).
+   --    animation_tree["parameters/OneShot/active"]
+   --
+   --    # Get current internal state (read-only).
+   --    animation_tree.get("parameters/OneShot/internal_active")
+   --    # Alternative syntax (same result as above).
+   --    animation_tree["parameters/OneShot/internal_active"]
+   --
+   --  Optionally, signals can be used by setting an AnimationNodeObserverOneShot through AnimationTree.
+   --
+   --    var observer = tree.get("parameters/OneShot/observer")
+   --    observer.started.connect(on_one_shot_started)
    type AnimationNodeOneShot is new Godot.AnimationNodeSync.AnimationNodeSync with null record;
 
    type OneShotRequest is
+      --  The default state of the request. Nothing is done.
      (ONE_SHOT_REQUEST_NONE,
+      --  The request to play the animation connected to "shot" port.
       ONE_SHOT_REQUEST_FIRE,
+      --  The request to stop the animation connected to "shot" port.
       ONE_SHOT_REQUEST_ABORT,
+      --  The request to fade out the animation connected to "shot" port.
       ONE_SHOT_REQUEST_FADE_OUT);
    for OneShotRequest use
      (ONE_SHOT_REQUEST_NONE => 0,
@@ -26,7 +66,9 @@ package Godot.AnimationNodeOneShot is
    for OneShotRequest'Size use 64;
 
    type MixMode is
+      --  Blends two animations. See also AnimationNodeBlend2.
      (MIX_MODE_BLEND,
+      --  Blends two animations additively. See also AnimationNodeAdd2.
       MIX_MODE_ADD);
    for MixMode use
      (MIX_MODE_BLEND => 0,
@@ -36,50 +78,90 @@ package Godot.AnimationNodeOneShot is
    --  A new AnimationNodeOneShot, like AnimationNodeOneShot.new () in GDScript.
    function Create return AnimationNodeOneShot'Class;
 
+   --  The fade-in duration. For example, setting this to 1.0 for a 5 second length animation will produce a
+   --  cross-fade that starts at 0 second and ends at 1 second during the animation.
+   --  Note: AnimationNodeOneShot transitions the current state after the fading has finished.
    procedure Set_Fadein_Time (Self : Godot.AnimationNodeOneShot.AnimationNodeOneShot; Time : Long_Float);
 
+   --  The fade-in duration. For example, setting this to 1.0 for a 5 second length animation will produce a
+   --  cross-fade that starts at 0 second and ends at 1 second during the animation.
+   --  Note: AnimationNodeOneShot transitions the current state after the fading has finished.
    function Get_Fadein_Time (Self : Godot.AnimationNodeOneShot.AnimationNodeOneShot) return Long_Float;
 
+   --  Determines how cross-fading between animations is eased. If empty, the transition will be linear. Should
+   --  be a unit Curve.
    procedure Set_Fadein_Curve
      (Self        : Godot.AnimationNodeOneShot.AnimationNodeOneShot;
       Curve_Value : Godot.Curve.Curve'Class);
 
+   --  Determines how cross-fading between animations is eased. If empty, the transition will be linear. Should
+   --  be a unit Curve.
    function Get_Fadein_Curve (Self : Godot.AnimationNodeOneShot.AnimationNodeOneShot) return Godot.Curve.Curve'Class;
 
+   --  The fade-out duration. For example, setting this to 1.0 for a 5 second length animation will produce a
+   --  cross-fade that starts at 4 second and ends at 5 second during the animation.
+   --  Note: AnimationNodeOneShot transitions the current state after the fading has finished.
    procedure Set_Fadeout_Time (Self : Godot.AnimationNodeOneShot.AnimationNodeOneShot; Time : Long_Float);
 
+   --  The fade-out duration. For example, setting this to 1.0 for a 5 second length animation will produce a
+   --  cross-fade that starts at 4 second and ends at 5 second during the animation.
+   --  Note: AnimationNodeOneShot transitions the current state after the fading has finished.
    function Get_Fadeout_Time (Self : Godot.AnimationNodeOneShot.AnimationNodeOneShot) return Long_Float;
 
+   --  Determines how cross-fading between animations is eased. If empty, the transition will be linear. Should
+   --  be a unit Curve.
    procedure Set_Fadeout_Curve
      (Self        : Godot.AnimationNodeOneShot.AnimationNodeOneShot;
       Curve_Value : Godot.Curve.Curve'Class);
 
+   --  Determines how cross-fading between animations is eased. If empty, the transition will be linear. Should
+   --  be a unit Curve.
    function Get_Fadeout_Curve (Self : Godot.AnimationNodeOneShot.AnimationNodeOneShot) return Godot.Curve.Curve'Class;
 
+   --  If true, breaks the loop at the end of the loop cycle for transition, even if the animation is looping.
    procedure Set_Break_Loop_At_End (Self : Godot.AnimationNodeOneShot.AnimationNodeOneShot; Enable : Boolean);
 
+   --  If true, breaks the loop at the end of the loop cycle for transition, even if the animation is looping.
    function Is_Loop_Broken_At_End (Self : Godot.AnimationNodeOneShot.AnimationNodeOneShot) return Boolean;
 
+   --  If true, the sub-animation will abort if resumed with a reset after a prior interruption.
    procedure Set_Abort_On_Reset (Self : Godot.AnimationNodeOneShot.AnimationNodeOneShot; Enable : Boolean);
 
+   --  If true, the sub-animation will abort if resumed with a reset after a prior interruption.
    function Is_Aborted_On_Reset (Self : Godot.AnimationNodeOneShot.AnimationNodeOneShot) return Boolean;
 
+   --  If true, the sub-animation will restart automatically after finishing.
+   --  In other words, to start auto restarting, the animation must be played once with the ONE_SHOT_REQUEST_FIRE
+   --  request. The ONE_SHOT_REQUEST_ABORT request stops the auto restarting, but it does not disable the
+   --  autorestart itself. So, the ONE_SHOT_REQUEST_FIRE request will start auto restarting again.
    procedure Set_Autorestart (Self : Godot.AnimationNodeOneShot.AnimationNodeOneShot; Active : Boolean);
 
+   --  If true, the sub-animation will restart automatically after finishing.
+   --  In other words, to start auto restarting, the animation must be played once with the ONE_SHOT_REQUEST_FIRE
+   --  request. The ONE_SHOT_REQUEST_ABORT request stops the auto restarting, but it does not disable the
+   --  autorestart itself. So, the ONE_SHOT_REQUEST_FIRE request will start auto restarting again.
    function Has_Autorestart (Self : Godot.AnimationNodeOneShot.AnimationNodeOneShot) return Boolean;
 
+   --  The delay after which the automatic restart is triggered, in seconds.
    procedure Set_Autorestart_Delay (Self : Godot.AnimationNodeOneShot.AnimationNodeOneShot; Time : Long_Float);
 
+   --  The delay after which the automatic restart is triggered, in seconds.
    function Get_Autorestart_Delay (Self : Godot.AnimationNodeOneShot.AnimationNodeOneShot) return Long_Float;
 
+   --  If autorestart is true, a random additional delay (in seconds) between 0 and this value will be added to
+   --  autorestart_delay.
    procedure Set_Autorestart_Random_Delay (Self : Godot.AnimationNodeOneShot.AnimationNodeOneShot; Time : Long_Float);
 
+   --  If autorestart is true, a random additional delay (in seconds) between 0 and this value will be added to
+   --  autorestart_delay.
    function Get_Autorestart_Random_Delay (Self : Godot.AnimationNodeOneShot.AnimationNodeOneShot) return Long_Float;
 
+   --  The blend type.
    procedure Set_Mix_Mode
      (Self : Godot.AnimationNodeOneShot.AnimationNodeOneShot;
       Mode : Godot.AnimationNodeOneShot.MixMode);
 
+   --  The blend type.
    function Get_Mix_Mode
      (Self : Godot.AnimationNodeOneShot.AnimationNodeOneShot) return Godot.AnimationNodeOneShot.MixMode;
 
@@ -95,29 +177,49 @@ package Godot.AnimationNodeOneShot is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return all child animation
+      --  nodes in order as a name: node dictionary. (Godot's _get_child_nodes; in full:
+      --  Godot.AnimationNode.Extension)
       Get_Child_Nodes :
         access function
           (Self : in out Extended)
           return Godot.Dictionary := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return a list of the
+      --  properties on this animation node. Parameters are custom local memory used for your animation nodes,
+      --  given a resource can be reused in multiple trees. Format is similar to Object.Get_Property_List.
+      --  (Godot's _get_parameter_list; in full: Godot.AnimationNode.Extension)
       Get_Parameter_List :
         access function
           (Self : in out Extended)
           return Godot.GArray := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return a child animation
+      --  node by its Name. (Godot's _get_child_by_name; in full: Godot.AnimationNode.Extension)
       Get_Child_By_Name :
         access function
           (Self : in out Extended;
            Name : Godot.StringName)
           return Godot.AnimationNode.AnimationNode'Class := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return the default value of
+      --  a Parameter. Parameters are custom local memory used for your animation nodes, given a resource can
+      --  be reused in multiple trees. (Godot's _get_parameter_default_value; in full:
+      --  Godot.AnimationNode.Extension)
       Get_Parameter_Default_Value :
         access function
           (Self      : in out Extended;
            Parameter : Godot.StringName)
           return Godot.Variant := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return whether the
+      --  Parameter is read-only. Parameters are custom local memory used for your animation nodes, given a
+      --  resource can be reused in multiple trees. (Godot's _is_parameter_read_only; in full:
+      --  Godot.AnimationNode.Extension)
       Is_Parameter_Read_Only :
         access function
           (Self      : in out Extended;
            Parameter : Godot.StringName)
           return Boolean := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to run some code when this
+      --  animation node is processed. The Time parameter is a relative delta, unless Seek is true, in which
+      --  case it is absolute. (Godot's _process; in full: Godot.AnimationNode.Extension)
       Process :
         access function
           (Self                : in out Extended;
@@ -126,24 +228,39 @@ package Godot.AnimationNodeOneShot is
            Is_External_Seeking : Boolean;
            Test_Only           : Boolean)
           return Long_Float := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to override the text caption
+      --  for this animation node. (Godot's _get_caption; in full: Godot.AnimationNode.Extension)
       Get_Caption :
         access function
           (Self : in out Extended)
           return Godot.GString := null;
+      --  When inheriting from AnimationRootNode, implement this virtual method to return whether the blend
+      --  tree editor should display filter editing on this animation node. (Godot's _has_filter; in full:
+      --  Godot.AnimationNode.Extension)
       Has_Filter :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

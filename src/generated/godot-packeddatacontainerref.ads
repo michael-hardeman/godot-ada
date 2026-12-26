@@ -9,8 +9,35 @@ with Godot.Signals;
 
 package Godot.PackedDataContainerRef is
 
+   --  An internal class used by PackedDataContainer to pack nested arrays and dictionaries.
+   --
+   --  When packing nested containers using PackedDataContainer, they are recursively packed into
+   --  PackedDataContainerRef (only applies to Array and Dictionary). Their data can be retrieved the same way as
+   --  from PackedDataContainer.
+   --
+   --    var packed = PackedDataContainer.new()
+   --    packed.pack([1, 2, 3, ["nested1", "nested2"], 4, 5, 6])
+   --
+   --    for element in packed:
+   --        if element is PackedDataContainerRef:
+   --            for subelement in element:
+   --                print("::", subelement)
+   --        else:
+   --            print(element)
+   --
+   --  Prints:
+   --
+   --    1
+   --    2
+   --    3
+   --    ::nested1
+   --    ::nested2
+   --    4
+   --    5
+   --    6
    type PackedDataContainerRef is new Godot.RefCounted.RefCounted with null record;
 
+   --  Returns the size of the packed container (see Array.Size and Dictionary.Size).
    function Size (Self : Godot.PackedDataContainerRef.PackedDataContainerRef) return Integer;
 
    --  Make Extended, an Ada type derived from PackedDataContainerRef, a new Godot class named Name. Give the

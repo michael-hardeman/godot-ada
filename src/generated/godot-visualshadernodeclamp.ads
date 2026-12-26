@@ -9,15 +9,25 @@ with Godot.VisualShaderNode;
 
 package Godot.VisualShaderNodeClamp is
 
+   --  Clamps a value within the visual shader graph.
+   --
+   --  Constrains a value to lie between min and max values.
    type VisualShaderNodeClamp is new Godot.VisualShaderNode.VisualShaderNode with null record;
 
    type OpType is
+      --  A floating-point scalar.
      (OP_TYPE_FLOAT,
+      --  An integer scalar.
       OP_TYPE_INT,
+      --  An unsigned integer scalar.
       OP_TYPE_UINT,
+      --  A 2D vector type.
       OP_TYPE_VECTOR_2D,
+      --  A 3D vector type.
       OP_TYPE_VECTOR_3D,
+      --  A 4D vector type.
       OP_TYPE_VECTOR_4D,
+      --  Represents the size of the OpType enum.
       OP_TYPE_MAX);
    for OpType use
      (OP_TYPE_FLOAT => 0,
@@ -32,10 +42,12 @@ package Godot.VisualShaderNodeClamp is
    --  A new VisualShaderNodeClamp, like VisualShaderNodeClamp.new () in GDScript.
    function Create return VisualShaderNodeClamp'Class;
 
+   --  A type of operands and returned value.
    procedure Set_Op_Type
      (Self    : Godot.VisualShaderNodeClamp.VisualShaderNodeClamp;
       Op_Type : Godot.VisualShaderNodeClamp.OpType);
 
+   --  A type of operands and returned value.
    function Get_Op_Type
      (Self : Godot.VisualShaderNodeClamp.VisualShaderNodeClamp) return Godot.VisualShaderNodeClamp.OpType;
 
@@ -51,16 +63,26 @@ package Godot.VisualShaderNodeClamp is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

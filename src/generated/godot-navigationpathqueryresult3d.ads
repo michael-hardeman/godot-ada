@@ -9,10 +9,15 @@ with Godot.Signals;
 
 package Godot.NavigationPathQueryResult3D is
 
+   --  Represents the result of a 3D pathfinding query.
+   --
+   --  This class stores the result of a 3D navigation path query from the NavigationServer3D.
    type NavigationPathQueryResult3D is new Godot.RefCounted.RefCounted with null record;
 
    type PathSegmentType is
+      --  This segment of the path goes through a region.
      (PATH_SEGMENT_TYPE_REGION,
+      --  This segment of the path goes through a link.
       PATH_SEGMENT_TYPE_LINK);
    for PathSegmentType use
      (PATH_SEGMENT_TYPE_REGION => 0,
@@ -22,39 +27,52 @@ package Godot.NavigationPathQueryResult3D is
    --  A new NavigationPathQueryResult3D, like NavigationPathQueryResult3D.new () in GDScript.
    function Create return NavigationPathQueryResult3D'Class;
 
+   --  The resulting path array from the navigation query. All path array positions are in global coordinates.
+   --  Without customized query parameters this is the same path as returned by NavigationServer3D.Map_Get_Path.
    procedure Set_Path
      (Self : Godot.NavigationPathQueryResult3D.NavigationPathQueryResult3D;
       Path : Godot.PackedVector3Array);
 
+   --  The resulting path array from the navigation query. All path array positions are in global coordinates.
+   --  Without customized query parameters this is the same path as returned by NavigationServer3D.Map_Get_Path.
    function Get_Path
      (Self : Godot.NavigationPathQueryResult3D.NavigationPathQueryResult3D) return Godot.PackedVector3Array;
 
+   --  The type of navigation primitive (region or link) that each point of the path goes through.
    procedure Set_Path_Types
      (Self       : Godot.NavigationPathQueryResult3D.NavigationPathQueryResult3D;
       Path_Types : Godot.PackedInt32Array);
 
+   --  The type of navigation primitive (region or link) that each point of the path goes through.
    function Get_Path_Types
      (Self : Godot.NavigationPathQueryResult3D.NavigationPathQueryResult3D) return Godot.PackedInt32Array;
 
+   --  The RIDs of the regions and links that each point of the path goes through.
    --  Godot types: Path_Rids is Array[RID].
    procedure Set_Path_Rids
      (Self      : Godot.NavigationPathQueryResult3D.NavigationPathQueryResult3D;
       Path_Rids : Godot.GArray);
 
+   --  The RIDs of the regions and links that each point of the path goes through.
    --  Godot types: the result is Array[RID].
    function Get_Path_Rids (Self : Godot.NavigationPathQueryResult3D.NavigationPathQueryResult3D) return Godot.GArray;
 
+   --  The ObjectIDs of the Objects which manage the regions and links each point of the path goes through.
    procedure Set_Path_Owner_Ids
      (Self           : Godot.NavigationPathQueryResult3D.NavigationPathQueryResult3D;
       Path_Owner_Ids : Godot.PackedInt64Array);
 
+   --  The ObjectIDs of the Objects which manage the regions and links each point of the path goes through.
    function Get_Path_Owner_Ids
      (Self : Godot.NavigationPathQueryResult3D.NavigationPathQueryResult3D) return Godot.PackedInt64Array;
 
+   --  Returns the length of the path.
    procedure Set_Path_Length (Self : Godot.NavigationPathQueryResult3D.NavigationPathQueryResult3D; Length : Float);
 
+   --  Returns the length of the path.
    function Get_Path_Length (Self : Godot.NavigationPathQueryResult3D.NavigationPathQueryResult3D) return Float;
 
+   --  Reset the result object to its initial state. This is useful to reuse the object across multiple queries.
    procedure Reset (Self : Godot.NavigationPathQueryResult3D.NavigationPathQueryResult3D);
 
    --  Make Extended, an Ada type derived from NavigationPathQueryResult3D, a new Godot class named Name. Give

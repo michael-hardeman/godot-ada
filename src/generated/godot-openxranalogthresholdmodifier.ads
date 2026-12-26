@@ -10,36 +10,54 @@ limited with Godot.OpenXRHapticBase;
 
 package Godot.OpenXRAnalogThresholdModifier is
 
+   --  The analog threshold binding modifier can modify a float input to a boolean input with specified
+   --  thresholds.
+   --
+   --  The analog threshold binding modifier can modify a float input to a boolean input with specified
+   --  thresholds.
+   --  See XR_VALVE_analog_threshold
+   --  (https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html#XR_VALVE_analog_threshold) for in-depth
+   --  details.
    type OpenXRAnalogThresholdModifier is new Godot.OpenXRActionBindingModifier.OpenXRActionBindingModifier
      with null record;
 
    --  A new OpenXRAnalogThresholdModifier, like OpenXRAnalogThresholdModifier.new () in GDScript.
    function Create return OpenXRAnalogThresholdModifier'Class;
 
+   --  When our input value is equal or larger than this value, our output becomes true. It stays true until it
+   --  falls under the off_threshold value.
    procedure Set_On_Threshold
      (Self         : Godot.OpenXRAnalogThresholdModifier.OpenXRAnalogThresholdModifier;
       On_Threshold : Float);
 
+   --  When our input value is equal or larger than this value, our output becomes true. It stays true until it
+   --  falls under the off_threshold value.
    function Get_On_Threshold (Self : Godot.OpenXRAnalogThresholdModifier.OpenXRAnalogThresholdModifier) return Float;
 
+   --  When our input value falls below this, our output becomes false.
    procedure Set_Off_Threshold
      (Self          : Godot.OpenXRAnalogThresholdModifier.OpenXRAnalogThresholdModifier;
       Off_Threshold : Float);
 
+   --  When our input value falls below this, our output becomes false.
    function Get_Off_Threshold (Self : Godot.OpenXRAnalogThresholdModifier.OpenXRAnalogThresholdModifier) return Float;
 
+   --  Haptic pulse to emit when the user presses the input.
    procedure Set_On_Haptic
      (Self   : Godot.OpenXRAnalogThresholdModifier.OpenXRAnalogThresholdModifier;
       Haptic : Godot.OpenXRHapticBase.OpenXRHapticBase'Class);
 
+   --  Haptic pulse to emit when the user presses the input.
    function Get_On_Haptic
      (Self : Godot.OpenXRAnalogThresholdModifier.OpenXRAnalogThresholdModifier)
      return Godot.OpenXRHapticBase.OpenXRHapticBase'Class;
 
+   --  Haptic pulse to emit when the user releases the input.
    procedure Set_Off_Haptic
      (Self   : Godot.OpenXRAnalogThresholdModifier.OpenXRAnalogThresholdModifier;
       Haptic : Godot.OpenXRHapticBase.OpenXRHapticBase'Class);
 
+   --  Haptic pulse to emit when the user releases the input.
    function Get_Off_Haptic
      (Self : Godot.OpenXRAnalogThresholdModifier.OpenXRAnalogThresholdModifier)
      return Godot.OpenXRHapticBase.OpenXRHapticBase'Class;
@@ -56,24 +74,39 @@ package Godot.OpenXRAnalogThresholdModifier is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Return the description of this class that is used for the title bar of the binding modifier editor.
+      --  (Godot's _get_description; in full: Godot.OpenXRBindingModifier.Extension)
       Get_Description :
         access function
           (Self : in out Extended)
           return Godot.GString := null;
+      --  Returns the data that is sent to OpenXR when submitting the suggested interacting bindings this
+      --  modifier is a part of. (Godot's _get_ip_modification; in full:
+      --  Godot.OpenXRBindingModifier.Extension)
       Get_Ip_Modification :
         access function
           (Self : in out Extended)
           return Godot.PackedByteArray := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

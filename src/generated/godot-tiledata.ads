@@ -13,63 +13,92 @@ limited with Godot.TileSet;
 
 package Godot.TileData is
 
+   --  Settings for a single tile in a TileSet.
+   --
+   --  TileData object represents a single tile in a TileSet. It is usually edited using the tileset editor, but
+   --  it can be modified at runtime using TileMapLayer.Tile_Data_Runtime_Update.
    type TileData is new Godot.Object.Object with null record;
 
    --  A new TileData, like TileData.new () in GDScript.
    function Create return TileData'Class;
 
+   --  If true, the tile will have its texture flipped horizontally.
    procedure Set_Flip_H (Self : Godot.TileData.TileData; Flip_H : Boolean);
 
+   --  If true, the tile will have its texture flipped horizontally.
    function Get_Flip_H (Self : Godot.TileData.TileData) return Boolean;
 
+   --  If true, the tile will have its texture flipped vertically.
    procedure Set_Flip_V (Self : Godot.TileData.TileData; Flip_V : Boolean);
 
+   --  If true, the tile will have its texture flipped vertically.
    function Get_Flip_V (Self : Godot.TileData.TileData) return Boolean;
 
+   --  If true, the tile will display transposed, i.e. with horizontal and vertical texture UVs swapped.
    procedure Set_Transpose (Self : Godot.TileData.TileData; Transpose : Boolean);
 
+   --  If true, the tile will display transposed, i.e. with horizontal and vertical texture UVs swapped.
    function Get_Transpose (Self : Godot.TileData.TileData) return Boolean;
 
+   --  The Material to use for this TileData. This can be a CanvasItemMaterial to use the default shader, or a
+   --  ShaderMaterial to use a custom shader.
    procedure Set_Material (Self : Godot.TileData.TileData; Material_Value : Godot.Material.Material'Class);
 
+   --  The Material to use for this TileData. This can be a CanvasItemMaterial to use the default shader, or a
+   --  ShaderMaterial to use a custom shader.
    function Get_Material (Self : Godot.TileData.TileData) return Godot.Material.Material'Class;
 
+   --  Offsets the position of where the tile is drawn.
    procedure Set_Texture_Origin (Self : Godot.TileData.TileData; Texture_Origin : Godot.Vector2i);
 
+   --  Offsets the position of where the tile is drawn.
    function Get_Texture_Origin (Self : Godot.TileData.TileData) return Godot.Vector2i;
 
+   --  Color modulation of the tile.
    procedure Set_Modulate (Self : Godot.TileData.TileData; Modulate : Godot.Color);
 
+   --  Color modulation of the tile.
    function Get_Modulate (Self : Godot.TileData.TileData) return Godot.Color;
 
+   --  Ordering index of this tile, relative to TileMapLayer.
    procedure Set_Z_Index (Self : Godot.TileData.TileData; Z_Index : Integer);
 
+   --  Ordering index of this tile, relative to TileMapLayer.
    function Get_Z_Index (Self : Godot.TileData.TileData) return Integer;
 
+   --  Vertical point of the tile used for determining y-sorted order.
    procedure Set_Y_Sort_Origin (Self : Godot.TileData.TileData; Y_Sort_Origin : Integer);
 
+   --  Vertical point of the tile used for determining y-sorted order.
    function Get_Y_Sort_Origin (Self : Godot.TileData.TileData) return Integer;
 
+   --  Sets the occluder polygon count in the TileSet occlusion layer with index Layer_Id.
    procedure Set_Occluder_Polygons_Count
      (Self           : Godot.TileData.TileData;
       Layer_Id       : Integer;
       Polygons_Count : Integer);
 
+   --  Returns the number of occluder polygons of the tile in the TileSet occlusion layer with index Layer_Id.
    function Get_Occluder_Polygons_Count (Self : Godot.TileData.TileData; Layer_Id : Integer) return Integer;
 
+   --  Adds an occlusion polygon to the tile on the TileSet occlusion layer with index Layer_Id.
    procedure Add_Occluder_Polygon (Self : Godot.TileData.TileData; Layer_Id : Integer);
 
+   --  Removes the polygon at index Polygon_Index for TileSet occlusion layer with index Layer_Id.
    procedure Remove_Occluder_Polygon
      (Self          : Godot.TileData.TileData;
       Layer_Id      : Integer;
       Polygon_Index : Integer);
 
+   --  Sets the occluder for polygon with index Polygon_Index in the TileSet occlusion layer with index Layer_Id.
    procedure Set_Occluder_Polygon
      (Self          : Godot.TileData.TileData;
       Layer_Id      : Integer;
       Polygon_Index : Integer;
       Polygon       : Godot.OccluderPolygon2D.OccluderPolygon2D'Class);
 
+   --  Returns the occluder polygon at index Polygon_Index from the TileSet occlusion layer with index Layer_Id.
+   --  The Flip_H, Flip_V, and Transpose parameters can be true to transform the returned polygon.
    function Get_Occluder_Polygon
      (Self          : Godot.TileData.TileData;
       Layer_Id      : Integer;
@@ -78,11 +107,14 @@ package Godot.TileData is
       Flip_V        : Boolean := False;
       Transpose     : Boolean := False) return Godot.OccluderPolygon2D.OccluderPolygon2D'Class;
 
+   --  Sets the occluder for the TileSet occlusion layer with index Layer_Id.
    procedure Set_Occluder
      (Self             : Godot.TileData.TileData;
       Layer_Id         : Integer;
       Occluder_Polygon : Godot.OccluderPolygon2D.OccluderPolygon2D'Class);
 
+   --  Returns the occluder polygon of the tile for the TileSet occlusion layer with index Layer_Id.
+   --  Flip_H, Flip_V, and Transpose allow transforming the returned polygon.
    function Get_Occluder
      (Self      : Godot.TileData.TileData;
       Layer_Id  : Integer;
@@ -90,93 +122,125 @@ package Godot.TileData is
       Flip_V    : Boolean := False;
       Transpose : Boolean := False) return Godot.OccluderPolygon2D.OccluderPolygon2D'Class;
 
+   --  Sets the constant linear velocity. This does not move the tile. This linear velocity is applied to objects
+   --  colliding with this tile. This is useful to create conveyor belts.
    procedure Set_Constant_Linear_Velocity
      (Self     : Godot.TileData.TileData;
       Layer_Id : Integer;
       Velocity : Godot.Vector2);
 
+   --  Returns the constant linear velocity applied to objects colliding with this tile.
    function Get_Constant_Linear_Velocity (Self : Godot.TileData.TileData; Layer_Id : Integer) return Godot.Vector2;
 
+   --  Sets the constant angular velocity. This does not rotate the tile. This angular velocity is applied to
+   --  objects colliding with this tile.
    procedure Set_Constant_Angular_Velocity
      (Self     : Godot.TileData.TileData;
       Layer_Id : Integer;
       Velocity : Float);
 
+   --  Returns the constant angular velocity applied to objects colliding with this tile.
    function Get_Constant_Angular_Velocity (Self : Godot.TileData.TileData; Layer_Id : Integer) return Float;
 
+   --  Sets the polygons count for TileSet physics layer with index Layer_Id.
    procedure Set_Collision_Polygons_Count
      (Self           : Godot.TileData.TileData;
       Layer_Id       : Integer;
       Polygons_Count : Integer);
 
+   --  Returns how many polygons the tile has for TileSet physics layer with index Layer_Id.
    function Get_Collision_Polygons_Count (Self : Godot.TileData.TileData; Layer_Id : Integer) return Integer;
 
+   --  Adds a collision polygon to the tile on the given TileSet physics layer.
    procedure Add_Collision_Polygon (Self : Godot.TileData.TileData; Layer_Id : Integer);
 
+   --  Removes the polygon at index Polygon_Index for TileSet physics layer with index Layer_Id.
    procedure Remove_Collision_Polygon
      (Self          : Godot.TileData.TileData;
       Layer_Id      : Integer;
       Polygon_Index : Integer);
 
+   --  Sets the points of the polygon at index Polygon_Index for TileSet physics layer with index Layer_Id.
    procedure Set_Collision_Polygon_Points
      (Self          : Godot.TileData.TileData;
       Layer_Id      : Integer;
       Polygon_Index : Integer;
       Polygon       : Godot.PackedVector2Array);
 
+   --  Returns the points of the polygon at index Polygon_Index for TileSet physics layer with index Layer_Id.
    function Get_Collision_Polygon_Points
      (Self          : Godot.TileData.TileData;
       Layer_Id      : Integer;
       Polygon_Index : Integer) return Godot.PackedVector2Array;
 
+   --  Enables/disables one-way collisions on the polygon at index Polygon_Index for TileSet physics layer with
+   --  index Layer_Id.
    procedure Set_Collision_Polygon_One_Way
      (Self          : Godot.TileData.TileData;
       Layer_Id      : Integer;
       Polygon_Index : Integer;
       One_Way       : Boolean);
 
+   --  Returns whether one-way collisions are enabled for the polygon at index Polygon_Index for TileSet physics
+   --  layer with index Layer_Id.
    function Is_Collision_Polygon_One_Way
      (Self          : Godot.TileData.TileData;
       Layer_Id      : Integer;
       Polygon_Index : Integer) return Boolean;
 
+   --  Sets the one-way margin (for one-way platforms) of the polygon at index Polygon_Index for TileSet physics
+   --  layer with index Layer_Id.
    procedure Set_Collision_Polygon_One_Way_Margin
      (Self           : Godot.TileData.TileData;
       Layer_Id       : Integer;
       Polygon_Index  : Integer;
       One_Way_Margin : Float);
 
+   --  Returns the one-way margin (for one-way platforms) of the polygon at index Polygon_Index for TileSet
+   --  physics layer with index Layer_Id.
    function Get_Collision_Polygon_One_Way_Margin
      (Self          : Godot.TileData.TileData;
       Layer_Id      : Integer;
       Polygon_Index : Integer) return Float;
 
+   --  ID of the terrain set that the tile uses.
    procedure Set_Terrain_Set (Self : Godot.TileData.TileData; Terrain_Set : Integer);
 
+   --  ID of the terrain set that the tile uses.
    function Get_Terrain_Set (Self : Godot.TileData.TileData) return Integer;
 
+   --  ID of the terrain from the terrain set that the tile uses.
    procedure Set_Terrain (Self : Godot.TileData.TileData; Terrain : Integer);
 
+   --  ID of the terrain from the terrain set that the tile uses.
    function Get_Terrain (Self : Godot.TileData.TileData) return Integer;
 
+   --  Sets the tile's terrain bit for the given Peering_Bit direction. To check that a direction is valid, use
+   --  Is_Valid_Terrain_Peering_Bit.
    procedure Set_Terrain_Peering_Bit
      (Self        : Godot.TileData.TileData;
       Peering_Bit : Godot.TileSet.CellNeighbor;
       Terrain     : Integer);
 
+   --  Returns the tile's terrain bit for the given Peering_Bit direction. To check that a direction is valid,
+   --  use Is_Valid_Terrain_Peering_Bit.
    function Get_Terrain_Peering_Bit
      (Self        : Godot.TileData.TileData;
       Peering_Bit : Godot.TileSet.CellNeighbor) return Integer;
 
+   --  Returns whether the given Peering_Bit direction is valid for this tile.
    function Is_Valid_Terrain_Peering_Bit
      (Self        : Godot.TileData.TileData;
       Peering_Bit : Godot.TileSet.CellNeighbor) return Boolean;
 
+   --  Sets the navigation polygon for the TileSet navigation layer with index Layer_Id.
    procedure Set_Navigation_Polygon
      (Self               : Godot.TileData.TileData;
       Layer_Id           : Integer;
       Navigation_Polygon : Godot.NavigationPolygon.NavigationPolygon'Class);
 
+   --  Returns the navigation polygon of the tile for the TileSet navigation layer with index Layer_Id.
+   --  Flip_H, Flip_V, and Transpose allow transforming the returned polygon.
    function Get_Navigation_Polygon
      (Self      : Godot.TileData.TileData;
       Layer_Id  : Integer;
@@ -184,24 +248,32 @@ package Godot.TileData is
       Flip_V    : Boolean := False;
       Transpose : Boolean := False) return Godot.NavigationPolygon.NavigationPolygon'Class;
 
+   --  Relative probability of this tile being selected when drawing a pattern of random tiles.
    procedure Set_Probability (Self : Godot.TileData.TileData; Probability : Float);
 
+   --  Relative probability of this tile being selected when drawing a pattern of random tiles.
    function Get_Probability (Self : Godot.TileData.TileData) return Float;
 
+   --  Sets the tile's custom data value for the TileSet custom data layer with name Layer_Name.
    procedure Set_Custom_Data
      (Self       : Godot.TileData.TileData;
       Layer_Name : Godot.GString;
       Value      : Godot.Variant);
 
+   --  Returns the custom data value for custom data layer named Layer_Name. To check if a custom data layer
+   --  exists, use Has_Custom_Data.
    function Get_Custom_Data (Self : Godot.TileData.TileData; Layer_Name : Godot.GString) return Godot.Variant;
 
+   --  Returns whether there exists a custom data layer named Layer_Name.
    function Has_Custom_Data (Self : Godot.TileData.TileData; Layer_Name : Godot.GString) return Boolean;
 
+   --  Sets the tile's custom data value for the TileSet custom data layer with index Layer_Id.
    procedure Set_Custom_Data_By_Layer_Id
      (Self     : Godot.TileData.TileData;
       Layer_Id : Integer;
       Value    : Godot.Variant);
 
+   --  Returns the custom data value for custom data layer with index Layer_Id.
    function Get_Custom_Data_By_Layer_Id (Self : Godot.TileData.TileData; Layer_Id : Integer) return Godot.Variant;
 
    --  Make Extended, an Ada type derived from TileData, a new Godot class named Name. Give the procedures that

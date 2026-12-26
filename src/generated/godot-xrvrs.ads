@@ -9,23 +9,39 @@ with Godot.Signals;
 
 package Godot.XRVRS is
 
+   --  Helper class for XR interfaces that generates VRS images.
+   --
+   --  This class is used by various XR interfaces to generate VRS textures that can be used to speed up
+   --  rendering.
    type XRVRS is new Godot.Object.Object with null record;
 
    --  A new XRVRS, like XRVRS.new () in GDScript.
    function Create return XRVRS'Class;
 
+   --  The minimum radius around the focal point where full quality is guaranteed if VRS is used as a percentage
+   --  of screen size.
    function Get_Vrs_Min_Radius (Self : Godot.XRVRS.XRVRS) return Float;
 
+   --  The minimum radius around the focal point where full quality is guaranteed if VRS is used as a percentage
+   --  of screen size.
    procedure Set_Vrs_Min_Radius (Self : Godot.XRVRS.XRVRS; Radius : Float);
 
+   --  The strength used to calculate the VRS density map. The greater this value, the more noticeable VRS is.
    function Get_Vrs_Strength (Self : Godot.XRVRS.XRVRS) return Float;
 
+   --  The strength used to calculate the VRS density map. The greater this value, the more noticeable VRS is.
    procedure Set_Vrs_Strength (Self : Godot.XRVRS.XRVRS; Strength : Float);
 
+   --  The render region that the VRS texture will be scaled to when generated.
    function Get_Vrs_Render_Region (Self : Godot.XRVRS.XRVRS) return Godot.Rect2i;
 
+   --  The render region that the VRS texture will be scaled to when generated.
    procedure Set_Vrs_Render_Region (Self : Godot.XRVRS.XRVRS; Render_Region : Godot.Rect2i);
 
+   --  Generates the VRS texture based on a render Target_Size adjusted by our VRS tile size. For each eyes focal
+   --  point passed in Eye_Foci a layer is created. Focal point should be in NDC.
+   --  The result will be cached, requesting a VRS texture with unchanged parameters and settings will return the
+   --  cached RID.
    function Make_Vrs_Texture
      (Self        : Godot.XRVRS.XRVRS;
       Target_Size : Godot.Vector2;

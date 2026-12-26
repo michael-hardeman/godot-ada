@@ -10,17 +10,33 @@ limited with Godot.Texture2D;
 
 package Godot.VisualShaderNodeTexture is
 
+   --  Performs a 2D texture lookup within the visual shader graph.
+   --
+   --  Performs a lookup operation on the provided texture, with support for multiple texture sources to choose
+   --  from.
    type VisualShaderNodeTexture is new Godot.VisualShaderNode.VisualShaderNode with null record;
 
    type Source is
+      --  Use the texture given as an argument for this function.
      (SOURCE_TEXTURE,
+      --  Use the current viewport's texture as the source.
       SOURCE_SCREEN,
+      --  Use the texture from this shader's texture built-in (e.g. a texture of a Sprite2D).
       SOURCE_2D_TEXTURE,
+      --  Use the texture from this shader's normal map built-in.
       SOURCE_2D_NORMAL,
+      --  Use the depth texture captured during the depth prepass. Only available when the depth prepass is
+      --  used (i.e. in spatial shaders and in the forward_plus or gl_compatibility renderers).
       SOURCE_DEPTH,
+      --  Use the texture provided in the input port for this function.
       SOURCE_PORT,
+      --  Use the normal buffer captured during the depth prepass. Only available when the normal-roughness
+      --  buffer is available (i.e. in spatial shaders and in the forward_plus renderer).
       SOURCE_3D_NORMAL,
+      --  Use the roughness buffer captured during the depth prepass. Only available when the normal-roughness
+      --  buffer is available (i.e. in spatial shaders and in the forward_plus renderer).
       SOURCE_ROUGHNESS,
+      --  Represents the size of the Source enum.
       SOURCE_MAX);
    for Source use
      (SOURCE_TEXTURE => 0,
@@ -35,9 +51,15 @@ package Godot.VisualShaderNodeTexture is
    for Source'Size use 64;
 
    type TextureType is
+      --  No hints are added to the uniform declaration.
      (TYPE_DATA,
+      --  Adds source_color as hint to the uniform declaration for proper conversion from nonlinear sRGB
+      --  encoding to linear encoding.
       TYPE_COLOR,
+      --  Adds hint_normal as hint to the uniform declaration, which internally converts the texture for
+      --  proper usage as normal map.
       TYPE_NORMAL_MAP,
+      --  Represents the size of the TextureType enum.
       TYPE_MAX);
    for TextureType use
      (TYPE_DATA => 0,
@@ -49,24 +71,30 @@ package Godot.VisualShaderNodeTexture is
    --  A new VisualShaderNodeTexture, like VisualShaderNodeTexture.new () in GDScript.
    function Create return VisualShaderNodeTexture'Class;
 
+   --  Determines the source for the lookup.
    procedure Set_Source
      (Self  : Godot.VisualShaderNodeTexture.VisualShaderNodeTexture;
       Value : Godot.VisualShaderNodeTexture.Source);
 
+   --  Determines the source for the lookup.
    function Get_Source
      (Self : Godot.VisualShaderNodeTexture.VisualShaderNodeTexture) return Godot.VisualShaderNodeTexture.Source;
 
+   --  The source texture, if needed for the selected source.
    procedure Set_Texture
      (Self  : Godot.VisualShaderNodeTexture.VisualShaderNodeTexture;
       Value : Godot.Texture2D.Texture2D'Class);
 
+   --  The source texture, if needed for the selected source.
    function Get_Texture
      (Self : Godot.VisualShaderNodeTexture.VisualShaderNodeTexture) return Godot.Texture2D.Texture2D'Class;
 
+   --  Specifies the type of the texture if source is set to SOURCE_TEXTURE.
    procedure Set_Texture_Type
      (Self  : Godot.VisualShaderNodeTexture.VisualShaderNodeTexture;
       Value : Godot.VisualShaderNodeTexture.TextureType);
 
+   --  Specifies the type of the texture if source is set to SOURCE_TEXTURE.
    function Get_Texture_Type
      (Self : Godot.VisualShaderNodeTexture.VisualShaderNodeTexture) return Godot.VisualShaderNodeTexture.TextureType;
 
@@ -82,16 +110,26 @@ package Godot.VisualShaderNodeTexture is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

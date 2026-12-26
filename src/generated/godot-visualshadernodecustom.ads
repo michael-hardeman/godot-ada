@@ -11,11 +11,24 @@ limited with Godot.VisualShader;
 
 package Godot.VisualShaderNodeCustom is
 
+   --  Virtual class to define custom VisualShaderNodes for use in the Visual Shader Editor.
+   --
+   --  By inheriting this class you can create a custom VisualShader script addon which will be automatically
+   --  added to the Visual Shader Editor. The VisualShaderNode's behavior is defined by overriding the provided
+   --  virtual methods.
+   --  In order for the node to be registered as an editor addon, you must use the @tool annotation and provide a
+   --  class_name for your custom script. For example:
+   --
+   --    @tool
+   --    extends VisualShaderNodeCustom
+   --    class_name VisualShaderNodeNoise
    type VisualShaderNodeCustom is new Godot.VisualShaderNode.VisualShaderNode with null record;
 
    --  A new VisualShaderNodeCustom, like VisualShaderNodeCustom.new () in GDScript.
    function Create return VisualShaderNodeCustom'Class;
 
+   --  Returns the selected index of the drop-down list option within a graph. You may use this function to
+   --  define the specific behavior in the Get_Code or Get_Global_Code.
    function Get_Option_Index
      (Self   : Godot.VisualShaderNodeCustom.VisualShaderNodeCustom;
       Option : Integer) return Integer;
@@ -32,79 +45,139 @@ package Godot.VisualShaderNodeCustom is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to define the name of the associated custom node in the Visual Shader Editor's
+      --  members dialog and graph.
+      --  Defining this method is optional, but recommended. If not overridden, the node will be named as
+      --  "Unnamed".
       Get_Name :
         access function
           (Self : in out Extended)
           return Godot.GString := null;
+      --  Override this method to define the description of the associated custom node in the Visual Shader
+      --  Editor's members dialog.
+      --  Defining this method is optional.
       Get_Description :
         access function
           (Self : in out Extended)
           return Godot.GString := null;
+      --  Override this method to define the path to the associated custom node in the Visual Shader Editor's
+      --  members dialog. The path may look like "MyGame/MyFunctions/Noise".
+      --  Defining this method is optional. If not overridden, the node will be filed under the "Addons"
+      --  category.
       Get_Category :
         access function
           (Self : in out Extended)
           return Godot.GString := null;
+      --  Override this method to define the return icon of the associated custom node in the Visual Shader
+      --  Editor's members dialog.
+      --  Defining this method is optional. If not overridden, no return icon is shown.
       Get_Return_Icon_Type :
         access function
           (Self : in out Extended)
           return Godot.VisualShaderNode.PortType := null;
+      --  Override this method to define the number of input ports of the associated custom node.
+      --  Defining this method is required. If not overridden, the node has no input ports.
       Get_Input_Port_Count :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Override this method to define the returned type of each input port of the associated custom node.
+      --  Defining this method is optional, but recommended. If not overridden, input ports will return the
+      --  VisualShaderNode.PORT_TYPE_SCALAR type.
       Get_Input_Port_Type :
         access function
           (Self : in out Extended;
            Port : Integer)
           return Godot.VisualShaderNode.PortType := null;
+      --  Override this method to define the names of input ports of the associated custom node. The names are
+      --  used both for the input slots in the editor and as identifiers in the shader code, and are passed in
+      --  the input_vars array in Get_Code.
+      --  Defining this method is optional, but recommended. If not overridden, input ports are named as "in"
+      --  + str(port).
       Get_Input_Port_Name :
         access function
           (Self : in out Extended;
            Port : Integer)
           return Godot.GString := null;
+      --  Override this method to define the default value for the specified input port. Prefer use this over
+      --  VisualShaderNode.Set_Input_Port_Default_Value.
+      --  Defining this method is required. If not overridden, the node has no default values for their input
+      --  ports.
       Get_Input_Port_Default_Value :
         access function
           (Self : in out Extended;
            Port : Integer)
           return Godot.Variant := null;
+      --  Override this method to define the input port which should be connected by default when this node is
+      --  created as a result of dragging a connection from an existing node to the empty space on the graph.
+      --  Defining this method is optional. If not overridden, the connection will be created to the first
+      --  valid port.
       Get_Default_Input_Port :
         access function
           (Self       : in out Extended;
            Type_Value : Godot.VisualShaderNode.PortType)
           return Integer := null;
+      --  Override this method to define the number of output ports of the associated custom node.
+      --  Defining this method is required. If not overridden, the node has no output ports.
       Get_Output_Port_Count :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Override this method to define the returned type of each output port of the associated custom node.
+      --  Defining this method is optional, but recommended. If not overridden, output ports will return the
+      --  VisualShaderNode.PORT_TYPE_SCALAR type.
       Get_Output_Port_Type :
         access function
           (Self : in out Extended;
            Port : Integer)
           return Godot.VisualShaderNode.PortType := null;
+      --  Override this method to define the names of output ports of the associated custom node. The names
+      --  are used both for the output slots in the editor and as identifiers in the shader code, and are
+      --  passed in the output_vars array in Get_Code.
+      --  Defining this method is optional, but recommended. If not overridden, output ports are named as
+      --  "out" + str(port).
       Get_Output_Port_Name :
         access function
           (Self : in out Extended;
            Port : Integer)
           return Godot.GString := null;
+      --  Override this method to define the number of the properties.
+      --  Defining this method is optional.
       Get_Property_Count :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Override this method to define the names of the property of the associated custom node.
+      --  Defining this method is optional.
       Get_Property_Name :
         access function
           (Self  : in out Extended;
            Index : Integer)
           return Godot.GString := null;
+      --  Override this method to define the default index of the property of the associated custom node.
+      --  Defining this method is optional.
       Get_Property_Default_Index :
         access function
           (Self  : in out Extended;
            Index : Integer)
           return Integer := null;
+      --  Override this method to define the options inside the drop-down list property of the associated
+      --  custom node.
+      --  Defining this method is optional.
       Get_Property_Options :
         access function
           (Self  : in out Extended;
            Index : Integer)
           return Godot.PackedStringArray := null;
+      --  Override this method to define the actual shader code of the associated custom node. The shader code
+      --  should be returned as a string, which can have multiple lines (the """ multiline string construct
+      --  can be used for convenience).
+      --  The Input_Vars and Output_Vars arrays contain the string names of the various input and output
+      --  variables, as defined by _get_input_* and _get_output_* virtual methods in this class.
+      --  The output ports can be assigned values in the shader code. For example, return output_vars[0] + " =
+      --  " + input_vars[0] + ";".
+      --  You can customize the generated code based on the shader Mode and/or Type_Value.
+      --  Defining this method is required.
       Get_Code :
         access function
           (Self        : in out Extended;
@@ -113,37 +186,69 @@ package Godot.VisualShaderNodeCustom is
            Mode_Value  : Godot.Shader.Mode;
            Type_Value  : Godot.VisualShader.Type_Kind)
           return Godot.GString := null;
+      --  Override this method to add a shader code to the beginning of each shader function (once). The
+      --  shader code should be returned as a string, which can have multiple lines (the """ multiline string
+      --  construct can be used for convenience).
+      --  If there are multiple custom nodes of different types which use this feature the order of each
+      --  insertion is undefined.
+      --  You can customize the generated code based on the shader Mode and/or Type_Value.
+      --  Defining this method is optional.
       Get_Func_Code :
         access function
           (Self       : in out Extended;
            Mode_Value : Godot.Shader.Mode;
            Type_Value : Godot.VisualShader.Type_Kind)
           return Godot.GString := null;
+      --  Override this method to add shader code on top of the global shader, to define your own standard
+      --  library of reusable methods, varyings, constants, uniforms, etc. The shader code should be returned
+      --  as a string, which can have multiple lines (the """ multiline string construct can be used for
+      --  convenience).
+      --  Be careful with this functionality as it can cause name conflicts with other custom nodes, so be
+      --  sure to give the defined entities unique names.
+      --  You can customize the generated code based on the shader Mode.
+      --  Defining this method is optional.
       Get_Global_Code :
         access function
           (Self       : in out Extended;
            Mode_Value : Godot.Shader.Mode)
           return Godot.GString := null;
+      --  Override this method to enable the high-end mark in the Visual Shader Editor's members dialog. This
+      --  should return true for nodes that only work when using the Forward+ and Mobile renderers.
+      --  Defining this method is optional. If not overridden, it's false, which indicates this node works
+      --  with all renderers (including Compatibility).
       Is_Highend :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Override this method to prevent the node to be visible in the member dialog for the certain Mode
+      --  and/or Type_Value.
+      --  Defining this method is optional. If not overridden, it's true.
       Is_Available :
         access function
           (Self       : in out Extended;
            Mode_Value : Godot.Shader.Mode;
            Type_Value : Godot.VisualShader.Type_Kind)
           return Boolean := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

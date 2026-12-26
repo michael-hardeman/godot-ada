@@ -11,76 +11,129 @@ limited with Godot.Texture2D;
 
 package Godot.ProceduralSkyMaterial is
 
+   --  A material that defines a simple sky for a Sky resource.
+   --
+   --  ProceduralSkyMaterial provides a way to create an effective background quickly by defining procedural
+   --  parameters for the sun, the sky and the ground. The sky and ground are defined by a main color, a color at
+   --  the horizon, and an easing curve to interpolate between them. Suns are described by a position in the sky,
+   --  a color, and a max angle from the sun at which the easing curve ends. The max angle therefore defines the
+   --  size of the sun in the sky.
+   --  ProceduralSkyMaterial supports up to 4 suns, using the color, and energy, direction, and angular distance
+   --  of the first four DirectionalLight3D nodes in the scene. This means that the suns are defined individually
+   --  by the properties of their corresponding DirectionalLight3Ds and globally by sun_angle_max and sun_curve.
+   --  ProceduralSkyMaterial uses a lightweight shader to draw the sky and is therefore suited for real-time
+   --  updates. This makes it a great option for a sky that is simple and computationally cheap, but unrealistic.
+   --  If you need a more realistic procedural option, use PhysicalSkyMaterial.
    type ProceduralSkyMaterial is new Godot.Material.Material with null record;
 
    --  A new ProceduralSkyMaterial, like ProceduralSkyMaterial.new () in GDScript.
    function Create return ProceduralSkyMaterial'Class;
 
+   --  Color of the sky at the top. Blends with sky_horizon_color.
    procedure Set_Sky_Top_Color (Self : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial; Color_Value : Godot.Color);
 
+   --  Color of the sky at the top. Blends with sky_horizon_color.
    function Get_Sky_Top_Color (Self : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial) return Godot.Color;
 
+   --  Color of the sky at the horizon. Blends with sky_top_color.
    procedure Set_Sky_Horizon_Color
      (Self        : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial;
       Color_Value : Godot.Color);
 
+   --  Color of the sky at the horizon. Blends with sky_top_color.
    function Get_Sky_Horizon_Color (Self : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial) return Godot.Color;
 
+   --  How quickly the sky_horizon_color fades into the sky_top_color.
    procedure Set_Sky_Curve (Self : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial; Curve : Float);
 
+   --  How quickly the sky_horizon_color fades into the sky_top_color.
    function Get_Sky_Curve (Self : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial) return Float;
 
+   --  Multiplier for sky color. A higher value will make the sky brighter.
    procedure Set_Sky_Energy_Multiplier (Self : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial; Multiplier : Float);
 
+   --  Multiplier for sky color. A higher value will make the sky brighter.
    function Get_Sky_Energy_Multiplier (Self : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial) return Float;
 
+   --  The sky cover texture to use. This texture must use an equirectangular projection (similar to
+   --  PanoramaSkyMaterial). The texture's colors will be added to the existing sky color, and will be multiplied
+   --  by sky_energy_multiplier and sky_cover_modulate. This is mainly suited to displaying stars at night, but
+   --  it can also be used to display clouds at day or night (with a non-physically-accurate look).
    procedure Set_Sky_Cover
      (Self      : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial;
       Sky_Cover : Godot.Texture2D.Texture2D'Class);
 
+   --  The sky cover texture to use. This texture must use an equirectangular projection (similar to
+   --  PanoramaSkyMaterial). The texture's colors will be added to the existing sky color, and will be multiplied
+   --  by sky_energy_multiplier and sky_cover_modulate. This is mainly suited to displaying stars at night, but
+   --  it can also be used to display clouds at day or night (with a non-physically-accurate look).
    function Get_Sky_Cover
      (Self : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial) return Godot.Texture2D.Texture2D'Class;
 
+   --  The tint to apply to the sky_cover texture. This can be used to change the sky cover's colors or opacity
+   --  independently of the sky energy, which is useful for day/night or weather transitions. Only effective if a
+   --  texture is defined in sky_cover.
    procedure Set_Sky_Cover_Modulate
      (Self        : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial;
       Color_Value : Godot.Color);
 
+   --  The tint to apply to the sky_cover texture. This can be used to change the sky cover's colors or opacity
+   --  independently of the sky energy, which is useful for day/night or weather transitions. Only effective if a
+   --  texture is defined in sky_cover.
    function Get_Sky_Cover_Modulate (Self : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial) return Godot.Color;
 
+   --  Color of the ground at the bottom. Blends with ground_horizon_color.
    procedure Set_Ground_Bottom_Color
      (Self        : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial;
       Color_Value : Godot.Color);
 
+   --  Color of the ground at the bottom. Blends with ground_horizon_color.
    function Get_Ground_Bottom_Color (Self : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial) return Godot.Color;
 
+   --  Color of the ground at the horizon. Blends with ground_bottom_color.
    procedure Set_Ground_Horizon_Color
      (Self        : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial;
       Color_Value : Godot.Color);
 
+   --  Color of the ground at the horizon. Blends with ground_bottom_color.
    function Get_Ground_Horizon_Color (Self : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial) return Godot.Color;
 
+   --  How quickly the ground_horizon_color fades into the ground_bottom_color.
    procedure Set_Ground_Curve (Self : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial; Curve : Float);
 
+   --  How quickly the ground_horizon_color fades into the ground_bottom_color.
    function Get_Ground_Curve (Self : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial) return Float;
 
+   --  Multiplier for ground color. A higher value will make the ground brighter.
    procedure Set_Ground_Energy_Multiplier (Self : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial; Energy : Float);
 
+   --  Multiplier for ground color. A higher value will make the ground brighter.
    function Get_Ground_Energy_Multiplier (Self : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial) return Float;
 
+   --  Distance from center of sun where it fades out completely.
    procedure Set_Sun_Angle_Max (Self : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial; Degrees : Float);
 
+   --  Distance from center of sun where it fades out completely.
    function Get_Sun_Angle_Max (Self : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial) return Float;
 
+   --  How quickly the sun fades away between the edge of the sun disk and sun_angle_max.
    procedure Set_Sun_Curve (Self : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial; Curve : Float);
 
+   --  How quickly the sun fades away between the edge of the sun disk and sun_angle_max.
    function Get_Sun_Curve (Self : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial) return Float;
 
+   --  If true, enables debanding. Debanding adds a small amount of noise which helps reduce banding that appears
+   --  from the smooth changes in color in the sky.
    procedure Set_Use_Debanding (Self : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial; Use_Debanding : Boolean);
 
+   --  If true, enables debanding. Debanding adds a small amount of noise which helps reduce banding that appears
+   --  from the smooth changes in color in the sky.
    function Get_Use_Debanding (Self : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial) return Boolean;
 
+   --  The sky's overall brightness multiplier. Higher values result in a brighter sky.
    procedure Set_Energy_Multiplier (Self : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial; Multiplier : Float);
 
+   --  The sky's overall brightness multiplier. Higher values result in a brighter sky.
    function Get_Energy_Multiplier (Self : Godot.ProceduralSkyMaterial.ProceduralSkyMaterial) return Float;
 
    --  Make Extended, an Ada type derived from ProceduralSkyMaterial, a new Godot class named Name. Give the
@@ -95,32 +148,53 @@ package Godot.ProceduralSkyMaterial is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Only exposed for the purpose of overriding. You cannot call this function directly. Used internally
+      --  by various editor tools. Used to access the RID of the Material's Shader. (Godot's _get_shader_rid;
+      --  in full: Godot.Material.Extension)
       Get_Shader_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  Only exposed for the purpose of overriding. You cannot call this function directly. Used internally
+      --  by various editor tools. (Godot's _get_shader_mode; in full: Godot.Material.Extension)
       Get_Shader_Mode :
         access function
           (Self : in out Extended)
           return Godot.Shader.Mode := null;
+      --  Only exposed for the purpose of overriding. You cannot call this function directly. Used internally
+      --  to determine if next_pass should be shown in the editor or not. (Godot's _can_do_next_pass; in full:
+      --  Godot.Material.Extension)
       Can_Do_Next_Pass :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Only exposed for the purpose of overriding. You cannot call this function directly. Used internally
+      --  to determine if render_priority should be shown in the editor or not. (Godot's
+      --  _can_use_render_priority; in full: Godot.Material.Extension)
       Can_Use_Render_Priority :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

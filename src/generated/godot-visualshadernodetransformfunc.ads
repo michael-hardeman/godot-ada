@@ -9,11 +9,17 @@ with Godot.VisualShaderNode;
 
 package Godot.VisualShaderNodeTransformFunc is
 
+   --  Computes a Transform3D function within the visual shader graph.
+   --
+   --  Computes an inverse or transpose function on the provided Transform3D.
    type VisualShaderNodeTransformFunc is new Godot.VisualShaderNode.VisualShaderNode with null record;
 
    type Function_Kind is
+      --  Perform the inverse operation on the Transform3D matrix.
      (FUNC_INVERSE,
+      --  Perform the transpose operation on the Transform3D matrix.
       FUNC_TRANSPOSE,
+      --  Represents the size of the Function enum.
       FUNC_MAX);
    for Function_Kind use
      (FUNC_INVERSE => 0,
@@ -24,10 +30,12 @@ package Godot.VisualShaderNodeTransformFunc is
    --  A new VisualShaderNodeTransformFunc, like VisualShaderNodeTransformFunc.new () in GDScript.
    function Create return VisualShaderNodeTransformFunc'Class;
 
+   --  The function to be computed.
    procedure Set_Function
      (Self : Godot.VisualShaderNodeTransformFunc.VisualShaderNodeTransformFunc;
       Func : Godot.VisualShaderNodeTransformFunc.Function_Kind);
 
+   --  The function to be computed.
    function Get_Function
      (Self : Godot.VisualShaderNodeTransformFunc.VisualShaderNodeTransformFunc)
      return Godot.VisualShaderNodeTransformFunc.Function_Kind;
@@ -44,16 +52,26 @@ package Godot.VisualShaderNodeTransformFunc is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

@@ -11,11 +11,28 @@ limited with Godot.ENetPacketPeer;
 
 package Godot.ENetMultiplayerPeer is
 
+   --  A MultiplayerPeer implementation using the ENet (http://enet.bespin.org/index.html) library.
+   --
+   --  A MultiplayerPeer implementation that should be passed to MultiplayerAPI.multiplayer_peer after being
+   --  initialized as either a client, server, or mesh. Events can then be handled by connecting to
+   --  MultiplayerAPI signals. See ENetConnection for more information on the ENet library wrapper.
+   --  Note: ENet only uses UDP, not TCP. When forwarding the server port to make your server accessible on the
+   --  public Internet, you only need to forward the server port in UDP. You can use the UPNP class to try to
+   --  forward the server port automatically when starting the server.
    type ENetMultiplayerPeer is new Godot.MultiplayerPeer.MultiplayerPeer with null record;
 
    --  A new ENetMultiplayerPeer, like ENetMultiplayerPeer.new () in GDScript.
    function Create return ENetMultiplayerPeer'Class;
 
+   --  Create server that listens to connections via Port. The port needs to be an available, unused port between
+   --  0 and 65535. Note that ports below 1024 are privileged and may require elevated permissions depending on
+   --  the platform. To change the interface the server listens on, use Set_Bind_Ip. The default IP is the
+   --  wildcard "*", which listens on all available interfaces. Max_Clients is the maximum number of clients that
+   --  are allowed at once, any number up to 4095 may be used, although the achievable number of simultaneous
+   --  clients may be far lower and depends on the application. For additional details on the bandwidth
+   --  parameters, see Create_Client. Returns OK if a server was created, ERR_ALREADY_IN_USE if this
+   --  ENetMultiplayerPeer instance already has an open connection (in which case you need to call
+   --  MultiplayerPeer.Close first) or ERR_CANT_CREATE if the server could not be created.
    function Create_Server
      (Self          : Godot.ENetMultiplayerPeer.ENetMultiplayerPeer;
       Port          : Integer;
@@ -33,6 +50,19 @@ package Godot.ENetMultiplayerPeer is
       In_Bandwidth  : Integer := 0;
       Out_Bandwidth : Integer := 0);
 
+   --  Create client that connects to a server at Address using specified Port. The given address needs to be
+   --  either a fully qualified domain name (e.g. "www.example.com") or an IP address in IPv4 or IPv6 format
+   --  (e.g. "192.168.1.1"). The Port is the port the server is listening on. The Channel_Count parameter can be
+   --  used to specify the number of ENet channels allocated for the connection. The In_Bandwidth and
+   --  Out_Bandwidth parameters can be used to limit the incoming and outgoing bandwidth to the given number of
+   --  bytes per second. The default of 0 means unlimited bandwidth. Note that ENet will strategically drop
+   --  packets on specific sides of a connection between peers to ensure the peer's bandwidth is not overwhelmed.
+   --  The bandwidth parameters also determine the window size of a connection which limits the amount of
+   --  reliable packets that may be in transit at any given time. Returns OK if a client was created,
+   --  ERR_ALREADY_IN_USE if this ENetMultiplayerPeer instance already has an open connection (in which case you
+   --  need to call MultiplayerPeer.Close first) or ERR_CANT_CREATE if the client could not be created. If
+   --  Local_Port is specified, the client will also listen to the given port; this is useful for some NAT
+   --  traversal techniques.
    function Create_Client
      (Self          : Godot.ENetMultiplayerPeer.ENetMultiplayerPeer;
       Address       : Godot.GString;
@@ -52,6 +82,12 @@ package Godot.ENetMultiplayerPeer is
       Out_Bandwidth : Integer := 0;
       Local_Port    : Integer := 0);
 
+   --  Initialize this MultiplayerPeer in mesh mode. The provided Unique_Id will be used as the local peer
+   --  network unique ID once assigned as the MultiplayerAPI.multiplayer_peer. In the mesh configuration you will
+   --  need to set up each new peer manually using ENetConnection before calling Add_Mesh_Peer. While this
+   --  technique is more advanced, it allows for better control over the connection process (e.g. when dealing
+   --  with NAT punch-through) and for better distribution of the network load (which would otherwise be more
+   --  taxing on the server).
    function Create_Mesh
      (Self      : Godot.ENetMultiplayerPeer.ENetMultiplayerPeer;
       Unique_Id : Integer) return Godot.Global_Scope.Error;
@@ -59,6 +95,8 @@ package Godot.ENetMultiplayerPeer is
    --  Create_Mesh, raising Godot_Error unless the result is OK.
    procedure Create_Mesh (Self : Godot.ENetMultiplayerPeer.ENetMultiplayerPeer; Unique_Id : Integer);
 
+   --  Add a new remote peer with the given Peer_Id connected to the given Host.
+   --  Note: The Host must have exactly one peer in the ENetPacketPeer.STATE_CONNECTED state.
    function Add_Mesh_Peer
      (Self    : Godot.ENetMultiplayerPeer.ENetMultiplayerPeer;
       Peer_Id : Integer;
@@ -70,11 +108,15 @@ package Godot.ENetMultiplayerPeer is
       Peer_Id : Integer;
       Host    : Godot.ENetConnection.ENetConnection'Class);
 
+   --  The IP used when creating a server. This is set to the wildcard "*" by default, which binds to all
+   --  available interfaces. The given IP needs to be in IPv4 or IPv6 address format, for example: "192.168.1.1".
    procedure Set_Bind_Ip (Self : Godot.ENetMultiplayerPeer.ENetMultiplayerPeer; Ip : Godot.GString);
 
+   --  The underlying ENetConnection created after Create_Client and Create_Server.
    function Get_Host
      (Self : Godot.ENetMultiplayerPeer.ENetMultiplayerPeer) return Godot.ENetConnection.ENetConnection'Class;
 
+   --  Returns the ENetPacketPeer associated to the given Id.
    function Get_Peer
      (Self : Godot.ENetMultiplayerPeer.ENetMultiplayerPeer;
       Id   : Integer) return Godot.ENetPacketPeer.ENetPacketPeer'Class;

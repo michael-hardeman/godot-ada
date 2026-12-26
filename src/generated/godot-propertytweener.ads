@@ -10,33 +10,77 @@ limited with Godot.Tween;
 
 package Godot.PropertyTweener is
 
+   --  Interpolates an Object's property over time.
+   --
+   --  PropertyTweener is used to interpolate a property in an object. See Tween.Tween_Property for more usage
+   --  information.
+   --  The tweener will finish automatically if the target object is freed.
+   --  Note: Tween.Tween_Property is the only correct way to create PropertyTweener. Any PropertyTweener created
+   --  manually will not function correctly.
    type PropertyTweener is new Godot.Tweener.Tweener with null record;
 
    --  A new PropertyTweener, like PropertyTweener.new () in GDScript.
    function Create return PropertyTweener'Class;
 
+   --  Sets a custom initial value to the PropertyTweener.
+   --  Example: Move the node from position (100, 100) to (200, 100).
+   --
+   --    var tween = get_tree().create_tween()
+   --    tween.tween_property(self, "position", Vector2(200, 100), 1).from(Vector2(100, 100))
    function From
      (Self  : Godot.PropertyTweener.PropertyTweener;
       Value : Godot.Variant) return Godot.PropertyTweener.PropertyTweener'Class;
 
+   --  Makes the PropertyTweener use the current property value (i.e. at the time of creating this
+   --  PropertyTweener) as a starting point. This is equivalent of using From with the current value. These two
+   --  calls will do the same:
+   --
+   --    tween.tween_property(self, "position", Vector2(200, 100), 1).from(position)
+   --    tween.tween_property(self, "position", Vector2(200, 100), 1).from_current()
    function From_Current
      (Self : Godot.PropertyTweener.PropertyTweener) return Godot.PropertyTweener.PropertyTweener'Class;
 
+   --  When called, the final value will be used as a relative value instead.
+   --  Example: Move the node by 100 pixels to the right.
+   --
+   --    var tween = get_tree().create_tween()
+   --    tween.tween_property(self, "position", Vector2.RIGHT * 100, 1).as_relative()
    function As_Relative
      (Self : Godot.PropertyTweener.PropertyTweener) return Godot.PropertyTweener.PropertyTweener'Class;
 
+   --  Sets the type of used transition from Tween.TransitionType. If not set, the default transition is used
+   --  from the Tween that contains this Tweener.
    function Set_Trans
      (Self  : Godot.PropertyTweener.PropertyTweener;
       Trans : Godot.Tween.TransitionType) return Godot.PropertyTweener.PropertyTweener'Class;
 
+   --  Sets the type of used easing from Tween.EaseType. If not set, the default easing is used from the Tween
+   --  that contains this Tweener.
    function Set_Ease
      (Self : Godot.PropertyTweener.PropertyTweener;
       Ease : Godot.Tween.EaseType) return Godot.PropertyTweener.PropertyTweener'Class;
 
+   --  Allows interpolating the value with a custom easing function. The provided Interpolator_Method will be
+   --  called with a value ranging from 0.0 to 1.0 and is expected to return a value within the same range
+   --  (values outside the range can be used for overshoot). The return value of the method is then used for
+   --  interpolation between initial and final value. Note that the parameter passed to the method is still
+   --  subject to the tweener's own easing.
+   --
+   --    @export var curve: Curve
+   --
+   --    func _ready():
+   --        var tween = create_tween()
+   --        # Interpolate the value using a custom curve.
+   --        tween.tween_property(self, "position:x", 300, 1).as_relative().set_custom_interpolator(tween_curve)
+   --
+   --    func tween_curve(v):
+   --        return curve.sample_baked(v)
    function Set_Custom_Interpolator
      (Self                : Godot.PropertyTweener.PropertyTweener;
       Interpolator_Method : Godot.Callable) return Godot.PropertyTweener.PropertyTweener'Class;
 
+   --  Sets the time in seconds after which the PropertyTweener will start interpolating. By default there's no
+   --  delay.
    function Set_Delay
      (Self        : Godot.PropertyTweener.PropertyTweener;
       Delay_Value : Long_Float) return Godot.PropertyTweener.PropertyTweener'Class;

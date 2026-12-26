@@ -10,20 +10,49 @@ with Interfaces;
 
 package Godot.Time is
 
+   --  A singleton for working with time data.
+   --
+   --  The Time singleton allows converting time between various formats and also getting time information from
+   --  the system.
+   --  This class conforms with as many of the ISO 8601 standards as possible. All dates follow the Proleptic
+   --  Gregorian calendar. As such, the day before 1582-10-15 is 1582-10-14, not 1582-10-04. The year before 1 AD
+   --  (aka 1 BC) is number 0, with the year before that (2 BC) being -1, etc.
+   --  Conversion methods assume "the same timezone", and do not handle timezone conversions or DST
+   --  automatically. Leap seconds are also not handled, they must be done manually if desired. Suffixes such as
+   --  "Z" are not handled, you need to strip them away manually.
+   --  When getting time information from the system, the time can either be in the local timezone or UTC
+   --  depending on the utc parameter. However, the Get_Unix_Time_From_System method always uses UTC as it
+   --  returns the seconds passed since the Unix epoch (https://en.wikipedia.org/wiki/Unix_time).
+   --  Important: The _from_system methods use the system clock that the user can manually set. Never use this
+   --  method for precise time calculation since its results are subject to automatic adjustments by the user or
+   --  the operating system. Always use Get_Ticks_Usec or Get_Ticks_Msec for precise time calculation instead,
+   --  since they are guaranteed to be monotonic (i.e. never decrease).
    type Time is new Godot.Object.Object with null record;
 
    type Month is
+      --  The month of January, represented numerically as 01.
      (MONTH_JANUARY,
+      --  The month of February, represented numerically as 02.
       MONTH_FEBRUARY,
+      --  The month of March, represented numerically as 03.
       MONTH_MARCH,
+      --  The month of April, represented numerically as 04.
       MONTH_APRIL,
+      --  The month of May, represented numerically as 05.
       MONTH_MAY,
+      --  The month of June, represented numerically as 06.
       MONTH_JUNE,
+      --  The month of July, represented numerically as 07.
       MONTH_JULY,
+      --  The month of August, represented numerically as 08.
       MONTH_AUGUST,
+      --  The month of September, represented numerically as 09.
       MONTH_SEPTEMBER,
+      --  The month of October, represented numerically as 10.
       MONTH_OCTOBER,
+      --  The month of November, represented numerically as 11.
       MONTH_NOVEMBER,
+      --  The month of December, represented numerically as 12.
       MONTH_DECEMBER);
    for Month use
      (MONTH_JANUARY => 1,
@@ -41,12 +70,19 @@ package Godot.Time is
    for Month'Size use 64;
 
    type Weekday is
+      --  The day of the week Sunday, represented numerically as 0.
      (WEEKDAY_SUNDAY,
+      --  The day of the week Monday, represented numerically as 1.
       WEEKDAY_MONDAY,
+      --  The day of the week Tuesday, represented numerically as 2.
       WEEKDAY_TUESDAY,
+      --  The day of the week Wednesday, represented numerically as 3.
       WEEKDAY_WEDNESDAY,
+      --  The day of the week Thursday, represented numerically as 4.
       WEEKDAY_THURSDAY,
+      --  The day of the week Friday, represented numerically as 5.
       WEEKDAY_FRIDAY,
+      --  The day of the week Saturday, represented numerically as 6.
       WEEKDAY_SATURDAY);
    for Weekday use
      (WEEKDAY_SUNDAY => 0,
@@ -64,74 +100,140 @@ package Godot.Time is
    --  A new Time, like Time.new () in GDScript.
    function Create return Time'Class;
 
+   --  Converts the given Unix timestamp to a dictionary of keys: year, month, day, weekday, hour, minute, and
+   --  second.
+   --  The returned Dictionary's values will be the same as the Get_Datetime_Dict_From_System if the Unix
+   --  timestamp is the current time, with the exception of Daylight Savings Time as it cannot be determined from
+   --  the epoch.
    function Get_Datetime_Dict_From_Unix_Time
      (Self          : Godot.Time.Time;
       Unix_Time_Val : Long_Long_Integer) return Godot.Dictionary;
 
+   --  Converts the given Unix timestamp to a dictionary of keys: year, month, day, and weekday.
    function Get_Date_Dict_From_Unix_Time
      (Self          : Godot.Time.Time;
       Unix_Time_Val : Long_Long_Integer) return Godot.Dictionary;
 
+   --  Converts the given time to a dictionary of keys: hour, minute, and second.
    function Get_Time_Dict_From_Unix_Time
      (Self          : Godot.Time.Time;
       Unix_Time_Val : Long_Long_Integer) return Godot.Dictionary;
 
+   --  Converts the given Unix timestamp to an ISO 8601 date and time string (YYYY-MM-DDTHH:MM:SS).
+   --  If Use_Space is true, the date and time bits are separated by an empty space character instead of the
+   --  letter T.
    function Get_Datetime_String_From_Unix_Time
      (Self          : Godot.Time.Time;
       Unix_Time_Val : Long_Long_Integer;
       Use_Space     : Boolean := False) return Godot.GString;
 
+   --  Converts the given Unix timestamp to an ISO 8601 date string (YYYY-MM-DD).
    function Get_Date_String_From_Unix_Time
      (Self          : Godot.Time.Time;
       Unix_Time_Val : Long_Long_Integer) return Godot.GString;
 
+   --  Converts the given Unix timestamp to an ISO 8601 time string (HH:MM:SS).
    function Get_Time_String_From_Unix_Time
      (Self          : Godot.Time.Time;
       Unix_Time_Val : Long_Long_Integer) return Godot.GString;
 
+   --  Converts the given ISO 8601 date and time string (YYYY-MM-DDTHH:MM:SS) to a dictionary of keys: year,
+   --  month, day, [code skip-lint]weekday[/code], hour, minute, and second.
+   --  If Weekday is false, then the [code skip-lint]weekday[/code] entry is excluded (the calculation is
+   --  relatively expensive).
+   --  Note: Any decimal fraction in the time string will be ignored silently.
    function Get_Datetime_Dict_From_Datetime_String
      (Self     : Godot.Time.Time;
       Datetime : Godot.GString;
       Weekday  : Boolean) return Godot.Dictionary;
 
+   --  Converts the given dictionary of keys to an ISO 8601 date and time string (YYYY-MM-DDTHH:MM:SS).
+   --  The given dictionary can be populated with the following keys: year, month, day, hour, minute, and second.
+   --  Any other entries (including dst) are ignored.
+   --  If the dictionary is empty, 0 is returned. If some keys are omitted, they default to the equivalent values
+   --  for the Unix epoch timestamp 0 (1970-01-01 at 00:00:00).
+   --  If Use_Space is true, the date and time bits are separated by an empty space character instead of the
+   --  letter T.
    function Get_Datetime_String_From_Datetime_Dict
      (Self      : Godot.Time.Time;
       Datetime  : Godot.Dictionary;
       Use_Space : Boolean) return Godot.GString;
 
+   --  Converts a dictionary of time values to a Unix timestamp.
+   --  The given dictionary can be populated with the following keys: year, month, day, hour, minute, and second.
+   --  Any other entries (including dst) are ignored.
+   --  If the dictionary is empty, 0 is returned. If some keys are omitted, they default to the equivalent values
+   --  for the Unix epoch timestamp 0 (1970-01-01 at 00:00:00).
+   --  You can pass the output from Get_Datetime_Dict_From_Unix_Time directly into this function and get the same
+   --  as what was put in.
+   --  Note: Unix timestamps are often in UTC. This method does not do any timezone conversion, so the timestamp
+   --  will be in the same timezone as the given datetime dictionary.
    function Get_Unix_Time_From_Datetime_Dict
      (Self     : Godot.Time.Time;
       Datetime : Godot.Dictionary) return Long_Long_Integer;
 
+   --  Converts the given ISO 8601 date and/or time string to a Unix timestamp. The string can contain a date
+   --  only, a time only, or both.
+   --  Note: Unix timestamps are often in UTC. This method does not do any timezone conversion, so the timestamp
+   --  will be in the same timezone as the given datetime string.
+   --  Note: Any decimal fraction in the time string will be ignored silently.
    function Get_Unix_Time_From_Datetime_String
      (Self     : Godot.Time.Time;
       Datetime : Godot.GString) return Long_Long_Integer;
 
+   --  Converts the given timezone offset in minutes to a timezone offset string. For example, -480 returns
+   --  "-08:00", 345 returns "+05:45", and 0 returns "+00:00".
    function Get_Offset_String_From_Offset_Minutes
      (Self           : Godot.Time.Time;
       Offset_Minutes : Long_Long_Integer) return Godot.GString;
 
+   --  Returns the current date as a dictionary of keys: year, month, day, weekday, hour, minute, second, and dst
+   --  (Daylight Savings Time).
    function Get_Datetime_Dict_From_System (Self : Godot.Time.Time; Utc : Boolean := False) return Godot.Dictionary;
 
+   --  Returns the current date as a dictionary of keys: year, month, day, and weekday.
+   --  The returned values are in the system's local time when Utc is false, otherwise they are in UTC.
    function Get_Date_Dict_From_System (Self : Godot.Time.Time; Utc : Boolean := False) return Godot.Dictionary;
 
+   --  Returns the current time as a dictionary of keys: hour, minute, and second.
+   --  The returned values are in the system's local time when Utc is false, otherwise they are in UTC.
    function Get_Time_Dict_From_System (Self : Godot.Time.Time; Utc : Boolean := False) return Godot.Dictionary;
 
+   --  Returns the current date and time as an ISO 8601 date and time string (YYYY-MM-DDTHH:MM:SS).
+   --  The returned values are in the system's local time when Utc is false, otherwise they are in UTC.
+   --  If Use_Space is true, the date and time bits are separated by an empty space character instead of the
+   --  letter T.
    function Get_Datetime_String_From_System
      (Self      : Godot.Time.Time;
       Utc       : Boolean := False;
       Use_Space : Boolean := False) return Godot.GString;
 
+   --  Returns the current date as an ISO 8601 date string (YYYY-MM-DD).
+   --  The returned values are in the system's local time when Utc is false, otherwise they are in UTC.
    function Get_Date_String_From_System (Self : Godot.Time.Time; Utc : Boolean := False) return Godot.GString;
 
+   --  Returns the current time as an ISO 8601 time string (HH:MM:SS).
+   --  The returned values are in the system's local time when Utc is false, otherwise they are in UTC.
    function Get_Time_String_From_System (Self : Godot.Time.Time; Utc : Boolean := False) return Godot.GString;
 
+   --  Returns the current time zone as a dictionary of keys: bias and name.
+   --  - bias is the offset from UTC in minutes, since not all time zones are multiples of an hour from UTC.
+   --  - name is the localized name of the time zone, according to the OS locale settings of the current user.
    function Get_Time_Zone_From_System (Self : Godot.Time.Time) return Godot.Dictionary;
 
+   --  Returns the current Unix timestamp in seconds based on the system time in UTC. This method is implemented
+   --  by the operating system and always returns the time in UTC. The Unix timestamp is the number of seconds
+   --  passed since 1970-01-01 at 00:00:00, the Unix epoch (https://en.wikipedia.org/wiki/Unix_time).
+   --  Note: Unlike other methods that use integer timestamps, this method returns the timestamp as a float for
+   --  sub-second precision.
    function Get_Unix_Time_From_System (Self : Godot.Time.Time) return Long_Float;
 
+   --  Returns the amount of time passed in milliseconds since the engine started.
+   --  Will always be positive or 0 and uses a 64-bit value (it will wrap after roughly 500 million years).
    function Get_Ticks_Msec (Self : Godot.Time.Time) return Interfaces.Unsigned_64;
 
+   --  Returns the amount of time passed in microseconds since the engine started.
+   --  Will always be positive or 0 and uses a 64-bit value (it will wrap after roughly half a million years).
    function Get_Ticks_Usec (Self : Godot.Time.Time) return Interfaces.Unsigned_64;
 
    --  The methods above, called on the Singleton.

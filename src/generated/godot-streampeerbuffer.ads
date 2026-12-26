@@ -9,25 +9,39 @@ with Godot.StreamPeer;
 
 package Godot.StreamPeerBuffer is
 
+   --  A stream peer used to handle binary data streams.
+   --
+   --  A data buffer stream peer that uses a byte array as the stream. This object can be used to handle binary
+   --  data from network sessions. To handle binary data stored in files, FileAccess can be used directly.
+   --  A StreamPeerBuffer object keeps an internal cursor which is the offset in bytes to the start of the
+   --  buffer. Get and put operations are performed at the cursor position and will move the cursor accordingly.
    type StreamPeerBuffer is new Godot.StreamPeer.StreamPeer with null record;
 
    --  A new StreamPeerBuffer, like StreamPeerBuffer.new () in GDScript.
    function Create return StreamPeerBuffer'Class;
 
+   --  Moves the cursor to the specified position. Position must be a valid index of data_array.
    procedure Seek (Self : Godot.StreamPeerBuffer.StreamPeerBuffer; Position : Integer);
 
+   --  Returns the size of data_array.
    function Get_Size (Self : Godot.StreamPeerBuffer.StreamPeerBuffer) return Integer;
 
+   --  Returns the current cursor position.
    function Get_Position (Self : Godot.StreamPeerBuffer.StreamPeerBuffer) return Integer;
 
+   --  Resizes the data_array. This doesn't update the cursor.
    procedure Resize (Self : Godot.StreamPeerBuffer.StreamPeerBuffer; Size : Integer);
 
+   --  The underlying data buffer. Setting this value resets the cursor.
    procedure Set_Data_Array (Self : Godot.StreamPeerBuffer.StreamPeerBuffer; Data : Godot.PackedByteArray);
 
+   --  The underlying data buffer. Setting this value resets the cursor.
    function Get_Data_Array (Self : Godot.StreamPeerBuffer.StreamPeerBuffer) return Godot.PackedByteArray;
 
+   --  Clears the data_array and resets the cursor.
    procedure Clear (Self : Godot.StreamPeerBuffer.StreamPeerBuffer);
 
+   --  Returns a new StreamPeerBuffer with the same data_array content.
    function Duplicate
      (Self : Godot.StreamPeerBuffer.StreamPeerBuffer) return Godot.StreamPeerBuffer.StreamPeerBuffer'Class;
 

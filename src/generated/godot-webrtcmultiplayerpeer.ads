@@ -10,11 +10,30 @@ limited with Godot.WebRTCPeerConnection;
 
 package Godot.WebRTCMultiplayerPeer is
 
+   --  A simple interface to create a peer-to-peer mesh network composed of WebRTCPeerConnection that is
+   --  compatible with the MultiplayerAPI.
+   --
+   --  This class constructs a full mesh of WebRTCPeerConnection (one connection for each peer) that can be used
+   --  as a MultiplayerAPI.multiplayer_peer.
+   --  You can add each WebRTCPeerConnection via Add_Peer or remove them via Remove_Peer. Peers must be added in
+   --  WebRTCPeerConnection.STATE_NEW state to allow it to create the appropriate channels. This class will not
+   --  create offers nor set descriptions, it will only poll them, and notify connections and disconnections.
+   --  When creating the peer via Create_Client or Create_Server the MultiplayerPeer.Is_Server_Relay_Supported
+   --  method will return true enabling peer exchange and packet relaying when supported by the MultiplayerAPI
+   --  implementation.
+   --  Note: When exporting to Android, make sure to enable the INTERNET permission in the Android export preset
+   --  before exporting the project or using remote deploy. Otherwise, network communication of any kind will be
+   --  blocked by Android.
    type WebRTCMultiplayerPeer is new Godot.MultiplayerPeer.MultiplayerPeer with null record;
 
    --  A new WebRTCMultiplayerPeer, like WebRTCMultiplayerPeer.new () in GDScript.
    function Create return WebRTCMultiplayerPeer'Class;
 
+   --  Initialize the multiplayer peer as a server (with unique ID of 1). This mode enables
+   --  MultiplayerPeer.Is_Server_Relay_Supported, allowing the upper MultiplayerAPI layer to perform peer
+   --  exchange and packet relaying.
+   --  You can optionally specify a Channels_Config array of MultiplayerPeer.TransferMode which will be used to
+   --  create extra channels (WebRTC only supports one transfer mode per channel).
    function Create_Server
      (Self            : Godot.WebRTCMultiplayerPeer.WebRTCMultiplayerPeer;
       Channels_Config : Godot.GArray := Godot.Empty) return Godot.Global_Scope.Error;
@@ -24,6 +43,12 @@ package Godot.WebRTCMultiplayerPeer is
      (Self            : Godot.WebRTCMultiplayerPeer.WebRTCMultiplayerPeer;
       Channels_Config : Godot.GArray := Godot.Empty);
 
+   --  Initialize the multiplayer peer as a client with the given Peer_Id (must be between 2 and 2147483647). In
+   --  this mode, you should only call Add_Peer once and with Peer_Id of 1. This mode enables
+   --  MultiplayerPeer.Is_Server_Relay_Supported, allowing the upper MultiplayerAPI layer to perform peer
+   --  exchange and packet relaying.
+   --  You can optionally specify a Channels_Config array of MultiplayerPeer.TransferMode which will be used to
+   --  create extra channels (WebRTC only supports one transfer mode per channel).
    function Create_Client
      (Self            : Godot.WebRTCMultiplayerPeer.WebRTCMultiplayerPeer;
       Peer_Id         : Integer;
@@ -35,6 +60,8 @@ package Godot.WebRTCMultiplayerPeer is
       Peer_Id         : Integer;
       Channels_Config : Godot.GArray := Godot.Empty);
 
+   --  Initialize the multiplayer peer as a mesh (i.e. all peers connect to each other) with the given Peer_Id
+   --  (must be between 1 and 2147483647).
    function Create_Mesh
      (Self            : Godot.WebRTCMultiplayerPeer.WebRTCMultiplayerPeer;
       Peer_Id         : Integer;
@@ -46,6 +73,11 @@ package Godot.WebRTCMultiplayerPeer is
       Peer_Id         : Integer;
       Channels_Config : Godot.GArray := Godot.Empty);
 
+   --  Add a new peer to the mesh with the given Peer_Id. The WebRTCPeerConnection must be in state
+   --  WebRTCPeerConnection.STATE_NEW.
+   --  Three channels will be created for reliable, unreliable, and ordered transport. The value of
+   --  Unreliable_Lifetime will be passed to the "maxPacketLifeTime" option when creating unreliable and ordered
+   --  channels (see WebRTCPeerConnection.Create_Data_Channel).
    function Add_Peer
      (Self                : Godot.WebRTCMultiplayerPeer.WebRTCMultiplayerPeer;
       Peer                : Godot.WebRTCPeerConnection.WebRTCPeerConnection'Class;
@@ -59,14 +91,22 @@ package Godot.WebRTCMultiplayerPeer is
       Peer_Id             : Integer;
       Unreliable_Lifetime : Integer := 1);
 
+   --  Remove the peer with given Peer_Id from the mesh. If the peer was connected, and
+   --  MultiplayerPeer.peer_connected was emitted for it, then MultiplayerPeer.peer_disconnected will be emitted.
    procedure Remove_Peer (Self : Godot.WebRTCMultiplayerPeer.WebRTCMultiplayerPeer; Peer_Id : Integer);
 
+   --  Returns true if the given Peer_Id is in the peers map (it might not be connected though).
    function Has_Peer (Self : Godot.WebRTCMultiplayerPeer.WebRTCMultiplayerPeer; Peer_Id : Integer) return Boolean;
 
+   --  Returns a dictionary representation of the peer with given Peer_Id with three keys. "connection"
+   --  containing the WebRTCPeerConnection to this peer, "channels" an array of three WebRTCDataChannel, and
+   --  "connected" a boolean representing if the peer connection is currently connected (all three channels are
+   --  open).
    function Get_Peer
      (Self    : Godot.WebRTCMultiplayerPeer.WebRTCMultiplayerPeer;
       Peer_Id : Integer) return Godot.Dictionary;
 
+   --  Returns a dictionary which keys are the peer ids and values the peer representation as in Get_Peer.
    function Get_Peers (Self : Godot.WebRTCMultiplayerPeer.WebRTCMultiplayerPeer) return Godot.Dictionary;
 
    --  Make Extended, an Ada type derived from WebRTCMultiplayerPeer, a new Godot class named Name. Give the

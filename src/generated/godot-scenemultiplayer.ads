@@ -10,21 +10,50 @@ limited with Godot.MultiplayerPeer;
 
 package Godot.SceneMultiplayer is
 
+   --  High-level multiplayer API implementation.
+   --
+   --  This class is the default implementation of MultiplayerAPI, used to provide multiplayer functionalities in
+   --  Godot Engine.
+   --  This implementation supports RPCs via Node.Rpc and Node.Rpc_Id and requires MultiplayerAPI.Rpc to be
+   --  passed a Node (it will fail for other object types).
+   --  This implementation additionally provide SceneTree replication via the MultiplayerSpawner and
+   --  MultiplayerSynchronizer nodes, and the SceneReplicationConfig resource.
+   --  Note: The high-level multiplayer API protocol is an implementation detail and isn't meant to be used by
+   --  non-Godot servers. It may change without notice.
+   --  Note: When exporting to Android, make sure to enable the INTERNET permission in the Android export preset
+   --  before exporting the project or using remote deploy. Otherwise, network communication of any kind will be
+   --  blocked by Android.
    type SceneMultiplayer is new Godot.MultiplayerAPI.MultiplayerAPI with null record;
 
    --  A new SceneMultiplayer, like SceneMultiplayer.new () in GDScript.
    function Create return SceneMultiplayer'Class;
 
+   --  The root path to use for RPCs and replication. Instead of an absolute path, a relative path will be used
+   --  to find the node upon which the RPC should be executed.
+   --  This effectively allows to have different branches of the scene tree to be managed by different
+   --  MultiplayerAPI, allowing for example to run both client and server in the same scene.
    procedure Set_Root_Path (Self : Godot.SceneMultiplayer.SceneMultiplayer; Path : Godot.NodePath);
 
+   --  The root path to use for RPCs and replication. Instead of an absolute path, a relative path will be used
+   --  to find the node upon which the RPC should be executed.
+   --  This effectively allows to have different branches of the scene tree to be managed by different
+   --  MultiplayerAPI, allowing for example to run both client and server in the same scene.
    function Get_Root_Path (Self : Godot.SceneMultiplayer.SceneMultiplayer) return Godot.NodePath;
 
+   --  Clears the current SceneMultiplayer network state (you shouldn't call this unless you know what you are
+   --  doing).
    procedure Clear (Self : Godot.SceneMultiplayer.SceneMultiplayer);
 
+   --  Disconnects the peer identified by Id, removing it from the list of connected peers, and closing the
+   --  underlying connection with it.
    procedure Disconnect_Peer (Self : Godot.SceneMultiplayer.SceneMultiplayer; Id : Integer);
 
+   --  Returns the IDs of the peers currently trying to authenticate with this MultiplayerAPI.
    function Get_Authenticating_Peers (Self : Godot.SceneMultiplayer.SceneMultiplayer) return Godot.PackedInt32Array;
 
+   --  Sends the specified Data to the remote peer identified by Id as part of an authentication message. This
+   --  can be used to authenticate peers, and control when MultiplayerAPI.peer_connected is emitted (and the
+   --  remote peer accepted as one of the connected peers).
    function Send_Auth
      (Self : Godot.SceneMultiplayer.SceneMultiplayer;
       Id   : Integer;
@@ -36,6 +65,12 @@ package Godot.SceneMultiplayer is
       Id   : Integer;
       Data : Godot.PackedByteArray);
 
+   --  Mark the authentication step as completed for the remote peer identified by Id. The
+   --  MultiplayerAPI.peer_connected signal will be emitted for this peer once the remote side also completes the
+   --  authentication. No further authentication messages are expected to be received from this peer.
+   --  If a peer disconnects before completing authentication, either due to a network issue, the auth_timeout
+   --  expiring, or manually calling Disconnect_Peer, the peer_authentication_failed signal will be emitted
+   --  instead of MultiplayerAPI.peer_disconnected.
    function Complete_Auth
      (Self : Godot.SceneMultiplayer.SceneMultiplayer;
       Id   : Integer) return Godot.Global_Scope.Error;
@@ -43,26 +78,60 @@ package Godot.SceneMultiplayer is
    --  Complete_Auth, raising Godot_Error unless the result is OK.
    procedure Complete_Auth (Self : Godot.SceneMultiplayer.SceneMultiplayer; Id : Integer);
 
+   --  The callback to execute when receiving authentication data sent via Send_Auth. If the Callable is empty
+   --  (default), peers will be automatically accepted as soon as they connect.
    procedure Set_Auth_Callback (Self : Godot.SceneMultiplayer.SceneMultiplayer; Callback : Godot.Callable);
 
+   --  The callback to execute when receiving authentication data sent via Send_Auth. If the Callable is empty
+   --  (default), peers will be automatically accepted as soon as they connect.
    function Get_Auth_Callback (Self : Godot.SceneMultiplayer.SceneMultiplayer) return Godot.Callable;
 
+   --  If set to a value greater than 0.0, the maximum duration in seconds peers can stay in the authenticating
+   --  state, after which the authentication will automatically fail. See the peer_authenticating and
+   --  peer_authentication_failed signals.
    procedure Set_Auth_Timeout (Self : Godot.SceneMultiplayer.SceneMultiplayer; Timeout : Long_Float);
 
+   --  If set to a value greater than 0.0, the maximum duration in seconds peers can stay in the authenticating
+   --  state, after which the authentication will automatically fail. See the peer_authenticating and
+   --  peer_authentication_failed signals.
    function Get_Auth_Timeout (Self : Godot.SceneMultiplayer.SceneMultiplayer) return Long_Float;
 
+   --  If true, the MultiplayerAPI's MultiplayerAPI.multiplayer_peer refuses new incoming connections.
    procedure Set_Refuse_New_Connections (Self : Godot.SceneMultiplayer.SceneMultiplayer; Refuse : Boolean);
 
+   --  If true, the MultiplayerAPI's MultiplayerAPI.multiplayer_peer refuses new incoming connections.
    function Is_Refusing_New_Connections (Self : Godot.SceneMultiplayer.SceneMultiplayer) return Boolean;
 
+   --  If true, the MultiplayerAPI will allow encoding and decoding of object during RPCs.
+   --  Warning: Deserialized objects can contain code which gets executed. Do not use this option if the
+   --  serialized object comes from untrusted sources to avoid potential security threat such as remote code
+   --  execution.
    procedure Set_Allow_Object_Decoding (Self : Godot.SceneMultiplayer.SceneMultiplayer; Enable : Boolean);
 
+   --  If true, the MultiplayerAPI will allow encoding and decoding of object during RPCs.
+   --  Warning: Deserialized objects can contain code which gets executed. Do not use this option if the
+   --  serialized object comes from untrusted sources to avoid potential security threat such as remote code
+   --  execution.
    function Is_Object_Decoding_Allowed (Self : Godot.SceneMultiplayer.SceneMultiplayer) return Boolean;
 
+   --  Enable or disable the server feature that notifies clients of other peers' connection/disconnection, and
+   --  relays messages between them. When this option is false, clients won't be automatically notified of other
+   --  peers and won't be able to send them packets through the server.
+   --  Note: Changing this option while other peers are connected may lead to unexpected behaviors.
+   --  Note: Support for this feature may depend on the current MultiplayerPeer configuration. See
+   --  MultiplayerPeer.Is_Server_Relay_Supported.
    procedure Set_Server_Relay_Enabled (Self : Godot.SceneMultiplayer.SceneMultiplayer; Enabled : Boolean);
 
+   --  Enable or disable the server feature that notifies clients of other peers' connection/disconnection, and
+   --  relays messages between them. When this option is false, clients won't be automatically notified of other
+   --  peers and won't be able to send them packets through the server.
+   --  Note: Changing this option while other peers are connected may lead to unexpected behaviors.
+   --  Note: Support for this feature may depend on the current MultiplayerPeer configuration. See
+   --  MultiplayerPeer.Is_Server_Relay_Supported.
    function Is_Server_Relay_Enabled (Self : Godot.SceneMultiplayer.SceneMultiplayer) return Boolean;
 
+   --  Sends the given raw Bytes to a specific peer identified by Id (see MultiplayerPeer.Set_Target_Peer).
+   --  Default ID is 0, i.e. broadcast to all peers.
    function Send_Bytes
      (Self    : Godot.SceneMultiplayer.SceneMultiplayer;
       Bytes   : Godot.PackedByteArray;
@@ -92,12 +161,22 @@ package Godot.SceneMultiplayer is
       Id      : Integer := 0;
       Channel : Integer := 0);
 
+   --  Maximum size of each synchronization packet. Higher values increase the chance of receiving full updates
+   --  in a single frame, but also the chance of packet loss. See MultiplayerSynchronizer.
    function Get_Max_Sync_Packet_Size (Self : Godot.SceneMultiplayer.SceneMultiplayer) return Integer;
 
+   --  Maximum size of each synchronization packet. Higher values increase the chance of receiving full updates
+   --  in a single frame, but also the chance of packet loss. See MultiplayerSynchronizer.
    procedure Set_Max_Sync_Packet_Size (Self : Godot.SceneMultiplayer.SceneMultiplayer; Size : Integer);
 
+   --  Maximum size of each delta packet. Higher values increase the chance of receiving full updates in a single
+   --  frame, but also the chance of causing networking congestion (higher latency, disconnections). See
+   --  MultiplayerSynchronizer.
    function Get_Max_Delta_Packet_Size (Self : Godot.SceneMultiplayer.SceneMultiplayer) return Integer;
 
+   --  Maximum size of each delta packet. Higher values increase the chance of receiving full updates in a single
+   --  frame, but also the chance of causing networking congestion (higher latency, disconnections). See
+   --  MultiplayerSynchronizer.
    procedure Set_Max_Delta_Packet_Size (Self : Godot.SceneMultiplayer.SceneMultiplayer; Size : Integer);
 
    --  Make Extended, an Ada type derived from SceneMultiplayer, a new Godot class named Name. Give the

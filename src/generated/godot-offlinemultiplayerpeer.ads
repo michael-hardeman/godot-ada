@@ -9,6 +9,13 @@ with Godot.Signals;
 
 package Godot.OfflineMultiplayerPeer is
 
+   --  A MultiplayerPeer which is always connected and acts as a server.
+   --
+   --  This is the default MultiplayerAPI.multiplayer_peer for the Node.multiplayer. It mimics the behavior of a
+   --  server with no peers connected.
+   --  This means that the SceneTree will act as the multiplayer authority by default. Calls to
+   --  MultiplayerAPI.Is_Server will return true, and calls to MultiplayerAPI.Get_Unique_Id will return
+   --  MultiplayerPeer.TARGET_PEER_SERVER.
    type OfflineMultiplayerPeer is new Godot.MultiplayerPeer.MultiplayerPeer with null record;
 
    --  A new OfflineMultiplayerPeer, like OfflineMultiplayerPeer.new () in GDScript.

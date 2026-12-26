@@ -9,20 +9,29 @@ with Godot.Signals;
 
 package Godot.RDPipelineShader is
 
+   --  Pipeline shader (used by RenderingDevice).
+   --
+   --  Wraps a shader resource and allows specialization constants to be applied at pipeline creation time.
+   --  Used by RenderingDevice.Raytracing_Pipeline_Create for ray generation, miss, and hit shaders. The pipeline
+   --  selects the required shader stage automatically.
    type RDPipelineShader is new Godot.RefCounted.RefCounted with null record;
 
    --  A new RDPipelineShader, like RDPipelineShader.new () in GDScript.
    function Create return RDPipelineShader'Class;
 
+   --  Shader resource. The required stage is selected by the pipeline.
    procedure Set_Shader (Self : Godot.RDPipelineShader.RDPipelineShader; P_Member : Godot.RID);
 
+   --  Shader resource. The required stage is selected by the pipeline.
    function Get_Shader (Self : Godot.RDPipelineShader.RDPipelineShader) return Godot.RID;
 
+   --  Specialization constants applied to the selected shader stage at pipeline creation time.
    --  Godot types: Specialization_Constants is Array[RDPipelineSpecializationConstant].
    procedure Set_Specialization_Constants
      (Self                     : Godot.RDPipelineShader.RDPipelineShader;
       Specialization_Constants : Godot.GArray);
 
+   --  Specialization constants applied to the selected shader stage at pipeline creation time.
    --  Godot types: the result is Array[RDPipelineSpecializationConstant].
    function Get_Specialization_Constants (Self : Godot.RDPipelineShader.RDPipelineShader) return Godot.GArray;
 

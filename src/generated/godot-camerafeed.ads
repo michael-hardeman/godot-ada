@@ -12,13 +12,27 @@ limited with Godot.Image;
 
 package Godot.CameraFeed is
 
+   --  A camera feed gives you access to a single physical camera attached to your device.
+   --
+   --  A camera feed gives you access to a single physical camera attached to your device. When enabled, Godot
+   --  will start capturing frames from the camera which can then be used. See also CameraServer.
+   --  Note: Many cameras will return YCbCr images which are split into two textures and need to be combined in a
+   --  shader. Godot does this automatically for you if you set the environment to show the camera image in the
+   --  background.
+   --  Note: This class is currently only implemented on Linux, Android, macOS, and iOS. On other platforms no
+   --  CameraFeeds will be available. To get a CameraFeed on iOS, enable EditorExportPlatformIOS.modules/camera.
    type CameraFeed is new Godot.RefCounted.RefCounted with null record;
 
    type FeedDataType is
+      --  No image set for the feed.
      (FEED_NOIMAGE,
+      --  Feed supplies RGB images.
       FEED_RGB,
+      --  Feed supplies YCbCr images that need to be converted to RGB.
       FEED_YCBCR,
+      --  Feed supplies separate Y and CbCr images that need to be combined and converted to RGB.
       FEED_YCBCR_SEP,
+      --  Feed supplies external image.
       FEED_EXTERNAL);
    for FeedDataType use
      (FEED_NOIMAGE => 0,
@@ -29,8 +43,11 @@ package Godot.CameraFeed is
    for FeedDataType'Size use 64;
 
    type FeedPosition is
+      --  Unspecified position.
      (FEED_UNSPECIFIED,
+      --  Camera is mounted at the front of the device.
       FEED_FRONT,
+      --  Camera is mounted at the back of the device.
       FEED_BACK);
    for FeedPosition use
      (FEED_UNSPECIFIED => 0,
@@ -41,46 +58,69 @@ package Godot.CameraFeed is
    --  A new CameraFeed, like CameraFeed.new () in GDScript.
    function Create return CameraFeed'Class;
 
+   --  Returns the unique ID for this feed.
    function Get_Id (Self : Godot.CameraFeed.CameraFeed) return Integer;
 
+   --  If true, the feed is active.
    function Is_Active (Self : Godot.CameraFeed.CameraFeed) return Boolean;
 
+   --  If true, the feed is active.
    procedure Set_Active (Self : Godot.CameraFeed.CameraFeed; Active : Boolean);
 
+   --  Returns the camera's name.
    function Get_Name (Self : Godot.CameraFeed.CameraFeed) return Godot.GString;
 
+   --  Sets the camera's name.
    procedure Set_Name (Self : Godot.CameraFeed.CameraFeed; Name : Godot.GString);
 
+   --  Returns the position of camera on the device.
    function Get_Position (Self : Godot.CameraFeed.CameraFeed) return Godot.CameraFeed.FeedPosition;
 
+   --  Sets the position of this camera.
    procedure Set_Position (Self : Godot.CameraFeed.CameraFeed; Position : Godot.CameraFeed.FeedPosition);
 
+   --  The transform applied to the camera's image.
    function Get_Transform (Self : Godot.CameraFeed.CameraFeed) return Godot.Transform2D;
 
+   --  The transform applied to the camera's image.
    procedure Set_Transform (Self : Godot.CameraFeed.CameraFeed; Transform : Godot.Transform2D);
 
+   --  Sets RGB image for this feed.
    procedure Set_Rgb_Image (Self : Godot.CameraFeed.CameraFeed; Rgb_Image : Godot.Image.Image'Class);
 
+   --  Sets YCbCr image for this feed.
    procedure Set_Ycbcr_Image (Self : Godot.CameraFeed.CameraFeed; Ycbcr_Image : Godot.Image.Image'Class);
 
+   --  Sets Y and CbCr images for this feed.
    procedure Set_Ycbcr_Images
      (Self       : Godot.CameraFeed.CameraFeed;
       Y_Image    : Godot.Image.Image'Class;
       Cbcr_Image : Godot.Image.Image'Class);
 
+   --  Sets the feed as external feed provided by another library.
    procedure Set_External
      (Self   : Godot.CameraFeed.CameraFeed;
       Width  : Integer;
       Height : Integer);
 
+   --  Returns the texture backend ID (usable by some external libraries that need a handle to a texture to write
+   --  data).
    function Get_Texture_Tex_Id
      (Self            : Godot.CameraFeed.CameraFeed;
       Feed_Image_Type : Godot.CameraServer.FeedImage) return Interfaces.Unsigned_64;
 
+   --  Returns feed image data type.
    function Get_Datatype (Self : Godot.CameraFeed.CameraFeed) return Godot.CameraFeed.FeedDataType;
 
+   --  Formats supported by the feed. Each entry is a Dictionary describing format parameters.
    function Get_Formats (Self : Godot.CameraFeed.CameraFeed) return Godot.GArray;
 
+   --  Sets the feed format parameters for the given Index in the formats array. Returns true on success. By
+   --  default, the YUYV encoded stream is transformed to FEED_RGB. The YUYV encoded stream output format can be
+   --  changed by setting Parameters's output entry to one of the following:
+   --  - "separate" will result in FEED_YCBCR_SEP;
+   --  - "grayscale" will result in desaturated FEED_RGB;
+   --  - "copy" will result in FEED_YCBCR.
    function Set_Format
      (Self       : Godot.CameraFeed.CameraFeed;
       Index      : Integer;
@@ -97,19 +137,23 @@ package Godot.CameraFeed is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when the camera feed is activated.
       Activate_Feed :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Called when the camera feed is deactivated.
       Deactivate_Feed :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to set the format of the camera feed.
       Set_Format :
         access function
           (Self       : in out Extended;
            Index      : Integer;
            Parameters : Godot.Dictionary)
           return Boolean := null;
+      --  Override this method to define supported formats of the camera feed.
       Get_Formats :
         access function
           (Self : in out Extended)

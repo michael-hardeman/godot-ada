@@ -9,27 +9,49 @@ with Godot.Signals;
 
 package Godot.RegExMatch is
 
+   --  Contains the results of a RegEx search.
+   --
+   --  Contains the results of a single RegEx match returned by RegEx.Search and RegEx.Search_All. It can be used
+   --  to find the position and range of the match and its capturing groups, and it can extract its substring for
+   --  you.
    type RegExMatch is new Godot.RefCounted.RefCounted with null record;
 
    --  A new RegExMatch, like RegExMatch.new () in GDScript.
    function Create return RegExMatch'Class;
 
+   --  The source string used with the search pattern to find this matching result.
    function Get_Subject (Self : Godot.RegExMatch.RegExMatch) return Godot.GString;
 
+   --  Returns the number of capturing groups.
    function Get_Group_Count (Self : Godot.RegExMatch.RegExMatch) return Integer;
 
+   --  A dictionary of named groups and its corresponding group number. Only groups that were matched are
+   --  included. If multiple groups have the same name, that name would refer to the first matching one.
    function Get_Names (Self : Godot.RegExMatch.RegExMatch) return Godot.Dictionary;
 
+   --  An Array of the match and its capturing groups.
    function Get_Strings (Self : Godot.RegExMatch.RegExMatch) return Godot.PackedStringArray;
 
+   --  Returns the substring of the match from the source string. Capturing groups can be retrieved by providing
+   --  its group number as an integer or its string name (if it's a named group). The default value of 0 refers
+   --  to the whole pattern.
+   --  Returns an empty string if the group did not match or doesn't exist.
    function Get_String
      (Self : Godot.RegExMatch.RegExMatch;
       Name : Godot.Variant := Godot.To_Variant (Long_Long_Integer'(0))) return Godot.GString;
 
+   --  Returns the starting position of the match within the source string. The starting position of capturing
+   --  groups can be retrieved by providing its group number as an integer or its string name (if it's a named
+   --  group). The default value of 0 refers to the whole pattern.
+   --  Returns -1 if the group did not match or doesn't exist.
    function Get_Start
      (Self : Godot.RegExMatch.RegExMatch;
       Name : Godot.Variant := Godot.To_Variant (Long_Long_Integer'(0))) return Integer;
 
+   --  Returns the end position of the match within the source string. The end position of capturing groups can
+   --  be retrieved by providing its group number as an integer or its string name (if it's a named group). The
+   --  default value of 0 refers to the whole pattern.
+   --  Returns -1 if the group did not match or doesn't exist.
    function Get_End
      (Self : Godot.RegExMatch.RegExMatch;
       Name : Godot.Variant := Godot.To_Variant (Long_Long_Integer'(0))) return Integer;

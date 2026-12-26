@@ -9,29 +9,47 @@ with Godot.StyleBox;
 
 package Godot.StyleBoxLine is
 
+   --  A StyleBox that displays a single line of a given color and thickness.
+   --
+   --  A StyleBox that displays a single line of a given color and thickness. The line can be either horizontal
+   --  or vertical. Useful for separators.
    type StyleBoxLine is new Godot.StyleBox.StyleBox with null record;
 
    --  A new StyleBoxLine, like StyleBoxLine.new () in GDScript.
    function Create return StyleBoxLine'Class;
 
+   --  The line's color.
    procedure Set_Color (Self : Godot.StyleBoxLine.StyleBoxLine; Color_Value : Godot.Color);
 
+   --  The line's color.
    function Get_Color (Self : Godot.StyleBoxLine.StyleBoxLine) return Godot.Color;
 
+   --  The line's thickness in pixels.
    procedure Set_Thickness (Self : Godot.StyleBoxLine.StyleBoxLine; Thickness : Integer);
 
+   --  The line's thickness in pixels.
    function Get_Thickness (Self : Godot.StyleBoxLine.StyleBoxLine) return Integer;
 
+   --  The number of pixels the line will extend before the StyleBoxLine's bounds. If set to a negative value,
+   --  the line will begin inside the StyleBoxLine's bounds.
    procedure Set_Grow_Begin (Self : Godot.StyleBoxLine.StyleBoxLine; Offset : Float);
 
+   --  The number of pixels the line will extend before the StyleBoxLine's bounds. If set to a negative value,
+   --  the line will begin inside the StyleBoxLine's bounds.
    function Get_Grow_Begin (Self : Godot.StyleBoxLine.StyleBoxLine) return Float;
 
+   --  The number of pixels the line will extend past the StyleBoxLine's bounds. If set to a negative value, the
+   --  line will end inside the StyleBoxLine's bounds.
    procedure Set_Grow_End (Self : Godot.StyleBoxLine.StyleBoxLine; Offset : Float);
 
+   --  The number of pixels the line will extend past the StyleBoxLine's bounds. If set to a negative value, the
+   --  line will end inside the StyleBoxLine's bounds.
    function Get_Grow_End (Self : Godot.StyleBoxLine.StyleBoxLine) return Float;
 
+   --  If true, the line will be vertical. If false, the line will be horizontal.
    procedure Set_Vertical (Self : Godot.StyleBoxLine.StyleBoxLine; Vertical : Boolean);
 
+   --  If true, the line will be vertical. If false, the line will be horizontal.
    function Is_Vertical (Self : Godot.StyleBoxLine.StyleBoxLine) return Boolean;
 
    --  Make Extended, an Ada type derived from StyleBoxLine, a new Godot class named Name. Give the procedures
@@ -55,6 +73,11 @@ package Godot.StyleBoxLine is
           (Self : in out Extended;
            Rect : Godot.Rect2)
           return Godot.Rect2 := null;
+      --  Virtual method to be implemented by the user. Returns a custom minimum size that the stylebox must
+      --  respect when drawing. By default Get_Minimum_Size only takes content margins into account. This
+      --  method can be overridden to add another size restriction. A combination of the default behavior and
+      --  the output of this method will be used, to account for both sizes. (Godot's _get_minimum_size; in
+      --  full: Godot.StyleBox.Extension)
       Get_Minimum_Size :
         access function
           (Self : in out Extended)
@@ -65,16 +88,26 @@ package Godot.StyleBoxLine is
            Point : Godot.Vector2;
            Rect  : Godot.Rect2)
           return Boolean := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

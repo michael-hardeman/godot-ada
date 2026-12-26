@@ -10,14 +10,31 @@ limited with Godot.AudioEffectInstance;
 
 package Godot.AudioEffectSpectrumAnalyzer is
 
+   --  Creates an AudioEffectInstance which performs frequency analysis and exposes results to be accessed in
+   --  real-time.
+   --
+   --  Calculates a Fourier Transform of the audio signal. This effect does not alter the audio. Can be used for
+   --  creating real-time audio visualizations, like a spectrogram.
+   --  This resource configures an AudioEffectSpectrumAnalyzerInstance, which performs the actual analysis at
+   --  runtime. An instance should be obtained with AudioServer.Get_Bus_Effect_Instance to make use of this
+   --  effect.
    type AudioEffectSpectrumAnalyzer is new Godot.AudioEffect.AudioEffect with null record;
 
    type FFTSize is
+      --  Use a buffer of 256 samples for the Fast Fourier transform. Lowest latency, but least stable over
+      --  time.
      (FFT_SIZE_256,
+      --  Use a buffer of 512 samples for the Fast Fourier transform. Low latency, but less stable over time.
       FFT_SIZE_512,
+      --  Use a buffer of 1024 samples for the Fast Fourier transform. This is a compromise between latency
+      --  and stability over time.
       FFT_SIZE_1024,
+      --  Use a buffer of 2048 samples for the Fast Fourier transform. High latency, but stable over time.
       FFT_SIZE_2048,
+      --  Use a buffer of 4096 samples for the Fast Fourier transform. Highest latency, but most stable over
+      --  time.
       FFT_SIZE_4096,
+      --  Represents the size of the FFTSize enum.
       FFT_SIZE_MAX);
    for FFTSize use
      (FFT_SIZE_256 => 0,
@@ -31,16 +48,26 @@ package Godot.AudioEffectSpectrumAnalyzer is
    --  A new AudioEffectSpectrumAnalyzer, like AudioEffectSpectrumAnalyzer.new () in GDScript.
    function Create return AudioEffectSpectrumAnalyzer'Class;
 
+   --  The length of the buffer to keep, in seconds. Higher values keep data around for longer, but require more
+   --  memory. Value can range from 0.1 to 4.
    procedure Set_Buffer_Length
      (Self    : Godot.AudioEffectSpectrumAnalyzer.AudioEffectSpectrumAnalyzer;
       Seconds : Float);
 
+   --  The length of the buffer to keep, in seconds. Higher values keep data around for longer, but require more
+   --  memory. Value can range from 0.1 to 4.
    function Get_Buffer_Length (Self : Godot.AudioEffectSpectrumAnalyzer.AudioEffectSpectrumAnalyzer) return Float;
 
+   --  The size of the Fast Fourier transform (https://en.wikipedia.org/wiki/Fast_Fourier_transform) buffer.
+   --  Higher values smooth out the spectrum analysis over time, but have greater latency. The effects of this
+   --  higher latency are especially noticeable with sudden amplitude changes.
    procedure Set_Fft_Size
      (Self : Godot.AudioEffectSpectrumAnalyzer.AudioEffectSpectrumAnalyzer;
       Size : Godot.AudioEffectSpectrumAnalyzer.FFTSize);
 
+   --  The size of the Fast Fourier transform (https://en.wikipedia.org/wiki/Fast_Fourier_transform) buffer.
+   --  Higher values smooth out the spectrum analysis over time, but have greater latency. The effects of this
+   --  higher latency are especially noticeable with sudden amplitude changes.
    function Get_Fft_Size
      (Self : Godot.AudioEffectSpectrumAnalyzer.AudioEffectSpectrumAnalyzer)
      return Godot.AudioEffectSpectrumAnalyzer.FFTSize;
@@ -57,20 +84,33 @@ package Godot.AudioEffectSpectrumAnalyzer is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the AudioEffectInstance created when this effect is applied on a
+      --  bus in the editor's Audio panel, or through AudioServer.Add_Bus_Effect. (Godot's _instantiate; in
+      --  full: Godot.AudioEffect.Extension)
       Instantiate :
         access function
           (Self : in out Extended)
           return Godot.AudioEffectInstance.AudioEffectInstance'Class := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

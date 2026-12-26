@@ -12,43 +12,64 @@ limited with Godot.Shape3D;
 
 package Godot.OpenXRPlaneTracker is
 
+   --  Spatial entity tracker for our spatial entity plane tracking extension.
+   --
+   --  Spatial entity tracker for our OpenXR spatial entity plane tracking extension. These trackers identify
+   --  entities in our real space such as walls, floors, tables, etc. and map their location to our virtual
+   --  space.
    type OpenXRPlaneTracker is new Godot.OpenXRSpatialEntityTracker.OpenXRSpatialEntityTracker with null record;
 
    --  A new OpenXRPlaneTracker, like OpenXRPlaneTracker.new () in GDScript.
    function Create return OpenXRPlaneTracker'Class;
 
+   --  The bounding size of the plane. This is a 2D size.
    procedure Set_Bounds_Size (Self : Godot.OpenXRPlaneTracker.OpenXRPlaneTracker; Bounds_Size : Godot.Vector2);
 
+   --  The bounding size of the plane. This is a 2D size.
    function Get_Bounds_Size (Self : Godot.OpenXRPlaneTracker.OpenXRPlaneTracker) return Godot.Vector2;
 
+   --  The main alignment in space of this plane.
    procedure Set_Plane_Alignment
      (Self            : Godot.OpenXRPlaneTracker.OpenXRPlaneTracker;
       Plane_Alignment : Godot.OpenXRSpatialComponentPlaneAlignmentList.PlaneAlignment);
 
+   --  The main alignment in space of this plane.
    function Get_Plane_Alignment
      (Self : Godot.OpenXRPlaneTracker.OpenXRPlaneTracker)
      return Godot.OpenXRSpatialComponentPlaneAlignmentList.PlaneAlignment;
 
+   --  The semantic label for this plane.
    procedure Set_Plane_Label (Self : Godot.OpenXRPlaneTracker.OpenXRPlaneTracker; Plane_Label : Godot.GString);
 
+   --  The semantic label for this plane.
    function Get_Plane_Label (Self : Godot.OpenXRPlaneTracker.OpenXRPlaneTracker) return Godot.GString;
 
+   --  Sets the mesh data for this plane. You should only call this if you are handling your own discovery logic.
    procedure Set_Mesh_Data
      (Self     : Godot.OpenXRPlaneTracker.OpenXRPlaneTracker;
       Origin   : Godot.Transform3D;
       Vertices : Godot.PackedVector2Array;
       Indices  : Godot.PackedInt32Array := Godot.Empty);
 
+   --  Clears the mesh data for this tracker. You should only call this if you are handling your own discovery
+   --  logic.
    procedure Clear_Mesh_Data (Self : Godot.OpenXRPlaneTracker.OpenXRPlaneTracker);
 
+   --  Gets the transform by which to offset the mesh and collision shape from our pose to display these
+   --  correctly.
    function Get_Mesh_Offset (Self : Godot.OpenXRPlaneTracker.OpenXRPlaneTracker) return Godot.Transform3D;
 
+   --  Gets the vertex data for the mesh.
    function Get_Vertices (Self : Godot.OpenXRPlaneTracker.OpenXRPlaneTracker) return Godot.PackedVector2Array;
 
+   --  Gets the index data for the mesh.
    function Get_Indices (Self : Godot.OpenXRPlaneTracker.OpenXRPlaneTracker) return Godot.PackedInt32Array;
 
+   --  Gets a mesh created from either the mesh data or from our bounding size for this plane. This mesh is
+   --  cached and will return the same resource when called while vertex and index data remains unchanged.
    function Get_Mesh (Self : Godot.OpenXRPlaneTracker.OpenXRPlaneTracker) return Godot.Mesh.Mesh'Class;
 
+   --  Gets a collision shape built either from the mesh data or from our bounding size for this plane.
    function Get_Shape
      (Self      : Godot.OpenXRPlaneTracker.OpenXRPlaneTracker;
       Thickness : Float := 0.01) return Godot.Shape3D.Shape3D'Class;

@@ -10,15 +10,23 @@ limited with Godot.VisualShaderGroup;
 
 package Godot.VisualShaderNodeGroup is
 
+   --  A visual shader node that instances a VisualShaderGroup.
+   --
+   --  Represents a VisualShaderGroup inside a VisualShader or another VisualShaderGroup. Its input and output
+   --  ports are defined by the assigned group resource.
+   --  If the group contains nodes incompatible with the current shader context, the outputs will use default
+   --  values and a warning will be shown.
    type VisualShaderNodeGroup is new Godot.VisualShaderNode.VisualShaderNode with null record;
 
    --  A new VisualShaderNodeGroup, like VisualShaderNodeGroup.new () in GDScript.
    function Create return VisualShaderNodeGroup'Class;
 
+   --  The VisualShaderGroup resource instanced by this node.
    procedure Set_Group
      (Self  : Godot.VisualShaderNodeGroup.VisualShaderNodeGroup;
       Group : Godot.VisualShaderGroup.VisualShaderGroup'Class);
 
+   --  The VisualShaderGroup resource instanced by this node.
    function Get_Group
      (Self : Godot.VisualShaderNodeGroup.VisualShaderNodeGroup)
      return Godot.VisualShaderGroup.VisualShaderGroup'Class;
@@ -35,16 +43,26 @@ package Godot.VisualShaderNodeGroup is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

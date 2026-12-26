@@ -10,11 +10,22 @@ limited with Godot.Texture2D;
 
 package Godot.StyleBoxTexture is
 
+   --  A texture-based nine-patch StyleBox.
+   --
+   --  A texture-based nine-patch StyleBox, in a way similar to NinePatchRect. This stylebox performs a 3x3
+   --  scaling of a texture, where only the center cell is fully stretched. This makes it possible to design
+   --  bordered styles regardless of the stylebox's size.
    type StyleBoxTexture is new Godot.StyleBox.StyleBox with null record;
 
    type AxisStretchMode is
+      --  Stretch the stylebox's texture. This results in visible distortion unless the texture size matches
+      --  the stylebox's size perfectly.
      (AXIS_STRETCH_MODE_STRETCH,
+      --  Repeats the stylebox's texture to match the stylebox's size according to the nine-patch system.
       AXIS_STRETCH_MODE_TILE,
+      --  Repeats the stylebox's texture to match the stylebox's size according to the nine-patch system.
+      --  Unlike AXIS_STRETCH_MODE_TILE, the texture may be slightly stretched to make the nine-patch texture
+      --  tile seamlessly.
       AXIS_STRETCH_MODE_TILE_FIT);
    for AxisStretchMode use
      (AXIS_STRETCH_MODE_STRETCH => 0,
@@ -25,55 +36,77 @@ package Godot.StyleBoxTexture is
    --  A new StyleBoxTexture, like StyleBoxTexture.new () in GDScript.
    function Create return StyleBoxTexture'Class;
 
+   --  The texture to use when drawing this style box.
    procedure Set_Texture (Self : Godot.StyleBoxTexture.StyleBoxTexture; Texture : Godot.Texture2D.Texture2D'Class);
 
+   --  The texture to use when drawing this style box.
    function Get_Texture (Self : Godot.StyleBoxTexture.StyleBoxTexture) return Godot.Texture2D.Texture2D'Class;
 
+   --  Sets the margin to Size pixels for the specified Side.
    procedure Set_Texture_Margin
      (Self   : Godot.StyleBoxTexture.StyleBoxTexture;
       Margin : Godot.Global_Scope.Side;
       Size   : Float);
 
+   --  Sets the margin to Size pixels for all sides.
    procedure Set_Texture_Margin_All (Self : Godot.StyleBoxTexture.StyleBoxTexture; Size : Float);
 
+   --  Returns the margin size of the specified Side.
    function Get_Texture_Margin
      (Self   : Godot.StyleBoxTexture.StyleBoxTexture;
       Margin : Godot.Global_Scope.Side) return Float;
 
+   --  Sets the expand margin to Size pixels for the specified Side.
    procedure Set_Expand_Margin
      (Self   : Godot.StyleBoxTexture.StyleBoxTexture;
       Margin : Godot.Global_Scope.Side;
       Size   : Float);
 
+   --  Sets the expand margin to Size pixels for all sides.
    procedure Set_Expand_Margin_All (Self : Godot.StyleBoxTexture.StyleBoxTexture; Size : Float);
 
+   --  Returns the expand margin size of the specified Side.
    function Get_Expand_Margin
      (Self   : Godot.StyleBoxTexture.StyleBoxTexture;
       Margin : Godot.Global_Scope.Side) return Float;
 
+   --  The region to use from the texture.
+   --  This is equivalent to first wrapping the texture in an AtlasTexture with the same region.
+   --  If empty (Rect2(0, 0, 0, 0)), the whole texture is used.
    procedure Set_Region_Rect (Self : Godot.StyleBoxTexture.StyleBoxTexture; Region : Godot.Rect2);
 
+   --  The region to use from the texture.
+   --  This is equivalent to first wrapping the texture in an AtlasTexture with the same region.
+   --  If empty (Rect2(0, 0, 0, 0)), the whole texture is used.
    function Get_Region_Rect (Self : Godot.StyleBoxTexture.StyleBoxTexture) return Godot.Rect2;
 
+   --  If true, the nine-patch texture's center tile will be drawn.
    procedure Set_Draw_Center (Self : Godot.StyleBoxTexture.StyleBoxTexture; Enable : Boolean);
 
+   --  If true, the nine-patch texture's center tile will be drawn.
    function Is_Draw_Center_Enabled (Self : Godot.StyleBoxTexture.StyleBoxTexture) return Boolean;
 
+   --  Modulates the color of the texture when this style box is drawn.
    procedure Set_Modulate (Self : Godot.StyleBoxTexture.StyleBoxTexture; Color_Value : Godot.Color);
 
+   --  Modulates the color of the texture when this style box is drawn.
    function Get_Modulate (Self : Godot.StyleBoxTexture.StyleBoxTexture) return Godot.Color;
 
+   --  Controls how the stylebox's texture will be stretched or tiled horizontally.
    procedure Set_H_Axis_Stretch_Mode
      (Self : Godot.StyleBoxTexture.StyleBoxTexture;
       Mode : Godot.StyleBoxTexture.AxisStretchMode);
 
+   --  Controls how the stylebox's texture will be stretched or tiled horizontally.
    function Get_H_Axis_Stretch_Mode
      (Self : Godot.StyleBoxTexture.StyleBoxTexture) return Godot.StyleBoxTexture.AxisStretchMode;
 
+   --  Controls how the stylebox's texture will be stretched or tiled vertically.
    procedure Set_V_Axis_Stretch_Mode
      (Self : Godot.StyleBoxTexture.StyleBoxTexture;
       Mode : Godot.StyleBoxTexture.AxisStretchMode);
 
+   --  Controls how the stylebox's texture will be stretched or tiled vertically.
    function Get_V_Axis_Stretch_Mode
      (Self : Godot.StyleBoxTexture.StyleBoxTexture) return Godot.StyleBoxTexture.AxisStretchMode;
 
@@ -98,6 +131,11 @@ package Godot.StyleBoxTexture is
           (Self : in out Extended;
            Rect : Godot.Rect2)
           return Godot.Rect2 := null;
+      --  Virtual method to be implemented by the user. Returns a custom minimum size that the stylebox must
+      --  respect when drawing. By default Get_Minimum_Size only takes content margins into account. This
+      --  method can be overridden to add another size restriction. A combination of the default behavior and
+      --  the output of this method will be used, to account for both sizes. (Godot's _get_minimum_size; in
+      --  full: Godot.StyleBox.Extension)
       Get_Minimum_Size :
         access function
           (Self : in out Extended)
@@ -108,16 +146,26 @@ package Godot.StyleBoxTexture is
            Point : Godot.Vector2;
            Rect  : Godot.Rect2)
           return Boolean := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

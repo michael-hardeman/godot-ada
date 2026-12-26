@@ -10,17 +10,27 @@ limited with Godot.PhysicsDirectSpaceState2D;
 
 package Godot.World2D is
 
+   --  A resource that holds all components of a 2D world, such as a canvas and a physics space.
+   --
+   --  Class that has everything pertaining to a 2D world: A physics space, a canvas, and a sound space. 2D nodes
+   --  register their resources into the current 2D world.
    type World2D is new Godot.Resource.Resource with null record;
 
    --  A new World2D, like World2D.new () in GDScript.
    function Create return World2D'Class;
 
+   --  The RID of this world's canvas resource. Used by the RenderingServer for 2D drawing.
    function Get_Canvas (Self : Godot.World2D.World2D) return Godot.RID;
 
+   --  The RID of this world's navigation map. Used by the NavigationServer2D.
    function Get_Navigation_Map (Self : Godot.World2D.World2D) return Godot.RID;
 
+   --  The RID of this world's physics space resource. Used by the PhysicsServer2D for 2D physics, treating it as
+   --  both a space and an area.
    function Get_Space (Self : Godot.World2D.World2D) return Godot.RID;
 
+   --  Direct access to the world's physics 2D space state. Used for querying current and potential collisions.
+   --  When using multi-threaded physics, access is limited to Node.Physics_Process in the main thread.
    function Get_Direct_Space_State
      (Self : Godot.World2D.World2D) return Godot.PhysicsDirectSpaceState2D.PhysicsDirectSpaceState2D'Class;
 
@@ -35,16 +45,26 @@ package Godot.World2D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

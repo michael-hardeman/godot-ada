@@ -10,13 +10,21 @@ limited with Godot.VideoStreamPlayback;
 
 package Godot.VideoStream is
 
+   --  Base resource for video streams.
+   --
+   --  Base resource type for all video streams. Classes that derive from VideoStream can all be used as resource
+   --  types to play back videos in VideoStreamPlayer.
    type VideoStream is new Godot.Resource.Resource with null record;
 
    --  A new VideoStream, like VideoStream.new () in GDScript.
    function Create return VideoStream'Class;
 
+   --  The video file path or URI that this VideoStream resource handles.
+   --  For VideoStreamTheora, this filename should be an Ogg Theora video file with the .ogv extension.
    procedure Set_File (Self : Godot.VideoStream.VideoStream; File : Godot.GString);
 
+   --  The video file path or URI that this VideoStream resource handles.
+   --  For VideoStreamTheora, this filename should be an Ogg Theora video file with the .ogv extension.
    function Get_File (Self : Godot.VideoStream.VideoStream) return Godot.GString;
 
    --  Make Extended, an Ada type derived from VideoStream, a new Godot class named Name. Give the procedures
@@ -30,20 +38,31 @@ package Godot.VideoStream is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when the video starts playing, to initialize and return a subclass of VideoStreamPlayback.
       Instantiate_Playback :
         access function
           (Self : in out Extended)
           return Godot.VideoStreamPlayback.VideoStreamPlayback'Class := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

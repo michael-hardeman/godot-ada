@@ -9,16 +9,27 @@ with Godot.StreamPeerSocket;
 
 package Godot.StreamPeerUDS is
 
+   --  A stream peer that handles UNIX Domain Socket (UDS) connections.
+   --
+   --  A stream peer that handles UNIX Domain Socket (UDS) connections. This object can be used to connect to UDS
+   --  servers, or also is returned by a UDS server. Unix Domain Sockets provide inter-process communication on
+   --  the same machine using the filesystem namespace.
+   --  Note: UNIX Domain Sockets are only available on UNIX-like systems (Linux, macOS, etc.) and are not
+   --  supported on Windows.
    type StreamPeerUDS is new Godot.StreamPeerSocket.StreamPeerSocket with null record;
 
    --  A new StreamPeerUDS, like StreamPeerUDS.new () in GDScript.
    function Create return StreamPeerUDS'Class;
 
+   --  Opens the UDS socket, and binds it to the specified socket path.
+   --  This method is generally not needed, and only used to force the subsequent call to Connect_To_Host to use
+   --  the specified Path as the source address.
    function Bind (Self : Godot.StreamPeerUDS.StreamPeerUDS; Path : Godot.GString) return Godot.Global_Scope.Error;
 
    --  Bind, raising Godot_Error unless the result is OK.
    procedure Bind (Self : Godot.StreamPeerUDS.StreamPeerUDS; Path : Godot.GString);
 
+   --  Connects to the specified UNIX Domain Socket path. Returns OK on success.
    function Connect_To_Host
      (Self : Godot.StreamPeerUDS.StreamPeerUDS;
       Path : Godot.GString) return Godot.Global_Scope.Error;
@@ -26,6 +37,7 @@ package Godot.StreamPeerUDS is
    --  Connect_To_Host, raising Godot_Error unless the result is OK.
    procedure Connect_To_Host (Self : Godot.StreamPeerUDS.StreamPeerUDS; Path : Godot.GString);
 
+   --  Returns the socket path of this peer.
    function Get_Connected_Path (Self : Godot.StreamPeerUDS.StreamPeerUDS) return Godot.GString;
 
    --  Make Extended, an Ada type derived from StreamPeerUDS, a new Godot class named Name. Give the procedures

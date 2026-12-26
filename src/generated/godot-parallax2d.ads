@@ -10,49 +10,100 @@ limited with Godot.InputEvent;
 
 package Godot.Parallax2D is
 
+   --  A node used to create a parallax scrolling background.
+   --
+   --  A Parallax2D is used to create a parallax effect. It can move at a different speed relative to the camera
+   --  movement using scroll_scale. This creates an illusion of depth in a 2D game. If manual scrolling is
+   --  desired, the Camera2D position can be ignored with ignore_camera_scroll.
+   --  Note: Any changes to this node's position made after it enters the scene tree will be overridden if
+   --  ignore_camera_scroll is false or screen_offset is modified.
    type Parallax2D is new Godot.Node2D.Node2D with null record;
 
    --  A new Parallax2D, like Parallax2D.new () in GDScript.
    function Create return Parallax2D'Class;
 
+   --  Multiplier to the final Parallax2D's offset. Can be used to simulate distance from the camera.
+   --  For example, a value of 1 scrolls at the same speed as the camera. A value greater than 1 scrolls faster,
+   --  making objects appear closer. Less than 1 scrolls slower, making objects appear further, and a value of 0
+   --  stops the objects completely.
    procedure Set_Scroll_Scale (Self : Godot.Parallax2D.Parallax2D; Scale : Godot.Vector2);
 
+   --  Multiplier to the final Parallax2D's offset. Can be used to simulate distance from the camera.
+   --  For example, a value of 1 scrolls at the same speed as the camera. A value greater than 1 scrolls faster,
+   --  making objects appear closer. Less than 1 scrolls slower, making objects appear further, and a value of 0
+   --  stops the objects completely.
    function Get_Scroll_Scale (Self : Godot.Parallax2D.Parallax2D) return Godot.Vector2;
 
+   --  Repeats the Texture2D of each of this node's children and offsets them by this value. When scrolling, the
+   --  node's position loops, giving the illusion of an infinite scrolling background if the values are larger
+   --  than the screen size. If an axis is set to 0, the Texture2D will not be repeated.
    procedure Set_Repeat_Size (Self : Godot.Parallax2D.Parallax2D; Repeat_Size : Godot.Vector2);
 
+   --  Repeats the Texture2D of each of this node's children and offsets them by this value. When scrolling, the
+   --  node's position loops, giving the illusion of an infinite scrolling background if the values are larger
+   --  than the screen size. If an axis is set to 0, the Texture2D will not be repeated.
    function Get_Repeat_Size (Self : Godot.Parallax2D.Parallax2D) return Godot.Vector2;
 
+   --  Overrides the amount of times the texture repeats. Each texture copy spreads evenly from the original by
+   --  repeat_size. Useful for when zooming out with a camera.
    procedure Set_Repeat_Times (Self : Godot.Parallax2D.Parallax2D; Repeat_Times : Integer);
 
+   --  Overrides the amount of times the texture repeats. Each texture copy spreads evenly from the original by
+   --  repeat_size. Useful for when zooming out with a camera.
    function Get_Repeat_Times (Self : Godot.Parallax2D.Parallax2D) return Integer;
 
+   --  Velocity at which the offset scrolls automatically, in pixels per second.
    procedure Set_Autoscroll (Self : Godot.Parallax2D.Parallax2D; Autoscroll : Godot.Vector2);
 
+   --  Velocity at which the offset scrolls automatically, in pixels per second.
    function Get_Autoscroll (Self : Godot.Parallax2D.Parallax2D) return Godot.Vector2;
 
+   --  The Parallax2D's offset. Similar to screen_offset and Node2D.position, but will not be overridden.
+   --  Note: Values will loop if repeat_size is set higher than 0.
    procedure Set_Scroll_Offset (Self : Godot.Parallax2D.Parallax2D; Offset : Godot.Vector2);
 
+   --  The Parallax2D's offset. Similar to screen_offset and Node2D.position, but will not be overridden.
+   --  Note: Values will loop if repeat_size is set higher than 0.
    function Get_Scroll_Offset (Self : Godot.Parallax2D.Parallax2D) return Godot.Vector2;
 
+   --  Offset used to scroll this Parallax2D. This value is updated automatically unless ignore_camera_scroll is
+   --  true.
    procedure Set_Screen_Offset (Self : Godot.Parallax2D.Parallax2D; Offset : Godot.Vector2);
 
+   --  Offset used to scroll this Parallax2D. This value is updated automatically unless ignore_camera_scroll is
+   --  true.
    function Get_Screen_Offset (Self : Godot.Parallax2D.Parallax2D) return Godot.Vector2;
 
+   --  Top-left limits for scrolling to begin. If the camera is outside of this limit, the Parallax2D stops
+   --  scrolling. Must be lower than limit_end minus the viewport size to work.
    procedure Set_Limit_Begin (Self : Godot.Parallax2D.Parallax2D; Offset : Godot.Vector2);
 
+   --  Top-left limits for scrolling to begin. If the camera is outside of this limit, the Parallax2D stops
+   --  scrolling. Must be lower than limit_end minus the viewport size to work.
    function Get_Limit_Begin (Self : Godot.Parallax2D.Parallax2D) return Godot.Vector2;
 
+   --  Bottom-right limits for scrolling to end. If the camera is outside of this limit, the Parallax2D will stop
+   --  scrolling. Must be higher than limit_begin and the viewport size combined to work.
    procedure Set_Limit_End (Self : Godot.Parallax2D.Parallax2D; Offset : Godot.Vector2);
 
+   --  Bottom-right limits for scrolling to end. If the camera is outside of this limit, the Parallax2D will stop
+   --  scrolling. Must be higher than limit_begin and the viewport size combined to work.
    function Get_Limit_End (Self : Godot.Parallax2D.Parallax2D) return Godot.Vector2;
 
+   --  If true, this Parallax2D is offset by the current camera's position. If the Parallax2D is in a CanvasLayer
+   --  separate from the current camera, it may be desired to match the value with
+   --  CanvasLayer.follow_viewport_enabled.
    procedure Set_Follow_Viewport (Self : Godot.Parallax2D.Parallax2D; Follow : Boolean);
 
+   --  If true, this Parallax2D is offset by the current camera's position. If the Parallax2D is in a CanvasLayer
+   --  separate from the current camera, it may be desired to match the value with
+   --  CanvasLayer.follow_viewport_enabled.
    function Get_Follow_Viewport (Self : Godot.Parallax2D.Parallax2D) return Boolean;
 
+   --  If true, Parallax2D's position is not affected by the position of the camera.
    procedure Set_Ignore_Camera_Scroll (Self : Godot.Parallax2D.Parallax2D; Ignore : Boolean);
 
+   --  If true, Parallax2D's position is not affected by the position of the camera.
    function Is_Ignore_Camera_Scroll (Self : Godot.Parallax2D.Parallax2D) return Boolean;
 
    --  Make Extended, an Ada type derived from Parallax2D, a new Godot class named Name. Give the procedures that
@@ -66,50 +117,87 @@ package Godot.Parallax2D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when CanvasItem has been requested to redraw (after Queue_Redraw is called, either manually
+      --  or by the engine). (Godot's _draw; in full: Godot.CanvasItem.Extension)
       Draw :
         access procedure
           (Self : in out Extended) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

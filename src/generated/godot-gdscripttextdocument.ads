@@ -9,6 +9,9 @@ with Godot.Signals;
 
 package Godot.GDScriptTextDocument is
 
+   --  Document related language server functionality.
+   --
+   --  Provides language server functionality related to documents.
    type GDScriptTextDocument is new Godot.RefCounted.RefCounted with null record;
 
    --  A new GDScriptTextDocument, like GDScriptTextDocument.new () in GDScript.

@@ -10,13 +10,43 @@ limited with Godot.AudioEffectInstance;
 
 package Godot.AudioEffectDistortion is
 
+   --  Adds a distortion audio effect to an audio bus.
+   --  Remaps audio samples using a nonlinear function to achieve a distorted sound.
+   --
+   --  A "distortion" effect modifies the waveform via a nonlinear mathematical function (see available ones in
+   --  Mode), based on the amplitude of the waveform's samples.
+   --  Note: In a nonlinear function, an input sample at x amplitude value, will either have its amplitude
+   --  increased or decreased to a y value, based on the function value at x, which is why even at the same
+   --  drive, the output sound will vary depending on the input's volume. To change the volume while maintaining
+   --  the output waveform, use post_gain.
+   --  In this effect, each type is a different nonlinear function. The different types available are: clip,
+   --  atan, lofi (bitcrush), overdrive, and waveshape. Every distortion type available here is symmetric:
+   --  negative amplitude values are affected the same way as positive ones.
+   --  Although distortion will always change frequency content, usually by introducing high harmonics, different
+   --  distortion types offer a range of sound qualities; from "soft" and "warm", to "crunchy" and "abrasive".
+   --  For games, it can help simulate sound coming from some saturated device or speaker very efficiently. It
+   --  can also help the audio stand out in a mix, by introducing higher frequencies and increasing the volume.
+   --  Note: Although usually imperceptible, an enabled distortion effect still changes the sound even when drive
+   --  is set to 0. This is not a bug. If this behavior is undesirable, consider disabling the effect using
+   --  AudioServer.Set_Bus_Effect_Enabled.
    type AudioEffectDistortion is new Godot.AudioEffect.AudioEffect with null record;
 
    type Mode is
+      --  Flattens the waveform at 0 dB in a sharp manner. drive increases amplitude of samples exponentially.
+      --  This mode functions as a hard clipper if drive is set to 0, and is the only mode that clips audio
+      --  signals at 0 dB.
      (MODE_CLIP,
+      --  Flattens the waveform in a smooth manner, following an arctangent curve. The audio decreases in
+      --  volume, before flattening peaks to PI * 4.0 (linear value), if it was normalized beforehand.
       MODE_ATAN,
+      --  Decreases audio bit depth to achieve a low-resolution audio signal, going from 16-bit to 2-bit. Can
+      --  be used to emulate the sound of early digital audio devices.
       MODE_LOFI,
+      --  Emulates the warm distortion produced by a field effect transistor, which is commonly used in
+      --  solid-state musical instrument amplifiers. drive has no effect in this mode.
       MODE_OVERDRIVE,
+      --  Flattens the waveform in a smooth manner, until it reaches a sharp peak at drive = 1, following a
+      --  generic absolute sigmoid function.
       MODE_WAVESHAPE);
    for Mode use
      (MODE_CLIP => 0,
@@ -29,27 +59,41 @@ package Godot.AudioEffectDistortion is
    --  A new AudioEffectDistortion, like AudioEffectDistortion.new () in GDScript.
    function Create return AudioEffectDistortion'Class;
 
+   --  Distortion type. Changes the nonlinear function used to distort the waveform. See Mode.
    procedure Set_Mode
      (Self       : Godot.AudioEffectDistortion.AudioEffectDistortion;
       Mode_Value : Godot.AudioEffectDistortion.Mode);
 
+   --  Distortion type. Changes the nonlinear function used to distort the waveform. See Mode.
    function Get_Mode
      (Self : Godot.AudioEffectDistortion.AudioEffectDistortion) return Godot.AudioEffectDistortion.Mode;
 
+   --  Gain before the effect, in dB. Value can range from -60 to 60.
    procedure Set_Pre_Gain (Self : Godot.AudioEffectDistortion.AudioEffectDistortion; Pre_Gain : Float);
 
+   --  Gain before the effect, in dB. Value can range from -60 to 60.
    function Get_Pre_Gain (Self : Godot.AudioEffectDistortion.AudioEffectDistortion) return Float;
 
+   --  High-pass filter, in Hz. Frequencies higher than this value will not be affected by the distortion. Value
+   --  can range from 1 to 20000.
    procedure Set_Keep_Hf_Hz (Self : Godot.AudioEffectDistortion.AudioEffectDistortion; Keep_Hf_Hz : Float);
 
+   --  High-pass filter, in Hz. Frequencies higher than this value will not be affected by the distortion. Value
+   --  can range from 1 to 20000.
    function Get_Keep_Hf_Hz (Self : Godot.AudioEffectDistortion.AudioEffectDistortion) return Float;
 
+   --  Distortion intensity. Controls how much of the input audio is affected by the distortion curve by moving
+   --  from a linear function to a nonlinear one. Value can range from 0 to 1.
    procedure Set_Drive (Self : Godot.AudioEffectDistortion.AudioEffectDistortion; Drive : Float);
 
+   --  Distortion intensity. Controls how much of the input audio is affected by the distortion curve by moving
+   --  from a linear function to a nonlinear one. Value can range from 0 to 1.
    function Get_Drive (Self : Godot.AudioEffectDistortion.AudioEffectDistortion) return Float;
 
+   --  Gain after the effect, in dB. Value can range from -80 to 24.
    procedure Set_Post_Gain (Self : Godot.AudioEffectDistortion.AudioEffectDistortion; Post_Gain : Float);
 
+   --  Gain after the effect, in dB. Value can range from -80 to 24.
    function Get_Post_Gain (Self : Godot.AudioEffectDistortion.AudioEffectDistortion) return Float;
 
    --  Make Extended, an Ada type derived from AudioEffectDistortion, a new Godot class named Name. Give the
@@ -64,20 +108,33 @@ package Godot.AudioEffectDistortion is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the AudioEffectInstance created when this effect is applied on a
+      --  bus in the editor's Audio panel, or through AudioServer.Add_Bus_Effect. (Godot's _instantiate; in
+      --  full: Godot.AudioEffect.Extension)
       Instantiate :
         access function
           (Self : in out Extended)
           return Godot.AudioEffectInstance.AudioEffectInstance'Class := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

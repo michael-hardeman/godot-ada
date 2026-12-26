@@ -12,33 +12,76 @@ limited with Godot.Shape3D;
 
 package Godot.SpringArm3D is
 
+   --  A 3D raycast that dynamically moves its children near the collision point.
+   --
+   --  SpringArm3D casts a ray or a shape along its Z axis and moves all its direct children to the collision
+   --  point, with an optional margin. This is useful for 3rd person cameras that move closer to the player when
+   --  inside a tight space (you may need to exclude the player's collider from the SpringArm3D's collision
+   --  check).
    type SpringArm3D is new Godot.Node3D.Node3D with null record;
 
    --  A new SpringArm3D, like SpringArm3D.new () in GDScript.
    function Create return SpringArm3D'Class;
 
+   --  Returns the spring arm's current length.
    function Get_Hit_Length (Self : Godot.SpringArm3D.SpringArm3D) return Float;
 
+   --  The maximum extent of the SpringArm3D. This is used as a length for both the ray and the shape cast used
+   --  internally to calculate the desired position of the SpringArm3D's child nodes.
+   --  To know more about how to perform a shape cast or a ray cast, please consult the PhysicsDirectSpaceState3D
+   --  documentation.
    procedure Set_Length (Self : Godot.SpringArm3D.SpringArm3D; Length : Float);
 
+   --  The maximum extent of the SpringArm3D. This is used as a length for both the ray and the shape cast used
+   --  internally to calculate the desired position of the SpringArm3D's child nodes.
+   --  To know more about how to perform a shape cast or a ray cast, please consult the PhysicsDirectSpaceState3D
+   --  documentation.
    function Get_Length (Self : Godot.SpringArm3D.SpringArm3D) return Float;
 
+   --  The Shape3D to use for the SpringArm3D.
+   --  When the shape is set, the SpringArm3D will cast the Shape3D on its z axis instead of performing a ray
+   --  cast.
    procedure Set_Shape (Self : Godot.SpringArm3D.SpringArm3D; Shape : Godot.Shape3D.Shape3D'Class);
 
+   --  The Shape3D to use for the SpringArm3D.
+   --  When the shape is set, the SpringArm3D will cast the Shape3D on its z axis instead of performing a ray
+   --  cast.
    function Get_Shape (Self : Godot.SpringArm3D.SpringArm3D) return Godot.Shape3D.Shape3D'Class;
 
+   --  Adds the PhysicsBody3D object with the given RID to the list of PhysicsBody3D objects excluded from the
+   --  collision check.
    procedure Add_Excluded_Object (Self : Godot.SpringArm3D.SpringArm3D; RID_Value : Godot.RID);
 
+   --  Removes the given RID from the list of PhysicsBody3D objects excluded from the collision check.
    function Remove_Excluded_Object (Self : Godot.SpringArm3D.SpringArm3D; RID_Value : Godot.RID) return Boolean;
 
+   --  Clears the list of PhysicsBody3D objects excluded from the collision check.
    procedure Clear_Excluded_Objects (Self : Godot.SpringArm3D.SpringArm3D);
 
+   --  The layers against which the collision check will be done. See Collision layers and masks
+   --  ($DOCS_URL/tutorials/physics/physics_introduction.html#collision-layers-and-masks) in the documentation
+   --  for more information.
    procedure Set_Collision_Mask (Self : Godot.SpringArm3D.SpringArm3D; Mask : Interfaces.Unsigned_32);
 
+   --  The layers against which the collision check will be done. See Collision layers and masks
+   --  ($DOCS_URL/tutorials/physics/physics_introduction.html#collision-layers-and-masks) in the documentation
+   --  for more information.
    function Get_Collision_Mask (Self : Godot.SpringArm3D.SpringArm3D) return Interfaces.Unsigned_32;
 
+   --  When the collision check is made, a candidate length for the SpringArm3D is given.
+   --  The margin is then subtracted to this length and the translation is applied to the child objects of the
+   --  SpringArm3D.
+   --  This margin is useful for when the SpringArm3D has a Camera3D as a child node: without the margin, the
+   --  Camera3D would be placed on the exact point of collision, while with the margin the Camera3D would be
+   --  placed close to the point of collision.
    procedure Set_Margin (Self : Godot.SpringArm3D.SpringArm3D; Margin : Float);
 
+   --  When the collision check is made, a candidate length for the SpringArm3D is given.
+   --  The margin is then subtracted to this length and the translation is applied to the child objects of the
+   --  SpringArm3D.
+   --  This margin is useful for when the SpringArm3D has a Camera3D as a child node: without the margin, the
+   --  Camera3D would be placed on the exact point of collision, while with the margin the Camera3D would be
+   --  placed close to the point of collision.
    function Get_Margin (Self : Godot.SpringArm3D.SpringArm3D) return Float;
 
    --  Make Extended, an Ada type derived from SpringArm3D, a new Godot class named Name. Give the procedures
@@ -52,47 +95,82 @@ package Godot.SpringArm3D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

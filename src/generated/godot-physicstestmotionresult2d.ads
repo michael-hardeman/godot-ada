@@ -11,42 +11,61 @@ with Interfaces;
 
 package Godot.PhysicsTestMotionResult2D is
 
+   --  Describes the motion and collision result from PhysicsServer2D.Body_Test_Motion.
+   --
+   --  Describes the motion and collision result from PhysicsServer2D.Body_Test_Motion.
+   --  Note: For optimal performance results, it is recommended to create this object in advance, store it, and
+   --  reuse it for every subsequent query.
    type PhysicsTestMotionResult2D is new Godot.RefCounted.RefCounted with null record;
 
    --  A new PhysicsTestMotionResult2D, like PhysicsTestMotionResult2D.new () in GDScript.
    function Create return PhysicsTestMotionResult2D'Class;
 
+   --  Returns the moving object's travel before collision.
    function Get_Travel (Self : Godot.PhysicsTestMotionResult2D.PhysicsTestMotionResult2D) return Godot.Vector2;
 
+   --  Returns the moving object's remaining movement vector.
    function Get_Remainder (Self : Godot.PhysicsTestMotionResult2D.PhysicsTestMotionResult2D) return Godot.Vector2;
 
+   --  Returns the point of collision in global coordinates, if a collision occurred.
    function Get_Collision_Point
      (Self : Godot.PhysicsTestMotionResult2D.PhysicsTestMotionResult2D) return Godot.Vector2;
 
+   --  Returns the colliding body's shape's normal at the point of collision, if a collision occurred.
    function Get_Collision_Normal
      (Self : Godot.PhysicsTestMotionResult2D.PhysicsTestMotionResult2D) return Godot.Vector2;
 
+   --  Returns the colliding body's velocity, if a collision occurred.
    function Get_Collider_Velocity
      (Self : Godot.PhysicsTestMotionResult2D.PhysicsTestMotionResult2D) return Godot.Vector2;
 
+   --  Returns the unique instance ID of the colliding body's attached Object, if a collision occurred. See
+   --  Object.Get_Instance_Id.
    function Get_Collider_Id
      (Self : Godot.PhysicsTestMotionResult2D.PhysicsTestMotionResult2D) return Interfaces.Unsigned_64;
 
+   --  Returns the colliding body's RID used by the PhysicsServer2D, if a collision occurred.
    function Get_Collider_Rid (Self : Godot.PhysicsTestMotionResult2D.PhysicsTestMotionResult2D) return Godot.RID;
 
+   --  Returns the colliding body's attached Object, if a collision occurred.
    function Get_Collider
      (Self : Godot.PhysicsTestMotionResult2D.PhysicsTestMotionResult2D) return Godot.Object.Object'Class;
 
+   --  Returns the colliding body's shape index, if a collision occurred. See CollisionObject2D.
    function Get_Collider_Shape (Self : Godot.PhysicsTestMotionResult2D.PhysicsTestMotionResult2D) return Integer;
 
+   --  Returns the moving object's colliding shape, if a collision occurred.
    function Get_Collision_Local_Shape
      (Self : Godot.PhysicsTestMotionResult2D.PhysicsTestMotionResult2D) return Integer;
 
+   --  Returns the length of overlap along the collision normal, if a collision occurred.
    function Get_Collision_Depth (Self : Godot.PhysicsTestMotionResult2D.PhysicsTestMotionResult2D) return Float;
 
+   --  Returns the maximum fraction of the motion that can occur without a collision, between 0 and 1.
    function Get_Collision_Safe_Fraction
      (Self : Godot.PhysicsTestMotionResult2D.PhysicsTestMotionResult2D) return Float;
 
+   --  Returns the minimum fraction of the motion needed to collide, if a collision occurred, between 0 and 1.
    function Get_Collision_Unsafe_Fraction
      (Self : Godot.PhysicsTestMotionResult2D.PhysicsTestMotionResult2D) return Float;
 

@@ -9,24 +9,49 @@ with Godot.Signals;
 
 package Godot.ENetPacketPeer is
 
+   --  A wrapper class for an ENetPeer (http://enet.bespin.org/group__peer.html).
+   --
+   --  A PacketPeer implementation representing a peer of an ENetConnection.
+   --  This class cannot be instantiated directly but can be retrieved during ENetConnection.Service or via
+   --  ENetConnection.Get_Peers.
+   --  Note: When exporting to Android, make sure to enable the INTERNET permission in the Android export preset
+   --  before exporting the project or using remote deploy. Otherwise, network communication of any kind will be
+   --  blocked by Android.
    type ENetPacketPeer is new Godot.PacketPeer.PacketPeer with null record;
 
+   --  The reference scale for packet loss. See Get_Statistic and PEER_PACKET_LOSS.
    PACKET_LOSS_SCALE : constant := 65536;
+   --  The reference value for throttle configuration. The default value is 32. See Throttle_Configure.
    PACKET_THROTTLE_SCALE : constant := 32;
+   --  Mark the packet to be sent as reliable.
    FLAG_RELIABLE : constant := 1;
+   --  Mark the packet to be sent unsequenced (unreliable).
    FLAG_UNSEQUENCED : constant := 2;
+   --  Mark the packet to be sent unreliable even if the packet is too big and needs fragmentation (increasing
+   --  the chance of it being dropped).
    FLAG_UNRELIABLE_FRAGMENT : constant := 8;
 
    type PeerState is
+      --  The peer is disconnected.
      (STATE_DISCONNECTED,
+      --  The peer is currently attempting to connect.
       STATE_CONNECTING,
+      --  The peer has acknowledged the connection request.
       STATE_ACKNOWLEDGING_CONNECT,
+      --  The peer is currently connecting.
       STATE_CONNECTION_PENDING,
+      --  The peer has successfully connected, but is not ready to communicate with yet (STATE_CONNECTED).
       STATE_CONNECTION_SUCCEEDED,
+      --  The peer is currently connected and ready to communicate with.
       STATE_CONNECTED,
+      --  The peer is expected to disconnect after it has no more outgoing packets to send.
       STATE_DISCONNECT_LATER,
+      --  The peer is currently disconnecting.
       STATE_DISCONNECTING,
+      --  The peer has acknowledged the disconnection request.
       STATE_ACKNOWLEDGING_DISCONNECT,
+      --  The peer has lost connection, but is not considered truly disconnected (as the peer didn't
+      --  acknowledge the disconnection request).
       STATE_ZOMBIE);
    for PeerState use
      (STATE_DISCONNECTED => 0,
@@ -42,19 +67,41 @@ package Godot.ENetPacketPeer is
    for PeerState'Size use 64;
 
    type PeerStatistic is
+      --  Mean packet loss of reliable packets as a ratio with respect to the PACKET_LOSS_SCALE.
      (PEER_PACKET_LOSS,
+      --  Packet loss variance.
       PEER_PACKET_LOSS_VARIANCE,
+      --  The time at which packet loss statistics were last updated (in milliseconds since the connection
+      --  started). The interval for packet loss statistics updates is 10 seconds, and at least one packet
+      --  must have been sent since the last statistics update.
       PEER_PACKET_LOSS_EPOCH,
+      --  Mean packet round trip time for reliable packets.
       PEER_ROUND_TRIP_TIME,
+      --  Variance of the mean round trip time.
       PEER_ROUND_TRIP_TIME_VARIANCE,
+      --  Last recorded round trip time for a reliable packet.
       PEER_LAST_ROUND_TRIP_TIME,
+      --  Variance of the last trip time recorded.
       PEER_LAST_ROUND_TRIP_TIME_VARIANCE,
+      --  The peer's current throttle status.
       PEER_PACKET_THROTTLE,
+      --  The maximum number of unreliable packets that should not be dropped. This value is always greater
+      --  than or equal to 1. The initial value is equal to PACKET_THROTTLE_SCALE.
       PEER_PACKET_THROTTLE_LIMIT,
+      --  Internal value used to increment the packet throttle counter. The value is hardcoded to 7 and cannot
+      --  be changed. You probably want to look at PEER_PACKET_THROTTLE_ACCELERATION instead.
       PEER_PACKET_THROTTLE_COUNTER,
+      --  The time at which throttle statistics were last updated (in milliseconds since the connection
+      --  started). The interval for throttle statistics updates is PEER_PACKET_THROTTLE_INTERVAL.
       PEER_PACKET_THROTTLE_EPOCH,
+      --  The throttle's acceleration factor. Higher values will make ENet adapt to fluctuating network
+      --  conditions faster, causing unrelaible packets to be sent more often. The default value is 2.
       PEER_PACKET_THROTTLE_ACCELERATION,
+      --  The throttle's deceleration factor. Higher values will make ENet adapt to fluctuating network
+      --  conditions faster, causing unrelaible packets to be sent less often. The default value is 2.
       PEER_PACKET_THROTTLE_DECELERATION,
+      --  The interval over which the lowest mean round trip time should be measured for use by the throttle
+      --  mechanism (in milliseconds). The default value is 5000.
       PEER_PACKET_THROTTLE_INTERVAL);
    for PeerStatistic use
      (PEER_PACKET_LOSS => 0,
@@ -73,18 +120,35 @@ package Godot.ENetPacketPeer is
       PEER_PACKET_THROTTLE_INTERVAL => 13);
    for PeerStatistic'Size use 64;
 
+   --  Request a disconnection from a peer. An ENetConnection.EVENT_DISCONNECT will be generated during
+   --  ENetConnection.Service once the disconnection is complete.
    procedure Peer_Disconnect (Self : Godot.ENetPacketPeer.ENetPacketPeer; Data : Integer := 0);
 
+   --  Request a disconnection from a peer, but only after all queued outgoing packets are sent. An
+   --  ENetConnection.EVENT_DISCONNECT will be generated during ENetConnection.Service once the disconnection is
+   --  complete.
    procedure Peer_Disconnect_Later (Self : Godot.ENetPacketPeer.ENetPacketPeer; Data : Integer := 0);
 
+   --  Force an immediate disconnection from a peer. No ENetConnection.EVENT_DISCONNECT will be generated. The
+   --  foreign peer is not guaranteed to receive the disconnect notification, and is reset immediately upon
+   --  return from this function.
    procedure Peer_Disconnect_Now (Self : Godot.ENetPacketPeer.ENetPacketPeer; Data : Integer := 0);
 
+   --  Sends a ping request to a peer. ENet automatically pings all connected peers at regular intervals,
+   --  however, this function may be called to ensure more frequent ping requests.
    procedure Ping (Self : Godot.ENetPacketPeer.ENetPacketPeer);
 
+   --  Sets the Ping_Interval in milliseconds at which pings will be sent to a peer. Pings are used both to
+   --  monitor the liveness of the connection and also to dynamically adjust the throttle during periods of low
+   --  traffic so that the throttle has reasonable responsiveness during traffic spikes. The default ping
+   --  interval is 500 milliseconds.
    procedure Ping_Interval (Self : Godot.ENetPacketPeer.ENetPacketPeer; Ping_Interval_Value : Integer);
 
+   --  Forcefully disconnects a peer. The foreign host represented by the peer is not notified of the
+   --  disconnection and will timeout on its connection to the local host.
    procedure Reset (Self : Godot.ENetPacketPeer.ENetPacketPeer);
 
+   --  Queues a Packet to be sent over the specified Channel. See FLAG_* constants for available packet flags.
    function Send
      (Self    : Godot.ENetPacketPeer.ENetPacketPeer;
       Channel : Integer;
@@ -98,32 +162,61 @@ package Godot.ENetPacketPeer is
       Packet  : Godot.PackedByteArray;
       Flags   : Integer);
 
+   --  Configures throttle parameter for a peer.
+   --  Unreliable packets are dropped by ENet in response to the varying conditions of the Internet connection to
+   --  the peer. The throttle represents a probability that an unreliable packet should not be dropped and thus
+   --  sent by ENet to the peer. By measuring fluctuations in round trip times of reliable packets over the
+   --  specified Interval, ENet will either increase the probability by the amount specified in the Acceleration
+   --  parameter, or decrease it by the amount specified in the Deceleration parameter (both are ratios to
+   --  PACKET_THROTTLE_SCALE).
+   --  When the throttle has a value of PACKET_THROTTLE_SCALE, no unreliable packets are dropped by ENet, and so
+   --  100% of all unreliable packets will be sent.
+   --  When the throttle has a value of 0, all unreliable packets are dropped by ENet, and so 0% of all
+   --  unreliable packets will be sent.
+   --  Intermediate values for the throttle represent intermediate probabilities between 0% and 100% of
+   --  unreliable packets being sent. The bandwidth limits of the local and foreign hosts are taken into account
+   --  to determine a sensible limit for the throttle probability above which it should not raise even in the
+   --  best of conditions.
    procedure Throttle_Configure
      (Self         : Godot.ENetPacketPeer.ENetPacketPeer;
       Interval     : Integer;
       Acceleration : Integer;
       Deceleration : Integer);
 
+   --  Sets the timeout parameters for a peer. The timeout parameters control how and when a peer will timeout
+   --  from a failure to acknowledge reliable traffic. Timeout values are expressed in milliseconds.
+   --  The Timeout is a factor that, multiplied by a value based on the average round trip time, will determine
+   --  the timeout limit for a reliable packet. When that limit is reached, the timeout will be doubled, and the
+   --  peer will be disconnected if that limit has reached Timeout_Min. The Timeout_Max parameter, on the other
+   --  hand, defines a fixed timeout for which any packet must be acknowledged or the peer will be dropped.
    procedure Set_Timeout
      (Self        : Godot.ENetPacketPeer.ENetPacketPeer;
       Timeout     : Integer;
       Timeout_Min : Integer;
       Timeout_Max : Integer);
 
+   --  Returns the ENet flags of the next packet in the received queue. See FLAG_* constants for available packet
+   --  flags. Note that not all flags are replicated from the sending peer to the receiving peer.
    function Get_Packet_Flags (Self : Godot.ENetPacketPeer.ENetPacketPeer) return Integer;
 
+   --  Returns the IP address of this peer.
    function Get_Remote_Address (Self : Godot.ENetPacketPeer.ENetPacketPeer) return Godot.GString;
 
+   --  Returns the remote port of this peer.
    function Get_Remote_Port (Self : Godot.ENetPacketPeer.ENetPacketPeer) return Integer;
 
+   --  Returns the requested Statistic for this peer.
    function Get_Statistic
      (Self      : Godot.ENetPacketPeer.ENetPacketPeer;
       Statistic : Godot.ENetPacketPeer.PeerStatistic) return Long_Float;
 
+   --  Returns the current peer state.
    function Get_State (Self : Godot.ENetPacketPeer.ENetPacketPeer) return Godot.ENetPacketPeer.PeerState;
 
+   --  Returns the number of channels allocated for communication with peer.
    function Get_Channels (Self : Godot.ENetPacketPeer.ENetPacketPeer) return Integer;
 
+   --  Returns true if the peer is currently active (i.e. the associated ENetConnection is still valid).
    function Is_Active (Self : Godot.ENetPacketPeer.ENetPacketPeer) return Boolean;
 
    --  Make Extended, an Ada type derived from ENetPacketPeer, a new Godot class named Name. Give the procedures

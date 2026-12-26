@@ -9,11 +9,20 @@ with Godot.Signals;
 
 package Godot.WeakRef is
 
+   --  Holds an Object. If the object is RefCounted, it doesn't update the reference count.
+   --
+   --  A weakref can hold a RefCounted without contributing to the reference counter. A weakref can be created
+   --  from an Object using @GlobalScope.Weakref. If this object is not a reference, weakref still works,
+   --  however, it does not have any effect on the object. Weakrefs are useful in cases where multiple classes
+   --  have variables that refer to each other. Without weakrefs, using these classes could lead to memory leaks,
+   --  since both references keep each other from being released. Making part of the variables a weakref can
+   --  prevent this cyclic dependency, and allows the references to be released.
    type WeakRef is new Godot.RefCounted.RefCounted with null record;
 
    --  A new WeakRef, like WeakRef.new () in GDScript.
    function Create return WeakRef'Class;
 
+   --  Returns the Object this weakref is referring to. Returns null if that object no longer exists.
    function Get_Ref (Self : Godot.WeakRef.WeakRef) return Godot.Variant;
 
    --  Make Extended, an Ada type derived from WeakRef, a new Godot class named Name. Give the procedures that

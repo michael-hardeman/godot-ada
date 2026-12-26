@@ -9,45 +9,94 @@ with Godot.Signals;
 
 package Godot.InputEventScreenDrag is
 
+   --  Represents a screen drag event.
+   --
+   --  Stores information about screen drag events. See Node.Input.
    type InputEventScreenDrag is new Godot.InputEventFromWindow.InputEventFromWindow with null record;
 
    --  A new InputEventScreenDrag, like InputEventScreenDrag.new () in GDScript.
    function Create return InputEventScreenDrag'Class;
 
+   --  The drag event index in the case of a multi-drag event.
    procedure Set_Index (Self : Godot.InputEventScreenDrag.InputEventScreenDrag; Index : Integer);
 
+   --  The drag event index in the case of a multi-drag event.
    function Get_Index (Self : Godot.InputEventScreenDrag.InputEventScreenDrag) return Integer;
 
+   --  Represents the angles of tilt of the pen. Positive X-coordinate value indicates a tilt to the right.
+   --  Positive Y-coordinate value indicates a tilt toward the user. Ranges from -1.0 to 1.0 for both axes.
    procedure Set_Tilt (Self : Godot.InputEventScreenDrag.InputEventScreenDrag; Tilt : Godot.Vector2);
 
+   --  Represents the angles of tilt of the pen. Positive X-coordinate value indicates a tilt to the right.
+   --  Positive Y-coordinate value indicates a tilt toward the user. Ranges from -1.0 to 1.0 for both axes.
    function Get_Tilt (Self : Godot.InputEventScreenDrag.InputEventScreenDrag) return Godot.Vector2;
 
+   --  Represents the pressure the user puts on the pen. Ranges from 0.0 to 1.0.
    procedure Set_Pressure (Self : Godot.InputEventScreenDrag.InputEventScreenDrag; Pressure : Float);
 
+   --  Represents the pressure the user puts on the pen. Ranges from 0.0 to 1.0.
    function Get_Pressure (Self : Godot.InputEventScreenDrag.InputEventScreenDrag) return Float;
 
+   --  Returns true when using the eraser end of a stylus pen.
    procedure Set_Pen_Inverted (Self : Godot.InputEventScreenDrag.InputEventScreenDrag; Pen_Inverted : Boolean);
 
+   --  Returns true when using the eraser end of a stylus pen.
    function Get_Pen_Inverted (Self : Godot.InputEventScreenDrag.InputEventScreenDrag) return Boolean;
 
+   --  The drag position in the viewport the node is in, using the coordinate system of this viewport.
    procedure Set_Position (Self : Godot.InputEventScreenDrag.InputEventScreenDrag; Position : Godot.Vector2);
 
+   --  The drag position in the viewport the node is in, using the coordinate system of this viewport.
    function Get_Position (Self : Godot.InputEventScreenDrag.InputEventScreenDrag) return Godot.Vector2;
 
+   --  The drag position relative to the previous position (position at the last frame).
+   --  Note: relative is automatically scaled according to the content scale factor, which is defined by the
+   --  project's stretch mode settings. This means touch sensitivity will appear different depending on
+   --  resolution when using relative in a script that handles touch aiming. To avoid this, use screen_relative
+   --  instead.
    procedure Set_Relative (Self : Godot.InputEventScreenDrag.InputEventScreenDrag; Relative : Godot.Vector2);
 
+   --  The drag position relative to the previous position (position at the last frame).
+   --  Note: relative is automatically scaled according to the content scale factor, which is defined by the
+   --  project's stretch mode settings. This means touch sensitivity will appear different depending on
+   --  resolution when using relative in a script that handles touch aiming. To avoid this, use screen_relative
+   --  instead.
    function Get_Relative (Self : Godot.InputEventScreenDrag.InputEventScreenDrag) return Godot.Vector2;
 
+   --  The unscaled drag position relative to the previous position in screen coordinates (position at the last
+   --  frame). This position is not scaled according to the content scale factor or calls to
+   --  InputEvent.Xformed_By. This should be preferred over relative for touch aiming regardless of the project's
+   --  stretch mode.
    procedure Set_Screen_Relative (Self : Godot.InputEventScreenDrag.InputEventScreenDrag; Relative : Godot.Vector2);
 
+   --  The unscaled drag position relative to the previous position in screen coordinates (position at the last
+   --  frame). This position is not scaled according to the content scale factor or calls to
+   --  InputEvent.Xformed_By. This should be preferred over relative for touch aiming regardless of the project's
+   --  stretch mode.
    function Get_Screen_Relative (Self : Godot.InputEventScreenDrag.InputEventScreenDrag) return Godot.Vector2;
 
+   --  The drag velocity.
+   --  Note: velocity is automatically scaled according to the content scale factor, which is defined by the
+   --  project's stretch mode settings. This means touch sensitivity will appear different depending on
+   --  resolution when using velocity in a script that handles touch aiming. To avoid this, use screen_velocity
+   --  instead.
    procedure Set_Velocity (Self : Godot.InputEventScreenDrag.InputEventScreenDrag; Velocity : Godot.Vector2);
 
+   --  The drag velocity.
+   --  Note: velocity is automatically scaled according to the content scale factor, which is defined by the
+   --  project's stretch mode settings. This means touch sensitivity will appear different depending on
+   --  resolution when using velocity in a script that handles touch aiming. To avoid this, use screen_velocity
+   --  instead.
    function Get_Velocity (Self : Godot.InputEventScreenDrag.InputEventScreenDrag) return Godot.Vector2;
 
+   --  The unscaled drag velocity in pixels per second in screen coordinates. This velocity is not scaled
+   --  according to the content scale factor or calls to InputEvent.Xformed_By. This should be preferred over
+   --  velocity for touch aiming regardless of the project's stretch mode.
    procedure Set_Screen_Velocity (Self : Godot.InputEventScreenDrag.InputEventScreenDrag; Velocity : Godot.Vector2);
 
+   --  The unscaled drag velocity in pixels per second in screen coordinates. This velocity is not scaled
+   --  according to the content scale factor or calls to InputEvent.Xformed_By. This should be preferred over
+   --  velocity for touch aiming regardless of the project's stretch mode.
    function Get_Screen_Velocity (Self : Godot.InputEventScreenDrag.InputEventScreenDrag) return Godot.Vector2;
 
    --  Make Extended, an Ada type derived from InputEventScreenDrag, a new Godot class named Name. Give the
@@ -62,16 +111,26 @@ package Godot.InputEventScreenDrag is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

@@ -9,28 +9,46 @@ with Godot.Signals;
 
 package Godot.InputEventMouseButton is
 
+   --  Represents a mouse button being pressed or released.
+   --
+   --  Stores information about mouse click events. See Node.Input.
+   --  Note: On Wear OS devices, rotary input is mapped to MOUSE_BUTTON_WHEEL_UP and MOUSE_BUTTON_WHEEL_DOWN.
+   --  This can be changed to MOUSE_BUTTON_WHEEL_LEFT and MOUSE_BUTTON_WHEEL_RIGHT with the
+   --  ProjectSettings.input_devices/pointing/android/rotary_input_scroll_axis setting.
    type InputEventMouseButton is new Godot.InputEventMouse.InputEventMouse with null record;
 
    --  A new InputEventMouseButton, like InputEventMouseButton.new () in GDScript.
    function Create return InputEventMouseButton'Class;
 
+   --  The amount (or delta) of the event. When used for high-precision scroll events, this indicates the scroll
+   --  amount (vertical or horizontal). This is only supported on some platforms; the reported sensitivity varies
+   --  depending on the platform. May be 0 if not supported.
    procedure Set_Factor (Self : Godot.InputEventMouseButton.InputEventMouseButton; Factor : Float);
 
+   --  The amount (or delta) of the event. When used for high-precision scroll events, this indicates the scroll
+   --  amount (vertical or horizontal). This is only supported on some platforms; the reported sensitivity varies
+   --  depending on the platform. May be 0 if not supported.
    function Get_Factor (Self : Godot.InputEventMouseButton.InputEventMouseButton) return Float;
 
+   --  The mouse button identifier, one of the MouseButton button or button wheel constants.
    procedure Set_Button_Index
      (Self         : Godot.InputEventMouseButton.InputEventMouseButton;
       Button_Index : Godot.Global_Scope.MouseButton);
 
+   --  The mouse button identifier, one of the MouseButton button or button wheel constants.
    function Get_Button_Index
      (Self : Godot.InputEventMouseButton.InputEventMouseButton) return Godot.Global_Scope.MouseButton;
 
+   --  If true, the mouse button's state is pressed. If false, the mouse button's state is released.
    procedure Set_Pressed (Self : Godot.InputEventMouseButton.InputEventMouseButton; Pressed : Boolean);
 
+   --  If true, the mouse button event has been canceled.
    procedure Set_Canceled (Self : Godot.InputEventMouseButton.InputEventMouseButton; Canceled : Boolean);
 
+   --  If true, the mouse button's state is a double-click.
    procedure Set_Double_Click (Self : Godot.InputEventMouseButton.InputEventMouseButton; Double_Click : Boolean);
 
+   --  If true, the mouse button's state is a double-click.
    function Is_Double_Click (Self : Godot.InputEventMouseButton.InputEventMouseButton) return Boolean;
 
    --  Make Extended, an Ada type derived from InputEventMouseButton, a new Godot class named Name. Give the
@@ -45,16 +63,26 @@ package Godot.InputEventMouseButton is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

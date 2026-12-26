@@ -9,14 +9,24 @@ with Godot.VisualShaderNodeParameter;
 
 package Godot.VisualShaderNodeTextureParameter is
 
+   --  Performs a uniform texture lookup within the visual shader graph.
+   --
+   --  Performs a lookup operation on the texture provided as a uniform for the shader.
    type VisualShaderNodeTextureParameter is new Godot.VisualShaderNodeParameter.VisualShaderNodeParameter
      with null record;
 
    type TextureType is
+      --  No hints are added to the uniform declaration.
      (TYPE_DATA,
+      --  Adds source_color as hint to the uniform declaration for proper conversion from nonlinear sRGB
+      --  encoding to linear encoding.
       TYPE_COLOR,
+      --  Adds hint_normal as hint to the uniform declaration, which internally converts the texture for
+      --  proper usage as normal map.
       TYPE_NORMAL_MAP,
+      --  Adds hint_anisotropy as hint to the uniform declaration to use for a flowmap.
       TYPE_ANISOTROPY,
+      --  Represents the size of the TextureType enum.
       TYPE_MAX);
    for TextureType use
      (TYPE_DATA => 0,
@@ -27,9 +37,13 @@ package Godot.VisualShaderNodeTextureParameter is
    for TextureType'Size use 64;
 
    type ColorDefault is
+      --  Defaults to fully opaque white color.
      (COLOR_DEFAULT_WHITE,
+      --  Defaults to fully opaque black color.
       COLOR_DEFAULT_BLACK,
+      --  Defaults to fully transparent black color.
       COLOR_DEFAULT_TRANSPARENT,
+      --  Represents the size of the ColorDefault enum.
       COLOR_DEFAULT_MAX);
    for ColorDefault use
      (COLOR_DEFAULT_WHITE => 0,
@@ -39,13 +53,49 @@ package Godot.VisualShaderNodeTextureParameter is
    for ColorDefault'Size use 64;
 
    type TextureFilter is
+      --  Sample the texture using the filter determined by the node this shader is attached to.
      (FILTER_DEFAULT,
+      --  The texture filter reads from the nearest pixel only. This makes the texture look pixelated from up
+      --  close, and grainy from a distance (due to mipmaps not being sampled).
       FILTER_NEAREST,
+      --  The texture filter blends between the nearest 4 pixels. This makes the texture look smooth from up
+      --  close, and grainy from a distance (due to mipmaps not being sampled).
       FILTER_LINEAR,
+      --  The texture filter reads from the nearest pixel and blends between the nearest 2 mipmaps (or uses
+      --  the nearest mipmap if ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter
+      --  is true). This makes the texture look pixelated from up close, and smooth from a distance.
+      --  Use this for non-pixel art textures that may be viewed at a low scale (e.g. due to Camera2D zoom or
+      --  sprite scaling), as mipmaps are important to smooth out pixels that are smaller than on-screen
+      --  pixels.
       FILTER_NEAREST_MIPMAP,
+      --  The texture filter blends between the nearest 4 pixels and between the nearest 2 mipmaps (or uses
+      --  the nearest mipmap if ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter
+      --  is true). This makes the texture look smooth from up close, and smooth from a distance.
+      --  Use this for non-pixel art textures that may be viewed at a low scale (e.g. due to Camera2D zoom or
+      --  sprite scaling), as mipmaps are important to smooth out pixels that are smaller than on-screen
+      --  pixels.
       FILTER_LINEAR_MIPMAP,
+      --  The texture filter reads from the nearest pixel and blends between 2 mipmaps (or uses the nearest
+      --  mipmap if ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter is true)
+      --  based on the angle between the surface and the camera view. This makes the texture look pixelated
+      --  from up close, and smooth from a distance. Anisotropic filtering improves texture quality on
+      --  surfaces that are almost in line with the camera, but is slightly slower. The anisotropic filtering
+      --  level can be changed by adjusting
+      --  ProjectSettings.rendering/textures/default_filters/anisotropic_filtering_level.
+      --  Note: This texture filter is rarely useful in 2D projects. FILTER_NEAREST_MIPMAP is usually more
+      --  appropriate in this case.
       FILTER_NEAREST_MIPMAP_ANISOTROPIC,
+      --  The texture filter blends between the nearest 4 pixels and blends between 2 mipmaps (or uses the
+      --  nearest mipmap if ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter is
+      --  true) based on the angle between the surface and the camera view. This makes the texture look smooth
+      --  from up close, and smooth from a distance. Anisotropic filtering improves texture quality on
+      --  surfaces that are almost in line with the camera, but is slightly slower. The anisotropic filtering
+      --  level can be changed by adjusting
+      --  ProjectSettings.rendering/textures/default_filters/anisotropic_filtering_level.
+      --  Note: This texture filter is rarely useful in 2D projects. FILTER_LINEAR_MIPMAP is usually more
+      --  appropriate in this case.
       FILTER_LINEAR_MIPMAP_ANISOTROPIC,
+      --  Represents the size of the TextureFilter enum.
       FILTER_MAX);
    for TextureFilter use
      (FILTER_DEFAULT => 0,
@@ -59,9 +109,13 @@ package Godot.VisualShaderNodeTextureParameter is
    for TextureFilter'Size use 64;
 
    type TextureRepeat is
+      --  Sample the texture using the repeat mode determined by the node this shader is attached to.
      (REPEAT_DEFAULT,
+      --  Texture will repeat normally.
       REPEAT_ENABLED,
+      --  Texture will not repeat.
       REPEAT_DISABLED,
+      --  Represents the size of the TextureRepeat enum.
       REPEAT_MAX);
    for TextureRepeat use
      (REPEAT_DEFAULT => 0,
@@ -71,10 +125,15 @@ package Godot.VisualShaderNodeTextureParameter is
    for TextureRepeat'Size use 64;
 
    type TextureSource is
+      --  The texture source is not specified in the shader.
      (SOURCE_NONE,
+      --  The texture source is the screen texture which captures all opaque objects drawn this frame.
       SOURCE_SCREEN,
+      --  The texture source is the depth texture from the depth prepass.
       SOURCE_DEPTH,
+      --  The texture source is the normal-roughness buffer from the depth prepass.
       SOURCE_NORMAL_ROUGHNESS,
+      --  Represents the size of the TextureSource enum.
       SOURCE_MAX);
    for TextureSource use
      (SOURCE_NONE => 0,
@@ -84,42 +143,52 @@ package Godot.VisualShaderNodeTextureParameter is
       SOURCE_MAX => 4);
    for TextureSource'Size use 64;
 
+   --  Defines the type of data provided by the source texture.
    procedure Set_Texture_Type
      (Self       : Godot.VisualShaderNodeTextureParameter.VisualShaderNodeTextureParameter;
       Type_Value : Godot.VisualShaderNodeTextureParameter.TextureType);
 
+   --  Defines the type of data provided by the source texture.
    function Get_Texture_Type
      (Self : Godot.VisualShaderNodeTextureParameter.VisualShaderNodeTextureParameter)
      return Godot.VisualShaderNodeTextureParameter.TextureType;
 
+   --  Sets the default color if no texture is assigned to the uniform.
    procedure Set_Color_Default
      (Self  : Godot.VisualShaderNodeTextureParameter.VisualShaderNodeTextureParameter;
       Color : Godot.VisualShaderNodeTextureParameter.ColorDefault);
 
+   --  Sets the default color if no texture is assigned to the uniform.
    function Get_Color_Default
      (Self : Godot.VisualShaderNodeTextureParameter.VisualShaderNodeTextureParameter)
      return Godot.VisualShaderNodeTextureParameter.ColorDefault;
 
+   --  Sets the texture filtering mode.
    procedure Set_Texture_Filter
      (Self   : Godot.VisualShaderNodeTextureParameter.VisualShaderNodeTextureParameter;
       Filter : Godot.VisualShaderNodeTextureParameter.TextureFilter);
 
+   --  Sets the texture filtering mode.
    function Get_Texture_Filter
      (Self : Godot.VisualShaderNodeTextureParameter.VisualShaderNodeTextureParameter)
      return Godot.VisualShaderNodeTextureParameter.TextureFilter;
 
+   --  Sets the texture repeating mode.
    procedure Set_Texture_Repeat
      (Self   : Godot.VisualShaderNodeTextureParameter.VisualShaderNodeTextureParameter;
       Repeat : Godot.VisualShaderNodeTextureParameter.TextureRepeat);
 
+   --  Sets the texture repeating mode.
    function Get_Texture_Repeat
      (Self : Godot.VisualShaderNodeTextureParameter.VisualShaderNodeTextureParameter)
      return Godot.VisualShaderNodeTextureParameter.TextureRepeat;
 
+   --  Sets the texture source mode. Used for reading from the screen, depth, or normal_roughness texture.
    procedure Set_Texture_Source
      (Self   : Godot.VisualShaderNodeTextureParameter.VisualShaderNodeTextureParameter;
       Source : Godot.VisualShaderNodeTextureParameter.TextureSource);
 
+   --  Sets the texture source mode. Used for reading from the screen, depth, or normal_roughness texture.
    function Get_Texture_Source
      (Self : Godot.VisualShaderNodeTextureParameter.VisualShaderNodeTextureParameter)
      return Godot.VisualShaderNodeTextureParameter.TextureSource;
@@ -136,16 +205,26 @@ package Godot.VisualShaderNodeTextureParameter is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

@@ -9,6 +9,41 @@ with Godot.Signals;
 
 package Godot.ResourceImporterCSVTranslation is
 
+   --  Imports comma-separated values as Translations.
+   --
+   --  Comma-separated values are a plain text table storage format. The format's simplicity makes it easy to
+   --  edit in any text editor or spreadsheet software. This makes it a common choice for game localization.
+   --  In the CSV file used for translation, the first column contains string identifiers, and the first row
+   --  serves as the header. The first column's header can be any value. The remaining headers indicate the
+   --  locale for that column. Columns whose headers begin with an underscore (_) will be ignored.
+   --  Example CSV file:
+   --
+   --    keys,en,es,ja
+   --    GREET,"Hello, friend!","Hola, amigo!",?????
+   --    ASK,How are you?,Como esta?,?????
+   --    BYE,Goodbye,Adios,?????
+   --    QUOTE,"""Hello"" said the man.","""Hola"" dijo el hombre.",??????????????
+   --
+   --  Although keys in the first column typically use uppercase string identifiers, it is not uncommon to
+   --  directly use strings appearing in the game as keys. To avoid string ambiguity, you can use a special
+   --  ?context column to specify the context to use with Object.Tr.
+   --
+   --    en,?context,fr,ja,zh
+   --    Letter,Alphabet,Lettre,??,??
+   --    Letter,Message,Courrier,??,??
+   --
+   --  To set the plural form of a string to use with Object.Tr_N, add a special ?plural column. After setting
+   --  the plural form of the source string in this column, you can add additional rows to provide translations
+   --  for more plural forms. The first column and all special columns in these plural form rows must be empty.
+   --  Godot includes built-in plural rules for some languages. You can also customize them using a special
+   --  ?pluralrule row. See GNU gettext (https://www.gnu.org/software/gettext/manual/html_node/Plural-forms.html)
+   --  for examples and more info.
+   --
+   --    en,?plural,fr,ru,zh,_Comment
+   --    ?pluralrule,,nplurals=2; plural=(n >= 2);,,,Customize the plural rule for French
+   --    There is %d apple,There are %d apples,Il y a %d pomme,???? %d ??????,???%d???,
+   --    ,,Il y a %d pommes,???? %d ??????,,
+   --    ,,,???? %d ?????,,
    type ResourceImporterCSVTranslation is new Godot.ResourceImporter.ResourceImporter with null record;
 
    --  A new ResourceImporterCSVTranslation, like ResourceImporterCSVTranslation.new () in GDScript.
@@ -26,6 +61,11 @@ package Godot.ResourceImporterCSVTranslation is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when the engine compilation profile editor wants to check what build options an imported
+      --  resource needs. For example, ResourceImporterDynamicFont has a property called
+      --  ResourceImporterDynamicFont.multichannel_signed_distance_field, that depends on the engine to be
+      --  build with the "msdfgen" module. If that resource happened to be a custom one, it would be handled
+      --  like this: (Godot's _get_build_dependencies; in full: Godot.ResourceImporter.Extension)
       Get_Build_Dependencies :
         access function
           (Self : in out Extended;

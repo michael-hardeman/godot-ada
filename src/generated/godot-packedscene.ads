@@ -11,12 +11,58 @@ limited with Godot.SceneState;
 
 package Godot.PackedScene is
 
+   --  An abstraction of a serialized scene.
+   --
+   --  A simplified interface to a scene file. Provides access to operations and checks that can be performed on
+   --  the scene resource itself.
+   --  Can be used to save a node to a file. When saving, the node as well as all the nodes it owns get saved
+   --  (see Node.owner property).
+   --  Note: The node doesn't need to own itself.
+   --  Example: Load a saved scene:
+   --
+   --    # Use load() instead of preload() if the path isn't known at compile-time.
+   --    var scene = preload("res://scene.tscn").instantiate()
+   --    # Add the node as a child of the node the script is attached to.
+   --    add_child(scene)
+   --
+   --  Example: Save a node with different owners. The following example creates 3 objects: Node2D (node),
+   --  RigidBody2D (body) and CollisionObject2D (collision). collision is a child of body which is a child of
+   --  node. Only body is owned by node and Pack will therefore only save those two nodes, but not collision.
+   --
+   --    # Create the objects.
+   --    var node = Node2D.new()
+   --    var body = RigidBody2D.new()
+   --    var collision = CollisionShape2D.new()
+   --
+   --    # Create the object hierarchy.
+   --    body.add_child(collision)
+   --    node.add_child(body)
+   --
+   --    # Change owner of `body`, but not of `collision`.
+   --    body.owner = node
+   --    var scene = PackedScene.new()
+   --
+   --    # Only `node` and `body` are now packed.
+   --    var result = scene.pack(node)
+   --    if result == OK:
+   --        var error = ResourceSaver.save(scene, "res://path/name.tscn")  # Or "user://..."
+   --        if error != OK:
+   --            push_error("An error occurred while saving the scene to disk.")
    type PackedScene is new Godot.Resource.Resource with null record;
 
    type GenEditState is
+      --  If passed to Instantiate, blocks edits to the scene state.
      (GEN_EDIT_STATE_DISABLED,
+      --  If passed to Instantiate, provides local scene resources to the local scene.
+      --  Note: Only available in editor builds.
       GEN_EDIT_STATE_INSTANCE,
+      --  If passed to Instantiate, provides local scene resources to the local scene. Only the main scene
+      --  should receive the main edit state.
+      --  Note: Only available in editor builds.
       GEN_EDIT_STATE_MAIN,
+      --  It's similar to GEN_EDIT_STATE_MAIN, but for the case where the scene is being instantiated to be
+      --  the base of another one.
+      --  Note: Only available in editor builds.
       GEN_EDIT_STATE_MAIN_INHERITED);
    for GenEditState use
      (GEN_EDIT_STATE_DISABLED => 0,
@@ -28,18 +74,24 @@ package Godot.PackedScene is
    --  A new PackedScene, like PackedScene.new () in GDScript.
    function Create return PackedScene'Class;
 
+   --  Packs the Path node, and all owned sub-nodes, into this PackedScene. Any existing data will be cleared.
+   --  See Node.owner.
    function Pack (Self : Godot.PackedScene.PackedScene; Path : Godot.Node.Node'Class) return Godot.Global_Scope.Error;
 
    --  Pack, raising Godot_Error unless the result is OK.
    procedure Pack (Self : Godot.PackedScene.PackedScene; Path : Godot.Node.Node'Class);
 
+   --  Instantiates the scene's node hierarchy. Triggers child scene instantiation(s). Triggers a
+   --  Node.NOTIFICATION_SCENE_INSTANTIATED notification on the root node.
    function Instantiate
      (Self       : Godot.PackedScene.PackedScene;
       Edit_State : Godot.PackedScene.GenEditState := Godot.PackedScene.GEN_EDIT_STATE_DISABLED)
      return Godot.Node.Node'Class;
 
+   --  Returns true if the scene file has nodes.
    function Can_Instantiate (Self : Godot.PackedScene.PackedScene) return Boolean;
 
+   --  Returns the SceneState representing the scene file contents.
    function Get_State (Self : Godot.PackedScene.PackedScene) return Godot.SceneState.SceneState'Class;
 
    --  Make Extended, an Ada type derived from PackedScene, a new Godot class named Name. Give the procedures
@@ -53,16 +105,26 @@ package Godot.PackedScene is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

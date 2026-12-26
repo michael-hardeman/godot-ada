@@ -10,14 +10,23 @@ with Interfaces;
 
 package Godot.OpenXRSpatialComponentPlaneSemanticLabelList is
 
+   --  Object for storing the queries plane semantic label result data.
+   --
+   --  Object for storing the queries plane semantic label result data when calling
+   --  OpenXRSpatialEntityExtension.Query_Snapshot.
    type OpenXRSpatialComponentPlaneSemanticLabelList is new Godot.OpenXRSpatialComponentData.OpenXRSpatialComponentData
      with null record;
 
    type PlaneSemanticLabel is
+      --  Uncategorized plane.
      (PLANE_SEMANTIC_LABEL_UNCATEGORIZED,
+      --  Plane represents a floor.
       PLANE_SEMANTIC_LABEL_FLOOR,
+      --  Plane represents a wall.
       PLANE_SEMANTIC_LABEL_WALL,
+      --  Plane represents a ceiling.
       PLANE_SEMANTIC_LABEL_CEILING,
+      --  Plane represents the surface of a table.
       PLANE_SEMANTIC_LABEL_TABLE);
    for PlaneSemanticLabel use
      (PLANE_SEMANTIC_LABEL_UNCATEGORIZED => 1,
@@ -31,6 +40,7 @@ package Godot.OpenXRSpatialComponentPlaneSemanticLabelList is
    --  GDScript.
    function Create return OpenXRSpatialComponentPlaneSemanticLabelList'Class;
 
+   --  Returns the plane semantic label for the parent entity at this Index.
    function Get_Plane_Semantic_Label
      (Self  : Godot.OpenXRSpatialComponentPlaneSemanticLabelList.OpenXRSpatialComponentPlaneSemanticLabelList;
       Index : Long_Long_Integer) return Godot.OpenXRSpatialComponentPlaneSemanticLabelList.PlaneSemanticLabel;
@@ -49,14 +59,22 @@ package Godot.OpenXRSpatialComponentPlaneSemanticLabelList is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Sets the expected capacity as provided by the spatial entities query system. Buffers should be
+      --  initialized with the correct storage. (Godot's _set_capacity; in full:
+      --  Godot.OpenXRSpatialComponentData.Extension)
       Set_Capacity :
         access procedure
           (Self     : in out Extended;
            Capacity : Interfaces.Unsigned_32) := null;
+      --  Return the component type for the component we store data for. (Godot's _get_component_type; in
+      --  full: Godot.OpenXRSpatialComponentData.Extension)
       Get_Component_Type :
         access function
           (Self : in out Extended)
           return Interfaces.Unsigned_64 := null;
+      --  Return a pointer to the structure data that will be submitted along with the snapshot query. This
+      --  pointer must remain valid as long as this object is instantiated. (Godot's _get_structure_data; in
+      --  full: Godot.OpenXRSpatialComponentData.Extension)
       Get_Structure_Data :
         access function
           (Self : in out Extended;

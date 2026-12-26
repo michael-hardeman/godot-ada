@@ -12,10 +12,19 @@ limited with Godot.Material;
 
 package Godot.RibbonTrailMesh is
 
+   --  Represents a straight ribbon-shaped PrimitiveMesh with variable width.
+   --
+   --  RibbonTrailMesh represents a straight ribbon-shaped mesh with variable width. The ribbon is composed of a
+   --  number of flat or cross-shaped sections, each with the same section_length and number of section_segments.
+   --  A curve is sampled along the total length of the ribbon, meaning that the curve determines the size of the
+   --  ribbon along its length.
+   --  This primitive mesh is usually used for particle trails.
    type RibbonTrailMesh is new Godot.PrimitiveMesh.PrimitiveMesh with null record;
 
    type Shape is
+      --  Gives the mesh a single flat face.
      (SHAPE_FLAT,
+      --  Gives the mesh two perpendicular flat faces, making a cross shape.
       SHAPE_CROSS);
    for Shape use
      (SHAPE_FLAT => 0,
@@ -25,28 +34,48 @@ package Godot.RibbonTrailMesh is
    --  A new RibbonTrailMesh, like RibbonTrailMesh.new () in GDScript.
    function Create return RibbonTrailMesh'Class;
 
+   --  The baseline size of the ribbon. The size of a particular section segment is obtained by multiplying this
+   --  size by the value of the curve at the given distance.
    procedure Set_Size (Self : Godot.RibbonTrailMesh.RibbonTrailMesh; Size : Float);
 
+   --  The baseline size of the ribbon. The size of a particular section segment is obtained by multiplying this
+   --  size by the value of the curve at the given distance.
    function Get_Size (Self : Godot.RibbonTrailMesh.RibbonTrailMesh) return Float;
 
+   --  The total number of sections on the ribbon.
    procedure Set_Sections (Self : Godot.RibbonTrailMesh.RibbonTrailMesh; Sections : Integer);
 
+   --  The total number of sections on the ribbon.
    function Get_Sections (Self : Godot.RibbonTrailMesh.RibbonTrailMesh) return Integer;
 
+   --  The length of a section of the ribbon.
    procedure Set_Section_Length (Self : Godot.RibbonTrailMesh.RibbonTrailMesh; Section_Length : Float);
 
+   --  The length of a section of the ribbon.
    function Get_Section_Length (Self : Godot.RibbonTrailMesh.RibbonTrailMesh) return Float;
 
+   --  The number of segments in a section. The curve is sampled on each segment to determine its size. Higher
+   --  values result in a more detailed ribbon at the cost of performance.
    procedure Set_Section_Segments (Self : Godot.RibbonTrailMesh.RibbonTrailMesh; Section_Segments : Integer);
 
+   --  The number of segments in a section. The curve is sampled on each segment to determine its size. Higher
+   --  values result in a more detailed ribbon at the cost of performance.
    function Get_Section_Segments (Self : Godot.RibbonTrailMesh.RibbonTrailMesh) return Integer;
 
+   --  Determines the size of the ribbon along its length. The size of a particular section segment is obtained
+   --  by multiplying the baseline size by the value of this curve at the given distance. For values smaller than
+   --  0, the faces will be inverted. Should be a unit Curve.
    procedure Set_Curve (Self : Godot.RibbonTrailMesh.RibbonTrailMesh; Curve_Value : Godot.Curve.Curve'Class);
 
+   --  Determines the size of the ribbon along its length. The size of a particular section segment is obtained
+   --  by multiplying the baseline size by the value of this curve at the given distance. For values smaller than
+   --  0, the faces will be inverted. Should be a unit Curve.
    function Get_Curve (Self : Godot.RibbonTrailMesh.RibbonTrailMesh) return Godot.Curve.Curve'Class;
 
+   --  Determines the shape of the ribbon.
    procedure Set_Shape (Self : Godot.RibbonTrailMesh.RibbonTrailMesh; Shape_Value : Godot.RibbonTrailMesh.Shape);
 
+   --  Determines the shape of the ribbon.
    function Get_Shape (Self : Godot.RibbonTrailMesh.RibbonTrailMesh) return Godot.RibbonTrailMesh.Shape;
 
    --  Make Extended, an Ada type derived from RibbonTrailMesh, a new Godot class named Name. Give the procedures
@@ -60,87 +89,128 @@ package Godot.RibbonTrailMesh is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize how this primitive mesh should be generated. Should return an
+      --  Array where each element is another Array of values required for the mesh (see the Mesh.ArrayType
+      --  constants). (Godot's _create_mesh_array; in full: Godot.PrimitiveMesh.Extension)
       Create_Mesh_Array :
         access function
           (Self : in out Extended)
           return Godot.GArray := null;
+      --  Virtual method to override the surface count for a custom class extending Mesh. (Godot's
+      --  _get_surface_count; in full: Godot.Mesh.Extension)
       Get_Surface_Count :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Virtual method to override the surface array length for a custom class extending Mesh. (Godot's
+      --  _surface_get_array_len; in full: Godot.Mesh.Extension)
       Surface_Get_Array_Len :
         access function
           (Self  : in out Extended;
            Index : Integer)
           return Integer := null;
+      --  Virtual method to override the surface array index length for a custom class extending Mesh.
+      --  (Godot's _surface_get_array_index_len; in full: Godot.Mesh.Extension)
       Surface_Get_Array_Index_Len :
         access function
           (Self  : in out Extended;
            Index : Integer)
           return Integer := null;
+      --  Virtual method to override the surface arrays for a custom class extending Mesh. (Godot's
+      --  _surface_get_arrays; in full: Godot.Mesh.Extension)
       Surface_Get_Arrays :
         access function
           (Self  : in out Extended;
            Index : Integer)
           return Godot.GArray := null;
+      --  Virtual method to override the blend shape arrays for a custom class extending Mesh. (Godot's
+      --  _surface_get_blend_shape_arrays; in full: Godot.Mesh.Extension)
       Surface_Get_Blend_Shape_Arrays :
         access function
           (Self  : in out Extended;
            Index : Integer)
           return Godot.GArray := null;
+      --  Virtual method to override the surface LODs for a custom class extending Mesh. (Godot's
+      --  _surface_get_lods; in full: Godot.Mesh.Extension)
       Surface_Get_Lods :
         access function
           (Self  : in out Extended;
            Index : Integer)
           return Godot.Dictionary := null;
+      --  Virtual method to override the surface format for a custom class extending Mesh. (Godot's
+      --  _surface_get_format; in full: Godot.Mesh.Extension)
       Surface_Get_Format :
         access function
           (Self  : in out Extended;
            Index : Integer)
           return Interfaces.Unsigned_32 := null;
+      --  Virtual method to override the surface primitive type for a custom class extending Mesh. (Godot's
+      --  _surface_get_primitive_type; in full: Godot.Mesh.Extension)
       Surface_Get_Primitive_Type :
         access function
           (Self  : in out Extended;
            Index : Integer)
           return Interfaces.Unsigned_32 := null;
+      --  Virtual method to override the setting of a Material at the given Index for a custom class extending
+      --  Mesh. (Godot's _surface_set_material; in full: Godot.Mesh.Extension)
       Surface_Set_Material :
         access procedure
           (Self           : in out Extended;
            Index          : Integer;
            Material_Value : Godot.Material.Material'Class) := null;
+      --  Virtual method to override the surface material for a custom class extending Mesh. (Godot's
+      --  _surface_get_material; in full: Godot.Mesh.Extension)
       Surface_Get_Material :
         access function
           (Self  : in out Extended;
            Index : Integer)
           return Godot.Material.Material'Class := null;
+      --  Virtual method to override the number of blend shapes for a custom class extending Mesh. (Godot's
+      --  _get_blend_shape_count; in full: Godot.Mesh.Extension)
       Get_Blend_Shape_Count :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Virtual method to override the retrieval of blend shape names for a custom class extending Mesh.
+      --  (Godot's _get_blend_shape_name; in full: Godot.Mesh.Extension)
       Get_Blend_Shape_Name :
         access function
           (Self  : in out Extended;
            Index : Integer)
           return Godot.StringName := null;
+      --  Virtual method to override the names of blend shapes for a custom class extending Mesh. (Godot's
+      --  _set_blend_shape_name; in full: Godot.Mesh.Extension)
       Set_Blend_Shape_Name :
         access procedure
           (Self  : in out Extended;
            Index : Integer;
            Name  : Godot.StringName) := null;
+      --  Virtual method to override the AABB for a custom class extending Mesh. (Godot's _get_aabb; in full:
+      --  Godot.Mesh.Extension)
       Get_Aabb :
         access function
           (Self : in out Extended)
           return Godot.AABB := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

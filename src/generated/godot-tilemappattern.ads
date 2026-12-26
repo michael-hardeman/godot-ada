@@ -9,11 +9,16 @@ with Godot.Signals;
 
 package Godot.TileMapPattern is
 
+   --  Holds a pattern to be copied from or pasted into TileMaps.
+   --
+   --  This resource holds a set of cells to help bulk manipulations of TileMap.
+   --  A pattern always starts at the (0, 0) coordinates and cannot have cells with negative coordinates.
    type TileMapPattern is new Godot.Resource.Resource with null record;
 
    --  A new TileMapPattern, like TileMapPattern.new () in GDScript.
    function Create return TileMapPattern'Class;
 
+   --  Sets the tile identifiers for the cell at coordinates Coords. See TileMap.Set_Cell.
    procedure Set_Cell
      (Self             : Godot.TileMapPattern.TileMapPattern;
       Coords           : Godot.Vector2i;
@@ -21,30 +26,39 @@ package Godot.TileMapPattern is
       Atlas_Coords     : Godot.Vector2i := Godot.Vector2i'(-1, -1);
       Alternative_Tile : Integer := -1);
 
+   --  Returns whether the pattern has a tile at the given coordinates.
    function Has_Cell (Self : Godot.TileMapPattern.TileMapPattern; Coords : Godot.Vector2i) return Boolean;
 
+   --  Remove the cell at the given coordinates.
    procedure Remove_Cell
      (Self        : Godot.TileMapPattern.TileMapPattern;
       Coords      : Godot.Vector2i;
       Update_Size : Boolean);
 
+   --  Returns the tile source ID of the cell at Coords.
    function Get_Cell_Source_Id (Self : Godot.TileMapPattern.TileMapPattern; Coords : Godot.Vector2i) return Integer;
 
+   --  Returns the tile atlas coordinates ID of the cell at Coords.
    function Get_Cell_Atlas_Coords
      (Self   : Godot.TileMapPattern.TileMapPattern;
       Coords : Godot.Vector2i) return Godot.Vector2i;
 
+   --  Returns the tile alternative ID of the cell at Coords.
    function Get_Cell_Alternative_Tile
      (Self   : Godot.TileMapPattern.TileMapPattern;
       Coords : Godot.Vector2i) return Integer;
 
+   --  Returns the list of used cell coordinates in the pattern.
    --  Godot types: the result is Array[Vector2i].
    function Get_Used_Cells (Self : Godot.TileMapPattern.TileMapPattern) return Godot.GArray;
 
+   --  Returns the size, in cells, of the pattern.
    function Get_Size (Self : Godot.TileMapPattern.TileMapPattern) return Godot.Vector2i;
 
+   --  Sets the size of the pattern.
    procedure Set_Size (Self : Godot.TileMapPattern.TileMapPattern; Size : Godot.Vector2i);
 
+   --  Returns whether the pattern is empty or not.
    function Is_Empty (Self : Godot.TileMapPattern.TileMapPattern) return Boolean;
 
    --  Make Extended, an Ada type derived from TileMapPattern, a new Godot class named Name. Give the procedures
@@ -58,16 +72,26 @@ package Godot.TileMapPattern is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

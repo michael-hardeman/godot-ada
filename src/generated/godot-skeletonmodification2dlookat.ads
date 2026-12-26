@@ -10,63 +10,91 @@ limited with Godot.SkeletonModificationStack2D;
 
 package Godot.SkeletonModification2DLookAt is
 
+   --  A modification that rotates a Bone2D node to look at a target.
+   --
+   --  This SkeletonModification2D rotates a bone to look a target. This is extremely helpful for moving
+   --  character's head to look at the player, rotating a turret to look at a target, or any other case where you
+   --  want to make a bone rotate towards something quickly and easily.
    type SkeletonModification2DLookAt is new Godot.SkeletonModification2D.SkeletonModification2D with null record;
 
    --  A new SkeletonModification2DLookAt, like SkeletonModification2DLookAt.new () in GDScript.
    function Create return SkeletonModification2DLookAt'Class;
 
+   --  The Bone2D node that the modification will operate on.
    procedure Set_Bone_2d_Node
      (Self             : Godot.SkeletonModification2DLookAt.SkeletonModification2DLookAt;
       Bone_2d_Nodepath : Godot.NodePath);
 
+   --  The Bone2D node that the modification will operate on.
    function Get_Bone_2d_Node
      (Self : Godot.SkeletonModification2DLookAt.SkeletonModification2DLookAt) return Godot.NodePath;
 
+   --  The index of the Bone2D node that the modification will operate on.
    procedure Set_Bone_Index
      (Self     : Godot.SkeletonModification2DLookAt.SkeletonModification2DLookAt;
       Bone_Idx : Integer);
 
+   --  The index of the Bone2D node that the modification will operate on.
    function Get_Bone_Index (Self : Godot.SkeletonModification2DLookAt.SkeletonModification2DLookAt) return Integer;
 
+   --  The NodePath to the node that is the target for the LookAt modification. This node is what the
+   --  modification will rotate the Bone2D to.
    procedure Set_Target_Node
      (Self            : Godot.SkeletonModification2DLookAt.SkeletonModification2DLookAt;
       Target_Nodepath : Godot.NodePath);
 
+   --  The NodePath to the node that is the target for the LookAt modification. This node is what the
+   --  modification will rotate the Bone2D to.
    function Get_Target_Node
      (Self : Godot.SkeletonModification2DLookAt.SkeletonModification2DLookAt) return Godot.NodePath;
 
+   --  Sets the amount of additional rotation that is to be applied after executing the modification. This allows
+   --  for offsetting the results by the inputted rotation amount.
    procedure Set_Additional_Rotation
      (Self     : Godot.SkeletonModification2DLookAt.SkeletonModification2DLookAt;
       Rotation : Float);
 
+   --  Returns the amount of additional rotation that is applied after the LookAt modification executes.
    function Get_Additional_Rotation
      (Self : Godot.SkeletonModification2DLookAt.SkeletonModification2DLookAt) return Float;
 
+   --  Sets whether this modification will use constraints or not. When true, constraints will be applied when
+   --  solving the LookAt modification.
    procedure Set_Enable_Constraint
      (Self              : Godot.SkeletonModification2DLookAt.SkeletonModification2DLookAt;
       Enable_Constraint : Boolean);
 
+   --  Returns true if the LookAt modification is using constraints.
    function Get_Enable_Constraint
      (Self : Godot.SkeletonModification2DLookAt.SkeletonModification2DLookAt) return Boolean;
 
+   --  Sets the constraint's minimum allowed angle.
    procedure Set_Constraint_Angle_Min
      (Self      : Godot.SkeletonModification2DLookAt.SkeletonModification2DLookAt;
       Angle_Min : Float);
 
+   --  Returns the constraint's minimum allowed angle.
    function Get_Constraint_Angle_Min
      (Self : Godot.SkeletonModification2DLookAt.SkeletonModification2DLookAt) return Float;
 
+   --  Sets the constraint's maximum allowed angle.
    procedure Set_Constraint_Angle_Max
      (Self      : Godot.SkeletonModification2DLookAt.SkeletonModification2DLookAt;
       Angle_Max : Float);
 
+   --  Returns the constraint's maximum allowed angle.
    function Get_Constraint_Angle_Max
      (Self : Godot.SkeletonModification2DLookAt.SkeletonModification2DLookAt) return Float;
 
+   --  When true, the modification will use an inverted joint constraint.
+   --  An inverted joint constraint only constraints the Bone2D to the angles outside of the inputted minimum and
+   --  maximum angles. For this reason, it is referred to as an inverted joint constraint, as it constraints the
+   --  joint to the outside of the inputted values.
    procedure Set_Constraint_Angle_Invert
      (Self   : Godot.SkeletonModification2DLookAt.SkeletonModification2DLookAt;
       Invert : Boolean);
 
+   --  Returns whether the constraints to this modification are inverted or not.
    function Get_Constraint_Angle_Invert
      (Self : Godot.SkeletonModification2DLookAt.SkeletonModification2DLookAt) return Boolean;
 
@@ -82,27 +110,44 @@ package Godot.SkeletonModification2DLookAt is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Executes the given modification. This is where the modification performs whatever function it is
+      --  designed to do. (Godot's _execute; in full: Godot.SkeletonModification2D.Extension)
       Execute :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the modification is setup. This is where the modification performs initialization.
+      --  (Godot's _setup_modification; in full: Godot.SkeletonModification2D.Extension)
       Setup_Modification :
         access procedure
           (Self               : in out Extended;
            Modification_Stack : Godot.SkeletonModificationStack2D.SkeletonModificationStack2D'Class) := null;
+      --  Used for drawing editor-only modification gizmos. This function will only be called in the Godot
+      --  editor and can be overridden to draw custom gizmos. (Godot's _draw_editor_gizmo; in full:
+      --  Godot.SkeletonModification2D.Extension)
       Draw_Editor_Gizmo :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

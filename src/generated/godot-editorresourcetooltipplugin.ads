@@ -11,11 +11,20 @@ limited with Godot.TextureRect;
 
 package Godot.EditorResourceTooltipPlugin is
 
+   --  A plugin that advanced tooltip for its handled resource type.
+   --
+   --  Resource tooltip plugins are used by FileSystemDock to generate customized tooltips for specific
+   --  resources. E.g. tooltip for a Texture2D displays a bigger preview and the texture's dimensions.
+   --  A plugin must be first registered with FileSystemDock.Add_Resource_Tooltip_Plugin. When the user hovers a
+   --  resource in filesystem dock which is handled by the plugin, Make_Tooltip_For_Path is called to create the
+   --  tooltip. It works similarly to Control.Make_Custom_Tooltip.
    type EditorResourceTooltipPlugin is new Godot.RefCounted.RefCounted with null record;
 
    --  A new EditorResourceTooltipPlugin, like EditorResourceTooltipPlugin.new () in GDScript.
    function Create return EditorResourceTooltipPlugin'Class;
 
+   --  Requests a thumbnail for the given TextureRect. The thumbnail is created asynchronously by
+   --  EditorResourcePreview and automatically set when available.
    procedure Request_Thumbnail
      (Self    : Godot.EditorResourceTooltipPlugin.EditorResourceTooltipPlugin;
       Path    : Godot.GString;
@@ -33,11 +42,30 @@ package Godot.EditorResourceTooltipPlugin is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Return true if the plugin is going to handle the given Resource Type_Value.
       Handles :
         access function
           (Self       : in out Extended;
            Type_Value : Godot.GString)
           return Boolean := null;
+      --  Create and return a tooltip that will be displayed when the user hovers a resource under the given
+      --  Path in filesystem dock.
+      --  The Metadata dictionary is provided by preview generator (see
+      --  EditorResourcePreviewGenerator.Generate).
+      --  Base is the base default tooltip, which is a VBoxContainer with a file name, type and size labels.
+      --  If another plugin handled the same file type, Base will be output from the previous plugin. For best
+      --  result, make sure the base tooltip is part of the returned Control.
+      --  Note: It's unadvised to use ResourceLoader.Load, especially with heavy resources like models or
+      --  textures, because it will make the editor unresponsive when creating the tooltip. You can use
+      --  Request_Thumbnail if you want to display a preview in your tooltip.
+      --  Note: If you decide to discard the Base, make sure to call Node.Queue_Free, because it's not freed
+      --  automatically.
+      --
+      --    func _make_tooltip_for_path(path, metadata, base):
+      --        var t_rect = TextureRect.new()
+      --        request_thumbnail(path, t_rect)
+      --        base.add_child(t_rect) # The TextureRect will appear at the bottom of the tooltip.
+      --        return base
       Make_Tooltip_For_Path :
         access function
           (Self     : in out Extended;

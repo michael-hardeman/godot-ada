@@ -14,16 +14,28 @@ limited with Godot.RenderingServer;
 
 package Godot.RenderSceneBuffersRD is
 
+   --  Render scene buffer implementation for the RenderingDevice based renderers.
+   --
+   --  This object manages all 3D rendering buffers for the rendering device based renderers. An instance of this
+   --  object is created for every viewport that has 3D rendering enabled. See also RenderSceneBuffers.
+   --  All buffers are organized in contexts. The default context is called render_buffers and can contain
+   --  amongst others the color buffer, depth buffer, velocity buffers, VRS density map and MSAA variants of
+   --  these buffers.
+   --  Buffers are only guaranteed to exist during rendering of the viewport.
+   --  Note: This is an internal rendering server object. Do not instantiate this class from a script.
    type RenderSceneBuffersRD is new Godot.RenderSceneBuffers.RenderSceneBuffers with null record;
 
    --  A new RenderSceneBuffersRD, like RenderSceneBuffersRD.new () in GDScript.
    function Create return RenderSceneBuffersRD'Class;
 
+   --  Returns true if a cached texture exists for this name.
    function Has_Texture
      (Self    : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD;
       Context : Godot.StringName;
       Name    : Godot.StringName) return Boolean;
 
+   --  Create a new texture with the given definition and cache this under the given name. Will return the
+   --  existing texture if it already exists.
    function Create_Texture
      (Self            : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD;
       Context         : Godot.StringName;
@@ -37,6 +49,8 @@ package Godot.RenderSceneBuffersRD is
       Unique          : Boolean;
       Discardable     : Boolean) return Godot.RID;
 
+   --  Create a new texture using the given format and view and cache this under the given name. Will return the
+   --  existing texture if it already exists.
    function Create_Texture_From_Format
      (Self    : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD;
       Context : Godot.StringName;
@@ -45,6 +59,8 @@ package Godot.RenderSceneBuffersRD is
       View    : Godot.RDTextureView.RDTextureView'Class;
       Unique  : Boolean) return Godot.RID;
 
+   --  Create a new texture view for an existing texture and cache this under the given View_Name. Will return
+   --  the existing texture view if it already exists. Will error if the source texture doesn't exist.
    function Create_Texture_View
      (Self      : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD;
       Context   : Godot.StringName;
@@ -52,16 +68,19 @@ package Godot.RenderSceneBuffersRD is
       View_Name : Godot.StringName;
       View      : Godot.RDTextureView.RDTextureView'Class) return Godot.RID;
 
+   --  Returns a cached texture with this name.
    function Get_Texture
      (Self    : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD;
       Context : Godot.StringName;
       Name    : Godot.StringName) return Godot.RID;
 
+   --  Returns the texture format information with which a cached texture was created.
    function Get_Texture_Format
      (Self    : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD;
       Context : Godot.StringName;
       Name    : Godot.StringName) return Godot.RDTextureFormat.RDTextureFormat'Class;
 
+   --  Returns a specific slice (layer or mipmap) for a cached texture.
    function Get_Texture_Slice
      (Self    : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD;
       Context : Godot.StringName;
@@ -71,6 +90,7 @@ package Godot.RenderSceneBuffersRD is
       Layers  : Interfaces.Unsigned_32;
       Mipmaps : Interfaces.Unsigned_32) return Godot.RID;
 
+   --  Returns a specific view of a slice (layer or mipmap) for a cached texture.
    function Get_Texture_Slice_View
      (Self    : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD;
       Context : Godot.StringName;
@@ -81,65 +101,94 @@ package Godot.RenderSceneBuffersRD is
       Mipmaps : Interfaces.Unsigned_32;
       View    : Godot.RDTextureView.RDTextureView'Class) return Godot.RID;
 
+   --  Returns the texture size of a given slice of a cached texture.
    function Get_Texture_Slice_Size
      (Self    : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD;
       Context : Godot.StringName;
       Name    : Godot.StringName;
       Mipmap  : Interfaces.Unsigned_32) return Godot.Vector2i;
 
+   --  Frees all buffers related to this context.
    procedure Clear_Context (Self : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD; Context : Godot.StringName);
 
+   --  Returns the color texture we are rendering 3D content to. If multiview is used this will be a texture
+   --  array with all views.
+   --  If Msaa is true and MSAA is enabled, this returns the MSAA variant of the buffer.
    function Get_Color_Texture
      (Self : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD;
       Msaa : Boolean := False) return Godot.RID;
 
+   --  Returns the specified layer from the color texture we are rendering 3D content to.
+   --  If Msaa is true and MSAA is enabled, this returns the MSAA variant of the buffer.
    function Get_Color_Layer
      (Self  : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD;
       Layer : Interfaces.Unsigned_32;
       Msaa  : Boolean := False) return Godot.RID;
 
+   --  Returns the depth texture we are rendering 3D content to. If multiview is used this will be a texture
+   --  array with all views.
+   --  If Msaa is true and MSAA is enabled, this returns the MSAA variant of the buffer.
    function Get_Depth_Texture
      (Self : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD;
       Msaa : Boolean := False) return Godot.RID;
 
+   --  Returns the specified layer from the depth texture we are rendering 3D content to.
+   --  If Msaa is true and MSAA is enabled, this returns the MSAA variant of the buffer.
    function Get_Depth_Layer
      (Self  : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD;
       Layer : Interfaces.Unsigned_32;
       Msaa  : Boolean := False) return Godot.RID;
 
+   --  Returns the velocity texture we are rendering 3D content to. If multiview is used this will be a texture
+   --  array with all views.
+   --  If Msaa is true and MSAA is enabled, this returns the MSAA variant of the buffer.
    function Get_Velocity_Texture
      (Self : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD;
       Msaa : Boolean := False) return Godot.RID;
 
+   --  Returns the specified layer from the velocity texture we are rendering 3D content to.
    function Get_Velocity_Layer
      (Self  : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD;
       Layer : Interfaces.Unsigned_32;
       Msaa  : Boolean := False) return Godot.RID;
 
+   --  Returns the render target associated with this buffers object.
    function Get_Render_Target (Self : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD) return Godot.RID;
 
+   --  Returns the view count for the associated viewport.
    function Get_View_Count (Self : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD) return Interfaces.Unsigned_32;
 
+   --  Returns the internal size of the render buffer (size before upscaling) with which textures are created by
+   --  default.
    function Get_Internal_Size (Self : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD) return Godot.Vector2i;
 
+   --  Returns the target size of the render buffer (size after upscaling).
    function Get_Target_Size (Self : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD) return Godot.Vector2i;
 
+   --  Returns the scaling mode used for upscaling.
    function Get_Scaling_3d_Mode
      (Self : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD) return Godot.RenderingServer.ViewportScaling3DMode;
 
+   --  Returns the FSR sharpness value used while rendering the 3D content (if Get_Scaling_3d_Mode is an FSR
+   --  mode).
    function Get_Fsr_Sharpness (Self : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD) return Float;
 
+   --  Returns the applied 3D MSAA mode for this viewport.
    function Get_Msaa_3d
      (Self : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD) return Godot.RenderingServer.ViewportMSAA;
 
+   --  Returns the number of MSAA samples used.
    function Get_Texture_Samples
      (Self : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD) return Godot.RenderingDevice.TextureSamples;
 
+   --  Returns the screen-space antialiasing method applied.
    function Get_Screen_Space_Aa
      (Self : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD) return Godot.RenderingServer.ViewportScreenSpaceAA;
 
+   --  Returns true if TAA is enabled.
    function Get_Use_Taa (Self : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD) return Boolean;
 
+   --  Returns true if debanding is enabled.
    function Get_Use_Debanding (Self : Godot.RenderSceneBuffersRD.RenderSceneBuffersRD) return Boolean;
 
    --  Make Extended, an Ada type derived from RenderSceneBuffersRD, a new Godot class named Name. Give the

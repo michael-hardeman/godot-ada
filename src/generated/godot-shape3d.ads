@@ -10,16 +10,40 @@ limited with Godot.ArrayMesh;
 
 package Godot.Shape3D is
 
+   --  Abstract base class for 3D shapes used for physics collision.
+   --
+   --  Abstract base class for all 3D shapes, intended for use in physics.
+   --  Performance: Primitive shapes, especially SphereShape3D, are fast to check collisions against.
+   --  ConvexPolygonShape3D and HeightMapShape3D are slower, and ConcavePolygonShape3D is the slowest.
    type Shape3D is new Godot.Resource.Resource with null record;
 
+   --  The shape's custom solver bias. Defines how much bodies react to enforce contact separation when this
+   --  shape is involved.
+   --  When set to 0, the default value from ProjectSettings.physics/3d/solver/default_contact_bias is used.
+   --  Note: custom_solver_bias is only effective when using GodotPhysics3D. It has no effect when using Jolt
+   --  Physics.
    procedure Set_Custom_Solver_Bias (Self : Godot.Shape3D.Shape3D; Bias : Float);
 
+   --  The shape's custom solver bias. Defines how much bodies react to enforce contact separation when this
+   --  shape is involved.
+   --  When set to 0, the default value from ProjectSettings.physics/3d/solver/default_contact_bias is used.
+   --  Note: custom_solver_bias is only effective when using GodotPhysics3D. It has no effect when using Jolt
+   --  Physics.
    function Get_Custom_Solver_Bias (Self : Godot.Shape3D.Shape3D) return Float;
 
+   --  The collision margin for the shape. This is not used in Godot Physics.
+   --  Collision margins allow collision detection to be more efficient by adding an extra shell around shapes.
+   --  Collision algorithms are more expensive when objects overlap by more than their margin, so a higher value
+   --  for margins is better for performance, at the cost of accuracy around edges as it makes them less sharp.
    procedure Set_Margin (Self : Godot.Shape3D.Shape3D; Margin : Float);
 
+   --  The collision margin for the shape. This is not used in Godot Physics.
+   --  Collision margins allow collision detection to be more efficient by adding an extra shell around shapes.
+   --  Collision algorithms are more expensive when objects overlap by more than their margin, so a higher value
+   --  for margins is better for performance, at the cost of accuracy around edges as it makes them less sharp.
    function Get_Margin (Self : Godot.Shape3D.Shape3D) return Float;
 
+   --  Returns the ArrayMesh used to draw the debug collision for this Shape3D.
    function Get_Debug_Mesh (Self : Godot.Shape3D.Shape3D) return Godot.ArrayMesh.ArrayMesh'Class;
 
    --  Make Extended, an Ada type derived from Shape3D, a new Godot class named Name. Give the procedures that
@@ -33,16 +57,26 @@ package Godot.Shape3D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

@@ -9,32 +9,51 @@ with Godot.Signals;
 
 package Godot.Translation is
 
+   --  A language translation that maps a collection of strings to their individual translations.
+   --
+   --  Translation maps a collection of strings to their individual translations, and also provides convenience
+   --  methods for pluralization.
+   --  A Translation consists of messages. A message is identified by its context and untranslated string. Unlike
+   --  gettext (https://www.gnu.org/software/gettext/), using an empty context string in Godot means not using
+   --  any context.
    type Translation is new Godot.Resource.Resource with null record;
 
    --  A new Translation, like Translation.new () in GDScript.
    function Create return Translation'Class;
 
+   --  The locale of the translation.
    procedure Set_Locale (Self : Godot.Translation.Translation; Locale : Godot.GString);
 
+   --  The locale of the translation.
    function Get_Locale (Self : Godot.Translation.Translation) return Godot.GString;
 
+   --  Adds a message if nonexistent, followed by its translation.
+   --  An additional context could be used to specify the translation context or differentiate polysemic words.
    procedure Add_Message
      (Self           : Godot.Translation.Translation;
       Src_Message    : Godot.StringName;
       Xlated_Message : Godot.StringName;
       Context        : Godot.StringName := "");
 
+   --  Adds a message involving plural translation if nonexistent, followed by its translation.
+   --  An additional context could be used to specify the translation context or differentiate polysemic words.
    procedure Add_Plural_Message
      (Self            : Godot.Translation.Translation;
       Src_Message     : Godot.StringName;
       Xlated_Messages : Godot.PackedStringArray;
       Context         : Godot.StringName := "");
 
+   --  Returns a message's translation.
    function Get_Message
      (Self        : Godot.Translation.Translation;
       Src_Message : Godot.StringName;
       Context     : Godot.StringName := "") return Godot.StringName;
 
+   --  Returns a message's translation involving plurals.
+   --  The number N is the number or quantity of the plural object. It will be used to guide the translation
+   --  system to fetch the correct plural form for the selected language.
+   --  Note: Plurals are only supported in gettext-based translations (PO)
+   --  ($DOCS_URL/tutorials/i18n/localization_using_gettext.html), not CSV.
    function Get_Plural_Message
      (Self               : Godot.Translation.Translation;
       Src_Message        : Godot.StringName;
@@ -42,19 +61,44 @@ package Godot.Translation is
       N                  : Integer;
       Context            : Godot.StringName := "") return Godot.StringName;
 
+   --  Erases a message.
    procedure Erase_Message
      (Self        : Godot.Translation.Translation;
       Src_Message : Godot.StringName;
       Context     : Godot.StringName := "");
 
+   --  Returns the keys of all messages, that is, the context and untranslated strings of each message.
+   --  Note: If a message does not use a context, the corresponding element is the untranslated string.
+   --  Otherwise, the corresponding element is the context and untranslated string separated by the EOT character
+   --  (U+0004). This is done for compatibility purposes.
+   --
+   --    for key in translation.get_message_list():
+   --        var p = key.find("\u0004")
+   --        if p == -1:
+   --            var untranslated = key
+   --            print("Message %s" % untranslated)
+   --        else:
+   --            var context = key.substr(0, p)
+   --            var untranslated = key.substr(p + 1)
+   --            print("Message %s with context %s" % [untranslated, context])
    function Get_Message_List (Self : Godot.Translation.Translation) return Godot.PackedStringArray;
 
+   --  Returns all the translated strings.
    function Get_Translated_Message_List (Self : Godot.Translation.Translation) return Godot.PackedStringArray;
 
+   --  Returns the number of existing messages.
    function Get_Message_Count (Self : Godot.Translation.Translation) return Integer;
 
+   --  The plural rules string to enforce. See GNU gettext
+   --  (https://www.gnu.org/software/gettext/manual/html_node/Plural-forms.html) for examples and more info.
+   --  If empty or invalid, default plural rules from TranslationServer.Get_Plural_Rules are used. The English
+   --  plural rules are used as a fallback.
    procedure Set_Plural_Rules_Override (Self : Godot.Translation.Translation; Rules : Godot.GString);
 
+   --  The plural rules string to enforce. See GNU gettext
+   --  (https://www.gnu.org/software/gettext/manual/html_node/Plural-forms.html) for examples and more info.
+   --  If empty or invalid, default plural rules from TranslationServer.Get_Plural_Rules are used. The English
+   --  plural rules are used as a fallback.
    function Get_Plural_Rules_Override (Self : Godot.Translation.Translation) return Godot.GString;
 
    --  Make Extended, an Ada type derived from Translation, a new Godot class named Name. Give the procedures
@@ -68,6 +112,7 @@ package Godot.Translation is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Virtual method to override Get_Plural_Message.
       Get_Plural_Message :
         access function
           (Self               : in out Extended;
@@ -76,22 +121,33 @@ package Godot.Translation is
            N                  : Integer;
            Context            : Godot.StringName)
           return Godot.StringName := null;
+      --  Virtual method to override Get_Message.
       Get_Message :
         access function
           (Self        : in out Extended;
            Src_Message : Godot.StringName;
            Context     : Godot.StringName)
           return Godot.StringName := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

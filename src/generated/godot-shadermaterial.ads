@@ -10,20 +10,39 @@ limited with Godot.Shader;
 
 package Godot.ShaderMaterial is
 
+   --  A material defined by a custom Shader program and the values of its shader parameters.
+   --
+   --  A material that uses a custom Shader program to render visual items (canvas items, meshes, skies, fog), or
+   --  to process particles. Compared to other materials, ShaderMaterial gives deeper control over the generated
+   --  shader code. For more information, see the shaders documentation index below.
+   --  Multiple ShaderMaterials can use the same shader and configure different values for the shader uniforms.
+   --  Note: For performance reasons, the Resource.changed signal is only emitted when the Resource.resource_name
+   --  changes. Only in editor, it is also emitted for shader changes.
    type ShaderMaterial is new Godot.Material.Material with null record;
 
    --  A new ShaderMaterial, like ShaderMaterial.new () in GDScript.
    function Create return ShaderMaterial'Class;
 
+   --  The Shader program used to render this material.
    procedure Set_Shader (Self : Godot.ShaderMaterial.ShaderMaterial; Shader_Value : Godot.Shader.Shader'Class);
 
+   --  The Shader program used to render this material.
    function Get_Shader (Self : Godot.ShaderMaterial.ShaderMaterial) return Godot.Shader.Shader'Class;
 
+   --  Changes the value set for this material of a uniform in the shader.
+   --  Note: Param is case-sensitive and must match the name of the uniform in the code exactly (not the
+   --  capitalized name in the inspector).
+   --  Note: Changes to the shader uniform will be effective on all instances using this ShaderMaterial. To
+   --  prevent this, use per-instance uniforms with CanvasItem.Set_Instance_Shader_Parameter,
+   --  GeometryInstance3D.Set_Instance_Shader_Parameter or duplicate the ShaderMaterial resource using
+   --  Resource.Duplicate. Per-instance uniforms allow for better shader reuse and are therefore faster, so they
+   --  should be preferred over duplicating the ShaderMaterial when possible.
    procedure Set_Shader_Parameter
      (Self  : Godot.ShaderMaterial.ShaderMaterial;
       Param : Godot.StringName;
       Value : Godot.Variant);
 
+   --  Returns the current value set for this material of a uniform in the shader.
    function Get_Shader_Parameter
      (Self  : Godot.ShaderMaterial.ShaderMaterial;
       Param : Godot.StringName) return Godot.Variant;
@@ -39,32 +58,53 @@ package Godot.ShaderMaterial is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Only exposed for the purpose of overriding. You cannot call this function directly. Used internally
+      --  by various editor tools. Used to access the RID of the Material's Shader. (Godot's _get_shader_rid;
+      --  in full: Godot.Material.Extension)
       Get_Shader_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  Only exposed for the purpose of overriding. You cannot call this function directly. Used internally
+      --  by various editor tools. (Godot's _get_shader_mode; in full: Godot.Material.Extension)
       Get_Shader_Mode :
         access function
           (Self : in out Extended)
           return Godot.Shader.Mode := null;
+      --  Only exposed for the purpose of overriding. You cannot call this function directly. Used internally
+      --  to determine if next_pass should be shown in the editor or not. (Godot's _can_do_next_pass; in full:
+      --  Godot.Material.Extension)
       Can_Do_Next_Pass :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Only exposed for the purpose of overriding. You cannot call this function directly. Used internally
+      --  to determine if render_priority should be shown in the editor or not. (Godot's
+      --  _can_use_render_priority; in full: Godot.Material.Extension)
       Can_Use_Render_Priority :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

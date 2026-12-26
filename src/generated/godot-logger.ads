@@ -9,12 +9,20 @@ with Godot.Signals;
 
 package Godot.Logger is
 
+   --  Custom logger to receive messages from the internal error/warning stream.
+   --
+   --  Custom logger to receive messages from the internal error/warning stream. Loggers are registered via
+   --  OS.Add_Logger.
    type Logger is new Godot.RefCounted.RefCounted with null record;
 
    type ErrorType is
+      --  The message received is an error.
      (ERROR_TYPE_ERROR,
+      --  The message received is a warning.
       ERROR_TYPE_WARNING,
+      --  The message received is a script error.
       ERROR_TYPE_SCRIPT,
+      --  The message received is a shader error.
       ERROR_TYPE_SHADER);
    for ErrorType use
      (ERROR_TYPE_ERROR => 0,
@@ -37,6 +45,21 @@ package Godot.Logger is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when an error is logged. The error provides the Function_Value, File, and Line that it
+      --  originated from, as well as either the Code that generated the error or a Rationale.
+      --  The type of error provided by Error_Type is described in the ErrorType enumeration.
+      --  Additionally, Script_Backtraces provides backtraces for each of the script languages. These will
+      --  only contain stack frames in editor builds and debug builds by default. To enable them for release
+      --  builds as well, you need to enable ProjectSettings.debug/settings/gdscript/always_track_call_stacks.
+      --  Warning: This method will be called from threads other than the main thread, possibly at the same
+      --  time, so you will need to have some kind of thread-safety in your implementation of it, like a
+      --  Mutex.
+      --  Note: Script_Backtraces will not contain any captured variables, due to its prohibitively high cost.
+      --  To get those, you will need to capture the backtraces yourself, from within the Logger virtual
+      --  methods, using Engine.Capture_Script_Backtraces.
+      --  Note: Logging errors from this method using functions like @GlobalScope.Push_Error or
+      --  @GlobalScope.Push_Warning is not supported, as it could cause infinite recursion. These errors will
+      --  only show up in the console output.
       Log_Error :
         access procedure
           (Self              : in out Extended;
@@ -48,6 +71,13 @@ package Godot.Logger is
            Editor_Notify     : Boolean;
            Error_Type        : Integer;
            Script_Backtraces : Godot.GArray) := null;
+      --  Called when a message is logged. If Error is true, then this message was meant to be sent to stderr.
+      --  Warning: This method will be called from threads other than the main thread, possibly at the same
+      --  time, so you will need to have some kind of thread-safety in your implementation of it, like a
+      --  Mutex.
+      --  Note: Logging another message from this method using functions like @GlobalScope.Print is not
+      --  supported, as it could cause infinite recursion. These messages will only show up in the console
+      --  output.
       Log_Message :
         access procedure
           (Self    : in out Extended;

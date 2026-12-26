@@ -3,3 +3,4 @@ obj/
 lib/
 alire/
 __pycache__/
+build/

@@ -9,6 +9,7 @@ with Godot.Signals;
 
 package Godot.EditorExportPlatformMacOS is
 
+   --  Exporter for macOS.
    type EditorExportPlatformMacOS is new Godot.EditorExportPlatform.EditorExportPlatform with null record;
 
    --  A new EditorExportPlatformMacOS, like EditorExportPlatformMacOS.new () in GDScript.

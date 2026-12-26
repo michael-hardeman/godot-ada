@@ -10,21 +10,74 @@ limited with Godot.InputEvent;
 
 package Godot.CanvasGroup is
 
+   --  Merges several 2D nodes into a single draw operation.
+   --
+   --  Child CanvasItem nodes of a CanvasGroup are drawn as a single object. It allows to e.g. draw overlapping
+   --  translucent 2D nodes without causing the overlapping sections to be more opaque than intended (set the
+   --  CanvasItem.self_modulate property on the CanvasGroup to achieve this effect).
+   --  Note: The CanvasGroup uses a custom shader to read from the backbuffer to draw its children. Assigning a
+   --  Material to the CanvasGroup overrides the built-in shader. To duplicate the behavior of the built-in
+   --  shader in a custom Shader, use the following:
+   --
+   --    shader_type canvas_item;
+   --    render_mode unshaded;
+   --
+   --    uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_nearest;
+   --
+   --    void fragment() {
+   --        vec4 c = textureLod(screen_texture, SCREEN_UV, 0.0);
+   --
+   --        if (c.a > 0.0001) {
+   --            c.rgb /= c.a;
+   --        }
+   --
+   --        COLOR *= c;
+   --    }
+   --
+   --  Note: Since CanvasGroup and CanvasItem.clip_children both utilize the backbuffer, children of a
+   --  CanvasGroup who have their CanvasItem.clip_children set to anything other than
+   --  CanvasItem.CLIP_CHILDREN_DISABLED will not function correctly.
    type CanvasGroup is new Godot.Node2D.Node2D with null record;
 
    --  A new CanvasGroup, like CanvasGroup.new () in GDScript.
    function Create return CanvasGroup'Class;
 
+   --  Sets the size of a margin used to expand the drawable rect of this CanvasGroup. The size of the
+   --  CanvasGroup is determined by fitting a rect around its children then expanding that rect by fit_margin.
+   --  This increases both the backbuffer area used and the area covered by the CanvasGroup both of which can
+   --  reduce performance. This should be kept as small as possible and should only be expanded when an increased
+   --  size is needed (e.g. for custom shader effects).
    procedure Set_Fit_Margin (Self : Godot.CanvasGroup.CanvasGroup; Fit_Margin : Float);
 
+   --  Sets the size of a margin used to expand the drawable rect of this CanvasGroup. The size of the
+   --  CanvasGroup is determined by fitting a rect around its children then expanding that rect by fit_margin.
+   --  This increases both the backbuffer area used and the area covered by the CanvasGroup both of which can
+   --  reduce performance. This should be kept as small as possible and should only be expanded when an increased
+   --  size is needed (e.g. for custom shader effects).
    function Get_Fit_Margin (Self : Godot.CanvasGroup.CanvasGroup) return Float;
 
+   --  Sets the size of the margin used to expand the clearing rect of this CanvasGroup. This expands the area of
+   --  the backbuffer that will be used by the CanvasGroup. A smaller margin will reduce the area of the
+   --  backbuffer used which can increase performance, however if use_mipmaps is enabled, a small margin may
+   --  result in mipmap errors at the edge of the CanvasGroup. Accordingly, this should be left as small as
+   --  possible, but should be increased if artifacts appear along the edges of the canvas group.
    procedure Set_Clear_Margin (Self : Godot.CanvasGroup.CanvasGroup; Clear_Margin : Float);
 
+   --  Sets the size of the margin used to expand the clearing rect of this CanvasGroup. This expands the area of
+   --  the backbuffer that will be used by the CanvasGroup. A smaller margin will reduce the area of the
+   --  backbuffer used which can increase performance, however if use_mipmaps is enabled, a small margin may
+   --  result in mipmap errors at the edge of the CanvasGroup. Accordingly, this should be left as small as
+   --  possible, but should be increased if artifacts appear along the edges of the canvas group.
    function Get_Clear_Margin (Self : Godot.CanvasGroup.CanvasGroup) return Float;
 
+   --  If true, calculates mipmaps for the backbuffer before drawing the CanvasGroup so that mipmaps can be used
+   --  in a custom ShaderMaterial attached to the CanvasGroup. Generating mipmaps has a performance cost so this
+   --  should not be enabled unless required.
    procedure Set_Use_Mipmaps (Self : Godot.CanvasGroup.CanvasGroup; Use_Mipmaps : Boolean);
 
+   --  If true, calculates mipmaps for the backbuffer before drawing the CanvasGroup so that mipmaps can be used
+   --  in a custom ShaderMaterial attached to the CanvasGroup. Generating mipmaps has a performance cost so this
+   --  should not be enabled unless required.
    function Is_Using_Mipmaps (Self : Godot.CanvasGroup.CanvasGroup) return Boolean;
 
    --  Make Extended, an Ada type derived from CanvasGroup, a new Godot class named Name. Give the procedures
@@ -38,50 +91,87 @@ package Godot.CanvasGroup is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when CanvasItem has been requested to redraw (after Queue_Redraw is called, either manually
+      --  or by the engine). (Godot's _draw; in full: Godot.CanvasItem.Extension)
       Draw :
         access procedure
           (Self : in out Extended) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

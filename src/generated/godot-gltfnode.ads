@@ -10,78 +10,145 @@ limited with Godot.GLTFState;
 
 package Godot.GLTFNode is
 
+   --  glTF node class.
+   --
+   --  Represents a glTF node. glTF nodes may have names, transforms, children (other glTF nodes), and more
+   --  specialized properties (represented by their own classes).
+   --  glTF nodes generally exist inside of GLTFState which represents all data of a glTF file. Most of
+   --  GLTFNode's properties are indices of other data in the glTF file. You can extend a glTF node with
+   --  additional properties by using Get_Additional_Data and Set_Additional_Data.
    type GLTFNode is new Godot.Resource.Resource with null record;
 
    --  A new GLTFNode, like GLTFNode.new () in GDScript.
    function Create return GLTFNode'Class;
 
+   --  The original name of the node.
    function Get_Original_Name (Self : Godot.GLTFNode.GLTFNode) return Godot.GString;
 
+   --  The original name of the node.
    procedure Set_Original_Name (Self : Godot.GLTFNode.GLTFNode; Original_Name : Godot.GString);
 
+   --  The index of the parent node in the GLTFState. If -1, this node is a root node.
    function Get_Parent (Self : Godot.GLTFNode.GLTFNode) return Integer;
 
+   --  The index of the parent node in the GLTFState. If -1, this node is a root node.
    procedure Set_Parent (Self : Godot.GLTFNode.GLTFNode; Parent : Integer);
 
+   --  How deep into the node hierarchy this node is. A root node will have a height of 0, its children will have
+   --  a height of 1, and so on. If -1, the height has not been calculated.
    function Get_Height (Self : Godot.GLTFNode.GLTFNode) return Integer;
 
+   --  How deep into the node hierarchy this node is. A root node will have a height of 0, its children will have
+   --  a height of 1, and so on. If -1, the height has not been calculated.
    procedure Set_Height (Self : Godot.GLTFNode.GLTFNode; Height : Integer);
 
+   --  The transform of the glTF node relative to its parent. This property is usually unused since the position,
+   --  rotation, and scale properties are preferred.
    function Get_Xform (Self : Godot.GLTFNode.GLTFNode) return Godot.Transform3D;
 
+   --  The transform of the glTF node relative to its parent. This property is usually unused since the position,
+   --  rotation, and scale properties are preferred.
    procedure Set_Xform (Self : Godot.GLTFNode.GLTFNode; Xform : Godot.Transform3D);
 
+   --  If this glTF node is a mesh, the index of the GLTFMesh in the GLTFState that describes the mesh's
+   --  properties. If -1, this node is not a mesh.
    function Get_Mesh (Self : Godot.GLTFNode.GLTFNode) return Integer;
 
+   --  If this glTF node is a mesh, the index of the GLTFMesh in the GLTFState that describes the mesh's
+   --  properties. If -1, this node is not a mesh.
    procedure Set_Mesh (Self : Godot.GLTFNode.GLTFNode; Mesh : Integer);
 
+   --  If this glTF node is a camera, the index of the GLTFCamera in the GLTFState that describes the camera's
+   --  properties. If -1, this node is not a camera.
    function Get_Camera (Self : Godot.GLTFNode.GLTFNode) return Integer;
 
+   --  If this glTF node is a camera, the index of the GLTFCamera in the GLTFState that describes the camera's
+   --  properties. If -1, this node is not a camera.
    procedure Set_Camera (Self : Godot.GLTFNode.GLTFNode; Camera : Integer);
 
+   --  If this glTF node has a skin, the index of the GLTFSkin in the GLTFState that describes the skin's
+   --  properties. If -1, this node does not have a skin.
    function Get_Skin (Self : Godot.GLTFNode.GLTFNode) return Integer;
 
+   --  If this glTF node has a skin, the index of the GLTFSkin in the GLTFState that describes the skin's
+   --  properties. If -1, this node does not have a skin.
    procedure Set_Skin (Self : Godot.GLTFNode.GLTFNode; Skin : Integer);
 
+   --  If this glTF node has a skeleton, the index of the GLTFSkeleton in the GLTFState that describes the
+   --  skeleton's properties. If -1, this node does not have a skeleton.
    function Get_Skeleton (Self : Godot.GLTFNode.GLTFNode) return Integer;
 
+   --  If this glTF node has a skeleton, the index of the GLTFSkeleton in the GLTFState that describes the
+   --  skeleton's properties. If -1, this node does not have a skeleton.
    procedure Set_Skeleton (Self : Godot.GLTFNode.GLTFNode; Skeleton : Integer);
 
+   --  The position of the glTF node relative to its parent.
    function Get_Position (Self : Godot.GLTFNode.GLTFNode) return Godot.Vector3;
 
+   --  The position of the glTF node relative to its parent.
    procedure Set_Position (Self : Godot.GLTFNode.GLTFNode; Position : Godot.Vector3);
 
+   --  The rotation of the glTF node relative to its parent.
    function Get_Rotation (Self : Godot.GLTFNode.GLTFNode) return Godot.Quaternion;
 
+   --  The rotation of the glTF node relative to its parent.
    procedure Set_Rotation (Self : Godot.GLTFNode.GLTFNode; Rotation : Godot.Quaternion);
 
+   --  The scale of the glTF node relative to its parent.
    function Get_Scale (Self : Godot.GLTFNode.GLTFNode) return Godot.Vector3;
 
+   --  The scale of the glTF node relative to its parent.
    procedure Set_Scale (Self : Godot.GLTFNode.GLTFNode; Scale : Godot.Vector3);
 
+   --  The indices of the child nodes in the GLTFState. If this glTF node has no children, this will be an empty
+   --  array.
    function Get_Children (Self : Godot.GLTFNode.GLTFNode) return Godot.PackedInt32Array;
 
+   --  The indices of the child nodes in the GLTFState. If this glTF node has no children, this will be an empty
+   --  array.
    procedure Set_Children (Self : Godot.GLTFNode.GLTFNode; Children : Godot.PackedInt32Array);
 
+   --  Appends the given child node index to the children array.
    procedure Append_Child_Index (Self : Godot.GLTFNode.GLTFNode; Child_Index : Integer);
 
+   --  If this glTF node is a light, the index of the GLTFLight in the GLTFState that describes the light's
+   --  properties. If -1, this node is not a light.
    function Get_Light (Self : Godot.GLTFNode.GLTFNode) return Integer;
 
+   --  If this glTF node is a light, the index of the GLTFLight in the GLTFState that describes the light's
+   --  properties. If -1, this node is not a light.
    procedure Set_Light (Self : Godot.GLTFNode.GLTFNode; Light : Integer);
 
+   --  If true, the GLTF node is visible. If false, the GLTF node is not visible. This is converted to the
+   --  Node3D.visible property in the Godot scene, and is exported to KHR_node_visibility when false.
    function Get_Visible (Self : Godot.GLTFNode.GLTFNode) return Boolean;
 
+   --  If true, the GLTF node is visible. If false, the GLTF node is not visible. This is converted to the
+   --  Node3D.visible property in the Godot scene, and is exported to KHR_node_visibility when false.
    procedure Set_Visible (Self : Godot.GLTFNode.GLTFNode; Visible : Boolean);
 
+   --  Gets additional arbitrary data in this GLTFNode instance. This can be used to keep per-node state data in
+   --  GLTFDocumentExtension classes, which is important because they are stateless.
+   --  The argument should be the GLTFDocumentExtension name (does not have to match the extension name in the
+   --  glTF file), and the return value can be anything you set. If nothing was set, the return value is null.
    function Get_Additional_Data
      (Self           : Godot.GLTFNode.GLTFNode;
       Extension_Name : Godot.StringName) return Godot.Variant;
 
+   --  Sets additional arbitrary data in this GLTFNode instance. This can be used to keep per-node state data in
+   --  GLTFDocumentExtension classes, which is important because they are stateless.
+   --  The first argument should be the GLTFDocumentExtension name (does not have to match the extension name in
+   --  the glTF file), and the second argument can be anything you want.
    procedure Set_Additional_Data
      (Self            : Godot.GLTFNode.GLTFNode;
       Extension_Name  : Godot.StringName;
       Additional_Data : Godot.Variant);
 
+   --  Returns the NodePath that this GLTF node will have in the Godot scene tree after being imported. This is
+   --  useful when importing glTF object model pointers with GLTFObjectModelProperty, for handling extensions
+   --  such as KHR_animation_pointer or KHR_interactivity.
+   --  If Handle_Skeletons is true, paths to skeleton bone glTF nodes will be resolved properly. For example, a
+   --  path that would be ^"A/B/C/Bone1/Bone2/Bone3" if false will become ^"A/B/C/Skeleton3D:Bone3".
    function Get_Scene_Node_Path
      (Self             : Godot.GLTFNode.GLTFNode;
       Gltf_State       : Godot.GLTFState.GLTFState'Class;
@@ -98,16 +165,26 @@ package Godot.GLTFNode is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

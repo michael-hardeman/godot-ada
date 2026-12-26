@@ -11,37 +11,67 @@ limited with Godot.Skeleton3D;
 
 package Godot.BoneAttachment3D is
 
+   --  ? node that dynamically copies or overrides the 3D transform of a bone in its parent Skeleton3D.
+   --
+   --  This node selects a bone in a Skeleton3D and attaches to it. This means that the BoneAttachment3D node
+   --  will either dynamically copy or override the 3D transform of the selected bone.
    type BoneAttachment3D is new Godot.Node3D.Node3D with null record;
 
    --  A new BoneAttachment3D, like BoneAttachment3D.new () in GDScript.
    function Create return BoneAttachment3D'Class;
 
+   --  Returns the parent or external Skeleton3D node if it exists, otherwise returns null.
    function Get_Skeleton (Self : Godot.BoneAttachment3D.BoneAttachment3D) return Godot.Skeleton3D.Skeleton3D'Class;
 
+   --  The name of the attached bone.
    procedure Set_Bone_Name (Self : Godot.BoneAttachment3D.BoneAttachment3D; Bone_Name : Godot.GString);
 
+   --  The name of the attached bone.
    function Get_Bone_Name (Self : Godot.BoneAttachment3D.BoneAttachment3D) return Godot.GString;
 
+   --  The index of the attached bone.
    procedure Set_Bone_Idx (Self : Godot.BoneAttachment3D.BoneAttachment3D; Bone_Idx : Integer);
 
+   --  The index of the attached bone.
    function Get_Bone_Idx (Self : Godot.BoneAttachment3D.BoneAttachment3D) return Integer;
 
+   --  A function that is called automatically when the Skeleton3D is updated. This function is where the
+   --  BoneAttachment3D node updates its position so it is correctly bound when it is not set to override the
+   --  bone pose.
    procedure On_Skeleton_Update (Self : Godot.BoneAttachment3D.BoneAttachment3D);
 
+   --  Whether the BoneAttachment3D node will override the bone pose of the bone it is attached to. When set to
+   --  true, the BoneAttachment3D node can change the pose of the bone. When set to false, the BoneAttachment3D
+   --  will always be set to the bone's transform.
+   --  Note: This override performs interruptively in the skeleton update process using signals due to the old
+   --  design. It may cause unintended behavior when used at the same time with SkeletonModifier3D.
    procedure Set_Override_Pose (Self : Godot.BoneAttachment3D.BoneAttachment3D; Override_Pose : Boolean);
 
+   --  Whether the BoneAttachment3D node will override the bone pose of the bone it is attached to. When set to
+   --  true, the BoneAttachment3D node can change the pose of the bone. When set to false, the BoneAttachment3D
+   --  will always be set to the bone's transform.
+   --  Note: This override performs interruptively in the skeleton update process using signals due to the old
+   --  design. It may cause unintended behavior when used at the same time with SkeletonModifier3D.
    function Get_Override_Pose (Self : Godot.BoneAttachment3D.BoneAttachment3D) return Boolean;
 
+   --  Whether the BoneAttachment3D node will use an external Skeleton3D node rather than attempting to use its
+   --  parent node as the Skeleton3D. When set to true, the BoneAttachment3D node will use the external
+   --  Skeleton3D node set in external_skeleton.
    procedure Set_Use_External_Skeleton
      (Self                  : Godot.BoneAttachment3D.BoneAttachment3D;
       Use_External_Skeleton : Boolean);
 
+   --  Whether the BoneAttachment3D node will use an external Skeleton3D node rather than attempting to use its
+   --  parent node as the Skeleton3D. When set to true, the BoneAttachment3D node will use the external
+   --  Skeleton3D node set in external_skeleton.
    function Get_Use_External_Skeleton (Self : Godot.BoneAttachment3D.BoneAttachment3D) return Boolean;
 
+   --  The NodePath to the external Skeleton3D node.
    procedure Set_External_Skeleton
      (Self              : Godot.BoneAttachment3D.BoneAttachment3D;
       External_Skeleton : Godot.NodePath);
 
+   --  The NodePath to the external Skeleton3D node.
    function Get_External_Skeleton (Self : Godot.BoneAttachment3D.BoneAttachment3D) return Godot.NodePath;
 
    --  Make Extended, an Ada type derived from BoneAttachment3D, a new Godot class named Name. Give the
@@ -56,47 +86,82 @@ package Godot.BoneAttachment3D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

@@ -10,27 +10,73 @@ limited with Godot.Image;
 
 package Godot.HeightMapShape3D is
 
+   --  A 3D heightmap shape used for physics collision.
+   --
+   --  A 3D heightmap shape, intended for use in physics to provide a shape for a CollisionShape3D. This type is
+   --  most commonly used for terrain with vertices placed in a fixed-width grid.
+   --  The heightmap is represented as a 2D grid of height values, which represent the position of grid points on
+   --  the Y axis. Grid points are spaced 1 unit apart on the X and Z axes, and the grid is centered on the
+   --  origin of the CollisionShape3D node. Internally, each grid square is divided into two triangles.
+   --  Due to the nature of the heightmap, it cannot be used to model overhangs or caves, which would require
+   --  multiple vertices at the same vertical location. Holes can be punched through the collision by assigning
+   --  @GDScript.NAN to the height of the desired vertices. You could then insert meshes with their own separate
+   --  collision to provide overhangs, caves, and so on.
+   --  Performance: HeightMapShape3D is faster to check collisions against than ConcavePolygonShape3D, but it is
+   --  significantly slower than primitive shapes like BoxShape3D.
+   --  A heightmap collision shape can also be built by using an Image reference:
+   --
+   --    var heightmap_texture = ResourceLoader.load("res://heightmap_image.exr")
+   --    var heightmap_image = heightmap_texture.get_image()
+   --    heightmap_image.convert(Image.FORMAT_RF)
+   --
+   --    var height_min = 0.0
+   --    var height_max = 10.0
+   --
+   --    update_map_data_from_image(heightmap_image, height_min, height_max)
+   --
+   --  Note: If you need to use a spacing different than 1 unit, you can adjust the Node3D.scale of the shape.
+   --  However, keep in mind that GodotPhysics3D does not support non-uniform scaling: you'll need to scale the Y
+   --  axis by the same amount as the X and Z axes, which means the values in map_data will need to be pre-scaled
+   --  by the inverse of that scale. Also note that GodotPhysics3D does not support scaling at all for dynamic
+   --  bodies (that is, non-frozen RigidBody3D nodes); to use a scaled HeightMapShape3D with those, you will need
+   --  to use Jolt Physics.
    type HeightMapShape3D is new Godot.Shape3D.Shape3D with null record;
 
    --  A new HeightMapShape3D, like HeightMapShape3D.new () in GDScript.
    function Create return HeightMapShape3D'Class;
 
+   --  Number of vertices in the width of the heightmap. Changing this will resize the map_data.
    procedure Set_Map_Width (Self : Godot.HeightMapShape3D.HeightMapShape3D; Width : Integer);
 
+   --  Number of vertices in the width of the heightmap. Changing this will resize the map_data.
    function Get_Map_Width (Self : Godot.HeightMapShape3D.HeightMapShape3D) return Integer;
 
+   --  Number of vertices in the depth of the heightmap. Changing this will resize the map_data.
    procedure Set_Map_Depth (Self : Godot.HeightMapShape3D.HeightMapShape3D; Height : Integer);
 
+   --  Number of vertices in the depth of the heightmap. Changing this will resize the map_data.
    function Get_Map_Depth (Self : Godot.HeightMapShape3D.HeightMapShape3D) return Integer;
 
+   --  Heightmap data. The array's size must be equal to map_width multiplied by map_depth.
    procedure Set_Map_Data (Self : Godot.HeightMapShape3D.HeightMapShape3D; Data : Godot.PackedFloat32Array);
 
+   --  Heightmap data. The array's size must be equal to map_width multiplied by map_depth.
    function Get_Map_Data (Self : Godot.HeightMapShape3D.HeightMapShape3D) return Godot.PackedFloat32Array;
 
+   --  Returns the smallest height value found in map_data. Recalculates only when map_data changes.
    function Get_Min_Height (Self : Godot.HeightMapShape3D.HeightMapShape3D) return Float;
 
+   --  Returns the largest height value found in map_data. Recalculates only when map_data changes.
    function Get_Max_Height (Self : Godot.HeightMapShape3D.HeightMapShape3D) return Float;
 
+   --  Updates map_data with data read from an Image reference. Automatically resizes heightmap map_width and
+   --  map_depth to fit the full image width and height.
+   --  The image needs to be in either Image.FORMAT_RF (32 bit), Image.FORMAT_RH (16 bit), or Image.FORMAT_R8 (8
+   --  bit).
+   --  Each image pixel is read in as a float on the range from 0.0 (black pixel) to 1.0 (white pixel). This
+   --  range value gets remapped to Height_Min and Height_Max to form the final height value.
+   --  Note: Using a heightmap with 16-bit or 32-bit data, stored in EXR or HDR format is recommended. Using
+   --  8-bit height data, or a format like PNG that Godot imports as 8-bit, will result in a terraced terrain.
    procedure Update_Map_Data_From_Image
      (Self        : Godot.HeightMapShape3D.HeightMapShape3D;
       Image_Value : Godot.Image.Image'Class;
@@ -49,16 +95,26 @@ package Godot.HeightMapShape3D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

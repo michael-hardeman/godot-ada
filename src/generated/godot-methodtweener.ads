@@ -10,19 +10,32 @@ limited with Godot.Tween;
 
 package Godot.MethodTweener is
 
+   --  Interpolates an abstract value and supplies it to a method called over time.
+   --
+   --  MethodTweener is similar to a combination of CallbackTweener and PropertyTweener. It calls a method
+   --  providing an interpolated value as a parameter. See Tween.Tween_Method for more usage information.
+   --  The tweener will finish automatically if the callback's target object is freed.
+   --  Note: Tween.Tween_Method is the only correct way to create MethodTweener. Any MethodTweener created
+   --  manually will not function correctly.
    type MethodTweener is new Godot.Tweener.Tweener with null record;
 
    --  A new MethodTweener, like MethodTweener.new () in GDScript.
    function Create return MethodTweener'Class;
 
+   --  Sets the time in seconds after which the MethodTweener will start interpolating. By default there's no
+   --  delay.
    function Set_Delay
      (Self        : Godot.MethodTweener.MethodTweener;
       Delay_Value : Long_Float) return Godot.MethodTweener.MethodTweener'Class;
 
+   --  Sets the type of used transition from Tween.TransitionType. If not set, the default transition is used
+   --  from the Tween that contains this Tweener.
    function Set_Trans
      (Self  : Godot.MethodTweener.MethodTweener;
       Trans : Godot.Tween.TransitionType) return Godot.MethodTweener.MethodTweener'Class;
 
+   --  Sets the type of used easing from Tween.EaseType. If not set, the default easing is used from the Tween
+   --  that contains this Tweener.
    function Set_Ease
      (Self : Godot.MethodTweener.MethodTweener;
       Ease : Godot.Tween.EaseType) return Godot.MethodTweener.MethodTweener'Class;

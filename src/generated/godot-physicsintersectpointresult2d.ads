@@ -11,33 +11,47 @@ with Interfaces;
 
 package Godot.PhysicsIntersectPointResult2D is
 
+   --  Stores the results of a point intersection query.
+   --
+   --  This class contains the intersection information produced by
+   --  PhysicsDirectSpaceState2D.Intersect_Point_Into.
+   --  It stores up to a user-defined number of overlapping shapes.
+   --  Note: For optimal performance results, it is recommended to create this object in advance, store it, and
+   --  reuse it for every subsequent query.
    type PhysicsIntersectPointResult2D is new Godot.RefCounted.RefCounted with null record;
 
    --  A new PhysicsIntersectPointResult2D, like PhysicsIntersectPointResult2D.new () in GDScript.
    function Create return PhysicsIntersectPointResult2D'Class;
 
+   --  The maximum number of intersections this result object can store.
    function Get_Max_Intersections
      (Self : Godot.PhysicsIntersectPointResult2D.PhysicsIntersectPointResult2D) return Integer;
 
+   --  The maximum number of intersections this result object can store.
    procedure Set_Max_Intersections
      (Self              : Godot.PhysicsIntersectPointResult2D.PhysicsIntersectPointResult2D;
       Max_Intersections : Integer);
 
+   --  Returns the number of shapes that intersect the queried point.
    function Get_Intersection_Count
      (Self : Godot.PhysicsIntersectPointResult2D.PhysicsIntersectPointResult2D) return Integer;
 
+   --  The colliding object's ID.
    function Get_Collider_Id
      (Self               : Godot.PhysicsIntersectPointResult2D.PhysicsIntersectPointResult2D;
       Intersection_Index : Integer) return Interfaces.Unsigned_64;
 
+   --  The intersecting object's RID.
    function Get_Collider_Rid
      (Self               : Godot.PhysicsIntersectPointResult2D.PhysicsIntersectPointResult2D;
       Intersection_Index : Integer) return Godot.RID;
 
+   --  The colliding object.
    function Get_Collider
      (Self               : Godot.PhysicsIntersectPointResult2D.PhysicsIntersectPointResult2D;
       Intersection_Index : Integer) return Godot.Object.Object'Class;
 
+   --  The shape index of the colliding shape.
    function Get_Collider_Shape
      (Self               : Godot.PhysicsIntersectPointResult2D.PhysicsIntersectPointResult2D;
       Intersection_Index : Integer) return Integer;

@@ -10,35 +10,46 @@ limited with Godot.RenderingDevice;
 
 package Godot.RDPipelineColorBlendState is
 
+   --  Pipeline color blend state (used by RenderingDevice).
+   --
+   --  This object is used by RenderingDevice.
    type RDPipelineColorBlendState is new Godot.RefCounted.RefCounted with null record;
 
    --  A new RDPipelineColorBlendState, like RDPipelineColorBlendState.new () in GDScript.
    function Create return RDPipelineColorBlendState'Class;
 
+   --  If true, performs the logic operation defined in logic_op.
    procedure Set_Enable_Logic_Op
      (Self     : Godot.RDPipelineColorBlendState.RDPipelineColorBlendState;
       P_Member : Boolean);
 
+   --  If true, performs the logic operation defined in logic_op.
    function Get_Enable_Logic_Op (Self : Godot.RDPipelineColorBlendState.RDPipelineColorBlendState) return Boolean;
 
+   --  The logic operation to perform for blending. Only effective if enable_logic_op is true.
    procedure Set_Logic_Op
      (Self     : Godot.RDPipelineColorBlendState.RDPipelineColorBlendState;
       P_Member : Godot.RenderingDevice.LogicOperation);
 
+   --  The logic operation to perform for blending. Only effective if enable_logic_op is true.
    function Get_Logic_Op
      (Self : Godot.RDPipelineColorBlendState.RDPipelineColorBlendState) return Godot.RenderingDevice.LogicOperation;
 
+   --  The constant color to blend with. See also RenderingDevice.Draw_List_Set_Blend_Constants.
    procedure Set_Blend_Constant
      (Self     : Godot.RDPipelineColorBlendState.RDPipelineColorBlendState;
       P_Member : Godot.Color);
 
+   --  The constant color to blend with. See also RenderingDevice.Draw_List_Set_Blend_Constants.
    function Get_Blend_Constant (Self : Godot.RDPipelineColorBlendState.RDPipelineColorBlendState) return Godot.Color;
 
+   --  The attachments that are blended together.
    --  Godot types: Attachments is Array[RDPipelineColorBlendStateAttachment].
    procedure Set_Attachments
      (Self        : Godot.RDPipelineColorBlendState.RDPipelineColorBlendState;
       Attachments : Godot.GArray);
 
+   --  The attachments that are blended together.
    --  Godot types: the result is Array[RDPipelineColorBlendStateAttachment].
    function Get_Attachments (Self : Godot.RDPipelineColorBlendState.RDPipelineColorBlendState) return Godot.GArray;
 

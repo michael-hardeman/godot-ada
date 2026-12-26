@@ -10,64 +10,102 @@ limited with Godot.SkeletonModificationStack2D;
 
 package Godot.SkeletonModification2DTwoBoneIK is
 
+   --  A modification that rotates two bones using the law of cosines to reach the target.
+   --
+   --  This SkeletonModification2D uses an algorithm typically called TwoBoneIK. This algorithm works by
+   --  leveraging the law of cosines and the lengths of the bones to figure out what rotation the bones currently
+   --  have, and what rotation they need to make a complete triangle, where the first bone, the second bone, and
+   --  the target form the three vertices of the triangle. Because the algorithm works by making a triangle, it
+   --  can only operate on two bones.
+   --  TwoBoneIK is great for arms, legs, and really any joints that can be represented by just two bones that
+   --  bend to reach a target. This solver is more lightweight than SkeletonModification2DFABRIK, but gives
+   --  similar, natural looking results.
    type SkeletonModification2DTwoBoneIK is new Godot.SkeletonModification2D.SkeletonModification2D with null record;
 
    --  A new SkeletonModification2DTwoBoneIK, like SkeletonModification2DTwoBoneIK.new () in GDScript.
    function Create return SkeletonModification2DTwoBoneIK'Class;
 
+   --  The NodePath to the node that is the target for the TwoBoneIK modification. This node is what the
+   --  modification will use when bending the Bone2D nodes.
    procedure Set_Target_Node
      (Self            : Godot.SkeletonModification2DTwoBoneIK.SkeletonModification2DTwoBoneIK;
       Target_Nodepath : Godot.NodePath);
 
+   --  The NodePath to the node that is the target for the TwoBoneIK modification. This node is what the
+   --  modification will use when bending the Bone2D nodes.
    function Get_Target_Node
      (Self : Godot.SkeletonModification2DTwoBoneIK.SkeletonModification2DTwoBoneIK) return Godot.NodePath;
 
+   --  The minimum distance the target can be at. If the target is closer than this distance, the modification
+   --  will solve as if it's at this minimum distance. When set to 0, the modification will solve without
+   --  distance constraints.
    procedure Set_Target_Minimum_Distance
      (Self             : Godot.SkeletonModification2DTwoBoneIK.SkeletonModification2DTwoBoneIK;
       Minimum_Distance : Float);
 
+   --  The minimum distance the target can be at. If the target is closer than this distance, the modification
+   --  will solve as if it's at this minimum distance. When set to 0, the modification will solve without
+   --  distance constraints.
    function Get_Target_Minimum_Distance
      (Self : Godot.SkeletonModification2DTwoBoneIK.SkeletonModification2DTwoBoneIK) return Float;
 
+   --  The maximum distance the target can be at. If the target is farther than this distance, the modification
+   --  will solve as if it's at this maximum distance. When set to 0, the modification will solve without
+   --  distance constraints.
    procedure Set_Target_Maximum_Distance
      (Self             : Godot.SkeletonModification2DTwoBoneIK.SkeletonModification2DTwoBoneIK;
       Maximum_Distance : Float);
 
+   --  The maximum distance the target can be at. If the target is farther than this distance, the modification
+   --  will solve as if it's at this maximum distance. When set to 0, the modification will solve without
+   --  distance constraints.
    function Get_Target_Maximum_Distance
      (Self : Godot.SkeletonModification2DTwoBoneIK.SkeletonModification2DTwoBoneIK) return Float;
 
+   --  If true, the bones in the modification will bend outward as opposed to inwards when contracting. If false,
+   --  the bones will bend inwards when contracting.
    procedure Set_Flip_Bend_Direction
      (Self           : Godot.SkeletonModification2DTwoBoneIK.SkeletonModification2DTwoBoneIK;
       Flip_Direction : Boolean);
 
+   --  If true, the bones in the modification will bend outward as opposed to inwards when contracting. If false,
+   --  the bones will bend inwards when contracting.
    function Get_Flip_Bend_Direction
      (Self : Godot.SkeletonModification2DTwoBoneIK.SkeletonModification2DTwoBoneIK) return Boolean;
 
+   --  Sets the Bone2D node that is being used as the first bone in the TwoBoneIK modification.
    procedure Set_Joint_One_Bone_2d_Node
      (Self         : Godot.SkeletonModification2DTwoBoneIK.SkeletonModification2DTwoBoneIK;
       Bone_2d_Node : Godot.NodePath);
 
+   --  Returns the Bone2D node that is being used as the first bone in the TwoBoneIK modification.
    function Get_Joint_One_Bone_2d_Node
      (Self : Godot.SkeletonModification2DTwoBoneIK.SkeletonModification2DTwoBoneIK) return Godot.NodePath;
 
+   --  Sets the index of the Bone2D node that is being used as the first bone in the TwoBoneIK modification.
    procedure Set_Joint_One_Bone_Idx
      (Self     : Godot.SkeletonModification2DTwoBoneIK.SkeletonModification2DTwoBoneIK;
       Bone_Idx : Integer);
 
+   --  Returns the index of the Bone2D node that is being used as the first bone in the TwoBoneIK modification.
    function Get_Joint_One_Bone_Idx
      (Self : Godot.SkeletonModification2DTwoBoneIK.SkeletonModification2DTwoBoneIK) return Integer;
 
+   --  Sets the Bone2D node that is being used as the second bone in the TwoBoneIK modification.
    procedure Set_Joint_Two_Bone_2d_Node
      (Self         : Godot.SkeletonModification2DTwoBoneIK.SkeletonModification2DTwoBoneIK;
       Bone_2d_Node : Godot.NodePath);
 
+   --  Returns the Bone2D node that is being used as the second bone in the TwoBoneIK modification.
    function Get_Joint_Two_Bone_2d_Node
      (Self : Godot.SkeletonModification2DTwoBoneIK.SkeletonModification2DTwoBoneIK) return Godot.NodePath;
 
+   --  Sets the index of the Bone2D node that is being used as the second bone in the TwoBoneIK modification.
    procedure Set_Joint_Two_Bone_Idx
      (Self     : Godot.SkeletonModification2DTwoBoneIK.SkeletonModification2DTwoBoneIK;
       Bone_Idx : Integer);
 
+   --  Returns the index of the Bone2D node that is being used as the second bone in the TwoBoneIK modification.
    function Get_Joint_Two_Bone_Idx
      (Self : Godot.SkeletonModification2DTwoBoneIK.SkeletonModification2DTwoBoneIK) return Integer;
 
@@ -83,27 +121,44 @@ package Godot.SkeletonModification2DTwoBoneIK is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Executes the given modification. This is where the modification performs whatever function it is
+      --  designed to do. (Godot's _execute; in full: Godot.SkeletonModification2D.Extension)
       Execute :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the modification is setup. This is where the modification performs initialization.
+      --  (Godot's _setup_modification; in full: Godot.SkeletonModification2D.Extension)
       Setup_Modification :
         access procedure
           (Self               : in out Extended;
            Modification_Stack : Godot.SkeletonModificationStack2D.SkeletonModificationStack2D'Class) := null;
+      --  Used for drawing editor-only modification gizmos. This function will only be called in the Godot
+      --  editor and can be overridden to draw custom gizmos. (Godot's _draw_editor_gizmo; in full:
+      --  Godot.SkeletonModification2D.Extension)
       Draw_Editor_Gizmo :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

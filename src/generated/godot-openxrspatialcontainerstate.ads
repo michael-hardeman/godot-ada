@@ -9,10 +9,16 @@ with Godot.Signals;
 
 package Godot.OpenXRSpatialContainerState is
 
+   --  An object representing the state of an OpenXR spatial container.
+   --
+   --  The OpenXRSpatialContainerState object holds information about the current state of a spatial container,
+   --  including its visibility, interactability, and bounds mode.
    type OpenXRSpatialContainerState is new Godot.RefCounted.RefCounted with null record;
 
    type BoundsMode is
+      --  The spatial container is in bounded mode.
      (BOUNDS_MODE_BOUNDED,
+      --  The spatial container is in immersive mode.
       BOUNDS_MODE_IMMERSIVE);
    for BoundsMode use
      (BOUNDS_MODE_BOUNDED => 0,
@@ -22,12 +28,15 @@ package Godot.OpenXRSpatialContainerState is
    --  A new OpenXRSpatialContainerState, like OpenXRSpatialContainerState.new () in GDScript.
    function Create return OpenXRSpatialContainerState'Class;
 
+   --  Returns the current bounds mode of the spatial container.
    function Get_Bounds_Mode
      (Self : Godot.OpenXRSpatialContainerState.OpenXRSpatialContainerState)
      return Godot.OpenXRSpatialContainerState.BoundsMode;
 
+   --  Returns the current interactability of the spatial container.
    function Is_Interactable (Self : Godot.OpenXRSpatialContainerState.OpenXRSpatialContainerState) return Boolean;
 
+   --  Returns the current visibility state of the spatial container.
    function Is_Visible (Self : Godot.OpenXRSpatialContainerState.OpenXRSpatialContainerState) return Boolean;
 
    --  Make Extended, an Ada type derived from OpenXRSpatialContainerState, a new Godot class named Name. Give

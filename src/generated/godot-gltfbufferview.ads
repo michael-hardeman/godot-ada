@@ -10,41 +10,79 @@ limited with Godot.GLTFState;
 
 package Godot.GLTFBufferView is
 
+   --  Represents a glTF buffer view.
+   --
+   --  GLTFBufferView is a data structure representing a glTF bufferView that would be found in the "bufferViews"
+   --  array. A buffer is a blob of binary data. A buffer view is a slice of a buffer that can be used to
+   --  identify and extract data from the buffer.
+   --  Most custom uses of buffers only need to use the buffer, byte_length, and byte_offset. The byte_stride and
+   --  indices properties are for more advanced use cases such as interleaved mesh data encoded for the GPU.
    type GLTFBufferView is new Godot.Resource.Resource with null record;
 
    --  A new GLTFBufferView, like GLTFBufferView.new () in GDScript.
    function Create return GLTFBufferView'Class;
 
+   --  Loads the buffer view data from the buffer referenced by this buffer view in the given GLTFState.
+   --  Interleaved data with a byte stride is not yet supported by this method. The data is returned as a
+   --  PackedByteArray.
    function Load_Buffer_View_Data
      (Self  : Godot.GLTFBufferView.GLTFBufferView;
       State : Godot.GLTFState.GLTFState'Class) return Godot.PackedByteArray;
 
+   --  Creates a new GLTFBufferView instance by parsing the given Dictionary.
    function From_Dictionary (Dictionary_Value : Godot.Dictionary) return Godot.GLTFBufferView.GLTFBufferView'Class;
 
+   --  Serializes this GLTFBufferView instance into a Dictionary.
    function To_Dictionary (Self : Godot.GLTFBufferView.GLTFBufferView) return Godot.Dictionary;
 
+   --  The index of the buffer this buffer view is referencing. If -1, this buffer view is not referencing any
+   --  buffer.
    function Get_Buffer (Self : Godot.GLTFBufferView.GLTFBufferView) return Integer;
 
+   --  The index of the buffer this buffer view is referencing. If -1, this buffer view is not referencing any
+   --  buffer.
    procedure Set_Buffer (Self : Godot.GLTFBufferView.GLTFBufferView; Buffer : Integer);
 
+   --  The offset, in bytes, from the start of the buffer to the start of this buffer view.
    function Get_Byte_Offset (Self : Godot.GLTFBufferView.GLTFBufferView) return Long_Long_Integer;
 
+   --  The offset, in bytes, from the start of the buffer to the start of this buffer view.
    procedure Set_Byte_Offset (Self : Godot.GLTFBufferView.GLTFBufferView; Byte_Offset : Long_Long_Integer);
 
+   --  The length, in bytes, of this buffer view. If 0, this buffer view is empty.
    function Get_Byte_Length (Self : Godot.GLTFBufferView.GLTFBufferView) return Long_Long_Integer;
 
+   --  The length, in bytes, of this buffer view. If 0, this buffer view is empty.
    procedure Set_Byte_Length (Self : Godot.GLTFBufferView.GLTFBufferView; Byte_Length : Long_Long_Integer);
 
+   --  The stride, in bytes, between interleaved data. If -1, this buffer view is not interleaved.
    function Get_Byte_Stride (Self : Godot.GLTFBufferView.GLTFBufferView) return Long_Long_Integer;
 
+   --  The stride, in bytes, between interleaved data. If -1, this buffer view is not interleaved.
    procedure Set_Byte_Stride (Self : Godot.GLTFBufferView.GLTFBufferView; Byte_Stride : Long_Long_Integer);
 
+   --  true if the GLTFBufferView's OpenGL GPU buffer type is an ELEMENT_ARRAY_BUFFER used for vertex indices
+   --  (integer constant 34963). false if the buffer type is any other value. See Buffers, BufferViews, and
+   --  Accessors (https://github.com/KhronosGroup/glTF-Tutorials/blob/master/gltfTutorial/gltfTutorial_005_Buffer
+   --  sBufferViewsAccessors.md) for possible values. This property is set on import and used on export.
    function Get_Indices (Self : Godot.GLTFBufferView.GLTFBufferView) return Boolean;
 
+   --  true if the GLTFBufferView's OpenGL GPU buffer type is an ELEMENT_ARRAY_BUFFER used for vertex indices
+   --  (integer constant 34963). false if the buffer type is any other value. See Buffers, BufferViews, and
+   --  Accessors (https://github.com/KhronosGroup/glTF-Tutorials/blob/master/gltfTutorial/gltfTutorial_005_Buffer
+   --  sBufferViewsAccessors.md) for possible values. This property is set on import and used on export.
    procedure Set_Indices (Self : Godot.GLTFBufferView.GLTFBufferView; Indices : Boolean);
 
+   --  true if the GLTFBufferView's OpenGL GPU buffer type is an ARRAY_BUFFER used for vertex attributes (integer
+   --  constant 34962). false if the buffer type is any other value. See Buffers, BufferViews, and Accessors (htt
+   --  ps://github.com/KhronosGroup/glTF-Tutorials/blob/master/gltfTutorial/gltfTutorial_005_BuffersBufferViewsAc
+   --  cessors.md) for possible values. This property is set on import and used on export.
    function Get_Vertex_Attributes (Self : Godot.GLTFBufferView.GLTFBufferView) return Boolean;
 
+   --  true if the GLTFBufferView's OpenGL GPU buffer type is an ARRAY_BUFFER used for vertex attributes (integer
+   --  constant 34962). false if the buffer type is any other value. See Buffers, BufferViews, and Accessors (htt
+   --  ps://github.com/KhronosGroup/glTF-Tutorials/blob/master/gltfTutorial/gltfTutorial_005_BuffersBufferViewsAc
+   --  cessors.md) for possible values. This property is set on import and used on export.
    procedure Set_Vertex_Attributes (Self : Godot.GLTFBufferView.GLTFBufferView; Is_Attributes : Boolean);
 
    --  Make Extended, an Ada type derived from GLTFBufferView, a new Godot class named Name. Give the procedures
@@ -58,16 +96,26 @@ package Godot.GLTFBufferView is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

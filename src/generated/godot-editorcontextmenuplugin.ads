@@ -12,16 +12,56 @@ limited with Godot.Texture2D;
 
 package Godot.EditorContextMenuPlugin is
 
+   --  Plugin for adding custom context menus in the editor.
+   --
+   --  EditorContextMenuPlugin allows for the addition of custom options in the editor's context menu. Register
+   --  them with EditorPlugin.Add_Context_Menu_Plugin.
+   --  See ContextMenuSlot for the list of available areas where context menu plugins are supported.
    type EditorContextMenuPlugin is new Godot.RefCounted.RefCounted with null record;
 
    type ContextMenuSlot is
+      --  Context menu of Scene dock. The data Dictionary contains:
+      --  &"selected_nodes": Array[Node] - The list of currently selected nodes (same as
+      --  EditorSelection.Get_Top_Selected_Nodes).
      (CONTEXT_SLOT_SCENE_TREE,
+      --  Context menu of FileSystem dock. The data Dictionary contains:
+      --  &"selected_files": PackedStringArray - The list of selected files.
       CONTEXT_SLOT_FILESYSTEM,
+      --  Context menu of Script editor's script tabs and Shader editor's shader tabs. The data Dictionary
+      --  contains:
+      --  &"selected_resource": Resource - The currently selected resource. Can be a Script, a Shader, a text
+      --  file, or null in case of help pages.
+      --  &"path": String - The path of the selected file. If a help page is selected, the path will be the
+      --  name of the opened class, prefixed with help:.
       CONTEXT_SLOT_SCRIPT_EDITOR,
+      --  The "Create..." submenu of FileSystem dock's context menu, or the "New" section of the main context
+      --  menu when empty space is clicked. The data Dictionary contains:
+      --  &"base_directory": String - Path to the base directory where a file should be created.
+      --  &"needs_prefix": bool - Whether the option needs a "New" prefix (for consistency with native
+      --  options).
+      --
+      --    func _get_menu_options(data):
+      --        if data["needs_prefix"]:
+      --            add_context_menu_item("New Image File...", create_image)
+      --        else:
+      --            add_context_menu_item("Image File...", create_image)
       CONTEXT_SLOT_FILESYSTEM_CREATE,
+      --  Context menu of Script editor's code editor. The data Dictionary contains:
+      --  &"code_edit": CodeEdit - The code editor instance.
+      --  &"file_path": String - Path to the currently edited file.
       CONTEXT_SLOT_SCRIPT_EDITOR_CODE,
+      --  Context menu of scene tabs. The data Dictionary contains:
+      --  &"selected_scene": String - Scene path of the selected/clicked scene tab. Empty if empty space was
+      --  clicked.
       CONTEXT_SLOT_SCENE_TABS,
+      --  Context menu of the 2D editor's viewport. The data Dictionary contains:
+      --  &"hovered_nodes": Array[CanvasItem] - The CanvasItem nodes under the cursor.
+      --  &"mouse_position": Vector2 - The local mouse position in the 2D scene.
       CONTEXT_SLOT_2D_EDITOR,
+      --  Context menu of an editor property in the inspector. The data Dictionary contains:
+      --  &"property": EditorProperty - The clicked EditorProperty object.
+      --  &"object": Object - The object edited by the inspector.
+      --  &"property_name": StringName - The name of the object's property that was clicked.
       CONTEXT_SLOT_INSPECTOR_PROPERTY);
    for ContextMenuSlot use
      (CONTEXT_SLOT_SCENE_TREE => 0,
@@ -37,11 +77,26 @@ package Godot.EditorContextMenuPlugin is
    --  A new EditorContextMenuPlugin, like EditorContextMenuPlugin.new () in GDScript.
    function Create return EditorContextMenuPlugin'Class;
 
+   --  Registers a shortcut associated with the plugin's context menu. This method should be called once (e.g. in
+   --  the plugin's Object.Init). Callback will be called when user presses the specified Shortcut while the
+   --  menu's context is in effect (e.g. FileSystem dock is focused). Callback should take single data
+   --  Dictionary, same as in Add_Context_Menu_Item.
+   --
+   --    func _init():
+   --        add_menu_shortcut(SHORTCUT, handle)
    procedure Add_Menu_Shortcut
      (Self           : Godot.EditorContextMenuPlugin.EditorContextMenuPlugin;
       Shortcut_Value : Godot.Shortcut.Shortcut'Class;
       Callback       : Godot.Callable);
 
+   --  Add custom option to the context menu of the plugin's specified slot. Callback should be a method that
+   --  takes a single argument of type Dictionary. It will be called when the option is activated and the data
+   --  received in the callback is the same as in Get_Menu_Options.
+   --
+   --    func _get_menu_options(data):
+   --        add_context_menu_item("File Custom options", handle, ICON)
+   --
+   --  If you want to assign shortcut to the menu item, use Add_Context_Menu_Item_From_Shortcut instead.
    procedure Add_Context_Menu_Item
      (Self     : Godot.EditorContextMenuPlugin.EditorContextMenuPlugin;
       Name     : Godot.GString;
@@ -54,6 +109,14 @@ package Godot.EditorContextMenuPlugin is
       Name     : Godot.GString;
       Callback : Godot.Callable);
 
+   --  Add custom option to the context menu of the plugin's specified slot. The option will have the Shortcut
+   --  assigned and reuse its callback. The shortcut has to be registered beforehand with Add_Menu_Shortcut.
+   --
+   --    func _init():
+   --        add_menu_shortcut(SHORTCUT, handle)
+   --
+   --    func _get_menu_options(paths):
+   --        add_context_menu_item_from_shortcut("File Custom options", SHORTCUT, ICON)
    procedure Add_Context_Menu_Item_From_Shortcut
      (Self           : Godot.EditorContextMenuPlugin.EditorContextMenuPlugin;
       Name           : Godot.GString;
@@ -66,6 +129,17 @@ package Godot.EditorContextMenuPlugin is
       Name           : Godot.GString;
       Shortcut_Value : Godot.Shortcut.Shortcut'Class);
 
+   --  Add a submenu to the context menu of the plugin's specified slot. The submenu is not automatically
+   --  handled, you need to connect to its signals yourself. Also the submenu is freed on every popup, so provide
+   --  a new PopupMenu every time.
+   --
+   --    func _get_menu_options(data):
+   --        var popup_menu = PopupMenu.new()
+   --        popup_menu.add_item("Blue")
+   --        popup_menu.add_item("White")
+   --        popup_menu.id_pressed.connect(_on_color_submenu_option)
+   --
+   --        add_context_submenu_item("Set Node Color", popup_menu)
    procedure Add_Context_Submenu_Item
      (Self : Godot.EditorContextMenuPlugin.EditorContextMenuPlugin;
       Name : Godot.GString;
@@ -90,10 +164,15 @@ package Godot.EditorContextMenuPlugin is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Called when creating a context menu, custom options can be added by using the Add_Context_Menu_Item
+      --  or Add_Context_Menu_Item_From_Shortcut functions. Data contains the context data, which differs
+      --  depending on the context menu slot. See the descriptions of ContextMenuSlot for more information.
       Get_Menu_Options :
         access procedure
           (Self : in out Extended;
            Data : Godot.Dictionary) := null;
+      --  Note: Implementing this method makes the shortcut callbacks receive legacy data (for compatibility
+      --  reasons).
       Popup_Menu :
         access procedure
           (Self  : in out Extended;

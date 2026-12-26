@@ -9,11 +9,18 @@ with Godot.VisualShaderNode;
 
 package Godot.VisualShaderNodeUIntFunc is
 
+   --  An unsigned scalar integer function to be used within the visual shader graph.
+   --
+   --  Accept an unsigned integer scalar (x) to the input port and transform it according to function.
    type VisualShaderNodeUIntFunc is new Godot.VisualShaderNode.VisualShaderNode with null record;
 
    type Function_Kind is
+      --  Negates the x using -(x).
      (FUNC_NEGATE,
+      --  Returns the result of bitwise NOT operation on the integer. Translates to ~a in the Godot Shader
+      --  Language.
       FUNC_BITWISE_NOT,
+      --  Represents the size of the Function enum.
       FUNC_MAX);
    for Function_Kind use
      (FUNC_NEGATE => 0,
@@ -24,10 +31,12 @@ package Godot.VisualShaderNodeUIntFunc is
    --  A new VisualShaderNodeUIntFunc, like VisualShaderNodeUIntFunc.new () in GDScript.
    function Create return VisualShaderNodeUIntFunc'Class;
 
+   --  A function to be applied to the scalar.
    procedure Set_Function
      (Self : Godot.VisualShaderNodeUIntFunc.VisualShaderNodeUIntFunc;
       Func : Godot.VisualShaderNodeUIntFunc.Function_Kind);
 
+   --  A function to be applied to the scalar.
    function Get_Function
      (Self : Godot.VisualShaderNodeUIntFunc.VisualShaderNodeUIntFunc)
      return Godot.VisualShaderNodeUIntFunc.Function_Kind;
@@ -44,16 +53,26 @@ package Godot.VisualShaderNodeUIntFunc is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

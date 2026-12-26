@@ -9,18 +9,31 @@ with Godot.VisualShaderNode;
 
 package Godot.VisualShaderNodeTransformOp is
 
+   --  A Transform3D operator to be used within the visual shader graph.
+   --
+   --  Applies operator to two transform (4x4 matrices) inputs.
    type VisualShaderNodeTransformOp is new Godot.VisualShaderNode.VisualShaderNode with null record;
 
    type Operator is
+      --  Multiplies transform a by the transform b.
      (OP_AxB,
+      --  Multiplies transform b by the transform a.
       OP_BxA,
+      --  Performs a component-wise multiplication of transform a by the transform b.
       OP_AxB_COMP,
+      --  Performs a component-wise multiplication of transform b by the transform a.
       OP_BxA_COMP,
+      --  Adds two transforms.
       OP_ADD,
+      --  Subtracts the transform a from the transform b.
       OP_A_MINUS_B,
+      --  Subtracts the transform b from the transform a.
       OP_B_MINUS_A,
+      --  Divides the transform a by the transform b.
       OP_A_DIV_B,
+      --  Divides the transform b by the transform a.
       OP_B_DIV_A,
+      --  Represents the size of the Operator enum.
       OP_MAX);
    for Operator use
      (OP_AxB => 0,
@@ -38,10 +51,12 @@ package Godot.VisualShaderNodeTransformOp is
    --  A new VisualShaderNodeTransformOp, like VisualShaderNodeTransformOp.new () in GDScript.
    function Create return VisualShaderNodeTransformOp'Class;
 
+   --  The type of the operation to be performed on the transforms.
    procedure Set_Operator
      (Self : Godot.VisualShaderNodeTransformOp.VisualShaderNodeTransformOp;
       Op   : Godot.VisualShaderNodeTransformOp.Operator);
 
+   --  The type of the operation to be performed on the transforms.
    function Get_Operator
      (Self : Godot.VisualShaderNodeTransformOp.VisualShaderNodeTransformOp)
      return Godot.VisualShaderNodeTransformOp.Operator;
@@ -58,16 +73,26 @@ package Godot.VisualShaderNodeTransformOp is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

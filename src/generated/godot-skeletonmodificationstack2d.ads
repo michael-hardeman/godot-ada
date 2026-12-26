@@ -11,56 +11,89 @@ limited with Godot.SkeletonModification2D;
 
 package Godot.SkeletonModificationStack2D is
 
+   --  A resource that holds a stack of SkeletonModification2Ds.
+   --
+   --  This resource is used by the Skeleton and holds a stack of SkeletonModification2Ds.
+   --  This controls the order of the modifications and how they are applied. Modification order is especially
+   --  important for full-body IK setups, as you need to execute the modifications in the correct order to get
+   --  the desired results. For example, you want to execute a modification on the spine before the arms on a
+   --  humanoid skeleton.
+   --  This resource also controls how strongly all of the modifications are applied to the Skeleton2D.
    type SkeletonModificationStack2D is new Godot.Resource.Resource with null record;
 
    --  A new SkeletonModificationStack2D, like SkeletonModificationStack2D.new () in GDScript.
    function Create return SkeletonModificationStack2D'Class;
 
+   --  Sets up the modification stack so it can execute. This function should be called by Skeleton2D and
+   --  shouldn't be manually called unless you know what you are doing.
    procedure Setup (Self : Godot.SkeletonModificationStack2D.SkeletonModificationStack2D);
 
+   --  Executes all of the SkeletonModification2Ds in the stack that use the same execution mode as the passed-in
+   --  Execution_Mode, starting from index 0 to modification_count.
+   --  Note: The order of the modifications can matter depending on the modifications. For example, modifications
+   --  on a spine should operate before modifications on the arms in order to get proper results.
    procedure Execute
      (Self           : Godot.SkeletonModificationStack2D.SkeletonModificationStack2D;
       Delta_Value    : Float;
       Execution_Mode : Integer);
 
+   --  Enables all SkeletonModification2Ds in the stack.
    procedure Enable_All_Modifications
      (Self    : Godot.SkeletonModificationStack2D.SkeletonModificationStack2D;
       Enabled : Boolean);
 
+   --  Returns the SkeletonModification2D at the passed-in index, Mod_Idx.
    function Get_Modification
      (Self    : Godot.SkeletonModificationStack2D.SkeletonModificationStack2D;
       Mod_Idx : Integer) return Godot.SkeletonModification2D.SkeletonModification2D'Class;
 
+   --  Adds the passed-in SkeletonModification2D to the stack.
    procedure Add_Modification
      (Self         : Godot.SkeletonModificationStack2D.SkeletonModificationStack2D;
       Modification : Godot.SkeletonModification2D.SkeletonModification2D'Class);
 
+   --  Deletes the SkeletonModification2D at the index position Mod_Idx, if it exists.
    procedure Delete_Modification
      (Self    : Godot.SkeletonModificationStack2D.SkeletonModificationStack2D;
       Mod_Idx : Integer);
 
+   --  Sets the modification at Mod_Idx to the passed-in modification, Modification.
    procedure Set_Modification
      (Self         : Godot.SkeletonModificationStack2D.SkeletonModificationStack2D;
       Mod_Idx      : Integer;
       Modification : Godot.SkeletonModification2D.SkeletonModification2D'Class);
 
+   --  The number of modifications in the stack.
    procedure Set_Modification_Count
      (Self  : Godot.SkeletonModificationStack2D.SkeletonModificationStack2D;
       Count : Integer);
 
+   --  The number of modifications in the stack.
    function Get_Modification_Count
      (Self : Godot.SkeletonModificationStack2D.SkeletonModificationStack2D) return Integer;
 
+   --  Returns a boolean that indicates whether the modification stack is setup and can execute.
    function Get_Is_Setup (Self : Godot.SkeletonModificationStack2D.SkeletonModificationStack2D) return Boolean;
 
+   --  If true, the modifications in the stack will be called. This is handled automatically through the
+   --  Skeleton2D node.
    procedure Set_Enabled (Self : Godot.SkeletonModificationStack2D.SkeletonModificationStack2D; Enabled : Boolean);
 
+   --  If true, the modifications in the stack will be called. This is handled automatically through the
+   --  Skeleton2D node.
    function Get_Enabled (Self : Godot.SkeletonModificationStack2D.SkeletonModificationStack2D) return Boolean;
 
+   --  The interpolation strength of the modifications in stack. A value of 0 will make it where the
+   --  modifications are not applied, a strength of 0.5 will be half applied, and a strength of 1 will allow the
+   --  modifications to be fully applied and override the Skeleton2D Bone2D poses.
    procedure Set_Strength (Self : Godot.SkeletonModificationStack2D.SkeletonModificationStack2D; Strength : Float);
 
+   --  The interpolation strength of the modifications in stack. A value of 0 will make it where the
+   --  modifications are not applied, a strength of 0.5 will be half applied, and a strength of 1 will allow the
+   --  modifications to be fully applied and override the Skeleton2D Bone2D poses.
    function Get_Strength (Self : Godot.SkeletonModificationStack2D.SkeletonModificationStack2D) return Float;
 
+   --  Returns the Skeleton2D node that the SkeletonModificationStack2D is bound to.
    function Get_Skeleton
      (Self : Godot.SkeletonModificationStack2D.SkeletonModificationStack2D) return Godot.Skeleton2D.Skeleton2D'Class;
 
@@ -76,16 +109,26 @@ package Godot.SkeletonModificationStack2D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

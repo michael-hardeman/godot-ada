@@ -10,6 +10,7 @@ Output:
 import math
 import pathlib
 import re
+import unicodedata
 
 from ada import LINE_LENGTH, RESERVED, GeneratorError, comment, header, mixed_case
 
@@ -119,6 +120,85 @@ class Names:
         if result.lower() in ("self", "result"):
             result += "_Value"
         return result
+
+
+# Godot's class reference is BBCode; Ada comments get plain ASCII text.
+DOC_ASCII = {"\u00d7": "x", "\u00b2": "^2", "\u00b3": "^3", "\u2192": "->", "\u2190": "<-", "\u22c5": "*",
+             "\u2264": "<=", "\u2265": ">=", "\u2260": "/=", "\u00b0": " degrees", "\u2013": "-", "\u2014": "-",
+             "\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"', "\u2026": "...", "\u00a0": " "}
+DOC_REFERENCES = r"method|member|signal|constant|enum|annotation|theme_item|constructor|operator|param"
+
+
+def code_text(lines):
+    """The lines without the comment lines, to look for the units they name."""
+    return "\n".join(line for line in lines if not line.lstrip().startswith("--"))
+
+
+def doc_ascii(text):
+    out = []
+    for character in unicodedata.normalize("NFKD", text):
+        if ord(character) < 128:
+            out.append(character)
+        elif character in DOC_ASCII:
+            out.append(DOC_ASCII[character])
+        elif unicodedata.combining(character):
+            continue
+        elif "BOX DRAWINGS" in unicodedata.name(character, ""):
+            out.append("|" if "VERTICAL" in unicodedata.name(character) and "HORIZONTAL" not in
+                       unicodedata.name(character) else "-" if "HORIZONTAL" in unicodedata.name(character)
+                       and "VERTICAL" not in unicodedata.name(character) else "+")
+        else:
+            out.append("?")
+    return "".join(out)
+
+
+def doc_reference(kind, target):
+    """A [method x], [param y]... reference, named as an Ada user would write it."""
+    if kind == "param":
+        return Names.parameter(target)
+    if kind == "method":
+        *owner, method = target.split(".")
+        return ".".join(owner + [Names.subprogram(method)])
+    return target
+
+
+def doc_inline(text):
+    spans = []
+
+    def keep(match):
+        spans.append(match.group(1))
+        return f"\x01{len(spans) - 1}\x02"
+    text = re.sub(r"\[code\](.*?)\[/code\]", keep, text, flags=re.S)
+    text = re.sub(rf"\[({DOC_REFERENCES}) ([^\]]+)\]", lambda m: doc_reference(m.group(1), m.group(2)), text)
+    text = re.sub(r"\[url=([^\]]+)\](.*?)\[/url\]", r"\2 (\1)", text, flags=re.S)
+    text = re.sub(r"\[/?(?:b|i|u|s|kbd|url|center|color|font|font_size)(?:=[^\]]*)?\]", "", text)
+    text = re.sub(r"\[([A-Z][A-Za-z0-9_]*|int|float|bool)\]", r"\1", text)
+    text = text.replace("[br]", "\n")
+    text = re.sub(r"\x01(\d+)\x02", lambda m: spans[int(m.group(1))], text)
+    return text
+
+
+def doc(text):
+    """A class reference description as comment lines: prose lines, and code lines (GDScript only) indented by two."""
+    if not text:
+        return []
+    text = text.replace("\r", "")
+    text = re.sub(r"\[csharp\].*?\[/csharp\]", "", text, flags=re.S)
+    text = re.sub(r"\[/?codeblocks\]", "", text).replace("[gdscript]", "[codeblock]")
+    text = text.replace("[/gdscript]", "[/codeblock]")
+    lines = []
+    for index, part in enumerate(re.split(r"\[codeblock(?: [^\]]*)?\](.*?)\[/codeblock\]", text, flags=re.S)):
+        if index % 2:
+            code = [line.expandtabs(4).rstrip() for line in part.strip("\n").split("\n")]
+            if any(line.strip() for line in code):
+                lines += [""] + ["  " + line if line.strip() else "" for line in code] + [""]
+        else:
+            for line in doc_inline(part).split("\n"):
+                if line.strip():
+                    lines.append(" ".join(line.split()))
+    while lines and not lines[-1]:
+        lines.pop()
+    return [doc_ascii(line.replace("[lb]", "[").replace("[rb]", "]")) for line in lines]
 
 
 class Scope:
@@ -472,6 +552,7 @@ class Generator:
             lines.append(f"{pad}type {name} is new Interfaces.Unsigned_64;")
             width = max(len(value["name"]) for value in values)
             for value in values:
+                lines += comment(doc(value.get("description")), indent)
                 lines.append(f"{pad}{value['name'].ljust(width)} : constant {name} := {value['value'] % 2**64};")
             return lines
         unique, aliases, seen = [], [], {}
@@ -485,6 +566,7 @@ class Generator:
         for index, value in enumerate(unique):
             opener = "(" if index == 0 else " "
             closer = ");" if index == len(unique) - 1 else ","
+            lines += comment(doc(value.get("description")), indent + 3)
             lines.append(f"{pad}  {opener}{value['name']}{closer}")
         lines.append(f"{pad}for {name} use")
         for index, value in enumerate(unique):
@@ -492,7 +574,9 @@ class Generator:
             closer = ");" if index == len(unique) - 1 else ","
             lines.append(f"{pad}  {opener}{value['name']} => {value['value']}{closer}")
         lines.append(f"{pad}for {name}'Size use 64;")
+        descriptions = {value["name"]: value.get("description") for value in values}
         for alias, target in aliases:
+            lines += comment(doc(descriptions[alias]), indent)
             lines.append(f"{pad}{alias} : constant {name} := {target};")
         return lines
 
@@ -775,6 +859,10 @@ class Generator:
             name = type_name(godot)
             scope.add_object(name)
             size = types.sizes[godot]
+            builtin = types.builtins.get(godot, {})
+            visible += comment(doc(builtin.get("brief_description")), 3)
+            if builtin.get("description"):
+                visible += comment([""] + doc(builtin["description"]), 3)
             if types.is_pod(godot):
                 members = types.members.get(godot)
                 if members:
@@ -963,6 +1051,7 @@ class Generator:
                 literal = self.pod_literal(godot, constant["value"]) if types.is_pod(godot) else None
                 name = f"{godot.upper()}_{constant['name']}"
                 if literal and scope.add_object(name):
+                    visible += comment(doc(constant.get("description")), 3)
                     line = f"   {name} : constant {type_name(godot)} := {literal};"
                     visible += [line] if len(line) <= LINE_LENGTH else [
                         f"   {name} : constant {type_name(godot)} :=", f"     {literal};"]
@@ -1275,7 +1364,7 @@ class Generator:
             subprogram = Subprogram(ada_name, parameters, f"Godot.{name}")
             cache = f"{name}_Constructor_{constructor['index']}"
             index = constructor["index"]
-            spec = subprogram.declaration()
+            spec = comment(doc(constructor.get("description")), 3) + subprogram.declaration()
             marshal = Marshal()
             for parameter_name, ty in typed:
                 marshal.argument(parameter_name, ty)
@@ -1316,7 +1405,7 @@ class Generator:
                 f"Runtime.Call_Builtin ({cache}, {variant_type_constant(godot)}, \"{method['name']}\", "
                 f"{method['hash']}, {base}, {arguments}, {result_address})"), owned=True, vararg=vararg,
                 variant_result=False)
-            result.append((subprogram.declaration(), lines))
+            result.append((comment(doc(method.get("description")), 3) + subprogram.declaration(), lines))
             # A packed array's append, push_back and resize say whether they failed: a procedure form raises instead.
             failed = {"bool": "Failed", "int": "Failed /= 0"}.get(method.get("return_type"))
             if godot.startswith("Packed") and method["name"] in ("append", "push_back", "resize") and failed \
@@ -1397,6 +1486,7 @@ class Generator:
         scope = Scope()
         for constant in self.api["global_constants"]:
             if scope.add_object(constant["name"]):
+                visible += comment(doc(constant.get("description")), 3)
                 visible.append(f"   {constant['name']} : constant := {constant['value']};")
         visible.append("")
         for enum in self.api["global_enums"]:
@@ -1461,7 +1551,7 @@ class Generator:
                 body += self.body(subprogram, typed, result_ty, lambda arguments, result_address: (
                     f"Runtime.Call_Utility ({cache}, \"{function['name']}\", {function['hash']}, {arguments}, "
                     f"{result_address})"), owned=True)
-            visible += comment(function.get("description"), 3)
+            visible += comment(doc(function.get("description")), 3)
             visible += subprogram.declaration() + [""]
 
         spec = header("extension_api.json") + [
@@ -1508,7 +1598,9 @@ class Generator:
         ancestors = set(self.ancestors(godot))
         referenced = set()
 
-        visible += comment(item.get("brief_description") and [item["brief_description"]], 3)
+        visible += comment(doc(item.get("brief_description")), 3)
+        if item.get("description"):
+            visible += comment([""] + doc(item["description"]), 3)
         if parent:
             declaration = f"   type {name} is new {package_name(parent)}.{type_name(parent)}"
             if len(declaration) + len(" with null record;") > LINE_LENGTH:
@@ -1520,6 +1612,7 @@ class Generator:
 
         for constant in item.get("constants", []):
             if scope.add_object(constant["name"]):
+                visible += comment(doc(constant.get("description")), 3)
                 visible.append(f"   {constant['name']} : constant := {constant['value']};")
         if item.get("constants"):
             visible.append("")
@@ -1567,6 +1660,12 @@ class Generator:
                      "   end Free;",
                      ""]
 
+        # A getter or setter without its own description gets its property's.
+        property_docs = {}
+        for item_property in item.get("properties", []):
+            for accessor in (item_property.get("getter"), item_property.get("setter")):
+                if accessor and item_property.get("description"):
+                    property_docs.setdefault(accessor, item_property["description"])
         virtuals = []
         forwarded = []  # Instance methods of a singleton, to call on the package.
         for method in item.get("methods", []):
@@ -1588,7 +1687,7 @@ class Generator:
                 scope, ada_name, method.get("arguments", []), return_value.get("type"), return_value.get("meta"),
                 package, self_parameter=self_parameter, vararg=vararg, dropped=dropped)
             result_subtype = result_ty.parameter if result_ty else None
-            description = list(method.get("description") or [])
+            description = doc(method.get("description") or property_docs.get(method["name"]))
             # GArray and Dictionary carry no element type in Ada; say what Godot declares.
             typed_notes = [f"{n} is {typed_container(a['type'])}"
                            for (n, _), a in zip(typed, method.get("arguments", [])) if "::" in a["type"]
@@ -1662,14 +1761,14 @@ class Generator:
         # with clauses, from the packages the text names: ancestors and the global scope fully (we derive from them,
         # use their enums), other classes through limited views (they may name us too).
         ancestor_packages = {package_name(a) for a in ancestors}
-        spec_text = "\n".join(visible)
+        spec_text = code_text(visible)
         spec_withs, limited = set(), set()
         for unit in set(re.findall(r"\b(Godot\.\w+)\.", spec_text)) - {package, "Godot.Runtime"}:
             if unit in ancestor_packages or unit in ("Godot.Global_Scope", "Godot.Signals", "Godot.Callables"):
                 spec_withs.add(unit)
             else:
                 limited.add(unit)
-        body_text = "\n".join(body)
+        body_text = code_text(body)
         withs = (set(re.findall(r"\b(Godot\.\w+)\.", body_text)) | {"Godot.Runtime"}) - {package}
         spec_lines = header("extension_api.json")
         if "Godot.Classes (" in spec_text:
@@ -1897,6 +1996,12 @@ class Generator:
         ]
         for formal, owner, method in formals:
             parameters, typed, result_ty = self.virtual_profile(owner, method, "Extended")
+            # In full in the class that declares it; elsewhere the first paragraph, since these formals repeat in
+            # every class derived from it.
+            text = doc(method.get("description"))
+            if owner != godot and text:
+                text = [text[0] + f" (Godot's {method['name']}; in full: Godot.{type_name(owner)}.Extension)"]
+            spec += comment(text, 6)
             spec.append(f"      {formal} :")
             spec += self.access_profile(parameters, result_ty, 8)
             spec[-1] += " := null;"

@@ -9,19 +9,45 @@ with Godot.Signals;
 
 package Godot.ConcavePolygonShape3D is
 
+   --  A 3D trimesh shape used for physics collision.
+   --
+   --  A 3D trimesh shape, intended for use in physics. Usually used to provide a shape for a CollisionShape3D.
+   --  Being just a collection of interconnected triangles, ConcavePolygonShape3D is the most freely configurable
+   --  single 3D shape. It can be used to form polyhedra of any nature, or even shapes that don't enclose a
+   --  volume. However, ConcavePolygonShape3D is hollow even if the interconnected triangles do enclose a volume,
+   --  which often makes it unsuitable for physics or detection.
+   --  Note: When used for collision, ConcavePolygonShape3D is intended to work with static CollisionShape3D
+   --  nodes like StaticBody3D and will likely not behave well for CharacterBody3Ds or RigidBody3Ds in a mode
+   --  other than Static.
+   --  Warning: Physics bodies that are small have a chance to clip through this shape when moving fast. This
+   --  happens because on one frame, the physics body may be on the "outside" of the shape, and on the next frame
+   --  it may be "inside" it. ConcavePolygonShape3D is hollow, so it won't detect a collision.
+   --  Performance: Due to its complexity, ConcavePolygonShape3D is the slowest 3D collision shape to check
+   --  collisions against. Its use should generally be limited to level geometry. For convex geometry,
+   --  ConvexPolygonShape3D should be used. For dynamic physics bodies that need concave collision, several
+   --  ConvexPolygonShape3Ds can be used to represent its collision by using convex decomposition; see
+   --  ConvexPolygonShape3D's documentation for instructions.
    type ConcavePolygonShape3D is new Godot.Shape3D.Shape3D with null record;
 
    --  A new ConcavePolygonShape3D, like ConcavePolygonShape3D.new () in GDScript.
    function Create return ConcavePolygonShape3D'Class;
 
+   --  Sets the faces of the trimesh shape from an array of vertices. The Faces array should be composed of
+   --  triples such that each triple of vertices defines a triangle.
    procedure Set_Faces (Self : Godot.ConcavePolygonShape3D.ConcavePolygonShape3D; Faces : Godot.PackedVector3Array);
 
+   --  Returns the faces of the trimesh shape as an array of vertices. The array (of length divisible by three)
+   --  is naturally divided into triples; each triple of vertices defines a triangle.
    function Get_Faces (Self : Godot.ConcavePolygonShape3D.ConcavePolygonShape3D) return Godot.PackedVector3Array;
 
+   --  If set to true, collisions occur on both sides of the concave shape faces. Otherwise they occur only along
+   --  the face normals.
    procedure Set_Backface_Collision_Enabled
      (Self    : Godot.ConcavePolygonShape3D.ConcavePolygonShape3D;
       Enabled : Boolean);
 
+   --  If set to true, collisions occur on both sides of the concave shape faces. Otherwise they occur only along
+   --  the face normals.
    function Is_Backface_Collision_Enabled (Self : Godot.ConcavePolygonShape3D.ConcavePolygonShape3D) return Boolean;
 
    --  Make Extended, an Ada type derived from ConcavePolygonShape3D, a new Godot class named Name. Give the
@@ -36,16 +62,26 @@ package Godot.ConcavePolygonShape3D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

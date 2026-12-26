@@ -9,6 +9,10 @@ with Godot.Signals;
 
 package Godot.EditorFileSystemImportFormatSupportQuery is
 
+   --  Used to query and configure import format support.
+   --
+   --  This class is used to query and configure a certain import format. It is used in conjunction with asset
+   --  format import plugins.
    type EditorFileSystemImportFormatSupportQuery is new Godot.RefCounted.RefCounted with null record;
 
    --  A new EditorFileSystemImportFormatSupportQuery, like EditorFileSystemImportFormatSupportQuery.new () in GDScript.
@@ -27,14 +31,17 @@ package Godot.EditorFileSystemImportFormatSupportQuery is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Return whether this importer is active.
       Is_Active :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Return the file extensions supported.
       Get_File_Extensions :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Query support. Return false if import must not continue.
       Query :
         access function
           (Self : in out Extended)

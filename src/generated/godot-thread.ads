@@ -9,11 +9,23 @@ with Godot.Signals;
 
 package Godot.Thread is
 
+   --  A unit of execution in a process.
+   --
+   --  A unit of execution in a process. Can run methods on Objects simultaneously. The use of synchronization
+   --  via Mutex or Semaphore is advised if working with shared objects.
+   --  Warning: To ensure proper cleanup without crashes or deadlocks, when a Thread's reference count reaches
+   --  zero and it is therefore destroyed, the following conditions must be met:
+   --  - It must not have any Mutex objects locked.
+   --  - It must not be waiting on any Semaphore objects.
+   --  - Wait_To_Finish should have been called on it.
    type Thread is new Godot.RefCounted.RefCounted with null record;
 
    type Priority is
+      --  A thread running with lower priority than normally.
      (PRIORITY_LOW,
+      --  A thread with a standard priority.
       PRIORITY_NORMAL,
+      --  A thread running with higher priority than normally.
       PRIORITY_HIGH);
    for Priority use
      (PRIORITY_LOW => 0,
@@ -24,6 +36,10 @@ package Godot.Thread is
    --  A new Thread, like Thread.new () in GDScript.
    function Create return Thread'Class;
 
+   --  Starts a new Thread that calls Callable.
+   --  If the method takes some arguments, you can pass them using Callable.Bind.
+   --  The Priority of the Thread can be changed by passing a value from the Priority enum.
+   --  Returns OK on success, or ERR_CANT_CREATE on failure.
    function Start
      (Self           : Godot.Thread.Thread;
       Callable_Value : Godot.Callable;
@@ -35,16 +51,44 @@ package Godot.Thread is
       Callable_Value : Godot.Callable;
       Priority_Value : Godot.Thread.Priority := Godot.Thread.PRIORITY_NORMAL);
 
+   --  Returns the current Thread's ID, uniquely identifying it among all threads. If the Thread has not started
+   --  running or if Wait_To_Finish has been called, this returns an empty string.
    function Get_Id (Self : Godot.Thread.Thread) return Godot.GString;
 
+   --  Returns true if this Thread has been started. Once started, this will return true until it is joined using
+   --  Wait_To_Finish. For checking if a Thread is still executing its task, use Is_Alive.
    function Is_Started (Self : Godot.Thread.Thread) return Boolean;
 
+   --  Returns true if this Thread is currently running the provided function. This is useful for determining if
+   --  Wait_To_Finish can be called without blocking the calling thread.
+   --  To check if a Thread is joinable, use Is_Started.
    function Is_Alive (Self : Godot.Thread.Thread) return Boolean;
 
+   --  Joins the Thread and waits for it to finish. Returns the output of the Callable passed to Start.
+   --  Should either be used when you want to retrieve the value returned from the method called by the Thread or
+   --  before freeing the instance that contains the Thread.
+   --  To determine if this can be called without blocking the calling thread, check if Is_Alive is false.
    function Wait_To_Finish (Self : Godot.Thread.Thread) return Godot.Variant;
 
+   --  Sets whether the thread safety checks the engine normally performs in methods of certain classes (e.g.,
+   --  Node) should happen on the current thread.
+   --  The default, for every thread, is that they are enabled (as if called with Enabled being true).
+   --  Those checks are conservative. That means that they will only succeed in considering a call thread-safe
+   --  (and therefore allow it to happen) if the engine can guarantee such safety.
+   --  Because of that, there may be cases where the user may want to disable them (Enabled being false) to make
+   --  certain operations allowed again. By doing so, it becomes the user's responsibility to ensure thread
+   --  safety (e.g., by using Mutex) for those objects that are otherwise protected by the engine.
+   --  Note: This is an advanced usage of the engine. You are advised to use it only if you know what you are
+   --  doing and there is no safer way.
+   --  Note: This is useful for scripts running on either arbitrary Thread objects or tasks submitted to the
+   --  WorkerThreadPool. It doesn't apply to code running during Node group processing, where the checks will be
+   --  always performed.
+   --  Note: Even in the case of having disabled the checks in a WorkerThreadPool task, there's no need to
+   --  re-enable them at the end. The engine will do so.
    procedure Set_Thread_Safety_Checks_Enabled (Enabled : Boolean);
 
+   --  Returns true if the thread this method was called from is the main thread.
+   --  Note: This is a static method and isn't associated with a specific Thread object.
    function Is_Main_Thread return Boolean;
 
    --  Make Extended, an Ada type derived from Thread, a new Godot class named Name. Give the procedures that

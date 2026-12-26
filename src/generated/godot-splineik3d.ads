@@ -11,37 +11,70 @@ limited with Godot.Skeleton3D;
 
 package Godot.SplineIK3D is
 
+   --  A SkeletonModifier3D for aligning bones along a Path3D.
+   --
+   --  A SkeletonModifier3D for aligning bones along a Path3D. The smoothness of the fitting depends on the
+   --  Curve3D.bake_interval.
+   --  If you want the Path3D to attach to a specific bone, it is recommended to place a ModifierBoneTarget3D
+   --  before the SplineIK3D in the SkeletonModifier3D list (children of the Skeleton3D), and then place a Path3D
+   --  as the ModifierBoneTarget3D's child.
+   --  Bone twist is determined based on the Curve3D.Get_Point_Tilt.
+   --  If the root bone joint and the start point of the Curve3D are separated, it assumes that there is a linear
+   --  line segment between them. This means that the vector pointing toward the start point of the Curve3D takes
+   --  precedence over the shortest intersection point along the Curve3D.
+   --  If the end bone joint exceeds the path length, it is bent as close as possible to the end point of the
+   --  Curve3D.
+   --  Note: All the methods in this class take an index parameter. This parameter specifies which setting list
+   --  entry to return if the IK has multiple entries (e.g. settings/<index>/root_bone_name).
    type SplineIK3D is new Godot.ChainIK3D.ChainIK3D with null record;
 
    --  A new SplineIK3D, like SplineIK3D.new () in GDScript.
    function Create return SplineIK3D'Class;
 
+   --  Sets the node path of the Path3D which is describing the path.
    procedure Set_Path_3d
      (Self    : Godot.SplineIK3D.SplineIK3D;
       Index   : Integer;
       Path_3d : Godot.NodePath);
 
+   --  Returns the node path of the Path3D which is describing the path.
    function Get_Path_3d (Self : Godot.SplineIK3D.SplineIK3D; Index : Integer) return Godot.NodePath;
 
+   --  Sets if the tilt property of the Curve3D should affect the bone twist.
    procedure Set_Tilt_Enabled
      (Self    : Godot.SplineIK3D.SplineIK3D;
       Index   : Integer;
       Enabled : Boolean);
 
+   --  Returns if the tilt property of the Curve3D affects the bone twist.
    function Is_Tilt_Enabled (Self : Godot.SplineIK3D.SplineIK3D; Index : Integer) return Boolean;
 
+   --  If Size is greater than 0, the tilt is interpolated between Size start bones from the start point of the
+   --  Curve3D when they are apart.
+   --  If Size is equal 0, the tilts between the root bone head and the start point of the Curve3D are unified
+   --  with a tilt of the start point of the Curve3D.
+   --  If Size is less than 0, the tilts between the root bone and the start point of the Curve3D are 0.0.
    procedure Set_Tilt_Fade_In
      (Self  : Godot.SplineIK3D.SplineIK3D;
       Index : Integer;
       Size  : Integer);
 
+   --  Returns the tilt interpolation method used between the root bone and the start point of the Curve3D when
+   --  they are apart. See also Set_Tilt_Fade_In.
    function Get_Tilt_Fade_In (Self : Godot.SplineIK3D.SplineIK3D; Index : Integer) return Integer;
 
+   --  If Size is greater than 0, the tilt is interpolated between Size end bones from the end point of the
+   --  Curve3D when they are apart.
+   --  If Size is equal 0, the tilts between the end bone tail and the end point of the Curve3D are unified with
+   --  a tilt of the end point of the Curve3D.
+   --  If Size is less than 0, the tilts between the end bone and the end point of the Curve3D are 0.0.
    procedure Set_Tilt_Fade_Out
      (Self  : Godot.SplineIK3D.SplineIK3D;
       Index : Integer;
       Size  : Integer);
 
+   --  Returns the tilt interpolation method used between the end bone and the end point of the Curve3D when they
+   --  are apart. See also Set_Tilt_Fade_Out.
    function Get_Tilt_Fade_Out (Self : Godot.SplineIK3D.SplineIK3D; Index : Integer) return Integer;
 
    --  Make Extended, an Ada type derived from SplineIK3D, a new Godot class named Name. Give the procedures that
@@ -55,62 +88,107 @@ package Godot.SplineIK3D is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this virtual method to implement a custom skeleton modifier. You should do things like get
+      --  the Skeleton3D's current pose and apply the pose here. (Godot's _process_modification_with_delta; in
+      --  full: Godot.SkeletonModifier3D.Extension)
       Process_Modification_With_Delta :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Override this virtual method to implement a custom skeleton modifier. You should do things like get
+      --  the Skeleton3D's current pose and apply the pose here. (Godot's _process_modification; in full:
+      --  Godot.SkeletonModifier3D.Extension)
       Process_Modification :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the skeleton is changed. (Godot's _skeleton_changed; in full:
+      --  Godot.SkeletonModifier3D.Extension)
       Skeleton_Changed :
         access procedure
           (Self         : in out Extended;
            Old_Skeleton : Godot.Skeleton3D.Skeleton3D'Class;
            New_Skeleton : Godot.Skeleton3D.Skeleton3D'Class) := null;
+      --  Called when bone names and indices need to be validated, such as when entering the scene tree or
+      --  changing skeleton. (Godot's _validate_bone_names; in full: Godot.SkeletonModifier3D.Extension)
       Validate_Bone_Names :
         access procedure
           (Self : in out Extended) := null;
+      --  Called on each idle frame, prior to rendering, and after physics ticks have been processed.
+      --  Delta_Value is the time between frames in seconds. (Godot's _process; in full: Godot.Node.Extension)
       Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called once on each physics tick, and allows Nodes to synchronize their logic with physics ticks.
+      --  Delta_Value is the logical time between physics ticks in seconds and is equal to Engine.time_scale /
+      --  Engine.physics_ticks_per_second. (Godot's _physics_process; in full: Godot.Node.Extension)
       Physics_Process :
         access procedure
           (Self        : in out Extended;
            Delta_Value : Long_Float) := null;
+      --  Called when the node enters the SceneTree (e.g. upon instantiating, scene changing, or after calling
+      --  Add_Child in a script). If the node has children, its Enter_Tree callback will be called first, and
+      --  then that of the children. (Godot's _enter_tree; in full: Godot.Node.Extension)
       Enter_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is about to leave the SceneTree (e.g. upon freeing, scene changing, or after
+      --  calling Remove_Child in a script). If the node has children, its Exit_Tree callback will be called
+      --  last, after all its children have left the tree. (Godot's _exit_tree; in full: Godot.Node.Extension)
       Exit_Tree :
         access procedure
           (Self : in out Extended) := null;
+      --  Called when the node is "ready", i.e. when both the node and its children have entered the scene
+      --  tree. If the node has children, their Ready callbacks get triggered first, and the parent node will
+      --  receive the ready notification afterwards. (Godot's _ready; in full: Godot.Node.Extension)
       Ready :
         access procedure
           (Self : in out Extended) := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script. (Godot's _get_configuration_warnings; in full:
+      --  Godot.Node.Extension)
       Get_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  The elements in the array returned from this method are displayed as warnings in the Scene dock if
+      --  the script that overrides it is a tool script, and accessibility warnings are enabled in the editor
+      --  settings. (Godot's _get_accessibility_configuration_warnings; in full: Godot.Node.Extension)
       Get_Accessibility_Configuration_Warnings :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Called when there is an input event. The input event propagates up through the node tree until a
+      --  node consumes it. (Godot's _input; in full: Godot.Node.Extension)
       Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey, InputEventShortcut, or InputEventJoypadButton hasn't been consumed by
+      --  Input or any GUI Control item. It is called before Unhandled_Key_Input and Unhandled_Input. The
+      --  input event propagates up through the node tree until a node consumes it. (Godot's _shortcut_input;
+      --  in full: Godot.Node.Extension)
       Shortcut_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEvent hasn't been consumed by Input or any GUI Control item. It is called after
+      --  Shortcut_Input and after Unhandled_Key_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_input; in full: Godot.Node.Extension)
       Unhandled_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called when an InputEventKey hasn't been consumed by Input or any GUI Control item. It is called
+      --  after Shortcut_Input but before Unhandled_Input. The input event propagates up through the node tree
+      --  until a node consumes it. (Godot's _unhandled_key_input; in full: Godot.Node.Extension)
       Unhandled_Key_Input :
         access procedure
           (Self  : in out Extended;
            Event : Godot.InputEvent.InputEvent'Class) := null;
+      --  Called during accessibility information updates to determine the currently focused sub-element,
+      --  should return a sub-element RID or the value returned by Get_Accessibility_Element. (Godot's
+      --  _get_focused_accessibility_element; in full: Godot.Node.Extension)
       Get_Focused_Accessibility_Element :
         access function
           (Self : in out Extended)

@@ -10,13 +10,23 @@ limited with Godot.Shader;
 
 package Godot.CanvasItemMaterial is
 
+   --  A material for CanvasItems.
+   --
+   --  CanvasItemMaterials provide a means of modifying the textures associated with a CanvasItem. They
+   --  specialize in describing blend and lighting behaviors for textures. Use a ShaderMaterial to more fully
+   --  customize a material's interactions with a CanvasItem.
    type CanvasItemMaterial is new Godot.Material.Material with null record;
 
    type BlendMode is
+      --  Mix blending mode. Colors are assumed to be independent of the alpha (opacity) value.
      (BLEND_MODE_MIX,
+      --  Additive blending mode.
       BLEND_MODE_ADD,
+      --  Subtractive blending mode.
       BLEND_MODE_SUB,
+      --  Multiplicative blending mode.
       BLEND_MODE_MUL,
+      --  Mix blending mode. Colors are assumed to be premultiplied by the alpha (opacity) value.
       BLEND_MODE_PREMULT_ALPHA);
    for BlendMode use
      (BLEND_MODE_MIX => 0,
@@ -27,8 +37,11 @@ package Godot.CanvasItemMaterial is
    for BlendMode'Size use 64;
 
    type LightMode is
+      --  Render the material using both light and non-light sensitive material properties.
      (LIGHT_MODE_NORMAL,
+      --  Render the material as if there were no light.
       LIGHT_MODE_UNSHADED,
+      --  Render the material as if there were only light.
       LIGHT_MODE_LIGHT_ONLY);
    for LightMode use
      (LIGHT_MODE_NORMAL => 0,
@@ -39,34 +52,60 @@ package Godot.CanvasItemMaterial is
    --  A new CanvasItemMaterial, like CanvasItemMaterial.new () in GDScript.
    function Create return CanvasItemMaterial'Class;
 
+   --  The manner in which a material's rendering is applied to underlying textures.
    procedure Set_Blend_Mode
      (Self       : Godot.CanvasItemMaterial.CanvasItemMaterial;
       Blend_Mode : Godot.CanvasItemMaterial.BlendMode);
 
+   --  The manner in which a material's rendering is applied to underlying textures.
    function Get_Blend_Mode
      (Self : Godot.CanvasItemMaterial.CanvasItemMaterial) return Godot.CanvasItemMaterial.BlendMode;
 
+   --  The manner in which material reacts to lighting.
    procedure Set_Light_Mode
      (Self       : Godot.CanvasItemMaterial.CanvasItemMaterial;
       Light_Mode : Godot.CanvasItemMaterial.LightMode);
 
+   --  The manner in which material reacts to lighting.
    function Get_Light_Mode
      (Self : Godot.CanvasItemMaterial.CanvasItemMaterial) return Godot.CanvasItemMaterial.LightMode;
 
+   --  If true, enable spritesheet-based animation features when assigned to GPUParticles2D and CPUParticles2D
+   --  nodes. The ParticleProcessMaterial.anim_speed_max or CPUParticles2D.anim_speed_max should also be set to a
+   --  positive value for the animation to play.
+   --  This property (and other particles_anim_* properties that depend on it) has no effect on other types of
+   --  nodes.
    procedure Set_Particles_Animation (Self : Godot.CanvasItemMaterial.CanvasItemMaterial; Particles_Anim : Boolean);
 
+   --  If true, enable spritesheet-based animation features when assigned to GPUParticles2D and CPUParticles2D
+   --  nodes. The ParticleProcessMaterial.anim_speed_max or CPUParticles2D.anim_speed_max should also be set to a
+   --  positive value for the animation to play.
+   --  This property (and other particles_anim_* properties that depend on it) has no effect on other types of
+   --  nodes.
    function Get_Particles_Animation (Self : Godot.CanvasItemMaterial.CanvasItemMaterial) return Boolean;
 
+   --  The number of columns in the spritesheet assigned as Texture2D for a GPUParticles2D or CPUParticles2D.
+   --  Note: This property is only used and visible in the editor if particles_animation is true.
    procedure Set_Particles_Anim_H_Frames (Self : Godot.CanvasItemMaterial.CanvasItemMaterial; Frames : Integer);
 
+   --  The number of columns in the spritesheet assigned as Texture2D for a GPUParticles2D or CPUParticles2D.
+   --  Note: This property is only used and visible in the editor if particles_animation is true.
    function Get_Particles_Anim_H_Frames (Self : Godot.CanvasItemMaterial.CanvasItemMaterial) return Integer;
 
+   --  The number of rows in the spritesheet assigned as Texture2D for a GPUParticles2D or CPUParticles2D.
+   --  Note: This property is only used and visible in the editor if particles_animation is true.
    procedure Set_Particles_Anim_V_Frames (Self : Godot.CanvasItemMaterial.CanvasItemMaterial; Frames : Integer);
 
+   --  The number of rows in the spritesheet assigned as Texture2D for a GPUParticles2D or CPUParticles2D.
+   --  Note: This property is only used and visible in the editor if particles_animation is true.
    function Get_Particles_Anim_V_Frames (Self : Godot.CanvasItemMaterial.CanvasItemMaterial) return Integer;
 
+   --  If true, the particles animation will loop.
+   --  Note: This property is only used and visible in the editor if particles_animation is true.
    procedure Set_Particles_Anim_Loop (Self : Godot.CanvasItemMaterial.CanvasItemMaterial; Loop_Value : Boolean);
 
+   --  If true, the particles animation will loop.
+   --  Note: This property is only used and visible in the editor if particles_animation is true.
    function Get_Particles_Anim_Loop (Self : Godot.CanvasItemMaterial.CanvasItemMaterial) return Boolean;
 
    --  Make Extended, an Ada type derived from CanvasItemMaterial, a new Godot class named Name. Give the
@@ -81,32 +120,53 @@ package Godot.CanvasItemMaterial is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Only exposed for the purpose of overriding. You cannot call this function directly. Used internally
+      --  by various editor tools. Used to access the RID of the Material's Shader. (Godot's _get_shader_rid;
+      --  in full: Godot.Material.Extension)
       Get_Shader_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  Only exposed for the purpose of overriding. You cannot call this function directly. Used internally
+      --  by various editor tools. (Godot's _get_shader_mode; in full: Godot.Material.Extension)
       Get_Shader_Mode :
         access function
           (Self : in out Extended)
           return Godot.Shader.Mode := null;
+      --  Only exposed for the purpose of overriding. You cannot call this function directly. Used internally
+      --  to determine if next_pass should be shown in the editor or not. (Godot's _can_do_next_pass; in full:
+      --  Godot.Material.Extension)
       Can_Do_Next_Pass :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Only exposed for the purpose of overriding. You cannot call this function directly. Used internally
+      --  to determine if render_priority should be shown in the editor or not. (Godot's
+      --  _can_use_render_priority; in full: Godot.Material.Extension)
       Can_Use_Render_Priority :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

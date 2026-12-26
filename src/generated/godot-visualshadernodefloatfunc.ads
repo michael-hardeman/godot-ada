@@ -9,41 +9,86 @@ with Godot.VisualShaderNode;
 
 package Godot.VisualShaderNodeFloatFunc is
 
+   --  A scalar floating-point function to be used within the visual shader graph.
+   --
+   --  Accept a floating-point scalar (x) to the input port and transform it according to function.
    type VisualShaderNodeFloatFunc is new Godot.VisualShaderNode.VisualShaderNode with null record;
 
    type Function_Kind is
+      --  Returns the sine of the parameter. Translates to sin(x) in the Godot Shader Language.
      (FUNC_SIN,
+      --  Returns the cosine of the parameter. Translates to cos(x) in the Godot Shader Language.
       FUNC_COS,
+      --  Returns the tangent of the parameter. Translates to tan(x) in the Godot Shader Language.
       FUNC_TAN,
+      --  Returns the arc-sine of the parameter. Translates to asin(x) in the Godot Shader Language.
       FUNC_ASIN,
+      --  Returns the arc-cosine of the parameter. Translates to acos(x) in the Godot Shader Language.
       FUNC_ACOS,
+      --  Returns the arc-tangent of the parameter. Translates to atan(x) in the Godot Shader Language.
       FUNC_ATAN,
+      --  Returns the hyperbolic sine of the parameter. Translates to sinh(x) in the Godot Shader Language.
       FUNC_SINH,
+      --  Returns the hyperbolic cosine of the parameter. Translates to cosh(x) in the Godot Shader Language.
       FUNC_COSH,
+      --  Returns the hyperbolic tangent of the parameter. Translates to tanh(x) in the Godot Shader Language.
       FUNC_TANH,
+      --  Returns the natural logarithm of the parameter. Translates to log(x) in the Godot Shader Language.
       FUNC_LOG,
+      --  Returns the natural exponentiation of the parameter. Translates to exp(x) in the Godot Shader
+      --  Language.
       FUNC_EXP,
+      --  Returns the square root of the parameter. Translates to sqrt(x) in the Godot Shader Language.
       FUNC_SQRT,
+      --  Returns the absolute value of the parameter. Translates to abs(x) in the Godot Shader Language.
       FUNC_ABS,
+      --  Extracts the sign of the parameter. Translates to sign(x) in the Godot Shader Language.
       FUNC_SIGN,
+      --  Finds the nearest integer less than or equal to the parameter. Translates to floor(x) in the Godot
+      --  Shader Language.
       FUNC_FLOOR,
+      --  Finds the nearest integer to the parameter. Translates to round(x) in the Godot Shader Language.
       FUNC_ROUND,
+      --  Finds the nearest integer that is greater than or equal to the parameter. Translates to ceil(x) in
+      --  the Godot Shader Language.
       FUNC_CEIL,
+      --  Computes the fractional part of the argument. Translates to fract(x) in the Godot Shader Language.
       FUNC_FRACT,
+      --  Clamps the value between 0.0 and 1.0 using min(max(x, 0.0), 1.0).
       FUNC_SATURATE,
+      --  Negates the x using -(x).
       FUNC_NEGATE,
+      --  Returns the arc-hyperbolic-cosine of the parameter. Translates to acosh(x) in the Godot Shader
+      --  Language.
       FUNC_ACOSH,
+      --  Returns the arc-hyperbolic-sine of the parameter. Translates to asinh(x) in the Godot Shader
+      --  Language.
       FUNC_ASINH,
+      --  Returns the arc-hyperbolic-tangent of the parameter. Translates to atanh(x) in the Godot Shader
+      --  Language.
       FUNC_ATANH,
+      --  Convert a quantity in radians to degrees. Translates to degrees(x) in the Godot Shader Language.
       FUNC_DEGREES,
+      --  Returns 2 raised by the power of the parameter. Translates to exp2(x) in the Godot Shader Language.
       FUNC_EXP2,
+      --  Returns the inverse of the square root of the parameter. Translates to inversesqrt(x) in the Godot
+      --  Shader Language.
       FUNC_INVERSE_SQRT,
+      --  Returns the base 2 logarithm of the parameter. Translates to log2(x) in the Godot Shader Language.
       FUNC_LOG2,
+      --  Convert a quantity in degrees to radians. Translates to radians(x) in the Godot Shader Language.
       FUNC_RADIANS,
+      --  Finds reciprocal value of dividing 1 by x (i.e. 1 / x).
       FUNC_RECIPROCAL,
+      --  Finds the nearest even integer to the parameter. Translates to roundEven(x) in the Godot Shader
+      --  Language.
       FUNC_ROUNDEVEN,
+      --  Returns a value equal to the nearest integer to x whose absolute value is not larger than the
+      --  absolute value of x. Translates to trunc(x) in the Godot Shader Language.
       FUNC_TRUNC,
+      --  Subtracts scalar x from 1 (i.e. 1 - x).
       FUNC_ONEMINUS,
+      --  Represents the size of the Function enum.
       FUNC_MAX);
    for Function_Kind use
      (FUNC_SIN => 0,
@@ -84,10 +129,12 @@ package Godot.VisualShaderNodeFloatFunc is
    --  A new VisualShaderNodeFloatFunc, like VisualShaderNodeFloatFunc.new () in GDScript.
    function Create return VisualShaderNodeFloatFunc'Class;
 
+   --  A function to be applied to the scalar.
    procedure Set_Function
      (Self : Godot.VisualShaderNodeFloatFunc.VisualShaderNodeFloatFunc;
       Func : Godot.VisualShaderNodeFloatFunc.Function_Kind);
 
+   --  A function to be applied to the scalar.
    function Get_Function
      (Self : Godot.VisualShaderNodeFloatFunc.VisualShaderNodeFloatFunc)
      return Godot.VisualShaderNodeFloatFunc.Function_Kind;
@@ -104,16 +151,26 @@ package Godot.VisualShaderNodeFloatFunc is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

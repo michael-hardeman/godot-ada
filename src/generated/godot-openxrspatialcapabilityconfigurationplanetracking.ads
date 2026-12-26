@@ -10,6 +10,10 @@ with Interfaces;
 
 package Godot.OpenXRSpatialCapabilityConfigurationPlaneTracking is
 
+   --  Configuration header for plane tracking.
+   --
+   --  Configuration header for plane tracking. Pass this to OpenXRSpatialEntityExtension.Create_Spatial_Context
+   --  to create a spatial context with plane tracking capabilities.
    type OpenXRSpatialCapabilityConfigurationPlaneTracking
      is new Godot.OpenXRSpatialCapabilityConfigurationBaseHeader.OpenXRSpatialCapabilityConfigurationBaseHeader
      with null record;
@@ -18,18 +22,26 @@ package Godot.OpenXRSpatialCapabilityConfigurationPlaneTracking is
    --  OpenXRSpatialCapabilityConfigurationPlaneTracking.new () in GDScript.
    function Create return OpenXRSpatialCapabilityConfigurationPlaneTracking'Class;
 
+   --  Returns true if we support the mesh 2D component (only valid after the OpenXR session has started). You
+   --  can query these using the OpenXRSpatialComponentMesh2DList data object.
    function Supports_Mesh_2d
      (Self : Godot.OpenXRSpatialCapabilityConfigurationPlaneTracking.OpenXRSpatialCapabilityConfigurationPlaneTracking)
      return Boolean;
 
+   --  Returns true if we support the polygon 2D component (only valid after the OpenXR session has started). You
+   --  can query these using the OpenXRSpatialComponentPolygon2DList data object.
    function Supports_Polygons
      (Self : Godot.OpenXRSpatialCapabilityConfigurationPlaneTracking.OpenXRSpatialCapabilityConfigurationPlaneTracking)
      return Boolean;
 
+   --  Returns true if we support the plane semantic label component (only valid after the OpenXR session has
+   --  started). You can query these using the OpenXRSpatialComponentPlaneSemanticLabelList data object.
    function Supports_Labels
      (Self : Godot.OpenXRSpatialCapabilityConfigurationPlaneTracking.OpenXRSpatialCapabilityConfigurationPlaneTracking)
      return Boolean;
 
+   --  Returns the components enabled by this configuration.
+   --  Note: Only valid after this configuration was used to create a spatial context.
    function Get_Enabled_Components
      (Self : Godot.OpenXRSpatialCapabilityConfigurationPlaneTracking.OpenXRSpatialCapabilityConfigurationPlaneTracking)
      return Godot.PackedInt64Array;
@@ -48,10 +60,17 @@ package Godot.OpenXRSpatialCapabilityConfigurationPlaneTracking is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Return true if this object contains a valid configuration that can be retrieved when calling
+      --  Get_Configuration. (Godot's _has_valid_configuration; in full:
+      --  Godot.OpenXRSpatialCapabilityConfigurationBaseHeader.Extension)
       Has_Valid_Configuration :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Return a pointer (encoded as an int64_t) to a struct holding the spatial capability configuration
+      --  data. The memory for this struct should remain accessible as long as this object remains
+      --  instantiated. (Godot's _get_configuration; in full:
+      --  Godot.OpenXRSpatialCapabilityConfigurationBaseHeader.Extension)
       Get_Configuration :
         access function
           (Self : in out Extended)

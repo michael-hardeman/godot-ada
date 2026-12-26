@@ -9,64 +9,102 @@ with Godot.Signals;
 
 package Godot.PhysicsTestMotionParameters3D is
 
+   --  Provides parameters for PhysicsServer3D.Body_Test_Motion.
+   --
+   --  By changing various properties of this object, such as the motion, you can configure the parameters for
+   --  PhysicsServer3D.Body_Test_Motion.
+   --  Note: For optimal performance results, it is recommended to create this object in advance, store it, and
+   --  reuse it for every subsequent query.
    type PhysicsTestMotionParameters3D is new Godot.RefCounted.RefCounted with null record;
 
    --  A new PhysicsTestMotionParameters3D, like PhysicsTestMotionParameters3D.new () in GDScript.
    function Create return PhysicsTestMotionParameters3D'Class;
 
+   --  Transform in global space where the motion should start. Usually set to Node3D.global_transform for the
+   --  current body's transform.
    function Get_From
      (Self : Godot.PhysicsTestMotionParameters3D.PhysicsTestMotionParameters3D) return Godot.Transform3D;
 
+   --  Transform in global space where the motion should start. Usually set to Node3D.global_transform for the
+   --  current body's transform.
    procedure Set_From
      (Self : Godot.PhysicsTestMotionParameters3D.PhysicsTestMotionParameters3D;
       From : Godot.Transform3D);
 
+   --  Motion vector to define the length and direction of the motion to test.
    function Get_Motion
      (Self : Godot.PhysicsTestMotionParameters3D.PhysicsTestMotionParameters3D) return Godot.Vector3;
 
+   --  Motion vector to define the length and direction of the motion to test.
    procedure Set_Motion
      (Self   : Godot.PhysicsTestMotionParameters3D.PhysicsTestMotionParameters3D;
       Motion : Godot.Vector3);
 
+   --  Increases the size of the shapes involved in the collision detection.
    function Get_Margin (Self : Godot.PhysicsTestMotionParameters3D.PhysicsTestMotionParameters3D) return Float;
 
+   --  Increases the size of the shapes involved in the collision detection.
    procedure Set_Margin (Self : Godot.PhysicsTestMotionParameters3D.PhysicsTestMotionParameters3D; Margin : Float);
 
+   --  Maximum number of returned collisions, between 1 and 32. Always returns the deepest detected collisions.
    function Get_Max_Collisions
      (Self : Godot.PhysicsTestMotionParameters3D.PhysicsTestMotionParameters3D) return Integer;
 
+   --  Maximum number of returned collisions, between 1 and 32. Always returns the deepest detected collisions.
    procedure Set_Max_Collisions
      (Self           : Godot.PhysicsTestMotionParameters3D.PhysicsTestMotionParameters3D;
       Max_Collisions : Integer);
 
+   --  If set to true, shapes of type PhysicsServer3D.SHAPE_SEPARATION_RAY are used to detect collisions and can
+   --  stop the motion. Can be useful when snapping to the ground.
+   --  If set to false, shapes of type PhysicsServer3D.SHAPE_SEPARATION_RAY are only used for separation when
+   --  overlapping with other bodies. That's the main use for separation ray shapes.
    function Is_Collide_Separation_Ray_Enabled
      (Self : Godot.PhysicsTestMotionParameters3D.PhysicsTestMotionParameters3D) return Boolean;
 
+   --  If set to true, shapes of type PhysicsServer3D.SHAPE_SEPARATION_RAY are used to detect collisions and can
+   --  stop the motion. Can be useful when snapping to the ground.
+   --  If set to false, shapes of type PhysicsServer3D.SHAPE_SEPARATION_RAY are only used for separation when
+   --  overlapping with other bodies. That's the main use for separation ray shapes.
    procedure Set_Collide_Separation_Ray_Enabled
      (Self    : Godot.PhysicsTestMotionParameters3D.PhysicsTestMotionParameters3D;
       Enabled : Boolean);
 
+   --  Optional array of body RID to exclude from collision. Use CollisionObject3D.Get_Rid to get the RID
+   --  associated with a CollisionObject3D-derived node.
    --  Godot types: the result is Array[RID].
    function Get_Exclude_Bodies
      (Self : Godot.PhysicsTestMotionParameters3D.PhysicsTestMotionParameters3D) return Godot.GArray;
 
+   --  Optional array of body RID to exclude from collision. Use CollisionObject3D.Get_Rid to get the RID
+   --  associated with a CollisionObject3D-derived node.
    --  Godot types: Exclude_List is Array[RID].
    procedure Set_Exclude_Bodies
      (Self         : Godot.PhysicsTestMotionParameters3D.PhysicsTestMotionParameters3D;
       Exclude_List : Godot.GArray);
 
+   --  Optional array of object unique instance ID to exclude from collision. See Object.Get_Instance_Id.
    --  Godot types: the result is Array[int].
    function Get_Exclude_Objects
      (Self : Godot.PhysicsTestMotionParameters3D.PhysicsTestMotionParameters3D) return Godot.GArray;
 
+   --  Optional array of object unique instance ID to exclude from collision. See Object.Get_Instance_Id.
    --  Godot types: Exclude_List is Array[int].
    procedure Set_Exclude_Objects
      (Self         : Godot.PhysicsTestMotionParameters3D.PhysicsTestMotionParameters3D;
       Exclude_List : Godot.GArray);
 
+   --  If set to true, any depenetration from the recovery phase is reported as a collision; this is used e.g. by
+   --  CharacterBody3D for improving floor detection during floor snapping.
+   --  If set to false, only collisions resulting from the motion are reported, which is generally the desired
+   --  behavior.
    function Is_Recovery_As_Collision_Enabled
      (Self : Godot.PhysicsTestMotionParameters3D.PhysicsTestMotionParameters3D) return Boolean;
 
+   --  If set to true, any depenetration from the recovery phase is reported as a collision; this is used e.g. by
+   --  CharacterBody3D for improving floor detection during floor snapping.
+   --  If set to false, only collisions resulting from the motion are reported, which is generally the desired
+   --  behavior.
    procedure Set_Recovery_As_Collision_Enabled
      (Self    : Godot.PhysicsTestMotionParameters3D.PhysicsTestMotionParameters3D;
       Enabled : Boolean);

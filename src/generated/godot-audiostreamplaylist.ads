@@ -10,38 +10,56 @@ limited with Godot.AudioStreamPlayback;
 
 package Godot.AudioStreamPlaylist is
 
+   --  AudioStream that includes sub-streams and plays them back like a playlist.
+   --
+   --  An audio stream that can play back sub-streams in sequence. Streams can be added to the Playlist with
+   --  Set_List_Stream, and shuffled with shuffle.
    type AudioStreamPlaylist is new Godot.AudioStream.AudioStream with null record;
 
+   --  Maximum amount of streams supported in the playlist.
    MAX_STREAMS : constant := 64;
 
    --  A new AudioStreamPlaylist, like AudioStreamPlaylist.new () in GDScript.
    function Create return AudioStreamPlaylist'Class;
 
+   --  Amount of streams in the playlist.
    procedure Set_Stream_Count (Self : Godot.AudioStreamPlaylist.AudioStreamPlaylist; Stream_Count : Integer);
 
+   --  Amount of streams in the playlist.
    function Get_Stream_Count (Self : Godot.AudioStreamPlaylist.AudioStreamPlaylist) return Integer;
 
+   --  Returns the BPM of the playlist, which can vary depending on the clip being played.
    function Get_Bpm (Self : Godot.AudioStreamPlaylist.AudioStreamPlaylist) return Long_Float;
 
+   --  Sets the stream at playback position index.
    procedure Set_List_Stream
      (Self         : Godot.AudioStreamPlaylist.AudioStreamPlaylist;
       Stream_Index : Integer;
       Audio_Stream : Godot.AudioStream.AudioStream'Class);
 
+   --  Returns the stream at playback position index.
    function Get_List_Stream
      (Self         : Godot.AudioStreamPlaylist.AudioStreamPlaylist;
       Stream_Index : Integer) return Godot.AudioStream.AudioStream'Class;
 
+   --  If true, the playlist will shuffle each time playback starts and each time it loops.
    procedure Set_Shuffle (Self : Godot.AudioStreamPlaylist.AudioStreamPlaylist; Shuffle : Boolean);
 
+   --  If true, the playlist will shuffle each time playback starts and each time it loops.
    function Get_Shuffle (Self : Godot.AudioStreamPlaylist.AudioStreamPlaylist) return Boolean;
 
+   --  Fade time used when a stream ends, when going to the next one. Streams are expected to have an extra bit
+   --  of audio after the end to help with fading.
    procedure Set_Fade_Time (Self : Godot.AudioStreamPlaylist.AudioStreamPlaylist; Dec : Float);
 
+   --  Fade time used when a stream ends, when going to the next one. Streams are expected to have an extra bit
+   --  of audio after the end to help with fading.
    function Get_Fade_Time (Self : Godot.AudioStreamPlaylist.AudioStreamPlaylist) return Float;
 
+   --  If true, the playlist will loop, otherwise the playlist will end when the last stream is finished.
    procedure Set_Loop (Self : Godot.AudioStreamPlaylist.AudioStreamPlaylist; Loop_Value : Boolean);
 
+   --  If true, the playlist will loop, otherwise the playlist will end when the last stream is finished.
    function Has_Loop (Self : Godot.AudioStreamPlaylist.AudioStreamPlaylist) return Boolean;
 
    --  Make Extended, an Ada type derived from AudioStreamPlaylist, a new Godot class named Name. Give the
@@ -56,56 +74,93 @@ package Godot.AudioStreamPlaylist is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Override this method to customize the returned value of Instantiate_Playback. Should return a new
+      --  AudioStreamPlayback created when the stream is played (such as by an AudioStreamPlayer). (Godot's
+      --  _instantiate_playback; in full: Godot.AudioStream.Extension)
       Instantiate_Playback :
         access function
           (Self : in out Extended)
           return Godot.AudioStreamPlayback.AudioStreamPlayback'Class := null;
+      --  Override this method to customize the name assigned to this audio stream. (Godot's _get_stream_name;
+      --  in full: Godot.AudioStream.Extension)
       Get_Stream_Name :
         access function
           (Self : in out Extended)
           return Godot.GString := null;
+      --  Override this method to customize the returned value of Get_Length. Should return the length of this
+      --  audio stream, in seconds. (Godot's _get_length; in full: Godot.AudioStream.Extension)
       Get_Length :
         access function
           (Self : in out Extended)
           return Long_Float := null;
+      --  Override this method to customize the returned value of Is_Monophonic. Should return true if this
+      --  audio stream only supports one channel. (Godot's _is_monophonic; in full:
+      --  Godot.AudioStream.Extension)
       Is_Monophonic :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Overridable method. Should return the tempo of this audio stream, in beats per minute (BPM). Used by
+      --  the engine to determine the position of every beat. (Godot's _get_bpm; in full:
+      --  Godot.AudioStream.Extension)
       Get_Bpm :
         access function
           (Self : in out Extended)
           return Long_Float := null;
+      --  Overridable method. Should return the total number of beats of this audio stream. Used by the engine
+      --  to determine the position of every beat. (Godot's _get_beat_count; in full:
+      --  Godot.AudioStream.Extension)
       Get_Beat_Count :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Override this method to customize the tags for this audio stream. Should return a Dictionary of
+      --  strings with the tag as the key and its content as the value. (Godot's _get_tags; in full:
+      --  Godot.AudioStream.Extension)
       Get_Tags :
         access function
           (Self : in out Extended)
           return Godot.Dictionary := null;
+      --  Return the controllable parameters of this stream. This array contains dictionaries with a property
+      --  info description format (see Object.Get_Property_List). Additionally, the default value for this
+      --  parameter must be added tho each dictionary in "default_value" field. (Godot's _get_parameter_list;
+      --  in full: Godot.AudioStream.Extension)
       Get_Parameter_List :
         access function
           (Self : in out Extended)
           return Godot.GArray := null;
+      --  Override this method to return true if this stream has a loop. (Godot's _has_loop; in full:
+      --  Godot.AudioStream.Extension)
       Has_Loop :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Override this method to return the bar beats of this stream. (Godot's _get_bar_beats; in full:
+      --  Godot.AudioStream.Extension)
       Get_Bar_Beats :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Override this method to customize the newly duplicated resource created from
+      --  PackedScene.Instantiate, if the original's resource_local_to_scene is set to true. (Godot's
+      --  _setup_local_to_scene; in full: Godot.Resource.Extension)
       Setup_Local_To_Scene :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to return a custom RID when Get_Rid is called. (Godot's _get_rid; in full:
+      --  Godot.Resource.Extension)
       Get_Rid :
         access function
           (Self : in out Extended)
           return Godot.RID := null;
+      --  For resources that store state in non-exported properties, such as via Object.Validate_Property or
+      --  Object.Get_Property_List, this method must be implemented to clear them. (Godot's _reset_state; in
+      --  full: Godot.Resource.Extension)
       Reset_State :
         access procedure
           (Self : in out Extended) := null;
+      --  Override this method to execute additional logic after Set_Path_Cache is called on this object.
+      --  (Godot's _set_path_cache; in full: Godot.Resource.Extension)
       Set_Path_Cache :
         access procedure
           (Self : in out Extended;

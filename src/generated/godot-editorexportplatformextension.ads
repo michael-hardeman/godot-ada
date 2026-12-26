@@ -11,22 +11,36 @@ limited with Godot.Texture2D;
 
 package Godot.EditorExportPlatformExtension is
 
+   --  Base class for custom EditorExportPlatform implementations (plugins).
+   --
+   --  External EditorExportPlatform implementations should inherit from this class.
+   --  To use EditorExportPlatform, register it using the EditorPlugin.Add_Export_Platform method first.
    type EditorExportPlatformExtension is new Godot.EditorExportPlatform.EditorExportPlatform with null record;
 
    --  A new EditorExportPlatformExtension, like EditorExportPlatformExtension.new () in GDScript.
    function Create return EditorExportPlatformExtension'Class;
 
+   --  Sets current configuration error message text. This method should be called only from the Can_Export,
+   --  Has_Valid_Export_Configuration, or Has_Valid_Project_Configuration implementations.
    procedure Set_Config_Error
      (Self       : Godot.EditorExportPlatformExtension.EditorExportPlatformExtension;
       Error_Text : Godot.GString);
 
+   --  Returns current configuration error message text. This method should be called only from the Can_Export,
+   --  Has_Valid_Export_Configuration, or Has_Valid_Project_Configuration implementations.
    function Get_Config_Error
      (Self : Godot.EditorExportPlatformExtension.EditorExportPlatformExtension) return Godot.GString;
 
+   --  Set to true is export templates are missing from the current configuration. This method should be called
+   --  only from the Can_Export, Has_Valid_Export_Configuration, or Has_Valid_Project_Configuration
+   --  implementations.
    procedure Set_Config_Missing_Templates
      (Self              : Godot.EditorExportPlatformExtension.EditorExportPlatformExtension;
       Missing_Templates : Boolean);
 
+   --  Returns true is export templates are missing from the current configuration. This method should be called
+   --  only from the Can_Export, Has_Valid_Export_Configuration, or Has_Valid_Project_Configuration
+   --  implementations.
    function Get_Config_Missing_Templates
      (Self : Godot.EditorExportPlatformExtension.EditorExportPlatformExtension) return Boolean;
 
@@ -42,83 +56,121 @@ package Godot.EditorExportPlatformExtension is
       --  Every notification the object receives, as _notification in GDScript: What is one of the
       --  NOTIFICATION_ constants of this class and its ancestors, such as NOTIFICATION_READY.
       Notification : access procedure (Self : in out Extended; What : Integer) := null;
+      --  Returns array of platform specific features for the specified Preset.
       Get_Preset_Features :
         access function
           (Self   : in out Extended;
            Preset : Godot.EditorExportPreset.EditorExportPreset'Class)
           return Godot.PackedStringArray := null;
+      --  Returns true if specified file is a valid executable (native executable or script) for the target
+      --  platform.
       Is_Executable :
         access function
           (Self : in out Extended;
            Path : Godot.GString)
           return Boolean := null;
+      --  Returns a property list, as an Array of dictionaries. Each Dictionary must at least contain the
+      --  name: StringName and type: Variant.Type entries.
+      --  Additionally, the following keys are supported:
+      --  - hint: PropertyHint
+      --  - hint_string: String
+      --  - usage: PropertyUsageFlags
+      --  - class_name: StringName
+      --  - default_value: Variant, default value of the property.
+      --  - update_visibility: bool, if set to true, Get_Export_Option_Visibility is called for each property
+      --  when this property is changed.
+      --  - required: bool, if set to true, this property warnings are critical, and should be resolved to
+      --  make export possible. This value is a hint for the Has_Valid_Export_Configuration implementation,
+      --  and not used by the engine directly.
+      --  See also Object.Get_Property_List.
       Get_Export_Options :
         access function
           (Self : in out Extended)
           return Godot.GArray := null;
+      --  Returns true if export options list is changed and presets should be updated.
       Should_Update_Export_Options :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Validates Option and returns visibility for the specified Preset. Default implementation return true
+      --  for all options.
       Get_Export_Option_Visibility :
         access function
           (Self   : in out Extended;
            Preset : Godot.EditorExportPreset.EditorExportPreset'Class;
            Option : Godot.GString)
           return Boolean := null;
+      --  Validates Option and returns warning message for the specified Preset. Default implementation return
+      --  empty string for all options.
       Get_Export_Option_Warning :
         access function
           (Self   : in out Extended;
            Preset : Godot.EditorExportPreset.EditorExportPreset'Class;
            Option : Godot.StringName)
           return Godot.GString := null;
+      --  Returns target OS name.
       Get_Os_Name :
         access function
           (Self : in out Extended)
           return Godot.GString := null;
+      --  Returns export platform name.
       Get_Name :
         access function
           (Self : in out Extended)
           return Godot.GString := null;
+      --  Returns the platform logo displayed in the export dialog. The logo should be 32x32 pixels, adjusted
+      --  for the current editor scale (see EditorInterface.Get_Editor_Scale).
       Get_Logo :
         access function
           (Self : in out Extended)
           return Godot.Texture2D.Texture2D'Class := null;
+      --  Returns true if remote deploy options are changed and editor interface should be updated.
       Poll_Export :
         access function
           (Self : in out Extended)
           return Boolean := null;
+      --  Returns the number of devices (or other options) available in the remote deploy menu.
       Get_Options_Count :
         access function
           (Self : in out Extended)
           return Integer := null;
+      --  Returns tooltip of the remote deploy menu button.
       Get_Options_Tooltip :
         access function
           (Self : in out Extended)
           return Godot.GString := null;
+      --  Returns the item icon for the specified Device in the remote deploy menu. The icon should be 16x16
+      --  pixels, adjusted for the current editor scale (see EditorInterface.Get_Editor_Scale).
       Get_Option_Icon :
         access function
           (Self   : in out Extended;
            Device : Integer)
           return Godot.Texture2D.Texture2D'Class := null;
+      --  Returns remote deploy menu item label for the specified Device.
       Get_Option_Label :
         access function
           (Self   : in out Extended;
            Device : Integer)
           return Godot.GString := null;
+      --  Returns remote deploy menu item tooltip for the specified Device.
       Get_Option_Tooltip :
         access function
           (Self   : in out Extended;
            Device : Integer)
           return Godot.GString := null;
+      --  Returns device architecture for remote deploy.
       Get_Device_Architecture :
         access function
           (Self   : in out Extended;
            Device : Integer)
           return Godot.GString := null;
+      --  Called by the editor before platform is unregistered.
       Cleanup :
         access procedure
           (Self : in out Extended) := null;
+      --  This method is called when Device remote deploy menu option is selected.
+      --  Implementation should export project to a temporary location, upload and run it on the specific
+      --  Device, or perform another action associated with the menu item.
       Run :
         access function
           (Self        : in out Extended;
@@ -126,32 +178,46 @@ package Godot.EditorExportPlatformExtension is
            Device      : Integer;
            Debug_Flags : Godot.EditorExportPlatform.DebugFlags)
           return Godot.Global_Scope.Error := null;
+      --  Returns the icon of the remote deploy menu button. The icon should be 16x16 pixels, adjusted for the
+      --  current editor scale (see EditorInterface.Get_Editor_Scale).
       Get_Run_Icon :
         access function
           (Self : in out Extended)
           return Godot.Texture2D.Texture2D'Class := null;
+      --  Returns true if the specified Preset is valid and can be exported. Use Set_Config_Error and
+      --  Set_Config_Missing_Templates to set error details.
+      --  Usual implementations call Has_Valid_Export_Configuration and Has_Valid_Project_Configuration to
+      --  determine if exporting is possible.
       Can_Export :
         access function
           (Self   : in out Extended;
            Preset : Godot.EditorExportPreset.EditorExportPreset'Class;
            Debug  : Boolean)
           return Boolean := null;
+      --  Returns true if export configuration is valid.
       Has_Valid_Export_Configuration :
         access function
           (Self   : in out Extended;
            Preset : Godot.EditorExportPreset.EditorExportPreset'Class;
            Debug  : Boolean)
           return Boolean := null;
+      --  Returns true if project configuration is valid.
       Has_Valid_Project_Configuration :
         access function
           (Self   : in out Extended;
            Preset : Godot.EditorExportPreset.EditorExportPreset'Class)
           return Boolean := null;
+      --  Returns array of supported binary extensions for the full project export.
       Get_Binary_Extensions :
         access function
           (Self   : in out Extended;
            Preset : Godot.EditorExportPreset.EditorExportPreset'Class)
           return Godot.PackedStringArray := null;
+      --  Creates a full project at Path for the specified Preset.
+      --  This method is called when "Export" button is pressed in the export dialog.
+      --  This method implementation can call EditorExportPlatform.Save_Pack or EditorExportPlatform.Save_Zip
+      --  to use default PCK/ZIP export process, or calls EditorExportPlatform.Export_Project_Files and
+      --  implement custom callback for processing each exported file.
       Export_Project :
         access function
           (Self   : in out Extended;
@@ -160,6 +226,9 @@ package Godot.EditorExportPlatformExtension is
            Path   : Godot.GString;
            Flags  : Godot.EditorExportPlatform.DebugFlags)
           return Godot.Global_Scope.Error := null;
+      --  Creates a PCK archive at Path for the specified Preset.
+      --  This method is called when "Export PCK/ZIP" button is pressed in the export dialog, with "Export as
+      --  Patch" disabled, and PCK is selected as a file type.
       Export_Pack :
         access function
           (Self   : in out Extended;
@@ -168,6 +237,9 @@ package Godot.EditorExportPlatformExtension is
            Path   : Godot.GString;
            Flags  : Godot.EditorExportPlatform.DebugFlags)
           return Godot.Global_Scope.Error := null;
+      --  Create a ZIP archive at Path for the specified Preset.
+      --  This method is called when "Export PCK/ZIP" button is pressed in the export dialog, with "Export as
+      --  Patch" disabled, and ZIP is selected as a file type.
       Export_Zip :
         access function
           (Self   : in out Extended;
@@ -176,6 +248,13 @@ package Godot.EditorExportPlatformExtension is
            Path   : Godot.GString;
            Flags  : Godot.EditorExportPlatform.DebugFlags)
           return Godot.Global_Scope.Error := null;
+      --  Creates a patch PCK archive at Path for the specified Preset, containing only the files that have
+      --  changed since the last patch.
+      --  This method is called when "Export PCK/ZIP" button is pressed in the export dialog, with "Export as
+      --  Patch" enabled, and PCK is selected as a file type.
+      --  Note: The patches provided in Patches have already been loaded when this method is called and are
+      --  merely provided as context. When empty the patches defined in the export preset have been loaded
+      --  instead.
       Export_Pack_Patch :
         access function
           (Self    : in out Extended;
@@ -185,6 +264,13 @@ package Godot.EditorExportPlatformExtension is
            Patches : Godot.PackedStringArray;
            Flags   : Godot.EditorExportPlatform.DebugFlags)
           return Godot.Global_Scope.Error := null;
+      --  Create a ZIP archive at Path for the specified Preset, containing only the files that have changed
+      --  since the last patch.
+      --  This method is called when "Export PCK/ZIP" button is pressed in the export dialog, with "Export as
+      --  Patch" enabled, and ZIP is selected as a file type.
+      --  Note: The patches provided in Patches have already been loaded when this method is called and are
+      --  merely provided as context. When empty the patches defined in the export preset have been loaded
+      --  instead.
       Export_Zip_Patch :
         access function
           (Self    : in out Extended;
@@ -194,14 +280,17 @@ package Godot.EditorExportPlatformExtension is
            Patches : Godot.PackedStringArray;
            Flags   : Godot.EditorExportPlatform.DebugFlags)
           return Godot.Global_Scope.Error := null;
+      --  Returns array of platform specific features.
       Get_Platform_Features :
         access function
           (Self : in out Extended)
           return Godot.PackedStringArray := null;
+      --  Returns protocol used for remote debugging. Default implementation return tcp://.
       Get_Debug_Protocol :
         access function
           (Self : in out Extended)
           return Godot.GString := null;
+      --  Initializes the plugin. Called by the editor when platform is registered.
       Initialize :
         access procedure
           (Self : in out Extended) := null;

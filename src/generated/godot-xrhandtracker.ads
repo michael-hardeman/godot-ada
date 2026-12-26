@@ -10,13 +10,27 @@ with Interfaces;
 
 package Godot.XRHandTracker is
 
+   --  A tracked hand in XR.
+   --
+   --  A hand tracking system will create an instance of this object and add it to the XRServer. This tracking
+   --  system will then obtain skeleton data, convert it to the Godot Humanoid hand skeleton and store this data
+   --  on the XRHandTracker object.
+   --  Use XRHandModifier3D to animate a hand mesh using hand tracking data.
    type XRHandTracker is new Godot.XRPositionalTracker.XRPositionalTracker with null record;
 
    type HandTrackingSource is
+      --  The source of hand tracking data is unknown.
      (HAND_TRACKING_SOURCE_UNKNOWN,
+      --  The source of hand tracking data is unobstructed, meaning that an accurate method of hand tracking
+      --  is used. These include optical hand tracking, data gloves, etc.
       HAND_TRACKING_SOURCE_UNOBSTRUCTED,
+      --  The source of hand tracking data is a controller, meaning that joint positions are inferred from
+      --  controller inputs.
       HAND_TRACKING_SOURCE_CONTROLLER,
+      --  No hand tracking data is tracked, this either means the hand is obscured, the controller is turned
+      --  off, or tracking is not supported for the current input type.
       HAND_TRACKING_SOURCE_NOT_TRACKED,
+      --  Represents the size of the HandTrackingSource enum.
       HAND_TRACKING_SOURCE_MAX);
    for HandTrackingSource use
      (HAND_TRACKING_SOURCE_UNKNOWN => 0,
@@ -27,32 +41,59 @@ package Godot.XRHandTracker is
    for HandTrackingSource'Size use 64;
 
    type HandJoint is
+      --  Palm joint.
      (HAND_JOINT_PALM,
+      --  Wrist joint.
       HAND_JOINT_WRIST,
+      --  Thumb metacarpal joint.
       HAND_JOINT_THUMB_METACARPAL,
+      --  Thumb phalanx proximal joint.
       HAND_JOINT_THUMB_PHALANX_PROXIMAL,
+      --  Thumb phalanx distal joint.
       HAND_JOINT_THUMB_PHALANX_DISTAL,
+      --  Thumb tip joint.
       HAND_JOINT_THUMB_TIP,
+      --  Index finger metacarpal joint.
       HAND_JOINT_INDEX_FINGER_METACARPAL,
+      --  Index finger phalanx proximal joint.
       HAND_JOINT_INDEX_FINGER_PHALANX_PROXIMAL,
+      --  Index finger phalanx intermediate joint.
       HAND_JOINT_INDEX_FINGER_PHALANX_INTERMEDIATE,
+      --  Index finger phalanx distal joint.
       HAND_JOINT_INDEX_FINGER_PHALANX_DISTAL,
+      --  Index finger tip joint.
       HAND_JOINT_INDEX_FINGER_TIP,
+      --  Middle finger metacarpal joint.
       HAND_JOINT_MIDDLE_FINGER_METACARPAL,
+      --  Middle finger phalanx proximal joint.
       HAND_JOINT_MIDDLE_FINGER_PHALANX_PROXIMAL,
+      --  Middle finger phalanx intermediate joint.
       HAND_JOINT_MIDDLE_FINGER_PHALANX_INTERMEDIATE,
+      --  Middle finger phalanx distal joint.
       HAND_JOINT_MIDDLE_FINGER_PHALANX_DISTAL,
+      --  Middle finger tip joint.
       HAND_JOINT_MIDDLE_FINGER_TIP,
+      --  Ring finger metacarpal joint.
       HAND_JOINT_RING_FINGER_METACARPAL,
+      --  Ring finger phalanx proximal joint.
       HAND_JOINT_RING_FINGER_PHALANX_PROXIMAL,
+      --  Ring finger phalanx intermediate joint.
       HAND_JOINT_RING_FINGER_PHALANX_INTERMEDIATE,
+      --  Ring finger phalanx distal joint.
       HAND_JOINT_RING_FINGER_PHALANX_DISTAL,
+      --  Ring finger tip joint.
       HAND_JOINT_RING_FINGER_TIP,
+      --  Pinky finger metacarpal joint.
       HAND_JOINT_PINKY_FINGER_METACARPAL,
+      --  Pinky finger phalanx proximal joint.
       HAND_JOINT_PINKY_FINGER_PHALANX_PROXIMAL,
+      --  Pinky finger phalanx intermediate joint.
       HAND_JOINT_PINKY_FINGER_PHALANX_INTERMEDIATE,
+      --  Pinky finger phalanx distal joint.
       HAND_JOINT_PINKY_FINGER_PHALANX_DISTAL,
+      --  Pinky finger tip joint.
       HAND_JOINT_PINKY_FINGER_TIP,
+      --  Represents the size of the HandJoint enum.
       HAND_JOINT_MAX);
    for HandJoint use
      (HAND_JOINT_PALM => 0,
@@ -85,68 +126,88 @@ package Godot.XRHandTracker is
    for HandJoint'Size use 64;
 
    type HandJointFlags is new Interfaces.Unsigned_64;
+   --  The hand joint's orientation data is valid.
    HAND_JOINT_FLAG_ORIENTATION_VALID      : constant HandJointFlags := 1;
+   --  The hand joint's orientation is actively tracked. May not be set if tracking has been temporarily lost.
    HAND_JOINT_FLAG_ORIENTATION_TRACKED    : constant HandJointFlags := 2;
+   --  The hand joint's position data is valid.
    HAND_JOINT_FLAG_POSITION_VALID         : constant HandJointFlags := 4;
+   --  The hand joint's position is actively tracked. May not be set if tracking has been temporarily lost.
    HAND_JOINT_FLAG_POSITION_TRACKED       : constant HandJointFlags := 8;
+   --  The hand joint's linear velocity data is valid.
    HAND_JOINT_FLAG_LINEAR_VELOCITY_VALID  : constant HandJointFlags := 16;
+   --  The hand joint's angular velocity data is valid.
    HAND_JOINT_FLAG_ANGULAR_VELOCITY_VALID : constant HandJointFlags := 32;
 
    --  A new XRHandTracker, like XRHandTracker.new () in GDScript.
    function Create return XRHandTracker'Class;
 
+   --  If true, the hand tracking data is valid.
    procedure Set_Has_Tracking_Data (Self : Godot.XRHandTracker.XRHandTracker; Has_Data : Boolean);
 
+   --  If true, the hand tracking data is valid.
    function Get_Has_Tracking_Data (Self : Godot.XRHandTracker.XRHandTracker) return Boolean;
 
+   --  The source of the hand tracking data.
    procedure Set_Hand_Tracking_Source
      (Self   : Godot.XRHandTracker.XRHandTracker;
       Source : Godot.XRHandTracker.HandTrackingSource);
 
+   --  The source of the hand tracking data.
    function Get_Hand_Tracking_Source
      (Self : Godot.XRHandTracker.XRHandTracker) return Godot.XRHandTracker.HandTrackingSource;
 
+   --  Sets flags about the validity of the tracking data for the given hand joint.
    procedure Set_Hand_Joint_Flags
      (Self  : Godot.XRHandTracker.XRHandTracker;
       Joint : Godot.XRHandTracker.HandJoint;
       Flags : Godot.XRHandTracker.HandJointFlags);
 
+   --  Returns flags about the validity of the tracking data for the given hand joint.
    function Get_Hand_Joint_Flags
      (Self  : Godot.XRHandTracker.XRHandTracker;
       Joint : Godot.XRHandTracker.HandJoint) return Godot.XRHandTracker.HandJointFlags;
 
+   --  Sets the transform for the given hand joint.
    procedure Set_Hand_Joint_Transform
      (Self      : Godot.XRHandTracker.XRHandTracker;
       Joint     : Godot.XRHandTracker.HandJoint;
       Transform : Godot.Transform3D);
 
+   --  Returns the transform for the given hand joint.
    function Get_Hand_Joint_Transform
      (Self  : Godot.XRHandTracker.XRHandTracker;
       Joint : Godot.XRHandTracker.HandJoint) return Godot.Transform3D;
 
+   --  Sets the radius of the given hand joint.
    procedure Set_Hand_Joint_Radius
      (Self   : Godot.XRHandTracker.XRHandTracker;
       Joint  : Godot.XRHandTracker.HandJoint;
       Radius : Float);
 
+   --  Returns the radius of the given hand joint.
    function Get_Hand_Joint_Radius
      (Self  : Godot.XRHandTracker.XRHandTracker;
       Joint : Godot.XRHandTracker.HandJoint) return Float;
 
+   --  Sets the linear velocity for the given hand joint.
    procedure Set_Hand_Joint_Linear_Velocity
      (Self            : Godot.XRHandTracker.XRHandTracker;
       Joint           : Godot.XRHandTracker.HandJoint;
       Linear_Velocity : Godot.Vector3);
 
+   --  Returns the linear velocity for the given hand joint.
    function Get_Hand_Joint_Linear_Velocity
      (Self  : Godot.XRHandTracker.XRHandTracker;
       Joint : Godot.XRHandTracker.HandJoint) return Godot.Vector3;
 
+   --  Sets the angular velocity for the given hand joint.
    procedure Set_Hand_Joint_Angular_Velocity
      (Self             : Godot.XRHandTracker.XRHandTracker;
       Joint            : Godot.XRHandTracker.HandJoint;
       Angular_Velocity : Godot.Vector3);
 
+   --  Returns the angular velocity for the given hand joint.
    function Get_Hand_Joint_Angular_Velocity
      (Self  : Godot.XRHandTracker.XRHandTracker;
       Joint : Godot.XRHandTracker.HandJoint) return Godot.Vector3;
