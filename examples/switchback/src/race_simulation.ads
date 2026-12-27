@@ -2,7 +2,7 @@ with Interfaces;
 with Track_World;
 
 --  A race of six cars over a Track_World: arcade physics on the smooth ground (gravity, grip, drifting, flight
---  over crests, collisions with scenery and each other), CPU drivers that follow the road and sometimes take the
+--  over crests, collisions with scenery and each other), CPU drivers that follow the road and sometimes take a
 --  shortcut, checkpoint gates in order, laps, places, and a clock the player keeps topping up at each gate.
 --  It steps in fixed substeps of 1/120 s whatever the frame rate, so a race goes the same at any rate. No Godot.
 package Race_Simulation is
@@ -15,11 +15,36 @@ package Race_Simulation is
    type Race is private;
    type Race_Access is access Race;
 
-   --  A race over World (which must outlive it), started with a countdown. The seed sets the CPU drivers' choices.
+   --  The cars to choose from, each with its own strengths, as multiples of a balanced car (the Sedan's): the
+   --  engine's pull (acceleration), the speed it pulls to, the brakes, the tyres' grip (how fast a slide dies
+   --  away, and how hard it can corner), and how quickly it turns in.
+   type Model is (Hatchback, Sedan, Racer, Future, SUV);
+
+   type Stats is record
+      Engine    : Float;
+      Top_Speed : Float;
+      Brakes    : Float;
+      Grip      : Float;
+      Steering  : Float;
+   end record;
+
+   STATS_OF : constant array (Model) of Stats :=
+     [Hatchback => (Engine => 1.35, Top_Speed => 0.86, Brakes => 1.05, Grip => 1.15, Steering => 1.2),
+      Sedan     => (Engine => 1.0, Top_Speed => 1.0, Brakes => 1.0, Grip => 1.0, Steering => 1.0),
+      Racer     => (Engine => 1.05, Top_Speed => 1.13, Brakes => 0.8, Grip => 1.1, Steering => 0.95),
+      Future    => (Engine => 1.2, Top_Speed => 1.15, Brakes => 0.9, Grip => 0.85, Steering => 1.05),
+      SUV       => (Engine => 0.85, Top_Speed => 0.97, Brakes => 1.45, Grip => 0.9, Steering => 0.8)];
+
+   --  The speed a car of Model settles at, flat out on the road, in metres a second.
+   function Cruise_Speed (Of_Model : Model) return Float;
+
+   --  A race over World (which must outlive it), started with a countdown, the player in a car of model Driven. The
+   --  seed sets the CPU drivers' lines, pace and choices; they drive one of each model.
    function New_Race
-     (World : Track_World.World_Access;
-      Seed  : Interfaces.Unsigned_32;
-      Laps  : Positive)
+     (World  : Track_World.World_Access;
+      Seed   : Interfaces.Unsigned_32;
+      Laps   : Positive;
+      Driven : Model := Sedan)
       return Race_Access;
    procedure Free (Item : in out Race_Access);
 
@@ -45,6 +70,7 @@ package Race_Simulation is
    function Laps (Self : Race) return Positive;
    function All_Finished (Self : Race) return Boolean;
 
+   function Model_Of (Self : Race; Car : Car_Index) return Model;
    function Position (Self : Race; Car : Car_Index) return Track_World.Vec3;
    function Heading (Self : Race; Car : Car_Index) return Float;
    --  The car's body axes: Forward and Up follow the ground under it, and ease level in the air.
@@ -63,19 +89,29 @@ package Race_Simulation is
    function Finish_Time (Self : Race; Car : Car_Index) return Float;
    function Wrong_Way (Self : Race; Car : Car_Index) return Boolean;
    function Odometer (Self : Race; Car : Car_Index) return Float;  --  Metres driven.
-   function On_Shortcut (Self : Race; Car : Car_Index) return Boolean;
+   function On_Shortcut (Self : Race; Car : Car_Index) return Boolean;  --  On either detour.
 
    --  For the self-test: over the race so far, the longest time any car spent in the air, the longest any car
-   --  slid well sideways on the road at speed, how many times a car drove the whole shortcut, and how many times a
-   --  stuck car was put back.
+   --  slid well sideways on the road at speed, how many times a CPU driver took the dirt shortcut and the leap,
+   --  and how many times a stuck car was put back.
    function Longest_Flight (Self : Race) return Float;
    function Longest_Drift (Self : Race) return Float;
    function Shortcuts_Taken (Self : Race) return Natural;
+   function Leaps_Taken (Self : Race) return Natural;
+   --  How many times a car ran into the house in the leap's pit, short of clearing it.
+   function House_Hits (Self : Race) return Natural;
    function Rescues (Self : Race) return Natural;
 
 private
 
+   type Detour_Laps is array (Track_World.Detour) of Integer;
+   type Detour_Choices is array (Track_World.Detour) of Boolean;
+
    type Car is record
+      Kind         : Model := Sedan;
+      Stats        : Race_Simulation.Stats := STATS_OF (Sedan);
+      Cruise       : Float := 41.0;
+      Draft        : Boolean := False;  --  In another car's slipstream.
       Position     : Track_World.Vec3;
       Velocity     : Track_World.Vec3;
       Heading      : Float := 0.0;
@@ -101,10 +137,18 @@ private
       Path_Index   : Natural := 0;
       Skill        : Float := 0.9;
       Shortcut_Odds : Float := 0.5;
-      Decided_Lap  : Integer := -1;  --  The lap whose shortcut choice is made,
-      Wants_Cut    : Boolean := False;  --  and that choice.
+      Decided_Lap  : Detour_Laps := [others => -1];  --  The lap whose choice of each detour is made,
+      Wants_Cut    : Detour_Choices := [others => False];  --  and that choice.
       Stuck_Time   : Float := 0.0;
       Lost_Time    : Float := 0.0;
+      --  The driver's line: where across the road it likes to be (-1 right edge to 1 left edge), how much it
+      --  cuts to the inside of a bend, a slow weave, and how hard it pushes (later lifting, closer passing).
+      Lane         : Float := 0.0;
+      Apex         : Float := 0.5;
+      Weave_Phase  : Float := 0.0;
+      Weave_Rate   : Float := 0.01;
+      Aggression   : Float := 0.5;
+      Offset       : Float := 0.0;  --  Metres left of the road's middle it steers for, eased.
    end record;
 
    type Car_Array is array (Car_Index) of Car;
@@ -124,6 +168,8 @@ private
       Flight      : Float := 0.0;
       Widest      : Float := 0.0;
       Shortcuts   : Natural := 0;
+      Leaps       : Natural := 0;
+      House_Hits  : Natural := 0;
       Rescues     : Natural := 0;
    end record;
 

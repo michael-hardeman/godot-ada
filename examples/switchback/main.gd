@@ -1,8 +1,10 @@
 extends Node3D
-## Switchback: three laps of a hilly loop against five CPU drivers. W/S or the arrows drive, A/D steer, Space is
-## the handbrake (hold it into a bend to drift), R puts the car back on the road, Tab lets the autopilot drive,
-## Enter starts a new race once this one is over. Each checkpoint gate tops up the clock; let it run out and the
-## race is over. Somewhere past the downtown street a dirt road leaves to the right, behind the trees.
+## Switchback: three laps of a hilly loop against five CPU drivers. Pick the track, then a car (left and right to
+## look, Enter to race). W/S or the arrows drive, A/D steer, Space is the handbrake (hold it into a bend to drift),
+## R puts the car back on the road, Tab lets the autopilot drive, Enter starts a new race once this one is over and
+## Escape goes back to the cars. Each checkpoint gate tops up the clock; let it run out and the
+## race is over. Downtown, a ramp across the mouth of the C jumps a house, if the car is fast enough; past
+## downtown a dirt road leaves to the right, behind the trees.
 ##
 ## AdaRace owns the world and the race: the terrain and road meshes, the scenery's places, the cars' physics and
 ## drivers, gates, laps and places. This script builds the scene from it, puts the cars where it says, reads the
@@ -12,9 +14,19 @@ extends Node3D
 ## and the rules, then quit; it prints EXAMPLE PASS. Run with "-- --demo" to watch the autopilot drive.
 
 const CAR_SCALE := 1.7
-const CAR_MODELS: Array[String] = ["race-future", "race", "sedan-sports", "hatchback-sports", "suv-luxury", "race"]
-const CAR_TINTS: Array[Color] = [Color.WHITE, Color(1, 0.6, 0.6), Color.WHITE, Color.WHITE, Color.WHITE,
-		Color(0.6, 0.8, 1)]
+## By AdaRace model number: what each car looks like and is called.
+const MODEL_FILES: Array[String] = ["hatchback-sports", "sedan-sports", "race", "race-future", "suv-luxury"]
+const MODEL_NAMES: Array[String] = ["Hatchback", "Sedan Sport", "Racer", "Future", "SUV"]
+const MODEL_BLURBS: Array[String] = [
+	"Jumps off the line and darts through the bends, but runs out of breath on the straights.",
+	"Good at everything, best at nothing.",
+	"Fast and sure-footed, with brakes that need an early foot.",
+	"A touch quicker than the Racer everywhere but the corners, where its tyres let go first.",
+	"Slow to get going, but it stops on a coin and lets you brake late."]
+## The CPU car with the same model as the player's is painted to tell them apart.
+const TWIN_TINT := Color(1, 0.55, 0.55)
+const TRACK_NAME := "Switchback Loop"
+const TRACK_BLURB := "Three laps of a hilly loop: crests that throw you into the air, a downtown street, and a dirt\nshortcut behind the trees for those who can find it."
 const WHEELS: Array[String] = ["wheel-front-left", "wheel-front-right", "wheel-back-left", "wheel-back-right"]
 ## Scenery by AdaRace.prop_kind: tree, pine, rock, house, shop, windmill, water tower, cone. Houses and shops have
 ## six models each, picked by prop_variant.
@@ -37,8 +49,17 @@ var banner_time := 0.0
 var minimap: Control
 var outline_main := PackedVector2Array()
 var outline_cut := PackedVector2Array()
+var outline_leap := PackedVector2Array()
 var last_time_left := 0.0
 var autopilot := "--demo" in OS.get_cmdline_user_args()
+var car_root: Node3D
+var chosen_model := 1
+var menu_layer: CanvasLayer
+var menu_stage := ""  # "track", "car", or "" while racing.
+var orbit := 0.0
+var car_name: Label
+var car_blurb: Label
+var stat_bars: Array[ProgressBar] = []
 
 
 func _ready() -> void:
@@ -47,17 +68,38 @@ func _ready() -> void:
 		_self_test.call_deferred()
 		return
 	_build_world()
-	_build_cars()
+	car_root = Node3D.new()
+	add_child(car_root)
 	_build_hud()
+	_build_menu()
 	race.checkpoint.connect(_on_checkpoint)
 	race.lap_started.connect(_on_lap)
 	race.finished.connect(_on_finished)
-	race.time_up.connect(func() -> void: _announce("TIME UP\nEnter: race again", 999.0))
-	_start(int(Time.get_unix_time_from_system()) % 100000)
+	race.time_up.connect(func() -> void: _announce("TIME UP\nEnter: race again  Esc: cars", 999.0))
+	if autopilot:
+		chosen_model = randi() % race.models
+		_start(_new_seed())
+	else:
+		_show_menu("track")
+
+
+func _new_seed() -> int:
+	return int(Time.get_unix_time_from_system()) % 100000
+
+
+## A new race on the grid with the chosen car, and the cars built to match.
+func _grid(seed_value: int) -> void:
+	race.new_race(seed_value, 3, chosen_model)
+	_build_cars()
+	_place_cars()
+	for car in cars:
+		car.reset_physics_interpolation()
 
 
 func _start(seed_value: int) -> void:
-	race.new_race(seed_value, 3)
+	_show_menu("")
+	_grid(seed_value)
+	race.set_physics_process(true)
 	race.set_autopilot(autopilot)
 	last_time_left = race.time_left
 	banner_time = 0.0
@@ -174,9 +216,15 @@ func _box(size: Vector3, position: Vector3, material: Material) -> MeshInstance3
 
 
 func _build_cars() -> void:
+	for car in cars:
+		car.free()
+	cars.clear()
+	wheels.clear()
+	smoke.clear()
 	for i in race.cars:
 		var car := Node3D.new()
-		var model: Node3D = _model("cars/" + CAR_MODELS[i]).instantiate()
+		var kind: int = race.car_state(i)["model"]
+		var model: Node3D = _model("cars/" + MODEL_FILES[kind]).instantiate()
 		model.scale = Vector3.ONE * CAR_SCALE
 		car.add_child(model)
 		var found: Array[Node3D] = []
@@ -185,10 +233,10 @@ func _build_cars() -> void:
 			if wheel != null:
 				found.append(wheel)
 		wheels.append(found)
-		if CAR_TINTS[i] != Color.WHITE:
+		if i != 0 and kind == chosen_model:
 			for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 				var tint := StandardMaterial3D.new()
-				tint.albedo_color = CAR_TINTS[i]
+				tint.albedo_color = TWIN_TINT
 				tint.albedo_texture = load("res://assets/cars/Textures/colormap.png")
 				mesh.material_override = tint
 		var particles := CPUParticles3D.new()
@@ -218,7 +266,7 @@ func _build_cars() -> void:
 		particles.color_ramp = fade
 		car.add_child(particles)
 		smoke.append(particles)
-		add_child(car)
+		car_root.add_child(car)
 		cars.append(car)
 
 
@@ -253,6 +301,9 @@ func _follow(weight: float) -> void:
 func _physics_process(delta: float) -> void:
 	if camera == null:
 		return
+	if menu_stage != "":
+		_orbit(delta)
+		return
 	var throttle := 0.0
 	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
 		throttle += 1.0
@@ -271,9 +322,13 @@ func _physics_process(delta: float) -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
-	if key == null or not key.pressed or key.echo:
+	if key == null or not key.pressed or key.echo or menu_stage != "":
 		return
 	match key.keycode:
+		KEY_ESCAPE:
+			race.set_physics_process(false)
+			_grid(_new_seed())
+			_show_menu("car")
 		KEY_R:
 			race.reset_player()
 		KEY_TAB:
@@ -281,7 +336,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			race.set_autopilot(autopilot)
 		KEY_ENTER, KEY_KP_ENTER:
 			if race.phase == AdaRace.FINISHED or race.phase == AdaRace.TIME_UP:
-				_start(int(Time.get_unix_time_from_system()) % 100000)
+				_start(_new_seed())
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -320,6 +375,7 @@ func _build_hud() -> void:
 	layer.add_child(minimap)
 	outline_main = race.road_outline(0)
 	outline_cut = race.road_outline(1)
+	outline_leap = race.road_outline(2)
 
 
 func _ordinal(n: int) -> String:
@@ -327,7 +383,7 @@ func _ordinal(n: int) -> String:
 
 
 func _process(delta: float) -> void:
-	if hud == null:
+	if hud == null or menu_stage != "":
 		return
 	var player: Dictionary = race.car_state(0)
 	var speed: float = player["speed"] * 3.6
@@ -372,7 +428,7 @@ func _on_lap(lap: int) -> void:
 
 
 func _on_finished(place: int, time: float) -> void:
-	_announce("%s PLACE\n%s\nEnter: race again" % [_ordinal(place).to_upper(), _time(time)], 999.0)
+	_announce("%s PLACE\n%s\nEnter: race again  Esc: cars" % [_ordinal(place).to_upper(), _time(time)], 999.0)
 
 
 func _draw_minimap() -> void:
@@ -388,12 +444,188 @@ func _draw_minimap() -> void:
 	for point in outline_cut:
 		cut.append(to_map.call(point))
 	minimap.draw_polyline(cut, Color(0.75, 0.55, 0.35), 2.0)
+	var leap := PackedVector2Array()
+	for point in outline_leap:
+		leap.append(to_map.call(point))
+	minimap.draw_polyline(leap, Color(0.95, 0.75, 0.3), 2.0)
 	var next := race.gate_transform(race.next_gate).origin
 	minimap.draw_circle(to_map.call(Vector2(next.x, next.z)), 5.0, Color(1, 0.85, 0.1))
 	for i in range(race.cars - 1, -1, -1):
 		var p: Vector3 = race.car_state(i)["position"]
 		minimap.draw_circle(to_map.call(Vector2(p.x, p.z)), 5.0 if i == 0 else 3.5,
 				Color.WHITE if i == 0 else Color(1, 0.35, 0.3))
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# The menu: the track, then the car, over the start grid with the camera circling the player's car.
+
+
+func _build_menu() -> void:
+	menu_layer = CanvasLayer.new()
+	add_child(menu_layer)
+
+
+func _show_menu(stage: String) -> void:
+	menu_stage = stage
+	for child in menu_layer.get_children():
+		menu_layer.remove_child(child)
+		child.queue_free()  # Not free: the button pressed may be one of them.
+	stat_bars.clear()
+	for item: CanvasItem in [hud, clock, minimap]:
+		item.visible = stage == ""
+	if stage != "":
+		banner.visible = false
+		race.set_physics_process(false)
+		if cars.is_empty():
+			_grid(_new_seed())
+	match stage:
+		"track":
+			_track_menu()
+		"car":
+			_car_menu()
+
+
+## A panel in the lower part of the screen, under a title, holding the menu's controls.
+func _panel(title: String) -> VBoxContainer:
+	var heading := _label(64, HORIZONTAL_ALIGNMENT_CENTER)
+	heading.text = "SWITCHBACK"
+	heading.position = Vector2(0, 40)
+	heading.size = Vector2(1280, 80)
+	menu_layer.add_child(heading)
+	var panel := PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.05, 0.06, 0.09, 0.82)
+	style.set_corner_radius_all(10)
+	style.set_content_margin_all(22)
+	panel.add_theme_stylebox_override("panel", style)
+	menu_layer.add_child(panel)
+	panel.custom_minimum_size = Vector2(700, 0)
+	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	panel.offset_bottom = -24.0
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 12)
+	panel.add_child(box)
+	var caption := _label(30, HORIZONTAL_ALIGNMENT_CENTER)
+	caption.text = title
+	box.add_child(caption)
+	return box
+
+
+func _button(text: String, on_press: Callable) -> Button:
+	var button := Button.new()
+	button.text = text
+	button.add_theme_font_size_override("font_size", 24)
+	button.pressed.connect(on_press)
+	return button
+
+
+func _track_menu() -> void:
+	var box := _panel("Choose a track")
+	var track := _button(TRACK_NAME, func() -> void: _show_menu("car"))
+	track.custom_minimum_size = Vector2(0, 64)
+	box.add_child(track)
+	var blurb := _label(18, HORIZONTAL_ALIGNMENT_CENTER)
+	blurb.text = TRACK_BLURB
+	box.add_child(blurb)
+	track.grab_focus.call_deferred()
+
+
+func _car_menu() -> void:
+	var box := _panel("Choose a car")
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 16)
+	box.add_child(row)
+	row.add_child(_button("  <  ", func() -> void: _pick(-1)))
+	var middle := VBoxContainer.new()
+	middle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(middle)
+	row.add_child(_button("  >  ", func() -> void: _pick(1)))
+	car_name = _label(34, HORIZONTAL_ALIGNMENT_CENTER)
+	middle.add_child(car_name)
+	car_blurb = _label(17, HORIZONTAL_ALIGNMENT_CENTER)
+	car_blurb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	car_blurb.custom_minimum_size = Vector2(480, 48)
+	middle.add_child(car_blurb)
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 14)
+	middle.add_child(grid)
+	for stat in ["Acceleration", "Top speed", "Handling", "Braking"]:
+		var label := _label(18, HORIZONTAL_ALIGNMENT_RIGHT)
+		label.text = stat
+		grid.add_child(label)
+		var bar := ProgressBar.new()
+		bar.show_percentage = false
+		bar.custom_minimum_size = Vector2(300, 18)
+		bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		var fill := StyleBoxFlat.new()
+		fill.bg_color = Color(1, 0.78, 0.2)
+		fill.set_corner_radius_all(4)
+		bar.add_theme_stylebox_override("fill", fill)
+		grid.add_child(bar)
+		stat_bars.append(bar)
+	var buttons := HBoxContainer.new()
+	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
+	buttons.add_theme_constant_override("separation", 20)
+	box.add_child(buttons)
+	buttons.add_child(_button("Back", func() -> void: _show_menu("track")))
+	var go := _button("  Race!  ", func() -> void: _start(_new_seed()))
+	buttons.add_child(go)
+	go.grab_focus.call_deferred()
+	_show_car()
+
+
+## The four bars, each scaled from the weakest car (a quarter full) to the strongest (full).
+func _car_scores(model: int) -> Array[float]:
+	var stats: Dictionary = race.model_stats(model)
+	return [stats["engine"], stats["cruise"], (stats["grip"] + stats["steering"]) / 2.0, stats["brakes"]]
+
+
+func _show_car() -> void:
+	car_name.text = "< %s >" % MODEL_NAMES[chosen_model]
+	car_blurb.text = MODEL_BLURBS[chosen_model]
+	var scores := _car_scores(chosen_model)
+	for stat in stat_bars.size():
+		var low := INF
+		var high := -INF
+		for model in race.models:
+			low = minf(low, _car_scores(model)[stat])
+			high = maxf(high, _car_scores(model)[stat])
+		stat_bars[stat].value = 25.0 + 75.0 * (scores[stat] - low) / maxf(high - low, 0.001)
+
+
+func _pick(step: int) -> void:
+	chosen_model = posmod(chosen_model + step, race.models)
+	_grid(_new_seed())
+	_show_car()
+
+
+func _input(event: InputEvent) -> void:
+	var key := event as InputEventKey
+	if key == null or not key.pressed or key.echo:
+		return
+	if menu_stage == "car":
+		match key.keycode:
+			KEY_LEFT, KEY_A:
+				_pick(-1)
+			KEY_RIGHT, KEY_D:
+				_pick(1)
+			KEY_ESCAPE:
+				_show_menu("track")
+			_:
+				return
+		get_viewport().set_input_as_handled()
+
+
+## Circle the player's car on the grid.
+func _orbit(delta: float) -> void:
+	orbit += delta * 0.35
+	var car := race.car_transform(0)
+	var offset := Vector3(sin(orbit) * 9.0, 3.2, cos(orbit) * 9.0)
+	camera.position = car.origin + offset
+	camera.look_at(car.origin - Vector3.UP * 2.2)  # Below the car, so it shows above the menu.
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -416,6 +648,7 @@ func _self_test() -> void:
 	race.set_physics_process(false)
 	_check_world()
 	_check_race()
+	_check_cars()
 	_check_frame_rate()
 	_check_rules()
 	for failure in failures:
@@ -457,6 +690,9 @@ func _check_world() -> void:
 	var cut := race.road_outline(1)
 	_check(_nearest(main, cut[0]) < 1.0 and _nearest(main, cut[cut.size() - 1]) < 1.0,
 			"the shortcut leaves and rejoins the main road")
+	var leap := race.road_outline(2)
+	_check(leap.size() > 25 and _nearest(main, leap[0]) < 1.0 and _nearest(main, leap[leap.size() - 1]) < 1.0,
+			"the leap leaves and rejoins the main road")
 	var counts := {}
 	for i in race.prop_count():
 		counts[race.prop_kind(i)] = counts.get(race.prop_kind(i), 0) + 1
@@ -465,13 +701,24 @@ func _check_world() -> void:
 	_check(AdaRace.COUNTDOWN == 0 and AdaRace.RACING == 1 and AdaRace.TIME_UP == 3,
 			"the Phase enum's constants")
 	# The car's transform: +Z of the model along its heading, Godot's columns from Ada's rows.
-	race.new_race(1, 3)
+	race.new_race(1, 3, 1)
 	var car := race.car_transform(0)
 	var heading: float = race.car_state(0)["heading"]
 	_check(Vector2(car.basis.z.x, car.basis.z.z).normalized().distance_to(Vector2(sin(heading), cos(heading))) < 0.01
 			and car.basis.y.y > 0.9 and car.origin.distance_to(race.car_state(0)["position"]) < 0.01,
 			"car_transform's basis %s for heading %.2f" % [car.basis, heading])
 	print("world: %d road points, %d shortcut points, %d props" % [main.size(), cut.size(), race.prop_count()])
+
+
+## How far To is left of the closed line through Points (seen going from each point to the next), negative if right.
+static func _left_of(points: PackedVector2Array, to: Vector2) -> float:
+	var best := 0
+	for i in points.size():
+		if points[i].distance_squared_to(to) < points[best].distance_squared_to(to):
+			best = i
+	var along := (points[(best + 1) % points.size()] - points[best]).normalized()
+	# Seen from above with x right and z down the screen, the left of a direction (x, z) is (z, -x).
+	return (to - points[best]).dot(Vector2(along.y, -along.x))
 
 
 static func _nearest(points: PackedVector2Array, to: Vector2) -> float:
@@ -492,15 +739,40 @@ func _check_race() -> void:
 	race.checkpoint.connect(on_checkpoint)
 	race.lap_started.connect(on_lap)
 	race.finished.connect(on_finished)
-	race.new_race(7, 3)
+	race.new_race(7, 3, 1)
 	race.set_autopilot(true)
 	var start := Time.get_ticks_usec()
 	var ticks := 0
 	var airborne_seen := false
+	var main_road := race.road_outline(0)
+	var lines: Array[float] = []  # Per CPU car, its mean distance left of the middle of the main road,
+	var samples: Array[int] = []  # over this many samples.
+	lines.resize(race.cars)
+	samples.resize(race.cars)
+	var last_places := []
+	var passes := 0
+	var wrong_ways: Array[Vector3] = []  # Where the player, on autopilot, was told it drove the wrong way.
 	while not race.all_finished and ticks < 60 * 600:
 		race.step_race(1.0 / 60.0)
 		airborne_seen = airborne_seen or race.car_state(ticks % race.cars)["airborne"]
 		ticks += 1
+		if race.wrong_way and (wrong_ways.is_empty() or wrong_ways.back().distance_to(race.car_state(0)["position"]) > 20.0):
+			wrong_ways.append(race.car_state(0)["position"])
+		if ticks % 30 == 0 and race.phase == AdaRace.RACING:
+			var places := []
+			for i in race.cars:
+				var state: Dictionary = race.car_state(i)
+				places.append(state["place"])
+				var p: Vector3 = state["position"]
+				var off := _left_of(main_road, Vector2(p.x, p.z))
+				if i > 0 and absf(off) < 8.0 and not state["airborne"]:
+					lines[i] += off
+					samples[i] += 1
+			if not last_places.is_empty():
+				for i in race.cars:
+					if places[i] < last_places[i]:
+						passes += 1
+			last_places = places
 	var usec := Time.get_ticks_usec() - start
 	race.set_autopilot(false)
 	race.checkpoint.disconnect(on_checkpoint)
@@ -527,20 +799,58 @@ func _check_race() -> void:
 			and absf(finishes[0][1] - race.car_state(0)["finish_time"]) < 0.001, "finished said %s" % [finishes])
 	_check(airborne_seen and race.longest_flight > 0.8, "the longest flight was %.2f s" % race.longest_flight)
 	_check(race.shortcuts_taken >= 3, "the shortcut was taken %d times" % race.shortcuts_taken)
+	_check(race.leaps_taken >= 1 and race.house_hits == 0, "the leap was taken %d times, the house hit %d times" %
+			[race.leaps_taken, race.house_hits])
 	_check(race.rescues <= 3, "stuck cars were put back %d times" % race.rescues)
+	var means := []
+	for i in range(1, race.cars):
+		means.append(snappedf(lines[i] / maxi(samples[i], 1), 0.01))
+	_check(means.max() - means.min() > 1.5, "the CPU drivers keep to the same line: %s m left of the middle" % [means])
+	_check(passes >= 15, "only %d passes in the race" % passes)
+	_check(wrong_ways.is_empty(), "the autopilot was told it drove the wrong way at %s" % [wrong_ways])
 	var times := []
 	for i in race.cars:
 		times.append("%.1f" % race.car_state(i)["finish_time"])
-	print("race: finish times %s, places %s, flight %.2f s, drift %.2f s, %d shortcuts, %d rescues, %.3f ms a 1/60 s step" %
-			[times, places, race.longest_flight, race.longest_drift, race.shortcuts_taken, race.rescues,
+	print("race: finish times %s, places %s, flight %.2f s, drift %.2f s, %d shortcuts, %d leaps, %d rescues, %.3f ms a 1/60 s step" %
+			[times, places, race.longest_flight, race.longest_drift, race.shortcuts_taken, race.leaps_taken, race.rescues,
 			usec / 1000.0 / ticks])
+	print("race: %d passes, the CPU drivers' mean distance left of the middle %s m" % [passes, means])
+
+
+## Each car drives as its stats say, on the start straight: its speed after 2 s flat out from a standstill, then how
+## fast it slows on the brakes (m/s each second, over 0.3 s; well inside the 8 s on the clock).
+func _check_cars() -> void:
+	var pull := []
+	var stop := []
+	for model in race.models:
+		race.new_race(5, 3, model)
+		_steps(3.1, 1.0 / 60.0)
+		var gate := race.gate_transform(0)
+		race.place_car(0, gate.origin.x, gate.origin.z, atan2(gate.basis.z.x, gate.basis.z.z))
+		race.set_controls(1.0, 0.0, false)
+		_steps(2.0, 1.0 / 60.0)
+		var before: float = race.car_state(0)["speed"]
+		pull.append(snappedf(before, 0.1))
+		race.set_controls(-1.0, 0.0, false)
+		_steps(0.3, 1.0 / 60.0)
+		stop.append(snappedf((before - race.car_state(0)["speed"]) / 0.3, 0.1))
+		race.set_controls(0.0, 0.0, false)
+	# By model: hatchback, sedan, racer, future, SUV.
+	_check(pull[3] > pull[2] and pull[2] > pull[1] and pull[0] > pull[1] and pull[1] > pull[4],
+			"speed after 2 s by model: %s" % [pull])
+	_check(stop[4] > stop[1] and stop[1] > stop[2], "braking by model: %s" % [stop])
+	var cruise := []
+	for model in race.models:
+		cruise.append(snappedf(race.model_stats(model)["cruise"], 0.1))
+	_check(cruise[3] > cruise[2] and cruise[2] > cruise[1] and cruise[1] > cruise[0], "cruise speeds by model: %s" % [cruise])
+	print("cars: speed after 2 s %s m/s, braking %s m/s², cruise %s m/s" % [pull, stop, cruise])
 
 
 ## The same race at 30 and at 144 frames a second ends up the same: the race steps in fixed substeps.
 func _check_frame_rate() -> void:
 	var runs: Array = []
 	for dt in [1.0 / 30.0, 1.0 / 144.0]:
-		race.new_race(3, 1)
+		race.new_race(3, 1, 1)
 		race.set_autopilot(true)
 		_steps(25.0, dt)
 		race.set_autopilot(false)
@@ -563,7 +873,7 @@ func _check_rules() -> void:
 	var ups := [0]
 	var on_up := func() -> void: ups[0] += 1
 	race.time_up.connect(on_up)
-	race.new_race(5, 3)
+	race.new_race(5, 3, 1)
 	_steps(3.1, 1.0 / 60.0)
 	_check(race.phase == AdaRace.RACING, "the countdown ended in phase %d" % race.phase)
 	_drive_through(2)

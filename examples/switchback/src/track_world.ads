@@ -1,9 +1,11 @@
 with Interfaces;
 
---  The world of the race: rolling hills with a looping road and one dirt shortcut cut into them, checkpoint gates
---  along the road, and scenery beside it (a suburb, a downtown street, trees, rocks, two landmarks). The road's
---  height profile has crests that throw a fast car into the air, three short hills in a row downtown, and a ramp on
---  the shortcut. Pure Ada, no Godot: Race_Simulation drives on it, and the Godot class hands its meshes to the scene.
+--  The world of the race: rolling hills with a looping road and two shortcuts cut into them, checkpoint gates
+--  along the road, and scenery beside it (a suburb, a downtown loop, trees, rocks, two landmarks). The road's
+--  height profile has crests that throw a fast car into the air. Downtown the road turns into a C; the leap
+--  crosses its mouth over a ramp and a house, for a car fast enough. The dirt shortcut skips the hairpin over
+--  a ramp of its own. Pure Ada, no Godot: Race_Simulation drives on it, and the Godot class hands its meshes to
+--  the scene.
 package Track_World is
 
    --  Laid out as Godot's Vector3 and Color, so meshes are filled in place.
@@ -29,9 +31,11 @@ package Track_World is
    TERRAIN_VERTICES : constant := (GRID + 1) ** 2;
    TERRAIN_INDICES  : constant := GRID * GRID * 6;
 
-   type Path_Kind is (Main, Shortcut);
+   type Path_Kind is (Main, Shortcut, Leap);
+   subtype Detour is Path_Kind range Shortcut .. Leap;
 
-   function Width (Path : Path_Kind) return Float is (if Path = Main then 14.0 else 9.0);
+   function Width (Path : Path_Kind) return Float is
+     (case Path is when Main => 14.0, when Shortcut => 9.0, when Leap => 12.0);
 
    type World is private;
    type World_Access is access World;
@@ -50,21 +54,24 @@ package Track_World is
    function Nearest_Road (Self : World; X, Z : Float) return Path_Kind;
 
    --  The roads as samples about 2.5 m apart. The main road is a closed loop, sample 0 at the start line, in the
-   --  direction of the race. The shortcut runs from the main road's sample Branch_From to its sample Branch_To.
+   --  direction of the race. Each detour runs from the main road's sample Branch_From to its sample Branch_To.
    function Samples (Self : World; Path : Path_Kind) return Positive;
    function Point (Self : World; Path : Path_Kind; Index : Natural) return Vec3;
    --  The unit direction of travel along the ground at Index.
    function Tangent (Self : World; Path : Path_Kind; Index : Natural) return Vec3;
    function Length (Self : World; Path : Path_Kind) return Float;
    function Spacing (Self : World; Path : Path_Kind) return Float;
-   function Branch_From (Self : World) return Natural;
-   function Branch_To (Self : World) return Natural;
+   function Branch_From (Self : World; Path : Detour) return Natural;
+   function Branch_To (Self : World; Path : Detour) return Natural;
+   --  The leap's samples from its ramp's lip to the top of the landing, where a car should be in the air.
+   function Gap_From (Self : World) return Natural;
+   function Gap_To (Self : World) return Natural;
 
    --  The sample of Path nearest to (X, Z), searching Window samples either side of Hint, or every sample when
    --  Window is 0.
    function Nearest (Self : World; Path : Path_Kind; X, Z : Float; Hint, Window : Natural) return Natural;
 
-   --  The main-road sample of gate Number. None lies on the stretch the shortcut skips.
+   --  The main-road sample of gate Number. None lies on a stretch a detour skips.
    function Gate (Self : World; Number : Natural) return Natural
      with Pre => Number < GATES;
 
@@ -92,8 +99,8 @@ package Track_World is
      with Pre => Vertices'Length = TERRAIN_VERTICES and Normals'Length = TERRAIN_VERTICES
                  and Colors'Length = TERRAIN_VERTICES and Indices'Length = TERRAIN_INDICES;
 
-   --  Both roads as one mesh, a little above the ground: asphalt with white edges and a chequered start line, the
-   --  shortcut dirt.
+   --  The roads as one mesh, a little above the ground: asphalt with white edges and a chequered start line, the
+   --  shortcut and the leap's gap dirt.
    function Road_Vertices (Self : World) return Natural;
    function Road_Indices (Self : World) return Natural;
    procedure Fill_Road
@@ -124,14 +131,17 @@ private
    type Gate_Array is array (0 .. GATES - 1) of Natural;
    type Prop_Array is array (0 .. MAX_PROPS - 1) of Prop;
    type Path_Array is array (Path_Kind) of Path_Samples;
+   type Branch_Array is array (Detour) of Natural;
 
    type World is record
       Heights     : Grid_Floats;
       Edges       : Grid_Floats;  --  Road_Edge at each grid point.
       Nearest     : Grid_Paths;
       Roads       : Path_Array;
-      Branch_From : Natural := 0;
-      Branch_To   : Natural := 0;
+      Branch_From : Branch_Array := [others => 0];
+      Branch_To   : Branch_Array := [others => 0];
+      Gap_From    : Natural := 0;
+      Gap_To      : Natural := 0;
       Gates       : Gate_Array := [others => 0];
       Prop_Count  : Natural := 0;
       Props       : Prop_Array;

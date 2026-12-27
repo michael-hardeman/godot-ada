@@ -100,19 +100,50 @@ package body Switchback.Race is
    ---------------------------------------------------------------------------------------------------------------
    --  The race
 
-   --  new_race (seed: int, laps: int)
-   procedure New_Race_Method (Self : in out Race; Seed, Laps : Long_Long_Integer) is
+   function Model_Of (Number : Long_Long_Integer) return Model is
+     (Model'Val (Long_Long_Integer'Max (0, Long_Long_Integer'Min (Model'Pos (Model'Last), Number))));
+
+   --  new_race (seed: int, laps: int, car: int): the player drives model number Car (see model_stats).
+   procedure New_Race_Method (Self : in out Race; Seed, Laps, Car : Long_Long_Integer) is
    begin
       Ensure (Self);
       Free (Self.Game);
       Self.Game := New_Race (Self.World, Interfaces.Unsigned_32 (Seed mod 2 ** 32),
-                             Positive (Long_Long_Integer'Max (1, Long_Long_Integer'Min (99, Laps))));
+                             Positive (Long_Long_Integer'Max (1, Long_Long_Integer'Min (99, Laps))), Model_Of (Car));
       Self.Last_Gate := 0;
       Self.Was_Over := False;
    end New_Race_Method;
 
-   package New_Race_Binding is new Race_Class.Procedure_2
-     (Long_Long_Integer, Long_Long_Integer, New_Race_Method, "new_race", "seed", "laps") with Unreferenced;
+   package New_Race_Binding is new Race_Class.Procedure_3
+     (Long_Long_Integer, Long_Long_Integer, Long_Long_Integer, New_Race_Method, "new_race", "seed", "laps", "car")
+     with Unreferenced;
+
+   --  model_stats (model: int) -> Dictionary: a car to choose, as multiples of the balanced Sedan's: engine,
+   --  top_speed, brakes, grip, steering; and cruise, the speed it settles at flat out (m/s). Models count from 0:
+   --  hatchback, sedan, racer, future, SUV; models is how many.
+   function Model_Stats (Self : in out Race; Number : Long_Long_Integer) return Dictionary is
+      pragma Unreferenced (Self);
+      Of_Model : constant Model := Model_Of (Number);
+      St       : constant Stats := STATS_OF (Of_Model);
+      Result   : Dictionary;
+
+      procedure Put (Key : String; Value : Float) is
+         Added : constant Boolean := Set (Result, To_Variant (Key), To_Variant (Long_Float (Value)));
+      begin
+         pragma Assert (Added);
+      end Put;
+   begin
+      Put ("engine", St.Engine);
+      Put ("top_speed", St.Top_Speed);
+      Put ("brakes", St.Brakes);
+      Put ("grip", St.Grip);
+      Put ("steering", St.Steering);
+      Put ("cruise", Cruise_Speed (Of_Model));
+      return Result;
+   end Model_Stats;
+
+   package Model_Stats_Binding is new Race_Class.Function_1
+     (Long_Long_Integer, Dictionary, Model_Stats, "model_stats", "model") with Unreferenced;
 
    --  set_controls (throttle: float, steer: float, handbrake: bool)
    procedure Controls (Self : in out Race; Throttle, Steer : Long_Float; Handbrake : Boolean) is
@@ -183,7 +214,7 @@ package body Switchback.Race is
 
    --  car_state (car: int) -> Dictionary: all the scene and the HUD show of a car, in one call rather than one
    --  each: transform (Transform3D), position (Vector3), speed, steer, wheel_turn, drift, heading, finish_time,
-   --  odometer (float), place, lap, gates (int), airborne, finished (bool).
+   --  odometer (float), place, lap, gates, model (int), airborne, finished (bool).
    function Car_State (Self : in out Race; Car : Long_Long_Integer) return Dictionary is
       C      : constant Car_Index := Car_Of (Car);
       Result : Dictionary;
@@ -214,6 +245,7 @@ package body Switchback.Race is
          Put ("gates", Long (Gates_Passed (Game, C)));
          Put ("airborne", To_Variant (Airborne (Game, C)));
          Put ("finished", To_Variant (Finished (Game, C)));
+         Put ("model", Long (Model'Pos (Model_Of (Game, C))));
       end;
       return Result;
    end Car_State;
@@ -279,13 +311,14 @@ package body Switchback.Race is
    package Mesh_Binding is new Race_Class.Function_1
      (Long_Long_Integer, GArray, Mesh_Arrays, "mesh_arrays", "which") with Unreferenced;
 
-   --  road_outline (which: int) -> PackedVector2Array: the main road (0) or the shortcut (1) seen from above, (x, z).
+   --  road_outline (which: int) -> PackedVector2Array: the main road (0), the dirt shortcut (1) or the leap (2)
+   --  seen from above, (x, z).
    function Outline (Self : in out Race; Which : Long_Long_Integer) return PackedVector2Array is
       Path   : Path_Kind;
       Result : PackedVector2Array;
    begin
       Ensure (Self);
-      Path := (if Which = 0 then Main else Shortcut);
+      Path := Path_Kind'Val (Long_Long_Integer'Max (0, Long_Long_Integer'Min (2, Which)));
       Resize (Result, Long_Long_Integer (Samples (Self.World.all, Path)));
       declare
          type Vector2_Array is array (Natural range <>) of Vector2;
@@ -386,6 +419,10 @@ package body Switchback.Race is
      (if Self.Game = null then 0.0 else To_Long (Longest_Drift (Self.Game.all)));
    function Shortcuts_Of (Self : Race) return Long_Long_Integer is
      (if Self.Game = null then 0 else To_Long (Shortcuts_Taken (Self.Game.all)));
+   function Leaps_Of (Self : Race) return Long_Long_Integer is
+     (if Self.Game = null then 0 else To_Long (Leaps_Taken (Self.Game.all)));
+   function House_Hits_Of (Self : Race) return Long_Long_Integer is
+     (if Self.Game = null then 0 else To_Long (House_Hits (Self.Game.all)));
    function Rescues_Of (Self : Race) return Long_Long_Integer is
      (if Self.Game = null then 0 else To_Long (Rescues (Self.Game.all)));
    function Step_Usec_Of (Self : Race) return Long_Long_Integer is (Self.Step_Usec);
@@ -394,6 +431,12 @@ package body Switchback.Race is
    begin
       return CARS;
    end Cars_Of;
+
+   function Models_Of (Self : Race) return Long_Long_Integer is
+      pragma Unreferenced (Self);
+   begin
+      return Model'Pos (Model'Last) + 1;
+   end Models_Of;
 
    function Gates_Of (Self : Race) return Long_Long_Integer is
       pragma Unreferenced (Self);
@@ -421,9 +464,12 @@ package body Switchback.Race is
       Race_Class.Floats.Read_Only ("longest_flight", Flight_Of'Access);
       Race_Class.Floats.Read_Only ("longest_drift", Drift_Time_Of'Access);
       Race_Class.Integers.Read_Only ("shortcuts_taken", Shortcuts_Of'Access);
+      Race_Class.Integers.Read_Only ("leaps_taken", Leaps_Of'Access);
+      Race_Class.Integers.Read_Only ("house_hits", House_Hits_Of'Access);
       Race_Class.Integers.Read_Only ("rescues", Rescues_Of'Access);
       Race_Class.Integers.Read_Only ("step_usec", Step_Usec_Of'Access);
       Race_Class.Integers.Read_Only ("cars", Cars_Of'Access);
+      Race_Class.Integers.Read_Only ("models", Models_Of'Access);
       Race_Class.Integers.Read_Only ("gates", Gates_Of'Access);
       Race_Class.Floats.Read_Only ("map_size", Map_Size_Of'Access);
    end Register;

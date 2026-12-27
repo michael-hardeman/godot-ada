@@ -24,6 +24,7 @@ package body Race_Simulation is
    CAR_RADIUS  : constant := 1.7;
    START_CLOCK : constant := 8.0;
    GATE_PACE   : constant := 21.0;   --  Each gate adds the time to reach the next at this many metres a second.
+   LEAP_PACE   : constant := 38.0;   --  A CPU driver takes the leap only if it cruises this fast.
 
    function "+" (A, B : Vec3) return Vec3 is ((A.X + B.X, A.Y + B.Y, A.Z + B.Z));
    function "-" (A, B : Vec3) return Vec3 is ((A.X - B.X, A.Y - B.Y, A.Z - B.Z));
@@ -69,6 +70,26 @@ package body Race_Simulation is
       Seed := Seed xor Shift_Left (Seed, 5);
       return Float (Seed mod 16_777_216) / 16_777_216.0;
    end Next;
+
+   --  Where the engine's pull along the road meets rolling and air drag.
+   function Cruise_Speed (Of_Model : Model) return Float is
+      St   : constant Stats := STATS_OF (Of_Model);
+      Low  : Float := 0.0;
+      High : Float := TOP_SPEED * St.Top_Speed;
+   begin
+      for Step in 1 .. 40 loop
+         declare
+            V : constant Float := (Low + High) / 2.0;
+         begin
+            if ENGINE * St.Engine * (1.0 - V / (TOP_SPEED * St.Top_Speed)) > (ROLLING + AERO * V) * V then
+               Low := V;
+            else
+               High := V;
+            end if;
+         end;
+      end loop;
+      return Low;
+   end Cruise_Speed;
 
    ---------------------------------------------------------------------------------------------------------------
    --  Progress
@@ -183,21 +204,24 @@ package body Race_Simulation is
       Put_On_Road (Self, Car, X, Z, Heading);
    end Place_Car;
 
-   --  The point K samples ahead of Index on Path; past the shortcut's end, on along the main road.
+   --  The point K samples ahead of Index on Path; past a detour's end, on along the main road.
    function Ahead (Self : Race; Path : Path_Kind; Index : Natural; K : Natural) return Vec3 is
       W : World renames Self.World.all;
    begin
       if Path = Main then
          return Point (W, Main, (Index + K) mod Samples (W, Main));
-      elsif Index + K < Samples (W, Shortcut) then
-         return Point (W, Shortcut, Index + K);
+      elsif Index + K < Samples (W, Path) then
+         return Point (W, Path, Index + K);
       else
-         return Point (W, Main, (Branch_To (W) + Index + K - (Samples (W, Shortcut) - 1)) mod Samples (W, Main));
+         return Point (W, Main, (Branch_To (W, Path) + Index + K - (Samples (W, Path) - 1)) mod Samples (W, Main));
       end if;
    end Ahead;
 
+   --  Steer and work the pedals for the road ahead, along Planned once To_Fork samples on (Main: the car's own path).
+   procedure Steer_For (Self : in out Race; Index : Car_Index; V : Float; Planned : Path_Kind; To_Fork : Natural);
+
    --  A CPU driver: aim at a point ahead on its road, slow for the bends, pull the handbrake through the
-   --  sharp ones, and take the shortcut on the laps it chooses to.
+   --  sharp ones, and take a detour on the laps it chooses to: the leap only in a car that clears the house.
    procedure Drive (Self : in out Race; Index : Car_Index) is
       W     : World renames Self.World.all;
       C     : Car renames Self.Cars (Index);
@@ -206,44 +230,123 @@ package body Race_Simulation is
    begin
       C.Path_Index := Nearest (W, C.Path, C.Position.X, C.Position.Z, C.Path_Index, 8);
       if C.Path = Main then
-         if C.Decided_Lap /= Lap and then C.Path_Index + 40 >= Branch_From (W) and then C.Path_Index < Branch_From (W)
-         then
-            C.Decided_Lap := Lap;
-            C.Wants_Cut := Next (Self.Seed) < C.Shortcut_Odds;
+         for P in Detour loop
+            declare
+               Fork : constant Natural := Branch_From (W, P);
+            begin
+               if C.Decided_Lap (P) /= Lap and then C.Path_Index + 40 >= Fork and then C.Path_Index < Fork then
+                  C.Decided_Lap (P) := Lap;
+                  C.Wants_Cut (P) := Next (Self.Seed) < C.Shortcut_Odds
+                    and then (P /= Leap or else C.Cruise * C.Skill >= LEAP_PACE);
+               end if;
+               if C.Wants_Cut (P) and then C.Decided_Lap (P) = Lap and then C.Path_Index + 1 >= Fork
+                 and then C.Path_Index <= Fork + 2
+               then
+                  C.Path := P;
+                  C.Path_Index := 0;
+                  C.Wants_Cut (P) := False;
+               end if;
+            end;
+         end loop;
+      elsif C.Path_Index + 2 >= Samples (W, C.Path) then
+         if C.Path = Shortcut then
+            Self.Shortcuts := Self.Shortcuts + 1;
+         else
+            Self.Leaps := Self.Leaps + 1;
          end if;
-         if C.Wants_Cut and then C.Decided_Lap = Lap and then C.Path_Index + 1 >= Branch_From (W)
-           and then C.Path_Index <= Branch_From (W) + 2
-         then
-            C.Path := Shortcut;
-            C.Path_Index := 0;
-            C.Wants_Cut := False;
-         end if;
-      elsif C.Path_Index + 2 >= Samples (W, Shortcut) then
+         C.Path_Index := Nearest (W, Main, C.Position.X, C.Position.Z, Branch_To (W, C.Path), 10);
          C.Path := Main;
-         C.Path_Index := Nearest (W, Main, C.Position.X, C.Position.Z, Branch_To (W), 10);
-         Self.Shortcuts := Self.Shortcuts + 1;
       end if;
 
       declare
-         Spacing_M : constant Float := Spacing (W, C.Path);
-         Look      : constant Natural := Natural ((7.0 + 0.5 * V) / Spacing_M);
-         Target    : constant Vec3 := Ahead (Self, C.Path, C.Path_Index, Look);
-         Error     : constant Float := Wrap (Heading_Of (Target - C.Position) - C.Heading);
-         Near_A    : constant Vec3 := Ahead (Self, C.Path, C.Path_Index, 2);
-         Near_B    : constant Vec3 := Ahead (Self, C.Path, C.Path_Index, 6);
-         Far_A     : constant Vec3 := Ahead (Self, C.Path, C.Path_Index, Look + 6);
-         Far_B     : constant Vec3 := Ahead (Self, C.Path, C.Path_Index, Look + 12);
-         Bend      : constant Float := abs Wrap (Heading_Of (Far_B - Far_A) - Heading_Of (Near_B - Near_A));
-         Lead      : constant Float := Progress (Self, C) - Progress (Self, Self.Cars (PLAYER));
-         Pace      : constant Float :=
-           (if Index = PLAYER then C.Skill else C.Skill * (1.0 - Clamp (Lead / 2_500.0, -0.06, 0.08)));
-         Wanted    : constant Float := 41.0 * Pace * (1.0 - 0.55 * Clamp (Bend / 1.3, 0.0, 1.0));
+         --  Within 40 samples of a fork it has chosen to take, it reads the road ahead down the detour.
+         Planned   : Path_Kind := Main;
+         To_Fork   : Natural := 0;
       begin
-         C.Steer := Clamp (-2.4 * Error, -1.0, 1.0);
-         C.Throttle := (if V < Wanted then 1.0 elsif V > Wanted + 5.0 then -0.7 else 0.1);
-         C.Handbrake := abs Error > 0.5 and then V > 20.0;
+         if C.Path = Main then
+            for P in Detour loop
+               if C.Wants_Cut (P) and then C.Decided_Lap (P) = Lap and then C.Path_Index <= Branch_From (W, P)
+                 and then C.Path_Index + 40 >= Branch_From (W, P)
+               then
+                  Planned := P;
+                  To_Fork := Branch_From (W, P) - C.Path_Index;
+               end if;
+            end loop;
+         end if;
+         Steer_For (Self, Index, V, Planned, To_Fork);
       end;
    end Drive;
+
+   --  The point K samples ahead of the car: down Planned once past its fork, To_Fork samples on.
+   function Ahead_Of (Self : Race; C : Car; Planned : Path_Kind; To_Fork, K : Natural) return Vec3 is
+     (if Planned = Main or else K < To_Fork then Ahead (Self, C.Path, C.Path_Index, K)
+      else Ahead (Self, Planned, 0, K - To_Fork));
+
+   procedure Steer_For (Self : in out Race; Index : Car_Index; V : Float; Planned : Path_Kind; To_Fork : Natural) is
+      W : World renames Self.World.all;
+      C : Car renames Self.Cars (Index);
+   begin
+      declare
+         Spacing_M : constant Float := Spacing (W, C.Path);
+         St        : Stats renames C.Stats;
+         Look      : constant Natural := Natural ((7.0 + 0.5 * V) / Spacing_M);
+         --  Bends are seen as far ahead as the car needs to slow for them: good brakes look less far, so brake
+         --  later.
+         Braking   : constant Natural :=
+           Natural'Min (30, Natural (V * V / (2.0 * BRAKES * St.Brakes) * 0.35 / Spacing_M));
+         Near_A    : constant Vec3 := Ahead_Of (Self, C, Planned, To_Fork, 2);
+         Near_B    : constant Vec3 := Ahead_Of (Self, C, Planned, To_Fork, 6);
+         Far_A     : constant Vec3 := Ahead_Of (Self, C, Planned, To_Fork, Look + 6 + Braking);
+         Far_B     : constant Vec3 := Ahead_Of (Self, C, Planned, To_Fork, Look + 12 + Braking);
+         Turning   : constant Float := Wrap (Heading_Of (Far_B - Far_A) - Heading_Of (Near_B - Near_A));
+         Bend      : constant Float := abs Turning;
+         --  The line: the driver's lane, cut to the inside of the bend ahead (left is positive, and a bend to
+         --  the left turns the heading up), and a slow weave.
+         Half      : constant Float := Width (C.Path) / 2.0 - CAR_RADIUS - 0.3;
+         Line      : Float :=
+           Half * (C.Lane + C.Apex * Clamp (Turning / 0.7, -1.0, 1.0)
+                   + 0.18 * Sin (C.Weave_Phase + C.Weave_Rate * C.Odometer));
+         Lead      : constant Float := Progress (Self, C) - Progress (Self, Self.Cars (PLAYER));
+         Pace      : constant Float :=
+           (if Index = PLAYER then C.Skill else C.Skill * (1.0 - Clamp (Lead / 3_000.0, -0.08, 0.04)));
+         Slow      : constant Float := 0.62 * (1.0 - 0.35 * C.Aggression) / Sqrt (St.Grip);
+         Wanted    : Float := C.Cruise * Pace * (1.0 - Slow * Clamp (Bend / 1.3, 0.0, 1.0));
+         Left      : constant Vec3 := (Cos (C.Heading), 0.0, -Sin (C.Heading));
+      begin
+         --  A car close ahead: pull out to pass on the side with more room, and keep the foot in.
+         if C.Path = Leap or else Planned = Leap then
+            Line := 0.0;
+            Wanted := C.Cruise;
+         end if;
+         for Other in Car_Index loop
+            if Other /= Index and then C.Path /= Leap then
+               declare
+                  D       : constant Vec3 := Self.Cars (Other).Position - C.Position;
+                  Along   : constant Float := Dot (D, Facing (C.Heading));
+                  Lateral : constant Float := Dot (D, Left);
+               begin
+                  if Along > 0.0 and then Along < 9.0 + 0.3 * V and then abs Lateral < 3.6 then
+                     Line := C.Offset + (if Lateral > 0.0 then -4.5 else 4.5);
+                     Wanted := Wanted * (1.0 + 0.04 * C.Aggression);
+                  end if;
+               end;
+            end if;
+         end loop;
+         Line := Clamp (Line, -Half, Half);
+         C.Offset := C.Offset + Clamp (Line - C.Offset, -6.0 * TICK, 6.0 * TICK);
+         declare
+            Point_A : constant Vec3 := Ahead_Of (Self, C, Planned, To_Fork, Look);
+            Point_B : constant Vec3 := Ahead_Of (Self, C, Planned, To_Fork, Look + 1);
+            Road    : constant Vec3 := Unit ((Point_B.X - Point_A.X, 0.0, Point_B.Z - Point_A.Z));
+            Target  : constant Vec3 := Point_A + C.Offset * Vec3'(Road.Z, 0.0, -Road.X);
+            Error   : constant Float := Wrap (Heading_Of (Target - C.Position) - C.Heading);
+         begin
+            C.Steer := Clamp (-2.4 * Error / St.Steering, -1.0, 1.0);
+            C.Throttle := (if V < Wanted then 1.0 elsif V > Wanted + 3.0 + 3.0 * C.Aggression then -1.0 else 0.15);
+            C.Handbrake := abs Error > 0.5 and then V > 20.0 and then C.Path /= Leap;
+         end;
+      end;
+   end Steer_For;
 
    --  Bump off scenery and other cars: push apart, and lose the speed into each other.
    procedure Collide (Self : in out Race; Index : Car_Index) is
@@ -264,6 +367,11 @@ package body Race_Simulation is
                   Into : constant Float := Dot (C.Velocity, N);
                begin
                   if Dist < P.Radius + CAR_RADIUS then
+                     if P.Kind = House and then Nearest_Road (W, P.Position.X, P.Position.Z) = Leap
+                       and then Into < -1.0
+                     then
+                        Self.House_Hits := Self.House_Hits + 1;
+                     end if;
                      C.Position := C.Position + (P.Radius + CAR_RADIUS - Dist) * N;
                      if Into < 0.0 then
                         C.Velocity := C.Velocity - 1.4 * Into * N;
@@ -311,28 +419,31 @@ package body Race_Simulation is
             Edge    : constant Float := Road_Edge (W, C.Position.X, C.Position.Z);
             On_Road : constant Boolean := Edge < 0.5;
             Dirt    : constant Boolean := On_Road and then Nearest_Road (W, C.Position.X, C.Position.Z) = Shortcut;
-            Top     : constant Float := (if not On_Road then 0.6 elsif Dirt then 0.93 else 1.0) * TOP_SPEED;
+            St      : Stats renames C.Stats;
+            Top     : constant Float :=
+              (if not On_Road then 0.6 elsif Dirt then 0.93 else 1.0) * TOP_SPEED * St.Top_Speed;
+            Pull    : constant Float := ENGINE * St.Engine * (if C.Draft then 1.08 else 1.0);
             Forward : constant Float := Dot (C.Velocity, F);
             Side    : constant Float := Dot (C.Velocity, S);
             Speed   : constant Float := Length (C.Velocity);
             Push    : Float := 0.0;
-            Grip    : Float := (if not On_Road then 4.5 elsif Dirt then 5.5 else ROAD_GRIP);
+            Grip    : Float := St.Grip * (if not On_Road then 4.5 elsif Dirt then 5.5 else ROAD_GRIP);
             Turn    : Float;
          begin
             --  Engine and brakes along the car.
             if C.Throttle > 0.0 then
-               Push := (if Forward < -0.5 then BRAKES * C.Throttle
-                        else ENGINE * C.Throttle * Float'Max (0.0, 1.0 - Forward / Top));
+               Push := (if Forward < -0.5 then BRAKES * St.Brakes * C.Throttle
+                        else Pull * C.Throttle * Float'Max (0.0, 1.0 - Forward / Top));
             elsif C.Throttle < 0.0 then
-               Push := (if Forward > 0.5 then BRAKES * C.Throttle
-                        else 0.5 * ENGINE * C.Throttle * Float'Max (0.0, 1.0 + Forward / REVERSE_TOP));
+               Push := (if Forward > 0.5 then BRAKES * St.Brakes * C.Throttle
+                        else 0.5 * Pull * C.Throttle * Float'Max (0.0, 1.0 + Forward / REVERSE_TOP));
             end if;
             C.Velocity := C.Velocity + (Push * Dt) * F;
             C.Velocity := (1.0 - (ROLLING + AERO * Speed + (if On_Road then 0.0 else GRASS_DRAG)) * Dt) * C.Velocity;
 
             --  Grip kills the slide; the handbrake and a hard turn at speed let it run.
             if C.Handbrake then
-               Grip := SLIDE_GRIP;
+               Grip := SLIDE_GRIP * St.Grip;
             else
                Grip := Grip * (1.0 - 0.35 * abs C.Steer * Clamp (Speed / TOP_SPEED, 0.0, 1.0));
             end if;
@@ -346,7 +457,7 @@ package body Race_Simulation is
                C.Velocity := (1.0 - 0.6 * Dt) * C.Velocity;
             end if;
 
-            Turn := STEER_RATE * Clamp (abs Forward / 6.0, 0.0, 1.0) / (1.0 + abs Forward / 30.0)
+            Turn := STEER_RATE * St.Steering * Clamp (abs Forward / 6.0, 0.0, 1.0) / (1.0 + abs Forward / 30.0)
               * (if C.Handbrake then 1.5 else 1.0);
             C.Heading := C.Heading - C.Steer * Turn * Dt * (if Forward >= 0.0 then 1.0 else -1.0);
 
@@ -429,6 +540,32 @@ package body Race_Simulation is
       end if;
    end Watch;
 
+   --  A car 4 to 22 m straight behind another, on the ground, rides its slipstream.
+   procedure Find_Drafts (Self : in out Race) is
+   begin
+      for Index in Car_Index loop
+         declare
+            C : Car renames Self.Cars (Index);
+         begin
+            C.Draft := False;
+            for Other in Car_Index loop
+               if Other /= Index and then C.Grounded then
+                  declare
+                     D     : constant Vec3 := Self.Cars (Other).Position - C.Position;
+                     Along : constant Float := Dot (D, Facing (C.Heading));
+                  begin
+                     if Along > 4.0 and then Along < 22.0
+                       and then abs Dot (D, (Cos (C.Heading), 0.0, -Sin (C.Heading))) < 2.0
+                     then
+                        C.Draft := True;
+                     end if;
+                  end;
+               end if;
+            end loop;
+         end;
+      end loop;
+   end Find_Drafts;
+
    procedure Substep (Self : in out Race) is
    begin
       case Self.Phase is
@@ -449,11 +586,16 @@ package body Race_Simulation is
             null;
       end case;
       Self.Clock := Self.Clock + TICK;
+      Find_Drafts (Self);
       for Index in Car_Index loop
          declare
             C : Car renames Self.Cars (Index);
          begin
             C.Main_Index := Nearest (Self.World.all, Main, C.Position.X, C.Position.Z, C.Main_Index, 8);
+            --  A detour can skip far more of the main road than the window: off it, search all of it.
+            if Flat_Distance (C.Position, Point (Self.World.all, Main, C.Main_Index)) > Width (Main) then
+               C.Main_Index := Nearest (Self.World.all, Main, C.Position.X, C.Position.Z, C.Main_Index, 0);
+            end if;
             if Index /= PLAYER or else Self.Autopilot or else Self.Phase /= Racing then
                Drive (Self, Index);
                if Index = PLAYER and then Self.Phase = Time_Up then
@@ -487,9 +629,10 @@ package body Race_Simulation is
    ---------------------------------------------------------------------------------------------------------------
 
    function New_Race
-     (World : Track_World.World_Access;
-      Seed  : Interfaces.Unsigned_32;
-      Laps  : Positive)
+     (World  : Track_World.World_Access;
+      Seed   : Interfaces.Unsigned_32;
+      Laps   : Positive;
+      Driven : Model := Sedan)
       return Race_Access
    is
       use type Interfaces.Unsigned_32;
@@ -511,8 +654,16 @@ package body Race_Simulation is
             C    : Car renames Self.Cars (Index);
          begin
             C.Main_Index := I;
-            C.Skill := (if Index = PLAYER then 0.97 else 0.86 + 0.025 * Float (Index) + 0.02 * Next (Self.Seed));
+            C.Kind := (if Index = PLAYER then Driven else Model'Val ((Natural (Index) - 1) mod 5));
+            C.Stats := STATS_OF (C.Kind);
+            C.Cruise := Cruise_Speed (C.Kind);
+            C.Skill := (if Index = PLAYER then 0.97 else 0.92 + 0.012 * Float (Index) + 0.03 * Next (Self.Seed));
             C.Shortcut_Odds := (if Index = PLAYER then 1.0 else 0.25 + 0.5 * Next (Self.Seed));
+            C.Lane := (if Index = PLAYER then 0.0 else 0.7 * Next (Self.Seed) - 0.35);
+            C.Apex := 0.25 + 0.55 * Next (Self.Seed);
+            C.Weave_Phase := 2.0 * Pi * Next (Self.Seed);
+            C.Weave_Rate := 0.004 + 0.012 * Next (Self.Seed);
+            C.Aggression := (if Index = PLAYER then 0.5 else 0.3 + 0.7 * Next (Self.Seed));
             Put_On_Road (Self.all, Index, P.X + Off * T.Z, P.Z - Off * T.X, Heading_Of (T));
          end;
       end loop;
@@ -552,6 +703,7 @@ package body Race_Simulation is
    function Laps (Self : Race) return Positive is (Self.Laps);
    function All_Finished (Self : Race) return Boolean is (Self.Finishers = CARS);
 
+   function Model_Of (Self : Race; Car : Car_Index) return Model is (Self.Cars (Car).Kind);
    function Position (Self : Race; Car : Car_Index) return Vec3 is (Self.Cars (Car).Position);
    function Heading (Self : Race; Car : Car_Index) return Float is (Self.Cars (Car).Heading);
    function Up (Self : Race; Car : Car_Index) return Vec3 is (Self.Cars (Car).Up);
@@ -570,20 +722,24 @@ package body Race_Simulation is
    function Finish_Time (Self : Race; Car : Car_Index) return Float is (Self.Cars (Car).Finish_Time);
    function Odometer (Self : Race; Car : Car_Index) return Float is (Self.Cars (Car).Odometer);
    function On_Shortcut (Self : Race; Car : Car_Index) return Boolean is
-     (Nearest_Road (Self.World.all, Self.Cars (Car).Position.X, Self.Cars (Car).Position.Z) = Shortcut
+     (Nearest_Road (Self.World.all, Self.Cars (Car).Position.X, Self.Cars (Car).Position.Z) /= Main
       and then Road_Edge (Self.World.all, Self.Cars (Car).Position.X, Self.Cars (Car).Position.Z) < 0.5);
 
    function Wrong_Way (Self : Race; Car : Car_Index) return Boolean is
       C : Race_Simulation.Car renames Self.Cars (Car);
       T : constant Vec3 := Tangent (Self.World.all, Main, C.Main_Index);
    begin
+      --  Only on the main road: beside a detour, the main road nearest may be a stretch run the other way.
       return C.Grounded and then Length (C.Velocity) > 4.0 and then not On_Shortcut (Self, Car)
+        and then Flat_Distance (C.Position, Point (Self.World.all, Main, C.Main_Index)) < Width (Main)
         and then Dot (Unit (C.Velocity), T) < -0.5;
    end Wrong_Way;
 
    function Longest_Flight (Self : Race) return Float is (Self.Flight);
    function Longest_Drift (Self : Race) return Float is (Self.Widest);
    function Shortcuts_Taken (Self : Race) return Natural is (Self.Shortcuts);
+   function Leaps_Taken (Self : Race) return Natural is (Self.Leaps);
+   function House_Hits (Self : Race) return Natural is (Self.House_Hits);
    function Rescues (Self : Race) return Natural is (Self.Rescues);
 
 end Race_Simulation;
