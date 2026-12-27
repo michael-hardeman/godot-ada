@@ -8,7 +8,7 @@ package body Race_Simulation is
 
    Pi : constant := Ada.Numerics.Pi;
 
-   TICK     : constant := 1.0 / 120.0;
+   TICK        : constant := 1.0 / 120.0;
    GRAVITY     : constant := 16.0;   --  Heavier than Earth's: arcade cars come down quick.
    TOP_SPEED   : constant := 52.0;   --  The engine's pull falls to nothing here; drag stops it near 41 m/s.
    ENGINE      : constant := 15.0;
@@ -18,7 +18,7 @@ package body Race_Simulation is
    AERO        : constant := 0.0006;
    GRASS_DRAG  : constant := 0.9;
    STEER_RATE  : constant := 2.3;
-   ROAD_GRIP        : constant := 8.0;    --  How fast sideways sliding dies away, per second.
+   ROAD_GRIP   : constant := 8.0;    --  How fast sideways sliding dies away, per second.
    SLIDE_GRIP  : constant := 1.0;    --  ... with the handbrake on.
    AIR_STEER   : constant := 0.8;
    CAR_RADIUS  : constant := 1.7;

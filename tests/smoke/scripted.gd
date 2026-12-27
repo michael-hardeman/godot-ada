@@ -127,6 +127,26 @@ func _ready() -> void:
 	set("no_such", 1)
 	check(get("no_such") == null, "a name that is not a property stays unknown")
 
+	check(get("drag") == 0.25, "a property added through a ready-made Typed instance")
+	set("drag", 0.5)
+	check(call("get_drag") == 0.5, "a Typed property set by name is read by its getter")
+	check(get("motto") == "health 25" and not ClassDB.class_has_method("AdaScripted", "set_motto"),
+			"a read-only Typed property: %s" % get("motto"))
+	for property in get_property_list():
+		if property["name"] == "drag":
+			check(property["type"] == TYPE_FLOAT and property["hint"] == PROPERTY_HINT_RANGE
+					and property["hint_string"] == "0,1", "a Typed property's type and hint: %s" % property)
+	check("drag" in names, "a Typed property is listed")
+	check("boost_mode_slow" in names and "boost_mode_turbo" in names, "the indexed properties are listed")
+	set("boost_mode_turbo", 2.5)
+	check(call("get_boost", 5) == 2.5 and get("boost_mode_fast") == 0.0,
+			"an indexed property set by name is read by its getter, with the enum's representation as index")
+	call("set_boost", 1, 4.0)
+	check(get("boost_mode_fast") == 4.0, "an indexed property set by its setter is read by name")
+	check(ClassDB.class_get_property_getter("AdaScripted", "boost_mode_turbo") == &"get_boost",
+			"the indexed properties share one getter")
+	check(call("get_boost", 2) == null, "an index that names no property is refused")
+
 	var shape: Object = load("res://shape.gd").new()
 	check(shape != null and shape.describe() == "a shape of 4 sides", "a script extending a virtual Ada class")
 	check(not ClassDB.can_instantiate("AdaBase") and ClassDB.is_class_enabled("AdaBase"),

@@ -44,11 +44,18 @@ def main():
         spec, body = api_generator.root()
         write(arguments.out / "godot.ads", spec)
         write(arguments.out / "godot.adb", body)
+        spec, body = api_generator.packed_arrays_package()
+        write(arguments.out / "godot-packed_arrays.ads", spec)
+        write(arguments.out / "godot-packed_arrays.adb", body)
+        spec, body = api_generator.engine_math_package()
+        write(arguments.out / "godot-engine_math.ads", spec)
+        write(arguments.out / "godot-engine_math.adb", body)
         spec, body = api_generator.global_scope()
         write(arguments.out / "godot-global_scope.ads", spec)
         write(arguments.out / "godot-global_scope.adb", body)
         write(arguments.out / "godot-engine_hashes.ads", api_generator.engine_hashes())
-        expected = {"godot-thin.ads", "godot-thin.adb", "godot.ads", "godot.adb", "godot-global_scope.ads",
+        expected = {"godot-thin.ads", "godot-thin.adb", "godot.ads", "godot.adb", "godot-engine_math.ads",
+                    "godot-engine_math.adb", "godot-packed_arrays.ads", "godot-packed_arrays.adb", "godot-global_scope.ads",
                     "godot-global_scope.adb", "godot-engine_hashes.ads"}
         for package, spec, body in api_generator.virtuals_packages():
             write(arguments.out / (file_name(package) + ".ads"), spec)

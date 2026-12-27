@@ -11,13 +11,17 @@ private package Smoke.Scripted is
    type Mode is (MODE_SLOW, MODE_FAST, MODE_TURBO);
    for Mode use (MODE_SLOW => 0, MODE_FAST => 1, MODE_TURBO => 5);
 
+   type Boost_Table is array (Mode) of Long_Float;
+
    type Scripted is new Godot.Node.Node with record
       Speed   : Long_Float := 300.0;
       Health  : Long_Long_Integer := 10;
+      Drag    : Long_Float := 0.25;  --  Through Scripted_Class.Floats.
       Bumps   : Natural := 0;
       Memory  : Godot.GString;
       Current : Mode := MODE_SLOW;
       Extra   : Godot.Variant;  --  The dynamic property extra.
+      Boosts  : Boost_Table := [others => 0.0];  --  The indexed properties boost_mode_slow .. boost_mode_turbo.
    end record;
 
    --  The object callbacks of the class.

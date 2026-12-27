@@ -288,9 +288,9 @@ package Godot is
    --  Note: In a boolean context, a basis will evaluate to false if it's equal to IDENTITY. Otherwise, a basis
    --  will always evaluate to true.
    type Basis is record
-      X : Godot.Vector3;
-      Y : Godot.Vector3;
-      Z : Godot.Vector3;
+      Row_X : Godot.Vector3;
+      Row_Y : Godot.Vector3;
+      Row_Z : Godot.Vector3;
    end record
      with Convention => C;
 
@@ -1242,6 +1242,12 @@ package Godot is
    function Empty return PackedVector3Array;
    function Empty return PackedColorArray;
    function Empty return PackedVector4Array;
+
+   --  The axes of a Basis, its columns, as GDScript's basis.x, basis.y and basis.z. Godot stores a Basis by
+   --  rows (Row_X gives the X of B * V); To_Basis (X_Axis, Y_Axis, Z_Axis) builds one from its axes.
+   function X_Axis (B : Basis) return Vector3 is ((B.Row_X.X, B.Row_Y.X, B.Row_Z.X));
+   function Y_Axis (B : Basis) return Vector3 is ((B.Row_X.Y, B.Row_Y.Y, B.Row_Z.Y));
+   function Z_Axis (B : Basis) return Vector3 is ((B.Row_X.Z, B.Row_Y.Z, B.Row_Z.Z));
 
    --  The address of Item's first element, for reading or writing all of it at once: overlay an Ada array of
    --  Size (Item) elements (X : My_Array (1 .. N) with Import, Address => Data (Item)). Item gets storage of
@@ -2800,6 +2806,8 @@ package Godot is
    -------------
 
    --  Constructs a new Vector2 from Vector2i.
+   --
+   --  Computed in Ada: needs no engine.
    function To_Vector2 (From : Godot.Vector2i) return Godot.Vector2;
 
    --  Returns this vector's angle with respect to the positive X axis, or (1, 0) vector, in radians.
@@ -2809,11 +2817,15 @@ package Godot is
    --  This is equivalent to calling @GlobalScope.Atan_2 with y and x.
    --  Illustration of the returned angle.
    --  (https://raw.githubusercontent.com/godotengine/godot-docs/master/img/vector2_angle.png)
+   --
+   --  Computed in Ada: needs no engine.
    function Angle (Self : Godot.Vector2) return Long_Float;
 
    --  Returns the signed angle to the given vector, in radians. The result ranges from -PI to PI (inclusive).
    --  Illustration of the returned angle.
    --  (https://raw.githubusercontent.com/godotengine/godot-docs/master/img/vector2_angle_to.png)
+   --
+   --  Computed in Ada: needs no engine.
    function Angle_To (Self : Godot.Vector2; To : Godot.Vector2) return Long_Float;
 
    --  Returns the signed angle between the X axis and the line from this vector to point To, in radians. The
@@ -2821,70 +2833,104 @@ package Godot is
    --  a.angle_to_point(b) is equivalent to (b - a).angle(). See also Angle.
    --  Illustration of the returned angle.
    --  (https://raw.githubusercontent.com/godotengine/godot-docs/master/img/vector2_angle_to_point.png)
+   --
+   --  Computed in Ada: needs no engine.
    function Angle_To_Point (Self : Godot.Vector2; To : Godot.Vector2) return Long_Float;
 
    --  Returns the normalized vector pointing from this vector to To.
    --  a.direction_to(b) is equivalent to (b - a).normalized(). See also Normalized.
+   --
+   --  Computed in Ada: needs no engine.
    function Direction_To (Self : Godot.Vector2; To : Godot.Vector2) return Godot.Vector2;
 
    --  Returns the Euclidean distance (https://en.wikipedia.org/wiki/Euclidean_distance) between this vector and
    --  To.
+   --
+   --  Computed in Ada: needs no engine.
    function Distance_To (Self : Godot.Vector2; To : Godot.Vector2) return Long_Float;
 
    --  Returns the squared Euclidean distance (https://en.wikipedia.org/wiki/Euclidean_distance) between this
    --  vector and To.
    --  This method runs faster than Distance_To, so prefer it if you need to compare vectors or need the squared
    --  distance for some formula.
+   --
+   --  Computed in Ada: needs no engine.
    function Distance_Squared_To (Self : Godot.Vector2; To : Godot.Vector2) return Long_Float;
 
    --  Returns the length (magnitude) of this vector.
+   --
+   --  Computed in Ada: needs no engine.
    function Length (Self : Godot.Vector2) return Long_Float;
 
    --  Returns the squared length (squared magnitude) of this vector.
    --  This method runs faster than Length, so prefer it if you need to compare vectors or need the squared
    --  distance for some formula.
+   --
+   --  Computed in Ada: needs no engine.
    function Length_Squared (Self : Godot.Vector2) return Long_Float;
 
    --  Returns the vector with a maximum length by limiting its length to Length. If the vector is non-finite,
    --  the result is undefined.
+   --
+   --  Computed in Ada: needs no engine.
    function Limit_Length (Self : Godot.Vector2; Length : Long_Float := 1.0) return Godot.Vector2;
 
    --  Returns the result of scaling the vector to unit length. Equivalent to v / v.length(). Returns (0, 0) if
    --  v.length() == 0. See also Is_Normalized.
    --  Note: This function may return incorrect values if the input vector length is near zero.
+   --
+   --  Computed in Ada: needs no engine.
    function Normalized (Self : Godot.Vector2) return Godot.Vector2;
 
    --  Returns true if the vector is normalized, i.e. its length is approximately equal to 1.
+   --
+   --  Computed in Ada: needs no engine.
    function Is_Normalized (Self : Godot.Vector2) return Boolean;
 
    --  Returns true if this vector and To are approximately equal, by running @GlobalScope.Is_Equal_Approx on
    --  each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Is_Equal_Approx (Self : Godot.Vector2; To : Godot.Vector2) return Boolean;
 
    --  Returns true if this vector's values are approximately zero, by running @GlobalScope.Is_Zero_Approx on
    --  each component.
    --  This method is faster than using Is_Equal_Approx with one value as a zero vector.
+   --
+   --  Computed in Ada: needs no engine.
    function Is_Zero_Approx (Self : Godot.Vector2) return Boolean;
 
    --  Returns true if this vector is finite, by calling @GlobalScope.Is_Finite on each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Is_Finite (Self : Godot.Vector2) return Boolean;
 
    --  Returns the inverse of the vector. This is the same as Vector2(1.0 / v.x, 1.0 / v.y).
+   --
+   --  Computed in Ada: needs no engine.
    function Inverse (Self : Godot.Vector2) return Godot.Vector2;
 
    --  Returns a vector composed of the @GlobalScope.Fposmod of this vector's components and Mod_Value.
+   --
+   --  Computed in Ada: needs no engine.
    function Posmod (Self : Godot.Vector2; Mod_Value : Long_Float) return Godot.Vector2;
 
    --  Returns a vector composed of the @GlobalScope.Fposmod of this vector's components and Modv's components.
+   --
+   --  Computed in Ada: needs no engine.
    function Posmodv (Self : Godot.Vector2; Modv : Godot.Vector2) return Godot.Vector2;
 
    --  Returns a new vector resulting from projecting this vector onto the given vector B. The resulting new
    --  vector is parallel to B. See also Slide.
    --  Note: If the vector B is a zero vector, the components of the resulting new vector will be @GDScript.NAN.
+   --
+   --  Computed in Ada: needs no engine.
    function Project (Self : Godot.Vector2; B : Godot.Vector2) return Godot.Vector2;
 
    --  Returns the result of the linear interpolation between this vector and To by amount Weight. Weight is on
    --  the range of 0.0 to 1.0, representing the amount of interpolation.
+   --
+   --  Computed in Ada: needs no engine.
    function Lerp
      (Self   : Godot.Vector2;
       To     : Godot.Vector2;
@@ -2894,6 +2940,8 @@ package Godot is
    --  is on the range of 0.0 to 1.0, representing the amount of interpolation.
    --  This method also handles interpolating the lengths if the input vectors have different lengths. For the
    --  special case of one or both input vectors having zero length, this method behaves like Lerp.
+   --
+   --  Computed in Ada: needs no engine.
    function Slerp
      (Self   : Godot.Vector2;
       To     : Godot.Vector2;
@@ -2944,36 +2992,54 @@ package Godot is
 
    --  Returns the axis of the vector's highest value. See AXIS_* constants. If all components are equal, this
    --  method returns AXIS_X.
+   --
+   --  Computed in Ada: needs no engine.
    function Max_Axis_Index (Self : Godot.Vector2) return Long_Long_Integer;
 
    --  Returns the axis of the vector's lowest value. See AXIS_* constants. If all components are equal, this
    --  method returns AXIS_Y.
+   --
+   --  Computed in Ada: needs no engine.
    function Min_Axis_Index (Self : Godot.Vector2) return Long_Long_Integer;
 
    --  Returns a new vector moved toward To by the fixed Delta_Value amount. Will not go past the final value.
+   --
+   --  Computed in Ada: needs no engine.
    function Move_Toward
      (Self        : Godot.Vector2;
       To          : Godot.Vector2;
       Delta_Value : Long_Float) return Godot.Vector2;
 
    --  Returns the result of rotating this vector by Angle (in radians). See also @GlobalScope.Deg_To_Rad.
+   --
+   --  Computed in Ada: needs no engine.
    function Rotated (Self : Godot.Vector2; Angle : Long_Float) return Godot.Vector2;
 
    --  Returns a perpendicular vector rotated 90 degrees counter-clockwise compared to the original, with the
    --  same length.
+   --
+   --  Computed in Ada: needs no engine.
    function Orthogonal (Self : Godot.Vector2) return Godot.Vector2;
 
    --  Returns a new vector with all components rounded down (towards negative infinity).
+   --
+   --  Computed in Ada: needs no engine.
    function Floor (Self : Godot.Vector2) return Godot.Vector2;
 
    --  Returns a new vector with all components rounded up (towards positive infinity).
+   --
+   --  Computed in Ada: needs no engine.
    function Ceil (Self : Godot.Vector2) return Godot.Vector2;
 
    --  Returns a new vector with all components rounded to the nearest integer, with halfway cases rounded away
    --  from zero.
+   --
+   --  Computed in Ada: needs no engine.
    function Round (Self : Godot.Vector2) return Godot.Vector2;
 
    --  Returns this vector's aspect ratio, which is x divided by y.
+   --
+   --  Computed in Ada: needs no engine.
    function Aspect (Self : Godot.Vector2) return Long_Float;
 
    --  Returns the dot product of this vector and With_Value. This can be used to compare the angle between two
@@ -2983,17 +3049,23 @@ package Godot is
    --  When using unit (normalized) vectors, the result will always be between -1.0 (180 degree angle) when the
    --  vectors are facing opposite directions, and 1.0 (0 degree angle) when the vectors are aligned.
    --  Note: a.dot(b) is equivalent to b.dot(a).
+   --
+   --  Computed in Ada: needs no engine.
    function Dot (Self : Godot.Vector2; With_Value : Godot.Vector2) return Long_Float;
 
    --  Returns a new vector resulting from sliding this vector along a line with normal N. The resulting new
    --  vector is perpendicular to N, and is equivalent to this vector minus its projection on N. See also
    --  Project.
    --  Note: The vector N must be normalized. See also Normalized.
+   --
+   --  Computed in Ada: needs no engine.
    function Slide (Self : Godot.Vector2; N : Godot.Vector2) return Godot.Vector2;
 
    --  Returns the vector "bounced off" from a line defined by the given normal N perpendicular to the line.
    --  Note: Bounce performs the operation that most engines and frameworks call [code
    --  skip-lint]reflect()[/code].
+   --
+   --  Computed in Ada: needs no engine.
    function Bounce (Self : Godot.Vector2; N : Godot.Vector2) return Godot.Vector2;
 
    --  Returns the result of reflecting the vector from a line defined by the given direction vector Line.
@@ -3001,6 +3073,8 @@ package Godot is
    --  other engines, [code skip-lint]reflect()[/code] takes a normal direction which is a direction
    --  perpendicular to the line. In Godot, you specify the direction of the line directly. See also Bounce which
    --  does what most engines call [code skip-lint]reflect()[/code].
+   --
+   --  Computed in Ada: needs no engine.
    function Reflect (Self : Godot.Vector2; Line : Godot.Vector2) return Godot.Vector2;
 
    --  Returns the 2D analog of the cross product for this vector and With_Value.
@@ -3010,17 +3084,25 @@ package Godot is
    --  testing if two vectors are parallel.
    --  Note: Cross product is not defined in 2D mathematically. This method embeds the 2D vectors in the XY plane
    --  of 3D space and uses their cross product's Z component as the analog.
+   --
+   --  Computed in Ada: needs no engine.
    function Cross (Self : Godot.Vector2; With_Value : Godot.Vector2) return Long_Float;
 
    --  Returns a new vector with all components in absolute values (i.e. positive).
+   --
+   --  Computed in Ada: needs no engine.
    function Abs_Value (Self : Godot.Vector2) return Godot.Vector2;
 
    --  Returns a new vector with each component set to 1.0 if it's positive, -1.0 if it's negative, and 0.0 if
    --  it's zero. The result is identical to calling @GlobalScope.Sign on each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Sign (Self : Godot.Vector2) return Godot.Vector2;
 
    --  Returns a new vector with all components clamped between the components of Min and Max, by running
    --  @GlobalScope.Clamp on each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Clamp
      (Self : Godot.Vector2;
       Min  : Godot.Vector2;
@@ -3028,6 +3110,8 @@ package Godot is
 
    --  Returns a new vector with all components clamped between Min and Max, by running @GlobalScope.Clamp on
    --  each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Clampf
      (Self : Godot.Vector2;
       Min  : Long_Float;
@@ -3035,26 +3119,38 @@ package Godot is
 
    --  Returns a new vector with each component snapped to the nearest multiple of the corresponding component in
    --  Step. This can also be used to round the components to an arbitrary number of decimals.
+   --
+   --  Computed in Ada: needs no engine.
    function Snapped (Self : Godot.Vector2; Step : Godot.Vector2) return Godot.Vector2;
 
    --  Returns a new vector with each component snapped to the nearest multiple of Step. This can also be used to
    --  round the components to an arbitrary number of decimals.
+   --
+   --  Computed in Ada: needs no engine.
    function Snappedf (Self : Godot.Vector2; Step : Long_Float) return Godot.Vector2;
 
    --  Returns the component-wise minimum of this and With_Value, equivalent to Vector2(minf(x, with.x), minf(y,
    --  with.y)).
+   --
+   --  Computed in Ada: needs no engine.
    function Min (Self : Godot.Vector2; With_Value : Godot.Vector2) return Godot.Vector2;
 
    --  Returns the component-wise minimum of this and With_Value, equivalent to Vector2(minf(x, with), minf(y,
    --  with)).
+   --
+   --  Computed in Ada: needs no engine.
    function Minf (Self : Godot.Vector2; With_Value : Long_Float) return Godot.Vector2;
 
    --  Returns the component-wise maximum of this and With_Value, equivalent to Vector2(maxf(x, with.x), maxf(y,
    --  with.y)).
+   --
+   --  Computed in Ada: needs no engine.
    function Max (Self : Godot.Vector2; With_Value : Godot.Vector2) return Godot.Vector2;
 
    --  Returns the component-wise maximum of this and With_Value, equivalent to Vector2(maxf(x, with), maxf(y,
    --  with)).
+   --
+   --  Computed in Ada: needs no engine.
    function Maxf (Self : Godot.Vector2; With_Value : Long_Float) return Godot.Vector2;
 
    --  Creates a Vector2 rotated to the given Angle in radians. This is equivalent to doing Vector2(cos(angle),
@@ -3067,36 +3163,53 @@ package Godot is
    --  Note: The length of the returned Vector2 is approximately 1.0, but is is not guaranteed to be exactly 1.0
    --  due to floating-point precision issues. Call Normalized on the returned Vector2 if you require a unit
    --  vector.
+   --
+   --  Computed in Ada: needs no engine.
    function From_Angle (Angle : Long_Float) return Godot.Vector2;
 
+   --  Computed in Ada: needs no engine.
    function "-" (Left : Godot.Vector2) return Godot.Vector2;
 
+   --  Computed in Ada: needs no engine.
    function "+" (Left : Godot.Vector2) return Godot.Vector2;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Vector2; Right : Long_Long_Integer) return Godot.Vector2;
 
+   --  Computed in Ada: needs no engine.
    function "/" (Left : Godot.Vector2; Right : Long_Long_Integer) return Godot.Vector2;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Vector2; Right : Long_Float) return Godot.Vector2;
 
+   --  Computed in Ada: needs no engine.
    function "/" (Left : Godot.Vector2; Right : Long_Float) return Godot.Vector2;
 
+   --  Computed in Ada: needs no engine.
    function "<" (Left : Godot.Vector2; Right : Godot.Vector2) return Boolean;
 
+   --  Computed in Ada: needs no engine.
    function "<=" (Left : Godot.Vector2; Right : Godot.Vector2) return Boolean;
 
+   --  Computed in Ada: needs no engine.
    function ">" (Left : Godot.Vector2; Right : Godot.Vector2) return Boolean;
 
+   --  Computed in Ada: needs no engine.
    function ">=" (Left : Godot.Vector2; Right : Godot.Vector2) return Boolean;
 
+   --  Computed in Ada: needs no engine.
    function "+" (Left : Godot.Vector2; Right : Godot.Vector2) return Godot.Vector2;
 
+   --  Computed in Ada: needs no engine.
    function "-" (Left : Godot.Vector2; Right : Godot.Vector2) return Godot.Vector2;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Vector2; Right : Godot.Vector2) return Godot.Vector2;
 
+   --  Computed in Ada: needs no engine.
    function "/" (Left : Godot.Vector2; Right : Godot.Vector2) return Godot.Vector2;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Vector2; Right : Godot.Transform2D) return Godot.Vector2;
 
    --------------
@@ -3106,46 +3219,68 @@ package Godot is
    --  Constructs a new Vector2i from the given Vector2 by truncating components' fractional parts (rounding
    --  towards zero). For a different behavior consider passing the result of Vector2.Ceil, Vector2.Floor or
    --  Vector2.Round to this constructor instead.
+   --
+   --  Computed in Ada: needs no engine.
    function To_Vector2i (From : Godot.Vector2) return Godot.Vector2i;
 
    --  Returns the aspect ratio of this vector, the ratio of x to y.
+   --
+   --  Computed in Ada: needs no engine.
    function Aspect (Self : Godot.Vector2i) return Long_Float;
 
    --  Returns the axis of the vector's highest value. See AXIS_* constants. If all components are equal, this
    --  method returns AXIS_X.
+   --
+   --  Computed in Ada: needs no engine.
    function Max_Axis_Index (Self : Godot.Vector2i) return Long_Long_Integer;
 
    --  Returns the axis of the vector's lowest value. See AXIS_* constants. If all components are equal, this
    --  method returns AXIS_Y.
+   --
+   --  Computed in Ada: needs no engine.
    function Min_Axis_Index (Self : Godot.Vector2i) return Long_Long_Integer;
 
    --  Returns the Euclidean distance (https://en.wikipedia.org/wiki/Euclidean_distance) between this vector and
    --  To.
+   --
+   --  Computed in Ada: needs no engine.
    function Distance_To (Self : Godot.Vector2i; To : Godot.Vector2i) return Long_Float;
 
    --  Returns the squared Euclidean distance (https://en.wikipedia.org/wiki/Euclidean_distance) between this
    --  vector and To.
    --  This method runs faster than Distance_To, so prefer it if you need to compare vectors or need the squared
    --  distance for some formula.
+   --
+   --  Computed in Ada: needs no engine.
    function Distance_Squared_To (Self : Godot.Vector2i; To : Godot.Vector2i) return Long_Long_Integer;
 
    --  Returns the length (magnitude) of this vector.
+   --
+   --  Computed in Ada: needs no engine.
    function Length (Self : Godot.Vector2i) return Long_Float;
 
    --  Returns the squared length (squared magnitude) of this vector.
    --  This method runs faster than Length, so prefer it if you need to compare vectors or need the squared
    --  distance for some formula.
+   --
+   --  Computed in Ada: needs no engine.
    function Length_Squared (Self : Godot.Vector2i) return Long_Long_Integer;
 
    --  Returns a new vector with each component set to 1 if it's positive, -1 if it's negative, and 0 if it's
    --  zero. The result is identical to calling @GlobalScope.Sign on each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Sign (Self : Godot.Vector2i) return Godot.Vector2i;
 
    --  Returns a new vector with all components in absolute values (i.e. positive).
+   --
+   --  Computed in Ada: needs no engine.
    function Abs_Value (Self : Godot.Vector2i) return Godot.Vector2i;
 
    --  Returns a new vector with all components clamped between the components of Min and Max, by running
    --  @GlobalScope.Clamp on each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Clamp
      (Self : Godot.Vector2i;
       Min  : Godot.Vector2i;
@@ -3153,6 +3288,8 @@ package Godot is
 
    --  Returns a new vector with all components clamped between Min and Max, by running @GlobalScope.Clamp on
    --  each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Clampi
      (Self : Godot.Vector2i;
       Min  : Long_Long_Integer;
@@ -3160,57 +3297,85 @@ package Godot is
 
    --  Returns a new vector with each component snapped to the closest multiple of the corresponding component in
    --  Step.
+   --
+   --  Computed in Ada: needs no engine.
    function Snapped (Self : Godot.Vector2i; Step : Godot.Vector2i) return Godot.Vector2i;
 
    --  Returns a new vector with each component snapped to the closest multiple of Step.
+   --
+   --  Computed in Ada: needs no engine.
    function Snappedi (Self : Godot.Vector2i; Step : Long_Long_Integer) return Godot.Vector2i;
 
    --  Returns the component-wise minimum of this and With_Value, equivalent to Vector2i(mini(x, with.x), mini(y,
    --  with.y)).
+   --
+   --  Computed in Ada: needs no engine.
    function Min (Self : Godot.Vector2i; With_Value : Godot.Vector2i) return Godot.Vector2i;
 
    --  Returns the component-wise minimum of this and With_Value, equivalent to Vector2i(mini(x, with), mini(y,
    --  with)).
+   --
+   --  Computed in Ada: needs no engine.
    function Mini (Self : Godot.Vector2i; With_Value : Long_Long_Integer) return Godot.Vector2i;
 
    --  Returns the component-wise maximum of this and With_Value, equivalent to Vector2i(maxi(x, with.x), maxi(y,
    --  with.y)).
+   --
+   --  Computed in Ada: needs no engine.
    function Max (Self : Godot.Vector2i; With_Value : Godot.Vector2i) return Godot.Vector2i;
 
    --  Returns the component-wise maximum of this and With_Value, equivalent to Vector2i(maxi(x, with), maxi(y,
    --  with)).
+   --
+   --  Computed in Ada: needs no engine.
    function Maxi (Self : Godot.Vector2i; With_Value : Long_Long_Integer) return Godot.Vector2i;
 
+   --  Computed in Ada: needs no engine.
    function "-" (Left : Godot.Vector2i) return Godot.Vector2i;
 
+   --  Computed in Ada: needs no engine.
    function "+" (Left : Godot.Vector2i) return Godot.Vector2i;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Vector2i; Right : Long_Long_Integer) return Godot.Vector2i;
 
+   --  Computed in Ada: needs no engine.
    function "/" (Left : Godot.Vector2i; Right : Long_Long_Integer) return Godot.Vector2i;
 
+   --  Computed in Ada: needs no engine.
    function "rem" (Left : Godot.Vector2i; Right : Long_Long_Integer) return Godot.Vector2i;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Vector2i; Right : Long_Float) return Godot.Vector2;
 
+   --  Computed in Ada: needs no engine.
    function "/" (Left : Godot.Vector2i; Right : Long_Float) return Godot.Vector2;
 
+   --  Computed in Ada: needs no engine.
    function "<" (Left : Godot.Vector2i; Right : Godot.Vector2i) return Boolean;
 
+   --  Computed in Ada: needs no engine.
    function "<=" (Left : Godot.Vector2i; Right : Godot.Vector2i) return Boolean;
 
+   --  Computed in Ada: needs no engine.
    function ">" (Left : Godot.Vector2i; Right : Godot.Vector2i) return Boolean;
 
+   --  Computed in Ada: needs no engine.
    function ">=" (Left : Godot.Vector2i; Right : Godot.Vector2i) return Boolean;
 
+   --  Computed in Ada: needs no engine.
    function "+" (Left : Godot.Vector2i; Right : Godot.Vector2i) return Godot.Vector2i;
 
+   --  Computed in Ada: needs no engine.
    function "-" (Left : Godot.Vector2i; Right : Godot.Vector2i) return Godot.Vector2i;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Vector2i; Right : Godot.Vector2i) return Godot.Vector2i;
 
+   --  Computed in Ada: needs no engine.
    function "/" (Left : Godot.Vector2i; Right : Godot.Vector2i) return Godot.Vector2i;
 
+   --  Computed in Ada: needs no engine.
    function "rem" (Left : Godot.Vector2i; Right : Godot.Vector2i) return Godot.Vector2i;
 
    -----------
@@ -3417,22 +3582,32 @@ package Godot is
    -------------
 
    --  Constructs a new Vector3 from Vector3i.
+   --
+   --  Computed in Ada: needs no engine.
    function To_Vector3 (From : Godot.Vector3i) return Godot.Vector3;
 
    --  Returns the axis of the vector's lowest value. See AXIS_* constants. If all components are equal, this
    --  method returns AXIS_Z.
+   --
+   --  Computed in Ada: needs no engine.
    function Min_Axis_Index (Self : Godot.Vector3) return Long_Long_Integer;
 
    --  Returns the axis of the vector's highest value. See AXIS_* constants. If all components are equal, this
    --  method returns AXIS_X.
+   --
+   --  Computed in Ada: needs no engine.
    function Max_Axis_Index (Self : Godot.Vector3) return Long_Long_Integer;
 
    --  Returns the unsigned minimum angle to the given vector, in radians.
+   --
+   --  Computed in Ada: needs no engine.
    function Angle_To (Self : Godot.Vector3; To : Godot.Vector3) return Long_Float;
 
    --  Returns the signed angle to the given vector, in radians. The sign of the angle is positive in a
    --  counter-clockwise direction and negative in a clockwise direction when viewed from the side specified by
    --  the Axis.
+   --
+   --  Computed in Ada: needs no engine.
    function Signed_Angle_To
      (Self : Godot.Vector3;
       To   : Godot.Vector3;
@@ -3440,55 +3615,81 @@ package Godot is
 
    --  Returns the normalized vector pointing from this vector to To.
    --  a.direction_to(b) is equivalent to (b - a).normalized(). See also Normalized.
+   --
+   --  Computed in Ada: needs no engine.
    function Direction_To (Self : Godot.Vector3; To : Godot.Vector3) return Godot.Vector3;
 
    --  Returns the Euclidean distance (https://en.wikipedia.org/wiki/Euclidean_distance) between this vector and
    --  To.
+   --
+   --  Computed in Ada: needs no engine.
    function Distance_To (Self : Godot.Vector3; To : Godot.Vector3) return Long_Float;
 
    --  Returns the squared Euclidean distance (https://en.wikipedia.org/wiki/Euclidean_distance) between this
    --  vector and To.
    --  This method runs faster than Distance_To, so prefer it if you need to compare vectors or need the squared
    --  distance for some formula.
+   --
+   --  Computed in Ada: needs no engine.
    function Distance_Squared_To (Self : Godot.Vector3; To : Godot.Vector3) return Long_Float;
 
    --  Returns the length (magnitude) of this vector.
+   --
+   --  Computed in Ada: needs no engine.
    function Length (Self : Godot.Vector3) return Long_Float;
 
    --  Returns the squared length (squared magnitude) of this vector.
    --  This method runs faster than Length, so prefer it if you need to compare vectors or need the squared
    --  distance for some formula.
+   --
+   --  Computed in Ada: needs no engine.
    function Length_Squared (Self : Godot.Vector3) return Long_Float;
 
    --  Returns the vector with a maximum length by limiting its length to Length. If the vector is non-finite,
    --  the result is undefined.
+   --
+   --  Computed in Ada: needs no engine.
    function Limit_Length (Self : Godot.Vector3; Length : Long_Float := 1.0) return Godot.Vector3;
 
    --  Returns the result of scaling the vector to unit length. Equivalent to v / v.length(). Returns (0, 0, 0)
    --  if v.length() == 0. See also Is_Normalized.
    --  Note: This function may return incorrect values if the input vector length is near zero.
+   --
+   --  Computed in Ada: needs no engine.
    function Normalized (Self : Godot.Vector3) return Godot.Vector3;
 
    --  Returns true if the vector is normalized, i.e. its length is approximately equal to 1.
+   --
+   --  Computed in Ada: needs no engine.
    function Is_Normalized (Self : Godot.Vector3) return Boolean;
 
    --  Returns true if this vector and To are approximately equal, by running @GlobalScope.Is_Equal_Approx on
    --  each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Is_Equal_Approx (Self : Godot.Vector3; To : Godot.Vector3) return Boolean;
 
    --  Returns true if this vector's values are approximately zero, by running @GlobalScope.Is_Zero_Approx on
    --  each component.
    --  This method is faster than using Is_Equal_Approx with one value as a zero vector.
+   --
+   --  Computed in Ada: needs no engine.
    function Is_Zero_Approx (Self : Godot.Vector3) return Boolean;
 
    --  Returns true if this vector is finite, by calling @GlobalScope.Is_Finite on each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Is_Finite (Self : Godot.Vector3) return Boolean;
 
    --  Returns the inverse of the vector. This is the same as Vector3(1.0 / v.x, 1.0 / v.y, 1.0 / v.z).
+   --
+   --  Computed in Ada: needs no engine.
    function Inverse (Self : Godot.Vector3) return Godot.Vector3;
 
    --  Returns a new vector with all components clamped between the components of Min and Max, by running
    --  @GlobalScope.Clamp on each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Clamp
      (Self : Godot.Vector3;
       Min  : Godot.Vector3;
@@ -3496,6 +3697,8 @@ package Godot is
 
    --  Returns a new vector with all components clamped between Min and Max, by running @GlobalScope.Clamp on
    --  each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Clampf
      (Self : Godot.Vector3;
       Min  : Long_Float;
@@ -3503,14 +3706,20 @@ package Godot is
 
    --  Returns a new vector with each component snapped to the nearest multiple of the corresponding component in
    --  Step. This can also be used to round the components to an arbitrary number of decimals.
+   --
+   --  Computed in Ada: needs no engine.
    function Snapped (Self : Godot.Vector3; Step : Godot.Vector3) return Godot.Vector3;
 
    --  Returns a new vector with each component snapped to the nearest multiple of Step. This can also be used to
    --  round the components to an arbitrary number of decimals.
+   --
+   --  Computed in Ada: needs no engine.
    function Snappedf (Self : Godot.Vector3; Step : Long_Float) return Godot.Vector3;
 
    --  Returns the result of rotating this vector around a given axis by Angle (in radians). The axis must be a
    --  normalized vector. See also @GlobalScope.Deg_To_Rad.
+   --
+   --  Computed in Ada: needs no engine.
    function Rotated
      (Self  : Godot.Vector3;
       Axis  : Godot.Vector3;
@@ -3518,6 +3727,8 @@ package Godot is
 
    --  Returns the result of the linear interpolation between this vector and To by amount Weight. Weight is on
    --  the range of 0.0 to 1.0, representing the amount of interpolation.
+   --
+   --  Computed in Ada: needs no engine.
    function Lerp
      (Self   : Godot.Vector3;
       To     : Godot.Vector3;
@@ -3527,6 +3738,8 @@ package Godot is
    --  is on the range of 0.0 to 1.0, representing the amount of interpolation.
    --  This method also handles interpolating the lengths if the input vectors have different lengths. For the
    --  special case of one or both input vectors having zero length, this method behaves like Lerp.
+   --
+   --  Computed in Ada: needs no engine.
    function Slerp
      (Self   : Godot.Vector3;
       To     : Godot.Vector3;
@@ -3576,6 +3789,8 @@ package Godot is
       T         : Long_Float) return Godot.Vector3;
 
    --  Returns a new vector moved toward To by the fixed Delta_Value amount. Will not go past the final value.
+   --
+   --  Computed in Ada: needs no engine.
    function Move_Toward
      (Self        : Godot.Vector3;
       To          : Godot.Vector3;
@@ -3588,6 +3803,8 @@ package Godot is
    --  When using unit (normalized) vectors, the result will always be between -1.0 (180 degree angle) when the
    --  vectors are facing opposite directions, and 1.0 (0 degree angle) when the vectors are aligned.
    --  Note: a.dot(b) is equivalent to b.dot(a).
+   --
+   --  Computed in Ada: needs no engine.
    function Dot (Self : Godot.Vector3; With_Value : Godot.Vector3) return Long_Float;
 
    --  Returns the cross product of this vector and With_Value.
@@ -3595,44 +3812,66 @@ package Godot is
    --  plane defined by the two vectors. As there are two such vectors, in opposite directions, this method
    --  returns the vector defined by a right-handed coordinate system. If the two vectors are parallel this
    --  returns an empty vector, making it useful for testing if two vectors are parallel.
+   --
+   --  Computed in Ada: needs no engine.
    function Cross (Self : Godot.Vector3; With_Value : Godot.Vector3) return Godot.Vector3;
 
    --  Returns the outer product with With_Value.
+   --
+   --  Computed in Ada: needs no engine.
    function Outer (Self : Godot.Vector3; With_Value : Godot.Vector3) return Godot.Basis;
 
    --  Returns a new vector with all components in absolute values (i.e. positive).
+   --
+   --  Computed in Ada: needs no engine.
    function Abs_Value (Self : Godot.Vector3) return Godot.Vector3;
 
    --  Returns a new vector with all components rounded down (towards negative infinity).
+   --
+   --  Computed in Ada: needs no engine.
    function Floor (Self : Godot.Vector3) return Godot.Vector3;
 
    --  Returns a new vector with all components rounded up (towards positive infinity).
+   --
+   --  Computed in Ada: needs no engine.
    function Ceil (Self : Godot.Vector3) return Godot.Vector3;
 
    --  Returns a new vector with all components rounded to the nearest integer, with halfway cases rounded away
    --  from zero.
+   --
+   --  Computed in Ada: needs no engine.
    function Round (Self : Godot.Vector3) return Godot.Vector3;
 
    --  Returns a vector composed of the @GlobalScope.Fposmod of this vector's components and Mod_Value.
+   --
+   --  Computed in Ada: needs no engine.
    function Posmod (Self : Godot.Vector3; Mod_Value : Long_Float) return Godot.Vector3;
 
    --  Returns a vector composed of the @GlobalScope.Fposmod of this vector's components and Modv's components.
+   --
+   --  Computed in Ada: needs no engine.
    function Posmodv (Self : Godot.Vector3; Modv : Godot.Vector3) return Godot.Vector3;
 
    --  Returns a new vector resulting from projecting this vector onto the given vector B. The resulting new
    --  vector is parallel to B. See also Slide.
    --  Note: If the vector B is a zero vector, the components of the resulting new vector will be @GDScript.NAN.
+   --
+   --  Computed in Ada: needs no engine.
    function Project (Self : Godot.Vector3; B : Godot.Vector3) return Godot.Vector3;
 
    --  Returns a new vector resulting from sliding this vector along a plane with normal N. The resulting new
    --  vector is perpendicular to N, and is equivalent to this vector minus its projection on N. See also
    --  Project.
    --  Note: The vector N must be normalized. See also Normalized.
+   --
+   --  Computed in Ada: needs no engine.
    function Slide (Self : Godot.Vector3; N : Godot.Vector3) return Godot.Vector3;
 
    --  Returns the vector "bounced off" from a plane defined by the given normal N.
    --  Note: Bounce performs the operation that most engines and frameworks call [code
    --  skip-lint]reflect()[/code].
+   --
+   --  Computed in Ada: needs no engine.
    function Bounce (Self : Godot.Vector3; N : Godot.Vector3) return Godot.Vector3;
 
    --  Returns the result of reflecting the vector through a plane defined by the given normal vector N.
@@ -3641,10 +3880,14 @@ package Godot is
    --  plane. The reflection thus passes through the given normal. While in Godot the reflection passes through
    --  the plane and can be thought of as bouncing off the normal. See also Bounce which does what most engines
    --  call [code skip-lint]reflect()[/code].
+   --
+   --  Computed in Ada: needs no engine.
    function Reflect (Self : Godot.Vector3; N : Godot.Vector3) return Godot.Vector3;
 
    --  Returns a new vector with each component set to 1.0 if it's positive, -1.0 if it's negative, and 0.0 if
    --  it's zero. The result is identical to calling @GlobalScope.Sign on each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Sign (Self : Godot.Vector3) return Godot.Vector3;
 
    --  Returns the octahedral-encoded (oct32) form of this Vector3 as a Vector2. Since a Vector2 occupies 1/3
@@ -3659,56 +3902,81 @@ package Godot is
 
    --  Returns the component-wise minimum of this and With_Value, equivalent to Vector3(minf(x, with.x), minf(y,
    --  with.y), minf(z, with.z)).
+   --
+   --  Computed in Ada: needs no engine.
    function Min (Self : Godot.Vector3; With_Value : Godot.Vector3) return Godot.Vector3;
 
    --  Returns the component-wise minimum of this and With_Value, equivalent to Vector3(minf(x, with), minf(y,
    --  with), minf(z, with)).
+   --
+   --  Computed in Ada: needs no engine.
    function Minf (Self : Godot.Vector3; With_Value : Long_Float) return Godot.Vector3;
 
    --  Returns the component-wise maximum of this and With_Value, equivalent to Vector3(maxf(x, with.x), maxf(y,
    --  with.y), maxf(z, with.z)).
+   --
+   --  Computed in Ada: needs no engine.
    function Max (Self : Godot.Vector3; With_Value : Godot.Vector3) return Godot.Vector3;
 
    --  Returns the component-wise maximum of this and With_Value, equivalent to Vector3(maxf(x, with), maxf(y,
    --  with), maxf(z, with)).
+   --
+   --  Computed in Ada: needs no engine.
    function Maxf (Self : Godot.Vector3; With_Value : Long_Float) return Godot.Vector3;
 
    --  Returns the Vector3 from an octahedral-compressed form created using Octahedron_Encode (stored as a
    --  Vector2).
    function Octahedron_Decode (Uv : Godot.Vector2) return Godot.Vector3;
 
+   --  Computed in Ada: needs no engine.
    function "-" (Left : Godot.Vector3) return Godot.Vector3;
 
+   --  Computed in Ada: needs no engine.
    function "+" (Left : Godot.Vector3) return Godot.Vector3;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Vector3; Right : Long_Long_Integer) return Godot.Vector3;
 
+   --  Computed in Ada: needs no engine.
    function "/" (Left : Godot.Vector3; Right : Long_Long_Integer) return Godot.Vector3;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Vector3; Right : Long_Float) return Godot.Vector3;
 
+   --  Computed in Ada: needs no engine.
    function "/" (Left : Godot.Vector3; Right : Long_Float) return Godot.Vector3;
 
+   --  Computed in Ada: needs no engine.
    function "<" (Left : Godot.Vector3; Right : Godot.Vector3) return Boolean;
 
+   --  Computed in Ada: needs no engine.
    function "<=" (Left : Godot.Vector3; Right : Godot.Vector3) return Boolean;
 
+   --  Computed in Ada: needs no engine.
    function ">" (Left : Godot.Vector3; Right : Godot.Vector3) return Boolean;
 
+   --  Computed in Ada: needs no engine.
    function ">=" (Left : Godot.Vector3; Right : Godot.Vector3) return Boolean;
 
+   --  Computed in Ada: needs no engine.
    function "+" (Left : Godot.Vector3; Right : Godot.Vector3) return Godot.Vector3;
 
+   --  Computed in Ada: needs no engine.
    function "-" (Left : Godot.Vector3; Right : Godot.Vector3) return Godot.Vector3;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Vector3; Right : Godot.Vector3) return Godot.Vector3;
 
+   --  Computed in Ada: needs no engine.
    function "/" (Left : Godot.Vector3; Right : Godot.Vector3) return Godot.Vector3;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Vector3; Right : Godot.Quaternion) return Godot.Vector3;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Vector3; Right : Godot.Basis) return Godot.Vector3;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Vector3; Right : Godot.Transform3D) return Godot.Vector3;
 
    --------------
@@ -3718,43 +3986,63 @@ package Godot is
    --  Constructs a new Vector3i from the given Vector3 by truncating components' fractional parts (rounding
    --  towards zero). For a different behavior consider passing the result of Vector3.Ceil, Vector3.Floor or
    --  Vector3.Round to this constructor instead.
+   --
+   --  Computed in Ada: needs no engine.
    function To_Vector3i (From : Godot.Vector3) return Godot.Vector3i;
 
    --  Returns the axis of the vector's lowest value. See AXIS_* constants. If all components are equal, this
    --  method returns AXIS_Z.
+   --
+   --  Computed in Ada: needs no engine.
    function Min_Axis_Index (Self : Godot.Vector3i) return Long_Long_Integer;
 
    --  Returns the axis of the vector's highest value. See AXIS_* constants. If all components are equal, this
    --  method returns AXIS_X.
+   --
+   --  Computed in Ada: needs no engine.
    function Max_Axis_Index (Self : Godot.Vector3i) return Long_Long_Integer;
 
    --  Returns the Euclidean distance (https://en.wikipedia.org/wiki/Euclidean_distance) between this vector and
    --  To.
+   --
+   --  Computed in Ada: needs no engine.
    function Distance_To (Self : Godot.Vector3i; To : Godot.Vector3i) return Long_Float;
 
    --  Returns the squared Euclidean distance (https://en.wikipedia.org/wiki/Euclidean_distance) between this
    --  vector and To.
    --  This method runs faster than Distance_To, so prefer it if you need to compare vectors or need the squared
    --  distance for some formula.
+   --
+   --  Computed in Ada: needs no engine.
    function Distance_Squared_To (Self : Godot.Vector3i; To : Godot.Vector3i) return Long_Long_Integer;
 
    --  Returns the length (magnitude) of this vector.
+   --
+   --  Computed in Ada: needs no engine.
    function Length (Self : Godot.Vector3i) return Long_Float;
 
    --  Returns the squared length (squared magnitude) of this vector.
    --  This method runs faster than Length, so prefer it if you need to compare vectors or need the squared
    --  distance for some formula.
+   --
+   --  Computed in Ada: needs no engine.
    function Length_Squared (Self : Godot.Vector3i) return Long_Long_Integer;
 
    --  Returns a new vector with each component set to 1 if it's positive, -1 if it's negative, and 0 if it's
    --  zero. The result is identical to calling @GlobalScope.Sign on each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Sign (Self : Godot.Vector3i) return Godot.Vector3i;
 
    --  Returns a new vector with all components in absolute values (i.e. positive).
+   --
+   --  Computed in Ada: needs no engine.
    function Abs_Value (Self : Godot.Vector3i) return Godot.Vector3i;
 
    --  Returns a new vector with all components clamped between the components of Min and Max, by running
    --  @GlobalScope.Clamp on each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Clamp
      (Self : Godot.Vector3i;
       Min  : Godot.Vector3i;
@@ -3762,6 +4050,8 @@ package Godot is
 
    --  Returns a new vector with all components clamped between Min and Max, by running @GlobalScope.Clamp on
    --  each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Clampi
      (Self : Godot.Vector3i;
       Min  : Long_Long_Integer;
@@ -3769,57 +4059,85 @@ package Godot is
 
    --  Returns a new vector with each component snapped to the closest multiple of the corresponding component in
    --  Step.
+   --
+   --  Computed in Ada: needs no engine.
    function Snapped (Self : Godot.Vector3i; Step : Godot.Vector3i) return Godot.Vector3i;
 
    --  Returns a new vector with each component snapped to the closest multiple of Step.
+   --
+   --  Computed in Ada: needs no engine.
    function Snappedi (Self : Godot.Vector3i; Step : Long_Long_Integer) return Godot.Vector3i;
 
    --  Returns the component-wise minimum of this and With_Value, equivalent to Vector3i(mini(x, with.x), mini(y,
    --  with.y), mini(z, with.z)).
+   --
+   --  Computed in Ada: needs no engine.
    function Min (Self : Godot.Vector3i; With_Value : Godot.Vector3i) return Godot.Vector3i;
 
    --  Returns the component-wise minimum of this and With_Value, equivalent to Vector3i(mini(x, with), mini(y,
    --  with), mini(z, with)).
+   --
+   --  Computed in Ada: needs no engine.
    function Mini (Self : Godot.Vector3i; With_Value : Long_Long_Integer) return Godot.Vector3i;
 
    --  Returns the component-wise maximum of this and With_Value, equivalent to Vector3i(maxi(x, with.x), maxi(y,
    --  with.y), maxi(z, with.z)).
+   --
+   --  Computed in Ada: needs no engine.
    function Max (Self : Godot.Vector3i; With_Value : Godot.Vector3i) return Godot.Vector3i;
 
    --  Returns the component-wise maximum of this and With_Value, equivalent to Vector3i(maxi(x, with), maxi(y,
    --  with), maxi(z, with)).
+   --
+   --  Computed in Ada: needs no engine.
    function Maxi (Self : Godot.Vector3i; With_Value : Long_Long_Integer) return Godot.Vector3i;
 
+   --  Computed in Ada: needs no engine.
    function "-" (Left : Godot.Vector3i) return Godot.Vector3i;
 
+   --  Computed in Ada: needs no engine.
    function "+" (Left : Godot.Vector3i) return Godot.Vector3i;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Vector3i; Right : Long_Long_Integer) return Godot.Vector3i;
 
+   --  Computed in Ada: needs no engine.
    function "/" (Left : Godot.Vector3i; Right : Long_Long_Integer) return Godot.Vector3i;
 
+   --  Computed in Ada: needs no engine.
    function "rem" (Left : Godot.Vector3i; Right : Long_Long_Integer) return Godot.Vector3i;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Vector3i; Right : Long_Float) return Godot.Vector3;
 
+   --  Computed in Ada: needs no engine.
    function "/" (Left : Godot.Vector3i; Right : Long_Float) return Godot.Vector3;
 
+   --  Computed in Ada: needs no engine.
    function "<" (Left : Godot.Vector3i; Right : Godot.Vector3i) return Boolean;
 
+   --  Computed in Ada: needs no engine.
    function "<=" (Left : Godot.Vector3i; Right : Godot.Vector3i) return Boolean;
 
+   --  Computed in Ada: needs no engine.
    function ">" (Left : Godot.Vector3i; Right : Godot.Vector3i) return Boolean;
 
+   --  Computed in Ada: needs no engine.
    function ">=" (Left : Godot.Vector3i; Right : Godot.Vector3i) return Boolean;
 
+   --  Computed in Ada: needs no engine.
    function "+" (Left : Godot.Vector3i; Right : Godot.Vector3i) return Godot.Vector3i;
 
+   --  Computed in Ada: needs no engine.
    function "-" (Left : Godot.Vector3i; Right : Godot.Vector3i) return Godot.Vector3i;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Vector3i; Right : Godot.Vector3i) return Godot.Vector3i;
 
+   --  Computed in Ada: needs no engine.
    function "/" (Left : Godot.Vector3i; Right : Godot.Vector3i) return Godot.Vector3i;
 
+   --  Computed in Ada: needs no engine.
    function "rem" (Left : Godot.Vector3i; Right : Godot.Vector3i) return Godot.Vector3i;
 
    -----------------
@@ -3827,6 +4145,8 @@ package Godot is
    -----------------
 
    --  Constructs a Transform2D from a given angle (in radians) and position.
+   --
+   --  Computed in Ada: needs no engine.
    function To_Transform2D (Rotation : Long_Float; Position : Godot.Vector2) return Godot.Transform2D;
 
    --  Constructs a Transform2D from a given angle (in radians), scale, skew (in radians), and position.
@@ -3840,18 +4160,26 @@ package Godot is
    --  Note: For this method to return correctly, the transform's basis needs to be orthonormal (see
    --  Orthonormalized). That means the basis should only represent a rotation. If it does not, use
    --  Affine_Inverse instead.
+   --
+   --  Computed in Ada: needs no engine.
    function Inverse (Self : Godot.Transform2D) return Godot.Transform2D;
 
    --  Returns the inverted version of this transform. Unlike Inverse, this method works with almost any basis,
    --  including non-uniform ones, but is slower.
    --  Note: For this method to return correctly, the transform's basis needs to have a determinant that is not
    --  exactly 0.0 (see Determinant).
+   --
+   --  Computed in Ada: needs no engine.
    function Affine_Inverse (Self : Godot.Transform2D) return Godot.Transform2D;
 
    --  Returns this transform's rotation (in radians). This is equivalent to x's angle (see Vector2.Angle).
+   --
+   --  Computed in Ada: needs no engine.
    function Get_Rotation (Self : Godot.Transform2D) return Long_Float;
 
    --  Returns this transform's translation. Equivalent to origin.
+   --
+   --  Computed in Ada: needs no engine.
    function Get_Origin (Self : Godot.Transform2D) return Godot.Vector2;
 
    --  Returns the length of both x and y, as a Vector2. If this transform's basis is not skewed, this value is
@@ -3868,14 +4196,20 @@ package Godot is
    --    print(my_transform.get_scale()) # Prints (2.0, 4.0)
    --
    --  Note: If the value returned by Determinant is negative, the scale is also negative.
+   --
+   --  Computed in Ada: needs no engine.
    function Get_Scale (Self : Godot.Transform2D) return Godot.Vector2;
 
    --  Returns this transform's skew (in radians).
+   --
+   --  Computed in Ada: needs no engine.
    function Get_Skew (Self : Godot.Transform2D) return Long_Float;
 
    --  Returns a copy of this transform with its basis orthonormalized. An orthonormal basis is both orthogonal
    --  (the axes are perpendicular to each other) and normalized (the axes have a length of 1.0), which also
    --  means it can only represent a rotation.
+   --
+   --  Computed in Ada: needs no engine.
    function Orthonormalized (Self : Godot.Transform2D) return Godot.Transform2D;
 
    --  Returns a copy of this transform rotated by the given Angle (in radians).
@@ -3883,36 +4217,48 @@ package Godot is
    --  This method is an optimized version of multiplying the given transform X with a corresponding rotation
    --  transform R from the left, i.e., R * X.
    --  This can be seen as transforming with respect to the global/parent frame.
+   --
+   --  Computed in Ada: needs no engine.
    function Rotated (Self : Godot.Transform2D; Angle : Long_Float) return Godot.Transform2D;
 
    --  Returns a copy of the transform rotated by the given Angle (in radians).
    --  This method is an optimized version of multiplying the given transform X with a corresponding rotation
    --  transform R from the right, i.e., X * R.
    --  This can be seen as transforming with respect to the local frame.
+   --
+   --  Computed in Ada: needs no engine.
    function Rotated_Local (Self : Godot.Transform2D; Angle : Long_Float) return Godot.Transform2D;
 
    --  Returns a copy of the transform scaled by the given Scale factor.
    --  This method is an optimized version of multiplying the given transform X with a corresponding scaling
    --  transform S from the left, i.e., S * X.
    --  This can be seen as transforming with respect to the global/parent frame.
+   --
+   --  Computed in Ada: needs no engine.
    function Scaled (Self : Godot.Transform2D; Scale : Godot.Vector2) return Godot.Transform2D;
 
    --  Returns a copy of the transform scaled by the given Scale factor.
    --  This method is an optimized version of multiplying the given transform X with a corresponding scaling
    --  transform S from the right, i.e., X * S.
    --  This can be seen as transforming with respect to the local frame.
+   --
+   --  Computed in Ada: needs no engine.
    function Scaled_Local (Self : Godot.Transform2D; Scale : Godot.Vector2) return Godot.Transform2D;
 
    --  Returns a copy of the transform translated by the given Offset.
    --  This method is an optimized version of multiplying the given transform X with a corresponding translation
    --  transform T from the left, i.e., T * X.
    --  This can be seen as transforming with respect to the global/parent frame.
+   --
+   --  Computed in Ada: needs no engine.
    function Translated (Self : Godot.Transform2D; Offset : Godot.Vector2) return Godot.Transform2D;
 
    --  Returns a copy of the transform translated by the given Offset.
    --  This method is an optimized version of multiplying the given transform X with a corresponding translation
    --  transform T from the right, i.e., X * T.
    --  This can be seen as transforming with respect to the local frame.
+   --
+   --  Computed in Ada: needs no engine.
    function Translated_Local (Self : Godot.Transform2D; Offset : Godot.Vector2) return Godot.Transform2D;
 
    --  Returns the determinant (https://en.wikipedia.org/wiki/Determinant) of this transform basis's matrix. For
@@ -3921,10 +4267,14 @@ package Godot is
    --  - If the determinant is a negative number, the basis represents a negative scale.
    --  Note: If the basis's scale is the same for every axis, its determinant is always that scale by the power
    --  of 2.
+   --
+   --  Computed in Ada: needs no engine.
    function Determinant (Self : Godot.Transform2D) return Long_Float;
 
    --  Returns a copy of the V vector, transformed (multiplied) by the transform basis's matrix. Unlike the
    --  multiplication operator (*), this method ignores the origin.
+   --
+   --  Computed in Ada: needs no engine.
    function Basis_Xform (Self : Godot.Transform2D; V : Godot.Vector2) return Godot.Vector2;
 
    --  Returns a copy of the V vector, transformed (multiplied) by the inverse transform basis's matrix (see
@@ -3932,6 +4282,8 @@ package Godot is
    --  Note: This method assumes that this transform's basis is orthonormal (see Orthonormalized). If the basis
    --  is not orthonormal, transform.affine_inverse().basis_xform(vector) should be used instead (see
    --  Affine_Inverse).
+   --
+   --  Computed in Ada: needs no engine.
    function Basis_Xform_Inv (Self : Godot.Transform2D; V : Godot.Vector2) return Godot.Vector2;
 
    --  Returns the result of the linear interpolation between this transform and Xform by the given Weight.
@@ -3945,13 +4297,19 @@ package Godot is
    --  Returns true if this transform's basis is conformal. A conformal basis is both orthogonal (the axes are
    --  perpendicular to each other) and uniform (the axes share the same length). This method can be especially
    --  useful during physics calculations.
+   --
+   --  Computed in Ada: needs no engine.
    function Is_Conformal (Self : Godot.Transform2D) return Boolean;
 
    --  Returns true if this transform and Xform are approximately equal, by running @GlobalScope.Is_Equal_Approx
    --  on each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Is_Equal_Approx (Self : Godot.Transform2D; Xform : Godot.Transform2D) return Boolean;
 
    --  Returns true if this transform is finite, by calling @GlobalScope.Is_Finite on each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Is_Finite (Self : Godot.Transform2D) return Boolean;
 
    --  Returns a copy of the transform rotated such that the rotated X-axis points towards the Target position,
@@ -3960,18 +4318,24 @@ package Godot is
      (Self   : Godot.Transform2D;
       Target : Godot.Vector2 := Godot.Vector2'(0.0, 0.0)) return Godot.Transform2D;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Transform2D; Right : Long_Long_Integer) return Godot.Transform2D;
 
+   --  Computed in Ada: needs no engine.
    function "/" (Left : Godot.Transform2D; Right : Long_Long_Integer) return Godot.Transform2D;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Transform2D; Right : Long_Float) return Godot.Transform2D;
 
+   --  Computed in Ada: needs no engine.
    function "/" (Left : Godot.Transform2D; Right : Long_Float) return Godot.Transform2D;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Transform2D; Right : Godot.Vector2) return Godot.Vector2;
 
    function "*" (Left : Godot.Transform2D; Right : Godot.Rect2) return Godot.Rect2;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Transform2D; Right : Godot.Transform2D) return Godot.Transform2D;
 
    function "*" (Left : Godot.Transform2D; Right : Godot.PackedVector2Array) return Godot.PackedVector2Array;
@@ -3981,43 +4345,65 @@ package Godot is
    -------------
 
    --  Constructs a new Vector4 from the given Vector4i.
+   --
+   --  Computed in Ada: needs no engine.
    function To_Vector4 (From : Godot.Vector4i) return Godot.Vector4;
 
    --  Returns the axis of the vector's lowest value. See AXIS_* constants. If all components are equal, this
    --  method returns AXIS_W.
+   --
+   --  Computed in Ada: needs no engine.
    function Min_Axis_Index (Self : Godot.Vector4) return Long_Long_Integer;
 
    --  Returns the axis of the vector's highest value. See AXIS_* constants. If all components are equal, this
    --  method returns AXIS_X.
+   --
+   --  Computed in Ada: needs no engine.
    function Max_Axis_Index (Self : Godot.Vector4) return Long_Long_Integer;
 
    --  Returns the length (magnitude) of this vector.
+   --
+   --  Computed in Ada: needs no engine.
    function Length (Self : Godot.Vector4) return Long_Float;
 
    --  Returns the squared length (squared magnitude) of this vector.
    --  This method runs faster than Length, so prefer it if you need to compare vectors or need the squared
    --  distance for some formula.
+   --
+   --  Computed in Ada: needs no engine.
    function Length_Squared (Self : Godot.Vector4) return Long_Float;
 
    --  Returns a new vector with all components in absolute values (i.e. positive).
+   --
+   --  Computed in Ada: needs no engine.
    function Abs_Value (Self : Godot.Vector4) return Godot.Vector4;
 
    --  Returns a new vector with each component set to 1.0 if it's positive, -1.0 if it's negative, and 0.0 if
    --  it's zero. The result is identical to calling @GlobalScope.Sign on each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Sign (Self : Godot.Vector4) return Godot.Vector4;
 
    --  Returns a new vector with all components rounded down (towards negative infinity).
+   --
+   --  Computed in Ada: needs no engine.
    function Floor (Self : Godot.Vector4) return Godot.Vector4;
 
    --  Returns a new vector with all components rounded up (towards positive infinity).
+   --
+   --  Computed in Ada: needs no engine.
    function Ceil (Self : Godot.Vector4) return Godot.Vector4;
 
    --  Returns a new vector with all components rounded to the nearest integer, with halfway cases rounded away
    --  from zero.
+   --
+   --  Computed in Ada: needs no engine.
    function Round (Self : Godot.Vector4) return Godot.Vector4;
 
    --  Returns the result of the linear interpolation between this vector and To by amount Weight. Weight is on
    --  the range of 0.0 to 1.0, representing the amount of interpolation.
+   --
+   --  Computed in Ada: needs no engine.
    function Lerp
      (Self   : Godot.Vector4;
       To     : Godot.Vector4;
@@ -4048,21 +4434,31 @@ package Godot is
       Post_B_T : Long_Float) return Godot.Vector4;
 
    --  Returns a vector composed of the @GlobalScope.Fposmod of this vector's components and Mod_Value.
+   --
+   --  Computed in Ada: needs no engine.
    function Posmod (Self : Godot.Vector4; Mod_Value : Long_Float) return Godot.Vector4;
 
    --  Returns a vector composed of the @GlobalScope.Fposmod of this vector's components and Modv's components.
+   --
+   --  Computed in Ada: needs no engine.
    function Posmodv (Self : Godot.Vector4; Modv : Godot.Vector4) return Godot.Vector4;
 
    --  Returns a new vector with each component snapped to the nearest multiple of the corresponding component in
    --  Step. This can also be used to round the components to an arbitrary number of decimals.
+   --
+   --  Computed in Ada: needs no engine.
    function Snapped (Self : Godot.Vector4; Step : Godot.Vector4) return Godot.Vector4;
 
    --  Returns a new vector with each component snapped to the nearest multiple of Step. This can also be used to
    --  round the components to an arbitrary number of decimals.
+   --
+   --  Computed in Ada: needs no engine.
    function Snappedf (Self : Godot.Vector4; Step : Long_Float) return Godot.Vector4;
 
    --  Returns a new vector with all components clamped between the components of Min and Max, by running
    --  @GlobalScope.Clamp on each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Clamp
      (Self : Godot.Vector4;
       Min  : Godot.Vector4;
@@ -4070,6 +4466,8 @@ package Godot is
 
    --  Returns a new vector with all components clamped between Min and Max, by running @GlobalScope.Clamp on
    --  each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Clampf
      (Self : Godot.Vector4;
       Min  : Long_Float;
@@ -4078,86 +4476,128 @@ package Godot is
    --  Returns the result of scaling the vector to unit length. Equivalent to v / v.length(). Returns (0, 0, 0,
    --  0) if v.length() == 0. See also Is_Normalized.
    --  Note: This function may return incorrect values if the input vector length is near zero.
+   --
+   --  Computed in Ada: needs no engine.
    function Normalized (Self : Godot.Vector4) return Godot.Vector4;
 
    --  Returns true if the vector is normalized, i.e. its length is approximately equal to 1.
+   --
+   --  Computed in Ada: needs no engine.
    function Is_Normalized (Self : Godot.Vector4) return Boolean;
 
    --  Returns the normalized vector pointing from this vector to To.
    --  a.direction_to(b) is equivalent to (b - a).normalized(). See also Normalized.
+   --
+   --  Computed in Ada: needs no engine.
    function Direction_To (Self : Godot.Vector4; To : Godot.Vector4) return Godot.Vector4;
 
    --  Returns the Euclidean distance (https://en.wikipedia.org/wiki/Euclidean_distance) between this vector and
    --  To.
+   --
+   --  Computed in Ada: needs no engine.
    function Distance_To (Self : Godot.Vector4; To : Godot.Vector4) return Long_Float;
 
    --  Returns the squared Euclidean distance (https://en.wikipedia.org/wiki/Euclidean_distance) between this
    --  vector and To.
    --  This method runs faster than Distance_To, so prefer it if you need to compare vectors or need the squared
    --  distance for some formula.
+   --
+   --  Computed in Ada: needs no engine.
    function Distance_Squared_To (Self : Godot.Vector4; To : Godot.Vector4) return Long_Float;
 
    --  Returns the dot product of this vector and With_Value.
+   --
+   --  Computed in Ada: needs no engine.
    function Dot (Self : Godot.Vector4; With_Value : Godot.Vector4) return Long_Float;
 
    --  Returns the inverse of the vector. This is the same as Vector4(1.0 / v.x, 1.0 / v.y, 1.0 / v.z, 1.0 /
    --  v.w).
+   --
+   --  Computed in Ada: needs no engine.
    function Inverse (Self : Godot.Vector4) return Godot.Vector4;
 
    --  Returns true if this vector and To are approximately equal, by running @GlobalScope.Is_Equal_Approx on
    --  each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Is_Equal_Approx (Self : Godot.Vector4; To : Godot.Vector4) return Boolean;
 
    --  Returns true if this vector's values are approximately zero, by running @GlobalScope.Is_Zero_Approx on
    --  each component.
    --  This method is faster than using Is_Equal_Approx with one value as a zero vector.
+   --
+   --  Computed in Ada: needs no engine.
    function Is_Zero_Approx (Self : Godot.Vector4) return Boolean;
 
    --  Returns true if this vector is finite, by calling @GlobalScope.Is_Finite on each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Is_Finite (Self : Godot.Vector4) return Boolean;
 
    --  Returns the component-wise minimum of this and With_Value, equivalent to Vector4(minf(x, with.x), minf(y,
    --  with.y), minf(z, with.z), minf(w, with.w)).
+   --
+   --  Computed in Ada: needs no engine.
    function Min (Self : Godot.Vector4; With_Value : Godot.Vector4) return Godot.Vector4;
 
    --  Returns the component-wise minimum of this and With_Value, equivalent to Vector4(minf(x, with), minf(y,
    --  with), minf(z, with), minf(w, with)).
+   --
+   --  Computed in Ada: needs no engine.
    function Minf (Self : Godot.Vector4; With_Value : Long_Float) return Godot.Vector4;
 
    --  Returns the component-wise maximum of this and With_Value, equivalent to Vector4(maxf(x, with.x), maxf(y,
    --  with.y), maxf(z, with.z), maxf(w, with.w)).
+   --
+   --  Computed in Ada: needs no engine.
    function Max (Self : Godot.Vector4; With_Value : Godot.Vector4) return Godot.Vector4;
 
    --  Returns the component-wise maximum of this and With_Value, equivalent to Vector4(maxf(x, with), maxf(y,
    --  with), maxf(z, with), maxf(w, with)).
+   --
+   --  Computed in Ada: needs no engine.
    function Maxf (Self : Godot.Vector4; With_Value : Long_Float) return Godot.Vector4;
 
+   --  Computed in Ada: needs no engine.
    function "-" (Left : Godot.Vector4) return Godot.Vector4;
 
+   --  Computed in Ada: needs no engine.
    function "+" (Left : Godot.Vector4) return Godot.Vector4;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Vector4; Right : Long_Long_Integer) return Godot.Vector4;
 
+   --  Computed in Ada: needs no engine.
    function "/" (Left : Godot.Vector4; Right : Long_Long_Integer) return Godot.Vector4;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Vector4; Right : Long_Float) return Godot.Vector4;
 
+   --  Computed in Ada: needs no engine.
    function "/" (Left : Godot.Vector4; Right : Long_Float) return Godot.Vector4;
 
+   --  Computed in Ada: needs no engine.
    function "<" (Left : Godot.Vector4; Right : Godot.Vector4) return Boolean;
 
+   --  Computed in Ada: needs no engine.
    function "<=" (Left : Godot.Vector4; Right : Godot.Vector4) return Boolean;
 
+   --  Computed in Ada: needs no engine.
    function ">" (Left : Godot.Vector4; Right : Godot.Vector4) return Boolean;
 
+   --  Computed in Ada: needs no engine.
    function ">=" (Left : Godot.Vector4; Right : Godot.Vector4) return Boolean;
 
+   --  Computed in Ada: needs no engine.
    function "+" (Left : Godot.Vector4; Right : Godot.Vector4) return Godot.Vector4;
 
+   --  Computed in Ada: needs no engine.
    function "-" (Left : Godot.Vector4; Right : Godot.Vector4) return Godot.Vector4;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Vector4; Right : Godot.Vector4) return Godot.Vector4;
 
+   --  Computed in Ada: needs no engine.
    function "/" (Left : Godot.Vector4; Right : Godot.Vector4) return Godot.Vector4;
 
    function "*" (Left : Godot.Vector4; Right : Godot.Projection) return Godot.Vector4;
@@ -4169,33 +4609,49 @@ package Godot is
    --  Constructs a new Vector4i from the given Vector4 by truncating components' fractional parts (rounding
    --  towards zero). For a different behavior consider passing the result of Vector4.Ceil, Vector4.Floor or
    --  Vector4.Round to this constructor instead.
+   --
+   --  Computed in Ada: needs no engine.
    function To_Vector4i (From : Godot.Vector4) return Godot.Vector4i;
 
    --  Returns the axis of the vector's lowest value. See AXIS_* constants. If all components are equal, this
    --  method returns AXIS_W.
+   --
+   --  Computed in Ada: needs no engine.
    function Min_Axis_Index (Self : Godot.Vector4i) return Long_Long_Integer;
 
    --  Returns the axis of the vector's highest value. See AXIS_* constants. If all components are equal, this
    --  method returns AXIS_X.
+   --
+   --  Computed in Ada: needs no engine.
    function Max_Axis_Index (Self : Godot.Vector4i) return Long_Long_Integer;
 
    --  Returns the length (magnitude) of this vector.
+   --
+   --  Computed in Ada: needs no engine.
    function Length (Self : Godot.Vector4i) return Long_Float;
 
    --  Returns the squared length (squared magnitude) of this vector.
    --  This method runs faster than Length, so prefer it if you need to compare vectors or need the squared
    --  distance for some formula.
+   --
+   --  Computed in Ada: needs no engine.
    function Length_Squared (Self : Godot.Vector4i) return Long_Long_Integer;
 
    --  Returns a new vector with each component set to 1 if it's positive, -1 if it's negative, and 0 if it's
    --  zero. The result is identical to calling @GlobalScope.Sign on each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Sign (Self : Godot.Vector4i) return Godot.Vector4i;
 
    --  Returns a new vector with all components in absolute values (i.e. positive).
+   --
+   --  Computed in Ada: needs no engine.
    function Abs_Value (Self : Godot.Vector4i) return Godot.Vector4i;
 
    --  Returns a new vector with all components clamped between the components of Min and Max, by running
    --  @GlobalScope.Clamp on each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Clamp
      (Self : Godot.Vector4i;
       Min  : Godot.Vector4i;
@@ -4203,6 +4659,8 @@ package Godot is
 
    --  Returns a new vector with all components clamped between Min and Max, by running @GlobalScope.Clamp on
    --  each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Clampi
      (Self : Godot.Vector4i;
       Min  : Long_Long_Integer;
@@ -4210,67 +4668,99 @@ package Godot is
 
    --  Returns a new vector with each component snapped to the closest multiple of the corresponding component in
    --  Step.
+   --
+   --  Computed in Ada: needs no engine.
    function Snapped (Self : Godot.Vector4i; Step : Godot.Vector4i) return Godot.Vector4i;
 
    --  Returns a new vector with each component snapped to the closest multiple of Step.
+   --
+   --  Computed in Ada: needs no engine.
    function Snappedi (Self : Godot.Vector4i; Step : Long_Long_Integer) return Godot.Vector4i;
 
    --  Returns the component-wise minimum of this and With_Value, equivalent to Vector4i(mini(x, with.x), mini(y,
    --  with.y), mini(z, with.z), mini(w, with.w)).
+   --
+   --  Computed in Ada: needs no engine.
    function Min (Self : Godot.Vector4i; With_Value : Godot.Vector4i) return Godot.Vector4i;
 
    --  Returns the component-wise minimum of this and With_Value, equivalent to Vector4i(mini(x, with), mini(y,
    --  with), mini(z, with), mini(w, with)).
+   --
+   --  Computed in Ada: needs no engine.
    function Mini (Self : Godot.Vector4i; With_Value : Long_Long_Integer) return Godot.Vector4i;
 
    --  Returns the component-wise maximum of this and With_Value, equivalent to Vector4i(maxi(x, with.x), maxi(y,
    --  with.y), maxi(z, with.z), maxi(w, with.w)).
+   --
+   --  Computed in Ada: needs no engine.
    function Max (Self : Godot.Vector4i; With_Value : Godot.Vector4i) return Godot.Vector4i;
 
    --  Returns the component-wise maximum of this and With_Value, equivalent to Vector4i(maxi(x, with), maxi(y,
    --  with), maxi(z, with), maxi(w, with)).
+   --
+   --  Computed in Ada: needs no engine.
    function Maxi (Self : Godot.Vector4i; With_Value : Long_Long_Integer) return Godot.Vector4i;
 
    --  Returns the Euclidean distance (https://en.wikipedia.org/wiki/Euclidean_distance) between this vector and
    --  To.
+   --
+   --  Computed in Ada: needs no engine.
    function Distance_To (Self : Godot.Vector4i; To : Godot.Vector4i) return Long_Float;
 
    --  Returns the squared Euclidean distance (https://en.wikipedia.org/wiki/Euclidean_distance) between this
    --  vector and To.
    --  This method runs faster than Distance_To, so prefer it if you need to compare vectors or need the squared
    --  distance for some formula.
+   --
+   --  Computed in Ada: needs no engine.
    function Distance_Squared_To (Self : Godot.Vector4i; To : Godot.Vector4i) return Long_Long_Integer;
 
+   --  Computed in Ada: needs no engine.
    function "-" (Left : Godot.Vector4i) return Godot.Vector4i;
 
+   --  Computed in Ada: needs no engine.
    function "+" (Left : Godot.Vector4i) return Godot.Vector4i;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Vector4i; Right : Long_Long_Integer) return Godot.Vector4i;
 
+   --  Computed in Ada: needs no engine.
    function "/" (Left : Godot.Vector4i; Right : Long_Long_Integer) return Godot.Vector4i;
 
+   --  Computed in Ada: needs no engine.
    function "rem" (Left : Godot.Vector4i; Right : Long_Long_Integer) return Godot.Vector4i;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Vector4i; Right : Long_Float) return Godot.Vector4;
 
+   --  Computed in Ada: needs no engine.
    function "/" (Left : Godot.Vector4i; Right : Long_Float) return Godot.Vector4;
 
+   --  Computed in Ada: needs no engine.
    function "<" (Left : Godot.Vector4i; Right : Godot.Vector4i) return Boolean;
 
+   --  Computed in Ada: needs no engine.
    function "<=" (Left : Godot.Vector4i; Right : Godot.Vector4i) return Boolean;
 
+   --  Computed in Ada: needs no engine.
    function ">" (Left : Godot.Vector4i; Right : Godot.Vector4i) return Boolean;
 
+   --  Computed in Ada: needs no engine.
    function ">=" (Left : Godot.Vector4i; Right : Godot.Vector4i) return Boolean;
 
+   --  Computed in Ada: needs no engine.
    function "+" (Left : Godot.Vector4i; Right : Godot.Vector4i) return Godot.Vector4i;
 
+   --  Computed in Ada: needs no engine.
    function "-" (Left : Godot.Vector4i; Right : Godot.Vector4i) return Godot.Vector4i;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Vector4i; Right : Godot.Vector4i) return Godot.Vector4i;
 
+   --  Computed in Ada: needs no engine.
    function "/" (Left : Godot.Vector4i; Right : Godot.Vector4i) return Godot.Vector4i;
 
+   --  Computed in Ada: needs no engine.
    function "rem" (Left : Godot.Vector4i; Right : Godot.Vector4i) return Godot.Vector4i;
 
    -----------
@@ -4279,13 +4769,19 @@ package Godot is
 
    --  Creates a plane from the normal vector. The plane will intersect the origin.
    --  The Normal of the plane must be a unit vector.
+   --
+   --  Computed in Ada: needs no engine.
    function To_Plane (Normal : Godot.Vector3) return Godot.Plane;
 
    --  Creates a plane from the normal vector and a point on the plane.
    --  The Normal of the plane must be a unit vector.
+   --
+   --  Computed in Ada: needs no engine.
    function To_Plane (Normal : Godot.Vector3; Point : Godot.Vector3) return Godot.Plane;
 
    --  Creates a plane from the three points, given in clockwise order.
+   --
+   --  Computed in Ada: needs no engine.
    function To_Plane
      (Point_1 : Godot.Vector3;
       Point_2 : Godot.Vector3;
@@ -4293,6 +4789,8 @@ package Godot is
 
    --  Creates a plane from the four parameters. The three components of the resulting plane's normal are A, B
    --  and C, and the plane has a distance of D from the origin.
+   --
+   --  Computed in Ada: needs no engine.
    function To_Plane
      (A : Long_Float;
       B : Long_Float;
@@ -4301,32 +4799,48 @@ package Godot is
 
    --  Returns a copy of the plane, with normalized normal (so it's a unit vector). Returns Plane(0, 0, 0, 0) if
    --  normal can't be normalized (it has zero length).
+   --
+   --  Computed in Ada: needs no engine.
    function Normalized (Self : Godot.Plane) return Godot.Plane;
 
    --  Returns the center of the plane.
+   --
+   --  Computed in Ada: needs no engine.
    function Get_Center (Self : Godot.Plane) return Godot.Vector3;
 
    --  Returns true if this plane and To_Plane are approximately equal, by running @GlobalScope.Is_Equal_Approx
    --  on each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Is_Equal_Approx (Self : Godot.Plane; To_Plane : Godot.Plane) return Boolean;
 
    --  Returns true if this plane is finite, by calling @GlobalScope.Is_Finite on each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Is_Finite (Self : Godot.Plane) return Boolean;
 
    --  Returns true if Point is located above the plane.
+   --
+   --  Computed in Ada: needs no engine.
    function Is_Point_Over (Self : Godot.Plane; Point : Godot.Vector3) return Boolean;
 
    --  Returns the shortest distance from the plane to the position Point. If the point is above the plane, the
    --  distance will be positive. If below, the distance will be negative.
+   --
+   --  Computed in Ada: needs no engine.
    function Distance_To (Self : Godot.Plane; Point : Godot.Vector3) return Long_Float;
 
    --  Returns true if Point is inside the plane. Comparison uses a custom minimum Tolerance threshold.
+   --
+   --  Computed in Ada: needs no engine.
    function Has_Point
      (Self      : Godot.Plane;
       Point     : Godot.Vector3;
       Tolerance : Long_Float := 1.0E-5) return Boolean;
 
    --  Returns the orthogonal projection of Point into a point in the plane.
+   --
+   --  Computed in Ada: needs no engine.
    function Project (Self : Godot.Plane; Point : Godot.Vector3) return Godot.Vector3;
 
    --  Returns the intersection point of the three planes B, C and this plane. If no intersection is found, null
@@ -4350,8 +4864,10 @@ package Godot is
       From : Godot.Vector3;
       To   : Godot.Vector3) return Godot.Variant;
 
+   --  Computed in Ada: needs no engine.
    function "-" (Left : Godot.Plane) return Godot.Plane;
 
+   --  Computed in Ada: needs no engine.
    function "+" (Left : Godot.Plane) return Godot.Plane;
 
    function "*" (Left : Godot.Plane; Right : Godot.Transform3D) return Godot.Plane;
@@ -4363,10 +4879,14 @@ package Godot is
    --  Constructs a Quaternion from the given rotation Basis.
    --  This constructor is faster than Basis.Get_Rotation_Quaternion, but the given basis must be orthonormalized
    --  (see Basis.Orthonormalized). Otherwise, the constructor fails and returns IDENTITY.
+   --
+   --  Computed in Ada: needs no engine.
    function To_Quaternion (From : Godot.Basis) return Godot.Quaternion;
 
    --  Constructs a Quaternion representing rotation around the Axis by the given Angle, in radians. The axis
    --  must be a normalized vector.
+   --
+   --  Computed in Ada: needs no engine.
    function To_Quaternion (Axis : Godot.Vector3; Angle : Long_Float) return Godot.Quaternion;
 
    --  Constructs a Quaternion representing the shortest arc between Arc_From and Arc_To. These can be imagined
@@ -4374,26 +4894,40 @@ package Godot is
    function To_Quaternion (Arc_From : Godot.Vector3; Arc_To : Godot.Vector3) return Godot.Quaternion;
 
    --  Returns this quaternion's length, also called magnitude.
+   --
+   --  Computed in Ada: needs no engine.
    function Length (Self : Godot.Quaternion) return Long_Float;
 
    --  Returns this quaternion's length, squared.
    --  Note: This method is faster than Length, so prefer it if you only need to compare quaternion lengths.
+   --
+   --  Computed in Ada: needs no engine.
    function Length_Squared (Self : Godot.Quaternion) return Long_Float;
 
    --  Returns a copy of this quaternion, normalized so that its length is 1.0. See also Is_Normalized.
+   --
+   --  Computed in Ada: needs no engine.
    function Normalized (Self : Godot.Quaternion) return Godot.Quaternion;
 
    --  Returns true if this quaternion is normalized. See also Normalized.
+   --
+   --  Computed in Ada: needs no engine.
    function Is_Normalized (Self : Godot.Quaternion) return Boolean;
 
    --  Returns true if this quaternion and To are approximately equal, by calling @GlobalScope.Is_Equal_Approx on
    --  each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Is_Equal_Approx (Self : Godot.Quaternion; To : Godot.Quaternion) return Boolean;
 
    --  Returns true if this quaternion is finite, by calling @GlobalScope.Is_Finite on each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Is_Finite (Self : Godot.Quaternion) return Boolean;
 
    --  Returns the inverse version of this quaternion, inverting the sign of every component except w.
+   --
+   --  Computed in Ada: needs no engine.
    function Inverse (Self : Godot.Quaternion) return Godot.Quaternion;
 
    --  Returns the logarithm of this quaternion. Multiplies this quaternion's rotation axis by its rotation
@@ -4409,14 +4943,20 @@ package Godot is
    --  rotate by to get from one to the other.
    --  Note: The magnitude of the floating-point error for this method is abnormally high, so methods such as
    --  is_zero_approx will not work reliably.
+   --
+   --  Computed in Ada: needs no engine.
    function Angle_To (Self : Godot.Quaternion; To : Godot.Quaternion) return Long_Float;
 
    --  Returns the dot product between this quaternion and With_Value.
    --  This is equivalent to (quat.x * with.x) + (quat.y * with.y) + (quat.z * with.z) + (quat.w * with.w).
+   --
+   --  Computed in Ada: needs no engine.
    function Dot (Self : Godot.Quaternion; With_Value : Godot.Quaternion) return Long_Float;
 
    --  Performs a spherical-linear interpolation with the To quaternion, given a Weight and returns the result.
    --  Both this quaternion and To must be normalized.
+   --
+   --  Computed in Ada: needs no engine.
    function Slerp
      (Self   : Godot.Quaternion;
       To     : Godot.Quaternion;
@@ -4459,38 +4999,56 @@ package Godot is
    --  (EULER_ORDER_YXZ): since we are decomposing, local Z (roll) is calculated first, then local X (pitch), and
    --  lastly local Y (yaw). When using the opposite method From_Euler to compose a rotation, this order is
    --  reversed.
+   --
+   --  Computed in Ada: needs no engine.
    function Get_Euler (Self : Godot.Quaternion; Order : Long_Long_Integer := 2) return Godot.Vector3;
 
    --  Constructs a new Quaternion from the given Vector3 of Euler angles
    --  (https://en.wikipedia.org/wiki/Euler_angles), in radians. In Godot, Euler angles always use intrinsic
    --  order. This method always uses the intrinsic YXZ convention (EULER_ORDER_YXZ).
+   --
+   --  Computed in Ada: needs no engine.
    function From_Euler (Euler : Godot.Vector3) return Godot.Quaternion;
 
    --  Returns the rotation axis of the rotation represented by this quaternion.
+   --
+   --  Computed in Ada: needs no engine.
    function Get_Axis (Self : Godot.Quaternion) return Godot.Vector3;
 
    --  Returns the angle of the rotation represented by this quaternion.
    --  Note: The quaternion must be normalized.
+   --
+   --  Computed in Ada: needs no engine.
    function Get_Angle (Self : Godot.Quaternion) return Long_Float;
 
+   --  Computed in Ada: needs no engine.
    function "-" (Left : Godot.Quaternion) return Godot.Quaternion;
 
+   --  Computed in Ada: needs no engine.
    function "+" (Left : Godot.Quaternion) return Godot.Quaternion;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Quaternion; Right : Long_Long_Integer) return Godot.Quaternion;
 
+   --  Computed in Ada: needs no engine.
    function "/" (Left : Godot.Quaternion; Right : Long_Long_Integer) return Godot.Quaternion;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Quaternion; Right : Long_Float) return Godot.Quaternion;
 
+   --  Computed in Ada: needs no engine.
    function "/" (Left : Godot.Quaternion; Right : Long_Float) return Godot.Quaternion;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Quaternion; Right : Godot.Vector3) return Godot.Vector3;
 
+   --  Computed in Ada: needs no engine.
    function "+" (Left : Godot.Quaternion; Right : Godot.Quaternion) return Godot.Quaternion;
 
+   --  Computed in Ada: needs no engine.
    function "-" (Left : Godot.Quaternion; Right : Godot.Quaternion) return Godot.Quaternion;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Quaternion; Right : Godot.Quaternion) return Godot.Quaternion;
 
    ----------
@@ -4672,15 +5230,29 @@ package Godot is
    --  Constructs a Basis that only represents rotation from the given Quaternion.
    --  Note: Quaternions only store rotation, not scale. Because of this, conversions from Basis to Quaternion
    --  cannot always be reversed.
+   --
+   --  Computed in Ada: needs no engine.
    function To_Basis (From : Godot.Quaternion) return Godot.Basis;
 
    --  Constructs a Basis that only represents rotation, rotated around the Axis by the given Angle, in radians.
    --  The axis must be a normalized vector.
    --  Note: This is the same as using Rotated on the IDENTITY basis. With more than one angle consider using
    --  From_Euler, instead.
+   --
+   --  Computed in Ada: needs no engine.
    function To_Basis (Axis : Godot.Vector3; Angle : Long_Float) return Godot.Basis;
 
+   --  Constructs a Basis from 3 axis vectors. These are the columns of the basis matrix.
+   --
+   --  Computed in Ada: needs no engine.
+   function To_Basis
+     (X_Axis : Godot.Vector3;
+      Y_Axis : Godot.Vector3;
+      Z_Axis : Godot.Vector3) return Godot.Basis;
+
    --  Returns the inverse of this basis's matrix (https://en.wikipedia.org/wiki/Invertible_matrix).
+   --
+   --  Computed in Ada: needs no engine.
    function Inverse (Self : Godot.Basis) return Godot.Basis;
 
    --  Returns the transposed version of this basis. This turns the basis matrix's columns into rows, and its
@@ -4696,6 +5268,8 @@ package Godot is
    --    print(my_basis.x) # Prints (1.0, 4.0, 7.0)
    --    print(my_basis.y) # Prints (2.0, 5.0, 8.0)
    --    print(my_basis.z) # Prints (3.0, 6.0, 9.0)
+   --
+   --  Computed in Ada: needs no engine.
    function Transposed (Self : Godot.Basis) return Godot.Basis;
 
    --  Returns the orthonormalized version of this basis. An orthonormal basis is both orthogonal (the axes are
@@ -4708,6 +5282,8 @@ package Godot is
    --        basis = basis.rotated(Vector3.UP, TAU * delta)
    --        basis = basis.rotated(Vector3.RIGHT, TAU * delta)
    --        basis = basis.orthonormalized()
+   --
+   --  Computed in Ada: needs no engine.
    function Orthonormalized (Self : Godot.Basis) return Godot.Basis;
 
    --  Returns the determinant (https://en.wikipedia.org/wiki/Determinant) of this basis's matrix. For advanced
@@ -4716,6 +5292,8 @@ package Godot is
    --  - If the determinant is a negative number, the basis represents a negative scale.
    --  Note: If the basis's scale is the same for every axis, its determinant is always that scale by the power
    --  of 3.
+   --
+   --  Computed in Ada: needs no engine.
    function Determinant (Self : Godot.Basis) return Long_Float;
 
    --  Returns a copy of this basis rotated around the given Axis by the given Angle (in radians).
@@ -4728,6 +5306,8 @@ package Godot is
    --    my_basis = my_basis.rotated(Vector3.UP, angle)    # Rotate around the up axis (yaw).
    --    my_basis = my_basis.rotated(Vector3.RIGHT, angle) # Rotate around the right axis (pitch).
    --    my_basis = my_basis.rotated(Vector3.BACK, angle)  # Rotate around the back axis (roll).
+   --
+   --  Computed in Ada: needs no engine.
    function Rotated
      (Self  : Godot.Basis;
       Axis  : Godot.Vector3;
@@ -4747,6 +5327,8 @@ package Godot is
    --    print(my_basis.x) # Prints (0.0, 2.0, -2.0)
    --    print(my_basis.y) # Prints (0.0, 4.0, -4.0)
    --    print(my_basis.z) # Prints (0.0, 6.0, -6.0)
+   --
+   --  Computed in Ada: needs no engine.
    function Scaled (Self : Godot.Basis; Scale : Godot.Vector3) return Godot.Basis;
 
    --  Returns this basis with each axis scaled by the corresponding component in the given Scale.
@@ -4763,6 +5345,8 @@ package Godot is
    --    print(my_basis.x) # Prints (0.0, 0.0, 0.0)
    --    print(my_basis.y) # Prints (4.0, 4.0, 4.0)
    --    print(my_basis.z) # Prints (-6.0, -6.0, -6.0)
+   --
+   --  Computed in Ada: needs no engine.
    function Scaled_Local (Self : Godot.Basis; Scale : Godot.Vector3) return Godot.Basis;
 
    --  Returns the length of each axis of this basis, as a Vector3. If the basis is not sheared, this value is
@@ -4780,6 +5364,8 @@ package Godot is
    --    print(my_basis.get_scale()) # Prints (2.0, 4.0, 8.0)
    --
    --  Note: If the value returned by Determinant is negative, the scale is also negative.
+   --
+   --  Computed in Ada: needs no engine.
    function Get_Scale (Self : Godot.Basis) return Godot.Vector3;
 
    --  Returns this basis's rotation as a Vector3 of Euler angles (https://en.wikipedia.org/wiki/Euler_angles),
@@ -4797,18 +5383,26 @@ package Godot is
    --  using the Get_Rotation_Quaternion method instead, which returns a Quaternion.
    --  Note: In the Inspector dock, a basis's rotation is often displayed in Euler angles (in degrees), as is the
    --  case with the Node3D.rotation property.
+   --
+   --  Computed in Ada: needs no engine.
    function Get_Euler (Self : Godot.Basis; Order : Long_Long_Integer := 2) return Godot.Vector3;
 
    --  Returns the transposed dot product between With_Value and the x axis (see Transposed).
    --  This is equivalent to basis.x.dot(vector).
+   --
+   --  Computed in Ada: needs no engine.
    function Tdotx (Self : Godot.Basis; With_Value : Godot.Vector3) return Long_Float;
 
    --  Returns the transposed dot product between With_Value and the y axis (see Transposed).
    --  This is equivalent to basis.y.dot(vector).
+   --
+   --  Computed in Ada: needs no engine.
    function Tdoty (Self : Godot.Basis; With_Value : Godot.Vector3) return Long_Float;
 
    --  Returns the transposed dot product between With_Value and the z axis (see Transposed).
    --  This is equivalent to basis.z.dot(vector).
+   --
+   --  Computed in Ada: needs no engine.
    function Tdotz (Self : Godot.Basis; With_Value : Godot.Vector3) return Long_Float;
 
    --  Performs a spherical-linear interpolation with the To basis, given a Weight. Both this basis and To should
@@ -4823,6 +5417,8 @@ package Godot is
    --
    --    func interpolate(weight):
    --        basis = start_basis.slerp(target_basis, weight)
+   --
+   --  Computed in Ada: needs no engine.
    function Slerp
      (Self   : Godot.Basis;
       To     : Godot.Basis;
@@ -4831,23 +5427,33 @@ package Godot is
    --  Returns true if this basis is conformal. A conformal basis is both orthogonal (the axes are perpendicular
    --  to each other) and uniform (the axes share the same length). This method can be especially useful during
    --  physics calculations.
+   --
+   --  Computed in Ada: needs no engine.
    function Is_Conformal (Self : Godot.Basis) return Boolean;
 
    --  Returns true if this basis and B are approximately equal, by calling @GlobalScope.Is_Equal_Approx on all
    --  vector components.
+   --
+   --  Computed in Ada: needs no engine.
    function Is_Equal_Approx (Self : Godot.Basis; B : Godot.Basis) return Boolean;
 
    --  Returns true if this basis is finite, by calling @GlobalScope.Is_Finite on all vector components.
+   --
+   --  Computed in Ada: needs no engine.
    function Is_Finite (Self : Godot.Basis) return Boolean;
 
    --  Returns true if this basis is orthonormal. An orthonormal basis is both orthogonal (the axes are
    --  perpendicular to each other) and normalized (the length of every axis is 1.0). This method can be
    --  especially useful during physics calculations.
+   --
+   --  Computed in Ada: needs no engine.
    function Is_Orthonormal (Self : Godot.Basis) return Boolean;
 
    --  Returns this basis's rotation as a Quaternion.
    --  Note: Quaternions are much more suitable for 3D math but are less intuitive. For user interfaces, consider
    --  using the Get_Euler method, which returns Euler angles.
+   --
+   --  Computed in Ada: needs no engine.
    function Get_Rotation_Quaternion (Self : Godot.Basis) return Godot.Quaternion;
 
    --  Creates a new Basis with a rotation such that the forward axis (-Z) points towards the Target position.
@@ -4858,6 +5464,8 @@ package Godot is
    --  axis. The returned basis is orthonormalized (see Orthonormalized).
    --  The Target and the Up cannot be Vector3.ZERO, and shouldn't be colinear to avoid unintended rotation
    --  around local Z axis.
+   --
+   --  Computed in Ada: needs no engine.
    function Looking_At
      (Target          : Godot.Vector3;
       Up              : Godot.Vector3 := Godot.Vector3'(0.0, 1.0, 0.0);
@@ -4873,6 +5481,8 @@ package Godot is
    --
    --  Note: In linear algebra, the matrix of this basis is also known as a diagonal matrix
    --  (https://en.wikipedia.org/wiki/Diagonal_matrix).
+   --
+   --  Computed in Ada: needs no engine.
    function From_Scale (Scale : Godot.Vector3) return Godot.Basis;
 
    --  Constructs a new Basis that only represents rotation from the given Vector3 of Euler angles
@@ -4890,18 +5500,26 @@ package Godot is
    --  Euler angles always use intrinsic order. By default, the intrinsic YXZ convention is used
    --  (EULER_ORDER_YXZ): the basis rotates first around the local Y axis (yaw), then local X (pitch), and lastly
    --  local Z (roll). When using the opposite method Get_Euler to decompose a rotation, this order is reversed.
+   --
+   --  Computed in Ada: needs no engine.
    function From_Euler (Euler : Godot.Vector3; Order : Long_Long_Integer := 2) return Godot.Basis;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Basis; Right : Long_Long_Integer) return Godot.Basis;
 
+   --  Computed in Ada: needs no engine.
    function "/" (Left : Godot.Basis; Right : Long_Long_Integer) return Godot.Basis;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Basis; Right : Long_Float) return Godot.Basis;
 
+   --  Computed in Ada: needs no engine.
    function "/" (Left : Godot.Basis; Right : Long_Float) return Godot.Basis;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Basis; Right : Godot.Vector3) return Godot.Vector3;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Basis; Right : Godot.Basis) return Godot.Basis;
 
    -----------------
@@ -4910,6 +5528,8 @@ package Godot is
 
    --  Constructs a Transform3D from four Vector3 values (also called matrix columns).
    --  The first three arguments are the basis's axes (Basis.x, Basis.y, and Basis.z).
+   --
+   --  Computed in Ada: needs no engine.
    function To_Transform3D
      (X_Axis : Godot.Vector3;
       Y_Axis : Godot.Vector3;
@@ -4926,17 +5546,23 @@ package Godot is
    --  Note: For this method to return correctly, the transform's basis needs to be orthonormal (see
    --  Orthonormalized). That means the basis should only represent a rotation. If it does not, use
    --  Affine_Inverse instead.
+   --
+   --  Computed in Ada: needs no engine.
    function Inverse (Self : Godot.Transform3D) return Godot.Transform3D;
 
    --  Returns the inverted version of this transform. Unlike Inverse, this method works with almost any basis,
    --  including non-uniform ones, but is slower. See also Basis.Inverse.
    --  Note: For this method to return correctly, the transform's basis needs to have a determinant that is not
    --  exactly 0.0 (see Basis.Determinant).
+   --
+   --  Computed in Ada: needs no engine.
    function Affine_Inverse (Self : Godot.Transform3D) return Godot.Transform3D;
 
    --  Returns a copy of this transform with its basis orthonormalized. An orthonormal basis is both orthogonal
    --  (the axes are perpendicular to each other) and normalized (the axes have a length of 1.0), which also
    --  means it can only represent a rotation. See also Basis.Orthonormalized.
+   --
+   --  Computed in Ada: needs no engine.
    function Orthonormalized (Self : Godot.Transform3D) return Godot.Transform3D;
 
    --  Returns a copy of this transform rotated around the given Axis by the given Angle (in radians).
@@ -4945,6 +5571,8 @@ package Godot is
    --  This method is an optimized version of multiplying the given transform X with a corresponding rotation
    --  transform R from the left, i.e., R * X.
    --  This can be seen as transforming with respect to the global/parent frame.
+   --
+   --  Computed in Ada: needs no engine.
    function Rotated
      (Self  : Godot.Transform3D;
       Axis  : Godot.Vector3;
@@ -4956,6 +5584,8 @@ package Godot is
    --  This method is an optimized version of multiplying the given transform X with a corresponding rotation
    --  transform R from the right, i.e., X * R.
    --  This can be seen as transforming with respect to the local frame.
+   --
+   --  Computed in Ada: needs no engine.
    function Rotated_Local
      (Self  : Godot.Transform3D;
       Axis  : Godot.Vector3;
@@ -4965,24 +5595,32 @@ package Godot is
    --  This method is an optimized version of multiplying the given transform X with a corresponding scaling
    --  transform S from the left, i.e., S * X.
    --  This can be seen as transforming with respect to the global/parent frame.
+   --
+   --  Computed in Ada: needs no engine.
    function Scaled (Self : Godot.Transform3D; Scale : Godot.Vector3) return Godot.Transform3D;
 
    --  Returns a copy of this transform scaled by the given Scale factor.
    --  This method is an optimized version of multiplying the given transform X with a corresponding scaling
    --  transform S from the right, i.e., X * S.
    --  This can be seen as transforming with respect to the local frame.
+   --
+   --  Computed in Ada: needs no engine.
    function Scaled_Local (Self : Godot.Transform3D; Scale : Godot.Vector3) return Godot.Transform3D;
 
    --  Returns a copy of this transform translated by the given Offset.
    --  This method is an optimized version of multiplying the given transform X with a corresponding translation
    --  transform T from the left, i.e., T * X.
    --  This can be seen as transforming with respect to the global/parent frame.
+   --
+   --  Computed in Ada: needs no engine.
    function Translated (Self : Godot.Transform3D; Offset : Godot.Vector3) return Godot.Transform3D;
 
    --  Returns a copy of this transform translated by the given Offset.
    --  This method is an optimized version of multiplying the given transform X with a corresponding translation
    --  transform T from the right, i.e., X * T.
    --  This can be seen as transforming with respect to the local frame.
+   --
+   --  Computed in Ada: needs no engine.
    function Translated_Local (Self : Godot.Transform3D; Offset : Godot.Vector3) return Godot.Transform3D;
 
    --  Returns a copy of this transform rotated so that the forward axis (-Z) points towards the Target position.
@@ -4993,6 +5631,8 @@ package Godot is
    --  If Use_Model_Front is true, the +Z axis (asset front) is treated as forward (implies +X is left) and
    --  points toward the Target position. By default, the -Z axis (camera forward) is treated as forward (implies
    --  +X is right).
+   --
+   --  Computed in Ada: needs no engine.
    function Looking_At
      (Self            : Godot.Transform3D;
       Target          : Godot.Vector3;
@@ -5002,6 +5642,8 @@ package Godot is
    --  Returns the result of the linear interpolation between this transform and Xform by the given Weight.
    --  The Weight should be between 0.0 and 1.0 (inclusive). Values outside this range are allowed and can be
    --  used to perform extrapolation instead.
+   --
+   --  Computed in Ada: needs no engine.
    function Interpolate_With
      (Self   : Godot.Transform3D;
       Xform  : Godot.Transform3D;
@@ -5009,25 +5651,35 @@ package Godot is
 
    --  Returns true if this transform and Xform are approximately equal, by running @GlobalScope.Is_Equal_Approx
    --  on each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Is_Equal_Approx (Self : Godot.Transform3D; Xform : Godot.Transform3D) return Boolean;
 
    --  Returns true if this transform is finite, by calling @GlobalScope.Is_Finite on each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Is_Finite (Self : Godot.Transform3D) return Boolean;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Transform3D; Right : Long_Long_Integer) return Godot.Transform3D;
 
+   --  Computed in Ada: needs no engine.
    function "/" (Left : Godot.Transform3D; Right : Long_Long_Integer) return Godot.Transform3D;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Transform3D; Right : Long_Float) return Godot.Transform3D;
 
+   --  Computed in Ada: needs no engine.
    function "/" (Left : Godot.Transform3D; Right : Long_Float) return Godot.Transform3D;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Transform3D; Right : Godot.Vector3) return Godot.Vector3;
 
    function "*" (Left : Godot.Transform3D; Right : Godot.Plane) return Godot.Plane;
 
    function "*" (Left : Godot.Transform3D; Right : Godot.AABB) return Godot.AABB;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Transform3D; Right : Godot.Transform3D) return Godot.Transform3D;
 
    function "*" (Left : Godot.Transform3D; Right : Godot.PackedVector3Array) return Godot.PackedVector3Array;
@@ -5271,6 +5923,8 @@ package Godot is
 
    --  Returns a new color with all components clamped between the components of Min and Max, by running
    --  @GlobalScope.Clamp on each component.
+   --
+   --  Computed in Ada: needs no engine.
    function Clamp
      (Self : Godot.Color;
       Min  : Godot.Color := Godot.Color'(0.0, 0.0, 0.0, 0.0);
@@ -5281,6 +5935,8 @@ package Godot is
    --    var black = Color.WHITE.inverted()
    --    var color = Color(0.3, 0.4, 0.9)
    --    var inverted_color = color.inverted() # Equivalent to `Color(0.7, 0.6, 0.1)`
+   --
+   --  Computed in Ada: needs no engine.
    function Inverted (Self : Godot.Color) return Godot.Color;
 
    --  Returns the linear interpolation between this color's components and To's components. The interpolation
@@ -5292,6 +5948,8 @@ package Godot is
    --    red.lerp(aqua, 0.2) # Returns Color(0.8, 0.2, 0.16)
    --    red.lerp(aqua, 0.5) # Returns Color(0.5, 0.5, 0.4)
    --    red.lerp(aqua, 1.0) # Returns Color(0.0, 1.0, 0.8)
+   --
+   --  Computed in Ada: needs no engine.
    function Lerp
      (Self   : Godot.Color;
       To     : Godot.Color;
@@ -5302,6 +5960,8 @@ package Godot is
    --
    --    var green = Color(0.0, 1.0, 0.0)
    --    var light_green = green.lightened(0.2) # 20% lighter than regular green
+   --
+   --  Computed in Ada: needs no engine.
    function Lightened (Self : Godot.Color; Amount : Long_Float) return Godot.Color;
 
    --  Returns a new color resulting from making this color darker by the specified Amount (ratio from 0.0 to
@@ -5309,6 +5969,8 @@ package Godot is
    --
    --    var green = Color(0.0, 1.0, 0.0)
    --    var darkgreen = green.darkened(0.2) # 20% darker than regular green
+   --
+   --  Computed in Ada: needs no engine.
    function Darkened (Self : Godot.Color; Amount : Long_Float) return Godot.Color;
 
    --  Returns a new color resulting from overlaying this color over the given color. In a painting program, you
@@ -5317,6 +5979,8 @@ package Godot is
    --    var bg = Color(0.0, 1.0, 0.0, 0.5) # Green with alpha of 50%
    --    var fg = Color(1.0, 0.0, 0.0, 0.5) # Red with alpha of 50%
    --    var blended_color = bg.blend(fg) # Brown with alpha of 75%
+   --
+   --  Computed in Ada: needs no engine.
    function Blend (Self : Godot.Color; Over : Godot.Color) return Godot.Color;
 
    --  Returns the light intensity of the color, as a value between 0.0 and 1.0 (inclusive). This is useful when
@@ -5325,6 +5989,8 @@ package Godot is
    --  Note: Get_Luminance relies on the color using linear encoding to return an accurate relative luminance
    --  value. If the color uses the default nonlinear sRGB encoding, use Srgb_To_Linear to convert it to linear
    --  encoding first.
+   --
+   --  Computed in Ada: needs no engine.
    function Get_Luminance (Self : Godot.Color) return Long_Float;
 
    --  Returns a copy of the color that uses linear encoding. This method requires the original color to be
@@ -5332,6 +5998,8 @@ package Godot is
    --  Linear_To_Srgb which performs the opposite operation.
    --  Note: The color's alpha channel (a) is not affected. The alpha channel is always stored with linear
    --  encoding, regardless of the color space of the other color channels.
+   --
+   --  Computed in Ada: needs no engine.
    function Srgb_To_Linear (Self : Godot.Color) return Godot.Color;
 
    --  Returns a copy of the color that is encoded using the nonlinear sRGB transfer function
@@ -5339,10 +6007,14 @@ package Godot is
    --  also Srgb_To_Linear which performs the opposite operation.
    --  Note: The color's alpha channel (a) is not affected. The alpha channel is always stored with linear
    --  encoding, regardless of the color space of the other color channels.
+   --
+   --  Computed in Ada: needs no engine.
    function Linear_To_Srgb (Self : Godot.Color) return Godot.Color;
 
    --  Returns true if this color and To are approximately equal, by running @GlobalScope.Is_Equal_Approx on each
    --  component.
+   --
+   --  Computed in Ada: needs no engine.
    function Is_Equal_Approx (Self : Godot.Color; To : Godot.Color) return Boolean;
 
    --  Returns the Color associated with the provided Hex integer in 32-bit RGBA format (8 bits per channel).
@@ -5433,24 +6105,34 @@ package Godot is
       B_8 : Long_Long_Integer;
       A_8 : Long_Long_Integer := 255) return Godot.Color;
 
+   --  Computed in Ada: needs no engine.
    function "-" (Left : Godot.Color) return Godot.Color;
 
+   --  Computed in Ada: needs no engine.
    function "+" (Left : Godot.Color) return Godot.Color;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Color; Right : Long_Long_Integer) return Godot.Color;
 
+   --  Computed in Ada: needs no engine.
    function "/" (Left : Godot.Color; Right : Long_Long_Integer) return Godot.Color;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Color; Right : Long_Float) return Godot.Color;
 
+   --  Computed in Ada: needs no engine.
    function "/" (Left : Godot.Color; Right : Long_Float) return Godot.Color;
 
+   --  Computed in Ada: needs no engine.
    function "+" (Left : Godot.Color; Right : Godot.Color) return Godot.Color;
 
+   --  Computed in Ada: needs no engine.
    function "-" (Left : Godot.Color; Right : Godot.Color) return Godot.Color;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Godot.Color; Right : Godot.Color) return Godot.Color;
 
+   --  Computed in Ada: needs no engine.
    function "/" (Left : Godot.Color; Right : Godot.Color) return Godot.Color;
 
    ----------------
@@ -9102,36 +9784,52 @@ package Godot is
 
    function "+" (Left : Godot.PackedVector4Array; Right : Godot.PackedVector4Array) return Godot.PackedVector4Array;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Long_Long_Integer; Right : Godot.Vector2) return Godot.Vector2;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Long_Long_Integer; Right : Godot.Vector2i) return Godot.Vector2i;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Long_Long_Integer; Right : Godot.Vector3) return Godot.Vector3;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Long_Long_Integer; Right : Godot.Vector3i) return Godot.Vector3i;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Long_Long_Integer; Right : Godot.Vector4) return Godot.Vector4;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Long_Long_Integer; Right : Godot.Vector4i) return Godot.Vector4i;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Long_Long_Integer; Right : Godot.Quaternion) return Godot.Quaternion;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Long_Long_Integer; Right : Godot.Color) return Godot.Color;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Long_Float; Right : Godot.Vector2) return Godot.Vector2;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Long_Float; Right : Godot.Vector2i) return Godot.Vector2;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Long_Float; Right : Godot.Vector3) return Godot.Vector3;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Long_Float; Right : Godot.Vector3i) return Godot.Vector3;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Long_Float; Right : Godot.Vector4) return Godot.Vector4;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Long_Float; Right : Godot.Vector4i) return Godot.Vector4;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Long_Float; Right : Godot.Quaternion) return Godot.Quaternion;
 
+   --  Computed in Ada: needs no engine.
    function "*" (Left : Long_Float; Right : Godot.Color) return Godot.Color;
 
 

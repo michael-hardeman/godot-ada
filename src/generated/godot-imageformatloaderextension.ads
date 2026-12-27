@@ -135,8 +135,23 @@ package Godot.ImageFormatLoaderExtension is
       procedure Add_Subgroup (Subgroup_Name : Standard.String; Prefix : Standard.String := "")
         renames Shared.Add_Subgroup;
       procedure Add_Editor_Plugin renames Shared.Add_Editor_Plugin;
+
+      --  Typed properties of common types, added by plain calls after Register (see Godot.Classes.Typed).
+      package Booleans is new Shared.Typed (Boolean, Godot.To_Variant, Godot.From_Variant, Godot.Kind_Of);
+      package Integers is new Shared.Typed
+        (Long_Long_Integer, Godot.To_Variant, Godot.From_Variant, Godot.Kind_Of);
+      package Floats is new Shared.Typed (Long_Float, Godot.To_Variant, Godot.From_Variant, Godot.Kind_Of);
+      package Strings is new Shared.Typed
+        (Standard.String, Godot.To_Variant, Godot.From_Variant, Godot.Kind_Of);
+      package Vector2s is new Shared.Typed
+        (Godot.Vector2, Godot.To_Variant, Godot.From_Variant, Godot.Kind_Of);
+      package Vector3s is new Shared.Typed
+        (Godot.Vector3, Godot.To_Variant, Godot.From_Variant, Godot.Kind_Of);
+
       generic package Property renames Shared.Property;
       generic package Read_Only_Property renames Shared.Read_Only_Property;
+      generic package Indexed_Property renames Shared.Indexed_Property;
+      generic package Typed renames Shared.Typed;
       generic package Enumeration renames Shared.Enumeration;
       generic package Group renames Shared.Group;
       generic package Subgroup renames Shared.Subgroup;

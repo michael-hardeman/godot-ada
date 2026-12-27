@@ -175,6 +175,68 @@ package Godot.Classes is
       procedure Add_To_Class;
    end Read_Only_Property;
 
+   --  Properties of one Ada type, registered by plain calls rather than an instance each: instantiate Typed once
+   --  for the type (or use a ready-made one in the Extension: Booleans, Integers (Long_Long_Integer), Floats
+   --  (Long_Float), Strings, Vector2s, Vector3s), then add each property in one line. Call after Register, as
+   --  Add_Property: these come after everything instantiated, in the order of the calls.
+   --
+   --     procedure Register is
+   --     begin
+   --        Screen_Class.Register;
+   --        Screen_Class.Integers.Read_Only ("depth", Depth_Of'Access);
+   --        Screen_Class.Floats.Property ("speed", Speed'Access, Set_Speed'Access, Hint_String => "0,100,1");
+   --     end Register;
+   generic
+      type Value (<>) is private;
+      with function To_Variant (Item : Value) return Godot.Variant is <>;
+      with function From_Variant (Item : Godot.Variant) return Value is <>;
+      with function Kind_Of (Item : access Value) return Godot.Variant_Type is <>;
+   package Typed is
+      type Reader is access function (Self : Extended) return Value;
+      type Writer is access procedure (Self : in out Extended; Item : Value);
+
+      --  As the generic Property: read by Get, written by Set, through get_<Name> and set_<Name>.
+      procedure Property
+        (Property_Name : Standard.String;
+         Get           : not null Reader;
+         Set           : not null Writer;
+         Hint          : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String   : Standard.String := "";
+         Usage         : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT);
+
+      --  As the generic Read_Only_Property: read by Get, shown read-only in the inspector.
+      procedure Read_Only
+        (Property_Name : Standard.String;
+         Get           : not null Reader;
+         Hint          : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String   : Standard.String := "";
+         Usage         : Godot.Global_Scope.PropertyUsageFlags :=
+           Godot.Global_Scope."or" (Godot.Global_Scope.PROPERTY_USAGE_EDITOR,
+           Godot.Global_Scope.PROPERTY_USAGE_READ_ONLY));
+   end Typed;
+
+   --  Godot's indexed properties, as Light3D's light_energy is get_param (PARAM_ENERGY): a property for each value
+   --  of Index, named Property_Name, "_" and the value's image in lower case, each read by the one method
+   --  get_<Property_Name> (index) and written by set_<Property_Name> (index, value), whose index is the value's
+   --  representation. With type Stat is (Strength, Agility) and "stat": the properties stat_strength and
+   --  stat_agility, and get_stat (1) reads stat_agility. Another index is refused, as Godot_Error.
+   generic
+      type Index is (<>);
+      type Value (<>) is private;
+      with function Get (Self : Extended; Which : Index) return Value;
+      with procedure Set (Self : in out Extended; Which : Index; Item : Value);
+      Property_Name : Standard.String;
+      Hint          : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+      Hint_String   : Standard.String := "";
+      Usage         : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT;
+      with function To_Variant (Item : Value) return Godot.Variant is <>;
+      with function From_Variant (Item : Godot.Variant) return Value is <>;
+      with function Kind_Of (Item : access Value) return Godot.Variant_Type is <>;
+   package Indexed_Property is
+   private
+      procedure Add_To_Class;
+   end Indexed_Property;
+
    generic
       type Result_Type (<>) is private;
       with function Call (Self : in out Extended) return Result_Type;

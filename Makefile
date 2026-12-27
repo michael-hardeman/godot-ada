@@ -1,6 +1,7 @@
 # make test                      generator tests, library build, engine smoke test
 # make generate                  regenerate src/generated from api/$(GODOT)
 # make update GODOT=4.9-stable   fetch a new release's API, regenerate, test
+# make math                      the value types' math, run with no engine loaded
 # make examples                  build the example games and run their headless self-tests
 # make scaffold                  make a project with tools/new_project.py, build it and run its check
 # make leaks                     smoke test under LeakSanitizer: fails on any leak, Ada's or the engine's
@@ -17,9 +18,9 @@ LSAN ?= $(shell gcc -print-file-name=liblsan.so)
 
 EXAMPLES = falling_sand swarm_defense delve colony switchback
 
-.PHONY: test generate update generator-test build smoke scaffold reload leaks windows fetch examples $(EXAMPLES)
+.PHONY: test generate update generator-test build math smoke scaffold reload leaks windows fetch examples $(EXAMPLES)
 
-test: generator-test build smoke scaffold reload examples
+test: generator-test build math smoke scaffold reload examples
 
 generate:
 	python3 tools/generate.py api/$(GODOT)
@@ -35,6 +36,11 @@ generator-test:
 build:
 	$(GPRBUILD) -P godot_ada.gpr
 	$(GPRBUILD) -P examples/minimal/minimal.gpr
+
+# The value types' math with no engine loaded: a program, linked with the library.
+math: build
+	$(GPRBUILD) -P tests/math/math_check.gpr
+	tests/math/obj/math_check
 
 # Without .godot/extension_list.cfg Godot does not load the extension. The editor writes it on a project's first
 # import, but Godot 4.8 aborts in that first import when an extension registers a class, so write it here.

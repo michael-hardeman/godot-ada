@@ -936,7 +936,8 @@ package body Godot.Registry is
       Hint_String : Standard.String;
       Usage       : Interfaces.Unsigned_32;
       Setter      : Standard.String;
-      Getter      : Standard.String)
+      Getter      : Standard.String;
+      Index       : Long_Long_Integer := -1)
    is
       Checked       : constant Class_Access := Registered (Class, "add property " & Name);
       Class_Name    : constant StringName := +Checked.Name.all;
@@ -950,10 +951,17 @@ package body Godot.Registry is
    begin
       Information.hint := Hint;
       Information.usage := Usage + (if Kind = TYPE_NIL then PROPERTY_USAGE_NIL_IS_VARIANT else 0);
-      Thin.classdb_register_extension_class_property
-        (Runtime.Library, Thin.GDExtensionConstStringNamePtr (Class_Name.Value.Native'Address),
-         Information'Access, Thin.GDExtensionConstStringNamePtr (Setter_Name.Value.Native'Address),
-         Thin.GDExtensionConstStringNamePtr (Getter_Name.Value.Native'Address));
+      if Index = -1 then
+         Thin.classdb_register_extension_class_property
+           (Runtime.Library, Thin.GDExtensionConstStringNamePtr (Class_Name.Value.Native'Address),
+            Information'Access, Thin.GDExtensionConstStringNamePtr (Setter_Name.Value.Native'Address),
+            Thin.GDExtensionConstStringNamePtr (Getter_Name.Value.Native'Address));
+      else
+         Thin.classdb_register_extension_class_property_indexed
+           (Runtime.Library, Thin.GDExtensionConstStringNamePtr (Class_Name.Value.Native'Address),
+            Information'Access, Thin.GDExtensionConstStringNamePtr (Setter_Name.Value.Native'Address),
+            Thin.GDExtensionConstStringNamePtr (Getter_Name.Value.Native'Address), Thin.GDExtensionInt (Index));
+      end if;
    end Add_Property;
 
    function Name_Pointer (Name : StringName) return Thin.GDExtensionConstStringNamePtr is

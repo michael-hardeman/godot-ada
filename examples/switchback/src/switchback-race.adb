@@ -20,9 +20,9 @@ package body Switchback.Race is
    --  A transform whose local +X, +Y and +Z axes are Right, Up and Forward. Godot stores a Basis by rows, so
    --  each axis is spread down a column.
    function Transform (Right, Up, Forward, Origin : Vec3; Scale : Float := 1.0) return Transform3D is
-     ((Basis  => (X => (Scale * Right.X, Scale * Up.X, Scale * Forward.X),
-                  Y => (Scale * Right.Y, Scale * Up.Y, Scale * Forward.Y),
-                  Z => (Scale * Right.Z, Scale * Up.Z, Scale * Forward.Z)),
+     ((Basis  => (Row_X => (Scale * Right.X, Scale * Up.X, Scale * Forward.X),
+                  Row_Y => (Scale * Right.Y, Scale * Up.Y, Scale * Forward.Y),
+                  Row_Z => (Scale * Right.Z, Scale * Up.Z, Scale * Forward.Z)),
        Origin => To_Vector3 (Origin)));
 
    --  Upright, turned Yaw about Y (0 faces +Z).
@@ -178,81 +178,48 @@ package body Switchback.Race is
    package Car_Transform_Binding is new Race_Class.Function_1
      (Long_Long_Integer, Transform3D, Car_Transform, "car_transform", "car") with Unreferenced;
 
-   generic
-      type Result is private;
-      with function Query (Self : Race_Simulation.Race; Car : Car_Index) return Result;
-   function Car_Query (Self : in out Race; Car : Long_Long_Integer) return Result;
-
-   function Car_Query (Self : in out Race; Car : Long_Long_Integer) return Result is
-   begin
-      Ensure (Self);
-      return Query (Self.Game.all, Car_Of (Car));
-   end Car_Query;
-
    function To_Long (X : Float) return Long_Float is (Long_Float (X));
    function To_Long (X : Natural) return Long_Long_Integer is (Long_Long_Integer (X));
 
-   function Speed_Of (Self : Race_Simulation.Race; C : Car_Index) return Long_Float is (To_Long (Speed (Self, C)));
-   function Steer_Of (Self : Race_Simulation.Race; C : Car_Index) return Long_Float is
-     (To_Long (Steer_Angle (Self, C)));
-   function Wheel_Of (Self : Race_Simulation.Race; C : Car_Index) return Long_Float is
-     (To_Long (Wheel_Turn (Self, C)));
-   function Drift_Of (Self : Race_Simulation.Race; C : Car_Index) return Long_Float is (To_Long (Drift (Self, C)));
-   function Heading_Of (Self : Race_Simulation.Race; C : Car_Index) return Long_Float is
-     (To_Long (Heading (Self, C)));
-   function Finish_Of (Self : Race_Simulation.Race; C : Car_Index) return Long_Float is
-     (To_Long (Finish_Time (Self, C)));
-   function Odometer_Of (Self : Race_Simulation.Race; C : Car_Index) return Long_Float is
-     (To_Long (Odometer (Self, C)));
-   function Place_Of (Self : Race_Simulation.Race; C : Car_Index) return Long_Long_Integer is
-     (To_Long (Natural (Place (Self, C))));
-   function Lap_Of (Self : Race_Simulation.Race; C : Car_Index) return Long_Long_Integer is
-     (To_Long (Natural (Lap (Self, C))));
-   function Gates_Of (Self : Race_Simulation.Race; C : Car_Index) return Long_Long_Integer is
-     (To_Long (Gates_Passed (Self, C)));
-   function Position_Of (Self : Race_Simulation.Race; C : Car_Index) return Vector3 is
-     (To_Vector3 (Position (Self, C)));
+   --  car_state (car: int) -> Dictionary: all the scene and the HUD show of a car, in one call rather than one
+   --  each: transform (Transform3D), position (Vector3), speed, steer, wheel_turn, drift, heading, finish_time,
+   --  odometer (float), place, lap, gates (int), airborne, finished (bool).
+   function Car_State (Self : in out Race; Car : Long_Long_Integer) return Dictionary is
+      C      : constant Car_Index := Car_Of (Car);
+      Result : Dictionary;
 
-   function Car_Speed is new Car_Query (Long_Float, Speed_Of);
-   function Car_Steer is new Car_Query (Long_Float, Steer_Of);
-   function Car_Wheel is new Car_Query (Long_Float, Wheel_Of);
-   function Car_Drift is new Car_Query (Long_Float, Drift_Of);
-   function Car_Heading is new Car_Query (Long_Float, Heading_Of);
-   function Car_Finish is new Car_Query (Long_Float, Finish_Of);
-   function Car_Odometer is new Car_Query (Long_Float, Odometer_Of);
-   function Car_Place is new Car_Query (Long_Long_Integer, Place_Of);
-   function Car_Lap is new Car_Query (Long_Long_Integer, Lap_Of);
-   function Car_Gates is new Car_Query (Long_Long_Integer, Gates_Of);
-   function Car_Airborne is new Car_Query (Boolean, Airborne);
-   function Car_Finished is new Car_Query (Boolean, Finished);
-   function Car_Position is new Car_Query (Vector3, Position_Of);
+      procedure Put (Key : String; Value : Variant) is
+         Added : constant Boolean := Set (Result, To_Variant (Key), Value);
+      begin
+         pragma Assert (Added);
+      end Put;
 
-   package Car_Speed_Binding is new Race_Class.Function_1
-     (Long_Long_Integer, Long_Float, Car_Speed, "car_speed", "car") with Unreferenced;
-   package Car_Steer_Binding is new Race_Class.Function_1
-     (Long_Long_Integer, Long_Float, Car_Steer, "car_steer", "car") with Unreferenced;
-   package Car_Wheel_Binding is new Race_Class.Function_1
-     (Long_Long_Integer, Long_Float, Car_Wheel, "car_wheel_turn", "car") with Unreferenced;
-   package Car_Drift_Binding is new Race_Class.Function_1
-     (Long_Long_Integer, Long_Float, Car_Drift, "car_drift", "car") with Unreferenced;
-   package Car_Heading_Binding is new Race_Class.Function_1
-     (Long_Long_Integer, Long_Float, Car_Heading, "car_heading", "car") with Unreferenced;
-   package Car_Finish_Binding is new Race_Class.Function_1
-     (Long_Long_Integer, Long_Float, Car_Finish, "car_finish_time", "car") with Unreferenced;
-   package Car_Odometer_Binding is new Race_Class.Function_1
-     (Long_Long_Integer, Long_Float, Car_Odometer, "car_odometer", "car") with Unreferenced;
-   package Car_Place_Binding is new Race_Class.Function_1
-     (Long_Long_Integer, Long_Long_Integer, Car_Place, "car_place", "car") with Unreferenced;
-   package Car_Lap_Binding is new Race_Class.Function_1
-     (Long_Long_Integer, Long_Long_Integer, Car_Lap, "car_lap", "car") with Unreferenced;
-   package Car_Gates_Binding is new Race_Class.Function_1
-     (Long_Long_Integer, Long_Long_Integer, Car_Gates, "car_gates", "car") with Unreferenced;
-   package Car_Airborne_Binding is new Race_Class.Function_1
-     (Long_Long_Integer, Boolean, Car_Airborne, "car_airborne", "car") with Unreferenced;
-   package Car_Finished_Binding is new Race_Class.Function_1
-     (Long_Long_Integer, Boolean, Car_Finished, "car_finished", "car") with Unreferenced;
-   package Car_Position_Binding is new Race_Class.Function_1
-     (Long_Long_Integer, Vector3, Car_Position, "car_position", "car") with Unreferenced;
+      function Long (X : Float) return Variant is (To_Variant (To_Long (X)));
+      function Long (X : Natural) return Variant is (To_Variant (To_Long (X)));
+   begin
+      Put ("transform", To_Variant (Car_Transform (Self, Car)));
+      declare
+         Game : Race_Simulation.Race renames Self.Game.all;
+      begin
+         Put ("position", To_Variant (To_Vector3 (Position (Game, C))));
+         Put ("speed", Long (Speed (Game, C)));
+         Put ("steer", Long (Steer_Angle (Game, C)));
+         Put ("wheel_turn", Long (Wheel_Turn (Game, C)));
+         Put ("drift", Long (Drift (Game, C)));
+         Put ("heading", Long (Heading (Game, C)));
+         Put ("finish_time", Long (Finish_Time (Game, C)));
+         Put ("odometer", Long (Odometer (Game, C)));
+         Put ("place", Long (Natural (Place (Game, C))));
+         Put ("lap", Long (Natural (Lap (Game, C))));
+         Put ("gates", Long (Gates_Passed (Game, C)));
+         Put ("airborne", To_Variant (Airborne (Game, C)));
+         Put ("finished", To_Variant (Finished (Game, C)));
+      end;
+      return Result;
+   end Car_State;
+
+   package Car_State_Binding is new Race_Class.Function_1
+     (Long_Long_Integer, Dictionary, Car_State, "car_state", "car") with Unreferenced;
 
    ---------------------------------------------------------------------------------------------------------------
    --  The world
@@ -440,38 +407,25 @@ package body Switchback.Race is
       return 2.0 * HALF;
    end Map_Size_Of;
 
-   package Countdown_Property is new Race_Class.Read_Only_Property (Long_Float, Countdown_Of, "countdown")
-     with Unreferenced;
-   package Race_Time_Property is new Race_Class.Read_Only_Property (Long_Float, Race_Time_Of, "race_time")
-     with Unreferenced;
-   package Time_Left_Property is new Race_Class.Read_Only_Property (Long_Float, Time_Left_Of, "time_left")
-     with Unreferenced;
-   package Laps_Property is new Race_Class.Read_Only_Property (Long_Long_Integer, Laps_Of, "laps") with Unreferenced;
-   package Next_Gate_Property is new Race_Class.Read_Only_Property (Long_Long_Integer, Next_Gate_Of, "next_gate")
-     with Unreferenced;
-   package Wrong_Way_Property is new Race_Class.Read_Only_Property (Boolean, Wrong_Way_Of, "wrong_way")
-     with Unreferenced;
-   package All_Finished_Property is new Race_Class.Read_Only_Property (Boolean, All_Finished_Of, "all_finished")
-     with Unreferenced;
-   package Flight_Property is new Race_Class.Read_Only_Property (Long_Float, Flight_Of, "longest_flight")
-     with Unreferenced;
-   package Drift_Property is new Race_Class.Read_Only_Property (Long_Float, Drift_Time_Of, "longest_drift")
-     with Unreferenced;
-   package Shortcuts_Property is new Race_Class.Read_Only_Property (Long_Long_Integer, Shortcuts_Of, "shortcuts_taken")
-     with Unreferenced;
-   package Rescues_Property is new Race_Class.Read_Only_Property (Long_Long_Integer, Rescues_Of, "rescues")
-     with Unreferenced;
-   package Usec_Property is new Race_Class.Read_Only_Property (Long_Long_Integer, Step_Usec_Of, "step_usec")
-     with Unreferenced;
-   package Cars_Property is new Race_Class.Read_Only_Property (Long_Long_Integer, Cars_Of, "cars") with Unreferenced;
-   package Gates_Property is new Race_Class.Read_Only_Property (Long_Long_Integer, Gates_Of, "gates")
-     with Unreferenced;
-   package Map_Size_Property is new Race_Class.Read_Only_Property (Long_Float, Map_Size_Of, "map_size")
-     with Unreferenced;
 
    procedure Register is
    begin
       Race_Class.Register;
+      Race_Class.Floats.Read_Only ("countdown", Countdown_Of'Access);
+      Race_Class.Floats.Read_Only ("race_time", Race_Time_Of'Access);
+      Race_Class.Floats.Read_Only ("time_left", Time_Left_Of'Access);
+      Race_Class.Integers.Read_Only ("laps", Laps_Of'Access);
+      Race_Class.Integers.Read_Only ("next_gate", Next_Gate_Of'Access);
+      Race_Class.Booleans.Read_Only ("wrong_way", Wrong_Way_Of'Access);
+      Race_Class.Booleans.Read_Only ("all_finished", All_Finished_Of'Access);
+      Race_Class.Floats.Read_Only ("longest_flight", Flight_Of'Access);
+      Race_Class.Floats.Read_Only ("longest_drift", Drift_Time_Of'Access);
+      Race_Class.Integers.Read_Only ("shortcuts_taken", Shortcuts_Of'Access);
+      Race_Class.Integers.Read_Only ("rescues", Rescues_Of'Access);
+      Race_Class.Integers.Read_Only ("step_usec", Step_Usec_Of'Access);
+      Race_Class.Integers.Read_Only ("cars", Cars_Of'Access);
+      Race_Class.Integers.Read_Only ("gates", Gates_Of'Access);
+      Race_Class.Floats.Read_Only ("map_size", Map_Size_Of'Access);
    end Register;
 
 end Switchback.Race;

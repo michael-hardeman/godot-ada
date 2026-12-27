@@ -1,7 +1,9 @@
 --  GENERATED from extension_api.json by tools/generate.py. DO NOT EDIT.
 --  Regenerate with: make generate
 
+with Ada.Numerics;
 with Ada.Strings.UTF_Encoding.Wide_Wide_Strings;
+with Ada.Unchecked_Conversion;
 with Godot.Object;
 with Godot.Runtime;
 with Godot.Thin;
@@ -32,6 +34,532 @@ package body Godot is
       Self.Handle := System.Null_Address;
       Self.Counted := False;
    end Finalize;
+
+--  Native math: Ada bodies for the operators and methods of Godot's value types (vectors, Color, Quaternion,
+--  Basis, Transform2D, Transform3D, Plane). tools/api.py puts each body below in place of the engine call
+--  it would otherwise generate, for the subprogram whose profile it matches; a body that matches nothing is an
+--  error. These compute what the engine computes, in single precision as Godot's real_t, with the C library
+--  functions Godot calls, so they need no engine: code that only does math runs without Godot loaded.
+--
+--  Ported from Godot Engine's core/math, under its license:
+--
+--    Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md).
+--    Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.
+--
+--    Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+--    documentation files (the "Software"), to deal in the Software without restriction, including without
+--    limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the
+--    Software, and to permit persons to whom the Software is furnished to do so, subject to the following
+--    conditions:
+--
+--    The above copyright notice and this permission notice shall be included in all copies or substantial portions
+--    of the Software.
+--
+--    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+--    TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+--    THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+--    CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+--    DEALINGS IN THE SOFTWARE.
+--
+--  Where Godot checks an argument only in debug builds (an axis or normal must be normalized, a quaternion must be
+--  a unit one), these compute what a release build of Godot computes and print nothing.
+--
+--  Everything before the "natives" marker (this notice too) is copied into the body of package Godot as it
+--  is: the helpers.
+
+   package Math is
+
+      CMP_EPSILON  : constant Float := 0.00001;
+      UNIT_EPSILON : constant Float := 0.001;
+      PI           : constant Float := Float (Ada.Numerics.Pi);
+
+      --  The C library's single-precision functions, as Godot's Math:: calls them.
+      function Sqrt (X : Float) return Float
+        with Import, Convention => C, External_Name => "sqrtf";
+      function Sqrt (X : Long_Float) return Long_Float
+        with Import, Convention => C, External_Name => "sqrt";
+      function Sin (X : Float) return Float
+        with Import, Convention => C, External_Name => "sinf";
+      function Sin (X : Long_Float) return Long_Float
+        with Import, Convention => C, External_Name => "sin";
+      function Cos (X : Float) return Float
+        with Import, Convention => C, External_Name => "cosf";
+      function Atan2 (Y, X : Float) return Float
+        with Import, Convention => C, External_Name => "atan2f";
+      function Fmod (X, Y : Float) return Float
+        with Import, Convention => C, External_Name => "fmodf";
+      function Pow (X, Y : Float) return Float
+        with Import, Convention => C, External_Name => "powf";
+      function C_Acos (X : Float) return Float
+        with Import, Convention => C, External_Name => "acosf";
+      function C_Asin (X : Float) return Float
+        with Import, Convention => C, External_Name => "asinf";
+
+      function Acos (X : Float) return Float is
+        (if X < -1.0 then PI elsif X > 1.0 then 0.0 else C_Acos (X));
+      function Asin (X : Float) return Float is
+        (if X < -1.0 then -PI / 2.0 elsif X > 1.0 then PI / 2.0 else C_Asin (X));
+
+      function Lerp (From, To, Weight : Float) return Float is (From + (To - From) * Weight);
+      function Sign (X : Float) return Float is (if X > 0.0 then 1.0 elsif X < 0.0 then -1.0 else 0.0);
+      function Min (A, B : Float) return Float is (if A < B then A else B);
+      function Max (A, B : Float) return Float is (if A > B then A else B);
+      function Clamp (X, Low, High : Float) return Float is (if X < Low then Low elsif X > High then High else X);
+      function Clamp (X, Low, High : Integer) return Integer is
+        (if X < Low then Low elsif X > High then High else X);
+
+      function Is_Equal_Approx (A, B, Tolerance : Float) return Boolean is (A = B or else abs (A - B) < Tolerance);
+      function Is_Equal_Approx (A, B : Float) return Boolean is
+        (A = B or else abs (A - B) < Float'Max (CMP_EPSILON * abs A, CMP_EPSILON));
+      function Is_Zero_Approx (X : Float) return Boolean is (abs X < CMP_EPSILON);
+      function Is_Finite (X : Float) return Boolean;
+
+      function Fposmod (X, Y : Float) return Float;
+      function Snapped (X, Step : Float) return Float;
+      function Snapped (X, Step : Integer) return Integer;
+
+      function Dot3 (A, B : Vector3) return Float is (A.X * B.X + A.Y * B.Y + A.Z * B.Z);
+      function Cross3 (A, B : Vector3) return Vector3 is
+        ((A.Y * B.Z) - (A.Z * B.Y), (A.Z * B.X) - (A.X * B.Z), (A.X * B.Y) - (A.Y * B.X));
+      function Length3 (V : Vector3) return Float is (Sqrt (V.X * V.X + V.Y * V.Y + V.Z * V.Z));
+      function Scale3 (V : Vector3; S : Float) return Vector3 is (V.X * S, V.Y * S, V.Z * S);
+      function Dot2 (A, B : Vector2) return Float is (A.X * B.X + A.Y * B.Y);
+
+      function Normalized (V : Vector2) return Vector2;
+      function Normalized (V : Vector3) return Vector3;
+      function Normalized (V : Vector4) return Vector4;
+
+      --  Basis (its records are rows; the columns are its axes).
+      function Column (B : Basis; Index : Natural) return Vector3 is
+        (case Index is
+            when 0 => (B.Row_X.X, B.Row_Y.X, B.Row_Z.X),
+            when 1 => (B.Row_X.Y, B.Row_Y.Y, B.Row_Z.Y),
+            when others => (B.Row_X.Z, B.Row_Y.Z, B.Row_Z.Z));
+      function From_Columns (X, Y, Z : Vector3) return Basis is ((X.X, Y.X, Z.X), (X.Y, Y.Y, Z.Y), (X.Z, Y.Z, Z.Z));
+      function Xform (B : Basis; V : Vector3) return Vector3 is (Dot3 (B.Row_X, V), Dot3 (B.Row_Y, V), Dot3 (B.Row_Z,
+        V));
+      function Xform_Inv (B : Basis; V : Vector3) return Vector3 is
+        ((B.Row_X.X * V.X) + (B.Row_Y.X * V.Y) + (B.Row_Z.X * V.Z),
+         (B.Row_X.Y * V.X) + (B.Row_Y.Y * V.Y) + (B.Row_Z.Y * V.Z),
+         (B.Row_X.Z * V.X) + (B.Row_Y.Z * V.Y) + (B.Row_Z.Z * V.Z));
+      function Multiply (A, B : Basis) return Basis;
+      function Transposed (B : Basis) return Basis is
+        ((B.Row_X.X, B.Row_Y.X, B.Row_Z.X), (B.Row_X.Y, B.Row_Y.Y, B.Row_Z.Y), (B.Row_X.Z, B.Row_Y.Z, B.Row_Z.Z));
+      function Determinant (B : Basis) return Float is
+        (B.Row_X.X * (B.Row_Y.Y * B.Row_Z.Z - B.Row_Z.Y * B.Row_Y.Z) - B.Row_Y.X *
+          (B.Row_X.Y * B.Row_Z.Z - B.Row_Z.Y * B.Row_X.Z)
+         + B.Row_Z.X * (B.Row_X.Y * B.Row_Y.Z - B.Row_Y.Y * B.Row_X.Z));
+      function Inverse (B : Basis) return Basis;
+      function Orthonormalized (B : Basis) return Basis;
+      function Axis_Angle (Axis : Vector3; Angle : Float) return Basis;
+      function From_Quaternion (Q : Quaternion) return Basis;
+      function To_Quaternion (B : Basis) return Quaternion;
+      function Rotation_Quaternion (B : Basis) return Quaternion;
+      function Scale_Of (B : Basis) return Vector3;
+      function Euler (B : Basis; Order : Long_Long_Integer) return Vector3;
+      function From_Euler (E : Vector3; Order : Long_Long_Integer) return Basis;
+      function Looking_At (Target, Up : Vector3; Use_Model_Front : Boolean) return Basis;
+      function Diagonal (S : Vector3) return Basis is ((S.X, 0.0, 0.0), (0.0, S.Y, 0.0), (0.0, 0.0, S.Z));
+
+      --  Quaternion.
+      function Dot4 (A, B : Quaternion) return Float is (A.X * B.X + A.Y * B.Y + A.Z * B.Z + A.W * B.W);
+      function Multiply (A, B : Quaternion) return Quaternion is
+        (A.W * B.X + A.X * B.W + A.Y * B.Z - A.Z * B.Y,
+         A.W * B.Y + A.Y * B.W + A.Z * B.X - A.X * B.Z,
+         A.W * B.Z + A.Z * B.W + A.X * B.Y - A.Y * B.X,
+         A.W * B.W - A.X * B.X - A.Y * B.Y - A.Z * B.Z);
+      function Xform (Q : Quaternion; V : Vector3) return Vector3;
+      function Slerp (From, To : Quaternion; Weight : Float) return Quaternion;
+      function Normalized (Q : Quaternion) return Quaternion;
+
+      --  Transform2D (its records are columns).
+      function Tdotx (T : Transform2D; V : Vector2) return Float is (T.X.X * V.X + T.Y.X * V.Y);
+      function Tdoty (T : Transform2D; V : Vector2) return Float is (T.X.Y * V.X + T.Y.Y * V.Y);
+      function Xform (T : Transform2D; V : Vector2) return Vector2 is
+        (Tdotx (T, V) + T.Origin.X, Tdoty (T, V) + T.Origin.Y);
+      function Multiply (A, B : Transform2D) return Transform2D;
+      function Rotation_2D (Angle : Float; Position : Vector2) return Transform2D;
+      function Determinant (T : Transform2D) return Float is (T.X.X * T.Y.Y - T.X.Y * T.Y.X);
+
+      --  Transform3D.
+      function Xform (T : Transform3D; V : Vector3) return Vector3 is
+        (Dot3 (T.Basis.Row_X, V) + T.Origin.X, Dot3 (T.Basis.Row_Y, V) + T.Origin.Y, Dot3 (T.Basis.Row_Z,
+          V) + T.Origin.Z);
+
+   end Math;
+
+   package body Math is
+
+      function Bits is new Ada.Unchecked_Conversion (Float, Interfaces.Unsigned_32);
+
+      function Is_Finite (X : Float) return Boolean is
+         use type Interfaces.Unsigned_32;
+      begin
+         return (Bits (X) and 16#7F80_0000#) /= 16#7F80_0000#;
+      end Is_Finite;
+
+      function Fposmod (X, Y : Float) return Float is
+         Value : Float := Fmod (X, Y);
+      begin
+         if (Value < 0.0 and then Y > 0.0) or else (Value > 0.0 and then Y < 0.0) then
+            Value := Value + Y;
+         end if;
+         return Value + 0.0;
+      end Fposmod;
+
+      --  Godot snaps in double precision.
+      function Snapped (X, Step : Float) return Float is
+      begin
+         if Step = 0.0 then
+            return X;
+         end if;
+         return Float (Long_Float'Floor (Long_Float (X) / Long_Float (Step) + 0.5) * Long_Float (Step));
+      end Snapped;
+
+      function Snapped (X, Step : Integer) return Integer is
+      begin
+         if Step = 0 then
+            return X;
+         end if;
+         return Integer (Long_Float'Floor (Long_Float (X) / Long_Float (Step) + 0.5) * Long_Float (Step));
+      end Snapped;
+
+      function Normalized (V : Vector2) return Vector2 is
+         L : Float := V.X * V.X + V.Y * V.Y;
+      begin
+         if not (Is_Finite (V.X) and then Is_Finite (V.Y)) or else L = 0.0 then
+            return (0.0, 0.0);
+         end if;
+         L := Sqrt (L);
+         return (V.X / L, V.Y / L);
+      end Normalized;
+
+      function Normalized (V : Vector3) return Vector3 is
+         L : Float := V.X * V.X + V.Y * V.Y + V.Z * V.Z;
+      begin
+         if not (Is_Finite (V.X) and then Is_Finite (V.Y) and then Is_Finite (V.Z)) or else L = 0.0 then
+            return (0.0, 0.0, 0.0);
+         end if;
+         L := Sqrt (L);
+         return (V.X / L, V.Y / L, V.Z / L);
+      end Normalized;
+
+      function Normalized (V : Vector4) return Vector4 is
+         L : Float := V.X * V.X + V.Y * V.Y + V.Z * V.Z + V.W * V.W;
+      begin
+         if not (Is_Finite (V.X) and then Is_Finite (V.Y) and then Is_Finite (V.Z) and then Is_Finite (V.W))
+           or else L = 0.0
+         then
+            return (0.0, 0.0, 0.0, 0.0);
+         end if;
+         L := Sqrt (L);
+         return (V.X / L, V.Y / L, V.Z / L, V.W / L);
+      end Normalized;
+
+      function Normalized (Q : Quaternion) return Quaternion is
+         S : constant Float := 1.0 / Sqrt (Dot4 (Q, Q));
+      begin
+         --  Godot divides by the length as *this * (1 / length).
+         return (Q.X * S, Q.Y * S, Q.Z * S, Q.W * S);
+      end Normalized;
+
+      function Multiply (A, B : Basis) return Basis is
+         function Tdotx (V : Vector3) return Float is (B.Row_X.X * V.X + B.Row_Y.X * V.Y + B.Row_Z.X * V.Z);
+         function Tdoty (V : Vector3) return Float is (B.Row_X.Y * V.X + B.Row_Y.Y * V.Y + B.Row_Z.Y * V.Z);
+         function Tdotz (V : Vector3) return Float is (B.Row_X.Z * V.X + B.Row_Y.Z * V.Y + B.Row_Z.Z * V.Z);
+      begin
+         return ((Tdotx (A.Row_X), Tdoty (A.Row_X), Tdotz (A.Row_X)),
+                 (Tdotx (A.Row_Y), Tdoty (A.Row_Y), Tdotz (A.Row_Y)),
+                 (Tdotx (A.Row_Z), Tdoty (A.Row_Z), Tdotz (A.Row_Z)));
+      end Multiply;
+
+      function Inverse (B : Basis) return Basis is
+         M : constant array (0 .. 2, 0 .. 2) of Float :=
+           [[B.Row_X.X, B.Row_X.Y, B.Row_X.Z], [B.Row_Y.X, B.Row_Y.Y, B.Row_Y.Z], [B.Row_Z.X, B.Row_Z.Y, B.Row_Z.Z]];
+         function Co (R1, C1, R2, C2 : Natural) return Float is (M (R1, C1) * M (R2, C2) - M (R1, C2) * M (R2, C1));
+         C0 : constant Float := Co (1, 1, 2, 2);
+         C1 : constant Float := Co (1, 2, 2, 0);
+         C2 : constant Float := Co (1, 0, 2, 1);
+         S  : constant Float := 1.0 / (M (0, 0) * C0 + M (0, 1) * C1 + M (0, 2) * C2);
+      begin
+         return ((C0 * S, Co (0, 2, 2, 1) * S, Co (0, 1, 1, 2) * S),
+                 (C1 * S, Co (0, 0, 2, 2) * S, Co (0, 2, 1, 0) * S),
+                 (C2 * S, Co (0, 1, 2, 0) * S, Co (0, 0, 1, 1) * S));
+      end Inverse;
+
+      function Orthonormalized (B : Basis) return Basis is
+         X : constant Vector3 := Normalized (Column (B, 0));
+         Y : Vector3 := Column (B, 1);
+         Z : Vector3 := Column (B, 2);
+      begin
+         Y := Y - Scale3 (X, Dot3 (X, Y));
+         Y := Normalized (Y);
+         Z := Z - Scale3 (X, Dot3 (X, Z)) - Scale3 (Y, Dot3 (Y, Z));
+         Z := Normalized (Z);
+         return From_Columns (X, Y, Z);
+      end Orthonormalized;
+
+      function Axis_Angle (Axis : Vector3; Angle : Float) return Basis is
+         Cosine : constant Float := Cos (Angle);
+         Sine   : constant Float := Sin (Angle);
+         T      : constant Float := 1.0 - Cosine;
+         Sq     : constant Vector3 := (Axis.X * Axis.X, Axis.Y * Axis.Y, Axis.Z * Axis.Z);
+         XYT    : constant Float := Axis.X * Axis.Y * T;
+         XZT    : constant Float := Axis.X * Axis.Z * T;
+         YZT    : constant Float := Axis.Y * Axis.Z * T;
+      begin
+         return ((Sq.X + Cosine * (1.0 - Sq.X), XYT - Axis.Z * Sine, XZT + Axis.Y * Sine),
+                 (XYT + Axis.Z * Sine, Sq.Y + Cosine * (1.0 - Sq.Y), YZT - Axis.X * Sine),
+                 (XZT - Axis.Y * Sine, YZT + Axis.X * Sine, Sq.Z + Cosine * (1.0 - Sq.Z)));
+      end Axis_Angle;
+
+      function From_Quaternion (Q : Quaternion) return Basis is
+         S  : constant Float := 2.0 / Dot4 (Q, Q);
+         XS : constant Float := Q.X * S;
+         YS : constant Float := Q.Y * S;
+         ZS : constant Float := Q.Z * S;
+         WX : constant Float := Q.W * XS;
+         WY : constant Float := Q.W * YS;
+         WZ : constant Float := Q.W * ZS;
+         XX : constant Float := Q.X * XS;
+         XY : constant Float := Q.X * YS;
+         XZ : constant Float := Q.X * ZS;
+         YY : constant Float := Q.Y * YS;
+         YZ : constant Float := Q.Y * ZS;
+         ZZ : constant Float := Q.Z * ZS;
+      begin
+         return ((1.0 - (YY + ZZ), XY - WZ, XZ + WY),
+                 (XY + WZ, 1.0 - (XX + ZZ), YZ - WX),
+                 (XZ - WY, YZ + WX, 1.0 - (XX + YY)));
+      end From_Quaternion;
+
+      function To_Quaternion (B : Basis) return Quaternion is
+         M     : constant array (0 .. 2, 0 .. 2) of Float :=
+           [[B.Row_X.X, B.Row_X.Y, B.Row_X.Z], [B.Row_Y.X, B.Row_Y.Y, B.Row_Y.Z], [B.Row_Z.X, B.Row_Z.Y, B.Row_Z.Z]];
+         Trace : constant Float := M (0, 0) + M (1, 1) + M (2, 2);
+         Temp  : array (0 .. 3) of Float;
+         S     : Float;
+      begin
+         if Trace > 0.0 then
+            S := Sqrt (Trace + 1.0);
+            Temp (3) := S * 0.5;
+            S := 0.5 / S;
+            Temp (0) := (M (2, 1) - M (1, 2)) * S;
+            Temp (1) := (M (0, 2) - M (2, 0)) * S;
+            Temp (2) := (M (1, 0) - M (0, 1)) * S;
+         else
+            declare
+               I : constant Natural :=
+                 (if M (0, 0) < M (1, 1) then (if M (1, 1) < M (2, 2) then 2 else 1)
+                  else (if M (0, 0) < M (2, 2) then 2 else 0));
+               J : constant Natural := (I + 1) mod 3;
+               K : constant Natural := (I + 2) mod 3;
+            begin
+               S := Sqrt (M (I, I) - M (J, J) - M (K, K) + 1.0);
+               Temp (I) := S * 0.5;
+               S := 0.5 / S;
+               Temp (3) := (M (K, J) - M (J, K)) * S;
+               Temp (J) := (M (J, I) + M (I, J)) * S;
+               Temp (K) := (M (K, I) + M (I, K)) * S;
+            end;
+         end if;
+         return (Temp (0), Temp (1), Temp (2), Temp (3));
+      end To_Quaternion;
+
+      function Rotation_Quaternion (B : Basis) return Quaternion is
+         M : Basis := Orthonormalized (B);
+      begin
+         if Float'(Determinant (M)) < 0.0 then
+            M := (Scale3 (M.Row_X, -1.0), Scale3 (M.Row_Y, -1.0), Scale3 (M.Row_Z, -1.0));
+         end if;
+         return To_Quaternion (M);
+      end Rotation_Quaternion;
+
+      function Scale_Of (B : Basis) return Vector3 is
+         S : constant Float := Sign (Float'(Determinant (B)));
+      begin
+         return (S * Length3 (Column (B, 0)), S * Length3 (Column (B, 1)), S * Length3 (Column (B, 2)));
+      end Scale_Of;
+
+      function Euler (B : Basis; Order : Long_Long_Integer) return Vector3 is
+         EPSILON : constant Float := 0.000_000_25;
+         M       : constant array (0 .. 2, 0 .. 2) of Float :=
+           [[B.Row_X.X, B.Row_X.Y, B.Row_X.Z], [B.Row_Y.X, B.Row_Y.Y, B.Row_Y.Z], [B.Row_Z.X, B.Row_Z.Y, B.Row_Z.Z]];
+         Half_Pi : constant Float := PI / 2.0;
+      begin
+         case Order is
+            when 0 =>  -- XYZ
+               declare
+                  SY : constant Float := M (0, 2);
+               begin
+                  if SY < 1.0 - EPSILON then
+                     if SY > -(1.0 - EPSILON) then
+                        if M (1, 0) = 0.0 and then M (0, 1) = 0.0 and then M (1, 2) = 0.0 and then M (2, 1) = 0.0
+                          and then M (1, 1) = 1.0
+                        then
+                           return (0.0, Atan2 (M (0, 2), M (0, 0)), 0.0);
+                        end if;
+                        return (Atan2 (-M (1, 2), M (2, 2)), Asin (SY), Atan2 (-M (0, 1), M (0, 0)));
+                     end if;
+                     return (Atan2 (M (2, 1), M (1, 1)), -Half_Pi, 0.0);
+                  end if;
+                  return (Atan2 (M (2, 1), M (1, 1)), Half_Pi, 0.0);
+               end;
+            when 1 =>  -- XZY
+               declare
+                  SZ : constant Float := M (0, 1);
+               begin
+                  if SZ < 1.0 - EPSILON then
+                     if SZ > -(1.0 - EPSILON) then
+                        return (Atan2 (M (2, 1), M (1, 1)), Atan2 (M (0, 2), M (0, 0)), Asin (-SZ));
+                     end if;
+                     return (-Atan2 (M (1, 2), M (2, 2)), 0.0, Half_Pi);
+                  end if;
+                  return (-Atan2 (M (1, 2), M (2, 2)), 0.0, -Half_Pi);
+               end;
+            when 2 =>  -- YXZ
+               declare
+                  M12 : constant Float := M (1, 2);
+               begin
+                  if M12 < 1.0 - EPSILON then
+                     if M12 > -(1.0 - EPSILON) then
+                        if M (1, 0) = 0.0 and then M (0, 1) = 0.0 and then M (0, 2) = 0.0 and then M (2, 0) = 0.0
+                          and then M (0, 0) = 1.0
+                        then
+                           return (Atan2 (-M12, M (1, 1)), 0.0, 0.0);
+                        end if;
+                        return (Asin (-M12), Atan2 (M (0, 2), M (2, 2)), Atan2 (M (1, 0), M (1, 1)));
+                     end if;
+                     return (PI * 0.5, Atan2 (M (0, 1), M (0, 0)), 0.0);
+                  end if;
+                  return (-PI * 0.5, -Atan2 (M (0, 1), M (0, 0)), 0.0);
+               end;
+            when 3 =>  -- YZX
+               declare
+                  SZ : constant Float := M (1, 0);
+               begin
+                  if SZ < 1.0 - EPSILON then
+                     if SZ > -(1.0 - EPSILON) then
+                        return (Atan2 (-M (1, 2), M (1, 1)), Atan2 (-M (2, 0), M (0, 0)), Asin (SZ));
+                     end if;
+                     return (Atan2 (M (2, 1), M (2, 2)), 0.0, -Half_Pi);
+                  end if;
+                  return (Atan2 (M (2, 1), M (2, 2)), 0.0, Half_Pi);
+               end;
+            when 4 =>  -- ZXY
+               declare
+                  SX : constant Float := M (2, 1);
+               begin
+                  if SX < 1.0 - EPSILON then
+                     if SX > -(1.0 - EPSILON) then
+                        return (Asin (SX), Atan2 (-M (2, 0), M (2, 2)), Atan2 (-M (0, 1), M (1, 1)));
+                     end if;
+                     return (-Half_Pi, Atan2 (M (0, 2), M (0, 0)), 0.0);
+                  end if;
+                  return (Half_Pi, Atan2 (M (0, 2), M (0, 0)), 0.0);
+               end;
+            when 5 =>  -- ZYX
+               declare
+                  SY : constant Float := M (2, 0);
+               begin
+                  if SY < 1.0 - EPSILON then
+                     if SY > -(1.0 - EPSILON) then
+                        return (Atan2 (M (2, 1), M (2, 2)), Asin (-SY), Atan2 (M (1, 0), M (0, 0)));
+                     end if;
+                     return (0.0, Half_Pi, -Atan2 (M (0, 1), M (1, 1)));
+                  end if;
+                  return (0.0, -Half_Pi, -Atan2 (M (0, 1), M (1, 1)));
+               end;
+            when others =>
+               raise Godot_Error with "Get_Euler: no Euler order" & Order'Image;
+         end case;
+      end Euler;
+
+      function From_Euler (E : Vector3; Order : Long_Long_Integer) return Basis is
+         CX : constant Float := Cos (E.X);
+         SX : constant Float := Sin (E.X);
+         CY : constant Float := Cos (E.Y);
+         SY : constant Float := Sin (E.Y);
+         CZ : constant Float := Cos (E.Z);
+         SZ : constant Float := Sin (E.Z);
+         X  : constant Basis := ((1.0, 0.0, 0.0), (0.0, CX, -SX), (0.0, SX, CX));
+         Y  : constant Basis := ((CY, 0.0, SY), (0.0, 1.0, 0.0), (-SY, 0.0, CY));
+         Z  : constant Basis := ((CZ, -SZ, 0.0), (SZ, CZ, 0.0), (0.0, 0.0, 1.0));
+      begin
+         return
+           (case Order is
+               when 0 => Multiply (X, Multiply (Y, Z)),
+               when 1 => Multiply (Multiply (X, Z), Y),
+               when 2 => Multiply (Multiply (Y, X), Z),
+               when 3 => Multiply (Multiply (Y, Z), X),
+               when 4 => Multiply (Multiply (Z, X), Y),
+               when 5 => Multiply (Multiply (Z, Y), X),
+               when others => raise Godot_Error with "From_Euler: no Euler order" & Order'Image);
+      end From_Euler;
+
+      function Looking_At (Target, Up : Vector3; Use_Model_Front : Boolean) return Basis is
+         V_Z : Vector3 := Normalized (Target);
+         V_X : Vector3;
+      begin
+         if not Use_Model_Front then
+            V_Z := (-V_Z.X, -V_Z.Y, -V_Z.Z);
+         end if;
+         V_X := Cross3 (Up, V_Z);
+         if Is_Zero_Approx (V_X.X) and then Is_Zero_Approx (V_X.Y) and then Is_Zero_Approx (V_X.Z) then
+            --  Up and the target are parallel: any perpendicular to Up (Vector3.get_any_perpendicular).
+            V_X := Normalized (Cross3 (Up, (if abs Up.X <= abs Up.Y and then abs Up.X <= abs Up.Z
+                                            then (1.0, 0.0, 0.0) else (0.0, 1.0, 0.0))));
+         end if;
+         V_X := Normalized (V_X);
+         return From_Columns (V_X, Cross3 (V_Z, V_X), V_Z);
+      end Looking_At;
+
+      function Xform (Q : Quaternion; V : Vector3) return Vector3 is
+         U  : constant Vector3 := (Q.X, Q.Y, Q.Z);
+         UV : constant Vector3 := Cross3 (U, V);
+         T  : constant Vector3 := Scale3 (UV, Q.W) + Cross3 (U, UV);
+      begin
+         return V + Scale3 (T, 2.0);
+      end Xform;
+
+      function Slerp (From, To : Quaternion; Weight : Float) return Quaternion is
+         Cosom  : Float := Dot4 (From, To);
+         To_1   : Quaternion := To;
+         Scale_0, Scale_1 : Float;
+      begin
+         if Cosom < 0.0 then
+            Cosom := -Cosom;
+            To_1 := (-To.X, -To.Y, -To.Z, -To.W);
+         end if;
+         if 1.0 - Cosom > CMP_EPSILON then
+            declare
+               Omega : constant Float := Acos (Cosom);
+               Sinom : constant Float := Sin (Omega);
+            begin
+               --  Godot computes this one in double precision.
+               Scale_0 := Float (Sin ((1.0 - Long_Float (Weight)) * Long_Float (Omega)) / Long_Float (Sinom));
+               Scale_1 := Sin (Weight * Omega) / Sinom;
+            end;
+         else
+            Scale_0 := 1.0 - Weight;
+            Scale_1 := Weight;
+         end if;
+         return (Scale_0 * From.X + Scale_1 * To_1.X, Scale_0 * From.Y + Scale_1 * To_1.Y,
+                 Scale_0 * From.Z + Scale_1 * To_1.Z, Scale_0 * From.W + Scale_1 * To_1.W);
+      end Slerp;
+
+      function Multiply (A, B : Transform2D) return Transform2D is
+        ((Tdotx (A, B.X), Tdoty (A, B.X)), (Tdotx (A, B.Y), Tdoty (A, B.Y)), Xform (A, B.Origin));
+
+      function Rotation_2D (Angle : Float; Position : Vector2) return Transform2D is
+         C : constant Float := Cos (Angle);
+         S : constant Float := Sin (Angle);
+      begin
+         return ((C, S), (-S, C), Position);
+      end Rotation_2D;
+
+   end Math;
+
 
    GString_Lifetime : Runtime.Lifetime (Thin.GDEXTENSION_VARIANT_TYPE_STRING, 1, 1);
    StringName_Lifetime : Runtime.Lifetime (Thin.GDEXTENSION_VARIANT_TYPE_STRING_NAME, 1, 1);
@@ -2982,235 +3510,100 @@ package body Godot is
       return Result;
    end "+";
 
-   Vector2_Constructor_2 : Runtime.Constructor_Cache;
-
    function To_Vector2 (From : Godot.Vector2i) return Godot.Vector2 is
-      From_Argument : aliased constant Godot.Vector2i := From;
-   begin
-      return Result : Godot.Vector2 do
-         Runtime.Construct (Vector2_Constructor_2, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, 2, Result'Address,
-            [From_Argument'Address]);
-      end return;
-   end To_Vector2;
+     ((Float (From.X), Float (From.Y)));
 
-   Vector2_Angle_Method : Runtime.Builtin_Method_Cache;
+   --  Vector3
 
-   function Angle (Self : Godot.Vector2) return Long_Float is
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Vector2_Angle_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "angle", 466405837,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Angle;
-
-   Vector2_Angle_To_Method : Runtime.Builtin_Method_Cache;
+   function Angle (Self : Godot.Vector2) return Long_Float is (Long_Float (Math.Atan2 (Self.Y, Self.X)));
 
    function Angle_To (Self : Godot.Vector2; To : Godot.Vector2) return Long_Float is
-      To_Argument : aliased constant Godot.Vector2 := To;
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Vector2_Angle_To_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "angle_to", 3819070308,
-         Self'Address, [To_Argument'Address], Result'Address);
-      return Result;
-   end Angle_To;
-
-   Vector2_Angle_To_Point_Method : Runtime.Builtin_Method_Cache;
+     (Long_Float (Math.Atan2 (Self.X * To.Y - Self.Y * To.X, Math.Dot2 (Self, To))));
 
    function Angle_To_Point (Self : Godot.Vector2; To : Godot.Vector2) return Long_Float is
-      To_Argument : aliased constant Godot.Vector2 := To;
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Vector2_Angle_To_Point_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "angle_to_point",
-         3819070308, Self'Address, [To_Argument'Address], Result'Address);
-      return Result;
-   end Angle_To_Point;
-
-   Vector2_Direction_To_Method : Runtime.Builtin_Method_Cache;
+     (Long_Float (Math.Atan2 (To.Y - Self.Y, To.X - Self.X)));
 
    function Direction_To (Self : Godot.Vector2; To : Godot.Vector2) return Godot.Vector2 is
-      To_Argument : aliased constant Godot.Vector2 := To;
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Call_Builtin (Vector2_Direction_To_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "direction_to",
-         2026743667, Self'Address, [To_Argument'Address], Result'Address);
-      return Result;
-   end Direction_To;
-
-   Vector2_Distance_To_Method : Runtime.Builtin_Method_Cache;
+     (Math.Normalized (Godot.Vector2'(To.X - Self.X, To.Y - Self.Y)));
 
    function Distance_To (Self : Godot.Vector2; To : Godot.Vector2) return Long_Float is
-      To_Argument : aliased constant Godot.Vector2 := To;
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Vector2_Distance_To_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "distance_to",
-         3819070308, Self'Address, [To_Argument'Address], Result'Address);
-      return Result;
-   end Distance_To;
-
-   Vector2_Distance_Squared_To_Method : Runtime.Builtin_Method_Cache;
+     (Long_Float (Math.Sqrt ((To.X - Self.X) * (To.X - Self.X) + (To.Y - Self.Y) * (To.Y - Self.Y))));
 
    function Distance_Squared_To (Self : Godot.Vector2; To : Godot.Vector2) return Long_Float is
-      To_Argument : aliased constant Godot.Vector2 := To;
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Vector2_Distance_Squared_To_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2,
-         "distance_squared_to", 3819070308, Self'Address, [To_Argument'Address], Result'Address);
-      return Result;
-   end Distance_Squared_To;
-
-   Vector2_Length_Method : Runtime.Builtin_Method_Cache;
+     (Long_Float ((To.X - Self.X) * (To.X - Self.X) + (To.Y - Self.Y) * (To.Y - Self.Y)));
 
    function Length (Self : Godot.Vector2) return Long_Float is
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Vector2_Length_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "length", 466405837,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Length;
-
-   Vector2_Length_Squared_Method : Runtime.Builtin_Method_Cache;
+     (Long_Float (Math.Sqrt (Self.X * Self.X + Self.Y * Self.Y)));
 
    function Length_Squared (Self : Godot.Vector2) return Long_Float is
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Vector2_Length_Squared_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "length_squared",
-         466405837, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Length_Squared;
-
-   Vector2_Limit_Length_Method : Runtime.Builtin_Method_Cache;
+     (Long_Float (Self.X * Self.X + Self.Y * Self.Y));
 
    function Limit_Length (Self : Godot.Vector2; Length : Long_Float := 1.0) return Godot.Vector2 is
-      Length_Argument : aliased constant Long_Float := Length;
-      Result : aliased Godot.Vector2;
+      L     : constant Float := Math.Sqrt (Self.X * Self.X + Self.Y * Self.Y);
+      Limit : constant Float := Float (Length);
    begin
-      Runtime.Call_Builtin (Vector2_Limit_Length_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "limit_length",
-         2544004089, Self'Address, [Length_Argument'Address], Result'Address);
-      return Result;
+      if L > 0.0 and then Limit < L then
+         return ((Self.X / L) * Limit, (Self.Y / L) * Limit);
+      end if;
+      return Self;
    end Limit_Length;
 
-   Vector2_Normalized_Method : Runtime.Builtin_Method_Cache;
-
    function Normalized (Self : Godot.Vector2) return Godot.Vector2 is
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Call_Builtin (Vector2_Normalized_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "normalized",
-         2428350749, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Normalized;
-
-   Vector2_Is_Normalized_Method : Runtime.Builtin_Method_Cache;
+     (Math.Normalized (Self));
 
    function Is_Normalized (Self : Godot.Vector2) return Boolean is
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Call_Builtin (Vector2_Is_Normalized_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "is_normalized",
-         3918633141, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result /= 0;
-   end Is_Normalized;
-
-   Vector2_Is_Equal_Approx_Method : Runtime.Builtin_Method_Cache;
+     (Math.Is_Equal_Approx (Self.X * Self.X + Self.Y * Self.Y, 1.0, Math.UNIT_EPSILON));
 
    function Is_Equal_Approx (Self : Godot.Vector2; To : Godot.Vector2) return Boolean is
-      To_Argument : aliased constant Godot.Vector2 := To;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Call_Builtin (Vector2_Is_Equal_Approx_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "is_equal_approx",
-         3190634762, Self'Address, [To_Argument'Address], Result'Address);
-      return Result /= 0;
-   end Is_Equal_Approx;
-
-   Vector2_Is_Zero_Approx_Method : Runtime.Builtin_Method_Cache;
+     (Math.Is_Equal_Approx (Self.X, To.X) and then Math.Is_Equal_Approx (Self.Y, To.Y));
 
    function Is_Zero_Approx (Self : Godot.Vector2) return Boolean is
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Call_Builtin (Vector2_Is_Zero_Approx_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "is_zero_approx",
-         3918633141, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result /= 0;
-   end Is_Zero_Approx;
-
-   Vector2_Is_Finite_Method : Runtime.Builtin_Method_Cache;
+     (Math.Is_Zero_Approx (Self.X) and then Math.Is_Zero_Approx (Self.Y));
 
    function Is_Finite (Self : Godot.Vector2) return Boolean is
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Call_Builtin (Vector2_Is_Finite_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "is_finite", 3918633141,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result /= 0;
-   end Is_Finite;
-
-   Vector2_Inverse_Method : Runtime.Builtin_Method_Cache;
+     (Math.Is_Finite (Self.X) and then Math.Is_Finite (Self.Y));
 
    function Inverse (Self : Godot.Vector2) return Godot.Vector2 is
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Call_Builtin (Vector2_Inverse_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "inverse", 2428350749,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Inverse;
-
-   Vector2_Posmod_Method : Runtime.Builtin_Method_Cache;
+     ((1.0 / Self.X, 1.0 / Self.Y));
 
    function Posmod (Self : Godot.Vector2; Mod_Value : Long_Float) return Godot.Vector2 is
-      Mod_Value_Argument : aliased constant Long_Float := Mod_Value;
-      Result : aliased Godot.Vector2;
+      M : constant Float := Float (Mod_Value);
    begin
-      Runtime.Call_Builtin (Vector2_Posmod_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "posmod", 2544004089,
-         Self'Address, [Mod_Value_Argument'Address], Result'Address);
-      return Result;
+      return (Math.Fposmod (Self.X, M), Math.Fposmod (Self.Y, M));
    end Posmod;
 
-   Vector2_Posmodv_Method : Runtime.Builtin_Method_Cache;
-
    function Posmodv (Self : Godot.Vector2; Modv : Godot.Vector2) return Godot.Vector2 is
-      Modv_Argument : aliased constant Godot.Vector2 := Modv;
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Call_Builtin (Vector2_Posmodv_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "posmodv", 2026743667,
-         Self'Address, [Modv_Argument'Address], Result'Address);
-      return Result;
-   end Posmodv;
-
-   Vector2_Project_Method : Runtime.Builtin_Method_Cache;
+     ((Math.Fposmod (Self.X, Modv.X), Math.Fposmod (Self.Y, Modv.Y)));
 
    function Project (Self : Godot.Vector2; B : Godot.Vector2) return Godot.Vector2 is
-      B_Argument : aliased constant Godot.Vector2 := B;
-      Result : aliased Godot.Vector2;
+      S : constant Float := Math.Dot2 (Self, B) / (B.X * B.X + B.Y * B.Y);
    begin
-      Runtime.Call_Builtin (Vector2_Project_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "project", 2026743667,
-         Self'Address, [B_Argument'Address], Result'Address);
-      return Result;
+      return (B.X * S, B.Y * S);
    end Project;
 
-   Vector2_Lerp_Method : Runtime.Builtin_Method_Cache;
-
-   function Lerp
-     (Self   : Godot.Vector2;
-      To     : Godot.Vector2;
-      Weight : Long_Float) return Godot.Vector2 is
-      To_Argument : aliased constant Godot.Vector2 := To;
-      Weight_Argument : aliased constant Long_Float := Weight;
-      Result : aliased Godot.Vector2;
+   function Lerp (Self : Godot.Vector2; To : Godot.Vector2; Weight : Long_Float) return Godot.Vector2 is
+      W : constant Float := Float (Weight);
    begin
-      Runtime.Call_Builtin (Vector2_Lerp_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "lerp", 4250033116,
-         Self'Address, [To_Argument'Address, Weight_Argument'Address], Result'Address);
-      return Result;
+      return (Math.Lerp (Self.X, To.X, W), Math.Lerp (Self.Y, To.Y, W));
    end Lerp;
 
-   Vector2_Slerp_Method : Runtime.Builtin_Method_Cache;
-
-   function Slerp
-     (Self   : Godot.Vector2;
-      To     : Godot.Vector2;
-      Weight : Long_Float) return Godot.Vector2 is
-      To_Argument : aliased constant Godot.Vector2 := To;
-      Weight_Argument : aliased constant Long_Float := Weight;
-      Result : aliased Godot.Vector2;
+   function Slerp (Self : Godot.Vector2; To : Godot.Vector2; Weight : Long_Float) return Godot.Vector2 is
+      W        : constant Float := Float (Weight);
+      Start_Sq : constant Float := Self.X * Self.X + Self.Y * Self.Y;
+      End_Sq   : constant Float := To.X * To.X + To.Y * To.Y;
    begin
-      Runtime.Call_Builtin (Vector2_Slerp_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "slerp", 4250033116,
-         Self'Address, [To_Argument'Address, Weight_Argument'Address], Result'Address);
-      return Result;
+      if Start_Sq = 0.0 or else End_Sq = 0.0 then
+         return (Math.Lerp (Self.X, To.X, W), Math.Lerp (Self.Y, To.Y, W));
+      end if;
+      declare
+         Start_Length  : constant Float := Math.Sqrt (Start_Sq);
+         Result_Length : constant Float := Math.Lerp (Start_Length, Math.Sqrt (End_Sq), W);
+         Angle         : constant Float := Math.Atan2 (Self.X * To.Y - Self.Y * To.X, Math.Dot2 (Self, To));
+         Turned        : constant Godot.Vector2 := Rotated (Self, Long_Float (Angle * W));
+         S             : constant Float := Result_Length / Start_Length;
+      begin
+         return (Turned.X * S, Turned.Y * S);
+      end;
    end Slerp;
 
    Vector2_Cubic_Interpolate_Method : Runtime.Builtin_Method_Cache;
@@ -3300,878 +3693,302 @@ package body Godot is
       return Result;
    end Bezier_Derivative;
 
-   Vector2_Max_Axis_Index_Method : Runtime.Builtin_Method_Cache;
+   function Max_Axis_Index (Self : Godot.Vector2) return Long_Long_Integer is (if Self.X < Self.Y then 1 else 0);
 
-   function Max_Axis_Index (Self : Godot.Vector2) return Long_Long_Integer is
-      Result : aliased Interfaces.Integer_64 := 0;
+   function Min_Axis_Index (Self : Godot.Vector2) return Long_Long_Integer is (if Self.X < Self.Y then 0 else 1);
+
+   function Move_Toward (Self : Godot.Vector2; To : Godot.Vector2; Delta_Value : Long_Float) return Godot.Vector2 is
+      D   : constant Float := Float (Delta_Value);
+      VD  : constant Godot.Vector2 := (To.X - Self.X, To.Y - Self.Y);
+      Len : constant Float := Math.Sqrt (VD.X * VD.X + VD.Y * VD.Y);
    begin
-      Runtime.Call_Builtin (Vector2_Max_Axis_Index_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "max_axis_index",
-         3173160232, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Long_Long_Integer (Result);
-   end Max_Axis_Index;
-
-   Vector2_Min_Axis_Index_Method : Runtime.Builtin_Method_Cache;
-
-   function Min_Axis_Index (Self : Godot.Vector2) return Long_Long_Integer is
-      Result : aliased Interfaces.Integer_64 := 0;
-   begin
-      Runtime.Call_Builtin (Vector2_Min_Axis_Index_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "min_axis_index",
-         3173160232, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Long_Long_Integer (Result);
-   end Min_Axis_Index;
-
-   Vector2_Move_Toward_Method : Runtime.Builtin_Method_Cache;
-
-   function Move_Toward
-     (Self        : Godot.Vector2;
-      To          : Godot.Vector2;
-      Delta_Value : Long_Float) return Godot.Vector2 is
-      To_Argument : aliased constant Godot.Vector2 := To;
-      Delta_Value_Argument : aliased constant Long_Float := Delta_Value;
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Call_Builtin (Vector2_Move_Toward_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "move_toward",
-         4250033116, Self'Address, [To_Argument'Address, Delta_Value_Argument'Address], Result'Address);
-      return Result;
+      if Len <= D or else Len < Math.CMP_EPSILON then
+         return To;
+      end if;
+      return (Self.X + (VD.X / Len) * D, Self.Y + (VD.Y / Len) * D);
    end Move_Toward;
 
-   Vector2_Rotated_Method : Runtime.Builtin_Method_Cache;
-
    function Rotated (Self : Godot.Vector2; Angle : Long_Float) return Godot.Vector2 is
-      Angle_Argument : aliased constant Long_Float := Angle;
-      Result : aliased Godot.Vector2;
+      Sine   : constant Float := Math.Sin (Float (Angle));
+      Cosine : constant Float := Math.Cos (Float (Angle));
    begin
-      Runtime.Call_Builtin (Vector2_Rotated_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "rotated", 2544004089,
-         Self'Address, [Angle_Argument'Address], Result'Address);
-      return Result;
+      return (Self.X * Cosine - Self.Y * Sine, Self.X * Sine + Self.Y * Cosine);
    end Rotated;
 
-   Vector2_Orthogonal_Method : Runtime.Builtin_Method_Cache;
-
-   function Orthogonal (Self : Godot.Vector2) return Godot.Vector2 is
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Call_Builtin (Vector2_Orthogonal_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "orthogonal",
-         2428350749, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Orthogonal;
-
-   Vector2_Floor_Method : Runtime.Builtin_Method_Cache;
+   function Orthogonal (Self : Godot.Vector2) return Godot.Vector2 is ((Self.Y, -Self.X));
 
    function Floor (Self : Godot.Vector2) return Godot.Vector2 is
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Call_Builtin (Vector2_Floor_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "floor", 2428350749,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Floor;
-
-   Vector2_Ceil_Method : Runtime.Builtin_Method_Cache;
+     ((Float'Floor (Self.X), Float'Floor (Self.Y)));
 
    function Ceil (Self : Godot.Vector2) return Godot.Vector2 is
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Call_Builtin (Vector2_Ceil_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "ceil", 2428350749,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Ceil;
-
-   Vector2_Round_Method : Runtime.Builtin_Method_Cache;
+     ((Float'Ceiling (Self.X), Float'Ceiling (Self.Y)));
 
    function Round (Self : Godot.Vector2) return Godot.Vector2 is
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Call_Builtin (Vector2_Round_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "round", 2428350749,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Round;
+     ((Float'Rounding (Self.X), Float'Rounding (Self.Y)));
 
-   Vector2_Aspect_Method : Runtime.Builtin_Method_Cache;
-
-   function Aspect (Self : Godot.Vector2) return Long_Float is
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Vector2_Aspect_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "aspect", 466405837,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Aspect;
-
-   Vector2_Dot_Method : Runtime.Builtin_Method_Cache;
+   function Aspect (Self : Godot.Vector2) return Long_Float is (Long_Float (Self.X / Self.Y));
 
    function Dot (Self : Godot.Vector2; With_Value : Godot.Vector2) return Long_Float is
-      With_Value_Argument : aliased constant Godot.Vector2 := With_Value;
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Vector2_Dot_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "dot", 3819070308,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
-   end Dot;
-
-   Vector2_Slide_Method : Runtime.Builtin_Method_Cache;
+     (Long_Float (Self.X * With_Value.X + Self.Y * With_Value.Y));
 
    function Slide (Self : Godot.Vector2; N : Godot.Vector2) return Godot.Vector2 is
-      N_Argument : aliased constant Godot.Vector2 := N;
-      Result : aliased Godot.Vector2;
+      D : constant Float := Math.Dot2 (Self, N);
    begin
-      Runtime.Call_Builtin (Vector2_Slide_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "slide", 2026743667,
-         Self'Address, [N_Argument'Address], Result'Address);
-      return Result;
+      return (Self.X - N.X * D, Self.Y - N.Y * D);
    end Slide;
 
-   Vector2_Bounce_Method : Runtime.Builtin_Method_Cache;
-
    function Bounce (Self : Godot.Vector2; N : Godot.Vector2) return Godot.Vector2 is
-      N_Argument : aliased constant Godot.Vector2 := N;
-      Result : aliased Godot.Vector2;
+      R : constant Godot.Vector2 := Reflect (Self, N);
    begin
-      Runtime.Call_Builtin (Vector2_Bounce_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "bounce", 2026743667,
-         Self'Address, [N_Argument'Address], Result'Address);
-      return Result;
+      return (-R.X, -R.Y);
    end Bounce;
 
-   Vector2_Reflect_Method : Runtime.Builtin_Method_Cache;
-
    function Reflect (Self : Godot.Vector2; Line : Godot.Vector2) return Godot.Vector2 is
-      Line_Argument : aliased constant Godot.Vector2 := Line;
-      Result : aliased Godot.Vector2;
+      D : constant Float := Math.Dot2 (Self, Line);
    begin
-      Runtime.Call_Builtin (Vector2_Reflect_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "reflect", 2026743667,
-         Self'Address, [Line_Argument'Address], Result'Address);
-      return Result;
+      return ((2.0 * Line.X) * D - Self.X, (2.0 * Line.Y) * D - Self.Y);
    end Reflect;
 
-   Vector2_Cross_Method : Runtime.Builtin_Method_Cache;
-
    function Cross (Self : Godot.Vector2; With_Value : Godot.Vector2) return Long_Float is
-      With_Value_Argument : aliased constant Godot.Vector2 := With_Value;
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Vector2_Cross_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "cross", 3819070308,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
-   end Cross;
-
-   Vector2_Abs_Value_Method : Runtime.Builtin_Method_Cache;
+     (Long_Float (Self.X * With_Value.Y - Self.Y * With_Value.X));
 
    function Abs_Value (Self : Godot.Vector2) return Godot.Vector2 is
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Call_Builtin (Vector2_Abs_Value_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "abs", 2428350749,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Abs_Value;
-
-   Vector2_Sign_Method : Runtime.Builtin_Method_Cache;
+     ((abs Self.X, abs Self.Y));
 
    function Sign (Self : Godot.Vector2) return Godot.Vector2 is
-      Result : aliased Godot.Vector2;
+     ((Math.Sign (Self.X), Math.Sign (Self.Y)));
+
+   function Clamp (Self : Godot.Vector2; Min : Godot.Vector2; Max : Godot.Vector2) return Godot.Vector2 is
+     ((Math.Clamp (Self.X, Min.X, Max.X), Math.Clamp (Self.Y, Min.Y, Max.Y)));
+
+   function Clampf (Self : Godot.Vector2; Min : Long_Float; Max : Long_Float) return Godot.Vector2 is
+      Low : constant Float := Float (Min);
+      High : constant Float := Float (Max);
    begin
-      Runtime.Call_Builtin (Vector2_Sign_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "sign", 2428350749,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Sign;
-
-   Vector2_Clamp_Method : Runtime.Builtin_Method_Cache;
-
-   function Clamp
-     (Self : Godot.Vector2;
-      Min  : Godot.Vector2;
-      Max  : Godot.Vector2) return Godot.Vector2 is
-      Min_Argument : aliased constant Godot.Vector2 := Min;
-      Max_Argument : aliased constant Godot.Vector2 := Max;
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Call_Builtin (Vector2_Clamp_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "clamp", 318031021,
-         Self'Address, [Min_Argument'Address, Max_Argument'Address], Result'Address);
-      return Result;
-   end Clamp;
-
-   Vector2_Clampf_Method : Runtime.Builtin_Method_Cache;
-
-   function Clampf
-     (Self : Godot.Vector2;
-      Min  : Long_Float;
-      Max  : Long_Float) return Godot.Vector2 is
-      Min_Argument : aliased constant Long_Float := Min;
-      Max_Argument : aliased constant Long_Float := Max;
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Call_Builtin (Vector2_Clampf_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "clampf", 3464402636,
-         Self'Address, [Min_Argument'Address, Max_Argument'Address], Result'Address);
-      return Result;
+      return (Math.Clamp (Self.X, Low, High), Math.Clamp (Self.Y, Low, High));
    end Clampf;
 
-   Vector2_Snapped_Method : Runtime.Builtin_Method_Cache;
-
    function Snapped (Self : Godot.Vector2; Step : Godot.Vector2) return Godot.Vector2 is
-      Step_Argument : aliased constant Godot.Vector2 := Step;
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Call_Builtin (Vector2_Snapped_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "snapped", 2026743667,
-         Self'Address, [Step_Argument'Address], Result'Address);
-      return Result;
-   end Snapped;
-
-   Vector2_Snappedf_Method : Runtime.Builtin_Method_Cache;
+     ((Math.Snapped (Self.X, Step.X), Math.Snapped (Self.Y, Step.Y)));
 
    function Snappedf (Self : Godot.Vector2; Step : Long_Float) return Godot.Vector2 is
-      Step_Argument : aliased constant Long_Float := Step;
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Call_Builtin (Vector2_Snappedf_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "snappedf", 2544004089,
-         Self'Address, [Step_Argument'Address], Result'Address);
-      return Result;
-   end Snappedf;
-
-   Vector2_Min_Method : Runtime.Builtin_Method_Cache;
+     ((Math.Snapped (Self.X, Float (Step)), Math.Snapped (Self.Y, Float (Step))));
 
    function Min (Self : Godot.Vector2; With_Value : Godot.Vector2) return Godot.Vector2 is
-      With_Value_Argument : aliased constant Godot.Vector2 := With_Value;
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Call_Builtin (Vector2_Min_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "min", 2026743667,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
-   end Min;
-
-   Vector2_Minf_Method : Runtime.Builtin_Method_Cache;
+     ((Math.Min (Self.X, With_Value.X), Math.Min (Self.Y, With_Value.Y)));
 
    function Minf (Self : Godot.Vector2; With_Value : Long_Float) return Godot.Vector2 is
-      With_Value_Argument : aliased constant Long_Float := With_Value;
-      Result : aliased Godot.Vector2;
+      S : constant Float := Float (With_Value);
    begin
-      Runtime.Call_Builtin (Vector2_Minf_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "minf", 2544004089,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
+      return (Math.Min (Self.X, S), Math.Min (Self.Y, S));
    end Minf;
 
-   Vector2_Max_Method : Runtime.Builtin_Method_Cache;
-
    function Max (Self : Godot.Vector2; With_Value : Godot.Vector2) return Godot.Vector2 is
-      With_Value_Argument : aliased constant Godot.Vector2 := With_Value;
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Call_Builtin (Vector2_Max_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "max", 2026743667,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
-   end Max;
-
-   Vector2_Maxf_Method : Runtime.Builtin_Method_Cache;
+     ((Math.Max (Self.X, With_Value.X), Math.Max (Self.Y, With_Value.Y)));
 
    function Maxf (Self : Godot.Vector2; With_Value : Long_Float) return Godot.Vector2 is
-      With_Value_Argument : aliased constant Long_Float := With_Value;
-      Result : aliased Godot.Vector2;
+      S : constant Float := Float (With_Value);
    begin
-      Runtime.Call_Builtin (Vector2_Maxf_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "maxf", 2544004089,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
+      return (Math.Max (Self.X, S), Math.Max (Self.Y, S));
    end Maxf;
 
-   Vector2_From_Angle_Method : Runtime.Builtin_Method_Cache;
-
    function From_Angle (Angle : Long_Float) return Godot.Vector2 is
-      Angle_Argument : aliased constant Long_Float := Angle;
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Call_Builtin (Vector2_From_Angle_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, "from_angle", 889263119,
-         System.Null_Address, [Angle_Argument'Address], Result'Address);
-      return Result;
-   end From_Angle;
-
-   Vector2_NEGATE_Unary : Runtime.Operator_Cache;
+     ((Math.Cos (Float (Angle)), Math.Sin (Float (Angle))));
 
    function "-" (Left : Godot.Vector2) return Godot.Vector2 is
-      Left_Argument : aliased constant Godot.Vector2 := Left;
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Evaluate (Vector2_NEGATE_Unary, Thin.GDEXTENSION_VARIANT_OP_NEGATE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, Thin.GDEXTENSION_VARIANT_TYPE_NIL, Left_Argument'Address,
-         System.Null_Address, Result'Address);
-      return Result;
-   end "-";
-
-   Vector2_POSITIVE_Unary : Runtime.Operator_Cache;
+     ((-Left.X, -Left.Y));
 
    function "+" (Left : Godot.Vector2) return Godot.Vector2 is
-      Left_Argument : aliased constant Godot.Vector2 := Left;
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Evaluate (Vector2_POSITIVE_Unary, Thin.GDEXTENSION_VARIANT_OP_POSITIVE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, Thin.GDEXTENSION_VARIANT_TYPE_NIL, Left_Argument'Address,
-         System.Null_Address, Result'Address);
-      return Result;
-   end "+";
-
-   Vector2_MULTIPLY_int : Runtime.Operator_Cache;
+     (Left);
 
    function "*" (Left : Godot.Vector2; Right : Long_Long_Integer) return Godot.Vector2 is
-      Left_Argument : aliased constant Godot.Vector2 := Left;
-      Right_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Right);
-      Result : aliased Godot.Vector2;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Vector2_MULTIPLY_int, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, Thin.GDEXTENSION_VARIANT_TYPE_INT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.X * S, Left.Y * S);
    end "*";
-
-   Vector2_DIVIDE_int : Runtime.Operator_Cache;
 
    function "/" (Left : Godot.Vector2; Right : Long_Long_Integer) return Godot.Vector2 is
-      Left_Argument : aliased constant Godot.Vector2 := Left;
-      Right_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Right);
-      Result : aliased Godot.Vector2;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Vector2_DIVIDE_int, Thin.GDEXTENSION_VARIANT_OP_DIVIDE, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2,
-         Thin.GDEXTENSION_VARIANT_TYPE_INT, Left_Argument'Address, Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.X / S, Left.Y / S);
    end "/";
-
-   Vector2_MULTIPLY_float : Runtime.Operator_Cache;
 
    function "*" (Left : Godot.Vector2; Right : Long_Float) return Godot.Vector2 is
-      Left_Argument : aliased constant Godot.Vector2 := Left;
-      Right_Argument : aliased constant Long_Float := Right;
-      Result : aliased Godot.Vector2;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Vector2_MULTIPLY_float, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.X * S, Left.Y * S);
    end "*";
-
-   Vector2_DIVIDE_float : Runtime.Operator_Cache;
 
    function "/" (Left : Godot.Vector2; Right : Long_Float) return Godot.Vector2 is
-      Left_Argument : aliased constant Godot.Vector2 := Left;
-      Right_Argument : aliased constant Long_Float := Right;
-      Result : aliased Godot.Vector2;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Vector2_DIVIDE_float, Thin.GDEXTENSION_VARIANT_OP_DIVIDE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.X / S, Left.Y / S);
    end "/";
-
-   Vector2_LESS_Vector2 : Runtime.Operator_Cache;
 
    function "<" (Left : Godot.Vector2; Right : Godot.Vector2) return Boolean is
-      Left_Argument : aliased constant Godot.Vector2 := Left;
-      Right_Argument : aliased constant Godot.Vector2 := Right;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Evaluate (Vector2_LESS_Vector2, Thin.GDEXTENSION_VARIANT_OP_LESS, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, Left_Argument'Address, Right_Argument'Address, Result'Address);
-      return Result /= 0;
-   end "<";
-
-   Vector2_LESS_EQUAL_Vector2 : Runtime.Operator_Cache;
+     ((if Left.X = Right.X then Left.Y < Right.Y else Left.X < Right.X));
 
    function "<=" (Left : Godot.Vector2; Right : Godot.Vector2) return Boolean is
-      Left_Argument : aliased constant Godot.Vector2 := Left;
-      Right_Argument : aliased constant Godot.Vector2 := Right;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Evaluate (Vector2_LESS_EQUAL_Vector2, Thin.GDEXTENSION_VARIANT_OP_LESS_EQUAL,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result /= 0;
-   end "<=";
-
-   Vector2_GREATER_Vector2 : Runtime.Operator_Cache;
+     ((if Left.X = Right.X then Left.Y <= Right.Y else Left.X < Right.X));
 
    function ">" (Left : Godot.Vector2; Right : Godot.Vector2) return Boolean is
-      Left_Argument : aliased constant Godot.Vector2 := Left;
-      Right_Argument : aliased constant Godot.Vector2 := Right;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Evaluate (Vector2_GREATER_Vector2, Thin.GDEXTENSION_VARIANT_OP_GREATER,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result /= 0;
-   end ">";
-
-   Vector2_GREATER_EQUAL_Vector2 : Runtime.Operator_Cache;
+     ((if Left.X = Right.X then Left.Y > Right.Y else Left.X > Right.X));
 
    function ">=" (Left : Godot.Vector2; Right : Godot.Vector2) return Boolean is
-      Left_Argument : aliased constant Godot.Vector2 := Left;
-      Right_Argument : aliased constant Godot.Vector2 := Right;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Evaluate (Vector2_GREATER_EQUAL_Vector2, Thin.GDEXTENSION_VARIANT_OP_GREATER_EQUAL,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result /= 0;
-   end ">=";
-
-   Vector2_ADD_Vector2 : Runtime.Operator_Cache;
+     ((if Left.X = Right.X then Left.Y >= Right.Y else Left.X > Right.X));
 
    function "+" (Left : Godot.Vector2; Right : Godot.Vector2) return Godot.Vector2 is
-      Left_Argument : aliased constant Godot.Vector2 := Left;
-      Right_Argument : aliased constant Godot.Vector2 := Right;
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Evaluate (Vector2_ADD_Vector2, Thin.GDEXTENSION_VARIANT_OP_ADD, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, Left_Argument'Address, Right_Argument'Address, Result'Address);
-      return Result;
-   end "+";
-
-   Vector2_SUBTRACT_Vector2 : Runtime.Operator_Cache;
+     ((Left.X + Right.X, Left.Y + Right.Y));
 
    function "-" (Left : Godot.Vector2; Right : Godot.Vector2) return Godot.Vector2 is
-      Left_Argument : aliased constant Godot.Vector2 := Left;
-      Right_Argument : aliased constant Godot.Vector2 := Right;
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Evaluate (Vector2_SUBTRACT_Vector2, Thin.GDEXTENSION_VARIANT_OP_SUBTRACT,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "-";
-
-   Vector2_MULTIPLY_Vector2 : Runtime.Operator_Cache;
+     ((Left.X - Right.X, Left.Y - Right.Y));
 
    function "*" (Left : Godot.Vector2; Right : Godot.Vector2) return Godot.Vector2 is
-      Left_Argument : aliased constant Godot.Vector2 := Left;
-      Right_Argument : aliased constant Godot.Vector2 := Right;
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Evaluate (Vector2_MULTIPLY_Vector2, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
-
-   Vector2_DIVIDE_Vector2 : Runtime.Operator_Cache;
+     ((Left.X * Right.X, Left.Y * Right.Y));
 
    function "/" (Left : Godot.Vector2; Right : Godot.Vector2) return Godot.Vector2 is
-      Left_Argument : aliased constant Godot.Vector2 := Left;
-      Right_Argument : aliased constant Godot.Vector2 := Right;
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Evaluate (Vector2_DIVIDE_Vector2, Thin.GDEXTENSION_VARIANT_OP_DIVIDE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "/";
-
-   Vector2_MULTIPLY_Transform2D : Runtime.Operator_Cache;
+     ((Left.X / Right.X, Left.Y / Right.Y));
 
    function "*" (Left : Godot.Vector2; Right : Godot.Transform2D) return Godot.Vector2 is
-      Left_Argument : aliased constant Godot.Vector2 := Left;
-      Right_Argument : aliased constant Godot.Transform2D := Right;
-      Result : aliased Godot.Vector2;
+      V : constant Godot.Vector2 := (Left.X - Right.Origin.X, Left.Y - Right.Origin.Y);
    begin
-      Runtime.Evaluate (Vector2_MULTIPLY_Transform2D, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM2D, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Math.Dot2 (Right.X, V), Math.Dot2 (Right.Y, V));
    end "*";
 
-   Vector2i_Constructor_2 : Runtime.Constructor_Cache;
+   --  Vector2i, Vector3i and Vector4i, beyond the componentwise
 
    function To_Vector2i (From : Godot.Vector2) return Godot.Vector2i is
-      From_Argument : aliased constant Godot.Vector2 := From;
-   begin
-      return Result : Godot.Vector2i do
-         Runtime.Construct (Vector2i_Constructor_2, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, 2, Result'Address,
-            [From_Argument'Address]);
-      end return;
-   end To_Vector2i;
+     ((Integer (Float'Truncation (From.X)), Integer (Float'Truncation (From.Y))));
 
-   Vector2i_Aspect_Method : Runtime.Builtin_Method_Cache;
+   --  Vector3i
 
-   function Aspect (Self : Godot.Vector2i) return Long_Float is
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Vector2i_Aspect_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, "aspect", 466405837,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Aspect;
+   function Aspect (Self : Godot.Vector2i) return Long_Float is (Long_Float (Float (Self.X) / Float (Self.Y)));
 
-   Vector2i_Max_Axis_Index_Method : Runtime.Builtin_Method_Cache;
+   function Max_Axis_Index (Self : Godot.Vector2i) return Long_Long_Integer is (if Self.X < Self.Y then 1 else 0);
 
-   function Max_Axis_Index (Self : Godot.Vector2i) return Long_Long_Integer is
-      Result : aliased Interfaces.Integer_64 := 0;
-   begin
-      Runtime.Call_Builtin (Vector2i_Max_Axis_Index_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, "max_axis_index",
-         3173160232, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Long_Long_Integer (Result);
-   end Max_Axis_Index;
-
-   Vector2i_Min_Axis_Index_Method : Runtime.Builtin_Method_Cache;
-
-   function Min_Axis_Index (Self : Godot.Vector2i) return Long_Long_Integer is
-      Result : aliased Interfaces.Integer_64 := 0;
-   begin
-      Runtime.Call_Builtin (Vector2i_Min_Axis_Index_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, "min_axis_index",
-         3173160232, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Long_Long_Integer (Result);
-   end Min_Axis_Index;
-
-   Vector2i_Distance_To_Method : Runtime.Builtin_Method_Cache;
+   function Min_Axis_Index (Self : Godot.Vector2i) return Long_Long_Integer is (if Self.X < Self.Y then 0 else 1);
 
    function Distance_To (Self : Godot.Vector2i; To : Godot.Vector2i) return Long_Float is
-      To_Argument : aliased constant Godot.Vector2i := To;
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Vector2i_Distance_To_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, "distance_to",
-         707501214, Self'Address, [To_Argument'Address], Result'Address);
-      return Result;
-   end Distance_To;
-
-   Vector2i_Distance_Squared_To_Method : Runtime.Builtin_Method_Cache;
+     (Math.Sqrt (Long_Float (Long_Long_Integer (To.X - Self.X) * Long_Long_Integer (To.X - Self.X)
+       + Long_Long_Integer (To.Y - Self.Y) * Long_Long_Integer (To.Y - Self.Y))));
 
    function Distance_Squared_To (Self : Godot.Vector2i; To : Godot.Vector2i) return Long_Long_Integer is
-      To_Argument : aliased constant Godot.Vector2i := To;
-      Result : aliased Interfaces.Integer_64 := 0;
-   begin
-      Runtime.Call_Builtin (Vector2i_Distance_Squared_To_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I,
-         "distance_squared_to", 1130029528, Self'Address, [To_Argument'Address], Result'Address);
-      return Long_Long_Integer (Result);
-   end Distance_Squared_To;
-
-   Vector2i_Length_Method : Runtime.Builtin_Method_Cache;
+     (Long_Long_Integer (To.X - Self.X) * Long_Long_Integer (To.X - Self.X)
+       + Long_Long_Integer (To.Y - Self.Y) * Long_Long_Integer (To.Y - Self.Y));
 
    function Length (Self : Godot.Vector2i) return Long_Float is
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Vector2i_Length_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, "length", 466405837,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Length;
-
-   Vector2i_Length_Squared_Method : Runtime.Builtin_Method_Cache;
+     (Math.Sqrt (Long_Float (Long_Long_Integer (Self.X) * Long_Long_Integer (Self.X)
+       + Long_Long_Integer (Self.Y) * Long_Long_Integer (Self.Y))));
 
    function Length_Squared (Self : Godot.Vector2i) return Long_Long_Integer is
-      Result : aliased Interfaces.Integer_64 := 0;
-   begin
-      Runtime.Call_Builtin (Vector2i_Length_Squared_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, "length_squared",
-         3173160232, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Long_Long_Integer (Result);
-   end Length_Squared;
-
-   Vector2i_Sign_Method : Runtime.Builtin_Method_Cache;
+     (Long_Long_Integer (Self.X) * Long_Long_Integer (Self.X)
+       + Long_Long_Integer (Self.Y) * Long_Long_Integer (Self.Y));
 
    function Sign (Self : Godot.Vector2i) return Godot.Vector2i is
-      Result : aliased Godot.Vector2i;
-   begin
-      Runtime.Call_Builtin (Vector2i_Sign_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, "sign", 3444277866,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Sign;
-
-   Vector2i_Abs_Value_Method : Runtime.Builtin_Method_Cache;
+     ((Integer (Math.Sign (Float (Self.X))), Integer (Math.Sign (Float (Self.Y)))));
 
    function Abs_Value (Self : Godot.Vector2i) return Godot.Vector2i is
-      Result : aliased Godot.Vector2i;
+     ((abs Self.X, abs Self.Y));
+
+   function Clamp (Self : Godot.Vector2i; Min : Godot.Vector2i; Max : Godot.Vector2i) return Godot.Vector2i is
+     ((Math.Clamp (Self.X, Min.X, Max.X), Math.Clamp (Self.Y, Min.Y, Max.Y)));
+
+   function Clampi (Self : Godot.Vector2i; Min : Long_Long_Integer; Max : Long_Long_Integer) return Godot.Vector2i is
+      Low : constant Integer := Integer (Min);
+      High : constant Integer := Integer (Max);
    begin
-      Runtime.Call_Builtin (Vector2i_Abs_Value_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, "abs", 3444277866,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Abs_Value;
-
-   Vector2i_Clamp_Method : Runtime.Builtin_Method_Cache;
-
-   function Clamp
-     (Self : Godot.Vector2i;
-      Min  : Godot.Vector2i;
-      Max  : Godot.Vector2i) return Godot.Vector2i is
-      Min_Argument : aliased constant Godot.Vector2i := Min;
-      Max_Argument : aliased constant Godot.Vector2i := Max;
-      Result : aliased Godot.Vector2i;
-   begin
-      Runtime.Call_Builtin (Vector2i_Clamp_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, "clamp", 186568249,
-         Self'Address, [Min_Argument'Address, Max_Argument'Address], Result'Address);
-      return Result;
-   end Clamp;
-
-   Vector2i_Clampi_Method : Runtime.Builtin_Method_Cache;
-
-   function Clampi
-     (Self : Godot.Vector2i;
-      Min  : Long_Long_Integer;
-      Max  : Long_Long_Integer) return Godot.Vector2i is
-      Min_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Min);
-      Max_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Max);
-      Result : aliased Godot.Vector2i;
-   begin
-      Runtime.Call_Builtin (Vector2i_Clampi_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, "clampi", 3686769569,
-         Self'Address, [Min_Argument'Address, Max_Argument'Address], Result'Address);
-      return Result;
+      return (Math.Clamp (Self.X, Low, High), Math.Clamp (Self.Y, Low, High));
    end Clampi;
 
-   Vector2i_Snapped_Method : Runtime.Builtin_Method_Cache;
-
    function Snapped (Self : Godot.Vector2i; Step : Godot.Vector2i) return Godot.Vector2i is
-      Step_Argument : aliased constant Godot.Vector2i := Step;
-      Result : aliased Godot.Vector2i;
-   begin
-      Runtime.Call_Builtin (Vector2i_Snapped_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, "snapped", 1735278196,
-         Self'Address, [Step_Argument'Address], Result'Address);
-      return Result;
-   end Snapped;
-
-   Vector2i_Snappedi_Method : Runtime.Builtin_Method_Cache;
+     ((Math.Snapped (Self.X, Step.X), Math.Snapped (Self.Y, Step.Y)));
 
    function Snappedi (Self : Godot.Vector2i; Step : Long_Long_Integer) return Godot.Vector2i is
-      Step_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Step);
-      Result : aliased Godot.Vector2i;
+      S : constant Integer := Integer (Step);
    begin
-      Runtime.Call_Builtin (Vector2i_Snappedi_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, "snappedi", 2161988953,
-         Self'Address, [Step_Argument'Address], Result'Address);
-      return Result;
+      return (Math.Snapped (Self.X, S), Math.Snapped (Self.Y, S));
    end Snappedi;
 
-   Vector2i_Min_Method : Runtime.Builtin_Method_Cache;
-
    function Min (Self : Godot.Vector2i; With_Value : Godot.Vector2i) return Godot.Vector2i is
-      With_Value_Argument : aliased constant Godot.Vector2i := With_Value;
-      Result : aliased Godot.Vector2i;
-   begin
-      Runtime.Call_Builtin (Vector2i_Min_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, "min", 1735278196,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
-   end Min;
-
-   Vector2i_Mini_Method : Runtime.Builtin_Method_Cache;
+     ((Integer'Min (Self.X, With_Value.X), Integer'Min (Self.Y, With_Value.Y)));
 
    function Mini (Self : Godot.Vector2i; With_Value : Long_Long_Integer) return Godot.Vector2i is
-      With_Value_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (With_Value);
-      Result : aliased Godot.Vector2i;
+      S : constant Integer := Integer (With_Value);
    begin
-      Runtime.Call_Builtin (Vector2i_Mini_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, "mini", 2161988953,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
+      return (Integer'Min (Self.X, S), Integer'Min (Self.Y, S));
    end Mini;
 
-   Vector2i_Max_Method : Runtime.Builtin_Method_Cache;
-
    function Max (Self : Godot.Vector2i; With_Value : Godot.Vector2i) return Godot.Vector2i is
-      With_Value_Argument : aliased constant Godot.Vector2i := With_Value;
-      Result : aliased Godot.Vector2i;
-   begin
-      Runtime.Call_Builtin (Vector2i_Max_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, "max", 1735278196,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
-   end Max;
-
-   Vector2i_Maxi_Method : Runtime.Builtin_Method_Cache;
+     ((Integer'Max (Self.X, With_Value.X), Integer'Max (Self.Y, With_Value.Y)));
 
    function Maxi (Self : Godot.Vector2i; With_Value : Long_Long_Integer) return Godot.Vector2i is
-      With_Value_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (With_Value);
-      Result : aliased Godot.Vector2i;
+      S : constant Integer := Integer (With_Value);
    begin
-      Runtime.Call_Builtin (Vector2i_Maxi_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, "maxi", 2161988953,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
+      return (Integer'Max (Self.X, S), Integer'Max (Self.Y, S));
    end Maxi;
 
-   Vector2i_NEGATE_Unary : Runtime.Operator_Cache;
-
    function "-" (Left : Godot.Vector2i) return Godot.Vector2i is
-      Left_Argument : aliased constant Godot.Vector2i := Left;
-      Result : aliased Godot.Vector2i;
-   begin
-      Runtime.Evaluate (Vector2i_NEGATE_Unary, Thin.GDEXTENSION_VARIANT_OP_NEGATE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, Thin.GDEXTENSION_VARIANT_TYPE_NIL, Left_Argument'Address,
-         System.Null_Address, Result'Address);
-      return Result;
-   end "-";
-
-   Vector2i_POSITIVE_Unary : Runtime.Operator_Cache;
+     ((-Left.X, -Left.Y));
 
    function "+" (Left : Godot.Vector2i) return Godot.Vector2i is
-      Left_Argument : aliased constant Godot.Vector2i := Left;
-      Result : aliased Godot.Vector2i;
-   begin
-      Runtime.Evaluate (Vector2i_POSITIVE_Unary, Thin.GDEXTENSION_VARIANT_OP_POSITIVE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, Thin.GDEXTENSION_VARIANT_TYPE_NIL, Left_Argument'Address,
-         System.Null_Address, Result'Address);
-      return Result;
-   end "+";
-
-   Vector2i_MULTIPLY_int : Runtime.Operator_Cache;
+     (Left);
 
    function "*" (Left : Godot.Vector2i; Right : Long_Long_Integer) return Godot.Vector2i is
-      Left_Argument : aliased constant Godot.Vector2i := Left;
-      Right_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Right);
-      Result : aliased Godot.Vector2i;
+      S : constant Integer := Integer (Right);
    begin
-      Runtime.Evaluate (Vector2i_MULTIPLY_int, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, Thin.GDEXTENSION_VARIANT_TYPE_INT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.X * S, Left.Y * S);
    end "*";
-
-   Vector2i_DIVIDE_int : Runtime.Operator_Cache;
 
    function "/" (Left : Godot.Vector2i; Right : Long_Long_Integer) return Godot.Vector2i is
-      Left_Argument : aliased constant Godot.Vector2i := Left;
-      Right_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Right);
-      Result : aliased Godot.Vector2i;
+      S : constant Integer := Integer (Right);
    begin
-      Runtime.Evaluate (Vector2i_DIVIDE_int, Thin.GDEXTENSION_VARIANT_OP_DIVIDE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, Thin.GDEXTENSION_VARIANT_TYPE_INT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.X / S, Left.Y / S);
    end "/";
-
-   Vector2i_MODULE_int : Runtime.Operator_Cache;
 
    function "rem" (Left : Godot.Vector2i; Right : Long_Long_Integer) return Godot.Vector2i is
-      Left_Argument : aliased constant Godot.Vector2i := Left;
-      Right_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Right);
-      Result : aliased Godot.Vector2i;
+      S : constant Integer := Integer (Right);
    begin
-      Runtime.Evaluate (Vector2i_MODULE_int, Thin.GDEXTENSION_VARIANT_OP_MODULE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, Thin.GDEXTENSION_VARIANT_TYPE_INT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.X rem S, Left.Y rem S);
    end "rem";
-
-   Vector2i_MULTIPLY_float : Runtime.Operator_Cache;
 
    function "*" (Left : Godot.Vector2i; Right : Long_Float) return Godot.Vector2 is
-      Left_Argument : aliased constant Godot.Vector2i := Left;
-      Right_Argument : aliased constant Long_Float := Right;
-      Result : aliased Godot.Vector2;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Vector2i_MULTIPLY_float, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Float (Left.X) * S, Float (Left.Y) * S);
    end "*";
-
-   Vector2i_DIVIDE_float : Runtime.Operator_Cache;
 
    function "/" (Left : Godot.Vector2i; Right : Long_Float) return Godot.Vector2 is
-      Left_Argument : aliased constant Godot.Vector2i := Left;
-      Right_Argument : aliased constant Long_Float := Right;
-      Result : aliased Godot.Vector2;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Vector2i_DIVIDE_float, Thin.GDEXTENSION_VARIANT_OP_DIVIDE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Float (Left.X) / S, Float (Left.Y) / S);
    end "/";
-
-   Vector2i_LESS_Vector2i : Runtime.Operator_Cache;
 
    function "<" (Left : Godot.Vector2i; Right : Godot.Vector2i) return Boolean is
-      Left_Argument : aliased constant Godot.Vector2i := Left;
-      Right_Argument : aliased constant Godot.Vector2i := Right;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Evaluate (Vector2i_LESS_Vector2i, Thin.GDEXTENSION_VARIANT_OP_LESS,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result /= 0;
-   end "<";
-
-   Vector2i_LESS_EQUAL_Vector2i : Runtime.Operator_Cache;
+     ((if Left.X = Right.X then Left.Y < Right.Y else Left.X < Right.X));
 
    function "<=" (Left : Godot.Vector2i; Right : Godot.Vector2i) return Boolean is
-      Left_Argument : aliased constant Godot.Vector2i := Left;
-      Right_Argument : aliased constant Godot.Vector2i := Right;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Evaluate (Vector2i_LESS_EQUAL_Vector2i, Thin.GDEXTENSION_VARIANT_OP_LESS_EQUAL,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result /= 0;
-   end "<=";
-
-   Vector2i_GREATER_Vector2i : Runtime.Operator_Cache;
+     ((if Left.X = Right.X then Left.Y <= Right.Y else Left.X < Right.X));
 
    function ">" (Left : Godot.Vector2i; Right : Godot.Vector2i) return Boolean is
-      Left_Argument : aliased constant Godot.Vector2i := Left;
-      Right_Argument : aliased constant Godot.Vector2i := Right;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Evaluate (Vector2i_GREATER_Vector2i, Thin.GDEXTENSION_VARIANT_OP_GREATER,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result /= 0;
-   end ">";
-
-   Vector2i_GREATER_EQUAL_Vector2i : Runtime.Operator_Cache;
+     ((if Left.X = Right.X then Left.Y > Right.Y else Left.X > Right.X));
 
    function ">=" (Left : Godot.Vector2i; Right : Godot.Vector2i) return Boolean is
-      Left_Argument : aliased constant Godot.Vector2i := Left;
-      Right_Argument : aliased constant Godot.Vector2i := Right;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Evaluate (Vector2i_GREATER_EQUAL_Vector2i, Thin.GDEXTENSION_VARIANT_OP_GREATER_EQUAL,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result /= 0;
-   end ">=";
-
-   Vector2i_ADD_Vector2i : Runtime.Operator_Cache;
+     ((if Left.X = Right.X then Left.Y >= Right.Y else Left.X > Right.X));
 
    function "+" (Left : Godot.Vector2i; Right : Godot.Vector2i) return Godot.Vector2i is
-      Left_Argument : aliased constant Godot.Vector2i := Left;
-      Right_Argument : aliased constant Godot.Vector2i := Right;
-      Result : aliased Godot.Vector2i;
-   begin
-      Runtime.Evaluate (Vector2i_ADD_Vector2i, Thin.GDEXTENSION_VARIANT_OP_ADD,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "+";
-
-   Vector2i_SUBTRACT_Vector2i : Runtime.Operator_Cache;
+     ((Left.X + Right.X, Left.Y + Right.Y));
 
    function "-" (Left : Godot.Vector2i; Right : Godot.Vector2i) return Godot.Vector2i is
-      Left_Argument : aliased constant Godot.Vector2i := Left;
-      Right_Argument : aliased constant Godot.Vector2i := Right;
-      Result : aliased Godot.Vector2i;
-   begin
-      Runtime.Evaluate (Vector2i_SUBTRACT_Vector2i, Thin.GDEXTENSION_VARIANT_OP_SUBTRACT,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "-";
-
-   Vector2i_MULTIPLY_Vector2i : Runtime.Operator_Cache;
+     ((Left.X - Right.X, Left.Y - Right.Y));
 
    function "*" (Left : Godot.Vector2i; Right : Godot.Vector2i) return Godot.Vector2i is
-      Left_Argument : aliased constant Godot.Vector2i := Left;
-      Right_Argument : aliased constant Godot.Vector2i := Right;
-      Result : aliased Godot.Vector2i;
-   begin
-      Runtime.Evaluate (Vector2i_MULTIPLY_Vector2i, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
-
-   Vector2i_DIVIDE_Vector2i : Runtime.Operator_Cache;
+     ((Left.X * Right.X, Left.Y * Right.Y));
 
    function "/" (Left : Godot.Vector2i; Right : Godot.Vector2i) return Godot.Vector2i is
-      Left_Argument : aliased constant Godot.Vector2i := Left;
-      Right_Argument : aliased constant Godot.Vector2i := Right;
-      Result : aliased Godot.Vector2i;
-   begin
-      Runtime.Evaluate (Vector2i_DIVIDE_Vector2i, Thin.GDEXTENSION_VARIANT_OP_DIVIDE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "/";
-
-   Vector2i_MODULE_Vector2i : Runtime.Operator_Cache;
+     ((Left.X / Right.X, Left.Y / Right.Y));
 
    function "rem" (Left : Godot.Vector2i; Right : Godot.Vector2i) return Godot.Vector2i is
-      Left_Argument : aliased constant Godot.Vector2i := Left;
-      Right_Argument : aliased constant Godot.Vector2i := Right;
-      Result : aliased Godot.Vector2i;
-   begin
-      Runtime.Evaluate (Vector2i_MODULE_Vector2i, Thin.GDEXTENSION_VARIANT_OP_MODULE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "rem";
+     ((Left.X rem Right.X, Left.Y rem Right.Y));
 
    Rect2_Constructor_2 : Runtime.Constructor_Cache;
 
@@ -4584,283 +4401,117 @@ package body Godot is
       return Result;
    end Abs_Value;
 
-   Vector3_Constructor_2 : Runtime.Constructor_Cache;
-
    function To_Vector3 (From : Godot.Vector3i) return Godot.Vector3 is
-      From_Argument : aliased constant Godot.Vector3i := From;
-   begin
-      return Result : Godot.Vector3 do
-         Runtime.Construct (Vector3_Constructor_2, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, 2, Result'Address,
-            [From_Argument'Address]);
-      end return;
-   end To_Vector3;
+     ((Float (From.X), Float (From.Y), Float (From.Z)));
 
-   Vector3_Min_Axis_Index_Method : Runtime.Builtin_Method_Cache;
+   --  Vector4
 
    function Min_Axis_Index (Self : Godot.Vector3) return Long_Long_Integer is
-      Result : aliased Interfaces.Integer_64 := 0;
-   begin
-      Runtime.Call_Builtin (Vector3_Min_Axis_Index_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "min_axis_index",
-         3173160232, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Long_Long_Integer (Result);
-   end Min_Axis_Index;
-
-   Vector3_Max_Axis_Index_Method : Runtime.Builtin_Method_Cache;
+     (if Self.X < Self.Y then (if Self.X < Self.Z then 0 else 2) else (if Self.Y < Self.Z then 1 else 2));
 
    function Max_Axis_Index (Self : Godot.Vector3) return Long_Long_Integer is
-      Result : aliased Interfaces.Integer_64 := 0;
-   begin
-      Runtime.Call_Builtin (Vector3_Max_Axis_Index_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "max_axis_index",
-         3173160232, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Long_Long_Integer (Result);
-   end Max_Axis_Index;
-
-   Vector3_Angle_To_Method : Runtime.Builtin_Method_Cache;
+     (if Self.X < Self.Y then (if Self.Y < Self.Z then 2 else 1) else (if Self.X < Self.Z then 2 else 0));
 
    function Angle_To (Self : Godot.Vector3; To : Godot.Vector3) return Long_Float is
-      To_Argument : aliased constant Godot.Vector3 := To;
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Vector3_Angle_To_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "angle_to", 1047977935,
-         Self'Address, [To_Argument'Address], Result'Address);
-      return Result;
-   end Angle_To;
+     (Long_Float (Math.Atan2 (Math.Length3 (Math.Cross3 (Self, To)), Math.Dot3 (Self, To))));
 
-   Vector3_Signed_Angle_To_Method : Runtime.Builtin_Method_Cache;
-
-   function Signed_Angle_To
-     (Self : Godot.Vector3;
-      To   : Godot.Vector3;
-      Axis : Godot.Vector3) return Long_Float is
-      To_Argument : aliased constant Godot.Vector3 := To;
-      Axis_Argument : aliased constant Godot.Vector3 := Axis;
-      Result : aliased Long_Float := 0.0;
+   function Signed_Angle_To (Self : Godot.Vector3; To : Godot.Vector3; Axis : Godot.Vector3) return Long_Float is
+      Cross_To : constant Godot.Vector3 := Math.Cross3 (Self, To);
+      Unsigned : constant Float := Math.Atan2 (Math.Length3 (Cross_To), Math.Dot3 (Self, To));
    begin
-      Runtime.Call_Builtin (Vector3_Signed_Angle_To_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "signed_angle_to",
-         2781412522, Self'Address, [To_Argument'Address, Axis_Argument'Address], Result'Address);
-      return Result;
+      return Long_Float (if Math.Dot3 (Cross_To, Axis) < 0.0 then -Unsigned else Unsigned);
    end Signed_Angle_To;
 
-   Vector3_Direction_To_Method : Runtime.Builtin_Method_Cache;
-
    function Direction_To (Self : Godot.Vector3; To : Godot.Vector3) return Godot.Vector3 is
-      To_Argument : aliased constant Godot.Vector3 := To;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Call_Builtin (Vector3_Direction_To_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "direction_to",
-         2923479887, Self'Address, [To_Argument'Address], Result'Address);
-      return Result;
-   end Direction_To;
-
-   Vector3_Distance_To_Method : Runtime.Builtin_Method_Cache;
+     (Math.Normalized (Godot.Vector3'(To.X - Self.X, To.Y - Self.Y, To.Z - Self.Z)));
 
    function Distance_To (Self : Godot.Vector3; To : Godot.Vector3) return Long_Float is
-      To_Argument : aliased constant Godot.Vector3 := To;
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Vector3_Distance_To_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "distance_to",
-         1047977935, Self'Address, [To_Argument'Address], Result'Address);
-      return Result;
-   end Distance_To;
-
-   Vector3_Distance_Squared_To_Method : Runtime.Builtin_Method_Cache;
+     (Long_Float (Math.Sqrt ((To.X - Self.X) * (To.X - Self.X) + (To.Y - Self.Y) * (To.Y - Self.Y)
+       + (To.Z - Self.Z) * (To.Z - Self.Z))));
 
    function Distance_Squared_To (Self : Godot.Vector3; To : Godot.Vector3) return Long_Float is
-      To_Argument : aliased constant Godot.Vector3 := To;
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Vector3_Distance_Squared_To_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3,
-         "distance_squared_to", 1047977935, Self'Address, [To_Argument'Address], Result'Address);
-      return Result;
-   end Distance_Squared_To;
-
-   Vector3_Length_Method : Runtime.Builtin_Method_Cache;
+     (Long_Float ((To.X - Self.X) * (To.X - Self.X) + (To.Y - Self.Y) * (To.Y - Self.Y)
+       + (To.Z - Self.Z) * (To.Z - Self.Z)));
 
    function Length (Self : Godot.Vector3) return Long_Float is
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Vector3_Length_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "length", 466405837,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Length;
-
-   Vector3_Length_Squared_Method : Runtime.Builtin_Method_Cache;
+     (Long_Float (Math.Sqrt (Self.X * Self.X + Self.Y * Self.Y + Self.Z * Self.Z)));
 
    function Length_Squared (Self : Godot.Vector3) return Long_Float is
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Vector3_Length_Squared_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "length_squared",
-         466405837, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Length_Squared;
-
-   Vector3_Limit_Length_Method : Runtime.Builtin_Method_Cache;
+     (Long_Float (Self.X * Self.X + Self.Y * Self.Y + Self.Z * Self.Z));
 
    function Limit_Length (Self : Godot.Vector3; Length : Long_Float := 1.0) return Godot.Vector3 is
-      Length_Argument : aliased constant Long_Float := Length;
-      Result : aliased Godot.Vector3;
+      L     : constant Float := Math.Length3 (Self);
+      Limit : constant Float := Float (Length);
    begin
-      Runtime.Call_Builtin (Vector3_Limit_Length_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "limit_length",
-         514930144, Self'Address, [Length_Argument'Address], Result'Address);
-      return Result;
+      if L > 0.0 and then Limit < L then
+         return ((Self.X / L) * Limit, (Self.Y / L) * Limit, (Self.Z / L) * Limit);
+      end if;
+      return Self;
    end Limit_Length;
 
-   Vector3_Normalized_Method : Runtime.Builtin_Method_Cache;
-
    function Normalized (Self : Godot.Vector3) return Godot.Vector3 is
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Call_Builtin (Vector3_Normalized_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "normalized",
-         1776574132, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Normalized;
-
-   Vector3_Is_Normalized_Method : Runtime.Builtin_Method_Cache;
+     (Math.Normalized (Self));
 
    function Is_Normalized (Self : Godot.Vector3) return Boolean is
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Call_Builtin (Vector3_Is_Normalized_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "is_normalized",
-         3918633141, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result /= 0;
-   end Is_Normalized;
-
-   Vector3_Is_Equal_Approx_Method : Runtime.Builtin_Method_Cache;
+     (Math.Is_Equal_Approx (Self.X * Self.X + Self.Y * Self.Y + Self.Z * Self.Z, 1.0, Math.UNIT_EPSILON));
 
    function Is_Equal_Approx (Self : Godot.Vector3; To : Godot.Vector3) return Boolean is
-      To_Argument : aliased constant Godot.Vector3 := To;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Call_Builtin (Vector3_Is_Equal_Approx_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "is_equal_approx",
-         1749054343, Self'Address, [To_Argument'Address], Result'Address);
-      return Result /= 0;
-   end Is_Equal_Approx;
-
-   Vector3_Is_Zero_Approx_Method : Runtime.Builtin_Method_Cache;
+     (Math.Is_Equal_Approx (Self.X, To.X) and then Math.Is_Equal_Approx (Self.Y, To.Y)
+       and then Math.Is_Equal_Approx (Self.Z, To.Z));
 
    function Is_Zero_Approx (Self : Godot.Vector3) return Boolean is
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Call_Builtin (Vector3_Is_Zero_Approx_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "is_zero_approx",
-         3918633141, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result /= 0;
-   end Is_Zero_Approx;
-
-   Vector3_Is_Finite_Method : Runtime.Builtin_Method_Cache;
+     (Math.Is_Zero_Approx (Self.X) and then Math.Is_Zero_Approx (Self.Y) and then Math.Is_Zero_Approx (Self.Z));
 
    function Is_Finite (Self : Godot.Vector3) return Boolean is
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Call_Builtin (Vector3_Is_Finite_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "is_finite", 3918633141,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result /= 0;
-   end Is_Finite;
-
-   Vector3_Inverse_Method : Runtime.Builtin_Method_Cache;
+     (Math.Is_Finite (Self.X) and then Math.Is_Finite (Self.Y) and then Math.Is_Finite (Self.Z));
 
    function Inverse (Self : Godot.Vector3) return Godot.Vector3 is
-      Result : aliased Godot.Vector3;
+     ((1.0 / Self.X, 1.0 / Self.Y, 1.0 / Self.Z));
+
+   function Clamp (Self : Godot.Vector3; Min : Godot.Vector3; Max : Godot.Vector3) return Godot.Vector3 is
+     ((Math.Clamp (Self.X, Min.X, Max.X), Math.Clamp (Self.Y, Min.Y, Max.Y), Math.Clamp (Self.Z, Min.Z, Max.Z)));
+
+   function Clampf (Self : Godot.Vector3; Min : Long_Float; Max : Long_Float) return Godot.Vector3 is
+      Low : constant Float := Float (Min);
+      High : constant Float := Float (Max);
    begin
-      Runtime.Call_Builtin (Vector3_Inverse_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "inverse", 1776574132,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Inverse;
-
-   Vector3_Clamp_Method : Runtime.Builtin_Method_Cache;
-
-   function Clamp
-     (Self : Godot.Vector3;
-      Min  : Godot.Vector3;
-      Max  : Godot.Vector3) return Godot.Vector3 is
-      Min_Argument : aliased constant Godot.Vector3 := Min;
-      Max_Argument : aliased constant Godot.Vector3 := Max;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Call_Builtin (Vector3_Clamp_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "clamp", 4145107892,
-         Self'Address, [Min_Argument'Address, Max_Argument'Address], Result'Address);
-      return Result;
-   end Clamp;
-
-   Vector3_Clampf_Method : Runtime.Builtin_Method_Cache;
-
-   function Clampf
-     (Self : Godot.Vector3;
-      Min  : Long_Float;
-      Max  : Long_Float) return Godot.Vector3 is
-      Min_Argument : aliased constant Long_Float := Min;
-      Max_Argument : aliased constant Long_Float := Max;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Call_Builtin (Vector3_Clampf_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "clampf", 2329594628,
-         Self'Address, [Min_Argument'Address, Max_Argument'Address], Result'Address);
-      return Result;
+      return (Math.Clamp (Self.X, Low, High), Math.Clamp (Self.Y, Low, High), Math.Clamp (Self.Z, Low, High));
    end Clampf;
 
-   Vector3_Snapped_Method : Runtime.Builtin_Method_Cache;
-
    function Snapped (Self : Godot.Vector3; Step : Godot.Vector3) return Godot.Vector3 is
-      Step_Argument : aliased constant Godot.Vector3 := Step;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Call_Builtin (Vector3_Snapped_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "snapped", 2923479887,
-         Self'Address, [Step_Argument'Address], Result'Address);
-      return Result;
-   end Snapped;
-
-   Vector3_Snappedf_Method : Runtime.Builtin_Method_Cache;
+     ((Math.Snapped (Self.X, Step.X), Math.Snapped (Self.Y, Step.Y), Math.Snapped (Self.Z, Step.Z)));
 
    function Snappedf (Self : Godot.Vector3; Step : Long_Float) return Godot.Vector3 is
-      Step_Argument : aliased constant Long_Float := Step;
-      Result : aliased Godot.Vector3;
+     ((Math.Snapped (Self.X, Float (Step)), Math.Snapped (Self.Y, Float (Step)), Math.Snapped (Self.Z, Float (Step))));
+
+   function Rotated (Self : Godot.Vector3; Axis : Godot.Vector3; Angle : Long_Float) return Godot.Vector3 is
+     (Math.Xform (Math.Axis_Angle (Axis, Float (Angle)), Self));
+
+   function Lerp (Self : Godot.Vector3; To : Godot.Vector3; Weight : Long_Float) return Godot.Vector3 is
+      W : constant Float := Float (Weight);
    begin
-      Runtime.Call_Builtin (Vector3_Snappedf_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "snappedf", 514930144,
-         Self'Address, [Step_Argument'Address], Result'Address);
-      return Result;
-   end Snappedf;
-
-   Vector3_Rotated_Method : Runtime.Builtin_Method_Cache;
-
-   function Rotated
-     (Self  : Godot.Vector3;
-      Axis  : Godot.Vector3;
-      Angle : Long_Float) return Godot.Vector3 is
-      Axis_Argument : aliased constant Godot.Vector3 := Axis;
-      Angle_Argument : aliased constant Long_Float := Angle;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Call_Builtin (Vector3_Rotated_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "rotated", 1682608829,
-         Self'Address, [Axis_Argument'Address, Angle_Argument'Address], Result'Address);
-      return Result;
-   end Rotated;
-
-   Vector3_Lerp_Method : Runtime.Builtin_Method_Cache;
-
-   function Lerp
-     (Self   : Godot.Vector3;
-      To     : Godot.Vector3;
-      Weight : Long_Float) return Godot.Vector3 is
-      To_Argument : aliased constant Godot.Vector3 := To;
-      Weight_Argument : aliased constant Long_Float := Weight;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Call_Builtin (Vector3_Lerp_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "lerp", 1682608829,
-         Self'Address, [To_Argument'Address, Weight_Argument'Address], Result'Address);
-      return Result;
+      return (Math.Lerp (Self.X, To.X, W), Math.Lerp (Self.Y, To.Y, W), Math.Lerp (Self.Z, To.Z, W));
    end Lerp;
 
-   Vector3_Slerp_Method : Runtime.Builtin_Method_Cache;
-
-   function Slerp
-     (Self   : Godot.Vector3;
-      To     : Godot.Vector3;
-      Weight : Long_Float) return Godot.Vector3 is
-      To_Argument : aliased constant Godot.Vector3 := To;
-      Weight_Argument : aliased constant Long_Float := Weight;
-      Result : aliased Godot.Vector3;
+   function Slerp (Self : Godot.Vector3; To : Godot.Vector3; Weight : Long_Float) return Godot.Vector3 is
+      W        : constant Float := Float (Weight);
+      Start_Sq : constant Float := Math.Dot3 (Self, Self);
+      End_Sq   : constant Float := Math.Dot3 (To, To);
+      Axis     : Godot.Vector3 := Math.Cross3 (Self, To);
+      Axis_Sq  : constant Float := Math.Dot3 (Axis, Axis);
    begin
-      Runtime.Call_Builtin (Vector3_Slerp_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "slerp", 1682608829,
-         Self'Address, [To_Argument'Address, Weight_Argument'Address], Result'Address);
-      return Result;
+      if Start_Sq = 0.0 or else End_Sq = 0.0 or else Axis_Sq = 0.0 then
+         return (Math.Lerp (Self.X, To.X, W), Math.Lerp (Self.Y, To.Y, W), Math.Lerp (Self.Z, To.Z, W));
+      end if;
+      declare
+         Axis_Length   : constant Float := Math.Sqrt (Axis_Sq);
+         Start_Length  : constant Float := Math.Sqrt (Start_Sq);
+         Result_Length : constant Float := Math.Lerp (Start_Length, Math.Sqrt (End_Sq), W);
+         Angle         : constant Float := Math.Atan2 (Axis_Length, Math.Dot3 (Self, To));
+      begin
+         Axis := (Axis.X / Axis_Length, Axis.Y / Axis_Length, Axis.Z / Axis_Length);
+         return Math.Scale3 (Math.Xform (Math.Axis_Angle (Axis, Angle * W), Self), Result_Length / Start_Length);
+      end;
    end Slerp;
 
    Vector3_Cubic_Interpolate_Method : Runtime.Builtin_Method_Cache;
@@ -4950,169 +4601,61 @@ package body Godot is
       return Result;
    end Bezier_Derivative;
 
-   Vector3_Move_Toward_Method : Runtime.Builtin_Method_Cache;
-
-   function Move_Toward
-     (Self        : Godot.Vector3;
-      To          : Godot.Vector3;
-      Delta_Value : Long_Float) return Godot.Vector3 is
-      To_Argument : aliased constant Godot.Vector3 := To;
-      Delta_Value_Argument : aliased constant Long_Float := Delta_Value;
-      Result : aliased Godot.Vector3;
+   function Move_Toward (Self : Godot.Vector3; To : Godot.Vector3; Delta_Value : Long_Float) return Godot.Vector3 is
+      D   : constant Float := Float (Delta_Value);
+      VD  : constant Godot.Vector3 := (To.X - Self.X, To.Y - Self.Y, To.Z - Self.Z);
+      Len : constant Float := Math.Length3 (VD);
    begin
-      Runtime.Call_Builtin (Vector3_Move_Toward_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "move_toward",
-         1682608829, Self'Address, [To_Argument'Address, Delta_Value_Argument'Address], Result'Address);
-      return Result;
+      if Len <= D or else Len < Math.CMP_EPSILON then
+         return To;
+      end if;
+      return (Self.X + (VD.X / Len) * D, Self.Y + (VD.Y / Len) * D, Self.Z + (VD.Z / Len) * D);
    end Move_Toward;
 
-   Vector3_Dot_Method : Runtime.Builtin_Method_Cache;
-
    function Dot (Self : Godot.Vector3; With_Value : Godot.Vector3) return Long_Float is
-      With_Value_Argument : aliased constant Godot.Vector3 := With_Value;
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Vector3_Dot_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "dot", 1047977935,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
-   end Dot;
-
-   Vector3_Cross_Method : Runtime.Builtin_Method_Cache;
+     (Long_Float (Self.X * With_Value.X + Self.Y * With_Value.Y + Self.Z * With_Value.Z));
 
    function Cross (Self : Godot.Vector3; With_Value : Godot.Vector3) return Godot.Vector3 is
-      With_Value_Argument : aliased constant Godot.Vector3 := With_Value;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Call_Builtin (Vector3_Cross_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "cross", 2923479887,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
-   end Cross;
-
-   Vector3_Outer_Method : Runtime.Builtin_Method_Cache;
+     (Math.Cross3 (Self, With_Value));
 
    function Outer (Self : Godot.Vector3; With_Value : Godot.Vector3) return Godot.Basis is
-      With_Value_Argument : aliased constant Godot.Vector3 := With_Value;
-      Result : aliased Godot.Basis;
-   begin
-      Runtime.Call_Builtin (Vector3_Outer_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "outer", 3934786792,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
-   end Outer;
-
-   Vector3_Abs_Value_Method : Runtime.Builtin_Method_Cache;
+     (Math.Scale3 (With_Value, Self.X), Math.Scale3 (With_Value, Self.Y), Math.Scale3 (With_Value, Self.Z));
 
    function Abs_Value (Self : Godot.Vector3) return Godot.Vector3 is
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Call_Builtin (Vector3_Abs_Value_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "abs", 1776574132,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Abs_Value;
-
-   Vector3_Floor_Method : Runtime.Builtin_Method_Cache;
+     ((abs Self.X, abs Self.Y, abs Self.Z));
 
    function Floor (Self : Godot.Vector3) return Godot.Vector3 is
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Call_Builtin (Vector3_Floor_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "floor", 1776574132,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Floor;
-
-   Vector3_Ceil_Method : Runtime.Builtin_Method_Cache;
+     ((Float'Floor (Self.X), Float'Floor (Self.Y), Float'Floor (Self.Z)));
 
    function Ceil (Self : Godot.Vector3) return Godot.Vector3 is
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Call_Builtin (Vector3_Ceil_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "ceil", 1776574132,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Ceil;
-
-   Vector3_Round_Method : Runtime.Builtin_Method_Cache;
+     ((Float'Ceiling (Self.X), Float'Ceiling (Self.Y), Float'Ceiling (Self.Z)));
 
    function Round (Self : Godot.Vector3) return Godot.Vector3 is
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Call_Builtin (Vector3_Round_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "round", 1776574132,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Round;
-
-   Vector3_Posmod_Method : Runtime.Builtin_Method_Cache;
+     ((Float'Rounding (Self.X), Float'Rounding (Self.Y), Float'Rounding (Self.Z)));
 
    function Posmod (Self : Godot.Vector3; Mod_Value : Long_Float) return Godot.Vector3 is
-      Mod_Value_Argument : aliased constant Long_Float := Mod_Value;
-      Result : aliased Godot.Vector3;
+      M : constant Float := Float (Mod_Value);
    begin
-      Runtime.Call_Builtin (Vector3_Posmod_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "posmod", 514930144,
-         Self'Address, [Mod_Value_Argument'Address], Result'Address);
-      return Result;
+      return (Math.Fposmod (Self.X, M), Math.Fposmod (Self.Y, M), Math.Fposmod (Self.Z, M));
    end Posmod;
 
-   Vector3_Posmodv_Method : Runtime.Builtin_Method_Cache;
-
    function Posmodv (Self : Godot.Vector3; Modv : Godot.Vector3) return Godot.Vector3 is
-      Modv_Argument : aliased constant Godot.Vector3 := Modv;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Call_Builtin (Vector3_Posmodv_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "posmodv", 2923479887,
-         Self'Address, [Modv_Argument'Address], Result'Address);
-      return Result;
-   end Posmodv;
-
-   Vector3_Project_Method : Runtime.Builtin_Method_Cache;
+     ((Math.Fposmod (Self.X, Modv.X), Math.Fposmod (Self.Y, Modv.Y), Math.Fposmod (Self.Z, Modv.Z)));
 
    function Project (Self : Godot.Vector3; B : Godot.Vector3) return Godot.Vector3 is
-      B_Argument : aliased constant Godot.Vector3 := B;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Call_Builtin (Vector3_Project_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "project", 2923479887,
-         Self'Address, [B_Argument'Address], Result'Address);
-      return Result;
-   end Project;
-
-   Vector3_Slide_Method : Runtime.Builtin_Method_Cache;
+     (Math.Scale3 (B, Math.Dot3 (Self, B) / Math.Dot3 (B, B)));
 
    function Slide (Self : Godot.Vector3; N : Godot.Vector3) return Godot.Vector3 is
-      N_Argument : aliased constant Godot.Vector3 := N;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Call_Builtin (Vector3_Slide_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "slide", 2923479887,
-         Self'Address, [N_Argument'Address], Result'Address);
-      return Result;
-   end Slide;
-
-   Vector3_Bounce_Method : Runtime.Builtin_Method_Cache;
+     (Self - Math.Scale3 (N, Math.Dot3 (Self, N)));
 
    function Bounce (Self : Godot.Vector3; N : Godot.Vector3) return Godot.Vector3 is
-      N_Argument : aliased constant Godot.Vector3 := N;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Call_Builtin (Vector3_Bounce_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "bounce", 2923479887,
-         Self'Address, [N_Argument'Address], Result'Address);
-      return Result;
-   end Bounce;
-
-   Vector3_Reflect_Method : Runtime.Builtin_Method_Cache;
+     (Self - Math.Scale3 (Math.Scale3 (N, 2.0), Math.Dot3 (Self, N)));
 
    function Reflect (Self : Godot.Vector3; N : Godot.Vector3) return Godot.Vector3 is
-      N_Argument : aliased constant Godot.Vector3 := N;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Call_Builtin (Vector3_Reflect_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "reflect", 2923479887,
-         Self'Address, [N_Argument'Address], Result'Address);
-      return Result;
-   end Reflect;
-
-   Vector3_Sign_Method : Runtime.Builtin_Method_Cache;
+     (Math.Scale3 (Math.Scale3 (N, 2.0), Math.Dot3 (Self, N)) - Self);
 
    function Sign (Self : Godot.Vector3) return Godot.Vector3 is
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Call_Builtin (Vector3_Sign_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "sign", 1776574132,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Sign;
+     ((Math.Sign (Self.X), Math.Sign (Self.Y), Math.Sign (Self.Z)));
 
    Vector3_Octahedron_Encode_Method : Runtime.Builtin_Method_Cache;
 
@@ -5124,48 +4667,22 @@ package body Godot is
       return Result;
    end Octahedron_Encode;
 
-   Vector3_Min_Method : Runtime.Builtin_Method_Cache;
-
    function Min (Self : Godot.Vector3; With_Value : Godot.Vector3) return Godot.Vector3 is
-      With_Value_Argument : aliased constant Godot.Vector3 := With_Value;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Call_Builtin (Vector3_Min_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "min", 2923479887,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
-   end Min;
-
-   Vector3_Minf_Method : Runtime.Builtin_Method_Cache;
+     ((Math.Min (Self.X, With_Value.X), Math.Min (Self.Y, With_Value.Y), Math.Min (Self.Z, With_Value.Z)));
 
    function Minf (Self : Godot.Vector3; With_Value : Long_Float) return Godot.Vector3 is
-      With_Value_Argument : aliased constant Long_Float := With_Value;
-      Result : aliased Godot.Vector3;
+      S : constant Float := Float (With_Value);
    begin
-      Runtime.Call_Builtin (Vector3_Minf_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "minf", 514930144,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
+      return (Math.Min (Self.X, S), Math.Min (Self.Y, S), Math.Min (Self.Z, S));
    end Minf;
 
-   Vector3_Max_Method : Runtime.Builtin_Method_Cache;
-
    function Max (Self : Godot.Vector3; With_Value : Godot.Vector3) return Godot.Vector3 is
-      With_Value_Argument : aliased constant Godot.Vector3 := With_Value;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Call_Builtin (Vector3_Max_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "max", 2923479887,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
-   end Max;
-
-   Vector3_Maxf_Method : Runtime.Builtin_Method_Cache;
+     ((Math.Max (Self.X, With_Value.X), Math.Max (Self.Y, With_Value.Y), Math.Max (Self.Z, With_Value.Z)));
 
    function Maxf (Self : Godot.Vector3; With_Value : Long_Float) return Godot.Vector3 is
-      With_Value_Argument : aliased constant Long_Float := With_Value;
-      Result : aliased Godot.Vector3;
+      S : constant Float := Float (With_Value);
    begin
-      Runtime.Call_Builtin (Vector3_Maxf_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, "maxf", 514930144,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
+      return (Math.Max (Self.X, S), Math.Max (Self.Y, S), Math.Max (Self.Z, S));
    end Maxf;
 
    Vector3_Octahedron_Decode_Method : Runtime.Builtin_Method_Cache;
@@ -5179,628 +4696,218 @@ package body Godot is
       return Result;
    end Octahedron_Decode;
 
-   Vector3_NEGATE_Unary : Runtime.Operator_Cache;
-
    function "-" (Left : Godot.Vector3) return Godot.Vector3 is
-      Left_Argument : aliased constant Godot.Vector3 := Left;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Evaluate (Vector3_NEGATE_Unary, Thin.GDEXTENSION_VARIANT_OP_NEGATE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, Thin.GDEXTENSION_VARIANT_TYPE_NIL, Left_Argument'Address,
-         System.Null_Address, Result'Address);
-      return Result;
-   end "-";
-
-   Vector3_POSITIVE_Unary : Runtime.Operator_Cache;
+     ((-Left.X, -Left.Y, -Left.Z));
 
    function "+" (Left : Godot.Vector3) return Godot.Vector3 is
-      Left_Argument : aliased constant Godot.Vector3 := Left;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Evaluate (Vector3_POSITIVE_Unary, Thin.GDEXTENSION_VARIANT_OP_POSITIVE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, Thin.GDEXTENSION_VARIANT_TYPE_NIL, Left_Argument'Address,
-         System.Null_Address, Result'Address);
-      return Result;
-   end "+";
-
-   Vector3_MULTIPLY_int : Runtime.Operator_Cache;
+     (Left);
 
    function "*" (Left : Godot.Vector3; Right : Long_Long_Integer) return Godot.Vector3 is
-      Left_Argument : aliased constant Godot.Vector3 := Left;
-      Right_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Right);
-      Result : aliased Godot.Vector3;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Vector3_MULTIPLY_int, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, Thin.GDEXTENSION_VARIANT_TYPE_INT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.X * S, Left.Y * S, Left.Z * S);
    end "*";
-
-   Vector3_DIVIDE_int : Runtime.Operator_Cache;
 
    function "/" (Left : Godot.Vector3; Right : Long_Long_Integer) return Godot.Vector3 is
-      Left_Argument : aliased constant Godot.Vector3 := Left;
-      Right_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Right);
-      Result : aliased Godot.Vector3;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Vector3_DIVIDE_int, Thin.GDEXTENSION_VARIANT_OP_DIVIDE, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3,
-         Thin.GDEXTENSION_VARIANT_TYPE_INT, Left_Argument'Address, Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.X / S, Left.Y / S, Left.Z / S);
    end "/";
-
-   Vector3_MULTIPLY_float : Runtime.Operator_Cache;
 
    function "*" (Left : Godot.Vector3; Right : Long_Float) return Godot.Vector3 is
-      Left_Argument : aliased constant Godot.Vector3 := Left;
-      Right_Argument : aliased constant Long_Float := Right;
-      Result : aliased Godot.Vector3;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Vector3_MULTIPLY_float, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.X * S, Left.Y * S, Left.Z * S);
    end "*";
-
-   Vector3_DIVIDE_float : Runtime.Operator_Cache;
 
    function "/" (Left : Godot.Vector3; Right : Long_Float) return Godot.Vector3 is
-      Left_Argument : aliased constant Godot.Vector3 := Left;
-      Right_Argument : aliased constant Long_Float := Right;
-      Result : aliased Godot.Vector3;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Vector3_DIVIDE_float, Thin.GDEXTENSION_VARIANT_OP_DIVIDE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.X / S, Left.Y / S, Left.Z / S);
    end "/";
-
-   Vector3_LESS_Vector3 : Runtime.Operator_Cache;
 
    function "<" (Left : Godot.Vector3; Right : Godot.Vector3) return Boolean is
-      Left_Argument : aliased constant Godot.Vector3 := Left;
-      Right_Argument : aliased constant Godot.Vector3 := Right;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Evaluate (Vector3_LESS_Vector3, Thin.GDEXTENSION_VARIANT_OP_LESS, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, Left_Argument'Address, Right_Argument'Address, Result'Address);
-      return Result /= 0;
-   end "<";
-
-   Vector3_LESS_EQUAL_Vector3 : Runtime.Operator_Cache;
+     ((if Left.X = Right.X then (if Left.Y = Right.Y then Left.Z < Right.Z else Left.Y < Right.Y)
+       else Left.X < Right.X));
 
    function "<=" (Left : Godot.Vector3; Right : Godot.Vector3) return Boolean is
-      Left_Argument : aliased constant Godot.Vector3 := Left;
-      Right_Argument : aliased constant Godot.Vector3 := Right;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Evaluate (Vector3_LESS_EQUAL_Vector3, Thin.GDEXTENSION_VARIANT_OP_LESS_EQUAL,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result /= 0;
-   end "<=";
-
-   Vector3_GREATER_Vector3 : Runtime.Operator_Cache;
+     ((if Left.X = Right.X then (if Left.Y = Right.Y then Left.Z <= Right.Z else Left.Y < Right.Y)
+       else Left.X < Right.X));
 
    function ">" (Left : Godot.Vector3; Right : Godot.Vector3) return Boolean is
-      Left_Argument : aliased constant Godot.Vector3 := Left;
-      Right_Argument : aliased constant Godot.Vector3 := Right;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Evaluate (Vector3_GREATER_Vector3, Thin.GDEXTENSION_VARIANT_OP_GREATER,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result /= 0;
-   end ">";
-
-   Vector3_GREATER_EQUAL_Vector3 : Runtime.Operator_Cache;
+     ((if Left.X = Right.X then (if Left.Y = Right.Y then Left.Z > Right.Z else Left.Y > Right.Y)
+       else Left.X > Right.X));
 
    function ">=" (Left : Godot.Vector3; Right : Godot.Vector3) return Boolean is
-      Left_Argument : aliased constant Godot.Vector3 := Left;
-      Right_Argument : aliased constant Godot.Vector3 := Right;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Evaluate (Vector3_GREATER_EQUAL_Vector3, Thin.GDEXTENSION_VARIANT_OP_GREATER_EQUAL,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result /= 0;
-   end ">=";
-
-   Vector3_ADD_Vector3 : Runtime.Operator_Cache;
+     ((if Left.X = Right.X then (if Left.Y = Right.Y then Left.Z >= Right.Z else Left.Y > Right.Y)
+       else Left.X > Right.X));
 
    function "+" (Left : Godot.Vector3; Right : Godot.Vector3) return Godot.Vector3 is
-      Left_Argument : aliased constant Godot.Vector3 := Left;
-      Right_Argument : aliased constant Godot.Vector3 := Right;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Evaluate (Vector3_ADD_Vector3, Thin.GDEXTENSION_VARIANT_OP_ADD, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, Left_Argument'Address, Right_Argument'Address, Result'Address);
-      return Result;
-   end "+";
-
-   Vector3_SUBTRACT_Vector3 : Runtime.Operator_Cache;
+     ((Left.X + Right.X, Left.Y + Right.Y, Left.Z + Right.Z));
 
    function "-" (Left : Godot.Vector3; Right : Godot.Vector3) return Godot.Vector3 is
-      Left_Argument : aliased constant Godot.Vector3 := Left;
-      Right_Argument : aliased constant Godot.Vector3 := Right;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Evaluate (Vector3_SUBTRACT_Vector3, Thin.GDEXTENSION_VARIANT_OP_SUBTRACT,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "-";
-
-   Vector3_MULTIPLY_Vector3 : Runtime.Operator_Cache;
+     ((Left.X - Right.X, Left.Y - Right.Y, Left.Z - Right.Z));
 
    function "*" (Left : Godot.Vector3; Right : Godot.Vector3) return Godot.Vector3 is
-      Left_Argument : aliased constant Godot.Vector3 := Left;
-      Right_Argument : aliased constant Godot.Vector3 := Right;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Evaluate (Vector3_MULTIPLY_Vector3, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
-
-   Vector3_DIVIDE_Vector3 : Runtime.Operator_Cache;
+     ((Left.X * Right.X, Left.Y * Right.Y, Left.Z * Right.Z));
 
    function "/" (Left : Godot.Vector3; Right : Godot.Vector3) return Godot.Vector3 is
-      Left_Argument : aliased constant Godot.Vector3 := Left;
-      Right_Argument : aliased constant Godot.Vector3 := Right;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Evaluate (Vector3_DIVIDE_Vector3, Thin.GDEXTENSION_VARIANT_OP_DIVIDE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "/";
-
-   Vector3_MULTIPLY_Quaternion : Runtime.Operator_Cache;
+     ((Left.X / Right.X, Left.Y / Right.Y, Left.Z / Right.Z));
 
    function "*" (Left : Godot.Vector3; Right : Godot.Quaternion) return Godot.Vector3 is
-      Left_Argument : aliased constant Godot.Vector3 := Left;
-      Right_Argument : aliased constant Godot.Quaternion := Right;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Evaluate (Vector3_MULTIPLY_Quaternion, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
+     (Math.Xform (Godot.Quaternion'(-Right.X, -Right.Y, -Right.Z, Right.W), Left));
 
-   Vector3_MULTIPLY_Basis : Runtime.Operator_Cache;
-
-   function "*" (Left : Godot.Vector3; Right : Godot.Basis) return Godot.Vector3 is
-      Left_Argument : aliased constant Godot.Vector3 := Left;
-      Right_Argument : aliased constant Godot.Basis := Right;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Evaluate (Vector3_MULTIPLY_Basis, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, Thin.GDEXTENSION_VARIANT_TYPE_BASIS, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
-
-   Vector3_MULTIPLY_Transform3D : Runtime.Operator_Cache;
+   function "*" (Left : Godot.Vector3; Right : Godot.Basis) return Godot.Vector3 is (Math.Xform_Inv (Right, Left));
 
    function "*" (Left : Godot.Vector3; Right : Godot.Transform3D) return Godot.Vector3 is
-      Left_Argument : aliased constant Godot.Vector3 := Left;
-      Right_Argument : aliased constant Godot.Transform3D := Right;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Evaluate (Vector3_MULTIPLY_Transform3D, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM3D, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
+     (Math.Xform_Inv (Right.Basis, Left - Right.Origin));
 
-   Vector3i_Constructor_2 : Runtime.Constructor_Cache;
+   --  Vector4, beyond the componentwise
 
    function To_Vector3i (From : Godot.Vector3) return Godot.Vector3i is
-      From_Argument : aliased constant Godot.Vector3 := From;
-   begin
-      return Result : Godot.Vector3i do
-         Runtime.Construct (Vector3i_Constructor_2, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, 2, Result'Address,
-            [From_Argument'Address]);
-      end return;
-   end To_Vector3i;
+     ((Integer (Float'Truncation (From.X)), Integer (Float'Truncation (From.Y)), Integer (Float'Truncation (From.Z))));
 
-   Vector3i_Min_Axis_Index_Method : Runtime.Builtin_Method_Cache;
+   --  Vector4i
 
    function Min_Axis_Index (Self : Godot.Vector3i) return Long_Long_Integer is
-      Result : aliased Interfaces.Integer_64 := 0;
-   begin
-      Runtime.Call_Builtin (Vector3i_Min_Axis_Index_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, "min_axis_index",
-         3173160232, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Long_Long_Integer (Result);
-   end Min_Axis_Index;
-
-   Vector3i_Max_Axis_Index_Method : Runtime.Builtin_Method_Cache;
+     (if Self.X < Self.Y then (if Self.X < Self.Z then 0 else 2) else (if Self.Y < Self.Z then 1 else 2));
 
    function Max_Axis_Index (Self : Godot.Vector3i) return Long_Long_Integer is
-      Result : aliased Interfaces.Integer_64 := 0;
-   begin
-      Runtime.Call_Builtin (Vector3i_Max_Axis_Index_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, "max_axis_index",
-         3173160232, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Long_Long_Integer (Result);
-   end Max_Axis_Index;
-
-   Vector3i_Distance_To_Method : Runtime.Builtin_Method_Cache;
+     (if Self.X < Self.Y then (if Self.Y < Self.Z then 2 else 1) else (if Self.X < Self.Z then 2 else 0));
 
    function Distance_To (Self : Godot.Vector3i; To : Godot.Vector3i) return Long_Float is
-      To_Argument : aliased constant Godot.Vector3i := To;
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Vector3i_Distance_To_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, "distance_to",
-         1975170430, Self'Address, [To_Argument'Address], Result'Address);
-      return Result;
-   end Distance_To;
-
-   Vector3i_Distance_Squared_To_Method : Runtime.Builtin_Method_Cache;
+     (Math.Sqrt (Long_Float (Long_Long_Integer (To.X - Self.X) * Long_Long_Integer (To.X - Self.X)
+       + Long_Long_Integer (To.Y - Self.Y) * Long_Long_Integer (To.Y - Self.Y)
+       + Long_Long_Integer (To.Z - Self.Z) * Long_Long_Integer (To.Z - Self.Z))));
 
    function Distance_Squared_To (Self : Godot.Vector3i; To : Godot.Vector3i) return Long_Long_Integer is
-      To_Argument : aliased constant Godot.Vector3i := To;
-      Result : aliased Interfaces.Integer_64 := 0;
-   begin
-      Runtime.Call_Builtin (Vector3i_Distance_Squared_To_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I,
-         "distance_squared_to", 2947717320, Self'Address, [To_Argument'Address], Result'Address);
-      return Long_Long_Integer (Result);
-   end Distance_Squared_To;
-
-   Vector3i_Length_Method : Runtime.Builtin_Method_Cache;
+     (Long_Long_Integer (To.X - Self.X) * Long_Long_Integer (To.X - Self.X)
+       + Long_Long_Integer (To.Y - Self.Y) * Long_Long_Integer (To.Y - Self.Y)
+       + Long_Long_Integer (To.Z - Self.Z) * Long_Long_Integer (To.Z - Self.Z));
 
    function Length (Self : Godot.Vector3i) return Long_Float is
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Vector3i_Length_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, "length", 466405837,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Length;
-
-   Vector3i_Length_Squared_Method : Runtime.Builtin_Method_Cache;
+     (Math.Sqrt (Long_Float (Long_Long_Integer (Self.X) * Long_Long_Integer (Self.X)
+       + Long_Long_Integer (Self.Y) * Long_Long_Integer (Self.Y)
+       + Long_Long_Integer (Self.Z) * Long_Long_Integer (Self.Z))));
 
    function Length_Squared (Self : Godot.Vector3i) return Long_Long_Integer is
-      Result : aliased Interfaces.Integer_64 := 0;
-   begin
-      Runtime.Call_Builtin (Vector3i_Length_Squared_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, "length_squared",
-         3173160232, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Long_Long_Integer (Result);
-   end Length_Squared;
-
-   Vector3i_Sign_Method : Runtime.Builtin_Method_Cache;
+     (Long_Long_Integer (Self.X) * Long_Long_Integer (Self.X)
+       + Long_Long_Integer (Self.Y) * Long_Long_Integer (Self.Y)
+       + Long_Long_Integer (Self.Z) * Long_Long_Integer (Self.Z));
 
    function Sign (Self : Godot.Vector3i) return Godot.Vector3i is
-      Result : aliased Godot.Vector3i;
-   begin
-      Runtime.Call_Builtin (Vector3i_Sign_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, "sign", 3729604559,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Sign;
-
-   Vector3i_Abs_Value_Method : Runtime.Builtin_Method_Cache;
+     ((Integer (Math.Sign (Float (Self.X))), Integer (Math.Sign (Float (Self.Y))),
+       Integer (Math.Sign (Float (Self.Z)))));
 
    function Abs_Value (Self : Godot.Vector3i) return Godot.Vector3i is
-      Result : aliased Godot.Vector3i;
+     ((abs Self.X, abs Self.Y, abs Self.Z));
+
+   function Clamp (Self : Godot.Vector3i; Min : Godot.Vector3i; Max : Godot.Vector3i) return Godot.Vector3i is
+     ((Math.Clamp (Self.X, Min.X, Max.X), Math.Clamp (Self.Y, Min.Y, Max.Y), Math.Clamp (Self.Z, Min.Z, Max.Z)));
+
+   function Clampi (Self : Godot.Vector3i; Min : Long_Long_Integer; Max : Long_Long_Integer) return Godot.Vector3i is
+      Low : constant Integer := Integer (Min);
+      High : constant Integer := Integer (Max);
    begin
-      Runtime.Call_Builtin (Vector3i_Abs_Value_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, "abs", 3729604559,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Abs_Value;
-
-   Vector3i_Clamp_Method : Runtime.Builtin_Method_Cache;
-
-   function Clamp
-     (Self : Godot.Vector3i;
-      Min  : Godot.Vector3i;
-      Max  : Godot.Vector3i) return Godot.Vector3i is
-      Min_Argument : aliased constant Godot.Vector3i := Min;
-      Max_Argument : aliased constant Godot.Vector3i := Max;
-      Result : aliased Godot.Vector3i;
-   begin
-      Runtime.Call_Builtin (Vector3i_Clamp_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, "clamp", 1086892323,
-         Self'Address, [Min_Argument'Address, Max_Argument'Address], Result'Address);
-      return Result;
-   end Clamp;
-
-   Vector3i_Clampi_Method : Runtime.Builtin_Method_Cache;
-
-   function Clampi
-     (Self : Godot.Vector3i;
-      Min  : Long_Long_Integer;
-      Max  : Long_Long_Integer) return Godot.Vector3i is
-      Min_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Min);
-      Max_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Max);
-      Result : aliased Godot.Vector3i;
-   begin
-      Runtime.Call_Builtin (Vector3i_Clampi_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, "clampi", 1077216921,
-         Self'Address, [Min_Argument'Address, Max_Argument'Address], Result'Address);
-      return Result;
+      return (Math.Clamp (Self.X, Low, High), Math.Clamp (Self.Y, Low, High), Math.Clamp (Self.Z, Low, High));
    end Clampi;
 
-   Vector3i_Snapped_Method : Runtime.Builtin_Method_Cache;
-
    function Snapped (Self : Godot.Vector3i; Step : Godot.Vector3i) return Godot.Vector3i is
-      Step_Argument : aliased constant Godot.Vector3i := Step;
-      Result : aliased Godot.Vector3i;
-   begin
-      Runtime.Call_Builtin (Vector3i_Snapped_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, "snapped", 1989319750,
-         Self'Address, [Step_Argument'Address], Result'Address);
-      return Result;
-   end Snapped;
-
-   Vector3i_Snappedi_Method : Runtime.Builtin_Method_Cache;
+     ((Math.Snapped (Self.X, Step.X), Math.Snapped (Self.Y, Step.Y), Math.Snapped (Self.Z, Step.Z)));
 
    function Snappedi (Self : Godot.Vector3i; Step : Long_Long_Integer) return Godot.Vector3i is
-      Step_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Step);
-      Result : aliased Godot.Vector3i;
+      S : constant Integer := Integer (Step);
    begin
-      Runtime.Call_Builtin (Vector3i_Snappedi_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, "snappedi", 2377625641,
-         Self'Address, [Step_Argument'Address], Result'Address);
-      return Result;
+      return (Math.Snapped (Self.X, S), Math.Snapped (Self.Y, S), Math.Snapped (Self.Z, S));
    end Snappedi;
 
-   Vector3i_Min_Method : Runtime.Builtin_Method_Cache;
-
    function Min (Self : Godot.Vector3i; With_Value : Godot.Vector3i) return Godot.Vector3i is
-      With_Value_Argument : aliased constant Godot.Vector3i := With_Value;
-      Result : aliased Godot.Vector3i;
-   begin
-      Runtime.Call_Builtin (Vector3i_Min_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, "min", 1989319750,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
-   end Min;
-
-   Vector3i_Mini_Method : Runtime.Builtin_Method_Cache;
+     ((Integer'Min (Self.X, With_Value.X), Integer'Min (Self.Y, With_Value.Y), Integer'Min (Self.Z, With_Value.Z)));
 
    function Mini (Self : Godot.Vector3i; With_Value : Long_Long_Integer) return Godot.Vector3i is
-      With_Value_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (With_Value);
-      Result : aliased Godot.Vector3i;
+      S : constant Integer := Integer (With_Value);
    begin
-      Runtime.Call_Builtin (Vector3i_Mini_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, "mini", 2377625641,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
+      return (Integer'Min (Self.X, S), Integer'Min (Self.Y, S), Integer'Min (Self.Z, S));
    end Mini;
 
-   Vector3i_Max_Method : Runtime.Builtin_Method_Cache;
-
    function Max (Self : Godot.Vector3i; With_Value : Godot.Vector3i) return Godot.Vector3i is
-      With_Value_Argument : aliased constant Godot.Vector3i := With_Value;
-      Result : aliased Godot.Vector3i;
-   begin
-      Runtime.Call_Builtin (Vector3i_Max_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, "max", 1989319750,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
-   end Max;
-
-   Vector3i_Maxi_Method : Runtime.Builtin_Method_Cache;
+     ((Integer'Max (Self.X, With_Value.X), Integer'Max (Self.Y, With_Value.Y), Integer'Max (Self.Z, With_Value.Z)));
 
    function Maxi (Self : Godot.Vector3i; With_Value : Long_Long_Integer) return Godot.Vector3i is
-      With_Value_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (With_Value);
-      Result : aliased Godot.Vector3i;
+      S : constant Integer := Integer (With_Value);
    begin
-      Runtime.Call_Builtin (Vector3i_Maxi_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, "maxi", 2377625641,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
+      return (Integer'Max (Self.X, S), Integer'Max (Self.Y, S), Integer'Max (Self.Z, S));
    end Maxi;
 
-   Vector3i_NEGATE_Unary : Runtime.Operator_Cache;
-
    function "-" (Left : Godot.Vector3i) return Godot.Vector3i is
-      Left_Argument : aliased constant Godot.Vector3i := Left;
-      Result : aliased Godot.Vector3i;
-   begin
-      Runtime.Evaluate (Vector3i_NEGATE_Unary, Thin.GDEXTENSION_VARIANT_OP_NEGATE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, Thin.GDEXTENSION_VARIANT_TYPE_NIL, Left_Argument'Address,
-         System.Null_Address, Result'Address);
-      return Result;
-   end "-";
-
-   Vector3i_POSITIVE_Unary : Runtime.Operator_Cache;
+     ((-Left.X, -Left.Y, -Left.Z));
 
    function "+" (Left : Godot.Vector3i) return Godot.Vector3i is
-      Left_Argument : aliased constant Godot.Vector3i := Left;
-      Result : aliased Godot.Vector3i;
-   begin
-      Runtime.Evaluate (Vector3i_POSITIVE_Unary, Thin.GDEXTENSION_VARIANT_OP_POSITIVE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, Thin.GDEXTENSION_VARIANT_TYPE_NIL, Left_Argument'Address,
-         System.Null_Address, Result'Address);
-      return Result;
-   end "+";
-
-   Vector3i_MULTIPLY_int : Runtime.Operator_Cache;
+     (Left);
 
    function "*" (Left : Godot.Vector3i; Right : Long_Long_Integer) return Godot.Vector3i is
-      Left_Argument : aliased constant Godot.Vector3i := Left;
-      Right_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Right);
-      Result : aliased Godot.Vector3i;
+      S : constant Integer := Integer (Right);
    begin
-      Runtime.Evaluate (Vector3i_MULTIPLY_int, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, Thin.GDEXTENSION_VARIANT_TYPE_INT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.X * S, Left.Y * S, Left.Z * S);
    end "*";
-
-   Vector3i_DIVIDE_int : Runtime.Operator_Cache;
 
    function "/" (Left : Godot.Vector3i; Right : Long_Long_Integer) return Godot.Vector3i is
-      Left_Argument : aliased constant Godot.Vector3i := Left;
-      Right_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Right);
-      Result : aliased Godot.Vector3i;
+      S : constant Integer := Integer (Right);
    begin
-      Runtime.Evaluate (Vector3i_DIVIDE_int, Thin.GDEXTENSION_VARIANT_OP_DIVIDE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, Thin.GDEXTENSION_VARIANT_TYPE_INT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.X / S, Left.Y / S, Left.Z / S);
    end "/";
-
-   Vector3i_MODULE_int : Runtime.Operator_Cache;
 
    function "rem" (Left : Godot.Vector3i; Right : Long_Long_Integer) return Godot.Vector3i is
-      Left_Argument : aliased constant Godot.Vector3i := Left;
-      Right_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Right);
-      Result : aliased Godot.Vector3i;
+      S : constant Integer := Integer (Right);
    begin
-      Runtime.Evaluate (Vector3i_MODULE_int, Thin.GDEXTENSION_VARIANT_OP_MODULE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, Thin.GDEXTENSION_VARIANT_TYPE_INT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.X rem S, Left.Y rem S, Left.Z rem S);
    end "rem";
-
-   Vector3i_MULTIPLY_float : Runtime.Operator_Cache;
 
    function "*" (Left : Godot.Vector3i; Right : Long_Float) return Godot.Vector3 is
-      Left_Argument : aliased constant Godot.Vector3i := Left;
-      Right_Argument : aliased constant Long_Float := Right;
-      Result : aliased Godot.Vector3;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Vector3i_MULTIPLY_float, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Float (Left.X) * S, Float (Left.Y) * S, Float (Left.Z) * S);
    end "*";
-
-   Vector3i_DIVIDE_float : Runtime.Operator_Cache;
 
    function "/" (Left : Godot.Vector3i; Right : Long_Float) return Godot.Vector3 is
-      Left_Argument : aliased constant Godot.Vector3i := Left;
-      Right_Argument : aliased constant Long_Float := Right;
-      Result : aliased Godot.Vector3;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Vector3i_DIVIDE_float, Thin.GDEXTENSION_VARIANT_OP_DIVIDE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Float (Left.X) / S, Float (Left.Y) / S, Float (Left.Z) / S);
    end "/";
-
-   Vector3i_LESS_Vector3i : Runtime.Operator_Cache;
 
    function "<" (Left : Godot.Vector3i; Right : Godot.Vector3i) return Boolean is
-      Left_Argument : aliased constant Godot.Vector3i := Left;
-      Right_Argument : aliased constant Godot.Vector3i := Right;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Evaluate (Vector3i_LESS_Vector3i, Thin.GDEXTENSION_VARIANT_OP_LESS,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result /= 0;
-   end "<";
-
-   Vector3i_LESS_EQUAL_Vector3i : Runtime.Operator_Cache;
+     ((if Left.X = Right.X then (if Left.Y = Right.Y then Left.Z < Right.Z else Left.Y < Right.Y)
+       else Left.X < Right.X));
 
    function "<=" (Left : Godot.Vector3i; Right : Godot.Vector3i) return Boolean is
-      Left_Argument : aliased constant Godot.Vector3i := Left;
-      Right_Argument : aliased constant Godot.Vector3i := Right;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Evaluate (Vector3i_LESS_EQUAL_Vector3i, Thin.GDEXTENSION_VARIANT_OP_LESS_EQUAL,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result /= 0;
-   end "<=";
-
-   Vector3i_GREATER_Vector3i : Runtime.Operator_Cache;
+     ((if Left.X = Right.X then (if Left.Y = Right.Y then Left.Z <= Right.Z else Left.Y < Right.Y)
+       else Left.X < Right.X));
 
    function ">" (Left : Godot.Vector3i; Right : Godot.Vector3i) return Boolean is
-      Left_Argument : aliased constant Godot.Vector3i := Left;
-      Right_Argument : aliased constant Godot.Vector3i := Right;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Evaluate (Vector3i_GREATER_Vector3i, Thin.GDEXTENSION_VARIANT_OP_GREATER,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result /= 0;
-   end ">";
-
-   Vector3i_GREATER_EQUAL_Vector3i : Runtime.Operator_Cache;
+     ((if Left.X = Right.X then (if Left.Y = Right.Y then Left.Z > Right.Z else Left.Y > Right.Y)
+       else Left.X > Right.X));
 
    function ">=" (Left : Godot.Vector3i; Right : Godot.Vector3i) return Boolean is
-      Left_Argument : aliased constant Godot.Vector3i := Left;
-      Right_Argument : aliased constant Godot.Vector3i := Right;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Evaluate (Vector3i_GREATER_EQUAL_Vector3i, Thin.GDEXTENSION_VARIANT_OP_GREATER_EQUAL,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result /= 0;
-   end ">=";
-
-   Vector3i_ADD_Vector3i : Runtime.Operator_Cache;
+     ((if Left.X = Right.X then (if Left.Y = Right.Y then Left.Z >= Right.Z else Left.Y > Right.Y)
+       else Left.X > Right.X));
 
    function "+" (Left : Godot.Vector3i; Right : Godot.Vector3i) return Godot.Vector3i is
-      Left_Argument : aliased constant Godot.Vector3i := Left;
-      Right_Argument : aliased constant Godot.Vector3i := Right;
-      Result : aliased Godot.Vector3i;
-   begin
-      Runtime.Evaluate (Vector3i_ADD_Vector3i, Thin.GDEXTENSION_VARIANT_OP_ADD,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "+";
-
-   Vector3i_SUBTRACT_Vector3i : Runtime.Operator_Cache;
+     ((Left.X + Right.X, Left.Y + Right.Y, Left.Z + Right.Z));
 
    function "-" (Left : Godot.Vector3i; Right : Godot.Vector3i) return Godot.Vector3i is
-      Left_Argument : aliased constant Godot.Vector3i := Left;
-      Right_Argument : aliased constant Godot.Vector3i := Right;
-      Result : aliased Godot.Vector3i;
-   begin
-      Runtime.Evaluate (Vector3i_SUBTRACT_Vector3i, Thin.GDEXTENSION_VARIANT_OP_SUBTRACT,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "-";
-
-   Vector3i_MULTIPLY_Vector3i : Runtime.Operator_Cache;
+     ((Left.X - Right.X, Left.Y - Right.Y, Left.Z - Right.Z));
 
    function "*" (Left : Godot.Vector3i; Right : Godot.Vector3i) return Godot.Vector3i is
-      Left_Argument : aliased constant Godot.Vector3i := Left;
-      Right_Argument : aliased constant Godot.Vector3i := Right;
-      Result : aliased Godot.Vector3i;
-   begin
-      Runtime.Evaluate (Vector3i_MULTIPLY_Vector3i, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
-
-   Vector3i_DIVIDE_Vector3i : Runtime.Operator_Cache;
+     ((Left.X * Right.X, Left.Y * Right.Y, Left.Z * Right.Z));
 
    function "/" (Left : Godot.Vector3i; Right : Godot.Vector3i) return Godot.Vector3i is
-      Left_Argument : aliased constant Godot.Vector3i := Left;
-      Right_Argument : aliased constant Godot.Vector3i := Right;
-      Result : aliased Godot.Vector3i;
-   begin
-      Runtime.Evaluate (Vector3i_DIVIDE_Vector3i, Thin.GDEXTENSION_VARIANT_OP_DIVIDE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "/";
-
-   Vector3i_MODULE_Vector3i : Runtime.Operator_Cache;
+     ((Left.X / Right.X, Left.Y / Right.Y, Left.Z / Right.Z));
 
    function "rem" (Left : Godot.Vector3i; Right : Godot.Vector3i) return Godot.Vector3i is
-      Left_Argument : aliased constant Godot.Vector3i := Left;
-      Right_Argument : aliased constant Godot.Vector3i := Right;
-      Result : aliased Godot.Vector3i;
-   begin
-      Runtime.Evaluate (Vector3i_MODULE_Vector3i, Thin.GDEXTENSION_VARIANT_OP_MODULE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "rem";
-
-   Transform2D_Constructor_2 : Runtime.Constructor_Cache;
+     ((Left.X rem Right.X, Left.Y rem Right.Y, Left.Z rem Right.Z));
 
    function To_Transform2D (Rotation : Long_Float; Position : Godot.Vector2) return Godot.Transform2D is
-      Rotation_Argument : aliased constant Long_Float := Rotation;
-      Position_Argument : aliased constant Godot.Vector2 := Position;
-   begin
-      return Result : Godot.Transform2D do
-         Runtime.Construct (Transform2D_Constructor_2, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM2D, 2, Result'Address,
-            [Rotation_Argument'Address, Position_Argument'Address]);
-      end return;
-   end To_Transform2D;
+     (Math.Rotation_2D (Float (Rotation), Position));
 
    Transform2D_Constructor_3 : Runtime.Constructor_Cache;
 
@@ -5820,173 +4927,72 @@ package body Godot is
       end return;
    end To_Transform2D;
 
-   Transform2D_Inverse_Method : Runtime.Builtin_Method_Cache;
-
    function Inverse (Self : Godot.Transform2D) return Godot.Transform2D is
-      Result : aliased Godot.Transform2D;
+      Turned : constant Godot.Transform2D := ((Self.X.X, Self.Y.X), (Self.X.Y, Self.Y.Y), (0.0, 0.0));
+      Back   : constant Godot.Vector2 := (-Self.Origin.X, -Self.Origin.Y);
    begin
-      Runtime.Call_Builtin (Transform2D_Inverse_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM2D, "inverse",
-         1420440541, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
+      return (Turned.X, Turned.Y, (Math.Tdotx (Turned, Back), Math.Tdoty (Turned, Back)));
    end Inverse;
 
-   Transform2D_Affine_Inverse_Method : Runtime.Builtin_Method_Cache;
-
    function Affine_Inverse (Self : Godot.Transform2D) return Godot.Transform2D is
-      Result : aliased Godot.Transform2D;
+      Inverse_Det : constant Float := 1.0 / Math.Determinant (Self);
+      Turned      : constant Godot.Transform2D :=
+        ((Self.Y.Y * Inverse_Det, Self.X.Y * (-Inverse_Det)), (Self.Y.X * (-Inverse_Det), Self.X.X * Inverse_Det),
+         (0.0, 0.0));
+      Back        : constant Godot.Vector2 := (-Self.Origin.X, -Self.Origin.Y);
    begin
-      Runtime.Call_Builtin (Transform2D_Affine_Inverse_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM2D,
-         "affine_inverse", 1420440541, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
+      return (Turned.X, Turned.Y, (Math.Tdotx (Turned, Back), Math.Tdoty (Turned, Back)));
    end Affine_Inverse;
 
-   Transform2D_Get_Rotation_Method : Runtime.Builtin_Method_Cache;
-
    function Get_Rotation (Self : Godot.Transform2D) return Long_Float is
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Transform2D_Get_Rotation_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM2D,
-         "get_rotation", 466405837, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Get_Rotation;
+     (Long_Float (Math.Atan2 (Self.X.Y, Self.X.X)));
 
-   Transform2D_Get_Origin_Method : Runtime.Builtin_Method_Cache;
-
-   function Get_Origin (Self : Godot.Transform2D) return Godot.Vector2 is
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Call_Builtin (Transform2D_Get_Origin_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM2D, "get_origin",
-         2428350749, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Get_Origin;
-
-   Transform2D_Get_Scale_Method : Runtime.Builtin_Method_Cache;
+   function Get_Origin (Self : Godot.Transform2D) return Godot.Vector2 is (Self.Origin);
 
    function Get_Scale (Self : Godot.Transform2D) return Godot.Vector2 is
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Call_Builtin (Transform2D_Get_Scale_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM2D, "get_scale",
-         2428350749, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Get_Scale;
-
-   Transform2D_Get_Skew_Method : Runtime.Builtin_Method_Cache;
+     ((Math.Sqrt (Math.Dot2 (Self.X, Self.X)),
+       Math.Sign (Math.Determinant (Self)) * Math.Sqrt (Math.Dot2 (Self.Y, Self.Y))));
 
    function Get_Skew (Self : Godot.Transform2D) return Long_Float is
-      Result : aliased Long_Float := 0.0;
+      S : constant Float := Math.Sign (Math.Determinant (Self));
+      Y : constant Godot.Vector2 := Math.Normalized (Self.Y);
    begin
-      Runtime.Call_Builtin (Transform2D_Get_Skew_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM2D, "get_skew",
-         466405837, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
+      return Long_Float (Math.Acos (Math.Dot2 (Math.Normalized (Self.X), (S * Y.X, S * Y.Y))) - Math.PI * 0.5);
    end Get_Skew;
 
-   Transform2D_Orthonormalized_Method : Runtime.Builtin_Method_Cache;
-
    function Orthonormalized (Self : Godot.Transform2D) return Godot.Transform2D is
-      Result : aliased Godot.Transform2D;
+      X : constant Godot.Vector2 := Math.Normalized (Self.X);
+      D : constant Float := Math.Dot2 (X, Self.Y);
    begin
-      Runtime.Call_Builtin (Transform2D_Orthonormalized_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM2D,
-         "orthonormalized", 1420440541, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
+      return (X, Math.Normalized (Godot.Vector2'(Self.Y.X - X.X * D, Self.Y.Y - X.Y * D)), Self.Origin);
    end Orthonormalized;
 
-   Transform2D_Rotated_Method : Runtime.Builtin_Method_Cache;
-
    function Rotated (Self : Godot.Transform2D; Angle : Long_Float) return Godot.Transform2D is
-      Angle_Argument : aliased constant Long_Float := Angle;
-      Result : aliased Godot.Transform2D;
-   begin
-      Runtime.Call_Builtin (Transform2D_Rotated_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM2D, "rotated",
-         729597514, Self'Address, [Angle_Argument'Address], Result'Address);
-      return Result;
-   end Rotated;
-
-   Transform2D_Rotated_Local_Method : Runtime.Builtin_Method_Cache;
+     (Math.Multiply (Math.Rotation_2D (Float (Angle), (0.0, 0.0)), Self));
 
    function Rotated_Local (Self : Godot.Transform2D; Angle : Long_Float) return Godot.Transform2D is
-      Angle_Argument : aliased constant Long_Float := Angle;
-      Result : aliased Godot.Transform2D;
-   begin
-      Runtime.Call_Builtin (Transform2D_Rotated_Local_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM2D,
-         "rotated_local", 729597514, Self'Address, [Angle_Argument'Address], Result'Address);
-      return Result;
-   end Rotated_Local;
-
-   Transform2D_Scaled_Method : Runtime.Builtin_Method_Cache;
+     (Math.Multiply (Self, Math.Rotation_2D (Float (Angle), (0.0, 0.0))));
 
    function Scaled (Self : Godot.Transform2D; Scale : Godot.Vector2) return Godot.Transform2D is
-      Scale_Argument : aliased constant Godot.Vector2 := Scale;
-      Result : aliased Godot.Transform2D;
-   begin
-      Runtime.Call_Builtin (Transform2D_Scaled_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM2D, "scaled",
-         1446323263, Self'Address, [Scale_Argument'Address], Result'Address);
-      return Result;
-   end Scaled;
-
-   Transform2D_Scaled_Local_Method : Runtime.Builtin_Method_Cache;
+     ((Self.X.X * Scale.X, Self.X.Y * Scale.Y), (Self.Y.X * Scale.X, Self.Y.Y * Scale.Y),
+      (Self.Origin.X * Scale.X, Self.Origin.Y * Scale.Y));
 
    function Scaled_Local (Self : Godot.Transform2D; Scale : Godot.Vector2) return Godot.Transform2D is
-      Scale_Argument : aliased constant Godot.Vector2 := Scale;
-      Result : aliased Godot.Transform2D;
-   begin
-      Runtime.Call_Builtin (Transform2D_Scaled_Local_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM2D,
-         "scaled_local", 1446323263, Self'Address, [Scale_Argument'Address], Result'Address);
-      return Result;
-   end Scaled_Local;
-
-   Transform2D_Translated_Method : Runtime.Builtin_Method_Cache;
+     ((Self.X.X * Scale.X, Self.X.Y * Scale.X), (Self.Y.X * Scale.Y, Self.Y.Y * Scale.Y), Self.Origin);
 
    function Translated (Self : Godot.Transform2D; Offset : Godot.Vector2) return Godot.Transform2D is
-      Offset_Argument : aliased constant Godot.Vector2 := Offset;
-      Result : aliased Godot.Transform2D;
-   begin
-      Runtime.Call_Builtin (Transform2D_Translated_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM2D, "translated",
-         1446323263, Self'Address, [Offset_Argument'Address], Result'Address);
-      return Result;
-   end Translated;
-
-   Transform2D_Translated_Local_Method : Runtime.Builtin_Method_Cache;
+     (Self.X, Self.Y, (Self.Origin.X + Offset.X, Self.Origin.Y + Offset.Y));
 
    function Translated_Local (Self : Godot.Transform2D; Offset : Godot.Vector2) return Godot.Transform2D is
-      Offset_Argument : aliased constant Godot.Vector2 := Offset;
-      Result : aliased Godot.Transform2D;
-   begin
-      Runtime.Call_Builtin (Transform2D_Translated_Local_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM2D,
-         "translated_local", 1446323263, Self'Address, [Offset_Argument'Address], Result'Address);
-      return Result;
-   end Translated_Local;
+     (Self.X, Self.Y, (Self.Origin.X + Math.Tdotx (Self, Offset), Self.Origin.Y + Math.Tdoty (Self, Offset)));
 
-   Transform2D_Determinant_Method : Runtime.Builtin_Method_Cache;
-
-   function Determinant (Self : Godot.Transform2D) return Long_Float is
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Transform2D_Determinant_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM2D, "determinant",
-         466405837, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Determinant;
-
-   Transform2D_Basis_Xform_Method : Runtime.Builtin_Method_Cache;
+   function Determinant (Self : Godot.Transform2D) return Long_Float is (Long_Float (Math.Determinant (Self)));
 
    function Basis_Xform (Self : Godot.Transform2D; V : Godot.Vector2) return Godot.Vector2 is
-      V_Argument : aliased constant Godot.Vector2 := V;
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Call_Builtin (Transform2D_Basis_Xform_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM2D, "basis_xform",
-         2026743667, Self'Address, [V_Argument'Address], Result'Address);
-      return Result;
-   end Basis_Xform;
-
-   Transform2D_Basis_Xform_Inv_Method : Runtime.Builtin_Method_Cache;
+     ((Math.Tdotx (Self, V), Math.Tdoty (Self, V)));
 
    function Basis_Xform_Inv (Self : Godot.Transform2D; V : Godot.Vector2) return Godot.Vector2 is
-      V_Argument : aliased constant Godot.Vector2 := V;
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Call_Builtin (Transform2D_Basis_Xform_Inv_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM2D,
-         "basis_xform_inv", 2026743667, Self'Address, [V_Argument'Address], Result'Address);
-      return Result;
-   end Basis_Xform_Inv;
+     ((Math.Dot2 (Self.X, V), Math.Dot2 (Self.Y, V)));
 
    Transform2D_Interpolate_With_Method : Runtime.Builtin_Method_Cache;
 
@@ -6004,36 +5010,16 @@ package body Godot is
       return Result;
    end Interpolate_With;
 
-   Transform2D_Is_Conformal_Method : Runtime.Builtin_Method_Cache;
-
    function Is_Conformal (Self : Godot.Transform2D) return Boolean is
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Call_Builtin (Transform2D_Is_Conformal_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM2D,
-         "is_conformal", 3918633141, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result /= 0;
-   end Is_Conformal;
-
-   Transform2D_Is_Equal_Approx_Method : Runtime.Builtin_Method_Cache;
+     ((Math.Is_Equal_Approx (Self.X.X, Self.Y.Y) and then Math.Is_Equal_Approx (Self.X.Y, -Self.Y.X))
+      or else (Math.Is_Equal_Approx (Self.X.X, -Self.Y.Y) and then Math.Is_Equal_Approx (Self.X.Y, Self.Y.X)));
 
    function Is_Equal_Approx (Self : Godot.Transform2D; Xform : Godot.Transform2D) return Boolean is
-      Xform_Argument : aliased constant Godot.Transform2D := Xform;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Call_Builtin (Transform2D_Is_Equal_Approx_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM2D,
-         "is_equal_approx", 3837431929, Self'Address, [Xform_Argument'Address], Result'Address);
-      return Result /= 0;
-   end Is_Equal_Approx;
-
-   Transform2D_Is_Finite_Method : Runtime.Builtin_Method_Cache;
+     (Is_Equal_Approx (Self.X, Xform.X) and then Is_Equal_Approx (Self.Y, Xform.Y)
+      and then Is_Equal_Approx (Self.Origin, Xform.Origin));
 
    function Is_Finite (Self : Godot.Transform2D) return Boolean is
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Call_Builtin (Transform2D_Is_Finite_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM2D, "is_finite",
-         3918633141, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result /= 0;
-   end Is_Finite;
+     (Is_Finite (Self.X) and then Is_Finite (Self.Y) and then Is_Finite (Self.Origin));
 
    Transform2D_Looking_At_Method : Runtime.Builtin_Method_Cache;
 
@@ -6048,70 +5034,31 @@ package body Godot is
       return Result;
    end Looking_At;
 
-   Transform2D_MULTIPLY_int : Runtime.Operator_Cache;
-
    function "*" (Left : Godot.Transform2D; Right : Long_Long_Integer) return Godot.Transform2D is
-      Left_Argument : aliased constant Godot.Transform2D := Left;
-      Right_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Right);
-      Result : aliased Godot.Transform2D;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Transform2D_MULTIPLY_int, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM2D, Thin.GDEXTENSION_VARIANT_TYPE_INT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return ((Left.X.X * S, Left.X.Y * S), (Left.Y.X * S, Left.Y.Y * S), (Left.Origin.X * S, Left.Origin.Y * S));
    end "*";
-
-   Transform2D_DIVIDE_int : Runtime.Operator_Cache;
 
    function "/" (Left : Godot.Transform2D; Right : Long_Long_Integer) return Godot.Transform2D is
-      Left_Argument : aliased constant Godot.Transform2D := Left;
-      Right_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Right);
-      Result : aliased Godot.Transform2D;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Transform2D_DIVIDE_int, Thin.GDEXTENSION_VARIANT_OP_DIVIDE,
-         Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM2D, Thin.GDEXTENSION_VARIANT_TYPE_INT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return ((Left.X.X / S, Left.X.Y / S), (Left.Y.X / S, Left.Y.Y / S), (Left.Origin.X / S, Left.Origin.Y / S));
    end "/";
-
-   Transform2D_MULTIPLY_float : Runtime.Operator_Cache;
 
    function "*" (Left : Godot.Transform2D; Right : Long_Float) return Godot.Transform2D is
-      Left_Argument : aliased constant Godot.Transform2D := Left;
-      Right_Argument : aliased constant Long_Float := Right;
-      Result : aliased Godot.Transform2D;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Transform2D_MULTIPLY_float, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM2D, Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return ((Left.X.X * S, Left.X.Y * S), (Left.Y.X * S, Left.Y.Y * S), (Left.Origin.X * S, Left.Origin.Y * S));
    end "*";
-
-   Transform2D_DIVIDE_float : Runtime.Operator_Cache;
 
    function "/" (Left : Godot.Transform2D; Right : Long_Float) return Godot.Transform2D is
-      Left_Argument : aliased constant Godot.Transform2D := Left;
-      Right_Argument : aliased constant Long_Float := Right;
-      Result : aliased Godot.Transform2D;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Transform2D_DIVIDE_float, Thin.GDEXTENSION_VARIANT_OP_DIVIDE,
-         Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM2D, Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return ((Left.X.X / S, Left.X.Y / S), (Left.Y.X / S, Left.Y.Y / S), (Left.Origin.X / S, Left.Origin.Y / S));
    end "/";
 
-   Transform2D_MULTIPLY_Vector2 : Runtime.Operator_Cache;
-
-   function "*" (Left : Godot.Transform2D; Right : Godot.Vector2) return Godot.Vector2 is
-      Left_Argument : aliased constant Godot.Transform2D := Left;
-      Right_Argument : aliased constant Godot.Vector2 := Right;
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Evaluate (Transform2D_MULTIPLY_Vector2, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM2D, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
+   function "*" (Left : Godot.Transform2D; Right : Godot.Vector2) return Godot.Vector2 is (Math.Xform (Left, Right));
 
    Transform2D_MULTIPLY_Rect2 : Runtime.Operator_Cache;
 
@@ -6126,18 +5073,10 @@ package body Godot is
       return Result;
    end "*";
 
-   Transform2D_MULTIPLY_Transform2D : Runtime.Operator_Cache;
-
    function "*" (Left : Godot.Transform2D; Right : Godot.Transform2D) return Godot.Transform2D is
-      Left_Argument : aliased constant Godot.Transform2D := Left;
-      Right_Argument : aliased constant Godot.Transform2D := Right;
-      Result : aliased Godot.Transform2D;
-   begin
-      Runtime.Evaluate (Transform2D_MULTIPLY_Transform2D, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM2D, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM2D, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
+     (Math.Multiply (Left, Right));
+
+   --  Transform3D
 
    Transform2D_MULTIPLY_PackedVector2Array : Runtime.Operator_Cache;
 
@@ -6151,120 +5090,63 @@ package body Godot is
       return Result;
    end "*";
 
-   Vector4_Constructor_2 : Runtime.Constructor_Cache;
-
    function To_Vector4 (From : Godot.Vector4i) return Godot.Vector4 is
-      From_Argument : aliased constant Godot.Vector4i := From;
-   begin
-      return Result : Godot.Vector4 do
-         Runtime.Construct (Vector4_Constructor_2, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, 2, Result'Address,
-            [From_Argument'Address]);
-      end return;
-   end To_Vector4;
+     ((Float (From.X), Float (From.Y), Float (From.Z), Float (From.W)));
 
-   Vector4_Min_Axis_Index_Method : Runtime.Builtin_Method_Cache;
+   --  Vector2i
 
    function Min_Axis_Index (Self : Godot.Vector4) return Long_Long_Integer is
-      Result : aliased Interfaces.Integer_64 := 0;
+      Values : constant array (Long_Long_Integer range 0 .. 3) of Float := [Self.X, Self.Y, Self.Z, Self.W];
+      Index  : Long_Long_Integer := 0;
    begin
-      Runtime.Call_Builtin (Vector4_Min_Axis_Index_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, "min_axis_index",
-         3173160232, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Long_Long_Integer (Result);
+      for I in 1 .. Long_Long_Integer'(3) loop
+         if Values (I) <= Values (Index) then
+            Index := I;
+         end if;
+      end loop;
+      return Index;
    end Min_Axis_Index;
 
-   Vector4_Max_Axis_Index_Method : Runtime.Builtin_Method_Cache;
-
    function Max_Axis_Index (Self : Godot.Vector4) return Long_Long_Integer is
-      Result : aliased Interfaces.Integer_64 := 0;
+      Values : constant array (Long_Long_Integer range 0 .. 3) of Float := [Self.X, Self.Y, Self.Z, Self.W];
+      Index  : Long_Long_Integer := 0;
    begin
-      Runtime.Call_Builtin (Vector4_Max_Axis_Index_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, "max_axis_index",
-         3173160232, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Long_Long_Integer (Result);
+      for I in 1 .. Long_Long_Integer'(3) loop
+         if Values (I) > Values (Index) then
+            Index := I;
+         end if;
+      end loop;
+      return Index;
    end Max_Axis_Index;
 
-   Vector4_Length_Method : Runtime.Builtin_Method_Cache;
+   --  Quaternion
 
    function Length (Self : Godot.Vector4) return Long_Float is
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Vector4_Length_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, "length", 466405837,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Length;
-
-   Vector4_Length_Squared_Method : Runtime.Builtin_Method_Cache;
+     (Long_Float (Math.Sqrt (Self.X * Self.X + Self.Y * Self.Y + Self.Z * Self.Z + Self.W * Self.W)));
 
    function Length_Squared (Self : Godot.Vector4) return Long_Float is
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Vector4_Length_Squared_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, "length_squared",
-         466405837, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Length_Squared;
-
-   Vector4_Abs_Value_Method : Runtime.Builtin_Method_Cache;
+     (Long_Float (Self.X * Self.X + Self.Y * Self.Y + Self.Z * Self.Z + Self.W * Self.W));
 
    function Abs_Value (Self : Godot.Vector4) return Godot.Vector4 is
-      Result : aliased Godot.Vector4;
-   begin
-      Runtime.Call_Builtin (Vector4_Abs_Value_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, "abs", 80860099,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Abs_Value;
-
-   Vector4_Sign_Method : Runtime.Builtin_Method_Cache;
+     ((abs Self.X, abs Self.Y, abs Self.Z, abs Self.W));
 
    function Sign (Self : Godot.Vector4) return Godot.Vector4 is
-      Result : aliased Godot.Vector4;
-   begin
-      Runtime.Call_Builtin (Vector4_Sign_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, "sign", 80860099,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Sign;
-
-   Vector4_Floor_Method : Runtime.Builtin_Method_Cache;
+     ((Math.Sign (Self.X), Math.Sign (Self.Y), Math.Sign (Self.Z), Math.Sign (Self.W)));
 
    function Floor (Self : Godot.Vector4) return Godot.Vector4 is
-      Result : aliased Godot.Vector4;
-   begin
-      Runtime.Call_Builtin (Vector4_Floor_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, "floor", 80860099,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Floor;
-
-   Vector4_Ceil_Method : Runtime.Builtin_Method_Cache;
+     ((Float'Floor (Self.X), Float'Floor (Self.Y), Float'Floor (Self.Z), Float'Floor (Self.W)));
 
    function Ceil (Self : Godot.Vector4) return Godot.Vector4 is
-      Result : aliased Godot.Vector4;
-   begin
-      Runtime.Call_Builtin (Vector4_Ceil_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, "ceil", 80860099,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Ceil;
-
-   Vector4_Round_Method : Runtime.Builtin_Method_Cache;
+     ((Float'Ceiling (Self.X), Float'Ceiling (Self.Y), Float'Ceiling (Self.Z), Float'Ceiling (Self.W)));
 
    function Round (Self : Godot.Vector4) return Godot.Vector4 is
-      Result : aliased Godot.Vector4;
-   begin
-      Runtime.Call_Builtin (Vector4_Round_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, "round", 80860099,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Round;
+     ((Float'Rounding (Self.X), Float'Rounding (Self.Y), Float'Rounding (Self.Z), Float'Rounding (Self.W)));
 
-   Vector4_Lerp_Method : Runtime.Builtin_Method_Cache;
-
-   function Lerp
-     (Self   : Godot.Vector4;
-      To     : Godot.Vector4;
-      Weight : Long_Float) return Godot.Vector4 is
-      To_Argument : aliased constant Godot.Vector4 := To;
-      Weight_Argument : aliased constant Long_Float := Weight;
-      Result : aliased Godot.Vector4;
+   function Lerp (Self : Godot.Vector4; To : Godot.Vector4; Weight : Long_Float) return Godot.Vector4 is
+      W : constant Float := Float (Weight);
    begin
-      Runtime.Call_Builtin (Vector4_Lerp_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, "lerp", 2329757942,
-         Self'Address, [To_Argument'Address, Weight_Argument'Address], Result'Address);
-      return Result;
+      return (Math.Lerp (Self.X, To.X, W), Math.Lerp (Self.Y, To.Y, W), Math.Lerp (Self.Z, To.Z, W),
+        Math.Lerp (Self.W, To.W, W));
    end Lerp;
 
    Vector4_Cubic_Interpolate_Method : Runtime.Builtin_Method_Cache;
@@ -6314,405 +5196,149 @@ package body Godot is
       return Result;
    end Cubic_Interpolate_In_Time;
 
-   Vector4_Posmod_Method : Runtime.Builtin_Method_Cache;
-
    function Posmod (Self : Godot.Vector4; Mod_Value : Long_Float) return Godot.Vector4 is
-      Mod_Value_Argument : aliased constant Long_Float := Mod_Value;
-      Result : aliased Godot.Vector4;
+      M : constant Float := Float (Mod_Value);
    begin
-      Runtime.Call_Builtin (Vector4_Posmod_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, "posmod", 3129671720,
-         Self'Address, [Mod_Value_Argument'Address], Result'Address);
-      return Result;
+      return (Math.Fposmod (Self.X, M), Math.Fposmod (Self.Y, M), Math.Fposmod (Self.Z, M), Math.Fposmod (Self.W, M));
    end Posmod;
 
-   Vector4_Posmodv_Method : Runtime.Builtin_Method_Cache;
-
    function Posmodv (Self : Godot.Vector4; Modv : Godot.Vector4) return Godot.Vector4 is
-      Modv_Argument : aliased constant Godot.Vector4 := Modv;
-      Result : aliased Godot.Vector4;
-   begin
-      Runtime.Call_Builtin (Vector4_Posmodv_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, "posmodv", 2031281584,
-         Self'Address, [Modv_Argument'Address], Result'Address);
-      return Result;
-   end Posmodv;
-
-   Vector4_Snapped_Method : Runtime.Builtin_Method_Cache;
+     ((Math.Fposmod (Self.X, Modv.X), Math.Fposmod (Self.Y, Modv.Y), Math.Fposmod (Self.Z, Modv.Z),
+       Math.Fposmod (Self.W, Modv.W)));
 
    function Snapped (Self : Godot.Vector4; Step : Godot.Vector4) return Godot.Vector4 is
-      Step_Argument : aliased constant Godot.Vector4 := Step;
-      Result : aliased Godot.Vector4;
-   begin
-      Runtime.Call_Builtin (Vector4_Snapped_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, "snapped", 2031281584,
-         Self'Address, [Step_Argument'Address], Result'Address);
-      return Result;
-   end Snapped;
-
-   Vector4_Snappedf_Method : Runtime.Builtin_Method_Cache;
+     ((Math.Snapped (Self.X, Step.X), Math.Snapped (Self.Y, Step.Y), Math.Snapped (Self.Z, Step.Z),
+       Math.Snapped (Self.W, Step.W)));
 
    function Snappedf (Self : Godot.Vector4; Step : Long_Float) return Godot.Vector4 is
-      Step_Argument : aliased constant Long_Float := Step;
-      Result : aliased Godot.Vector4;
+     ((Math.Snapped (Self.X, Float (Step)), Math.Snapped (Self.Y, Float (Step)), Math.Snapped (Self.Z, Float (Step)),
+       Math.Snapped (Self.W, Float (Step))));
+
+   function Clamp (Self : Godot.Vector4; Min : Godot.Vector4; Max : Godot.Vector4) return Godot.Vector4 is
+     ((Math.Clamp (Self.X, Min.X, Max.X), Math.Clamp (Self.Y, Min.Y, Max.Y), Math.Clamp (Self.Z, Min.Z, Max.Z),
+       Math.Clamp (Self.W, Min.W, Max.W)));
+
+   function Clampf (Self : Godot.Vector4; Min : Long_Float; Max : Long_Float) return Godot.Vector4 is
+      Low : constant Float := Float (Min);
+      High : constant Float := Float (Max);
    begin
-      Runtime.Call_Builtin (Vector4_Snappedf_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, "snappedf", 3129671720,
-         Self'Address, [Step_Argument'Address], Result'Address);
-      return Result;
-   end Snappedf;
-
-   Vector4_Clamp_Method : Runtime.Builtin_Method_Cache;
-
-   function Clamp
-     (Self : Godot.Vector4;
-      Min  : Godot.Vector4;
-      Max  : Godot.Vector4) return Godot.Vector4 is
-      Min_Argument : aliased constant Godot.Vector4 := Min;
-      Max_Argument : aliased constant Godot.Vector4 := Max;
-      Result : aliased Godot.Vector4;
-   begin
-      Runtime.Call_Builtin (Vector4_Clamp_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, "clamp", 823915692,
-         Self'Address, [Min_Argument'Address, Max_Argument'Address], Result'Address);
-      return Result;
-   end Clamp;
-
-   Vector4_Clampf_Method : Runtime.Builtin_Method_Cache;
-
-   function Clampf
-     (Self : Godot.Vector4;
-      Min  : Long_Float;
-      Max  : Long_Float) return Godot.Vector4 is
-      Min_Argument : aliased constant Long_Float := Min;
-      Max_Argument : aliased constant Long_Float := Max;
-      Result : aliased Godot.Vector4;
-   begin
-      Runtime.Call_Builtin (Vector4_Clampf_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, "clampf", 4072091586,
-         Self'Address, [Min_Argument'Address, Max_Argument'Address], Result'Address);
-      return Result;
+      return (Math.Clamp (Self.X, Low, High), Math.Clamp (Self.Y, Low, High), Math.Clamp (Self.Z, Low, High),
+        Math.Clamp (Self.W, Low, High));
    end Clampf;
 
-   Vector4_Normalized_Method : Runtime.Builtin_Method_Cache;
-
    function Normalized (Self : Godot.Vector4) return Godot.Vector4 is
-      Result : aliased Godot.Vector4;
-   begin
-      Runtime.Call_Builtin (Vector4_Normalized_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, "normalized", 80860099,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Normalized;
-
-   Vector4_Is_Normalized_Method : Runtime.Builtin_Method_Cache;
+     (Math.Normalized (Self));
 
    function Is_Normalized (Self : Godot.Vector4) return Boolean is
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Call_Builtin (Vector4_Is_Normalized_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, "is_normalized",
-         3918633141, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result /= 0;
-   end Is_Normalized;
-
-   Vector4_Direction_To_Method : Runtime.Builtin_Method_Cache;
+     (Math.Is_Equal_Approx (Self.X * Self.X + Self.Y * Self.Y + Self.Z * Self.Z + Self.W * Self.W, 1.0,
+       Math.UNIT_EPSILON));
 
    function Direction_To (Self : Godot.Vector4; To : Godot.Vector4) return Godot.Vector4 is
-      To_Argument : aliased constant Godot.Vector4 := To;
-      Result : aliased Godot.Vector4;
-   begin
-      Runtime.Call_Builtin (Vector4_Direction_To_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, "direction_to",
-         2031281584, Self'Address, [To_Argument'Address], Result'Address);
-      return Result;
-   end Direction_To;
-
-   Vector4_Distance_To_Method : Runtime.Builtin_Method_Cache;
+     (Math.Normalized (Godot.Vector4'(To.X - Self.X, To.Y - Self.Y, To.Z - Self.Z, To.W - Self.W)));
 
    function Distance_To (Self : Godot.Vector4; To : Godot.Vector4) return Long_Float is
-      To_Argument : aliased constant Godot.Vector4 := To;
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Vector4_Distance_To_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, "distance_to",
-         3770801042, Self'Address, [To_Argument'Address], Result'Address);
-      return Result;
-   end Distance_To;
-
-   Vector4_Distance_Squared_To_Method : Runtime.Builtin_Method_Cache;
+     (Long_Float (Math.Sqrt ((To.X - Self.X) * (To.X - Self.X) + (To.Y - Self.Y) * (To.Y - Self.Y)
+       + (To.Z - Self.Z) * (To.Z - Self.Z) + (To.W - Self.W) * (To.W - Self.W))));
 
    function Distance_Squared_To (Self : Godot.Vector4; To : Godot.Vector4) return Long_Float is
-      To_Argument : aliased constant Godot.Vector4 := To;
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Vector4_Distance_Squared_To_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4,
-         "distance_squared_to", 3770801042, Self'Address, [To_Argument'Address], Result'Address);
-      return Result;
-   end Distance_Squared_To;
-
-   Vector4_Dot_Method : Runtime.Builtin_Method_Cache;
+     (Long_Float ((To.X - Self.X) * (To.X - Self.X) + (To.Y - Self.Y) * (To.Y - Self.Y)
+       + (To.Z - Self.Z) * (To.Z - Self.Z) + (To.W - Self.W) * (To.W - Self.W)));
 
    function Dot (Self : Godot.Vector4; With_Value : Godot.Vector4) return Long_Float is
-      With_Value_Argument : aliased constant Godot.Vector4 := With_Value;
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Vector4_Dot_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, "dot", 3770801042,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
-   end Dot;
-
-   Vector4_Inverse_Method : Runtime.Builtin_Method_Cache;
+     (Long_Float (Self.X * With_Value.X + Self.Y * With_Value.Y + Self.Z * With_Value.Z + Self.W * With_Value.W));
 
    function Inverse (Self : Godot.Vector4) return Godot.Vector4 is
-      Result : aliased Godot.Vector4;
-   begin
-      Runtime.Call_Builtin (Vector4_Inverse_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, "inverse", 80860099,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Inverse;
-
-   Vector4_Is_Equal_Approx_Method : Runtime.Builtin_Method_Cache;
+     ((1.0 / Self.X, 1.0 / Self.Y, 1.0 / Self.Z, 1.0 / Self.W));
 
    function Is_Equal_Approx (Self : Godot.Vector4; To : Godot.Vector4) return Boolean is
-      To_Argument : aliased constant Godot.Vector4 := To;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Call_Builtin (Vector4_Is_Equal_Approx_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, "is_equal_approx",
-         88913544, Self'Address, [To_Argument'Address], Result'Address);
-      return Result /= 0;
-   end Is_Equal_Approx;
-
-   Vector4_Is_Zero_Approx_Method : Runtime.Builtin_Method_Cache;
+     (Math.Is_Equal_Approx (Self.X, To.X) and then Math.Is_Equal_Approx (Self.Y, To.Y)
+       and then Math.Is_Equal_Approx (Self.Z, To.Z) and then Math.Is_Equal_Approx (Self.W, To.W));
 
    function Is_Zero_Approx (Self : Godot.Vector4) return Boolean is
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Call_Builtin (Vector4_Is_Zero_Approx_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, "is_zero_approx",
-         3918633141, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result /= 0;
-   end Is_Zero_Approx;
-
-   Vector4_Is_Finite_Method : Runtime.Builtin_Method_Cache;
+     (Math.Is_Zero_Approx (Self.X) and then Math.Is_Zero_Approx (Self.Y)
+       and then Math.Is_Zero_Approx (Self.Z) and then Math.Is_Zero_Approx (Self.W));
 
    function Is_Finite (Self : Godot.Vector4) return Boolean is
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Call_Builtin (Vector4_Is_Finite_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, "is_finite", 3918633141,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result /= 0;
-   end Is_Finite;
-
-   Vector4_Min_Method : Runtime.Builtin_Method_Cache;
+     (Math.Is_Finite (Self.X) and then Math.Is_Finite (Self.Y) and then Math.Is_Finite (Self.Z)
+       and then Math.Is_Finite (Self.W));
 
    function Min (Self : Godot.Vector4; With_Value : Godot.Vector4) return Godot.Vector4 is
-      With_Value_Argument : aliased constant Godot.Vector4 := With_Value;
-      Result : aliased Godot.Vector4;
-   begin
-      Runtime.Call_Builtin (Vector4_Min_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, "min", 2031281584,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
-   end Min;
-
-   Vector4_Minf_Method : Runtime.Builtin_Method_Cache;
+     ((Math.Min (Self.X, With_Value.X), Math.Min (Self.Y, With_Value.Y), Math.Min (Self.Z, With_Value.Z),
+       Math.Min (Self.W, With_Value.W)));
 
    function Minf (Self : Godot.Vector4; With_Value : Long_Float) return Godot.Vector4 is
-      With_Value_Argument : aliased constant Long_Float := With_Value;
-      Result : aliased Godot.Vector4;
+      S : constant Float := Float (With_Value);
    begin
-      Runtime.Call_Builtin (Vector4_Minf_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, "minf", 3129671720,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
+      return (Math.Min (Self.X, S), Math.Min (Self.Y, S), Math.Min (Self.Z, S), Math.Min (Self.W, S));
    end Minf;
 
-   Vector4_Max_Method : Runtime.Builtin_Method_Cache;
-
    function Max (Self : Godot.Vector4; With_Value : Godot.Vector4) return Godot.Vector4 is
-      With_Value_Argument : aliased constant Godot.Vector4 := With_Value;
-      Result : aliased Godot.Vector4;
-   begin
-      Runtime.Call_Builtin (Vector4_Max_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, "max", 2031281584,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
-   end Max;
-
-   Vector4_Maxf_Method : Runtime.Builtin_Method_Cache;
+     ((Math.Max (Self.X, With_Value.X), Math.Max (Self.Y, With_Value.Y), Math.Max (Self.Z, With_Value.Z),
+       Math.Max (Self.W, With_Value.W)));
 
    function Maxf (Self : Godot.Vector4; With_Value : Long_Float) return Godot.Vector4 is
-      With_Value_Argument : aliased constant Long_Float := With_Value;
-      Result : aliased Godot.Vector4;
+      S : constant Float := Float (With_Value);
    begin
-      Runtime.Call_Builtin (Vector4_Maxf_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, "maxf", 3129671720,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
+      return (Math.Max (Self.X, S), Math.Max (Self.Y, S), Math.Max (Self.Z, S), Math.Max (Self.W, S));
    end Maxf;
 
-   Vector4_NEGATE_Unary : Runtime.Operator_Cache;
-
    function "-" (Left : Godot.Vector4) return Godot.Vector4 is
-      Left_Argument : aliased constant Godot.Vector4 := Left;
-      Result : aliased Godot.Vector4;
-   begin
-      Runtime.Evaluate (Vector4_NEGATE_Unary, Thin.GDEXTENSION_VARIANT_OP_NEGATE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, Thin.GDEXTENSION_VARIANT_TYPE_NIL, Left_Argument'Address,
-         System.Null_Address, Result'Address);
-      return Result;
-   end "-";
-
-   Vector4_POSITIVE_Unary : Runtime.Operator_Cache;
+     ((-Left.X, -Left.Y, -Left.Z, -Left.W));
 
    function "+" (Left : Godot.Vector4) return Godot.Vector4 is
-      Left_Argument : aliased constant Godot.Vector4 := Left;
-      Result : aliased Godot.Vector4;
-   begin
-      Runtime.Evaluate (Vector4_POSITIVE_Unary, Thin.GDEXTENSION_VARIANT_OP_POSITIVE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, Thin.GDEXTENSION_VARIANT_TYPE_NIL, Left_Argument'Address,
-         System.Null_Address, Result'Address);
-      return Result;
-   end "+";
-
-   Vector4_MULTIPLY_int : Runtime.Operator_Cache;
+     (Left);
 
    function "*" (Left : Godot.Vector4; Right : Long_Long_Integer) return Godot.Vector4 is
-      Left_Argument : aliased constant Godot.Vector4 := Left;
-      Right_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Right);
-      Result : aliased Godot.Vector4;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Vector4_MULTIPLY_int, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, Thin.GDEXTENSION_VARIANT_TYPE_INT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.X * S, Left.Y * S, Left.Z * S, Left.W * S);
    end "*";
-
-   Vector4_DIVIDE_int : Runtime.Operator_Cache;
 
    function "/" (Left : Godot.Vector4; Right : Long_Long_Integer) return Godot.Vector4 is
-      Left_Argument : aliased constant Godot.Vector4 := Left;
-      Right_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Right);
-      Result : aliased Godot.Vector4;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Vector4_DIVIDE_int, Thin.GDEXTENSION_VARIANT_OP_DIVIDE, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4,
-         Thin.GDEXTENSION_VARIANT_TYPE_INT, Left_Argument'Address, Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.X / S, Left.Y / S, Left.Z / S, Left.W / S);
    end "/";
-
-   Vector4_MULTIPLY_float : Runtime.Operator_Cache;
 
    function "*" (Left : Godot.Vector4; Right : Long_Float) return Godot.Vector4 is
-      Left_Argument : aliased constant Godot.Vector4 := Left;
-      Right_Argument : aliased constant Long_Float := Right;
-      Result : aliased Godot.Vector4;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Vector4_MULTIPLY_float, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.X * S, Left.Y * S, Left.Z * S, Left.W * S);
    end "*";
-
-   Vector4_DIVIDE_float : Runtime.Operator_Cache;
 
    function "/" (Left : Godot.Vector4; Right : Long_Float) return Godot.Vector4 is
-      Left_Argument : aliased constant Godot.Vector4 := Left;
-      Right_Argument : aliased constant Long_Float := Right;
-      Result : aliased Godot.Vector4;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Vector4_DIVIDE_float, Thin.GDEXTENSION_VARIANT_OP_DIVIDE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.X / S, Left.Y / S, Left.Z / S, Left.W / S);
    end "/";
-
-   Vector4_LESS_Vector4 : Runtime.Operator_Cache;
 
    function "<" (Left : Godot.Vector4; Right : Godot.Vector4) return Boolean is
-      Left_Argument : aliased constant Godot.Vector4 := Left;
-      Right_Argument : aliased constant Godot.Vector4 := Right;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Evaluate (Vector4_LESS_Vector4, Thin.GDEXTENSION_VARIANT_OP_LESS, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, Left_Argument'Address, Right_Argument'Address, Result'Address);
-      return Result /= 0;
-   end "<";
-
-   Vector4_LESS_EQUAL_Vector4 : Runtime.Operator_Cache;
+     ((if Left.X = Right.X then (if Left.Y = Right.Y then (if Left.Z = Right.Z then Left.W < Right.W
+       else Left.Z < Right.Z) else Left.Y < Right.Y) else Left.X < Right.X));
 
    function "<=" (Left : Godot.Vector4; Right : Godot.Vector4) return Boolean is
-      Left_Argument : aliased constant Godot.Vector4 := Left;
-      Right_Argument : aliased constant Godot.Vector4 := Right;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Evaluate (Vector4_LESS_EQUAL_Vector4, Thin.GDEXTENSION_VARIANT_OP_LESS_EQUAL,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result /= 0;
-   end "<=";
-
-   Vector4_GREATER_Vector4 : Runtime.Operator_Cache;
+     ((if Left.X = Right.X then (if Left.Y = Right.Y then (if Left.Z = Right.Z then Left.W <= Right.W
+       else Left.Z < Right.Z) else Left.Y < Right.Y) else Left.X < Right.X));
 
    function ">" (Left : Godot.Vector4; Right : Godot.Vector4) return Boolean is
-      Left_Argument : aliased constant Godot.Vector4 := Left;
-      Right_Argument : aliased constant Godot.Vector4 := Right;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Evaluate (Vector4_GREATER_Vector4, Thin.GDEXTENSION_VARIANT_OP_GREATER,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result /= 0;
-   end ">";
-
-   Vector4_GREATER_EQUAL_Vector4 : Runtime.Operator_Cache;
+     ((if Left.X = Right.X then (if Left.Y = Right.Y then (if Left.Z = Right.Z then Left.W > Right.W
+       else Left.Z > Right.Z) else Left.Y > Right.Y) else Left.X > Right.X));
 
    function ">=" (Left : Godot.Vector4; Right : Godot.Vector4) return Boolean is
-      Left_Argument : aliased constant Godot.Vector4 := Left;
-      Right_Argument : aliased constant Godot.Vector4 := Right;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Evaluate (Vector4_GREATER_EQUAL_Vector4, Thin.GDEXTENSION_VARIANT_OP_GREATER_EQUAL,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result /= 0;
-   end ">=";
-
-   Vector4_ADD_Vector4 : Runtime.Operator_Cache;
+     ((if Left.X = Right.X then (if Left.Y = Right.Y then (if Left.Z = Right.Z then Left.W >= Right.W
+       else Left.Z > Right.Z) else Left.Y > Right.Y) else Left.X > Right.X));
 
    function "+" (Left : Godot.Vector4; Right : Godot.Vector4) return Godot.Vector4 is
-      Left_Argument : aliased constant Godot.Vector4 := Left;
-      Right_Argument : aliased constant Godot.Vector4 := Right;
-      Result : aliased Godot.Vector4;
-   begin
-      Runtime.Evaluate (Vector4_ADD_Vector4, Thin.GDEXTENSION_VARIANT_OP_ADD, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, Left_Argument'Address, Right_Argument'Address, Result'Address);
-      return Result;
-   end "+";
-
-   Vector4_SUBTRACT_Vector4 : Runtime.Operator_Cache;
+     ((Left.X + Right.X, Left.Y + Right.Y, Left.Z + Right.Z, Left.W + Right.W));
 
    function "-" (Left : Godot.Vector4; Right : Godot.Vector4) return Godot.Vector4 is
-      Left_Argument : aliased constant Godot.Vector4 := Left;
-      Right_Argument : aliased constant Godot.Vector4 := Right;
-      Result : aliased Godot.Vector4;
-   begin
-      Runtime.Evaluate (Vector4_SUBTRACT_Vector4, Thin.GDEXTENSION_VARIANT_OP_SUBTRACT,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "-";
-
-   Vector4_MULTIPLY_Vector4 : Runtime.Operator_Cache;
+     ((Left.X - Right.X, Left.Y - Right.Y, Left.Z - Right.Z, Left.W - Right.W));
 
    function "*" (Left : Godot.Vector4; Right : Godot.Vector4) return Godot.Vector4 is
-      Left_Argument : aliased constant Godot.Vector4 := Left;
-      Right_Argument : aliased constant Godot.Vector4 := Right;
-      Result : aliased Godot.Vector4;
-   begin
-      Runtime.Evaluate (Vector4_MULTIPLY_Vector4, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
-
-   Vector4_DIVIDE_Vector4 : Runtime.Operator_Cache;
+     ((Left.X * Right.X, Left.Y * Right.Y, Left.Z * Right.Z, Left.W * Right.W));
 
    function "/" (Left : Godot.Vector4; Right : Godot.Vector4) return Godot.Vector4 is
-      Left_Argument : aliased constant Godot.Vector4 := Left;
-      Right_Argument : aliased constant Godot.Vector4 := Right;
-      Result : aliased Godot.Vector4;
-   begin
-      Runtime.Evaluate (Vector4_DIVIDE_Vector4, Thin.GDEXTENSION_VARIANT_OP_DIVIDE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "/";
+     ((Left.X / Right.X, Left.Y / Right.Y, Left.Z / Right.Z, Left.W / Right.W));
 
    Vector4_MULTIPLY_Projection : Runtime.Operator_Cache;
 
@@ -6727,546 +5353,220 @@ package body Godot is
       return Result;
    end "*";
 
-   Vector4i_Constructor_2 : Runtime.Constructor_Cache;
-
    function To_Vector4i (From : Godot.Vector4) return Godot.Vector4i is
-      From_Argument : aliased constant Godot.Vector4 := From;
-   begin
-      return Result : Godot.Vector4i do
-         Runtime.Construct (Vector4i_Constructor_2, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, 2, Result'Address,
-            [From_Argument'Address]);
-      end return;
-   end To_Vector4i;
+     ((Integer (Float'Truncation (From.X)), Integer (Float'Truncation (From.Y)), Integer (Float'Truncation (From.Z)),
+       Integer (Float'Truncation (From.W))));
 
-   Vector4i_Min_Axis_Index_Method : Runtime.Builtin_Method_Cache;
+   --  Vector2, beyond the componentwise
 
    function Min_Axis_Index (Self : Godot.Vector4i) return Long_Long_Integer is
-      Result : aliased Interfaces.Integer_64 := 0;
+      Values : constant array (Long_Long_Integer range 0 .. 3) of Integer := [Self.X, Self.Y, Self.Z, Self.W];
+      Index  : Long_Long_Integer := 0;
    begin
-      Runtime.Call_Builtin (Vector4i_Min_Axis_Index_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, "min_axis_index",
-         3173160232, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Long_Long_Integer (Result);
+      for I in 1 .. Long_Long_Integer'(3) loop
+         if Values (I) <= Values (Index) then
+            Index := I;
+         end if;
+      end loop;
+      return Index;
    end Min_Axis_Index;
 
-   Vector4i_Max_Axis_Index_Method : Runtime.Builtin_Method_Cache;
-
    function Max_Axis_Index (Self : Godot.Vector4i) return Long_Long_Integer is
-      Result : aliased Interfaces.Integer_64 := 0;
+      Values : constant array (Long_Long_Integer range 0 .. 3) of Integer := [Self.X, Self.Y, Self.Z, Self.W];
+      Index  : Long_Long_Integer := 0;
    begin
-      Runtime.Call_Builtin (Vector4i_Max_Axis_Index_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, "max_axis_index",
-         3173160232, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Long_Long_Integer (Result);
+      for I in 1 .. Long_Long_Integer'(3) loop
+         if Values (I) > Values (Index) then
+            Index := I;
+         end if;
+      end loop;
+      return Index;
    end Max_Axis_Index;
 
-   Vector4i_Length_Method : Runtime.Builtin_Method_Cache;
+   --  Vector3, beyond the componentwise
 
    function Length (Self : Godot.Vector4i) return Long_Float is
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Vector4i_Length_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, "length", 466405837,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Length;
-
-   Vector4i_Length_Squared_Method : Runtime.Builtin_Method_Cache;
+     (Math.Sqrt (Long_Float (Long_Long_Integer (Self.X) * Long_Long_Integer (Self.X)
+       + Long_Long_Integer (Self.Y) * Long_Long_Integer (Self.Y)
+       + Long_Long_Integer (Self.Z) * Long_Long_Integer (Self.Z)
+       + Long_Long_Integer (Self.W) * Long_Long_Integer (Self.W))));
 
    function Length_Squared (Self : Godot.Vector4i) return Long_Long_Integer is
-      Result : aliased Interfaces.Integer_64 := 0;
-   begin
-      Runtime.Call_Builtin (Vector4i_Length_Squared_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, "length_squared",
-         3173160232, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Long_Long_Integer (Result);
-   end Length_Squared;
-
-   Vector4i_Sign_Method : Runtime.Builtin_Method_Cache;
+     (Long_Long_Integer (Self.X) * Long_Long_Integer (Self.X)
+       + Long_Long_Integer (Self.Y) * Long_Long_Integer (Self.Y)
+       + Long_Long_Integer (Self.Z) * Long_Long_Integer (Self.Z)
+       + Long_Long_Integer (Self.W) * Long_Long_Integer (Self.W));
 
    function Sign (Self : Godot.Vector4i) return Godot.Vector4i is
-      Result : aliased Godot.Vector4i;
-   begin
-      Runtime.Call_Builtin (Vector4i_Sign_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, "sign", 4134919947,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Sign;
-
-   Vector4i_Abs_Value_Method : Runtime.Builtin_Method_Cache;
+     ((Integer (Math.Sign (Float (Self.X))), Integer (Math.Sign (Float (Self.Y))),
+       Integer (Math.Sign (Float (Self.Z))), Integer (Math.Sign (Float (Self.W)))));
 
    function Abs_Value (Self : Godot.Vector4i) return Godot.Vector4i is
-      Result : aliased Godot.Vector4i;
+     ((abs Self.X, abs Self.Y, abs Self.Z, abs Self.W));
+
+   function Clamp (Self : Godot.Vector4i; Min : Godot.Vector4i; Max : Godot.Vector4i) return Godot.Vector4i is
+     ((Math.Clamp (Self.X, Min.X, Max.X), Math.Clamp (Self.Y, Min.Y, Max.Y), Math.Clamp (Self.Z, Min.Z, Max.Z),
+       Math.Clamp (Self.W, Min.W, Max.W)));
+
+   function Clampi (Self : Godot.Vector4i; Min : Long_Long_Integer; Max : Long_Long_Integer) return Godot.Vector4i is
+      Low : constant Integer := Integer (Min);
+      High : constant Integer := Integer (Max);
    begin
-      Runtime.Call_Builtin (Vector4i_Abs_Value_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, "abs", 4134919947,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Abs_Value;
-
-   Vector4i_Clamp_Method : Runtime.Builtin_Method_Cache;
-
-   function Clamp
-     (Self : Godot.Vector4i;
-      Min  : Godot.Vector4i;
-      Max  : Godot.Vector4i) return Godot.Vector4i is
-      Min_Argument : aliased constant Godot.Vector4i := Min;
-      Max_Argument : aliased constant Godot.Vector4i := Max;
-      Result : aliased Godot.Vector4i;
-   begin
-      Runtime.Call_Builtin (Vector4i_Clamp_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, "clamp", 3046490913,
-         Self'Address, [Min_Argument'Address, Max_Argument'Address], Result'Address);
-      return Result;
-   end Clamp;
-
-   Vector4i_Clampi_Method : Runtime.Builtin_Method_Cache;
-
-   function Clampi
-     (Self : Godot.Vector4i;
-      Min  : Long_Long_Integer;
-      Max  : Long_Long_Integer) return Godot.Vector4i is
-      Min_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Min);
-      Max_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Max);
-      Result : aliased Godot.Vector4i;
-   begin
-      Runtime.Call_Builtin (Vector4i_Clampi_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, "clampi", 2994578256,
-         Self'Address, [Min_Argument'Address, Max_Argument'Address], Result'Address);
-      return Result;
+      return (Math.Clamp (Self.X, Low, High), Math.Clamp (Self.Y, Low, High), Math.Clamp (Self.Z, Low, High),
+        Math.Clamp (Self.W, Low, High));
    end Clampi;
 
-   Vector4i_Snapped_Method : Runtime.Builtin_Method_Cache;
-
    function Snapped (Self : Godot.Vector4i; Step : Godot.Vector4i) return Godot.Vector4i is
-      Step_Argument : aliased constant Godot.Vector4i := Step;
-      Result : aliased Godot.Vector4i;
-   begin
-      Runtime.Call_Builtin (Vector4i_Snapped_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, "snapped", 1181693102,
-         Self'Address, [Step_Argument'Address], Result'Address);
-      return Result;
-   end Snapped;
-
-   Vector4i_Snappedi_Method : Runtime.Builtin_Method_Cache;
+     ((Math.Snapped (Self.X, Step.X), Math.Snapped (Self.Y, Step.Y), Math.Snapped (Self.Z, Step.Z),
+       Math.Snapped (Self.W, Step.W)));
 
    function Snappedi (Self : Godot.Vector4i; Step : Long_Long_Integer) return Godot.Vector4i is
-      Step_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Step);
-      Result : aliased Godot.Vector4i;
+      S : constant Integer := Integer (Step);
    begin
-      Runtime.Call_Builtin (Vector4i_Snappedi_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, "snappedi", 1476494415,
-         Self'Address, [Step_Argument'Address], Result'Address);
-      return Result;
+      return (Math.Snapped (Self.X, S), Math.Snapped (Self.Y, S), Math.Snapped (Self.Z, S), Math.Snapped (Self.W, S));
    end Snappedi;
 
-   Vector4i_Min_Method : Runtime.Builtin_Method_Cache;
-
    function Min (Self : Godot.Vector4i; With_Value : Godot.Vector4i) return Godot.Vector4i is
-      With_Value_Argument : aliased constant Godot.Vector4i := With_Value;
-      Result : aliased Godot.Vector4i;
-   begin
-      Runtime.Call_Builtin (Vector4i_Min_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, "min", 1181693102,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
-   end Min;
-
-   Vector4i_Mini_Method : Runtime.Builtin_Method_Cache;
+     ((Integer'Min (Self.X, With_Value.X), Integer'Min (Self.Y, With_Value.Y), Integer'Min (Self.Z, With_Value.Z),
+       Integer'Min (Self.W, With_Value.W)));
 
    function Mini (Self : Godot.Vector4i; With_Value : Long_Long_Integer) return Godot.Vector4i is
-      With_Value_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (With_Value);
-      Result : aliased Godot.Vector4i;
+      S : constant Integer := Integer (With_Value);
    begin
-      Runtime.Call_Builtin (Vector4i_Mini_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, "mini", 1476494415,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
+      return (Integer'Min (Self.X, S), Integer'Min (Self.Y, S), Integer'Min (Self.Z, S), Integer'Min (Self.W, S));
    end Mini;
 
-   Vector4i_Max_Method : Runtime.Builtin_Method_Cache;
-
    function Max (Self : Godot.Vector4i; With_Value : Godot.Vector4i) return Godot.Vector4i is
-      With_Value_Argument : aliased constant Godot.Vector4i := With_Value;
-      Result : aliased Godot.Vector4i;
-   begin
-      Runtime.Call_Builtin (Vector4i_Max_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, "max", 1181693102,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
-   end Max;
-
-   Vector4i_Maxi_Method : Runtime.Builtin_Method_Cache;
+     ((Integer'Max (Self.X, With_Value.X), Integer'Max (Self.Y, With_Value.Y), Integer'Max (Self.Z, With_Value.Z),
+       Integer'Max (Self.W, With_Value.W)));
 
    function Maxi (Self : Godot.Vector4i; With_Value : Long_Long_Integer) return Godot.Vector4i is
-      With_Value_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (With_Value);
-      Result : aliased Godot.Vector4i;
+      S : constant Integer := Integer (With_Value);
    begin
-      Runtime.Call_Builtin (Vector4i_Maxi_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, "maxi", 1476494415,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
+      return (Integer'Max (Self.X, S), Integer'Max (Self.Y, S), Integer'Max (Self.Z, S), Integer'Max (Self.W, S));
    end Maxi;
 
-   Vector4i_Distance_To_Method : Runtime.Builtin_Method_Cache;
-
    function Distance_To (Self : Godot.Vector4i; To : Godot.Vector4i) return Long_Float is
-      To_Argument : aliased constant Godot.Vector4i := To;
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Vector4i_Distance_To_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, "distance_to",
-         3446086573, Self'Address, [To_Argument'Address], Result'Address);
-      return Result;
-   end Distance_To;
-
-   Vector4i_Distance_Squared_To_Method : Runtime.Builtin_Method_Cache;
+     (Math.Sqrt (Long_Float (Long_Long_Integer (To.X - Self.X) * Long_Long_Integer (To.X - Self.X)
+       + Long_Long_Integer (To.Y - Self.Y) * Long_Long_Integer (To.Y - Self.Y)
+       + Long_Long_Integer (To.Z - Self.Z) * Long_Long_Integer (To.Z - Self.Z)
+       + Long_Long_Integer (To.W - Self.W) * Long_Long_Integer (To.W - Self.W))));
 
    function Distance_Squared_To (Self : Godot.Vector4i; To : Godot.Vector4i) return Long_Long_Integer is
-      To_Argument : aliased constant Godot.Vector4i := To;
-      Result : aliased Interfaces.Integer_64 := 0;
-   begin
-      Runtime.Call_Builtin (Vector4i_Distance_Squared_To_Method, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I,
-         "distance_squared_to", 346708794, Self'Address, [To_Argument'Address], Result'Address);
-      return Long_Long_Integer (Result);
-   end Distance_Squared_To;
-
-   Vector4i_NEGATE_Unary : Runtime.Operator_Cache;
+     (Long_Long_Integer (To.X - Self.X) * Long_Long_Integer (To.X - Self.X)
+       + Long_Long_Integer (To.Y - Self.Y) * Long_Long_Integer (To.Y - Self.Y)
+       + Long_Long_Integer (To.Z - Self.Z) * Long_Long_Integer (To.Z - Self.Z)
+       + Long_Long_Integer (To.W - Self.W) * Long_Long_Integer (To.W - Self.W));
 
    function "-" (Left : Godot.Vector4i) return Godot.Vector4i is
-      Left_Argument : aliased constant Godot.Vector4i := Left;
-      Result : aliased Godot.Vector4i;
-   begin
-      Runtime.Evaluate (Vector4i_NEGATE_Unary, Thin.GDEXTENSION_VARIANT_OP_NEGATE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, Thin.GDEXTENSION_VARIANT_TYPE_NIL, Left_Argument'Address,
-         System.Null_Address, Result'Address);
-      return Result;
-   end "-";
-
-   Vector4i_POSITIVE_Unary : Runtime.Operator_Cache;
+     ((-Left.X, -Left.Y, -Left.Z, -Left.W));
 
    function "+" (Left : Godot.Vector4i) return Godot.Vector4i is
-      Left_Argument : aliased constant Godot.Vector4i := Left;
-      Result : aliased Godot.Vector4i;
-   begin
-      Runtime.Evaluate (Vector4i_POSITIVE_Unary, Thin.GDEXTENSION_VARIANT_OP_POSITIVE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, Thin.GDEXTENSION_VARIANT_TYPE_NIL, Left_Argument'Address,
-         System.Null_Address, Result'Address);
-      return Result;
-   end "+";
-
-   Vector4i_MULTIPLY_int : Runtime.Operator_Cache;
+     (Left);
 
    function "*" (Left : Godot.Vector4i; Right : Long_Long_Integer) return Godot.Vector4i is
-      Left_Argument : aliased constant Godot.Vector4i := Left;
-      Right_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Right);
-      Result : aliased Godot.Vector4i;
+      S : constant Integer := Integer (Right);
    begin
-      Runtime.Evaluate (Vector4i_MULTIPLY_int, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, Thin.GDEXTENSION_VARIANT_TYPE_INT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.X * S, Left.Y * S, Left.Z * S, Left.W * S);
    end "*";
-
-   Vector4i_DIVIDE_int : Runtime.Operator_Cache;
 
    function "/" (Left : Godot.Vector4i; Right : Long_Long_Integer) return Godot.Vector4i is
-      Left_Argument : aliased constant Godot.Vector4i := Left;
-      Right_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Right);
-      Result : aliased Godot.Vector4i;
+      S : constant Integer := Integer (Right);
    begin
-      Runtime.Evaluate (Vector4i_DIVIDE_int, Thin.GDEXTENSION_VARIANT_OP_DIVIDE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, Thin.GDEXTENSION_VARIANT_TYPE_INT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.X / S, Left.Y / S, Left.Z / S, Left.W / S);
    end "/";
-
-   Vector4i_MODULE_int : Runtime.Operator_Cache;
 
    function "rem" (Left : Godot.Vector4i; Right : Long_Long_Integer) return Godot.Vector4i is
-      Left_Argument : aliased constant Godot.Vector4i := Left;
-      Right_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Right);
-      Result : aliased Godot.Vector4i;
+      S : constant Integer := Integer (Right);
    begin
-      Runtime.Evaluate (Vector4i_MODULE_int, Thin.GDEXTENSION_VARIANT_OP_MODULE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, Thin.GDEXTENSION_VARIANT_TYPE_INT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.X rem S, Left.Y rem S, Left.Z rem S, Left.W rem S);
    end "rem";
-
-   Vector4i_MULTIPLY_float : Runtime.Operator_Cache;
 
    function "*" (Left : Godot.Vector4i; Right : Long_Float) return Godot.Vector4 is
-      Left_Argument : aliased constant Godot.Vector4i := Left;
-      Right_Argument : aliased constant Long_Float := Right;
-      Result : aliased Godot.Vector4;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Vector4i_MULTIPLY_float, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Float (Left.X) * S, Float (Left.Y) * S, Float (Left.Z) * S, Float (Left.W) * S);
    end "*";
-
-   Vector4i_DIVIDE_float : Runtime.Operator_Cache;
 
    function "/" (Left : Godot.Vector4i; Right : Long_Float) return Godot.Vector4 is
-      Left_Argument : aliased constant Godot.Vector4i := Left;
-      Right_Argument : aliased constant Long_Float := Right;
-      Result : aliased Godot.Vector4;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Vector4i_DIVIDE_float, Thin.GDEXTENSION_VARIANT_OP_DIVIDE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Float (Left.X) / S, Float (Left.Y) / S, Float (Left.Z) / S, Float (Left.W) / S);
    end "/";
-
-   Vector4i_LESS_Vector4i : Runtime.Operator_Cache;
 
    function "<" (Left : Godot.Vector4i; Right : Godot.Vector4i) return Boolean is
-      Left_Argument : aliased constant Godot.Vector4i := Left;
-      Right_Argument : aliased constant Godot.Vector4i := Right;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Evaluate (Vector4i_LESS_Vector4i, Thin.GDEXTENSION_VARIANT_OP_LESS,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result /= 0;
-   end "<";
-
-   Vector4i_LESS_EQUAL_Vector4i : Runtime.Operator_Cache;
+     ((if Left.X = Right.X then (if Left.Y = Right.Y then (if Left.Z = Right.Z then Left.W < Right.W
+       else Left.Z < Right.Z) else Left.Y < Right.Y) else Left.X < Right.X));
 
    function "<=" (Left : Godot.Vector4i; Right : Godot.Vector4i) return Boolean is
-      Left_Argument : aliased constant Godot.Vector4i := Left;
-      Right_Argument : aliased constant Godot.Vector4i := Right;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Evaluate (Vector4i_LESS_EQUAL_Vector4i, Thin.GDEXTENSION_VARIANT_OP_LESS_EQUAL,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result /= 0;
-   end "<=";
-
-   Vector4i_GREATER_Vector4i : Runtime.Operator_Cache;
+     ((if Left.X = Right.X then (if Left.Y = Right.Y then (if Left.Z = Right.Z then Left.W <= Right.W
+       else Left.Z < Right.Z) else Left.Y < Right.Y) else Left.X < Right.X));
 
    function ">" (Left : Godot.Vector4i; Right : Godot.Vector4i) return Boolean is
-      Left_Argument : aliased constant Godot.Vector4i := Left;
-      Right_Argument : aliased constant Godot.Vector4i := Right;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Evaluate (Vector4i_GREATER_Vector4i, Thin.GDEXTENSION_VARIANT_OP_GREATER,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result /= 0;
-   end ">";
-
-   Vector4i_GREATER_EQUAL_Vector4i : Runtime.Operator_Cache;
+     ((if Left.X = Right.X then (if Left.Y = Right.Y then (if Left.Z = Right.Z then Left.W > Right.W
+       else Left.Z > Right.Z) else Left.Y > Right.Y) else Left.X > Right.X));
 
    function ">=" (Left : Godot.Vector4i; Right : Godot.Vector4i) return Boolean is
-      Left_Argument : aliased constant Godot.Vector4i := Left;
-      Right_Argument : aliased constant Godot.Vector4i := Right;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Evaluate (Vector4i_GREATER_EQUAL_Vector4i, Thin.GDEXTENSION_VARIANT_OP_GREATER_EQUAL,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result /= 0;
-   end ">=";
-
-   Vector4i_ADD_Vector4i : Runtime.Operator_Cache;
+     ((if Left.X = Right.X then (if Left.Y = Right.Y then (if Left.Z = Right.Z then Left.W >= Right.W
+       else Left.Z > Right.Z) else Left.Y > Right.Y) else Left.X > Right.X));
 
    function "+" (Left : Godot.Vector4i; Right : Godot.Vector4i) return Godot.Vector4i is
-      Left_Argument : aliased constant Godot.Vector4i := Left;
-      Right_Argument : aliased constant Godot.Vector4i := Right;
-      Result : aliased Godot.Vector4i;
-   begin
-      Runtime.Evaluate (Vector4i_ADD_Vector4i, Thin.GDEXTENSION_VARIANT_OP_ADD,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "+";
-
-   Vector4i_SUBTRACT_Vector4i : Runtime.Operator_Cache;
+     ((Left.X + Right.X, Left.Y + Right.Y, Left.Z + Right.Z, Left.W + Right.W));
 
    function "-" (Left : Godot.Vector4i; Right : Godot.Vector4i) return Godot.Vector4i is
-      Left_Argument : aliased constant Godot.Vector4i := Left;
-      Right_Argument : aliased constant Godot.Vector4i := Right;
-      Result : aliased Godot.Vector4i;
-   begin
-      Runtime.Evaluate (Vector4i_SUBTRACT_Vector4i, Thin.GDEXTENSION_VARIANT_OP_SUBTRACT,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "-";
-
-   Vector4i_MULTIPLY_Vector4i : Runtime.Operator_Cache;
+     ((Left.X - Right.X, Left.Y - Right.Y, Left.Z - Right.Z, Left.W - Right.W));
 
    function "*" (Left : Godot.Vector4i; Right : Godot.Vector4i) return Godot.Vector4i is
-      Left_Argument : aliased constant Godot.Vector4i := Left;
-      Right_Argument : aliased constant Godot.Vector4i := Right;
-      Result : aliased Godot.Vector4i;
-   begin
-      Runtime.Evaluate (Vector4i_MULTIPLY_Vector4i, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
-
-   Vector4i_DIVIDE_Vector4i : Runtime.Operator_Cache;
+     ((Left.X * Right.X, Left.Y * Right.Y, Left.Z * Right.Z, Left.W * Right.W));
 
    function "/" (Left : Godot.Vector4i; Right : Godot.Vector4i) return Godot.Vector4i is
-      Left_Argument : aliased constant Godot.Vector4i := Left;
-      Right_Argument : aliased constant Godot.Vector4i := Right;
-      Result : aliased Godot.Vector4i;
-   begin
-      Runtime.Evaluate (Vector4i_DIVIDE_Vector4i, Thin.GDEXTENSION_VARIANT_OP_DIVIDE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "/";
-
-   Vector4i_MODULE_Vector4i : Runtime.Operator_Cache;
+     ((Left.X / Right.X, Left.Y / Right.Y, Left.Z / Right.Z, Left.W / Right.W));
 
    function "rem" (Left : Godot.Vector4i; Right : Godot.Vector4i) return Godot.Vector4i is
-      Left_Argument : aliased constant Godot.Vector4i := Left;
-      Right_Argument : aliased constant Godot.Vector4i := Right;
-      Result : aliased Godot.Vector4i;
-   begin
-      Runtime.Evaluate (Vector4i_MODULE_Vector4i, Thin.GDEXTENSION_VARIANT_OP_MODULE,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "rem";
+     ((Left.X rem Right.X, Left.Y rem Right.Y, Left.Z rem Right.Z, Left.W rem Right.W));
 
-   Plane_Constructor_2 : Runtime.Constructor_Cache;
-
-   function To_Plane (Normal : Godot.Vector3) return Godot.Plane is
-      Normal_Argument : aliased constant Godot.Vector3 := Normal;
-   begin
-      return Result : Godot.Plane do
-         Runtime.Construct (Plane_Constructor_2, Thin.GDEXTENSION_VARIANT_TYPE_PLANE, 2, Result'Address,
-            [Normal_Argument'Address]);
-      end return;
-   end To_Plane;
-
-   Plane_Constructor_4 : Runtime.Constructor_Cache;
+   function To_Plane (Normal : Godot.Vector3) return Godot.Plane is (Normal, 0.0);
 
    function To_Plane (Normal : Godot.Vector3; Point : Godot.Vector3) return Godot.Plane is
-      Normal_Argument : aliased constant Godot.Vector3 := Normal;
-      Point_Argument : aliased constant Godot.Vector3 := Point;
+     (Normal, Math.Dot3 (Normal, Point));
+
+   function To_Plane (Point_1 : Godot.Vector3; Point_2 : Godot.Vector3; Point_3 : Godot.Vector3) return Godot.Plane is
+      Normal : constant Godot.Vector3 := Math.Normalized (Math.Cross3 (Point_1 - Point_3, Point_1 - Point_2));
    begin
-      return Result : Godot.Plane do
-         Runtime.Construct (Plane_Constructor_4, Thin.GDEXTENSION_VARIANT_TYPE_PLANE, 4, Result'Address,
-            [Normal_Argument'Address, Point_Argument'Address]);
-      end return;
+      return (Normal, Math.Dot3 (Normal, Point_1));
    end To_Plane;
 
-   Plane_Constructor_5 : Runtime.Constructor_Cache;
-
-   function To_Plane
-     (Point_1 : Godot.Vector3;
-      Point_2 : Godot.Vector3;
-      Point_3 : Godot.Vector3) return Godot.Plane is
-      Point_1_Argument : aliased constant Godot.Vector3 := Point_1;
-      Point_2_Argument : aliased constant Godot.Vector3 := Point_2;
-      Point_3_Argument : aliased constant Godot.Vector3 := Point_3;
-   begin
-      return Result : Godot.Plane do
-         Runtime.Construct (Plane_Constructor_5, Thin.GDEXTENSION_VARIANT_TYPE_PLANE, 5, Result'Address,
-            [Point_1_Argument'Address, Point_2_Argument'Address, Point_3_Argument'Address]);
-      end return;
-   end To_Plane;
-
-   Plane_Constructor_6 : Runtime.Constructor_Cache;
-
-   function To_Plane
-     (A : Long_Float;
-      B : Long_Float;
-      C : Long_Float;
-      D : Long_Float) return Godot.Plane is
-      A_Argument : aliased constant Long_Float := A;
-      B_Argument : aliased constant Long_Float := B;
-      C_Argument : aliased constant Long_Float := C;
-      D_Argument : aliased constant Long_Float := D;
-   begin
-      return Result : Godot.Plane do
-         Runtime.Construct (Plane_Constructor_6, Thin.GDEXTENSION_VARIANT_TYPE_PLANE, 6, Result'Address,
-            [A_Argument'Address, B_Argument'Address, C_Argument'Address, D_Argument'Address]);
-      end return;
-   end To_Plane;
-
-   Plane_Normalized_Method : Runtime.Builtin_Method_Cache;
+   function To_Plane (A : Long_Float; B : Long_Float; C : Long_Float; D : Long_Float) return Godot.Plane is
+     ((Float (A), Float (B), Float (C)), Float (D));
 
    function Normalized (Self : Godot.Plane) return Godot.Plane is
-      Result : aliased Godot.Plane;
+      L : constant Float := Math.Length3 (Self.Normal);
    begin
-      Runtime.Call_Builtin (Plane_Normalized_Method, Thin.GDEXTENSION_VARIANT_TYPE_PLANE, "normalized", 1051796340,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
+      if L = 0.0 then
+         return ((0.0, 0.0, 0.0), 0.0);
+      end if;
+      return ((Self.Normal.X / L, Self.Normal.Y / L, Self.Normal.Z / L), Self.D / L);
    end Normalized;
 
-   Plane_Get_Center_Method : Runtime.Builtin_Method_Cache;
-
-   function Get_Center (Self : Godot.Plane) return Godot.Vector3 is
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Call_Builtin (Plane_Get_Center_Method, Thin.GDEXTENSION_VARIANT_TYPE_PLANE, "get_center", 1776574132,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Get_Center;
-
-   Plane_Is_Equal_Approx_Method : Runtime.Builtin_Method_Cache;
+   function Get_Center (Self : Godot.Plane) return Godot.Vector3 is (Math.Scale3 (Self.Normal, Self.D));
 
    function Is_Equal_Approx (Self : Godot.Plane; To_Plane : Godot.Plane) return Boolean is
-      To_Plane_Argument : aliased constant Godot.Plane := To_Plane;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Call_Builtin (Plane_Is_Equal_Approx_Method, Thin.GDEXTENSION_VARIANT_TYPE_PLANE, "is_equal_approx",
-         1150170233, Self'Address, [To_Plane_Argument'Address], Result'Address);
-      return Result /= 0;
-   end Is_Equal_Approx;
-
-   Plane_Is_Finite_Method : Runtime.Builtin_Method_Cache;
+     (Is_Equal_Approx (Self.Normal, To_Plane.Normal) and then Math.Is_Equal_Approx (Self.D, To_Plane.D));
 
    function Is_Finite (Self : Godot.Plane) return Boolean is
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Call_Builtin (Plane_Is_Finite_Method, Thin.GDEXTENSION_VARIANT_TYPE_PLANE, "is_finite", 3918633141,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result /= 0;
-   end Is_Finite;
-
-   Plane_Is_Point_Over_Method : Runtime.Builtin_Method_Cache;
+     (Is_Finite (Self.Normal) and then Math.Is_Finite (Self.D));
 
    function Is_Point_Over (Self : Godot.Plane; Point : Godot.Vector3) return Boolean is
-      Point_Argument : aliased constant Godot.Vector3 := Point;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Call_Builtin (Plane_Is_Point_Over_Method, Thin.GDEXTENSION_VARIANT_TYPE_PLANE, "is_point_over",
-         1749054343, Self'Address, [Point_Argument'Address], Result'Address);
-      return Result /= 0;
-   end Is_Point_Over;
-
-   Plane_Distance_To_Method : Runtime.Builtin_Method_Cache;
+     (Math.Dot3 (Self.Normal, Point) > Self.D);
 
    function Distance_To (Self : Godot.Plane; Point : Godot.Vector3) return Long_Float is
-      Point_Argument : aliased constant Godot.Vector3 := Point;
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Plane_Distance_To_Method, Thin.GDEXTENSION_VARIANT_TYPE_PLANE, "distance_to", 1047977935,
-         Self'Address, [Point_Argument'Address], Result'Address);
-      return Result;
-   end Distance_To;
+     (Long_Float (Math.Dot3 (Self.Normal, Point) - Self.D));
 
-   Plane_Has_Point_Method : Runtime.Builtin_Method_Cache;
-
-   function Has_Point
-     (Self      : Godot.Plane;
-      Point     : Godot.Vector3;
-      Tolerance : Long_Float := 1.0E-5) return Boolean is
-      Point_Argument : aliased constant Godot.Vector3 := Point;
-      Tolerance_Argument : aliased constant Long_Float := Tolerance;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Call_Builtin (Plane_Has_Point_Method, Thin.GDEXTENSION_VARIANT_TYPE_PLANE, "has_point", 1258189072,
-         Self'Address, [Point_Argument'Address, Tolerance_Argument'Address], Result'Address);
-      return Result /= 0;
-   end Has_Point;
-
-   Plane_Project_Method : Runtime.Builtin_Method_Cache;
+   function Has_Point (Self : Godot.Plane; Point : Godot.Vector3; Tolerance : Long_Float := 1.0E-5) return Boolean is
+     (abs (Math.Dot3 (Self.Normal, Point) - Self.D) <= Float (Tolerance));
 
    function Project (Self : Godot.Plane; Point : Godot.Vector3) return Godot.Vector3 is
-      Point_Argument : aliased constant Godot.Vector3 := Point;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Call_Builtin (Plane_Project_Method, Thin.GDEXTENSION_VARIANT_TYPE_PLANE, "project", 2923479887,
-         Self'Address, [Point_Argument'Address], Result'Address);
-      return Result;
-   end Project;
+     (Point - Math.Scale3 (Self.Normal, Math.Dot3 (Self.Normal, Point) - Self.D));
 
    Plane_Intersect_3_Method : Runtime.Builtin_Method_Cache;
 
@@ -7314,28 +5614,11 @@ package body Godot is
       return Result;
    end Intersects_Segment;
 
-   Plane_NEGATE_Unary : Runtime.Operator_Cache;
+   function "-" (Left : Godot.Plane) return Godot.Plane is ((-Left.Normal.X, -Left.Normal.Y, -Left.Normal.Z), -Left.D);
 
-   function "-" (Left : Godot.Plane) return Godot.Plane is
-      Left_Argument : aliased constant Godot.Plane := Left;
-      Result : aliased Godot.Plane;
-   begin
-      Runtime.Evaluate (Plane_NEGATE_Unary, Thin.GDEXTENSION_VARIANT_OP_NEGATE, Thin.GDEXTENSION_VARIANT_TYPE_PLANE,
-         Thin.GDEXTENSION_VARIANT_TYPE_NIL, Left_Argument'Address, System.Null_Address, Result'Address);
-      return Result;
-   end "-";
+   function "+" (Left : Godot.Plane) return Godot.Plane is (Left);
 
-   Plane_POSITIVE_Unary : Runtime.Operator_Cache;
-
-   function "+" (Left : Godot.Plane) return Godot.Plane is
-      Left_Argument : aliased constant Godot.Plane := Left;
-      Result : aliased Godot.Plane;
-   begin
-      Runtime.Evaluate (Plane_POSITIVE_Unary, Thin.GDEXTENSION_VARIANT_OP_POSITIVE,
-         Thin.GDEXTENSION_VARIANT_TYPE_PLANE, Thin.GDEXTENSION_VARIANT_TYPE_NIL, Left_Argument'Address,
-         System.Null_Address, Result'Address);
-      return Result;
-   end "+";
+   --  A scalar times a value: the value times the scalar, as Godot does it.
 
    Plane_MULTIPLY_Transform3D : Runtime.Operator_Cache;
 
@@ -7350,27 +5633,19 @@ package body Godot is
       return Result;
    end "*";
 
-   Quaternion_Constructor_2 : Runtime.Constructor_Cache;
-
-   function To_Quaternion (From : Godot.Basis) return Godot.Quaternion is
-      From_Argument : aliased constant Godot.Basis := From;
-   begin
-      return Result : Godot.Quaternion do
-         Runtime.Construct (Quaternion_Constructor_2, Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION, 2, Result'Address,
-            [From_Argument'Address]);
-      end return;
-   end To_Quaternion;
-
-   Quaternion_Constructor_3 : Runtime.Constructor_Cache;
+   function To_Quaternion (From : Godot.Basis) return Godot.Quaternion is (Math.To_Quaternion (From));
 
    function To_Quaternion (Axis : Godot.Vector3; Angle : Long_Float) return Godot.Quaternion is
-      Axis_Argument : aliased constant Godot.Vector3 := Axis;
-      Angle_Argument : aliased constant Long_Float := Angle;
+      D : constant Float := Math.Length3 (Axis);
    begin
-      return Result : Godot.Quaternion do
-         Runtime.Construct (Quaternion_Constructor_3, Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION, 3, Result'Address,
-            [Axis_Argument'Address, Angle_Argument'Address]);
-      end return;
+      if D = 0.0 then
+         return (0.0, 0.0, 0.0, 0.0);
+      end if;
+      declare
+         S : constant Float := Math.Sin (Float (Angle) * 0.5) / D;
+      begin
+         return (Axis.X * S, Axis.Y * S, Axis.Z * S, Math.Cos (Float (Angle) * 0.5));
+      end;
    end To_Quaternion;
 
    Quaternion_Constructor_4 : Runtime.Constructor_Cache;
@@ -7385,76 +5660,24 @@ package body Godot is
       end return;
    end To_Quaternion;
 
-   Quaternion_Length_Method : Runtime.Builtin_Method_Cache;
+   function Length (Self : Godot.Quaternion) return Long_Float is (Long_Float (Math.Sqrt (Math.Dot4 (Self, Self))));
 
-   function Length (Self : Godot.Quaternion) return Long_Float is
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Quaternion_Length_Method, Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION, "length", 466405837,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Length;
+   function Length_Squared (Self : Godot.Quaternion) return Long_Float is (Long_Float (Math.Dot4 (Self, Self)));
 
-   Quaternion_Length_Squared_Method : Runtime.Builtin_Method_Cache;
-
-   function Length_Squared (Self : Godot.Quaternion) return Long_Float is
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Quaternion_Length_Squared_Method, Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION,
-         "length_squared", 466405837, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Length_Squared;
-
-   Quaternion_Normalized_Method : Runtime.Builtin_Method_Cache;
-
-   function Normalized (Self : Godot.Quaternion) return Godot.Quaternion is
-      Result : aliased Godot.Quaternion;
-   begin
-      Runtime.Call_Builtin (Quaternion_Normalized_Method, Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION, "normalized",
-         4274879941, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Normalized;
-
-   Quaternion_Is_Normalized_Method : Runtime.Builtin_Method_Cache;
+   function Normalized (Self : Godot.Quaternion) return Godot.Quaternion is (Math.Normalized (Self));
 
    function Is_Normalized (Self : Godot.Quaternion) return Boolean is
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Call_Builtin (Quaternion_Is_Normalized_Method, Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION,
-         "is_normalized", 3918633141, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result /= 0;
-   end Is_Normalized;
-
-   Quaternion_Is_Equal_Approx_Method : Runtime.Builtin_Method_Cache;
+     (Math.Is_Equal_Approx (Math.Dot4 (Self, Self), 1.0, Math.UNIT_EPSILON));
 
    function Is_Equal_Approx (Self : Godot.Quaternion; To : Godot.Quaternion) return Boolean is
-      To_Argument : aliased constant Godot.Quaternion := To;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Call_Builtin (Quaternion_Is_Equal_Approx_Method, Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION,
-         "is_equal_approx", 1682156903, Self'Address, [To_Argument'Address], Result'Address);
-      return Result /= 0;
-   end Is_Equal_Approx;
-
-   Quaternion_Is_Finite_Method : Runtime.Builtin_Method_Cache;
+     (Math.Is_Equal_Approx (Self.X, To.X) and then Math.Is_Equal_Approx (Self.Y, To.Y)
+      and then Math.Is_Equal_Approx (Self.Z, To.Z) and then Math.Is_Equal_Approx (Self.W, To.W));
 
    function Is_Finite (Self : Godot.Quaternion) return Boolean is
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Call_Builtin (Quaternion_Is_Finite_Method, Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION, "is_finite",
-         3918633141, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result /= 0;
-   end Is_Finite;
+     (Math.Is_Finite (Self.X) and then Math.Is_Finite (Self.Y) and then Math.Is_Finite (Self.Z)
+      and then Math.Is_Finite (Self.W));
 
-   Quaternion_Inverse_Method : Runtime.Builtin_Method_Cache;
-
-   function Inverse (Self : Godot.Quaternion) return Godot.Quaternion is
-      Result : aliased Godot.Quaternion;
-   begin
-      Runtime.Call_Builtin (Quaternion_Inverse_Method, Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION, "inverse",
-         4274879941, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Inverse;
+   function Inverse (Self : Godot.Quaternion) return Godot.Quaternion is ((-Self.X, -Self.Y, -Self.Z, Self.W));
 
    Quaternion_Log_Method : Runtime.Builtin_Method_Cache;
 
@@ -7476,42 +5699,17 @@ package body Godot is
       return Result;
    end Exp;
 
-   Quaternion_Angle_To_Method : Runtime.Builtin_Method_Cache;
-
    function Angle_To (Self : Godot.Quaternion; To : Godot.Quaternion) return Long_Float is
-      To_Argument : aliased constant Godot.Quaternion := To;
-      Result : aliased Long_Float := 0.0;
+      D : constant Float := Math.Dot4 (Self, To);
    begin
-      Runtime.Call_Builtin (Quaternion_Angle_To_Method, Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION, "angle_to",
-         3244682419, Self'Address, [To_Argument'Address], Result'Address);
-      return Result;
+      return Long_Float (Math.Acos (D * D * 2.0 - 1.0));
    end Angle_To;
 
-   Quaternion_Dot_Method : Runtime.Builtin_Method_Cache;
-
    function Dot (Self : Godot.Quaternion; With_Value : Godot.Quaternion) return Long_Float is
-      With_Value_Argument : aliased constant Godot.Quaternion := With_Value;
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Quaternion_Dot_Method, Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION, "dot", 3244682419,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
-   end Dot;
+     (Long_Float (Math.Dot4 (Self, With_Value)));
 
-   Quaternion_Slerp_Method : Runtime.Builtin_Method_Cache;
-
-   function Slerp
-     (Self   : Godot.Quaternion;
-      To     : Godot.Quaternion;
-      Weight : Long_Float) return Godot.Quaternion is
-      To_Argument : aliased constant Godot.Quaternion := To;
-      Weight_Argument : aliased constant Long_Float := Weight;
-      Result : aliased Godot.Quaternion;
-   begin
-      Runtime.Call_Builtin (Quaternion_Slerp_Method, Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION, "slerp", 1773590316,
-         Self'Address, [To_Argument'Address, Weight_Argument'Address], Result'Address);
-      return Result;
-   end Slerp;
+   function Slerp (Self : Godot.Quaternion; To : Godot.Quaternion; Weight : Long_Float) return Godot.Quaternion is
+     (Math.Slerp (Self, To, Float (Weight)));
 
    Quaternion_Slerpni_Method : Runtime.Builtin_Method_Cache;
 
@@ -7575,175 +5773,77 @@ package body Godot is
       return Result;
    end Spherical_Cubic_Interpolate_In_Time;
 
-   Quaternion_Get_Euler_Method : Runtime.Builtin_Method_Cache;
-
    function Get_Euler (Self : Godot.Quaternion; Order : Long_Long_Integer := 2) return Godot.Vector3 is
-      Order_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Order);
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Call_Builtin (Quaternion_Get_Euler_Method, Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION, "get_euler",
-         1394941017, Self'Address, [Order_Argument'Address], Result'Address);
-      return Result;
-   end Get_Euler;
-
-   Quaternion_From_Euler_Method : Runtime.Builtin_Method_Cache;
+     (Math.Euler (Math.From_Quaternion (Self), Order));
 
    function From_Euler (Euler : Godot.Vector3) return Godot.Quaternion is
-      Euler_Argument : aliased constant Godot.Vector3 := Euler;
-      Result : aliased Godot.Quaternion;
+      Cos_A1 : constant Float := Math.Cos (Euler.Y * 0.5);
+      Sin_A1 : constant Float := Math.Sin (Euler.Y * 0.5);
+      Cos_A2 : constant Float := Math.Cos (Euler.X * 0.5);
+      Sin_A2 : constant Float := Math.Sin (Euler.X * 0.5);
+      Cos_A3 : constant Float := Math.Cos (Euler.Z * 0.5);
+      Sin_A3 : constant Float := Math.Sin (Euler.Z * 0.5);
    begin
-      Runtime.Call_Builtin (Quaternion_From_Euler_Method, Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION, "from_euler",
-         4053467903, System.Null_Address, [Euler_Argument'Address], Result'Address);
-      return Result;
+      return (Sin_A1 * Cos_A2 * Sin_A3 + Cos_A1 * Sin_A2 * Cos_A3,
+              Sin_A1 * Cos_A2 * Cos_A3 - Cos_A1 * Sin_A2 * Sin_A3,
+              -Sin_A1 * Sin_A2 * Cos_A3 + Cos_A1 * Cos_A2 * Sin_A3,
+              Sin_A1 * Sin_A2 * Sin_A3 + Cos_A1 * Cos_A2 * Cos_A3);
    end From_Euler;
 
-   Quaternion_Get_Axis_Method : Runtime.Builtin_Method_Cache;
-
    function Get_Axis (Self : Godot.Quaternion) return Godot.Vector3 is
-      Result : aliased Godot.Vector3;
    begin
-      Runtime.Call_Builtin (Quaternion_Get_Axis_Method, Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION, "get_axis",
-         1776574132, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
+      if abs Self.W > 1.0 - Math.CMP_EPSILON then
+         return (Self.X, Self.Y, Self.Z);
+      end if;
+      declare
+         R : constant Float := 1.0 / Math.Sqrt (1.0 - Self.W * Self.W);
+      begin
+         return (Self.X * R, Self.Y * R, Self.Z * R);
+      end;
    end Get_Axis;
 
-   Quaternion_Get_Angle_Method : Runtime.Builtin_Method_Cache;
+   function Get_Angle (Self : Godot.Quaternion) return Long_Float is (Long_Float (2.0 * Math.Acos (Self.W)));
 
-   function Get_Angle (Self : Godot.Quaternion) return Long_Float is
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Quaternion_Get_Angle_Method, Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION, "get_angle",
-         466405837, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Get_Angle;
+   function "-" (Left : Godot.Quaternion) return Godot.Quaternion is ((-Left.X, -Left.Y, -Left.Z, -Left.W));
 
-   Quaternion_NEGATE_Unary : Runtime.Operator_Cache;
-
-   function "-" (Left : Godot.Quaternion) return Godot.Quaternion is
-      Left_Argument : aliased constant Godot.Quaternion := Left;
-      Result : aliased Godot.Quaternion;
-   begin
-      Runtime.Evaluate (Quaternion_NEGATE_Unary, Thin.GDEXTENSION_VARIANT_OP_NEGATE,
-         Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION, Thin.GDEXTENSION_VARIANT_TYPE_NIL, Left_Argument'Address,
-         System.Null_Address, Result'Address);
-      return Result;
-   end "-";
-
-   Quaternion_POSITIVE_Unary : Runtime.Operator_Cache;
-
-   function "+" (Left : Godot.Quaternion) return Godot.Quaternion is
-      Left_Argument : aliased constant Godot.Quaternion := Left;
-      Result : aliased Godot.Quaternion;
-   begin
-      Runtime.Evaluate (Quaternion_POSITIVE_Unary, Thin.GDEXTENSION_VARIANT_OP_POSITIVE,
-         Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION, Thin.GDEXTENSION_VARIANT_TYPE_NIL, Left_Argument'Address,
-         System.Null_Address, Result'Address);
-      return Result;
-   end "+";
-
-   Quaternion_MULTIPLY_int : Runtime.Operator_Cache;
+   function "+" (Left : Godot.Quaternion) return Godot.Quaternion is (Left);
 
    function "*" (Left : Godot.Quaternion; Right : Long_Long_Integer) return Godot.Quaternion is
-      Left_Argument : aliased constant Godot.Quaternion := Left;
-      Right_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Right);
-      Result : aliased Godot.Quaternion;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Quaternion_MULTIPLY_int, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION, Thin.GDEXTENSION_VARIANT_TYPE_INT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.X * S, Left.Y * S, Left.Z * S, Left.W * S);
    end "*";
-
-   Quaternion_DIVIDE_int : Runtime.Operator_Cache;
 
    function "/" (Left : Godot.Quaternion; Right : Long_Long_Integer) return Godot.Quaternion is
-      Left_Argument : aliased constant Godot.Quaternion := Left;
-      Right_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Right);
-      Result : aliased Godot.Quaternion;
+      S : constant Float := 1.0 / Float (Right);
    begin
-      Runtime.Evaluate (Quaternion_DIVIDE_int, Thin.GDEXTENSION_VARIANT_OP_DIVIDE,
-         Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION, Thin.GDEXTENSION_VARIANT_TYPE_INT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.X * S, Left.Y * S, Left.Z * S, Left.W * S);
    end "/";
-
-   Quaternion_MULTIPLY_float : Runtime.Operator_Cache;
 
    function "*" (Left : Godot.Quaternion; Right : Long_Float) return Godot.Quaternion is
-      Left_Argument : aliased constant Godot.Quaternion := Left;
-      Right_Argument : aliased constant Long_Float := Right;
-      Result : aliased Godot.Quaternion;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Quaternion_MULTIPLY_float, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION, Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.X * S, Left.Y * S, Left.Z * S, Left.W * S);
    end "*";
-
-   Quaternion_DIVIDE_float : Runtime.Operator_Cache;
 
    function "/" (Left : Godot.Quaternion; Right : Long_Float) return Godot.Quaternion is
-      Left_Argument : aliased constant Godot.Quaternion := Left;
-      Right_Argument : aliased constant Long_Float := Right;
-      Result : aliased Godot.Quaternion;
+      S : constant Float := 1.0 / Float (Right);
    begin
-      Runtime.Evaluate (Quaternion_DIVIDE_float, Thin.GDEXTENSION_VARIANT_OP_DIVIDE,
-         Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION, Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.X * S, Left.Y * S, Left.Z * S, Left.W * S);
    end "/";
 
-   Quaternion_MULTIPLY_Vector3 : Runtime.Operator_Cache;
-
-   function "*" (Left : Godot.Quaternion; Right : Godot.Vector3) return Godot.Vector3 is
-      Left_Argument : aliased constant Godot.Quaternion := Left;
-      Right_Argument : aliased constant Godot.Vector3 := Right;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Evaluate (Quaternion_MULTIPLY_Vector3, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
-
-   Quaternion_ADD_Quaternion : Runtime.Operator_Cache;
+   function "*" (Left : Godot.Quaternion; Right : Godot.Vector3) return Godot.Vector3 is (Math.Xform (Left, Right));
 
    function "+" (Left : Godot.Quaternion; Right : Godot.Quaternion) return Godot.Quaternion is
-      Left_Argument : aliased constant Godot.Quaternion := Left;
-      Right_Argument : aliased constant Godot.Quaternion := Right;
-      Result : aliased Godot.Quaternion;
-   begin
-      Runtime.Evaluate (Quaternion_ADD_Quaternion, Thin.GDEXTENSION_VARIANT_OP_ADD,
-         Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION, Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "+";
-
-   Quaternion_SUBTRACT_Quaternion : Runtime.Operator_Cache;
+     ((Left.X + Right.X, Left.Y + Right.Y, Left.Z + Right.Z, Left.W + Right.W));
 
    function "-" (Left : Godot.Quaternion; Right : Godot.Quaternion) return Godot.Quaternion is
-      Left_Argument : aliased constant Godot.Quaternion := Left;
-      Right_Argument : aliased constant Godot.Quaternion := Right;
-      Result : aliased Godot.Quaternion;
-   begin
-      Runtime.Evaluate (Quaternion_SUBTRACT_Quaternion, Thin.GDEXTENSION_VARIANT_OP_SUBTRACT,
-         Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION, Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "-";
-
-   Quaternion_MULTIPLY_Quaternion : Runtime.Operator_Cache;
+     ((Left.X - Right.X, Left.Y - Right.Y, Left.Z - Right.Z, Left.W - Right.W));
 
    function "*" (Left : Godot.Quaternion; Right : Godot.Quaternion) return Godot.Quaternion is
-      Left_Argument : aliased constant Godot.Quaternion := Left;
-      Right_Argument : aliased constant Godot.Quaternion := Right;
-      Result : aliased Godot.Quaternion;
-   begin
-      Runtime.Evaluate (Quaternion_MULTIPLY_Quaternion, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION, Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
+     (Math.Multiply (Left, Right));
+
+   --  Basis
 
    AABB_Abs_Value_Method : Runtime.Builtin_Method_Cache;
 
@@ -8029,358 +6129,130 @@ package body Godot is
       return Result;
    end "*";
 
-   Basis_Constructor_2 : Runtime.Constructor_Cache;
-
-   function To_Basis (From : Godot.Quaternion) return Godot.Basis is
-      From_Argument : aliased constant Godot.Quaternion := From;
-   begin
-      return Result : Godot.Basis do
-         Runtime.Construct (Basis_Constructor_2, Thin.GDEXTENSION_VARIANT_TYPE_BASIS, 2, Result'Address,
-            [From_Argument'Address]);
-      end return;
-   end To_Basis;
-
-   Basis_Constructor_3 : Runtime.Constructor_Cache;
+   function To_Basis (From : Godot.Quaternion) return Godot.Basis is (Math.From_Quaternion (From));
 
    function To_Basis (Axis : Godot.Vector3; Angle : Long_Float) return Godot.Basis is
-      Axis_Argument : aliased constant Godot.Vector3 := Axis;
-      Angle_Argument : aliased constant Long_Float := Angle;
-   begin
-      return Result : Godot.Basis do
-         Runtime.Construct (Basis_Constructor_3, Thin.GDEXTENSION_VARIANT_TYPE_BASIS, 3, Result'Address,
-            [Axis_Argument'Address, Angle_Argument'Address]);
-      end return;
-   end To_Basis;
+     (Math.Axis_Angle (Axis, Float (Angle)));
 
-   Basis_Inverse_Method : Runtime.Builtin_Method_Cache;
+   function To_Basis (X_Axis : Godot.Vector3; Y_Axis : Godot.Vector3; Z_Axis : Godot.Vector3) return Godot.Basis is
+     (Math.From_Columns (X_Axis, Y_Axis, Z_Axis));
 
-   function Inverse (Self : Godot.Basis) return Godot.Basis is
-      Result : aliased Godot.Basis;
-   begin
-      Runtime.Call_Builtin (Basis_Inverse_Method, Thin.GDEXTENSION_VARIANT_TYPE_BASIS, "inverse", 594669093,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Inverse;
+   function Inverse (Self : Godot.Basis) return Godot.Basis is (Math.Inverse (Self));
 
-   Basis_Transposed_Method : Runtime.Builtin_Method_Cache;
+   function Transposed (Self : Godot.Basis) return Godot.Basis is (Math.Transposed (Self));
 
-   function Transposed (Self : Godot.Basis) return Godot.Basis is
-      Result : aliased Godot.Basis;
-   begin
-      Runtime.Call_Builtin (Basis_Transposed_Method, Thin.GDEXTENSION_VARIANT_TYPE_BASIS, "transposed", 594669093,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Transposed;
+   function Orthonormalized (Self : Godot.Basis) return Godot.Basis is (Math.Orthonormalized (Self));
 
-   Basis_Orthonormalized_Method : Runtime.Builtin_Method_Cache;
+   function Determinant (Self : Godot.Basis) return Long_Float is (Long_Float (Math.Determinant (Self)));
 
-   function Orthonormalized (Self : Godot.Basis) return Godot.Basis is
-      Result : aliased Godot.Basis;
-   begin
-      Runtime.Call_Builtin (Basis_Orthonormalized_Method, Thin.GDEXTENSION_VARIANT_TYPE_BASIS, "orthonormalized",
-         594669093, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Orthonormalized;
-
-   Basis_Determinant_Method : Runtime.Builtin_Method_Cache;
-
-   function Determinant (Self : Godot.Basis) return Long_Float is
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Basis_Determinant_Method, Thin.GDEXTENSION_VARIANT_TYPE_BASIS, "determinant", 466405837,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Determinant;
-
-   Basis_Rotated_Method : Runtime.Builtin_Method_Cache;
-
-   function Rotated
-     (Self  : Godot.Basis;
-      Axis  : Godot.Vector3;
-      Angle : Long_Float) return Godot.Basis is
-      Axis_Argument : aliased constant Godot.Vector3 := Axis;
-      Angle_Argument : aliased constant Long_Float := Angle;
-      Result : aliased Godot.Basis;
-   begin
-      Runtime.Call_Builtin (Basis_Rotated_Method, Thin.GDEXTENSION_VARIANT_TYPE_BASIS, "rotated", 1998708965,
-         Self'Address, [Axis_Argument'Address, Angle_Argument'Address], Result'Address);
-      return Result;
-   end Rotated;
-
-   Basis_Scaled_Method : Runtime.Builtin_Method_Cache;
+   function Rotated (Self : Godot.Basis; Axis : Godot.Vector3; Angle : Long_Float) return Godot.Basis is
+     (Math.Multiply (Math.Axis_Angle (Axis, Float (Angle)), Self));
 
    function Scaled (Self : Godot.Basis; Scale : Godot.Vector3) return Godot.Basis is
-      Scale_Argument : aliased constant Godot.Vector3 := Scale;
-      Result : aliased Godot.Basis;
-   begin
-      Runtime.Call_Builtin (Basis_Scaled_Method, Thin.GDEXTENSION_VARIANT_TYPE_BASIS, "scaled", 3934786792,
-         Self'Address, [Scale_Argument'Address], Result'Address);
-      return Result;
-   end Scaled;
-
-   Basis_Scaled_Local_Method : Runtime.Builtin_Method_Cache;
+     (Math.Scale3 (Self.Row_X, Scale.X), Math.Scale3 (Self.Row_Y, Scale.Y), Math.Scale3 (Self.Row_Z, Scale.Z));
 
    function Scaled_Local (Self : Godot.Basis; Scale : Godot.Vector3) return Godot.Basis is
-      Scale_Argument : aliased constant Godot.Vector3 := Scale;
-      Result : aliased Godot.Basis;
-   begin
-      Runtime.Call_Builtin (Basis_Scaled_Local_Method, Thin.GDEXTENSION_VARIANT_TYPE_BASIS, "scaled_local",
-         3934786792, Self'Address, [Scale_Argument'Address], Result'Address);
-      return Result;
-   end Scaled_Local;
+     (Self.Row_X * Scale, Self.Row_Y * Scale, Self.Row_Z * Scale);
 
-   Basis_Get_Scale_Method : Runtime.Builtin_Method_Cache;
-
-   function Get_Scale (Self : Godot.Basis) return Godot.Vector3 is
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Call_Builtin (Basis_Get_Scale_Method, Thin.GDEXTENSION_VARIANT_TYPE_BASIS, "get_scale", 1776574132,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Get_Scale;
-
-   Basis_Get_Euler_Method : Runtime.Builtin_Method_Cache;
+   function Get_Scale (Self : Godot.Basis) return Godot.Vector3 is (Math.Scale_Of (Self));
 
    function Get_Euler (Self : Godot.Basis; Order : Long_Long_Integer := 2) return Godot.Vector3 is
-      Order_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Order);
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Call_Builtin (Basis_Get_Euler_Method, Thin.GDEXTENSION_VARIANT_TYPE_BASIS, "get_euler", 1394941017,
-         Self'Address, [Order_Argument'Address], Result'Address);
-      return Result;
-   end Get_Euler;
-
-   Basis_Tdotx_Method : Runtime.Builtin_Method_Cache;
+     (Math.Euler (Self, Order));
 
    function Tdotx (Self : Godot.Basis; With_Value : Godot.Vector3) return Long_Float is
-      With_Value_Argument : aliased constant Godot.Vector3 := With_Value;
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Basis_Tdotx_Method, Thin.GDEXTENSION_VARIANT_TYPE_BASIS, "tdotx", 1047977935,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
-   end Tdotx;
-
-   Basis_Tdoty_Method : Runtime.Builtin_Method_Cache;
+     (Long_Float (Self.Row_X.X * With_Value.X + Self.Row_Y.X * With_Value.Y + Self.Row_Z.X * With_Value.Z));
 
    function Tdoty (Self : Godot.Basis; With_Value : Godot.Vector3) return Long_Float is
-      With_Value_Argument : aliased constant Godot.Vector3 := With_Value;
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Basis_Tdoty_Method, Thin.GDEXTENSION_VARIANT_TYPE_BASIS, "tdoty", 1047977935,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
-   end Tdoty;
-
-   Basis_Tdotz_Method : Runtime.Builtin_Method_Cache;
+     (Long_Float (Self.Row_X.Y * With_Value.X + Self.Row_Y.Y * With_Value.Y + Self.Row_Z.Y * With_Value.Z));
 
    function Tdotz (Self : Godot.Basis; With_Value : Godot.Vector3) return Long_Float is
-      With_Value_Argument : aliased constant Godot.Vector3 := With_Value;
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Basis_Tdotz_Method, Thin.GDEXTENSION_VARIANT_TYPE_BASIS, "tdotz", 1047977935,
-         Self'Address, [With_Value_Argument'Address], Result'Address);
-      return Result;
-   end Tdotz;
+     (Long_Float (Self.Row_X.Z * With_Value.X + Self.Row_Y.Z * With_Value.Y + Self.Row_Z.Z * With_Value.Z));
 
-   Basis_Slerp_Method : Runtime.Builtin_Method_Cache;
-
-   function Slerp
-     (Self   : Godot.Basis;
-      To     : Godot.Basis;
-      Weight : Long_Float) return Godot.Basis is
-      To_Argument : aliased constant Godot.Basis := To;
-      Weight_Argument : aliased constant Long_Float := Weight;
-      Result : aliased Godot.Basis;
+   function Slerp (Self : Godot.Basis; To : Godot.Basis; Weight : Long_Float) return Godot.Basis is
+      W : constant Float := Float (Weight);
+      B : constant Godot.Basis :=
+        Math.From_Quaternion (Math.Slerp (Math.To_Quaternion (Self), Math.To_Quaternion (To), W));
    begin
-      Runtime.Call_Builtin (Basis_Slerp_Method, Thin.GDEXTENSION_VARIANT_TYPE_BASIS, "slerp", 3118673011,
-         Self'Address, [To_Argument'Address, Weight_Argument'Address], Result'Address);
-      return Result;
+      return (Math.Scale3 (B.Row_X, Math.Lerp (Math.Length3 (Self.Row_X), Math.Length3 (To.Row_X), W)),
+              Math.Scale3 (B.Row_Y, Math.Lerp (Math.Length3 (Self.Row_Y), Math.Length3 (To.Row_Y), W)),
+              Math.Scale3 (B.Row_Z, Math.Lerp (Math.Length3 (Self.Row_Z), Math.Length3 (To.Row_Z), W)));
    end Slerp;
 
-   Basis_Is_Conformal_Method : Runtime.Builtin_Method_Cache;
-
    function Is_Conformal (Self : Godot.Basis) return Boolean is
-      Result : aliased Interfaces.Unsigned_8 := 0;
+      X : constant Godot.Vector3 := Math.Column (Self, 0);
+      Y : constant Godot.Vector3 := Math.Column (Self, 1);
+      Z : constant Godot.Vector3 := Math.Column (Self, 2);
+      X_Squared : constant Float := Math.Dot3 (X, X);
    begin
-      Runtime.Call_Builtin (Basis_Is_Conformal_Method, Thin.GDEXTENSION_VARIANT_TYPE_BASIS, "is_conformal",
-         3918633141, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result /= 0;
+      return Math.Is_Equal_Approx (X_Squared, Math.Dot3 (Y, Y))
+        and then Math.Is_Equal_Approx (X_Squared, Math.Dot3 (Z, Z))
+        and then Math.Is_Zero_Approx (Math.Dot3 (X, Y)) and then Math.Is_Zero_Approx (Math.Dot3 (X, Z))
+        and then Math.Is_Zero_Approx (Math.Dot3 (Y, Z));
    end Is_Conformal;
 
-   Basis_Is_Equal_Approx_Method : Runtime.Builtin_Method_Cache;
-
    function Is_Equal_Approx (Self : Godot.Basis; B : Godot.Basis) return Boolean is
-      B_Argument : aliased constant Godot.Basis := B;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Call_Builtin (Basis_Is_Equal_Approx_Method, Thin.GDEXTENSION_VARIANT_TYPE_BASIS, "is_equal_approx",
-         3165333982, Self'Address, [B_Argument'Address], Result'Address);
-      return Result /= 0;
-   end Is_Equal_Approx;
-
-   Basis_Is_Finite_Method : Runtime.Builtin_Method_Cache;
+     (Is_Equal_Approx (Self.Row_X, B.Row_X) and then Is_Equal_Approx (Self.Row_Y,
+       B.Row_Y) and then Is_Equal_Approx (Self.Row_Z, B.Row_Z));
 
    function Is_Finite (Self : Godot.Basis) return Boolean is
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Call_Builtin (Basis_Is_Finite_Method, Thin.GDEXTENSION_VARIANT_TYPE_BASIS, "is_finite", 3918633141,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result /= 0;
-   end Is_Finite;
-
-   Basis_Is_Orthonormal_Method : Runtime.Builtin_Method_Cache;
+     (Is_Finite (Self.Row_X) and then Is_Finite (Self.Row_Y) and then Is_Finite (Self.Row_Z));
 
    function Is_Orthonormal (Self : Godot.Basis) return Boolean is
-      Result : aliased Interfaces.Unsigned_8 := 0;
+      X : constant Godot.Vector3 := Math.Column (Self, 0);
+      Y : constant Godot.Vector3 := Math.Column (Self, 1);
+      Z : constant Godot.Vector3 := Math.Column (Self, 2);
    begin
-      Runtime.Call_Builtin (Basis_Is_Orthonormal_Method, Thin.GDEXTENSION_VARIANT_TYPE_BASIS, "is_orthonormal",
-         3918633141, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result /= 0;
+      return Math.Is_Equal_Approx (Math.Dot3 (X, X), 1.0) and then Math.Is_Equal_Approx (Math.Dot3 (Y, Y), 1.0)
+        and then Math.Is_Equal_Approx (Math.Dot3 (Z, Z), 1.0) and then Math.Is_Zero_Approx (Math.Dot3 (X, Y))
+        and then Math.Is_Zero_Approx (Math.Dot3 (X, Z)) and then Math.Is_Zero_Approx (Math.Dot3 (Y, Z));
    end Is_Orthonormal;
 
-   Basis_Get_Rotation_Quaternion_Method : Runtime.Builtin_Method_Cache;
-
-   function Get_Rotation_Quaternion (Self : Godot.Basis) return Godot.Quaternion is
-      Result : aliased Godot.Quaternion;
-   begin
-      Runtime.Call_Builtin (Basis_Get_Rotation_Quaternion_Method, Thin.GDEXTENSION_VARIANT_TYPE_BASIS,
-         "get_rotation_quaternion", 4274879941, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Get_Rotation_Quaternion;
-
-   Basis_Looking_At_Method : Runtime.Builtin_Method_Cache;
+   function Get_Rotation_Quaternion (Self : Godot.Basis) return Godot.Quaternion is (Math.Rotation_Quaternion (Self));
 
    function Looking_At
      (Target          : Godot.Vector3;
       Up              : Godot.Vector3 := Godot.Vector3'(0.0, 1.0, 0.0);
       Use_Model_Front : Boolean := False) return Godot.Basis is
-      Target_Argument : aliased constant Godot.Vector3 := Target;
-      Up_Argument : aliased constant Godot.Vector3 := Up;
-      Use_Model_Front_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Use_Model_Front);
-      Result : aliased Godot.Basis;
-   begin
-      Runtime.Call_Builtin (Basis_Looking_At_Method, Thin.GDEXTENSION_VARIANT_TYPE_BASIS, "looking_at", 3728732505,
-         System.Null_Address, [Target_Argument'Address, Up_Argument'Address, Use_Model_Front_Argument'Address],
-         Result'Address);
-      return Result;
-   end Looking_At;
+     (Math.Looking_At (Target, Up, Use_Model_Front));
 
-   Basis_From_Scale_Method : Runtime.Builtin_Method_Cache;
-
-   function From_Scale (Scale : Godot.Vector3) return Godot.Basis is
-      Scale_Argument : aliased constant Godot.Vector3 := Scale;
-      Result : aliased Godot.Basis;
-   begin
-      Runtime.Call_Builtin (Basis_From_Scale_Method, Thin.GDEXTENSION_VARIANT_TYPE_BASIS, "from_scale", 3703240166,
-         System.Null_Address, [Scale_Argument'Address], Result'Address);
-      return Result;
-   end From_Scale;
-
-   Basis_From_Euler_Method : Runtime.Builtin_Method_Cache;
+   function From_Scale (Scale : Godot.Vector3) return Godot.Basis is (Math.Diagonal (Scale));
 
    function From_Euler (Euler : Godot.Vector3; Order : Long_Long_Integer := 2) return Godot.Basis is
-      Euler_Argument : aliased constant Godot.Vector3 := Euler;
-      Order_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Order);
-      Result : aliased Godot.Basis;
-   begin
-      Runtime.Call_Builtin (Basis_From_Euler_Method, Thin.GDEXTENSION_VARIANT_TYPE_BASIS, "from_euler", 2802321791,
-         System.Null_Address, [Euler_Argument'Address, Order_Argument'Address], Result'Address);
-      return Result;
-   end From_Euler;
-
-   Basis_MULTIPLY_int : Runtime.Operator_Cache;
+     (Math.From_Euler (Euler, Order));
 
    function "*" (Left : Godot.Basis; Right : Long_Long_Integer) return Godot.Basis is
-      Left_Argument : aliased constant Godot.Basis := Left;
-      Right_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Right);
-      Result : aliased Godot.Basis;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Basis_MULTIPLY_int, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY, Thin.GDEXTENSION_VARIANT_TYPE_BASIS,
-         Thin.GDEXTENSION_VARIANT_TYPE_INT, Left_Argument'Address, Right_Argument'Address, Result'Address);
-      return Result;
+      return (Math.Scale3 (Left.Row_X, S), Math.Scale3 (Left.Row_Y, S), Math.Scale3 (Left.Row_Z, S));
    end "*";
-
-   Basis_DIVIDE_int : Runtime.Operator_Cache;
 
    function "/" (Left : Godot.Basis; Right : Long_Long_Integer) return Godot.Basis is
-      Left_Argument : aliased constant Godot.Basis := Left;
-      Right_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Right);
-      Result : aliased Godot.Basis;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Basis_DIVIDE_int, Thin.GDEXTENSION_VARIANT_OP_DIVIDE, Thin.GDEXTENSION_VARIANT_TYPE_BASIS,
-         Thin.GDEXTENSION_VARIANT_TYPE_INT, Left_Argument'Address, Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.Row_X / Long_Float (S), Left.Row_Y / Long_Float (S), Left.Row_Z / Long_Float (S));
    end "/";
-
-   Basis_MULTIPLY_float : Runtime.Operator_Cache;
 
    function "*" (Left : Godot.Basis; Right : Long_Float) return Godot.Basis is
-      Left_Argument : aliased constant Godot.Basis := Left;
-      Right_Argument : aliased constant Long_Float := Right;
-      Result : aliased Godot.Basis;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Basis_MULTIPLY_float, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_BASIS, Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Math.Scale3 (Left.Row_X, S), Math.Scale3 (Left.Row_Y, S), Math.Scale3 (Left.Row_Z, S));
    end "*";
-
-   Basis_DIVIDE_float : Runtime.Operator_Cache;
 
    function "/" (Left : Godot.Basis; Right : Long_Float) return Godot.Basis is
-      Left_Argument : aliased constant Godot.Basis := Left;
-      Right_Argument : aliased constant Long_Float := Right;
-      Result : aliased Godot.Basis;
-   begin
-      Runtime.Evaluate (Basis_DIVIDE_float, Thin.GDEXTENSION_VARIANT_OP_DIVIDE, Thin.GDEXTENSION_VARIANT_TYPE_BASIS,
-         Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Left_Argument'Address, Right_Argument'Address, Result'Address);
-      return Result;
-   end "/";
+     (Left.Row_X / Right, Left.Row_Y / Right, Left.Row_Z / Right);
 
-   Basis_MULTIPLY_Vector3 : Runtime.Operator_Cache;
+   function "*" (Left : Godot.Basis; Right : Godot.Vector3) return Godot.Vector3 is (Math.Xform (Left, Right));
 
-   function "*" (Left : Godot.Basis; Right : Godot.Vector3) return Godot.Vector3 is
-      Left_Argument : aliased constant Godot.Basis := Left;
-      Right_Argument : aliased constant Godot.Vector3 := Right;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Evaluate (Basis_MULTIPLY_Vector3, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_BASIS, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
+   function "*" (Left : Godot.Basis; Right : Godot.Basis) return Godot.Basis is (Math.Multiply (Left, Right));
 
-   Basis_MULTIPLY_Basis : Runtime.Operator_Cache;
-
-   function "*" (Left : Godot.Basis; Right : Godot.Basis) return Godot.Basis is
-      Left_Argument : aliased constant Godot.Basis := Left;
-      Right_Argument : aliased constant Godot.Basis := Right;
-      Result : aliased Godot.Basis;
-   begin
-      Runtime.Evaluate (Basis_MULTIPLY_Basis, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_BASIS, Thin.GDEXTENSION_VARIANT_TYPE_BASIS, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
-
-   Transform3D_Constructor_3 : Runtime.Constructor_Cache;
+   --  Transform2D
 
    function To_Transform3D
      (X_Axis : Godot.Vector3;
       Y_Axis : Godot.Vector3;
       Z_Axis : Godot.Vector3;
       Origin : Godot.Vector3) return Godot.Transform3D is
-      X_Axis_Argument : aliased constant Godot.Vector3 := X_Axis;
-      Y_Axis_Argument : aliased constant Godot.Vector3 := Y_Axis;
-      Z_Axis_Argument : aliased constant Godot.Vector3 := Z_Axis;
-      Origin_Argument : aliased constant Godot.Vector3 := Origin;
-   begin
-      return Result : Godot.Transform3D do
-         Runtime.Construct (Transform3D_Constructor_3, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM3D, 3, Result'Address,
-            [X_Axis_Argument'Address, Y_Axis_Argument'Address, Z_Axis_Argument'Address, Origin_Argument'Address]);
-      end return;
-   end To_Transform3D;
+     (Math.From_Columns (X_Axis, Y_Axis, Z_Axis), Origin);
 
    Transform3D_Constructor_4 : Runtime.Constructor_Cache;
 
@@ -8393,229 +6265,86 @@ package body Godot is
       end return;
    end To_Transform3D;
 
-   Transform3D_Inverse_Method : Runtime.Builtin_Method_Cache;
-
    function Inverse (Self : Godot.Transform3D) return Godot.Transform3D is
-      Result : aliased Godot.Transform3D;
+      Turned : constant Godot.Basis := Math.Transposed (Self.Basis);
    begin
-      Runtime.Call_Builtin (Transform3D_Inverse_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM3D, "inverse",
-         3816817146, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
+      return (Turned, Math.Xform (Turned, -Self.Origin));
    end Inverse;
 
-   Transform3D_Affine_Inverse_Method : Runtime.Builtin_Method_Cache;
-
    function Affine_Inverse (Self : Godot.Transform3D) return Godot.Transform3D is
-      Result : aliased Godot.Transform3D;
+      Inverted : constant Godot.Basis := Math.Inverse (Self.Basis);
    begin
-      Runtime.Call_Builtin (Transform3D_Affine_Inverse_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM3D,
-         "affine_inverse", 3816817146, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
+      return (Inverted, Math.Xform (Inverted, -Self.Origin));
    end Affine_Inverse;
 
-   Transform3D_Orthonormalized_Method : Runtime.Builtin_Method_Cache;
-
    function Orthonormalized (Self : Godot.Transform3D) return Godot.Transform3D is
-      Result : aliased Godot.Transform3D;
-   begin
-      Runtime.Call_Builtin (Transform3D_Orthonormalized_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM3D,
-         "orthonormalized", 3816817146, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Orthonormalized;
+     (Math.Orthonormalized (Self.Basis), Self.Origin);
 
-   Transform3D_Rotated_Method : Runtime.Builtin_Method_Cache;
-
-   function Rotated
-     (Self  : Godot.Transform3D;
-      Axis  : Godot.Vector3;
-      Angle : Long_Float) return Godot.Transform3D is
-      Axis_Argument : aliased constant Godot.Vector3 := Axis;
-      Angle_Argument : aliased constant Long_Float := Angle;
-      Result : aliased Godot.Transform3D;
+   function Rotated (Self : Godot.Transform3D; Axis : Godot.Vector3; Angle : Long_Float) return Godot.Transform3D is
+      Turn : constant Godot.Basis := Math.Axis_Angle (Axis, Float (Angle));
    begin
-      Runtime.Call_Builtin (Transform3D_Rotated_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM3D, "rotated",
-         1563203923, Self'Address, [Axis_Argument'Address, Angle_Argument'Address], Result'Address);
-      return Result;
+      return (Math.Multiply (Turn, Self.Basis), Math.Xform (Turn, Self.Origin));
    end Rotated;
 
-   Transform3D_Rotated_Local_Method : Runtime.Builtin_Method_Cache;
-
-   function Rotated_Local
-     (Self  : Godot.Transform3D;
-      Axis  : Godot.Vector3;
-      Angle : Long_Float) return Godot.Transform3D is
-      Axis_Argument : aliased constant Godot.Vector3 := Axis;
-      Angle_Argument : aliased constant Long_Float := Angle;
-      Result : aliased Godot.Transform3D;
-   begin
-      Runtime.Call_Builtin (Transform3D_Rotated_Local_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM3D,
-         "rotated_local", 1563203923, Self'Address, [Axis_Argument'Address, Angle_Argument'Address], Result'Address);
-      return Result;
-   end Rotated_Local;
-
-   Transform3D_Scaled_Method : Runtime.Builtin_Method_Cache;
+   function Rotated_Local (Self : Godot.Transform3D; Axis : Godot.Vector3; Angle : Long_Float)
+     return Godot.Transform3D is
+     (Math.Multiply (Self.Basis, Math.Axis_Angle (Axis, Float (Angle))), Self.Origin);
 
    function Scaled (Self : Godot.Transform3D; Scale : Godot.Vector3) return Godot.Transform3D is
-      Scale_Argument : aliased constant Godot.Vector3 := Scale;
-      Result : aliased Godot.Transform3D;
-   begin
-      Runtime.Call_Builtin (Transform3D_Scaled_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM3D, "scaled",
-         1405596198, Self'Address, [Scale_Argument'Address], Result'Address);
-      return Result;
-   end Scaled;
-
-   Transform3D_Scaled_Local_Method : Runtime.Builtin_Method_Cache;
+     (Scaled (Self.Basis, Scale), Self.Origin * Scale);
 
    function Scaled_Local (Self : Godot.Transform3D; Scale : Godot.Vector3) return Godot.Transform3D is
-      Scale_Argument : aliased constant Godot.Vector3 := Scale;
-      Result : aliased Godot.Transform3D;
-   begin
-      Runtime.Call_Builtin (Transform3D_Scaled_Local_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM3D,
-         "scaled_local", 1405596198, Self'Address, [Scale_Argument'Address], Result'Address);
-      return Result;
-   end Scaled_Local;
-
-   Transform3D_Translated_Method : Runtime.Builtin_Method_Cache;
+     (Scaled_Local (Self.Basis, Scale), Self.Origin);
 
    function Translated (Self : Godot.Transform3D; Offset : Godot.Vector3) return Godot.Transform3D is
-      Offset_Argument : aliased constant Godot.Vector3 := Offset;
-      Result : aliased Godot.Transform3D;
-   begin
-      Runtime.Call_Builtin (Transform3D_Translated_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM3D, "translated",
-         1405596198, Self'Address, [Offset_Argument'Address], Result'Address);
-      return Result;
-   end Translated;
-
-   Transform3D_Translated_Local_Method : Runtime.Builtin_Method_Cache;
+     (Self.Basis, Self.Origin + Offset);
 
    function Translated_Local (Self : Godot.Transform3D; Offset : Godot.Vector3) return Godot.Transform3D is
-      Offset_Argument : aliased constant Godot.Vector3 := Offset;
-      Result : aliased Godot.Transform3D;
-   begin
-      Runtime.Call_Builtin (Transform3D_Translated_Local_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM3D,
-         "translated_local", 1405596198, Self'Address, [Offset_Argument'Address], Result'Address);
-      return Result;
-   end Translated_Local;
-
-   Transform3D_Looking_At_Method : Runtime.Builtin_Method_Cache;
+     (Self.Basis, Self.Origin + Math.Xform (Self.Basis, Offset));
 
    function Looking_At
      (Self            : Godot.Transform3D;
       Target          : Godot.Vector3;
       Up              : Godot.Vector3 := Godot.Vector3'(0.0, 1.0, 0.0);
       Use_Model_Front : Boolean := False) return Godot.Transform3D is
-      Target_Argument : aliased constant Godot.Vector3 := Target;
-      Up_Argument : aliased constant Godot.Vector3 := Up;
-      Use_Model_Front_Argument : aliased constant Interfaces.Unsigned_8 := Boolean'Pos (Use_Model_Front);
-      Result : aliased Godot.Transform3D;
-   begin
-      Runtime.Call_Builtin (Transform3D_Looking_At_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM3D, "looking_at",
-         90889270, Self'Address, [Target_Argument'Address, Up_Argument'Address, Use_Model_Front_Argument'Address],
-         Result'Address);
-      return Result;
-   end Looking_At;
+     (Math.Looking_At (Target - Self.Origin, Up, Use_Model_Front), Self.Origin);
 
-   Transform3D_Interpolate_With_Method : Runtime.Builtin_Method_Cache;
-
-   function Interpolate_With
-     (Self   : Godot.Transform3D;
-      Xform  : Godot.Transform3D;
-      Weight : Long_Float) return Godot.Transform3D is
-      Xform_Argument : aliased constant Godot.Transform3D := Xform;
-      Weight_Argument : aliased constant Long_Float := Weight;
-      Result : aliased Godot.Transform3D;
+   function Interpolate_With (Self : Godot.Transform3D; Xform : Godot.Transform3D; Weight : Long_Float)
+     return Godot.Transform3D is
+      W         : constant Float := Float (Weight);
+      Src_Scale : constant Godot.Vector3 := Math.Scale_Of (Self.Basis);
+      Dst_Scale : constant Godot.Vector3 := Math.Scale_Of (Xform.Basis);
+      Rotation  : constant Godot.Quaternion :=
+        Math.Normalized
+          (Math.Slerp (Math.Rotation_Quaternion (Self.Basis), Math.Rotation_Quaternion (Xform.Basis), W));
+      Scale     : constant Godot.Vector3 :=
+        (Math.Lerp (Src_Scale.X, Dst_Scale.X, W), Math.Lerp (Src_Scale.Y, Dst_Scale.Y, W),
+         Math.Lerp (Src_Scale.Z, Dst_Scale.Z, W));
    begin
-      Runtime.Call_Builtin (Transform3D_Interpolate_With_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM3D,
-         "interpolate_with", 1786453358, Self'Address, [Xform_Argument'Address, Weight_Argument'Address],
-         Result'Address);
-      return Result;
+      return (Math.Multiply (Math.From_Quaternion (Rotation), Math.Diagonal (Scale)),
+              (Math.Lerp (Self.Origin.X, Xform.Origin.X, W), Math.Lerp (Self.Origin.Y, Xform.Origin.Y, W),
+               Math.Lerp (Self.Origin.Z, Xform.Origin.Z, W)));
    end Interpolate_With;
 
-   Transform3D_Is_Equal_Approx_Method : Runtime.Builtin_Method_Cache;
-
    function Is_Equal_Approx (Self : Godot.Transform3D; Xform : Godot.Transform3D) return Boolean is
-      Xform_Argument : aliased constant Godot.Transform3D := Xform;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Call_Builtin (Transform3D_Is_Equal_Approx_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM3D,
-         "is_equal_approx", 696001652, Self'Address, [Xform_Argument'Address], Result'Address);
-      return Result /= 0;
-   end Is_Equal_Approx;
-
-   Transform3D_Is_Finite_Method : Runtime.Builtin_Method_Cache;
+     (Is_Equal_Approx (Self.Basis, Xform.Basis) and then Is_Equal_Approx (Self.Origin, Xform.Origin));
 
    function Is_Finite (Self : Godot.Transform3D) return Boolean is
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Call_Builtin (Transform3D_Is_Finite_Method, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM3D, "is_finite",
-         3918633141, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result /= 0;
-   end Is_Finite;
-
-   Transform3D_MULTIPLY_int : Runtime.Operator_Cache;
+     (Is_Finite (Self.Basis) and then Is_Finite (Self.Origin));
 
    function "*" (Left : Godot.Transform3D; Right : Long_Long_Integer) return Godot.Transform3D is
-      Left_Argument : aliased constant Godot.Transform3D := Left;
-      Right_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Right);
-      Result : aliased Godot.Transform3D;
-   begin
-      Runtime.Evaluate (Transform3D_MULTIPLY_int, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM3D, Thin.GDEXTENSION_VARIANT_TYPE_INT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
-
-   Transform3D_DIVIDE_int : Runtime.Operator_Cache;
+     (Left.Basis * Right, Left.Origin * Right);
 
    function "/" (Left : Godot.Transform3D; Right : Long_Long_Integer) return Godot.Transform3D is
-      Left_Argument : aliased constant Godot.Transform3D := Left;
-      Right_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Right);
-      Result : aliased Godot.Transform3D;
-   begin
-      Runtime.Evaluate (Transform3D_DIVIDE_int, Thin.GDEXTENSION_VARIANT_OP_DIVIDE,
-         Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM3D, Thin.GDEXTENSION_VARIANT_TYPE_INT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "/";
-
-   Transform3D_MULTIPLY_float : Runtime.Operator_Cache;
+     (Left.Basis / Right, Left.Origin / Right);
 
    function "*" (Left : Godot.Transform3D; Right : Long_Float) return Godot.Transform3D is
-      Left_Argument : aliased constant Godot.Transform3D := Left;
-      Right_Argument : aliased constant Long_Float := Right;
-      Result : aliased Godot.Transform3D;
-   begin
-      Runtime.Evaluate (Transform3D_MULTIPLY_float, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM3D, Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
-
-   Transform3D_DIVIDE_float : Runtime.Operator_Cache;
+     (Left.Basis * Right, Left.Origin * Right);
 
    function "/" (Left : Godot.Transform3D; Right : Long_Float) return Godot.Transform3D is
-      Left_Argument : aliased constant Godot.Transform3D := Left;
-      Right_Argument : aliased constant Long_Float := Right;
-      Result : aliased Godot.Transform3D;
-   begin
-      Runtime.Evaluate (Transform3D_DIVIDE_float, Thin.GDEXTENSION_VARIANT_OP_DIVIDE,
-         Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM3D, Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "/";
+     (Left.Basis / Right, Left.Origin / Right);
 
-   Transform3D_MULTIPLY_Vector3 : Runtime.Operator_Cache;
-
-   function "*" (Left : Godot.Transform3D; Right : Godot.Vector3) return Godot.Vector3 is
-      Left_Argument : aliased constant Godot.Transform3D := Left;
-      Right_Argument : aliased constant Godot.Vector3 := Right;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Evaluate (Transform3D_MULTIPLY_Vector3, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM3D, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
+   function "*" (Left : Godot.Transform3D; Right : Godot.Vector3) return Godot.Vector3 is (Math.Xform (Left, Right));
 
    Transform3D_MULTIPLY_Plane : Runtime.Operator_Cache;
 
@@ -8643,18 +6372,10 @@ package body Godot is
       return Result;
    end "*";
 
-   Transform3D_MULTIPLY_Transform3D : Runtime.Operator_Cache;
-
    function "*" (Left : Godot.Transform3D; Right : Godot.Transform3D) return Godot.Transform3D is
-      Left_Argument : aliased constant Godot.Transform3D := Left;
-      Right_Argument : aliased constant Godot.Transform3D := Right;
-      Result : aliased Godot.Transform3D;
-   begin
-      Runtime.Evaluate (Transform3D_MULTIPLY_Transform3D, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM3D, Thin.GDEXTENSION_VARIANT_TYPE_TRANSFORM3D, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
+     (Math.Multiply (Left.Basis, Right.Basis), Math.Xform (Left, Right.Origin));
+
+   --  Color
 
    Transform3D_MULTIPLY_PackedVector3Array : Runtime.Operator_Cache;
 
@@ -9196,119 +6917,66 @@ package body Godot is
       return Result;
    end To_Html;
 
-   Color_Clamp_Method : Runtime.Builtin_Method_Cache;
-
    function Clamp
      (Self : Godot.Color;
       Min  : Godot.Color := Godot.Color'(0.0, 0.0, 0.0, 0.0);
       Max  : Godot.Color := Godot.Color'(1.0, 1.0, 1.0, 1.0)) return Godot.Color is
-      Min_Argument : aliased constant Godot.Color := Min;
-      Max_Argument : aliased constant Godot.Color := Max;
-      Result : aliased Godot.Color;
+     ((Math.Clamp (Self.R, Min.R, Max.R), Math.Clamp (Self.G, Min.G, Max.G), Math.Clamp (Self.B, Min.B, Max.B),
+       Math.Clamp (Self.A, Min.A, Max.A)));
+
+   function Inverted (Self : Godot.Color) return Godot.Color is ((1.0 - Self.R, 1.0 - Self.G, 1.0 - Self.B, Self.A));
+
+   function Lerp (Self : Godot.Color; To : Godot.Color; Weight : Long_Float) return Godot.Color is
+      W : constant Float := Float (Weight);
    begin
-      Runtime.Call_Builtin (Color_Clamp_Method, Thin.GDEXTENSION_VARIANT_TYPE_COLOR, "clamp", 105651410, Self'Address,
-         [Min_Argument'Address, Max_Argument'Address], Result'Address);
-      return Result;
-   end Clamp;
-
-   Color_Inverted_Method : Runtime.Builtin_Method_Cache;
-
-   function Inverted (Self : Godot.Color) return Godot.Color is
-      Result : aliased Godot.Color;
-   begin
-      Runtime.Call_Builtin (Color_Inverted_Method, Thin.GDEXTENSION_VARIANT_TYPE_COLOR, "inverted", 3334027602,
-         Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Inverted;
-
-   Color_Lerp_Method : Runtime.Builtin_Method_Cache;
-
-   function Lerp
-     (Self   : Godot.Color;
-      To     : Godot.Color;
-      Weight : Long_Float) return Godot.Color is
-      To_Argument : aliased constant Godot.Color := To;
-      Weight_Argument : aliased constant Long_Float := Weight;
-      Result : aliased Godot.Color;
-   begin
-      Runtime.Call_Builtin (Color_Lerp_Method, Thin.GDEXTENSION_VARIANT_TYPE_COLOR, "lerp", 402949615, Self'Address,
-         [To_Argument'Address, Weight_Argument'Address], Result'Address);
-      return Result;
+      return (Math.Lerp (Self.R, To.R, W), Math.Lerp (Self.G, To.G, W), Math.Lerp (Self.B, To.B, W),
+              Math.Lerp (Self.A, To.A, W));
    end Lerp;
 
-   Color_Lightened_Method : Runtime.Builtin_Method_Cache;
-
    function Lightened (Self : Godot.Color; Amount : Long_Float) return Godot.Color is
-      Amount_Argument : aliased constant Long_Float := Amount;
-      Result : aliased Godot.Color;
+      A : constant Float := Float (Amount);
    begin
-      Runtime.Call_Builtin (Color_Lightened_Method, Thin.GDEXTENSION_VARIANT_TYPE_COLOR, "lightened", 1466039168,
-         Self'Address, [Amount_Argument'Address], Result'Address);
-      return Result;
+      return (Self.R + (1.0 - Self.R) * A, Self.G + (1.0 - Self.G) * A, Self.B + (1.0 - Self.B) * A, Self.A);
    end Lightened;
 
-   Color_Darkened_Method : Runtime.Builtin_Method_Cache;
-
    function Darkened (Self : Godot.Color; Amount : Long_Float) return Godot.Color is
-      Amount_Argument : aliased constant Long_Float := Amount;
-      Result : aliased Godot.Color;
+      A : constant Float := Float (Amount);
    begin
-      Runtime.Call_Builtin (Color_Darkened_Method, Thin.GDEXTENSION_VARIANT_TYPE_COLOR, "darkened", 1466039168,
-         Self'Address, [Amount_Argument'Address], Result'Address);
-      return Result;
+      return (Self.R * (1.0 - A), Self.G * (1.0 - A), Self.B * (1.0 - A), Self.A);
    end Darkened;
 
-   Color_Blend_Method : Runtime.Builtin_Method_Cache;
-
    function Blend (Self : Godot.Color; Over : Godot.Color) return Godot.Color is
-      Over_Argument : aliased constant Godot.Color := Over;
-      Result : aliased Godot.Color;
+      SA    : constant Float := 1.0 - Over.A;
+      Alpha : constant Float := Self.A * SA + Over.A;
    begin
-      Runtime.Call_Builtin (Color_Blend_Method, Thin.GDEXTENSION_VARIANT_TYPE_COLOR, "blend", 3803690977,
-         Self'Address, [Over_Argument'Address], Result'Address);
-      return Result;
+      if Alpha = 0.0 then
+         return (0.0, 0.0, 0.0, 0.0);
+      end if;
+      return ((Self.R * Self.A * SA + Over.R * Over.A) / Alpha, (Self.G * Self.A * SA + Over.G * Over.A) / Alpha,
+              (Self.B * Self.A * SA + Over.B * Over.A) / Alpha, Alpha);
    end Blend;
 
-   Color_Get_Luminance_Method : Runtime.Builtin_Method_Cache;
-
    function Get_Luminance (Self : Godot.Color) return Long_Float is
-      Result : aliased Long_Float := 0.0;
-   begin
-      Runtime.Call_Builtin (Color_Get_Luminance_Method, Thin.GDEXTENSION_VARIANT_TYPE_COLOR, "get_luminance",
-         466405837, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
-   end Get_Luminance;
-
-   Color_Srgb_To_Linear_Method : Runtime.Builtin_Method_Cache;
+     (Long_Float (0.2126 * Self.R + 0.7152 * Self.G + 0.0722 * Self.B));
 
    function Srgb_To_Linear (Self : Godot.Color) return Godot.Color is
-      Result : aliased Godot.Color;
+      function Channel (C : Float) return Float is
+        (if C < 0.04045 then C * (1.0 / 12.92)
+         else Math.Pow (Float ((Long_Float (C) + 0.055) * (1.0 / (1.0 + 0.055))), 2.4));
    begin
-      Runtime.Call_Builtin (Color_Srgb_To_Linear_Method, Thin.GDEXTENSION_VARIANT_TYPE_COLOR, "srgb_to_linear",
-         3334027602, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
+      return (Channel (Self.R), Channel (Self.G), Channel (Self.B), Self.A);
    end Srgb_To_Linear;
 
-   Color_Linear_To_Srgb_Method : Runtime.Builtin_Method_Cache;
-
    function Linear_To_Srgb (Self : Godot.Color) return Godot.Color is
-      Result : aliased Godot.Color;
+      function Channel (C : Float) return Float is
+        (if C < 0.003_130_8 then 12.92 * C else Float ((1.0 + 0.055) * Long_Float (Math.Pow (C, 1.0 / 2.4)) - 0.055));
    begin
-      Runtime.Call_Builtin (Color_Linear_To_Srgb_Method, Thin.GDEXTENSION_VARIANT_TYPE_COLOR, "linear_to_srgb",
-         3334027602, Self'Address, Runtime.NO_ARGUMENTS, Result'Address);
-      return Result;
+      return (Channel (Self.R), Channel (Self.G), Channel (Self.B), Self.A);
    end Linear_To_Srgb;
 
-   Color_Is_Equal_Approx_Method : Runtime.Builtin_Method_Cache;
-
    function Is_Equal_Approx (Self : Godot.Color; To : Godot.Color) return Boolean is
-      To_Argument : aliased constant Godot.Color := To;
-      Result : aliased Interfaces.Unsigned_8 := 0;
-   begin
-      Runtime.Call_Builtin (Color_Is_Equal_Approx_Method, Thin.GDEXTENSION_VARIANT_TYPE_COLOR, "is_equal_approx",
-         3167426256, Self'Address, [To_Argument'Address], Result'Address);
-      return Result /= 0;
-   end Is_Equal_Approx;
+     (Math.Is_Equal_Approx (Self.R, To.R) and then Math.Is_Equal_Approx (Self.G, To.G)
+      and then Math.Is_Equal_Approx (Self.B, To.B) and then Math.Is_Equal_Approx (Self.A, To.A));
 
    Color_Hex_Method : Runtime.Builtin_Method_Cache;
 
@@ -9431,127 +7099,47 @@ package body Godot is
       return Result;
    end From_Rgba_8;
 
-   Color_NEGATE_Unary : Runtime.Operator_Cache;
+   function "-" (Left : Godot.Color) return Godot.Color is ((1.0 - Left.R, 1.0 - Left.G, 1.0 - Left.B, 1.0 - Left.A));
 
-   function "-" (Left : Godot.Color) return Godot.Color is
-      Left_Argument : aliased constant Godot.Color := Left;
-      Result : aliased Godot.Color;
-   begin
-      Runtime.Evaluate (Color_NEGATE_Unary, Thin.GDEXTENSION_VARIANT_OP_NEGATE, Thin.GDEXTENSION_VARIANT_TYPE_COLOR,
-         Thin.GDEXTENSION_VARIANT_TYPE_NIL, Left_Argument'Address, System.Null_Address, Result'Address);
-      return Result;
-   end "-";
-
-   Color_POSITIVE_Unary : Runtime.Operator_Cache;
-
-   function "+" (Left : Godot.Color) return Godot.Color is
-      Left_Argument : aliased constant Godot.Color := Left;
-      Result : aliased Godot.Color;
-   begin
-      Runtime.Evaluate (Color_POSITIVE_Unary, Thin.GDEXTENSION_VARIANT_OP_POSITIVE,
-         Thin.GDEXTENSION_VARIANT_TYPE_COLOR, Thin.GDEXTENSION_VARIANT_TYPE_NIL, Left_Argument'Address,
-         System.Null_Address, Result'Address);
-      return Result;
-   end "+";
-
-   Color_MULTIPLY_int : Runtime.Operator_Cache;
+   function "+" (Left : Godot.Color) return Godot.Color is (Left);
 
    function "*" (Left : Godot.Color; Right : Long_Long_Integer) return Godot.Color is
-      Left_Argument : aliased constant Godot.Color := Left;
-      Right_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Right);
-      Result : aliased Godot.Color;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Color_MULTIPLY_int, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY, Thin.GDEXTENSION_VARIANT_TYPE_COLOR,
-         Thin.GDEXTENSION_VARIANT_TYPE_INT, Left_Argument'Address, Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.R * S, Left.G * S, Left.B * S, Left.A * S);
    end "*";
-
-   Color_DIVIDE_int : Runtime.Operator_Cache;
 
    function "/" (Left : Godot.Color; Right : Long_Long_Integer) return Godot.Color is
-      Left_Argument : aliased constant Godot.Color := Left;
-      Right_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Right);
-      Result : aliased Godot.Color;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Color_DIVIDE_int, Thin.GDEXTENSION_VARIANT_OP_DIVIDE, Thin.GDEXTENSION_VARIANT_TYPE_COLOR,
-         Thin.GDEXTENSION_VARIANT_TYPE_INT, Left_Argument'Address, Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.R / S, Left.G / S, Left.B / S, Left.A / S);
    end "/";
-
-   Color_MULTIPLY_float : Runtime.Operator_Cache;
 
    function "*" (Left : Godot.Color; Right : Long_Float) return Godot.Color is
-      Left_Argument : aliased constant Godot.Color := Left;
-      Right_Argument : aliased constant Long_Float := Right;
-      Result : aliased Godot.Color;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Color_MULTIPLY_float, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_COLOR, Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.R * S, Left.G * S, Left.B * S, Left.A * S);
    end "*";
-
-   Color_DIVIDE_float : Runtime.Operator_Cache;
 
    function "/" (Left : Godot.Color; Right : Long_Float) return Godot.Color is
-      Left_Argument : aliased constant Godot.Color := Left;
-      Right_Argument : aliased constant Long_Float := Right;
-      Result : aliased Godot.Color;
+      S : constant Float := Float (Right);
    begin
-      Runtime.Evaluate (Color_DIVIDE_float, Thin.GDEXTENSION_VARIANT_OP_DIVIDE, Thin.GDEXTENSION_VARIANT_TYPE_COLOR,
-         Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Left_Argument'Address, Right_Argument'Address, Result'Address);
-      return Result;
+      return (Left.R / S, Left.G / S, Left.B / S, Left.A / S);
    end "/";
-
-   Color_ADD_Color : Runtime.Operator_Cache;
 
    function "+" (Left : Godot.Color; Right : Godot.Color) return Godot.Color is
-      Left_Argument : aliased constant Godot.Color := Left;
-      Right_Argument : aliased constant Godot.Color := Right;
-      Result : aliased Godot.Color;
-   begin
-      Runtime.Evaluate (Color_ADD_Color, Thin.GDEXTENSION_VARIANT_OP_ADD, Thin.GDEXTENSION_VARIANT_TYPE_COLOR,
-         Thin.GDEXTENSION_VARIANT_TYPE_COLOR, Left_Argument'Address, Right_Argument'Address, Result'Address);
-      return Result;
-   end "+";
-
-   Color_SUBTRACT_Color : Runtime.Operator_Cache;
+     ((Left.R + Right.R, Left.G + Right.G, Left.B + Right.B, Left.A + Right.A));
 
    function "-" (Left : Godot.Color; Right : Godot.Color) return Godot.Color is
-      Left_Argument : aliased constant Godot.Color := Left;
-      Right_Argument : aliased constant Godot.Color := Right;
-      Result : aliased Godot.Color;
-   begin
-      Runtime.Evaluate (Color_SUBTRACT_Color, Thin.GDEXTENSION_VARIANT_OP_SUBTRACT,
-         Thin.GDEXTENSION_VARIANT_TYPE_COLOR, Thin.GDEXTENSION_VARIANT_TYPE_COLOR, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "-";
-
-   Color_MULTIPLY_Color : Runtime.Operator_Cache;
+     ((Left.R - Right.R, Left.G - Right.G, Left.B - Right.B, Left.A - Right.A));
 
    function "*" (Left : Godot.Color; Right : Godot.Color) return Godot.Color is
-      Left_Argument : aliased constant Godot.Color := Left;
-      Right_Argument : aliased constant Godot.Color := Right;
-      Result : aliased Godot.Color;
-   begin
-      Runtime.Evaluate (Color_MULTIPLY_Color, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_COLOR, Thin.GDEXTENSION_VARIANT_TYPE_COLOR, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
-
-   Color_DIVIDE_Color : Runtime.Operator_Cache;
+     ((Left.R * Right.R, Left.G * Right.G, Left.B * Right.B, Left.A * Right.A));
 
    function "/" (Left : Godot.Color; Right : Godot.Color) return Godot.Color is
-      Left_Argument : aliased constant Godot.Color := Left;
-      Right_Argument : aliased constant Godot.Color := Right;
-      Result : aliased Godot.Color;
-   begin
-      Runtime.Evaluate (Color_DIVIDE_Color, Thin.GDEXTENSION_VARIANT_OP_DIVIDE, Thin.GDEXTENSION_VARIANT_TYPE_COLOR,
-         Thin.GDEXTENSION_VARIANT_TYPE_COLOR, Left_Argument'Address, Right_Argument'Address, Result'Address);
-      return Result;
-   end "/";
+     ((Left.R / Right.R, Left.G / Right.G, Left.B / Right.B, Left.A / Right.A));
+
+   --  Plane
 
    StringName_Constructor_2 : Runtime.Constructor_Cache;
 
@@ -16340,209 +13928,37 @@ package body Godot is
       return Result;
    end "+";
 
-   int_MULTIPLY_Vector2 : Runtime.Operator_Cache;
+   function "*" (Left : Long_Long_Integer; Right : Godot.Vector2) return Godot.Vector2 is (Right * Left);
 
-   function "*" (Left : Long_Long_Integer; Right : Godot.Vector2) return Godot.Vector2 is
-      Left_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Left);
-      Right_Argument : aliased constant Godot.Vector2 := Right;
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Evaluate (int_MULTIPLY_Vector2, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY, Thin.GDEXTENSION_VARIANT_TYPE_INT,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, Left_Argument'Address, Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
+   function "*" (Left : Long_Long_Integer; Right : Godot.Vector2i) return Godot.Vector2i is (Right * Left);
 
-   int_MULTIPLY_Vector2i : Runtime.Operator_Cache;
+   function "*" (Left : Long_Long_Integer; Right : Godot.Vector3) return Godot.Vector3 is (Right * Left);
 
-   function "*" (Left : Long_Long_Integer; Right : Godot.Vector2i) return Godot.Vector2i is
-      Left_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Left);
-      Right_Argument : aliased constant Godot.Vector2i := Right;
-      Result : aliased Godot.Vector2i;
-   begin
-      Runtime.Evaluate (int_MULTIPLY_Vector2i, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_INT, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
+   function "*" (Left : Long_Long_Integer; Right : Godot.Vector3i) return Godot.Vector3i is (Right * Left);
 
-   int_MULTIPLY_Vector3 : Runtime.Operator_Cache;
+   function "*" (Left : Long_Long_Integer; Right : Godot.Vector4) return Godot.Vector4 is (Right * Left);
 
-   function "*" (Left : Long_Long_Integer; Right : Godot.Vector3) return Godot.Vector3 is
-      Left_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Left);
-      Right_Argument : aliased constant Godot.Vector3 := Right;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Evaluate (int_MULTIPLY_Vector3, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY, Thin.GDEXTENSION_VARIANT_TYPE_INT,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, Left_Argument'Address, Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
+   function "*" (Left : Long_Long_Integer; Right : Godot.Vector4i) return Godot.Vector4i is (Right * Left);
 
-   int_MULTIPLY_Vector3i : Runtime.Operator_Cache;
+   function "*" (Left : Long_Long_Integer; Right : Godot.Quaternion) return Godot.Quaternion is (Right * Left);
 
-   function "*" (Left : Long_Long_Integer; Right : Godot.Vector3i) return Godot.Vector3i is
-      Left_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Left);
-      Right_Argument : aliased constant Godot.Vector3i := Right;
-      Result : aliased Godot.Vector3i;
-   begin
-      Runtime.Evaluate (int_MULTIPLY_Vector3i, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_INT, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
+   function "*" (Left : Long_Long_Integer; Right : Godot.Color) return Godot.Color is (Right * Left);
 
-   int_MULTIPLY_Vector4 : Runtime.Operator_Cache;
+   function "*" (Left : Long_Float; Right : Godot.Vector2) return Godot.Vector2 is (Right * Left);
 
-   function "*" (Left : Long_Long_Integer; Right : Godot.Vector4) return Godot.Vector4 is
-      Left_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Left);
-      Right_Argument : aliased constant Godot.Vector4 := Right;
-      Result : aliased Godot.Vector4;
-   begin
-      Runtime.Evaluate (int_MULTIPLY_Vector4, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY, Thin.GDEXTENSION_VARIANT_TYPE_INT,
-         Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, Left_Argument'Address, Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
+   function "*" (Left : Long_Float; Right : Godot.Vector2i) return Godot.Vector2 is (Right * Left);
 
-   int_MULTIPLY_Vector4i : Runtime.Operator_Cache;
+   function "*" (Left : Long_Float; Right : Godot.Vector3) return Godot.Vector3 is (Right * Left);
 
-   function "*" (Left : Long_Long_Integer; Right : Godot.Vector4i) return Godot.Vector4i is
-      Left_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Left);
-      Right_Argument : aliased constant Godot.Vector4i := Right;
-      Result : aliased Godot.Vector4i;
-   begin
-      Runtime.Evaluate (int_MULTIPLY_Vector4i, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_INT, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
+   function "*" (Left : Long_Float; Right : Godot.Vector3i) return Godot.Vector3 is (Right * Left);
 
-   int_MULTIPLY_Quaternion : Runtime.Operator_Cache;
+   function "*" (Left : Long_Float; Right : Godot.Vector4) return Godot.Vector4 is (Right * Left);
 
-   function "*" (Left : Long_Long_Integer; Right : Godot.Quaternion) return Godot.Quaternion is
-      Left_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Left);
-      Right_Argument : aliased constant Godot.Quaternion := Right;
-      Result : aliased Godot.Quaternion;
-   begin
-      Runtime.Evaluate (int_MULTIPLY_Quaternion, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_INT, Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
+   function "*" (Left : Long_Float; Right : Godot.Vector4i) return Godot.Vector4 is (Right * Left);
 
-   int_MULTIPLY_Color : Runtime.Operator_Cache;
+   function "*" (Left : Long_Float; Right : Godot.Quaternion) return Godot.Quaternion is (Right * Left);
 
-   function "*" (Left : Long_Long_Integer; Right : Godot.Color) return Godot.Color is
-      Left_Argument : aliased constant Interfaces.Integer_64 := Interfaces.Integer_64 (Left);
-      Right_Argument : aliased constant Godot.Color := Right;
-      Result : aliased Godot.Color;
-   begin
-      Runtime.Evaluate (int_MULTIPLY_Color, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY, Thin.GDEXTENSION_VARIANT_TYPE_INT,
-         Thin.GDEXTENSION_VARIANT_TYPE_COLOR, Left_Argument'Address, Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
-
-   float_MULTIPLY_Vector2 : Runtime.Operator_Cache;
-
-   function "*" (Left : Long_Float; Right : Godot.Vector2) return Godot.Vector2 is
-      Left_Argument : aliased constant Long_Float := Left;
-      Right_Argument : aliased constant Godot.Vector2 := Right;
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Evaluate (float_MULTIPLY_Vector2, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
-
-   float_MULTIPLY_Vector2i : Runtime.Operator_Cache;
-
-   function "*" (Left : Long_Float; Right : Godot.Vector2i) return Godot.Vector2 is
-      Left_Argument : aliased constant Long_Float := Left;
-      Right_Argument : aliased constant Godot.Vector2i := Right;
-      Result : aliased Godot.Vector2;
-   begin
-      Runtime.Evaluate (float_MULTIPLY_Vector2i, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR2I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
-
-   float_MULTIPLY_Vector3 : Runtime.Operator_Cache;
-
-   function "*" (Left : Long_Float; Right : Godot.Vector3) return Godot.Vector3 is
-      Left_Argument : aliased constant Long_Float := Left;
-      Right_Argument : aliased constant Godot.Vector3 := Right;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Evaluate (float_MULTIPLY_Vector3, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
-
-   float_MULTIPLY_Vector3i : Runtime.Operator_Cache;
-
-   function "*" (Left : Long_Float; Right : Godot.Vector3i) return Godot.Vector3 is
-      Left_Argument : aliased constant Long_Float := Left;
-      Right_Argument : aliased constant Godot.Vector3i := Right;
-      Result : aliased Godot.Vector3;
-   begin
-      Runtime.Evaluate (float_MULTIPLY_Vector3i, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR3I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
-
-   float_MULTIPLY_Vector4 : Runtime.Operator_Cache;
-
-   function "*" (Left : Long_Float; Right : Godot.Vector4) return Godot.Vector4 is
-      Left_Argument : aliased constant Long_Float := Left;
-      Right_Argument : aliased constant Godot.Vector4 := Right;
-      Result : aliased Godot.Vector4;
-   begin
-      Runtime.Evaluate (float_MULTIPLY_Vector4, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
-
-   float_MULTIPLY_Vector4i : Runtime.Operator_Cache;
-
-   function "*" (Left : Long_Float; Right : Godot.Vector4i) return Godot.Vector4 is
-      Left_Argument : aliased constant Long_Float := Left;
-      Right_Argument : aliased constant Godot.Vector4i := Right;
-      Result : aliased Godot.Vector4;
-   begin
-      Runtime.Evaluate (float_MULTIPLY_Vector4i, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Thin.GDEXTENSION_VARIANT_TYPE_VECTOR4I, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
-
-   float_MULTIPLY_Quaternion : Runtime.Operator_Cache;
-
-   function "*" (Left : Long_Float; Right : Godot.Quaternion) return Godot.Quaternion is
-      Left_Argument : aliased constant Long_Float := Left;
-      Right_Argument : aliased constant Godot.Quaternion := Right;
-      Result : aliased Godot.Quaternion;
-   begin
-      Runtime.Evaluate (float_MULTIPLY_Quaternion, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Thin.GDEXTENSION_VARIANT_TYPE_QUATERNION, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
-
-   float_MULTIPLY_Color : Runtime.Operator_Cache;
-
-   function "*" (Left : Long_Float; Right : Godot.Color) return Godot.Color is
-      Left_Argument : aliased constant Long_Float := Left;
-      Right_Argument : aliased constant Godot.Color := Right;
-      Result : aliased Godot.Color;
-   begin
-      Runtime.Evaluate (float_MULTIPLY_Color, Thin.GDEXTENSION_VARIANT_OP_MULTIPLY,
-         Thin.GDEXTENSION_VARIANT_TYPE_FLOAT, Thin.GDEXTENSION_VARIANT_TYPE_COLOR, Left_Argument'Address,
-         Right_Argument'Address, Result'Address);
-      return Result;
-   end "*";
+   function "*" (Left : Long_Float; Right : Godot.Color) return Godot.Color is (Right * Left);
 
 
 end Godot;

@@ -5,6 +5,8 @@ with Godot.Node2D;
 with Godot.Object;
 with Godot.RefCounted;
 with Godot.Engine;
+with Godot.Engine_Math;
+with Godot.Packed_Arrays;
 with Godot.ItemList;
 with Godot.JSON;
 with Godot.PhysicsRayQueryParameters2D;
@@ -146,6 +148,54 @@ package body Smoke is
       Check (Get (Copy, 3) = 0.0, "Data leaves a copy alone");
    end Packed_Data;
 
+   procedure Packed_Views is
+      use Godot.Packed_Arrays;
+
+      Points : PackedVector3Array := To_Packed (Vector3_Array'[(1.0, 2.0, 3.0), (4.0, 5.0, 6.0)]);
+      Shared : constant PackedVector3Array := Points;
+      Sum    : Float := 0.0;
+
+      procedure Double (Items : in out Vector3_Array) is
+      begin
+         for Item of Items loop
+            Item := Item * 2.0;
+         end loop;
+      end Double;
+
+      procedure Add (Items : Vector3_Array) is
+      begin
+         for Item of Items loop
+            Sum := Sum + Item.X + Item.Y + Item.Z;
+         end loop;
+      end Add;
+
+      Empty_Bytes : constant PackedByteArray := To_Packed (Byte_Array'[1 .. 0 => 0]);
+   begin
+      Check (Size (Points) = 2 and then Get (Points, 1) = (4.0, 5.0, 6.0), "To_Packed");
+      Update (Points, Double'Access);
+      Check (Get (Points, 0) = (2.0, 4.0, 6.0), "Update writes the packed array's elements");
+      Check (Get (Shared, 0) = (1.0, 2.0, 3.0), "Update leaves a copy alone");
+      Read (Points, Add'Access);
+      Check (Sum = 42.0, "Read gives every element:" & Sum'Image);
+      Check (To_Array (Points) = Vector3_Array'[(2.0, 4.0, 6.0), (8.0, 10.0, 12.0)], "To_Array");
+      Check (Size (Empty_Bytes) = 0 and then To_Array (Empty_Bytes)'Length = 0, "empty packed arrays");
+      Check (To_Array (To_Packed (Int64_Array'[1, 1_099_511_627_776])) = Int64_Array'[1, 1_099_511_627_776],
+             "Int64_Array round trip");
+   end Packed_Views;
+
+   --  The math package Godot computes in Ada against the engine's.
+   procedure Native_Math is
+      procedure Report (Text : String) is
+      begin
+         Check (False, "native math: " & Text);
+      end Report;
+      Checked, Failed : Natural;
+   begin
+      Godot.Engine_Math.Check (200, Report'Access, Checked, Failed);
+      Check (Checked > 300, "native math checked only" & Checked'Image & " subprograms");
+      Global_Scope.Print ("SMOKE native math:" & Checked'Image & " subprograms," & Failed'Image & " disagree");
+   end Native_Math;
+
    procedure Typed_Arrays is
       Query : constant PhysicsRayQueryParameters2D.PhysicsRayQueryParameters2D'Class :=
         PhysicsRayQueryParameters2D.Create;
@@ -184,6 +234,8 @@ package body Smoke is
          Objects;
          Typed_Arrays;
          Packed_Data;
+         Packed_Views;
+         Native_Math;
          Errors;
          Results.Run;
          Signals.Run;

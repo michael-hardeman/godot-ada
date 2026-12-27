@@ -1,3 +1,5 @@
+with Ada.Characters.Handling;
+with Ada.Strings.Fixed;
 with Ada.Unchecked_Deallocation;
 with Interfaces;
 with System.Address_To_Access_Conversions;
@@ -294,6 +296,30 @@ package body Godot.Classes is
       Registry.Add_Static_Method (Class, Method_Name, Call, Arguments, Result, Defaults);
    end Add_Static_Method;
 
+   --  The property Property, read by Get and written by Set (null: read-only), as get_<Property> and set_<Property>.
+   procedure Add_Bound_Property
+     (Property    : Standard.String;
+      Kind        : Godot.Variant_Type;
+      Get         : not null Registry.Binding_Access;
+      Set         : Registry.Binding_Access;
+      Hint        : Godot.Global_Scope.PropertyHint;
+      Hint_String : Standard.String;
+      Usage       : Godot.Global_Scope.PropertyUsageFlags)
+   is
+      use type Registry.Binding_Access;
+   begin
+      Registry.Add_Method
+        (Class, "get_" & Property, Get, Godot.Signals.NO_ARGUMENTS, Returns => True, Result => Kind);
+      if Set /= null then
+         Registry.Add_Method
+           (Class, "set_" & Property, Set, [("value", Kind)], Returns => False, Result => Godot.TYPE_NIL);
+      end if;
+      Registry.Add_Property
+        (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
+         Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
+         "get_" & Property);
+   end Add_Bound_Property;
+
    procedure Add_Property
      (Property    : Standard.String;
       Kind        : Godot.Variant_Type;
@@ -303,19 +329,85 @@ package body Godot.Classes is
       Hint_String : Standard.String := "";
       Usage       : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
    begin
-      Registry.Add_Method
-        (Class, "get_" & Property, new Getter_Binding'(Get => Get), Godot.Signals.NO_ARGUMENTS,
-         Returns => True, Result => Kind);
-      if Set /= null then
-         Registry.Add_Method
-           (Class, "set_" & Property, new Setter_Binding'(Set => Set), [("value", Kind)],
-            Returns => False, Result => Godot.TYPE_NIL);
-      end if;
-      Registry.Add_Property
-        (Class, Property, Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)),
-         Hint_String, Interfaces.Unsigned_32 (Usage), (if Set = null then "" else "set_" & Property),
-         "get_" & Property);
+      Add_Bound_Property
+        (Property, Kind, new Getter_Binding'(Get => Get),
+         (if Set = null then null else new Setter_Binding'(Set => Set)), Hint, Hint_String, Usage);
    end Add_Property;
+
+   package body Typed is
+
+      type Pointer is access all Value;
+
+      type Reader_Binding is new Registry.Method_Binding with record
+         Get : Reader;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Reader_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Reader_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Arguments);
+      begin
+         Result := To_Variant (Self.Get (Conversions.To_Pointer (Instance).all));
+      end Invoke;
+
+      type Writer_Binding is new Registry.Method_Binding with record
+         Set : Writer;
+      end record;
+
+      overriding procedure Invoke
+        (Self      : Writer_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant);
+
+      overriding procedure Invoke
+        (Self      : Writer_Binding;
+         Instance  : System.Address;
+         Arguments : Godot.Variant_Array;
+         Result    : in out Godot.Variant)
+      is
+         pragma Unreferenced (Result);
+      begin
+         Self.Set (Conversions.To_Pointer (Instance).all, From_Variant (Arguments (Arguments'First)));
+      end Invoke;
+
+      procedure Property
+        (Property_Name : Standard.String;
+         Get           : not null Reader;
+         Set           : not null Writer;
+         Hint          : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String   : Standard.String := "";
+         Usage         : Godot.Global_Scope.PropertyUsageFlags := Godot.Global_Scope.PROPERTY_USAGE_DEFAULT) is
+      begin
+         Add_Bound_Property
+           (Property_Name, Kind_Of (Pointer'(null)), new Reader_Binding'(Get => Get),
+            new Writer_Binding'(Set => Set), Hint, Hint_String, Usage);
+      end Property;
+
+      procedure Read_Only
+        (Property_Name : Standard.String;
+         Get           : not null Reader;
+         Hint          : Godot.Global_Scope.PropertyHint := Godot.Global_Scope.PROPERTY_HINT_NONE;
+         Hint_String   : Standard.String := "";
+         Usage         : Godot.Global_Scope.PropertyUsageFlags :=
+           Godot.Global_Scope."or" (Godot.Global_Scope.PROPERTY_USAGE_EDITOR,
+           Godot.Global_Scope.PROPERTY_USAGE_READ_ONLY)) is
+      begin
+         Add_Bound_Property
+           (Property_Name, Kind_Of (Pointer'(null)), new Reader_Binding'(Get => Get), null, Hint, Hint_String,
+            Usage);
+      end Read_Only;
+
+   end Typed;
 
    function To_Callable (Self : Extended; Call : not null Method) return Godot.Callable is
      (Godot.Callables.To_Callable
@@ -362,6 +454,53 @@ package body Godot.Classes is
    begin
       Enqueue (Add_To_Class'Unrestricted_Access);
    end Read_Only_Property;
+
+   package body Indexed_Property is
+
+      type Pointer_1 is access all Value;
+
+      function Which (Arguments : Godot.Variant_Array) return Index is
+         Number : constant Long_Long_Integer := Godot.To_Integer (Arguments (Arguments'First));
+      begin
+         for Item in Index loop
+            if Index'Enum_Rep (Item) = Number then
+               return Item;
+            end if;
+         end loop;
+         raise Godot.Godot_Error with Property_Name & ": no index" & Number'Image;
+      end Which;
+
+      procedure Get_Thunk
+        (Self : in out Extended; Arguments : Godot.Variant_Array; Result : in out Godot.Variant) is
+      begin
+         Result := To_Variant (Get (Self, Which (Arguments)));
+      end Get_Thunk;
+
+      procedure Set_Thunk (Self : in out Extended; Arguments : Godot.Variant_Array) is
+      begin
+         Set (Self, Which (Arguments), From_Variant (Arguments (Arguments'First + 1)));
+      end Set_Thunk;
+
+      procedure Add_To_Class is
+         Kind : constant Godot.Variant_Type := Kind_Of (Pointer_1'(null));
+      begin
+         Add_Method ("get_" & Property_Name, Get_Thunk'Unrestricted_Access, [(+"index", Godot.TYPE_INT)],
+           Result => Kind);
+         Add_Method ("set_" & Property_Name, Set_Thunk'Unrestricted_Access,
+           [(+"index", Godot.TYPE_INT), (+"value", Kind)]);
+         for Item in Index loop
+            Registry.Add_Property
+              (Class, Property_Name & "_" & Ada.Characters.Handling.To_Lower
+                 (Ada.Strings.Fixed.Trim (Index'Image (Item), Ada.Strings.Both)),
+               Kind, Interfaces.Unsigned_32 (Godot.Global_Scope.PropertyHint'Enum_Rep (Hint)), Hint_String,
+               Interfaces.Unsigned_32 (Usage), "set_" & Property_Name, "get_" & Property_Name,
+               Index => Long_Long_Integer (Index'Enum_Rep (Item)));
+         end loop;
+      end Add_To_Class;
+
+   begin
+      Enqueue (Add_To_Class'Unrestricted_Access);
+   end Indexed_Property;
 
    package body Function_0 is
 

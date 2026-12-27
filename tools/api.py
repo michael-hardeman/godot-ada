@@ -49,6 +49,20 @@ OPERATORS = {
 }
 
 
+#  Packed arrays of plain values: (Godot type, Thin name, Ada element, whether Thin's index gives an access value).
+PACKED_VIEWS = (
+    ("PackedByteArray", "byte", "Interfaces.Unsigned_8", True),
+    ("PackedInt32Array", "int32", "Interfaces.Integer_32", True),
+    ("PackedInt64Array", "int64", "Interfaces.Integer_64", True),
+    ("PackedFloat32Array", "float32", "Float", True),
+    ("PackedFloat64Array", "float64", "Long_Float", True),
+    ("PackedVector2Array", "vector2", "Godot.Vector2", False),
+    ("PackedVector3Array", "vector3", "Godot.Vector3", False),
+    ("PackedVector4Array", "vector4", "Godot.Vector4", False),
+    ("PackedColorArray", "color", "Godot.Color", False),
+)
+PACKED_VIEWS_ARRAY = {godot: godot[len("Packed"):-len("Array")] + "_Array" for godot, *_ in PACKED_VIEWS}
+
 #  The built-ins a string literal can stand for.
 STRING_TYPES = ("GString", "StringName", "NodePath")
 
@@ -238,6 +252,9 @@ class TypeMap:
         for configuration in api["builtin_class_member_offsets"]:
             if configuration["build_configuration"] == build_configuration:
                 self.members = {item["name"]: item["members"] for item in configuration["classes"]}
+        #  Godot stores a Basis by rows, though GDScript's basis.x is the X axis, a column: Row_X says which.
+        for member in self.members.get("Basis", []):
+            member["member"] = "row_" + member["member"]
         if not self.sizes:
             raise GeneratorError(f"no build configuration {build_configuration!r}")
         self.global_enums = {}
@@ -487,12 +504,89 @@ class Marshal:
         return aggregate(self.addresses, 0)
 
 
+class Natives:
+    """The Ada bodies of tools/templates/native.adb, which take the place of engine calls: the math of the value
+    types. Each is found by its profile (whitespace aside), which must be the generated one."""
+
+    MARKER = "--  natives"
+
+    def __init__(self, path):
+        lines = path.read_text().splitlines()
+        cut = lines.index(self.MARKER)
+        self.helpers = lines[:cut]
+        self.bodies = {}
+        chunk = None
+        chunks = []
+        for line in lines[cut + 1:]:
+            if re.match(r"   (function|procedure) ", line):
+                chunk = [line]
+                chunks.append(chunk)
+            elif chunk is not None:
+                chunk.append(line)
+            elif line.strip() and not line.strip().startswith("--"):
+                raise GeneratorError(f"{path.name}: text before the first native body: {line.strip()}")
+        for chunk in chunks:
+            text = "\n".join(chunk)
+            header = re.match(r"(.*?\breturn\s+[\w.]+|.*?\))\s+is\b", text, re.S)
+            if not header:
+                raise GeneratorError(f"{path.name}: no profile in {chunk[0].strip()}")
+            key = self.key(header.group(1))
+            if key in self.bodies:
+                raise GeneratorError(f"{path.name}: two bodies for {chunk[0].strip()}")
+            while chunk and not chunk[-1].strip():
+                chunk.pop()
+            self.bodies[key] = chunk + [""]
+
+    @staticmethod
+    def key(profile):
+        return re.sub(r"\s+", "", profile.rstrip().rstrip(";"))
+
+    def take(self, subprogram):
+        """The native body of the subprogram, or None; each body is given once."""
+        return self.bodies.pop(self.key(" ".join(subprogram.declaration())), None)
+
+    def check_used(self):
+        if self.bodies:
+            first = next(iter(self.bodies.values()))[0].strip()
+            raise GeneratorError(f"native.adb: {len(self.bodies)} bodies match no generated subprogram, as {first}")
+
+
+#  Arguments the engine's math expects in a range, for Godot.Engine_Math's check: unit axes and normals, Euler orders,
+#  rotations (where Godot turns a Basis into a Quaternion), and well-conditioned bases (where it orthonormalizes one;
+#  Godot's debug builds refuse a Basis whose axes stay more than 1e-5 from perpendicular, which a random one can).
+UNIT_PARAMETERS = {"Axis", "N", "Normal", "Line"}
+ROTATION_ARGUMENTS = {("Basis", "slerp"): "Rotation", ("Quaternion", "Quaternion"): "Rotation",
+                      ("Basis", "get_rotation_quaternion"): "Scaled", ("Transform3D", "interpolate_with"): "Scaled"}
+
+
 class Generator:
     def __init__(self, api, interface, build_configuration="float_64", classes=None):
         load_variant_types(interface)
         self.api = api
         self.types = TypeMap(api, build_configuration)
         self.selected = self.closure(classes)
+        # shortcut: native math is single precision only; double builds keep the engine calls.
+        self.natives = None if self.real_is_double() else Natives(TEMPLATES / "native.adb")
+        self.engine_math = []  # (label, subprogram, engine body, typed parameters, result type, domains)
+
+    def nativize(self, label, subprogram, doc_lines, lines, typed, result_ty, rotation=None):
+        """(spec, body) of a subprogram: with its native body if native.adb has one, else as generated."""
+        native = self.natives.take(subprogram) if self.natives else None
+        if native is None:
+            return doc_lines + subprogram.declaration(), lines
+        domains = []
+        for name, ty in typed:
+            if rotation and ty.parameter in ("Godot.Basis", "Godot.Transform3D"):
+                domains.append(rotation)
+            elif name in UNIT_PARAMETERS and ty.parameter in ("Godot.Vector2", "Godot.Vector3"):
+                domains.append("Unit")
+            elif name == "Order":
+                domains.append("Order")
+            else:
+                domains.append(None)
+        self.engine_math.append((label, subprogram, lines, typed, result_ty, domains))
+        note = ["   --  Computed in Ada: needs no engine."]
+        return doc_lines + (["   --"] if doc_lines else []) + note + subprogram.declaration(), native
 
     # -- which classes ------------------------------------------------------------------------------------------------
 
@@ -1071,9 +1165,159 @@ class Generator:
                 visible += subprogram_spec + [""]
                 body += subprogram_body
 
+        if self.natives:
+            self.natives.check_used()
+            body = self.natives.helpers + [""] + body
         spec = header("extension_api.json") + fill(TEMPLATES / "godot.ads", visible=visible, private=private)
         body_lines = header("extension_api.json") + fill(TEMPLATES / "godot.adb", body=body)
         return spec, body_lines
+
+    def engine_math_package(self):
+        """Godot.Engine_Math: the engine's versions of the native subprograms, and a check that both agree. Call it
+        after root()."""
+        visible, body, check, exercise = [], [], [], []
+        for label, subprogram, lines, typed, result_ty, domains in self.engine_math:
+            visible += subprogram.declaration() + [""]
+            body += lines
+            names = [f"A{index + 1}" for index in range(len(typed))]
+            arguments = f" ({', '.join(names)})" if names else ""
+            designator = f'"{subprogram.name}"' if subprogram.name in OPERATOR_SYMBOLS else subprogram.name
+            declarations = [f"            {name} : constant {ty.parameter} := Next{'_' + domain if domain else ''};"
+                            for name, ty, domain in zip(names, (ty for _, ty in typed), domains)]
+            check += [
+                f"      --  {label}",
+                "      Checked := Checked + 1;",
+                "      for Trial in 1 .. Trials loop",
+                "         declare",
+            ] + declarations + [
+                f"            Native : constant {result_ty.parameter} := Godot.{designator}{arguments};",
+                f"            Engine : constant {result_ty.parameter} := Engine_Math.{designator}{arguments};",
+                "         begin",
+                "            if not Close (Native, Engine) then",
+                f"               Report (\"{label} (\""] + [
+                f"                       & {name}'Image" + (" & \" ; \"" if index < len(names) - 1 else "")
+                for index, name in enumerate(names)] + [
+                "                       & \") is \" & Native'Image",
+                "                       & \" but the engine says \" & Engine'Image);",
+                "               Failed := Failed + 1;",
+                "               exit;",
+                "            end if;",
+                "         end;",
+                "      end loop;",
+                "",
+            ]
+            exercise += [
+                f"      --  {label}",
+                "      for Trial in 1 .. Trials loop",
+                "         declare",
+            ] + declarations + [
+                f"            Native : constant {result_ty.parameter} := Godot.{designator}{arguments};",
+                "         begin",
+                "            Sink (Native'Image);",
+                "         end;",
+                "      end loop;",
+                "      Calls := Calls + Trials;",
+                "",
+            ]
+        wrap = lambda lines: [piece for line in lines for piece in wrap_line(line, 9)]
+        spec = header("extension_api.json") + fill(TEMPLATES / "engine_math.ads", visible=wrap(visible))
+        body_lines = header("extension_api.json") + fill(TEMPLATES / "engine_math.adb", body=body, check=check,
+                                                       exercise=wrap(exercise))
+        return spec, body_lines
+
+    def packed_arrays_package(self):
+        """Godot.Packed_Arrays: Ada arrays of the elements of the packed arrays of plain values, and copies and views
+        between them. A child package, so that its array names do not meet a user's own under use Godot."""
+        body = []
+        visible = [
+            "--  The packed arrays of plain values as Ada arrays, indexed from 0 as Godot indexes them. To_Packed and",
+            "--  To_Array copy. Read and Update give Process the packed array's own elements, with no copy (Update gives",
+            "--  Item storage of its own first, as Data does); Process must not resize or assign Item.",
+            "package Godot.Packed_Arrays is",
+        ]
+        for godot, thin, element, pointer in PACKED_VIEWS:
+            if godot not in self.types.builtins:
+                continue
+            array = PACKED_VIEWS_ARRAY[godot]
+            visible += [
+                "",
+                f"   type {array} is array (Natural range <>) of aliased {element}",
+                "     with Convention => C;",
+                f"   function To_Packed (Items : {array}) return {godot};",
+                f"   function To_Array (Item : {godot}) return {array};",
+                f"   procedure Read (Item : {godot}; Process : not null access procedure (Items : {array}));",
+                f"   procedure Update",
+                f"     (Item    : in out {godot};",
+                f"      Process : not null access procedure (Items : in out {array}));",
+            ]
+            first = (f"Thin.packed_{thin}_array_operator_index_const (Thin.GDExtensionConstTypePtr "
+                     f"(Item.Value.Native'Address), 0)")
+            address = f"{first}.all'Address" if pointer else f"System.Address ({first})"
+            body += [
+                f"   function To_Packed (Items : {array}) return {godot} is",
+                "      procedure Fill (View : in out " + array + ") is",
+                "      begin",
+                "         View := Items;",
+                "      end Fill;",
+                "   begin",
+                f"      return Result : {godot} do",
+                f"         Resize (Result, Items'Length);",
+                "         Update (Result, Fill'Access);",
+                "      end return;",
+                "   end To_Packed;",
+                "",
+                f"   function To_Array (Item : {godot}) return {array} is",
+                f"      Result : {array} (0 .. Natural (Size (Item)) - 1);",
+                f"      procedure Copy (View : {array}) is",
+                "      begin",
+                "         Result := View;",
+                "      end Copy;",
+                "   begin",
+                "      Read (Item, Copy'Access);",
+                "      return Result;",
+                "   end To_Array;",
+                "",
+                f"   procedure Read (Item : {godot}; Process : not null access procedure (Items : {array})) is",
+                "      Count : constant Natural := Natural (Size (Item));",
+                "   begin",
+                "      if Count = 0 then",
+                "         Process ([]);",
+                "         return;",
+                "      end if;",
+                "      declare",
+                f"         View : constant {array} (0 .. Count - 1)",
+                f"           with Import, Address => {address};",
+                "      begin",
+                "         Process (View);",
+                "      end;",
+                "   end Read;",
+                "",
+                "   procedure Update",
+                f"     (Item    : in out {godot};",
+                f"      Process : not null access procedure (Items : in out {array})) is",
+                "      Count : constant Natural := Natural (Size (Item));",
+                "   begin",
+                "      if Count = 0 then",
+                "         declare",
+                f"            Nothing : {array} (1 .. 0);",
+                "         begin",
+                "            Process (Nothing);",
+                "         end;",
+                "         return;",
+                "      end if;",
+                "      declare",
+                f"         View : {array} (0 .. Count - 1)",
+                "           with Import, Address => Data (Item);",
+                "      begin",
+                "         Process (View);",
+                "      end;",
+                "   end Update;",
+                "",
+            ]
+        visible += ["", "end Godot.Packed_Arrays;"]
+        body = ["with Godot.Thin;", "", "package body Godot.Packed_Arrays is", ""] + body + ["end Godot.Packed_Arrays;"]
+        wrap = lambda lines: [wrapped for line in lines for wrapped in wrap_line(line, 9)]
+        return header("extension_api.json") + wrap(visible), header("extension_api.json") + wrap(body)
 
     def real_is_double(self):
         return self.types.sizes.get("Vector2") == 16
@@ -1089,6 +1333,14 @@ class Generator:
                 visible.append(f"   function Empty return {name};")
                 body += [f"   function Empty return {name} is", "   begin",
                          f"      return Result : {name};", "   end Empty;", ""]
+        visible += [
+            "",
+            "   --  The axes of a Basis, its columns, as GDScript's basis.x, basis.y and basis.z. Godot stores a Basis by",
+            "   --  rows (Row_X gives the X of B * V); To_Basis (X_Axis, Y_Axis, Z_Axis) builds one from its axes.",
+            "   function X_Axis (B : Basis) return Vector3 is ((B.Row_X.X, B.Row_Y.X, B.Row_Z.X));",
+            "   function Y_Axis (B : Basis) return Vector3 is ((B.Row_X.Y, B.Row_Y.Y, B.Row_Z.Y));",
+            "   function Z_Axis (B : Basis) return Vector3 is ((B.Row_X.Z, B.Row_Y.Z, B.Row_Z.Z));",
+        ]
         # Bulk access to packed arrays: what compiled code needs to fill a texture or a MultiMesh buffer per frame.
         visible += [
             "",
@@ -1352,7 +1604,7 @@ class Generator:
             argument_types = [a["type"] for a in arguments]
             if not arguments or argument_types == [godot]:
                 continue
-            if types.is_pod(godot) and len(arguments) == len(member_types) and all(
+            if godot != "Basis" and types.is_pod(godot) and len(arguments) == len(member_types) and all(
                     (t == "float" and m in ("float", "double")) or (t == "int" and m == "int32") or t == m
                     for t, m in zip(argument_types, member_types)):
                 continue
@@ -1364,7 +1616,6 @@ class Generator:
             subprogram = Subprogram(ada_name, parameters, f"Godot.{name}")
             cache = f"{name}_Constructor_{constructor['index']}"
             index = constructor["index"]
-            spec = comment(doc(constructor.get("description")), 3) + subprogram.declaration()
             marshal = Marshal()
             for parameter_name, ty in typed:
                 marshal.argument(parameter_name, ty)
@@ -1378,7 +1629,11 @@ class Generator:
             lines += wrap_line(f"         Runtime.Construct ({cache}, {variant_type_constant(godot)}, {index}, "
                                f"{self_address('Result')}, {marshal.arguments()});", 12)
             lines += ["      end return;", f"   end {ada_name};", ""]
-            result.append((spec, lines))
+            result_ty = types.resolve(godot)
+            result.append(self.nativize(
+                f"{godot} ({' ; '.join(argument_types)})", subprogram, comment(doc(constructor.get("description")), 3),
+                lines, typed, result_ty,
+                rotation=ROTATION_ARGUMENTS.get((godot, godot)) if argument_types == ["Basis"] else None))
 
         for method in item.get("methods", []):
             if not self.method_usable(method):
@@ -1405,7 +1660,13 @@ class Generator:
                 f"Runtime.Call_Builtin ({cache}, {variant_type_constant(godot)}, \"{method['name']}\", "
                 f"{method['hash']}, {base}, {arguments}, {result_address})"), owned=True, vararg=vararg,
                 variant_result=False)
-            result.append((comment(doc(method.get("description")), 3) + subprogram.declaration(), lines))
+            if not vararg:
+                full_typed = ([("Self", types.resolve(godot))] if not is_static else []) + typed
+                result.append(self.nativize(
+                    f"{godot}.{method['name']}", subprogram, comment(doc(method.get("description")), 3), lines,
+                    full_typed, result_ty, rotation=ROTATION_ARGUMENTS.get((godot, method["name"]))))
+            else:
+                result.append((comment(doc(method.get("description")), 3) + subprogram.declaration(), lines))
             # A packed array's append, push_back and resize say whether they failed: a procedure form raises instead.
             failed = {"bool": "Failed", "int": "Failed /= 0"}.get(method.get("return_type"))
             if godot.startswith("Packed") and method["name"] in ("append", "push_back", "resize") and failed \
@@ -1476,7 +1737,8 @@ class Generator:
 
             lines = [f"   {cache_name} : Runtime.Operator_Cache;", ""]
             lines += self.body(subprogram, typed, result_ty, call, owned=True)
-            result.append((subprogram.declaration(), lines))
+            result.append(self.nativize(f"{left_godot} {operator['name']} {right_godot or ''}".rstrip(), subprogram,
+                                        [], lines, typed, result_ty))
         return result
 
     # -- global scope -------------------------------------------------------------------------------------------------
@@ -2081,8 +2343,24 @@ class Generator:
             "        renames Shared.Add_Subgroup;",
             "      procedure Add_Editor_Plugin renames Shared.Add_Editor_Plugin;",
         ]
+        shared_profiles += [
+            "",
+            "      --  Typed properties of common types, added by plain calls after Register (see Godot.Classes.Typed).",
+            "      package Booleans is new Shared.Typed (Boolean, Godot.To_Variant, Godot.From_Variant, Godot.Kind_Of);",
+            "      package Integers is new Shared.Typed",
+            "        (Long_Long_Integer, Godot.To_Variant, Godot.From_Variant, Godot.Kind_Of);",
+            "      package Floats is new Shared.Typed (Long_Float, Godot.To_Variant, Godot.From_Variant, Godot.Kind_Of);",
+            "      package Strings is new Shared.Typed",
+            "        (Standard.String, Godot.To_Variant, Godot.From_Variant, Godot.Kind_Of);",
+            "      package Vector2s is new Shared.Typed",
+            "        (Godot.Vector2, Godot.To_Variant, Godot.From_Variant, Godot.Kind_Of);",
+            "      package Vector3s is new Shared.Typed",
+            "        (Godot.Vector3, Godot.To_Variant, Godot.From_Variant, Godot.Kind_Of);",
+            "",
+        ]
         shared_profiles += [f"      generic package {unit} renames Shared.{unit};" for unit in
-                            ["Property", "Read_Only_Property", "Enumeration", "Group", "Subgroup"]
+                            ["Property", "Read_Only_Property", "Indexed_Property", "Typed", "Enumeration", "Group",
+                             "Subgroup"]
                             + [f"{kind}_{n}" for kind in ("Function", "Procedure", "Signal", "Script_Procedure",
                                                           "Script_Function")
                                for n in range(MAX_TYPED_ARGUMENTS + 1)]]

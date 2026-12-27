@@ -142,6 +142,7 @@ private package Godot.Registry is
       Defaults  : Variant_Array);
 
    --  Register the property Name of Class: Getter and Setter name methods of the class; Setter may be empty.
+   --  With an Index other than -1, an indexed property: Godot calls Getter (Index) and Setter (Index, value).
    procedure Add_Property
      (Class       : Class_Access;
       Name        : Standard.String;
@@ -150,7 +151,8 @@ private package Godot.Registry is
       Hint_String : Standard.String;
       Usage       : Interfaces.Unsigned_32;
       Setter      : Standard.String;
-      Getter      : Standard.String);
+      Getter      : Standard.String;
+      Index       : Long_Long_Integer := -1);
 
    --  Unregister every class, in the reverse order of registration.
    procedure Unregister_All;

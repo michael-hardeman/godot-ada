@@ -176,6 +176,16 @@ package body Smoke.Scripted is
    package Bump_Count_Property is new Scripted_Class.Read_Only_Property (Long_Long_Integer, Bump_Count, "bump_count")
      with Unreferenced;
 
+   function Boost (Self : Scripted; Which : Mode) return Long_Float is (Self.Boosts (Which));
+
+   procedure Set_Boost (Self : in out Scripted; Which : Mode; Value : Long_Float) is
+   begin
+      Self.Boosts (Which) := Value;
+   end Set_Boost;
+
+   package Boost_Properties is new Scripted_Class.Indexed_Property (Mode, Long_Float, Boost, Set_Boost, "boost")
+     with Unreferenced;
+
    procedure Remember (Self : in out Scripted; Text : GString) is
    begin
       Self.Memory := Text;
@@ -333,9 +343,20 @@ package body Smoke.Scripted is
       Done := True;
    end Script_Done;
 
+   function Drag (Self : Scripted) return Long_Float is (Self.Drag);
+
+   procedure Set_Drag (Self : in out Scripted; Value : Long_Float) is
+   begin
+      Self.Drag := Value;
+   end Set_Drag;
+
+   function Motto (Self : Scripted) return String is ("health" & Self.Health'Image);
+
    procedure Register is
    begin
       Scripted_Class.Register;
+      Scripted_Class.Floats.Property ("drag", Drag'Access, Set_Drag'Access, Global_Scope.PROPERTY_HINT_RANGE, "0,1");
+      Scripted_Class.Strings.Read_Only ("motto", Motto'Access);
       Scripted_Class.Add_Method ("check", Script_Check'Access, [("ok", TYPE_BOOL), ("what", TYPE_STRING)]);
       Scripted_Class.Add_Method ("add", Add'Access, [("a", TYPE_INT), ("b", TYPE_INT)], Result => TYPE_INT);
       Scripted_Class.Add_Method ("make_counter", Make_Counter'Access, Result => TYPE_OBJECT);

@@ -1,6 +1,6 @@
-# gdnative_ada
+# Godot Ada
 
-Godot 4 GDExtension bindings for the Ada programming language. Rewrite in progress; see [design.md](design.md).
+Godot 4 GDExtension bindings for the Ada programming language.
 
 The old Godot 3 (GDNative/NativeScript) version is preserved at tag [`godot3-final`](../../tree/godot3-final).
 
@@ -54,7 +54,7 @@ The generated specs carry Godot's class reference as comments, so the descriptio
 virtual method is next to its declaration (`src/generated/godot-node2d.ads`, for example).
 
 Windows: build with `gprbuild --target=x86_64-w64-mingw32 -XGODOT_ADA_OS=windows` (MinGW GNAT); the `.gdextension`
-files already name the DLL. Other platforms are untested; `design.md` (3.5) lists what each needs.
+files already name the DLL. Other platforms are untested.
 
 `examples/minimal` is the smallest extension. `tests/smoke` shows an Ada class (`AdaMover`) used as a scene root, and
 an Ada class with methods, properties and a signal (`AdaScripted`) extended and driven by a GDScript (`scripted.gd`).
@@ -68,6 +68,33 @@ Five example games, each an Ada class doing the heavy work behind a GDScript UI 
 - `examples/switchback`: a 3D arcade racer: three laps of a hilly loop against five CPU drivers, crests that throw
   the cars into the air, handbrake drifts, checkpoint gates that top up the clock, and a dirt shortcut with a jump.
   The terrain, roads, car physics and drivers are Ada; a whole race of six cars costs about 0.02 ms a frame.
+  The scene reads each car with one call, `car_state (i)`, a Dictionary of all it shows, rather than a
+  method per value.
+
+## Math and packed arrays
+
+The value types' math (vectors, Color, Quaternion, Basis, Transform2D/3D, Plane) is computed in Ada, ported from
+Godot's own, so code that only does math runs without the engine: unit tests, simulations, tools. The smoke test
+checks every one of these 418 subprograms against the engine's; the generated comment says which they are.
+
+```ada
+with Godot.Packed_Arrays; use Godot.Packed_Arrays;
+...
+Points : PackedVector3Array := To_Packed (Vector3_Array'[(0.0, 0.0, 0.0), (1.0, 0.0, 0.0)]);
+
+procedure Lift (Items : in out Vector3_Array) is
+begin
+   for Item of Items loop
+      Item := Item + Vector3'(0.0, 1.0, 0.0);
+   end loop;
+end Lift;
+...
+Update (Points, Lift'Access);  --  Points' own elements, no copy.
+```
+
+`Read` gives the elements without a copy for reading, and `To_Array` copies them out. Godot keeps a Basis by
+rows, so its fields are `Row_X`, `Row_Y` and `Row_Z`; `X_Axis (B)` .. `Z_Axis (B)` are its axes (GDScript's
+`basis.x`), and `To_Basis (X_Axis, Y_Axis, Z_Axis)` builds one from axes.
 
 ## Performance: Ada against the same code in GDScript
 
@@ -114,6 +141,7 @@ What these numbers are and are not:
 
 ## License
 
-The code is MIT (`LICENSE`). The art, font, sounds and models in `examples/*/assets` are not: they are from Kenney's
+The code is MIT (`LICENSE`). `tools/templates/native.adb` is ported from Godot Engine's `core/math` (MIT,
+Copyright (c) 2014-present Godot Engine contributors). The art, font, sounds and models in `examples/*/assets` are not: they are from Kenney's
 packs ([Space Shooter Remastered](https://kenney.nl/assets/space-shooter-remastered), the Car Kit, the Road Block
 Kit and the City Kits), CC0 (public domain), each listed in its example's `assets/CREDITS.md`.

@@ -224,14 +224,15 @@ func _build_cars() -> void:
 
 func _place_cars() -> void:
 	for i in cars.size():
-		cars[i].transform = race.car_transform(i)
-		var turn := race.car_wheel_turn(i)
-		var steer_angle := race.car_steer(i)
+		var state: Dictionary = race.car_state(i)
+		cars[i].transform = state["transform"]
+		var turn: float = state["wheel_turn"]
+		var steer_angle: float = state["steer"]
 		var found: Array = wheels[i]
 		for w in found.size():
 			var wheel: Node3D = found[w]
 			wheel.rotation = Vector3(turn, steer_angle if w < 2 else 0.0, 0)
-		smoke[i].emitting = race.car_drift(i) > 0.3 and not race.car_airborne(i) and race.car_speed(i) > 8.0
+		smoke[i].emitting = state["drift"] > 0.3 and not state["airborne"] and state["speed"] > 8.0
 	for gate in gate_materials.size():
 		var next := gate == race.next_gate and race.phase == AdaRace.RACING
 		gate_materials[gate].albedo_color = Color(1, 0.85, 0.1) if next else Color(0.92, 0.92, 0.95)
@@ -328,8 +329,9 @@ func _ordinal(n: int) -> String:
 func _process(delta: float) -> void:
 	if hud == null:
 		return
-	var speed := race.car_speed(0) * 3.6
-	hud.text = "LAP %d/%d\n%s of %d\n%s\n%d km/h" % [race.car_lap(0), race.laps, _ordinal(race.car_place(0)),
+	var player: Dictionary = race.car_state(0)
+	var speed: float = player["speed"] * 3.6
+	hud.text = "LAP %d/%d\n%s of %d\n%s\n%d km/h" % [player["lap"], race.laps, _ordinal(player["place"]),
 			race.cars, _time(race.race_time), int(speed)]
 	clock.text = "%d" % ceili(race.time_left)
 	clock.modulate = Color(1, 0.3, 0.3) if race.time_left < 5.0 else Color.WHITE
@@ -389,7 +391,7 @@ func _draw_minimap() -> void:
 	var next := race.gate_transform(race.next_gate).origin
 	minimap.draw_circle(to_map.call(Vector2(next.x, next.z)), 5.0, Color(1, 0.85, 0.1))
 	for i in range(race.cars - 1, -1, -1):
-		var p := race.car_position(i)
+		var p: Vector3 = race.car_state(i)["position"]
 		minimap.draw_circle(to_map.call(Vector2(p.x, p.z)), 5.0 if i == 0 else 3.5,
 				Color.WHITE if i == 0 else Color(1, 0.35, 0.3))
 
@@ -465,9 +467,9 @@ func _check_world() -> void:
 	# The car's transform: +Z of the model along its heading, Godot's columns from Ada's rows.
 	race.new_race(1, 3)
 	var car := race.car_transform(0)
-	var heading := race.car_heading(0)
+	var heading: float = race.car_state(0)["heading"]
 	_check(Vector2(car.basis.z.x, car.basis.z.z).normalized().distance_to(Vector2(sin(heading), cos(heading))) < 0.01
-			and car.basis.y.y > 0.9 and car.origin.distance_to(race.car_position(0)) < 0.01,
+			and car.basis.y.y > 0.9 and car.origin.distance_to(race.car_state(0)["position"]) < 0.01,
 			"car_transform's basis %s for heading %.2f" % [car.basis, heading])
 	print("world: %d road points, %d shortcut points, %d props" % [main.size(), cut.size(), race.prop_count()])
 
@@ -497,7 +499,7 @@ func _check_race() -> void:
 	var airborne_seen := false
 	while not race.all_finished and ticks < 60 * 600:
 		race.step_race(1.0 / 60.0)
-		airborne_seen = airborne_seen or race.car_airborne(ticks % race.cars)
+		airborne_seen = airborne_seen or race.car_state(ticks % race.cars)["airborne"]
 		ticks += 1
 	var usec := Time.get_ticks_usec() - start
 	race.set_autopilot(false)
@@ -508,8 +510,8 @@ func _check_race() -> void:
 	var places := []
 	var by_place := {}
 	for i in race.cars:
-		places.append(race.car_place(i))
-		by_place[race.car_place(i)] = race.car_finish_time(i)
+		places.append(race.car_state(i)["place"])
+		by_place[race.car_state(i)["place"]] = race.car_state(i)["finish_time"]
 	places.sort()
 	_check(places == [1, 2, 3, 4, 5, 6], "places %s" % [places])
 	for place in range(2, 7):
@@ -521,14 +523,14 @@ func _check_race() -> void:
 			expected.append(gate)
 	_check(checkpoints == expected, "checkpoint said %s" % [checkpoints])
 	_check(laps == [1, 2, 3], "lap_started said %s" % [laps])
-	_check(finishes.size() == 1 and finishes[0][0] == race.car_place(0)
-			and absf(finishes[0][1] - race.car_finish_time(0)) < 0.001, "finished said %s" % [finishes])
+	_check(finishes.size() == 1 and finishes[0][0] == race.car_state(0)["place"]
+			and absf(finishes[0][1] - race.car_state(0)["finish_time"]) < 0.001, "finished said %s" % [finishes])
 	_check(airborne_seen and race.longest_flight > 0.8, "the longest flight was %.2f s" % race.longest_flight)
 	_check(race.shortcuts_taken >= 3, "the shortcut was taken %d times" % race.shortcuts_taken)
 	_check(race.rescues <= 3, "stuck cars were put back %d times" % race.rescues)
 	var times := []
 	for i in race.cars:
-		times.append("%.1f" % race.car_finish_time(i))
+		times.append("%.1f" % race.car_state(i)["finish_time"])
 	print("race: finish times %s, places %s, flight %.2f s, drift %.2f s, %d shortcuts, %d rescues, %.3f ms a 1/60 s step" %
 			[times, places, race.longest_flight, race.longest_drift, race.shortcuts_taken, race.rescues,
 			usec / 1000.0 / ticks])
@@ -544,7 +546,7 @@ func _check_frame_rate() -> void:
 		race.set_autopilot(false)
 		var state := []
 		for i in race.cars:
-			state.append([race.car_position(i), race.car_gates(i)])
+			state.append([race.car_state(i)["position"], race.car_state(i)["gates"]])
 		runs.append([race.race_time, state])
 	var worst := 0.0
 	var gates_match := true
@@ -565,11 +567,11 @@ func _check_rules() -> void:
 	_steps(3.1, 1.0 / 60.0)
 	_check(race.phase == AdaRace.RACING, "the countdown ended in phase %d" % race.phase)
 	_drive_through(2)
-	_check(race.car_gates(0) == 0, "gate 2 counted before gates 0 and 1 (%d passed)" % race.car_gates(0))
+	_check(race.car_state(0)["gates"] == 0, "gate 2 counted before gates 0 and 1 (%d passed)" % race.car_state(0)["gates"])
 	var before := race.time_left
 	_drive_through(0)
-	_check(race.car_gates(0) == 1 and race.time_left > before, "gate 0: %d passed, clock %.1f then %.1f" %
-			[race.car_gates(0), before, race.time_left])
+	_check(race.car_state(0)["gates"] == 1 and race.time_left > before, "gate 0: %d passed, clock %.1f then %.1f" %
+			[race.car_state(0)["gates"], before, race.time_left])
 	var slides := [_slide(false), _slide(true)]
 	_check(slides[1] > 0.5 and slides[1] > 2.0 * slides[0], "a hard turn slid %.2f, with the handbrake %.2f" % slides)
 	var gate := race.gate_transform(3)
@@ -579,7 +581,7 @@ func _check_rules() -> void:
 	_check(race.wrong_way, "driving back down the road is not the wrong way")
 	race.place_car(0, 0.0, 0.0, 0.0)
 	race.reset_player()
-	var p := race.car_position(0)
+	var p: Vector3 = race.car_state(0)["position"]
 	_check(_nearest(race.road_outline(0), Vector2(p.x, p.z)) < 3.0, "reset_player left the car at %s" % p)
 	race.set_controls(0.0, 0.0, false)
 	_steps(40.0, 1.0 / 60.0)
@@ -598,7 +600,7 @@ func _slide(handbrake: bool) -> float:
 	var most := 0.0
 	for i in 40:
 		race.step_race(1.0 / 60.0)
-		most = maxf(most, race.car_drift(0))
+		most = maxf(most, race.car_state(0)["drift"])
 	race.set_controls(0.0, 0.0, false)
 	return most
 
