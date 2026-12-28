@@ -743,8 +743,19 @@ func _check_world() -> void:
 	_check(_nearest(main, cut[0]) < 3.0 and _nearest(main, cut[cut.size() - 1]) < 3.0,
 			"the shortcut leaves and rejoins the main road")
 	var under := race.road_outline(2)
-	_check(under.size() > 25 and _nearest(main, under[0]) < 3.0 and _nearest(main, under[under.size() - 1]) < 3.0,
-			"the underpass leaves and rejoins the main road")
+	# It starts across a gully from the main road, reached by jumping a crest, and rejoins the main road.
+	_check(under.size() > 25 and _nearest(main, under[0]) > 15.0 and _nearest(main, under[under.size() - 1]) < 3.0,
+			"the underpass starts %.1f m from the main road and rejoins it %.1f m away"
+			% [_nearest(main, under[0]), _nearest(main, under[under.size() - 1])])
+	# Between them a gully, below both roads, so a car must jump across.
+	var mouth := under[4]
+	var beside := main[0]
+	for point in main:
+		if point.distance_to(mouth) < beside.distance_to(mouth):
+			beside = point
+	var gap := (mouth + beside) / 2.0
+	var dip := minf(race.ground_height(mouth.x, mouth.y), race.ground_height(beside.x, beside.y)) - race.ground_height(gap.x, gap.y)
+	_check(dip > 1.5, "the ground between the underpass's start and the main road is %.1f m below the lower" % dip)
 	var counts := {}
 	for i in race.prop_count():
 		counts[race.prop_kind(i)] = counts.get(race.prop_kind(i), 0) + 1
@@ -917,6 +928,25 @@ func _check_cars() -> void:
 	var parked: Vector3 = race.car_state(0)["position"]
 	var floor := race.ground_height(parked.x, parked.z)
 	_check(parked.y > floor + 5.0, "a car parked on the bridge sits %.1f m over the road under it" % (parked.y - floor))
+	# Houses have walls and roofs: a car dropped over one lands on its roof, and one driven at its front stops at it.
+	var house := Transform3D()
+	for i in race.prop_count():
+		if race.prop_kind(i) == 3:
+			house = race.prop_transform(i)
+			break
+	race.drop_car(0, house.origin + Vector3(0, 25, 0))
+	_steps(2.0, 1.0 / 60.0)
+	var on_roof: float = race.car_state(0)["position"].y - house.origin.y
+	var front := house.basis.z.normalized()
+	var start := house.origin + front * 20.0
+	race.place_car(0, start.x, start.z, atan2(-front.x, -front.z))
+	race.set_controls(1.0, 0.0, false)
+	_steps(3.0, 1.0 / 60.0)
+	race.set_controls(0.0, 0.0, false)
+	var short: float = (race.car_state(0)["position"] - house.origin).dot(front)
+	_check(on_roof > 5.0 and short > 3.0,
+			"a car dropped on a house stops %.1f m over its base, and one driven at it %.1f m in front of its middle" % [on_roof, short])
+	print("cars: on a house's roof %.1f m up, stopped %.1f m from its middle by its front wall" % [on_roof, short])
 
 
 ## The same race at 30 and at 144 frames a second ends up the same: the race steps in fixed substeps.

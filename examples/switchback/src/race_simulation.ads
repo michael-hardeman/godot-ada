@@ -60,6 +60,8 @@ package Race_Simulation is
    procedure Reset_Car (Self : in out Race; Car : Car_Index);
    --  Put a car at (X, Z) on the ground, facing Heading (radians, 0 is +Z, turning left as it grows), stopped.
    procedure Place_Car (Self : in out Race; Car : Car_Index; X, Z, Heading : Float);
+   --  Car at rest in the air at Position, to fall from there: for tests.
+   procedure Drop_Car (Self : in out Race; Car : Car_Index; Position : Track_World.Vec3);
 
    type Phase is (Countdown, Racing, Finished, Time_Up);
 

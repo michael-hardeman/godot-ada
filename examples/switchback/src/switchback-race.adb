@@ -191,6 +191,16 @@ package body Switchback.Race is
      (Long_Long_Integer, Long_Float, Long_Float, Long_Float, Place, "place_car", "car", "x", "z", "heading")
      with Unreferenced;
 
+   --  drop_car (car: int, position: Vector3): at rest in the air there, to fall; for tests.
+   procedure Drop (Self : in out Race; Car : Long_Long_Integer; Position : Vector3) is
+   begin
+      Ensure (Self);
+      Drop_Car (Self.Game.all, Car_Of (Car), (Position.X, Position.Y, Position.Z));
+   end Drop;
+
+   package Drop_Binding is new Race_Class.Procedure_2 (Long_Long_Integer, Vector3, Drop, "drop_car", "car", "position")
+     with Unreferenced;
+
    ---------------------------------------------------------------------------------------------------------------
    --  The cars
 

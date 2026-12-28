@@ -28,6 +28,8 @@ package body Race_Simulation is
                                      --  about what a player holds round the road's middle.
    BRAKE_USE   : constant := 0.85;   --  How much of its brakes a CPU driver counts on to slow for a bend.
    LINE_USE    : constant := 0.6;    --  How much of the road's width a CPU driver's line straightens a bend by.
+   JUMP_PACE   : constant := 26.0;   --  The least speed, m/s, a CPU driver takes the loop's jump at.
+   CREST_PACE  : constant := 33.0;   --  The most it takes the crest before the underpass at, keeping to the road.
 
    function "+" (A, B : Vec3) return Vec3 is ((A.X + B.X, A.Y + B.Y, A.Z + B.Z));
    function "-" (A, B : Vec3) return Vec3 is ((A.X - B.X, A.Y - B.Y, A.Z - B.Z));
@@ -211,6 +213,13 @@ package body Race_Simulation is
       Put_On_Road (Self, Car, X, Z, Heading);
    end Place_Car;
 
+   procedure Drop_Car (Self : in out Race; Car : Car_Index; Position : Vec3) is
+   begin
+      Put_On_Road (Self, Car, Position.X, Position.Z, Self.Cars (Car).Heading);
+      Self.Cars (Car).Position := Position;
+      Self.Cars (Car).Grounded := False;
+   end Drop_Car;
+
    --  The point K samples ahead of Index on Path; past a detour's end, on along the main road.
    function Ahead (Self : Race; Path : Path_Kind; Index : Natural; K : Natural) return Vec3 is
       W : World renames Self.World.all;
@@ -357,9 +366,20 @@ package body Race_Simulation is
          At_Jump   : constant Boolean :=
            C.Path = Main and then C.Path_Index + 16 >= Jump_Lip (W) and then C.Path_Index <= Jump_Landing (W);
       begin
+         --  Over the jump: straight, fast enough to clear the gap, and slow enough to come down before the bend
+         --  after the landing.
          if At_Jump then
             Line := 0.0;
-            Wanted := C.Cruise;
+            Wanted := Clamp (Wanted, JUMP_PACE, JUMP_PACE + 6.0);
+         end if;
+         --  Staying on the main road over the crest the underpass is jumped to from: to the right, inside the
+         --  bend after it and away from the gully on the left, and slow enough to come down before the bend.
+         if C.Path = Main
+           and then C.Path_Index + 16 >= Branch_From (W, Underpass)
+           and then C.Path_Index <= Branch_From (W, Underpass) + 24
+         then
+            Line := -0.5 * Half;
+            Wanted := Float'Min (Wanted, CREST_PACE);
          end if;
          --  A car close ahead: pull out to pass on the side with more room, and keep the foot in.
          for Other in Car_Index loop
@@ -396,6 +416,49 @@ package body Race_Simulation is
    procedure Collide (Self : in out Race; Index : Car_Index) is
       W : World renames Self.World.all;
       C : Car renames Self.Cars (Index);
+
+      --  Out of a prop by Depth along N, bouncing off it.
+      procedure Push (N : Vec3; Depth : Float) is
+         Into : constant Float := Dot (C.Velocity, N);
+      begin
+         C.Position := C.Position + Depth * N;
+         if Into < 0.0 then
+            C.Velocity := C.Velocity - 1.4 * Into * N;
+            C.Velocity := 0.7 * C.Velocity;
+         end if;
+      end Push;
+
+      --  A building's walls, below its roof: a car above the roof's edge lands on it instead.
+      procedure Hit_Walls (P : Prop) is
+         LX, LZ, X0, X1, Z0, Z1 : Float;
+      begin
+         To_Local (P, C.Position.X, C.Position.Z, LX, LZ);
+         Footprint (P, X0, X1, Z0, Z1);
+         declare
+            EX     : constant Float := Clamp (LX, X0, X1);
+            EZ     : constant Float := Clamp (LZ, Z0, Z1);
+            Out_X  : constant Float := LX - EX;
+            Out_Z  : constant Float := LZ - EZ;
+            Away   : constant Float := Sqrt (Out_X * Out_X + Out_Z * Out_Z);
+            --  Inside the box: out through the nearest wall.
+            Face   : constant Float := Float'Min (Float'Min (LX - X0, X1 - LX), Float'Min (LZ - Z0, Z1 - LZ));
+            NX, NZ : Float;
+            Depth  : Float;
+         begin
+            if C.Position.Y < Roof (P, EX, EZ) - 1.0 and then Away < CAR_RADIUS then
+               if Away > 1.0E-4 then
+                  NX := Out_X / Away;
+                  NZ := Out_Z / Away;
+                  Depth := CAR_RADIUS - Away;
+               else
+                  NX := (if Face = LX - X0 then -1.0 elsif Face = X1 - LX then 1.0 else 0.0);
+                  NZ := (if NX /= 0.0 then 0.0 elsif Face = LZ - Z0 then -1.0 else 1.0);
+                  Depth := Face + CAR_RADIUS;
+               end if;
+               Push ((NX * Cos (P.Yaw) + NZ * Sin (P.Yaw), 0.0, NZ * Cos (P.Yaw) - NX * Sin (P.Yaw)), Depth);
+            end if;
+         end;
+      end Hit_Walls;
    begin
       for K in 0 .. Props (W) - 1 loop
          declare
@@ -404,20 +467,18 @@ package body Race_Simulation is
             if P.Radius > 0.0 and then abs (P.Position.X - C.Position.X) < P.Radius + CAR_RADIUS
               and then abs (P.Position.Z - C.Position.Z) < P.Radius + CAR_RADIUS and then C.Position.Y < P.Top
             then
-               declare
-                  D    : constant Vec3 := (C.Position.X - P.Position.X, 0.0, C.Position.Z - P.Position.Z);
-                  Dist : constant Float := Length (D);
-                  N    : constant Vec3 := Unit (D, (1.0, 0.0, 0.0));
-                  Into : constant Float := Dot (C.Velocity, N);
-               begin
-                  if Dist < P.Radius + CAR_RADIUS then
-                     C.Position := C.Position + (P.Radius + CAR_RADIUS - Dist) * N;
-                     if Into < 0.0 then
-                        C.Velocity := C.Velocity - 1.4 * Into * N;
-                        C.Velocity := 0.7 * C.Velocity;
+               if Is_Building (P) then
+                  Hit_Walls (P);
+               else
+                  declare
+                     D    : constant Vec3 := (C.Position.X - P.Position.X, 0.0, C.Position.Z - P.Position.Z);
+                     Dist : constant Float := Length (D);
+                  begin
+                     if Dist < P.Radius + CAR_RADIUS then
+                        Push (Unit (D, (1.0, 0.0, 0.0)), P.Radius + CAR_RADIUS - Dist);
                      end if;
-                  end if;
-               end;
+                  end;
+               end if;
             end if;
          end;
       end loop;

@@ -4,9 +4,10 @@ with Interfaces;
 --  along the road, and scenery beside it (a suburb, a downtown loop, trees, rocks, two landmarks). The road's
 --  height profile has crests that throw a fast car into the air. Downtown the road runs a loop that crosses
 --  itself: the later stretch jumps a gap over the earlier one, and a car that falls short lands on the earlier
---  stretch and drives the loop again. A chicane follows. The underpass skips the suburb's S-bends under a bridge,
---  and the dirt shortcut skips the hairpin over a ramp. Pure Ada, no Godot: Race_Simulation drives on it, and
---  the Godot class hands its meshes to the scene.
+--  stretch and drives the loop again. A chicane follows. The underpass skips the suburb's S-bends under a bridge:
+--  it starts across a gully from the main road, reached by jumping off a crest at an angle. The dirt shortcut
+--  skips the hairpin over a ramp. Houses and shops have walls to hit and roofs to land on. Pure Ada, no Godot:
+--  Race_Simulation drives on it, and the Godot class hands its meshes to the scene.
 package Track_World is
 
    --  Laid out as Godot's Vector3 and Color, so meshes are filled in place.
@@ -103,6 +104,18 @@ package Track_World is
    function Props (Self : World) return Natural;
    function Get_Prop (Self : World; Number : Natural) return Prop;
 
+   --  Houses and shops stand on a box, their walls, under roofs a car can land on (and Radius just bounds them).
+   function Is_Building (Item : Prop) return Boolean is (Item.Kind in House | Shop);
+   --  (X, Z) in a building's own frame, metres along its X and its Z.
+   procedure To_Local (Item : Prop; X, Z : Float; Along_X, Along_Z : out Float)
+     with Pre => Is_Building (Item);
+   --  Its box in its own frame.
+   procedure Footprint (Item : Prop; X0, X1, Z0, Z1 : out Float)
+     with Pre => Is_Building (Item);
+   --  The height of its roof over the point of its box nearest (Along_X, Along_Z), in its own frame.
+   function Roof (Item : Prop; Along_X, Along_Z : Float) return Float
+     with Pre => Is_Building (Item);
+
    procedure Fill_Terrain
      (Self     : World;
       Vertices : out Vec3_Array;
@@ -143,6 +156,7 @@ private
    type Grid_Paths is array (0 .. GRID, 0 .. GRID) of Path_Kind;
    type Gate_Array is array (0 .. GATES - 1) of Natural;
    type Prop_Array is array (0 .. MAX_PROPS - 1) of Prop;
+   type Prop_Numbers is array (0 .. MAX_PROPS - 1) of Natural;
    type Path_Array is array (Path_Kind) of Path_Samples;
    type Branch_Array is array (Detour) of Natural;
 
@@ -162,6 +176,8 @@ private
       Gates       : Gate_Array := [others => 0];
       Prop_Count  : Natural := 0;
       Props       : Prop_Array;
+      Buildings   : Natural := 0;  --  How many props are buildings, and which: their numbers.
+      Building_At : Prop_Numbers;
    end record;
 
 end Track_World;
