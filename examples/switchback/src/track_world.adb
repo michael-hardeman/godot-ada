@@ -102,6 +102,7 @@ package body Track_World is
    JUMP_MARGIN   : constant := 3.0;   --  Room beside the road crossed before the lip and the landing.
    CLEARANCE     : constant := 7.0;   --  Between the bridge's road and the underpass's.
    DECK_REACH    : constant := 0.8;   --  How far past the road's edge the deck reaches.
+   DECK_APPROACH : constant := 10;    --  Samples of road before and after the deck driven on as the deck is.
 
    function Catmull_Rom (P0, P1, P2, P3 : Point_2D; T : Float) return Point_2D is
       function One (A, B, C, D : Float) return Float is
@@ -689,28 +690,42 @@ package body Track_World is
                     Height (Self, X, Z - E) - Height (Self, X, Z + E)));
    end Normal;
 
-   --  Whether (X, Z) is over the bridge's deck, and the deck's height there.
+   --  Whether (X, Z) is on the road over the bridge's deck or its approaches, and the road's height there. The
+   --  approaches are DECK_APPROACH samples at each end: the ground there, smoothed over the grid, bulges and sags at
+   --  the road's edges beside the underpass's cutting, so cars drive on the road's own surface instead.
    function On_Deck (Self : World; X, Z : Float; Deck_Y : out Float) return Boolean is
-      R : Path_Samples renames Self.Roads (Main);
+      R      : Path_Samples renames Self.Roads (Main);
+      First  : constant Natural := Self.Deck_From - DECK_APPROACH;
+      Last   : constant Natural := Self.Deck_To + DECK_APPROACH - 1;
+      Reach  : constant Float := Float (Last - First + 1) * R.Spacing;
+      Best   : Float := Width (Main) / 2.0 + DECK_REACH;
+      Found  : Boolean := False;
    begin
       Deck_Y := 0.0;
-      for K in Self.Deck_From .. Self.Deck_To - 1 loop
+      if abs (X - Self.Under_Bridge.X) > Reach or else abs (Z - Self.Under_Bridge.Z) > Reach then
+         return False;
+      end if;
+      --  The nearest segment's height. Between segments T is held to their ends: round the outside of a bend there
+      --  is a wedge past the end of one and before the start of the next.
+      for K in First .. Last loop
          declare
-            A  : constant Vec3 := R.Points (K);
-            B  : constant Vec3 := R.Points (K + 1);
-            DX : constant Float := B.X - A.X;
-            DZ : constant Float := B.Z - A.Z;
-            T  : constant Float := ((X - A.X) * DX + (Z - A.Z) * DZ) / Float'Max (1.0E-6, DX * DX + DZ * DZ);
+            A    : constant Vec3 := R.Points (K);
+            B    : constant Vec3 := R.Points (K + 1);
+            DX   : constant Float := B.X - A.X;
+            DZ   : constant Float := B.Z - A.Z;
+            Free : constant Float := ((X - A.X) * DX + (Z - A.Z) * DZ) / Float'Max (1.0E-6, DX * DX + DZ * DZ);
+            T    : constant Float := Clamp (Free, 0.0, 1.0);
+            Away : constant Float := Sqrt ((A.X + T * DX - X) ** 2 + (A.Z + T * DZ - Z) ** 2);
          begin
-            if T in 0.0 .. 1.0 and then Sqrt ((A.X + T * DX - X) ** 2 + (A.Z + T * DZ - Z) ** 2)
-              < Width (Main) / 2.0 + DECK_REACH
-            then
+            if Away < Best then
+               Best := Away;
                Deck_Y := Lerp (A.Y, B.Y, T);
-               return True;
+               --  Not before the first segment or past the last.
+               Found := (K > First or else Free >= 0.0) and then (K < Last or else Free <= 1.0);
             end if;
          end;
       end loop;
-      return False;
+      return Found;
    end On_Deck;
 
    function Ground (Self : World; X, Z, Y : Float) return Float is
@@ -988,24 +1003,93 @@ package body Track_World is
       end loop;
    end Scatter;
 
+   --  Stand an Item Off metres left of sample I of Path, its centre High over the road or the ground beside it.
+   procedure Stand (Self : in out World; Kind : Loose_Kind; Path : Path_Kind; I : Natural; Off, High : Float) is
+      P : constant Vec3 := Self.Roads (Path).Points (I);
+      T : constant Vec3 := Tangent (Self, Path, I);
+      X : constant Float := P.X + Off * T.Z;
+      Z : constant Float := P.Z - Off * T.X;
+   begin
+      if Self.Loose_Total < MAX_LOOSE then
+         Self.Loose_Items (Self.Loose_Total) :=
+           (Kind, (X, Ground (Self, X, Z, P.Y + 1.0) + High, Z), Arctan (T.X, T.Z));
+         Self.Loose_Total := Self.Loose_Total + 1;
+      end if;
+   end Stand;
+
+   --  Cones across a detour, side to side, at sample I.
+   procedure Cone_Line (Self : in out World; Path : Detour; I : Natural) is
+      GAPS : constant := 5;
+      Half : constant Float := Width (Path) / 2.0 - 0.8;
+   begin
+      for K in 0 .. GAPS loop
+         Stand (Self, Cone, Path, I, Half * (2.0 * Float (K) / Float (GAPS) - 1.0), LOOSE_CENTRE (Cone));
+      end loop;
+   end Cone_Line;
+
+   --  Whether sample I of a detour lies wholly off the main road.
+   function Clear_Of_Main (Self : World; Path : Detour; I : Natural) return Boolean is
+      M : Path_Samples renames Self.Roads (Main);
+   begin
+      return (for all J in 0 .. M.Count - 1 =>
+                Flat_Distance (M.Points (J), Self.Roads (Path).Points (I)) > (Width (Main) + Width (Path)) / 2.0 + 1.0);
+   end Clear_Of_Main;
+
+   --  Stacks of three tyres round the outside of the main road's bend at P.
+   procedure Tyre_Wall (Self : in out World; P : Point_2D) is
+      M     : Path_Samples renames Self.Roads (Main);
+      I     : constant Natural := Nearest_To (M, P);
+      --  Up if it turns left (the way Stand's Off grows).
+      Turn  : constant Float := Cross (Tangent (Self, Main, I - 4), Tangent (Self, Main, I + 4)).Y;
+      Off   : constant Float := (if Turn > 0.0 then -1.0 else 1.0) * (Width (Main) / 2.0 + 1.3);
+   begin
+      for K in -4 .. 4 loop
+         for Level in 0 .. 2 loop
+            Stand (Self, Tyre, Main, I + 2 * K, Off, 0.35 + 0.7 * Float (Level));
+         end loop;
+      end loop;
+   end Tyre_Wall;
+
+   procedure Set_Out_Loose (Self : in out World) is
+      U     : Path_Samples renames Self.Roads (Underpass);
+      Mouth : Natural := 0;
+      Tail  : Natural := U.Count - 1;
+      Wall  : Natural := 0;
+      SIZE  : constant := 1.29;
+   begin
+      while not Clear_Of_Main (Self, Shortcut, Mouth) loop
+         Mouth := Mouth + 1;
+      end loop;
+      Cone_Line (Self, Shortcut, Mouth);
+      while not Clear_Of_Main (Self, Underpass, Tail) loop
+         Tail := Tail - 1;
+      end loop;
+      Cone_Line (Self, Underpass, Tail);
+      for K in 0 .. (Self.Deck_To - Self.Deck_From) / 2 loop
+         for Side of Sides loop
+            Stand (Self, Cone, Main, Self.Deck_From + 2 * K, Side * (Width (Main) / 2.0 - 0.1), LOOSE_CENTRE (Cone));
+         end loop;
+      end loop;
+      for I in 0 .. U.Count - 1 loop
+         if Flat_Distance (U.Points (I), Self.Under_Bridge) < Flat_Distance (U.Points (Wall), Self.Under_Bridge) then
+            Wall := I;
+         end if;
+      end loop;
+      for Level in 0 .. 2 loop
+         for K in 0 .. 5 - Level loop
+            Stand (Self, Box, Underpass, Wall, (SIZE + 0.05) * (Float (K) - Float (5 - Level) / 2.0),
+                   SIZE * (0.5 + Float (Level)));
+         end loop;
+      end loop;
+      Tyre_Wall (Self, Main_Controls (10 + 1));
+      Tyre_Wall (Self, Main_Controls (CHICANE_TO));
+      Tyre_Wall (Self, Main_Controls (CHICANE_TO + 2));
+   end Set_Out_Loose;
+
    procedure Dress (Self : in out World) is
       G : Generator;
       M : Path_Samples renames Self.Roads (Main);
-      S : Path_Samples renames Self.Roads (Shortcut);
    begin
-      --  Cones along both sides of the shortcut's mouth.
-      for I of Index_List'[6, 9, 12] loop
-         for Side of Sides loop
-            declare
-               T   : constant Vec3 := Tangent (Self, Shortcut, I);
-               Off : constant Float := Width (Shortcut) / 2.0 + 0.8;
-               X   : constant Float := S.Points (I).X + Side * T.Z * Off;
-               Z   : constant Float := S.Points (I).Z - Side * T.X * Off;
-            begin
-               Add (Self, (Cone, 0, (X, Height (Self, X, Z), Z), 0.0, 2.0, 0.0, 0.0));
-            end;
-         end loop;
-      end loop;
       --  Rocks along the foot of the jump's landing face: a car that falls short of the landing stops against them
       --  and drives the loop again.
       declare
@@ -1048,6 +1132,7 @@ package body Track_World is
       Carve (Result.all);
       Place_Gates (Result.all);
       Dress (Result.all);
+      Set_Out_Loose (Result.all);
       return Result;
    end New_World;
 
@@ -1075,6 +1160,8 @@ package body Track_World is
    function Gate (Self : World; Number : Natural) return Natural is (Self.Gates (Number));
    function Props (Self : World) return Natural is (Self.Prop_Count);
    function Get_Prop (Self : World; Number : Natural) return Prop is (Self.Props (Number));
+   function Loose_Count (Self : World) return Natural is (Self.Loose_Total);
+   function Get_Loose (Self : World; Number : Natural) return Loose is (Self.Loose_Items (Number));
 
    function Tangent (Self : World; Path : Path_Kind; Index : Natural) return Vec3 is
       R : Path_Samples renames Self.Roads (Path);

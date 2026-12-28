@@ -89,7 +89,7 @@ package Track_World is
    function Gate (Self : World; Number : Natural) return Natural
      with Pre => Number < GATES;
 
-   type Prop_Kind is (Tree, Pine, Rock, House, Shop, Windmill, Water_Tower, Cone);
+   type Prop_Kind is (Tree, Pine, Rock, House, Shop, Windmill, Water_Tower);
 
    type Prop is record
       Kind     : Prop_Kind := Tree;
@@ -115,6 +115,24 @@ package Track_World is
    --  The height of its roof over the point of its box nearest (Along_X, Along_Z), in its own frame.
    function Roof (Item : Prop; Along_X, Along_Z : Float) return Float
      with Pre => Is_Building (Item);
+
+   --  Where the things a car can knock about (see Loose_Bodies) stand when a race starts: cones across the start of
+   --  the shortcut's dirt road and the end of the underpass, and along the bridge's edges; a wall of cardboard boxes
+   --  across the underpass, under the bridge; and stacks of tyres round the outside of three bends.
+   type Loose_Kind is (Cone, Box, Tyre);
+
+   type Loose is record
+      Kind     : Loose_Kind := Cone;
+      Position : Vec3;          --  Its centre of mass.
+      Yaw      : Float := 0.0;
+   end record;
+
+   --  By Loose_Kind: how much larger than its model it is, and how high its centre of mass is over the model's origin.
+   LOOSE_SCALE  : constant array (Loose_Kind) of Float := [Cone => 2.0, Box => 1.8, Tyre => 2.0];
+   LOOSE_CENTRE : constant array (Loose_Kind) of Float := [Cone => 0.4, Box => 0.64, Tyre => 0.0];
+
+   function Loose_Count (Self : World) return Natural;
+   function Get_Loose (Self : World; Number : Natural) return Loose;
 
    procedure Fill_Terrain
      (Self     : World;
@@ -142,6 +160,7 @@ private
 
    MAX_SAMPLES : constant := 1_200;
    MAX_PROPS   : constant := 1_000;
+   MAX_LOOSE   : constant := 200;
 
    type Vec3_Samples is array (Natural range 0 .. MAX_SAMPLES - 1) of Vec3;
 
@@ -156,6 +175,7 @@ private
    type Grid_Paths is array (0 .. GRID, 0 .. GRID) of Path_Kind;
    type Gate_Array is array (0 .. GATES - 1) of Natural;
    type Prop_Array is array (0 .. MAX_PROPS - 1) of Prop;
+   type Loose_Array is array (0 .. MAX_LOOSE - 1) of Loose;
    type Prop_Numbers is array (0 .. MAX_PROPS - 1) of Natural;
    type Path_Array is array (Path_Kind) of Path_Samples;
    type Branch_Array is array (Detour) of Natural;
@@ -178,6 +198,8 @@ private
       Props       : Prop_Array;
       Buildings   : Natural := 0;  --  How many props are buildings, and which: their numbers.
       Building_At : Prop_Numbers;
+      Loose_Total : Natural := 0;
+      Loose_Items : Loose_Array;
    end record;
 
 end Track_World;

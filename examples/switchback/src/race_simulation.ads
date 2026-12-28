@@ -1,10 +1,11 @@
 with Interfaces;
+with Loose_Bodies;
 with Track_World;
 
 --  A race of six cars over a Track_World: arcade physics on the smooth ground (gravity, grip, drifting, flight
---  over crests, collisions with scenery and each other), CPU drivers that follow the road and sometimes take a
---  shortcut, checkpoint gates in order, laps, places, and a clock the player keeps topping up at each gate.
---  It steps in fixed substeps of 1/120 s whatever the frame rate, so a race goes the same at any rate. No Godot.
+--  over crests, collisions with scenery, each other and things to knock about), CPU drivers that follow the road and
+--  sometimes take a shortcut, checkpoint gates in order, laps, places, and a clock the player keeps topping up at each
+--  gate. It steps in fixed substeps of 1/120 s whatever the frame rate, so a race goes the same at any rate. No Godot.
 package Race_Simulation is
 
    CARS   : constant := 6;
@@ -18,7 +19,7 @@ package Race_Simulation is
    --  The cars to choose from, each with its own strengths, as multiples of a balanced car (the Sedan's): the
    --  engine's pull (acceleration), the speed it pulls to, the brakes, the tyres' grip (how fast a slide dies
    --  away, and how hard it can corner), and how quickly it turns in.
-   type Model is (Hatchback, Sedan, Racer, Future, SUV);
+   type Model is (Hatchback, Sedan, Racer, Future, SUV, Van);
 
    type Stats is record
       Engine    : Float;
@@ -33,13 +34,26 @@ package Race_Simulation is
       Sedan     => (Engine => 1.0, Top_Speed => 1.0, Brakes => 1.0, Grip => 1.0, Steering => 1.0),
       Racer     => (Engine => 1.05, Top_Speed => 1.13, Brakes => 0.8, Grip => 1.1, Steering => 0.95),
       Future    => (Engine => 1.2, Top_Speed => 1.15, Brakes => 0.9, Grip => 0.85, Steering => 1.05),
-      SUV       => (Engine => 0.85, Top_Speed => 0.97, Brakes => 1.45, Grip => 0.9, Steering => 0.8)];
+      SUV       => (Engine => 0.85, Top_Speed => 0.97, Brakes => 1.45, Grip => 0.9, Steering => 0.8),
+      Van       => (Engine => 0.9, Top_Speed => 0.93, Brakes => 1.15, Grip => 0.95, Steering => 0.9)];
+
+   --  Cars race only against their own class: A is the fastest, C the slowest.
+   type Class is (Class_A, Class_B, Class_C);
+
+   CLASS_OF : constant array (Model) of Class :=
+     [Racer | Future => Class_A, Hatchback | Sedan => Class_B, SUV | Van => Class_C];
+
+   --  The CPU drivers are the same five in every race, some a little better than others: car 5, on pole, is the best,
+   --  and car 1 the worst. Each has its car's engine, top speed and grip multiplied by this, too little to see on the
+   --  road, but enough that they mostly finish in that order.
+   TALENT : constant array (Car_Index) of Float := [0 => 1.0, 1 => 0.98, 2 => 0.99, 3 => 1.0, 4 => 1.01, 5 => 1.02];
 
    --  The speed a car of Model settles at, flat out on the road, in metres a second.
    function Cruise_Speed (Of_Model : Model) return Float;
 
    --  A race over World (which must outlive it), started with a countdown, the player in a car of model Driven. The
-   --  seed sets the CPU drivers' lines, pace and choices; they drive one of each model.
+   --  seed sets the CPU drivers' lines, pace and choices; the grid
+   --  takes turns through the models of Driven's class, starting with Driven.
    function New_Race
      (World  : Track_World.World_Access;
       Seed   : Interfaces.Unsigned_32;
@@ -92,6 +106,11 @@ package Race_Simulation is
    function Wrong_Way (Self : Race; Car : Car_Index) return Boolean;
    function Odometer (Self : Race; Car : Car_Index) return Float;  --  Metres driven.
    function On_Shortcut (Self : Race; Car : Car_Index) return Boolean;  --  On either detour.
+
+   --  The things to knock about, numbered from 0 as the world's (Track_World.Get_Loose), back in place each race.
+   function Loose_Item (Self : Race; Number : Natural) return Loose_Bodies.Loose_Body;
+   --  Whether it moved since this was last asked.
+   procedure Take_Moved (Self : in out Race; Number : Natural; Moved : out Boolean);
 
    --  For the self-test: over the race so far, the longest time any car spent in the air, the longest any car
    --  slid well sideways on the road at speed, how many times a CPU driver took the dirt shortcut and the
@@ -162,9 +181,12 @@ private
 
    type Car_Array is array (Car_Index) of Car;
 
+   type Loose_Access is access Loose_Bodies.Body_Array;
+
    type Race is record
       World       : Track_World.World_Access;
       Cars        : Car_Array;
+      Loose       : Loose_Access;
       Seed        : Interfaces.Unsigned_32 := 1;
       Laps        : Positive := 3;
       Phase       : Race_Simulation.Phase := Countdown;

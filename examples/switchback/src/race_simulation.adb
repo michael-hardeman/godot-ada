@@ -28,6 +28,7 @@ package body Race_Simulation is
                                      --  about what a player holds round the road's middle.
    BRAKE_USE   : constant := 0.85;   --  How much of its brakes a CPU driver counts on to slow for a bend.
    LINE_USE    : constant := 0.6;    --  How much of the road's width a CPU driver's line straightens a bend by.
+   CREST_USE   : constant := 0.7;    --  How much of gravity a CPU driver counts on to hold it down over a crest.
    JUMP_PACE   : constant := 26.0;   --  The least speed, m/s, a CPU driver takes the loop's jump at.
    CREST_PACE  : constant := 33.0;   --  The most it takes the crest before the underpass at, keeping to the road.
 
@@ -35,6 +36,8 @@ package body Race_Simulation is
    function "-" (A, B : Vec3) return Vec3 is ((A.X - B.X, A.Y - B.Y, A.Z - B.Z));
    function "*" (S : Float; A : Vec3) return Vec3 is ((S * A.X, S * A.Y, S * A.Z));
    function Dot (A, B : Vec3) return Float is (A.X * B.X + A.Y * B.Y + A.Z * B.Z);
+   function Cross (A, B : Vec3) return Vec3 is
+     ((A.Y * B.Z - A.Z * B.Y, A.Z * B.X - A.X * B.Z, A.X * B.Y - A.Y * B.X));
    function Length (A : Vec3) return Float is (Sqrt (Dot (A, A)));
    function Flat_Distance (A, B : Vec3) return Float is (Sqrt ((A.X - B.X) ** 2 + (A.Z - B.Z) ** 2));
    function Clamp (X, Low, High : Float) return Float is (Float'Max (Low, Float'Min (High, X)));
@@ -310,6 +313,8 @@ package body Race_Simulation is
    --  The fastest the car can go now and still take every bend in the next 100 m: in each, what its grip holds on
    --  the straightest line the road's width allows, plus what its brakes can shed before it. The line: over
    --  chords of 20, 40 and 70 m, the road's bow less the width a car can move across, gives the radius.
+   --  A car in the air has no grip at all, so on the main road it also takes a crest that a bend follows slowly
+   --  enough to stay down.
    function Bend_Limit (Self : Race; C : Car; Planned : Path_Kind; To_Fork : Natural; Pace : Float) return Float is
       Step   : constant Float := Spacing (Self.World.all, C.Path);
       Grip   : constant Float := CORNER_GRIP * C.Stats.Grip * Pace * (0.9 + 0.15 * C.Aggression);
@@ -317,8 +322,29 @@ package body Race_Simulation is
       Across : constant Float := LINE_USE * (Width (C.Path) - 2.0 * CAR_RADIUS);
       Limit  : Float := Float'Last;
       type Spans is array (Positive range <>) of Positive;
+
+      --  The fastest over the crest K samples ahead, if a bend follows it: where following the road down takes
+      --  CREST_USE of gravity.
+      function Crest_Limit (K : Natural) return Float is
+         Half  : constant := 4;
+         A     : constant Vec3 := Ahead_Of (Self, C, Planned, To_Fork, K);
+         B     : constant Vec3 := Ahead_Of (Self, C, Planned, To_Fork, K + Half);
+         E     : constant Vec3 := Ahead_Of (Self, C, Planned, To_Fork, K + 2 * Half);
+         Rise  : constant Float := B.Y - (A.Y + E.Y) / 2.0;
+         Chord : constant Float := 2.0 * Float (Half) * Step;
+         Out_A : constant Vec3 := Ahead_Of (Self, C, Planned, To_Fork, K + 5 * Half);
+         Out_B : constant Vec3 := Ahead_Of (Self, C, Planned, To_Fork, K + 6 * Half);
+      begin
+         if Rise < 0.1 or else abs Wrap (Heading_Of (Out_B - Out_A) - Heading_Of (B - A)) < 0.4 then
+            return Float'Last;
+         end if;
+         return Sqrt (CREST_USE * GRAVITY * Chord ** 2 / (8.0 * Rise) + Brake * Float (K) * Step);
+      end Crest_Limit;
    begin
       for K in 0 .. Natural (100.0 / Step) loop
+         if C.Path = Main and then Planned = Main then
+            Limit := Float'Min (Limit, Crest_Limit (K));
+         end if;
          for Half of Spans'[4, 8, 14] loop
             declare
                Chord : constant Float := 2.0 * Float (Half) * Step;
@@ -705,7 +731,7 @@ package body Race_Simulation is
             end if;
             declare
                B    : constant Vec3 := Under_Bridge (Self.World.all);
-               Near : constant Boolean := Flat_Distance (C.Position, B) < 4.0;
+               Near : constant Boolean := Flat_Distance (C.Position, B) < Width (Main) / 2.0;
             begin
                if Near and then not C.At_Bridge then
                   if C.Position.Y > B.Y + 5.5 then
@@ -723,7 +749,7 @@ package body Race_Simulation is
                if Index = PLAYER and then Self.Phase = Time_Up then
                   C.Throttle := 0.0;  --  Out of time: the car rolls to a stop.
                end if;
-               if Index /= PLAYER or else Self.Autopilot then
+               if Index /= PLAYER or else (Self.Autopilot and then Self.Phase /= Time_Up) then
                   Watch (Self, Index, TICK);
                end if;
             end if;
@@ -733,6 +759,14 @@ package body Race_Simulation is
       for Index in Car_Index loop
          Collide (Self, Index);
       end loop;
+      for C of Self.Cars loop
+         declare
+            Ahead : constant Vec3 := Along_Ground (C.Heading, C.Up);
+         begin
+            Loose_Bodies.Hit (Self.Loose.all, C.Position, Cross (C.Up, Ahead), C.Up, Ahead, C.Velocity);
+         end;
+      end loop;
+      Loose_Bodies.Step (Self.World.all, Self.Loose.all, TICK);
       for Index in Car_Index loop
          Pass_Gates (Self, Index);
       end loop;
@@ -750,6 +784,17 @@ package body Race_Simulation is
 
    ---------------------------------------------------------------------------------------------------------------
 
+   --  The next model in the same class, after the last the first again.
+   function Next_In_Class (After : Model) return Model is
+      Result : Model := After;
+   begin
+      loop
+         Result := (if Result = Model'Last then Model'First else Model'Succ (Result));
+         exit when CLASS_OF (Result) = CLASS_OF (After);
+      end loop;
+      return Result;
+   end Next_In_Class;
+
    function New_Race
      (World  : Track_World.World_Access;
       Seed   : Interfaces.Unsigned_32;
@@ -765,6 +810,8 @@ package body Race_Simulation is
       Self.Seed := (if Seed = 0 then 1 else Seed);
       Self.Laps := Laps;
       Self.Time_Left := START_CLOCK;
+      Self.Loose := new Loose_Bodies.Body_Array'
+        ([for I in 0 .. Loose_Count (World.all) - 1 => Loose_Bodies.Placed (Get_Loose (World.all, I))]);
       --  Two by two behind the line, the player at the back.
       for Index in Car_Index loop
          declare
@@ -776,10 +823,13 @@ package body Race_Simulation is
             C    : Car renames Self.Cars (Index);
          begin
             C.Main_Index := I;
-            C.Kind := (if Index = PLAYER then Driven else Model'Val ((Natural (Index) - 1) mod 5));
+            C.Kind := (if Index = PLAYER then Driven else Next_In_Class (Self.Cars (Index - 1).Kind));
             C.Stats := STATS_OF (C.Kind);
-            C.Cruise := Cruise_Speed (C.Kind);
-            C.Skill := (if Index = PLAYER then 0.97 else 0.955 + 0.006 * Float (Index) + 0.02 * Next (Self.Seed));
+            C.Stats.Engine := C.Stats.Engine * TALENT (Index);
+            C.Stats.Top_Speed := C.Stats.Top_Speed * TALENT (Index);
+            C.Stats.Grip := C.Stats.Grip * TALENT (Index);
+            C.Cruise := Cruise_Speed (C.Kind) * TALENT (Index);
+            C.Skill := (if Index = PLAYER then 0.97 else 0.955 + 0.006 * Float (Index) + 0.01 * Next (Self.Seed));
             C.Shortcut_Odds := (if Index = PLAYER then 1.0 else 0.55 + 0.4 * Next (Self.Seed));
             C.Lane := (if Index = PLAYER then 0.0 else 0.7 * Next (Self.Seed) - 0.35);
             C.Apex := 0.25 + 0.55 * Next (Self.Seed);
@@ -795,7 +845,11 @@ package body Race_Simulation is
 
    procedure Free (Item : in out Race_Access) is
       procedure Release is new Ada.Unchecked_Deallocation (Race, Race_Access);
+      procedure Release is new Ada.Unchecked_Deallocation (Loose_Bodies.Body_Array, Loose_Access);
    begin
+      if Item /= null then
+         Release (Item.Loose);
+      end if;
       Release (Item);
    end Free;
 
@@ -856,6 +910,14 @@ package body Race_Simulation is
         and then Flat_Distance (C.Position, Point (Self.World.all, Main, C.Main_Index)) < Width (Main)
         and then Dot (Unit (C.Velocity), T) < -0.5;
    end Wrong_Way;
+
+   function Loose_Item (Self : Race; Number : Natural) return Loose_Bodies.Loose_Body is (Self.Loose (Number));
+
+   procedure Take_Moved (Self : in out Race; Number : Natural; Moved : out Boolean) is
+   begin
+      Moved := Self.Loose (Number).Moved;
+      Self.Loose (Number).Moved := False;
+   end Take_Moved;
 
    function Longest_Flight (Self : Race) return Float is (Self.Flight);
    function Longest_Drift (Self : Race) return Float is (Self.Widest);

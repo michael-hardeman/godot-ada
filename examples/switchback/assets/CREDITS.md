@@ -14,7 +14,10 @@ packs' licenses say credit would be nice.
 | `cars/sedan-sports.glb` | Car Kit 3.1 | `Models/GLB format/sedan-sports.glb` | a car |
 | `cars/hatchback-sports.glb` | Car Kit 3.1 | `Models/GLB format/hatchback-sports.glb` | a car |
 | `cars/suv-luxury.glb` | Car Kit 3.1 | `Models/GLB format/suv-luxury.glb` | a car |
-| `cars/cone.glb` | Car Kit 3.1 | `Models/GLB format/cone.glb` | cones at the gates and the shortcut |
+| `cars/van.glb` | Car Kit 3.1 | `Models/GLB format/van.glb` | a car |
+| `cars/cone.glb` | Car Kit 3.1 | `Models/GLB format/cone.glb` | cones to knock over |
+| `cars/box.glb` | Car Kit 3.1 | `Models/GLB format/box.glb` | boxes to knock over |
+| `cars/debris-tire.glb` | Car Kit 3.1 | `Models/GLB format/debris-tire.glb` | stacks of tyres |
 | `cars/Textures/colormap.png` | Car Kit 3.1 | `Models/GLB format/Textures/colormap.png` | the cars' and cone's texture |
 | `props/tree.glb` | [Road Block Kit 2.0](https://kenney.nl/assets/road-block-kit) | `Models/GLB format/tree.glb` | trees |
 | `props/tree-pine.glb` | Road Block Kit 2.0 | `Models/GLB format/tree-pine.glb` | trees |

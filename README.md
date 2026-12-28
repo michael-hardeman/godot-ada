@@ -65,13 +65,13 @@ Five example games, each an Ada class doing the heavy work behind a GDScript UI 
 - `examples/swarm_defense`: hold the beacon against waves of up to 4000 flocking drones. 
 - `examples/delve`: a classic nethack-like rougelike dungeon crawler.
 - `examples/colony`: a colony builder.
-- `examples/switchback`: a 3D arcade racer: pick a car (five, each quick in its own way), then three laps of a hilly
-  loop against five CPU drivers who each take their own line, slipstream and pass, crests that throw
-  the cars into the air, handbrake drifts, checkpoint gates that top up the clock, a downtown loop whose later stretch
-  jumps over its earlier one (fall short and you drive the loop again), a chicane, an underpass shortcut under
+- `examples/switchback`: a 3D arcade racer: pick a class (A, B or C, from fastest to slowest) and one of its two cars,
+  then three laps of a hilly loop against five CPU drivers in cars of the same class who each take their own line,
+  slipstream and pass, crests that throw the cars into the air, handbrake drifts, checkpoint gates that top up the
+  clock, a downtown loop whose later stretch jumps over its earlier one (fall short and you drive the loop again), a chicane, an underpass shortcut under
   a bridge that you reach by jumping a gully off a crest, a dirt shortcut with a jump, and houses and shops whose
-  roofs you can land on.
-  The terrain, roads, car physics and drivers are Ada; a whole race of six cars costs about 0.02 ms a frame.
+  roofs you can land on. Cones, cardboard boxes and stacks of tyres fly when hit.
+  The terrain, roads, car physics and drivers are Ada; a whole race of six cars costs about 0.1 ms a frame.
   The scene reads each car with one call, `car_state (i)`, a Dictionary of all it shows, rather than a
   method per value.
 

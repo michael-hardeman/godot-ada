@@ -3,6 +3,7 @@ with Ada.Real_Time;
 with Godot.Global_Scope;
 with Godot.Object;
 with Interfaces;
+with Loose_Bodies;
 
 package body Switchback.Race is
 
@@ -119,18 +120,23 @@ package body Switchback.Race is
      with Unreferenced;
 
    --  model_stats (model: int) -> Dictionary: a car to choose, as multiples of the balanced Sedan's: engine,
-   --  top_speed, brakes, grip, steering; and cruise, the speed it settles at flat out (m/s). Models count from 0:
-   --  hatchback, sedan, racer, future, SUV; models is how many.
+   --  top_speed, brakes, grip, steering; cruise, the speed it settles at flat out (m/s); and class (int), 0 for A, 1
+   --  for B, 2 for C. Models count from 0: hatchback, sedan, racer, future, SUV, van; models is how many.
    function Model_Stats (Self : in out Race; Number : Long_Long_Integer) return Dictionary is
       pragma Unreferenced (Self);
       Of_Model : constant Model := Model_Of (Number);
       St       : constant Stats := STATS_OF (Of_Model);
       Result   : Dictionary;
 
-      procedure Put (Key : String; Value : Float) is
-         Added : constant Boolean := Set (Result, To_Variant (Key), To_Variant (Long_Float (Value)));
+      procedure Put (Key : String; Value : Variant) is
+         Added : constant Boolean := Set (Result, To_Variant (Key), Value);
       begin
          pragma Assert (Added);
+      end Put;
+
+      procedure Put (Key : String; Value : Float) is
+      begin
+         Put (Key, To_Variant (Long_Float (Value)));
       end Put;
    begin
       Put ("engine", St.Engine);
@@ -139,6 +145,7 @@ package body Switchback.Race is
       Put ("grip", St.Grip);
       Put ("steering", St.Steering);
       Put ("cruise", Cruise_Speed (Of_Model));
+      Put ("class", To_Variant (Long_Long_Integer (Class'Pos (CLASS_OF (Of_Model)))));
       return Result;
    end Model_Stats;
 
@@ -345,7 +352,7 @@ package body Switchback.Race is
      (Long_Long_Integer, PackedVector2Array, Outline, "road_outline", "which") with Unreferenced;
 
    --  The scenery. prop_kind (i) -> int is a Track_World.Prop_Kind in order: tree, pine, rock, house, shop,
-   --  windmill, water tower, cone.
+   --  windmill, water tower.
    function Prop_Count (Self : in out Race) return Long_Long_Integer is
    begin
       Ensure (Self);
@@ -381,6 +388,67 @@ package body Switchback.Race is
      (Long_Long_Integer, Long_Long_Integer, Prop_Variant_Of, "prop_variant", "prop") with Unreferenced;
    package Prop_Transform_Binding is new Race_Class.Function_1
      (Long_Long_Integer, Transform3D, Prop_Transform, "prop_transform", "prop") with Unreferenced;
+
+   --  The things to knock about. loose_kind (i) -> int is a Track_World.Loose_Kind in order: cone, box, tyre.
+   function Loose_Count (Self : in out Race) return Long_Long_Integer is
+   begin
+      Ensure (Self);
+      return Long_Long_Integer (Track_World.Loose_Count (Self.World.all));
+   end Loose_Count;
+
+   function Loose_Of (Self : in out Race; Number : Long_Long_Integer) return Loose_Bodies.Loose_Body is
+      Last : constant Long_Long_Integer := Loose_Count (Self) - 1;
+   begin
+      return Loose_Item (Self.Game.all, Natural (Long_Long_Integer'Max (0, Long_Long_Integer'Min (Last, Number))));
+   end Loose_Of;
+
+   function Loose_Kind_Of (Self : in out Race; Number : Long_Long_Integer) return Long_Long_Integer is
+     (Long_Long_Integer (Loose_Kind'Pos (Loose_Of (Self, Number).Kind)));
+
+   function Loose_Transform (Self : in out Race; Number : Long_Long_Integer) return Transform3D is
+      B    : constant Loose_Bodies.Loose_Body := Loose_Of (Self, Number);
+      Down : constant Float := LOOSE_CENTRE (B.Kind);
+   begin
+      return Transform
+        (B.Right, B.Up, B.Forward,
+         (B.Position.X - Down * B.Up.X, B.Position.Y - Down * B.Up.Y, B.Position.Z - Down * B.Up.Z),
+         LOOSE_SCALE (B.Kind));
+   end Loose_Transform;
+
+   --  moved_loose () -> PackedInt32Array: the numbers of those that moved since the last call (all, in a new race).
+   function Moved_Loose (Self : in out Race) return PackedInt32Array is
+      Count  : constant Natural := Natural (Loose_Count (Self));
+      Found  : Index_Array (0 .. Count - 1);
+      Total  : Natural := 0;
+      Moved  : Boolean;
+      Result : PackedInt32Array;
+   begin
+      for I in 0 .. Count - 1 loop
+         Take_Moved (Self.Game.all, I, Moved);
+         if Moved then
+            Found (Total) := Interfaces.Integer_32 (I);
+            Total := Total + 1;
+         end if;
+      end loop;
+      Resize (Result, Long_Long_Integer (Total));
+      if Total > 0 then
+         declare
+            View : Index_Array (0 .. Total - 1) with Import, Address => Data (Result);
+         begin
+            View := Found (0 .. Total - 1);
+         end;
+      end if;
+      return Result;
+   end Moved_Loose;
+
+   package Loose_Count_Binding is new Race_Class.Function_0 (Long_Long_Integer, Loose_Count, "loose_count")
+     with Unreferenced;
+   package Loose_Kind_Binding is new Race_Class.Function_1
+     (Long_Long_Integer, Long_Long_Integer, Loose_Kind_Of, "loose_kind", "item") with Unreferenced;
+   package Loose_Transform_Binding is new Race_Class.Function_1
+     (Long_Long_Integer, Transform3D, Loose_Transform, "loose_transform", "item") with Unreferenced;
+   package Moved_Loose_Binding is new Race_Class.Function_0 (PackedInt32Array, Moved_Loose, "moved_loose")
+     with Unreferenced;
 
    --  gate_transform (gate: int) -> Transform3D: on the road at the gate, +Z the way of the race.
    function Gate_Transform (Self : in out Race; Number : Long_Long_Integer) return Transform3D is
