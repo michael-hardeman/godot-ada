@@ -62,28 +62,37 @@ package body Track_World is
 
    type Point_List is array (Natural range <>) of Point_2D;
 
-   --  The race's road, in the order it is driven: east along the start straight, north through the suburb's
-   --  S-bends, west into downtown and round its C (left, right, right, left) whose mouth the leap jumps, south
-   --  past the fork, round the hairpin the shortcut skips, and home.
+   --  The race's road, in the order it is driven: east along the start straight, south through the suburb's
+   --  S-bends, west to downtown and round its loop (north up the first stretch, round the top, and west across
+   --  the first stretch over the jump), through the chicane, north past the fork, round the hairpin the shortcut
+   --  skips, and home.
    Main_Controls : constant Point_List :=
      [(0.0, -180.0), (120.0, -190.0), (200.0, -130.0), (205.0, -30.0), (160.0, 60.0), (185.0, 150.0),
-      (110.0, 190.0), (48.0, 187.0), (30.0, 150.0), (12.0, 112.0), (-22.0, 108.0), (-46.0, 140.0),
-      (-42.0, 182.0), (-100.0, 181.0), (-185.0, 145.0), (-205.0, 40.0), (-95.0, -45.0), (-195.0, -110.0),
-      (-130.0, -180.0)];
+      (110.0, 190.0), (35.0, 180.0), (20.0, 120.0), (18.0, 40.0), (22.0, -30.0), (55.0, -65.0), (105.0, -62.0),
+      (135.0, -25.0), (115.0, 18.0), (65.0, 30.0), (-25.0, 45.0), (-45.0, 95.0), (-48.0, 150.0), (-70.0, 186.0),
+      (-98.0, 187.0), (-124.0, 189.0), (-146.0, 175.0), (-170.0, 171.0), (-196.0, 132.0),
+      (-205.0, 40.0), (-95.0, -45.0), (-195.0, -110.0), (-130.0, -180.0)];
 
    SUBURB_FROM   : constant := 3;  --  Main_Controls between which the houses stand,
    SUBURB_TO     : constant := 5;
-   DOWNTOWN_FROM : constant := 6;  --  the shops,
-   DOWNTOWN_TO   : constant := 13;
-   LEAP_FROM     : constant := 7;  --  where the leap leaves and rejoins,
-   LEAP_TO       : constant := 12;
-   FORK          : constant := 15;  --  and the shortcut.
-   REJOIN        : constant := 17;
-   LEAP_LIP      : constant := 26.0;  --  Metres along the leap to its ramp's lip (22 m of ramp, 3.5 m up, 18 degrees),
-   LEAP_HOUSE    : constant := 10.0;  --  from there to the middle of the house,
-   LEAP_LANDING  : constant := 17.0;  --  and to the top of the landing, which runs down to the road from 3 m.
-   HOUSE_SCALE   : constant := 4.8;   --  The house model is 0.83 high: 4 m, under the flight of a car at 22 m/s.
-   SHORTCUT_VIA  : constant Point_2D := (-220.0, -35.0);
+   DOWNTOWN_FROM : constant := 7;  --  the shops, round the loop,
+   DOWNTOWN_TO   : constant := 19;
+   CHICANE_TO    : constant := 24;
+   --  Where the detours leave the main road and rejoin it, on fairly straight stretches so each can part from it
+   --  and meet it at a shallow angle, and the points they pass through between.
+   UNDER_FORK    : constant Point_2D := (205.0, -30.0);
+   UNDER_REJOIN  : constant Point_2D := (95.0, 190.0);
+   UNDER_VIA     : constant Point_List := [(190.0, 40.0), (176.0, 118.0), (140.0, 165.0)];
+   FORK          : constant Point_2D := (-204.0, 78.0);
+   REJOIN        : constant Point_2D := (-185.0, -135.0);
+   SHORTCUT_VIA  : constant Point_List := [(-218.0, 10.0), (-222.0, -40.0), (-218.0, -90.0)];
+   JUMP_LIFT     : constant := 3.5;   --  The jump's lip, metres above the road it crosses, at the top of
+   JUMP_RAMP     : constant := 22.0;  --  a ramp this long;
+   JUMP_LAND     : constant := 3.0;   --  the top of the landing, which runs down to the road over
+   JUMP_RUNOUT   : constant := 30.0;  --  this many metres.
+   JUMP_MARGIN   : constant := 3.0;   --  Room beside the road crossed before the lip and the landing.
+   CLEARANCE     : constant := 7.0;   --  Between the bridge's road and the underpass's.
+   DECK_REACH    : constant := 0.8;   --  How far past the road's edge the deck reaches.
 
    function Catmull_Rom (P0, P1, P2, P3 : Point_2D; T : Float) return Point_2D is
       function One (A, B, C, D : Float) return Float is
@@ -215,6 +224,8 @@ package body Track_World is
       return Total;
    end Turning;
 
+   type Index_List is array (Positive range <>) of Natural;
+
    function Nearest_To (Path : Path_Samples; P : Point_2D) return Natural is
       Best   : Natural := 0;
       Best_D : Float := Float'Last;
@@ -232,23 +243,150 @@ package body Track_World is
       return Best;
    end Nearest_To;
 
+   --  The main road's point K samples from I, moved Off metres to its side nearest Toward.
+   function Beside (Self : World; I : Natural; K : Integer; Off : Float; Toward : Point_2D) return Point_2D is
+      M    : Path_Samples renames Self.Roads (Main);
+      P    : constant Vec3 := M.Points (Index (M, True, I + K));
+      T    : constant Vec3 := Tangent (Self, Main, Index (M, True, I + K));
+      Away : constant Float := (Toward.X - P.X) * T.Z - (Toward.Z - P.Z) * T.X;
+      Sign : constant Float := (if Away >= 0.0 then 1.0 else -1.0);
+   begin
+      return (P.X + Sign * Off * T.Z, P.Z - Sign * Off * T.X);
+   end Beside;
+
+   --  A straight grade from the main road's height at Path's fork to its height at the rejoin, with a third of the
+   --  hills' rise and fall.
+   procedure Grade (Self : in out World; Path : Detour) is
+      S         : Path_Samples renames Self.Roads (Path);
+      Start_Gap : constant Float := Self.Roads (Main).Points (Self.Branch_From (Path)).Y - S.Points (0).Y;
+      End_Gap   : constant Float := Self.Roads (Main).Points (Self.Branch_To (Path)).Y - S.Points (S.Count - 1).Y;
+      First     : constant Float := S.Points (0).Y;
+      Last      : constant Float := S.Points (S.Count - 1).Y;
+   begin
+      for I in 0 .. S.Count - 1 loop
+         declare
+            T    : constant Float := Float (I) / Float (S.Count - 1);
+            Line : constant Float := Lerp (First, Last, T);
+         begin
+            S.Points (I).Y := Line + 0.35 * (S.Points (I).Y - Line) + Lerp (Start_Gap, End_Gap, T);
+         end;
+      end loop;
+   end Grade;
+
+   --  Level Path with the main road near its ends, until the two roads are 12 m clear of each other, so where they
+   --  overlap they are one surface; from 40 to 70 m from the ends it keeps its own height regardless.
+   procedure Level_Ends (Self : in out World; Path : Detour) is
+      M     : Path_Samples renames Self.Roads (Main);
+      S     : Path_Samples renames Self.Roads (Path);
+      Touch : constant Float := (Width (Main) + Width (Path)) / 2.0;
+   begin
+      for I in 0 .. S.Count - 1 loop
+         declare
+            Ends   : constant Float := Float (Integer'Min (I, S.Count - 1 - I)) * S.Spacing;
+            At_I   : constant Natural := Nearest_To (M, (S.Points (I).X, S.Points (I).Z));
+            Near   : Vec3 := M.Points (At_I);
+            Apart  : constant Float := Flat_Distance (Near, S.Points (I));
+         begin
+            --  The main road's height level with the sample, between the main road's samples either side.
+            for J of Index_List'[Index (M, True, At_I - 1), At_I] loop
+               declare
+                  A  : constant Vec3 := M.Points (J);
+                  B  : constant Vec3 := M.Points (Index (M, True, J + 1));
+                  DX : constant Float := B.X - A.X;
+                  DZ : constant Float := B.Z - A.Z;
+                  T  : constant Float :=
+                    ((S.Points (I).X - A.X) * DX + (S.Points (I).Z - A.Z) * DZ) / Float'Max (1.0E-6, DX * DX + DZ * DZ);
+               begin
+                  if T in 0.0 .. 1.0 then
+                     Near.Y := Lerp (A.Y, B.Y, T);
+                  end if;
+               end;
+            end loop;
+            S.Points (I).Y := Lerp (Near.Y, S.Points (I).Y,
+                                    Float'Max (Smoothstep (Touch, Touch + 12.0, Apart), Smoothstep (40.0, 70.0, Ends)));
+         end;
+      end loop;
+   end Level_Ends;
+
+   --  A detour's spline: from the main road at Fork, parting gently, through Via, and back beside it to Rejoin.
+   --  A detour's spline: it peels off the main road at Fork, its outer edge just inside the main road's, easing away
+   --  over Peel samples before it heads through Via, and comes back the same way to Rejoin, like a slip road.
+   procedure Lay_Detour (Self : in out World; Path : Detour; Via : Point_List; Peel : Positive) is
+      Fork   : constant Natural := Self.Branch_From (Path);
+      Rejoin : constant Natural := Self.Branch_To (Path);
+      Edge   : constant Float := (Width (Main) - Width (Path)) / 2.0 - 1.5;
+      Out_To : constant Point_2D := Via (Via'First);
+      In_To  : constant Point_2D := Via (Via'Last);
+
+      --  Off the main road K samples from I, eased out by the fraction F of the peel: 6 m in all.
+      function Eased (I : Natural; K : Integer; F : Float; Toward : Point_2D) return Point_2D is
+        (Beside (Self, I, K, Edge + 6.0 * F * F, Toward));
+   begin
+      Sample_Spline
+        (Point_List'[Eased (Fork, -8, 0.0, Out_To), Eased (Fork, 0, 0.0, Out_To),
+                     Eased (Fork, Peel / 3, 1.0 / 3.0, Out_To), Eased (Fork, 2 * Peel / 3, 2.0 / 3.0, Out_To),
+                     Eased (Fork, Peel, 1.0, Out_To)]
+         & Via
+         & Point_List'[Eased (Rejoin, -Peel, 1.0, In_To), Eased (Rejoin, -2 * Peel / 3, 2.0 / 3.0, In_To),
+                       Eased (Rejoin, -Peel / 3, 1.0 / 3.0, In_To), Eased (Rejoin, 0, 0.0, In_To),
+                       Eased (Rejoin, 8, 0.0, In_To)],
+         False, Self.Roads (Path));
+   end Lay_Detour;
+
    procedure Lay_Roads (Self : in out World) is
-      M : Path_Samples renames Self.Roads (Main);
+      M     : Path_Samples renames Self.Roads (Main);
+      Jump  : Natural := 0;  --  The later stretch's sample over the earlier one's,
+      Under : Natural := 0;  --  and that.
+      Gap   : Float;         --  Metres along the later stretch from the crossing to the lip and to the landing.
    begin
       Sample_Spline (Main_Controls, True, M);
       Follow_Hills (M, True, 16);
-      Self.Branch_From (Shortcut) := Nearest_To (M, Main_Controls (FORK));
-      Self.Branch_To (Shortcut) := Nearest_To (M, Main_Controls (REJOIN));
-      Self.Branch_From (Leap) := Nearest_To (M, Main_Controls (LEAP_FROM));
-      Self.Branch_To (Leap) := Nearest_To (M, Main_Controls (LEAP_TO));
+      Self.Branch_From (Shortcut) := Nearest_To (M, FORK);
+      Self.Branch_To (Shortcut) := Nearest_To (M, REJOIN);
+      Self.Branch_From (Underpass) := Nearest_To (M, UNDER_FORK);
+      Self.Branch_To (Underpass) := Nearest_To (M, UNDER_REJOIN);
+
+      --  The loop's crossing: the two samples nearest each other that lie far apart along the road. Both stretches
+      --  come level there.
+      declare
+         Best : Float := Float'Last;
+      begin
+         for I in 0 .. M.Count - 1 loop
+            for J in I + 40 .. M.Count - 1 loop
+               if M.Count - (J - I) > 40
+                 and then (M.Points (I).X - M.Points (J).X) ** 2 + (M.Points (I).Z - M.Points (J).Z) ** 2 < Best
+               then
+                  Best := (M.Points (I).X - M.Points (J).X) ** 2 + (M.Points (I).Z - M.Points (J).Z) ** 2;
+                  Under := I;
+                  Jump := J;
+               end if;
+            end loop;
+         end loop;
+         declare
+            A     : constant Vec3 := Tangent (Self, Main, Under);
+            B     : constant Vec3 := Tangent (Self, Main, Jump);
+            Level : constant Float := (M.Points (Under).Y + M.Points (Jump).Y) / 2.0;
+         begin
+            Gap := (Width (Main) / 2.0 + JUMP_MARGIN) / Float'Max (0.3, abs (A.X * B.Z - A.Z * B.X));
+            for Centre of Index_List'[Under, Jump] loop
+               for K in -30 .. 30 loop
+                  declare
+                     I : constant Natural := Index (M, True, Centre + K);
+                  begin
+                     M.Points (I).Y :=
+                       Lerp (Level, M.Points (I).Y, Smoothstep (10.0, 70.0, abs (Float (K)) * M.Spacing));
+                  end;
+               end loop;
+            end loop;
+         end;
+      end;
+
       declare
          Town_From : constant Natural := Nearest_To (M, Main_Controls (DOWNTOWN_FROM));
-         Town_To   : constant Natural := Nearest_To (M, Main_Controls (DOWNTOWN_TO));
+         Town_To   : constant Natural := Nearest_To (M, Main_Controls (CHICANE_TO));
          Blocked   : array (0 .. M.Count - 1) of Boolean := [others => False];
          type Float_List is array (Positive range <>) of Float;
          Crests    : constant Float_List := [7.0, 6.0, 8.0];
-         Fork      : constant Natural := Self.Branch_From (Shortcut);
-         Rejoin    : constant Natural := Self.Branch_To (Shortcut);
 
          procedure Block (From, To : Integer) is
          begin
@@ -257,11 +395,13 @@ package body Track_World is
             end loop;
          end Block;
       begin
-         --  Three big crests on the straightest stretches, away from the start grid, downtown and the
-         --  stretch the shortcut skips.
+         --  Three big crests on the straightest stretches, away from the start grid, downtown, the chicane and the
+         --  stretches the detours skip.
          Block (-24, 16);
          Block (Town_From - 16, Town_To + 16);
-         Block (Fork - 16, Rejoin + 16);
+         for P in Detour loop
+            Block (Self.Branch_From (P) - 16, Self.Branch_To (P) + 16);
+         end loop;
          for Height of Crests loop
             declare
                Best   : Natural := 0;
@@ -273,66 +413,53 @@ package body Track_World is
                      Best := I;
                   end if;
                end loop;
-               Add_Crest (M, True, Best, Height, 64.0);
-               Block (Best - 44, Best + 44);
+               if Best_T < Float'Last then
+                  Add_Crest (M, True, Best, Height, 64.0);
+                  Block (Best - 44, Best + 44);
+               end if;
             end;
          end loop;
+      end;
+
+      --  The jump: a ramp to a lip JUMP_LIFT up, a drop to the road crossed, and a steep face up to a landing that
+      --  runs down to the road. A car that falls short lands on the earlier stretch.
+      declare
+         Reach : constant Integer := Integer ((Gap + JUMP_RAMP) / M.Spacing) + 1;
+         Out_K : constant Integer := Integer ((Gap + JUMP_RUNOUT) / M.Spacing) + 1;
+      begin
+         for K in -Reach .. Out_K loop
+            declare
+               S    : constant Float := Float (K) * M.Spacing;
+               I    : constant Natural := Index (M, True, Jump + K);
+               Lift : constant Float :=
+                 (if S <= -Gap then JUMP_LIFT * Clamp ((S + Gap + JUMP_RAMP) / JUMP_RAMP, 0.0, 1.0) ** 2
+                  elsif S < -Gap + 2.0 then JUMP_LIFT * (1.0 - (S + Gap) / 2.0)
+                  elsif S < Gap - 2.0 then 0.0
+                  elsif S < Gap then JUMP_LAND * (S - Gap + 2.0) / 2.0
+                  else JUMP_LAND * (1.0 - Smoothstep (Gap, Gap + JUMP_RUNOUT, S)));
+            begin
+               M.Points (I).Y := M.Points (I).Y + Lift;
+            end;
+         end loop;
+         Self.Jump_Under := Under;
+         Self.Jump_Lip := Index (M, True, Jump - Integer (Float'Floor (Gap / M.Spacing)));
+         Self.Jump_Landing := Index (M, True, Jump + Integer (Float'Ceiling (Gap / M.Spacing)));
       end;
 
       --  The shortcut leaves at the fork, climbs the mountains' foot over a ramp and rejoins after the hairpin.
       declare
          S        : Path_Samples renames Self.Roads (Shortcut);
-         Fork     : constant Natural := Self.Branch_From (Shortcut);
-         Rejoin   : constant Natural := Self.Branch_To (Shortcut);
-         From     : constant Vec3 := M.Points (Fork);
-         To       : constant Vec3 := M.Points (Rejoin);
-         Before   : constant Vec3 := M.Points (Index (M, True, Fork - 8));
-         After    : constant Vec3 := M.Points (Index (M, True, Rejoin + 8));
-
-         --  The main road's point K samples from I, moved Off metres to the side the shortcut goes.
-         function Beside (I : Natural; K : Integer; Off : Float) return Point_2D is
-            P    : constant Vec3 := M.Points (Index (M, True, I + K));
-            T    : constant Vec3 := Tangent (Self, Main, Index (M, True, I + K));
-            Away : constant Float := (SHORTCUT_VIA.X - P.X) * T.Z - (SHORTCUT_VIA.Z - P.Z) * T.X;
-            Sign : constant Float := (if Away >= 0.0 then 1.0 else -1.0);
-         begin
-            return (P.X + Sign * Off * T.Z, P.Z - Sign * Off * T.X);
-         end Beside;
-
-         --  It parts from the main road and meets it again gently, side by side for a few metres.
-         Controls : constant Point_List :=
-           [(Before.X, Before.Z), (From.X, From.Z), Beside (Fork, 8, 7.0), SHORTCUT_VIA,
-            Beside (Rejoin, -8, 7.0), (To.X, To.Z), (After.X, After.Z)];
       begin
-         Sample_Spline (Controls, False, S);
+         Lay_Detour (Self, Shortcut, SHORTCUT_VIA, 10);
          Follow_Hills (S, False, 8);
          declare
-            Start_Gap : constant Float := From.Y - S.Points (0).Y;
-            End_Gap   : constant Float := To.Y - S.Points (S.Count - 1).Y;
             Ramp_At   : constant Natural := S.Count / 2;
             Ramp_Up   : constant Natural := Natural (24.0 / S.Spacing);
             Ramp_Down : constant Natural := Natural (6.0 / S.Spacing);
          begin
-            --  A straight grade between its ends, with a third of the hills' rise and fall: the rim's foot is
-            --  too steep to climb on dirt at speed.
-            for I in 0 .. S.Count - 1 loop
-               declare
-                  Line : constant Float :=
-                    Lerp (S.Points (0).Y, S.Points (S.Count - 1).Y, Float (I) / Float (S.Count - 1));
-               begin
-                  S.Points (I).Y := Line + 0.35 * (S.Points (I).Y - Line)
-                    + Lerp (Start_Gap, End_Gap, Float (I) / Float (S.Count - 1));
-               end;
-            end loop;
-            --  Level with the main road where the two run side by side.
-            for I in 0 .. S.Count - 1 loop
-               declare
-                  Ends : constant Float := Float (Integer'Min (I, S.Count - 1 - I)) * S.Spacing;
-                  Main_Y : constant Float := M.Points (Nearest_To (M, (S.Points (I).X, S.Points (I).Z))).Y;
-               begin
-                  S.Points (I).Y := Lerp (Main_Y, S.Points (I).Y, Smoothstep (8.0, 30.0, Ends));
-               end;
-            end loop;
+            --  The rim's foot is too steep to climb on dirt at speed.
+            Grade (Self, Shortcut);
+            Level_Ends (Self, Shortcut);
             --  The ramp: a rising curve that throws the car up, then a short steep drop under it.
             for K in 0 .. Ramp_Up + Ramp_Down loop
                declare
@@ -346,44 +473,54 @@ package body Track_World is
          end;
       end;
 
-      --  The leap: straight across the C's mouth, level with the main road at both ends, with a ramp to a lip
-      --  3.5 m up, a pit under the flight with the house in it, and a long landing that runs gently down to the road,
-      --  so a car that clears the house comes down on a slope going its way. One that does not hits the house.
+      --  The underpass cuts inside the suburb's S-bends and under the main road, which crosses it on a bridge:
+      --  the one rises and the other dips to CLEARANCE apart.
       declare
-         L        : Path_Samples renames Self.Roads (Leap);
-         From_I   : constant Natural := Self.Branch_From (Leap);
-         To_I     : constant Natural := Self.Branch_To (Leap);
-         From     : constant Vec3 := M.Points (From_I);
-         To       : constant Vec3 := M.Points (To_I);
-         Before   : constant Vec3 := M.Points (Index (M, True, From_I - 6));
-         After    : constant Vec3 := M.Points (Index (M, True, To_I + 6));
-         Controls : constant Point_List :=
-           [(Before.X, Before.Z), (From.X, From.Z), (Lerp (From.X, To.X, 0.5), Lerp (From.Z, To.Z, 0.5)),
-            (To.X, To.Z), (After.X, After.Z)];
-      begin
-         Sample_Spline (Controls, False, L);
-         declare
-            Lip_At  : constant Natural := Natural (LEAP_LIP / L.Spacing);
-            Land_At : constant Natural := Natural ((LEAP_LIP + LEAP_LANDING) / L.Spacing);
+         U      : Path_Samples renames Self.Roads (Underpass);
+         Best   : Float := Float'Last;
+         Over   : Natural := 0;
+         Cross  : Natural := 0;
+
+         function To_Under (I : Natural) return Float is
+            D : Float := Float'Last;
          begin
-            for I in 0 .. L.Count - 1 loop
-               declare
-                  S       : constant Float := Float (I) * L.Spacing;
-                  Base    : constant Float := Lerp (From.Y, To.Y, Float (I) / Float (L.Count - 1));
-                  Land    : constant Float := LEAP_LIP + LEAP_LANDING;
-                  Ramp    : constant Float := 3.5 * Clamp ((S - (LEAP_LIP - 22.0)) / 22.0, 0.0, 1.0) ** 2;
-                  Landing : constant Float :=
-                    3.0 * Smoothstep (Land - 2.0, Land, S)
-                    * (1.0 - Clamp ((S - Land) / (L.Length - 4.0 - Land), 0.0, 1.0));
-               begin
-                  L.Points (I).Y := Base + (if S <= LEAP_LIP then Ramp
-                                            elsif S < LEAP_LIP + 3.0 then 3.5 * (1.0 - (S - LEAP_LIP) / 3.0)
-                                            else Landing);
-               end;
+            for K in 0 .. U.Count - 1 loop
+               D := Float'Min (D, Flat_Distance (M.Points (I), U.Points (K)));
             end loop;
-            Self.Gap_From := Lip_At;
-            Self.Gap_To := Land_At;
+            return D;
+         end To_Under;
+      begin
+         Lay_Detour (Self, Underpass, UNDER_VIA, 12);
+         Follow_Hills (U, False, 8);
+         --  It parts from the main road slowly: on a grade, close to the main road's height at each end.
+         Grade (Self, Underpass);
+         Level_Ends (Self, Underpass);
+         for I in 12 .. U.Count - 13 loop
+            for J in Self.Branch_From (Underpass) .. Self.Branch_To (Underpass) loop
+               if Flat_Distance (U.Points (I), M.Points (J)) < Best then
+                  Best := Flat_Distance (U.Points (I), M.Points (J));
+                  Cross := I;
+                  Over := J;
+               end if;
+            end loop;
+         end loop;
+         declare
+            Middle : constant Float := (M.Points (Over).Y + U.Points (Cross).Y) / 2.0;
+         begin
+            Add_Crest (M, True, Over, Middle + CLEARANCE / 2.0 - M.Points (Over).Y, 90.0);
+            Add_Crest (U, False, Cross, Middle - CLEARANCE / 2.0 - U.Points (Cross).Y, 60.0);
          end;
+         Self.Deck_From := Over;
+         Self.Deck_To := Over;
+         --  The deck spans the underpass's road and 8 m either side, and no further: near its ends the underpass
+         --  runs alongside the main road.
+         while Over - Self.Deck_From < 16 and then To_Under (Self.Deck_From - 1) < Width (Underpass) / 2.0 + 8.0 loop
+            Self.Deck_From := Self.Deck_From - 1;
+         end loop;
+         while Self.Deck_To - Over < 16 and then To_Under (Self.Deck_To + 1) < Width (Underpass) / 2.0 + 8.0 loop
+            Self.Deck_To := Self.Deck_To + 1;
+         end loop;
+         Self.Under_Bridge := U.Points (Cross);
       end;
    end Lay_Roads;
 
@@ -394,6 +531,7 @@ package body Track_World is
 
    --  Cut the roads into the hills: flat to the road's height under it, blending back to the hills over 15 m.
    procedure Carve (Self : in out World) is
+      function Shoulder (Path : Path_Kind) return Float is (if Path = Underpass then 4.0 else 0.0);
    begin
       for I in 0 .. GRID loop
          for J in 0 .. GRID loop
@@ -401,6 +539,7 @@ package body Track_World is
                X         : constant Float := Grid_X (I);
                Z         : constant Float := Grid_X (J);
                Best_Edge : Float := 1_000.0;
+               Cut_Edge  : Float := 1_000.0;
                Road_Y    : Float := 0.0;
                Best_Path : Path_Kind := Main;
             begin
@@ -426,8 +565,16 @@ package body Track_World is
                               begin
                                  if Edge < Best_Edge then
                                     Best_Edge := Edge;
-                                    Road_Y := Lerp (A.Y, B.Y, T);
                                     Best_Path := Path;
+                                 end if;
+                                 --  The bridge's deck stands over the ground: it shapes none of it. The underpass
+                                 --  runs in a cutting below the main road's ramps: it gets a flat shoulder 4 m wide
+                                 --  before the bank climbs to them.
+                                 if Edge - Shoulder (Path) < Cut_Edge
+                                   and then (Path /= Main or else K not in Self.Deck_From .. Self.Deck_To - 1)
+                                 then
+                                    Cut_Edge := Edge - Shoulder (Path);
+                                    Road_Y := Lerp (A.Y, B.Y, T);
                                  end if;
                               end;
                            end if;
@@ -438,8 +585,8 @@ package body Track_World is
                Self.Edges (I, J) := Best_Edge;
                Self.Nearest (I, J) := Best_Path;
                Self.Heights (I, J) :=
-                 (if Best_Edge > 500.0 then Natural_Height (X, Z)
-                  else Lerp (Road_Y, Natural_Height (X, Z), Smoothstep (1.0, 16.0, Best_Edge)));
+                 (if Cut_Edge > 500.0 then Natural_Height (X, Z)
+                  else Lerp (Road_Y, Natural_Height (X, Z), Smoothstep (1.0, 16.0, Cut_Edge)));
             end;
          end loop;
       end loop;
@@ -483,6 +630,43 @@ package body Track_World is
                     Height (Self, X, Z - E) - Height (Self, X, Z + E)));
    end Normal;
 
+   --  Whether (X, Z) is over the bridge's deck, and the deck's height there.
+   function On_Deck (Self : World; X, Z : Float; Deck_Y : out Float) return Boolean is
+      R : Path_Samples renames Self.Roads (Main);
+   begin
+      Deck_Y := 0.0;
+      for K in Self.Deck_From .. Self.Deck_To - 1 loop
+         declare
+            A  : constant Vec3 := R.Points (K);
+            B  : constant Vec3 := R.Points (K + 1);
+            DX : constant Float := B.X - A.X;
+            DZ : constant Float := B.Z - A.Z;
+            T  : constant Float := ((X - A.X) * DX + (Z - A.Z) * DZ) / Float'Max (1.0E-6, DX * DX + DZ * DZ);
+         begin
+            if T in 0.0 .. 1.0 and then Sqrt ((A.X + T * DX - X) ** 2 + (A.Z + T * DZ - Z) ** 2)
+              < Width (Main) / 2.0 + DECK_REACH
+            then
+               Deck_Y := Lerp (A.Y, B.Y, T);
+               return True;
+            end if;
+         end;
+      end loop;
+      return False;
+   end On_Deck;
+
+   function Ground (Self : World; X, Z, Y : Float) return Float is
+      Deck_Y : Float;
+   begin
+      return (if On_Deck (Self, X, Z, Deck_Y) and then Y > Deck_Y - 2.5 then Deck_Y else Height (Self, X, Z));
+   end Ground;
+
+   function Ground_Normal (Self : World; X, Z, Y : Float) return Vec3 is
+      E : constant := 0.5;
+   begin
+      return Unit ((Ground (Self, X - E, Z, Y) - Ground (Self, X + E, Z, Y), 2.0 * E,
+                    Ground (Self, X, Z - E, Y) - Ground (Self, X, Z + E, Y)));
+   end Ground_Normal;
+
    function Road_Edge (Self : World; X, Z : Float) return Float is
       I, J   : Integer;
       FX, FZ : Float;
@@ -506,9 +690,13 @@ package body Track_World is
    procedure Place_Gates (Self : in out World) is
       M : Path_Samples renames Self.Roads (Main);
 
-      --  A stretch a detour skips, with 4 samples' room either side.
+      function Near (I, J : Natural) return Boolean is (abs (I - J) <= 12 or else abs (I - J) >= M.Count - 12);
+
+      --  A stretch a detour skips, with 4 samples' room either side, or near a crossing, where a gate on the one
+      --  road would stand across the other.
       function Skipped (I : Natural) return Boolean is
-        (for some P in Detour => I + 4 >= Self.Branch_From (P) and then I <= Self.Branch_To (P) + 4);
+        ((for some P in Detour => I + 4 >= Self.Branch_From (P) and then I <= Self.Branch_To (P) + 4)
+         or else Near (I, Self.Jump_Under) or else Near (I, Self.Jump_Lip) or else Near (I, Self.Jump_Landing));
 
       Shared : Natural := 0;
    begin
@@ -538,7 +726,6 @@ package body Track_World is
 
    type Side_List is array (Positive range <>) of Float;
    Sides : constant Side_List := [-1.0, 1.0];
-   type Index_List is array (Positive range <>) of Natural;
 
    procedure Add (Self : in out World; Item : Prop) is
    begin
@@ -691,16 +878,21 @@ package body Track_World is
             end;
          end loop;
       end loop;
-      --  The house in the leap's pit, end on to the leap so a car flies its length.
+      --  Rocks along the foot of the jump's landing face: a car that falls short of the landing stops against them
+      --  and drives the loop again.
       declare
-         L     : Path_Samples renames Self.Roads (Leap);
-         At_I  : constant Natural := Natural ((LEAP_LIP + LEAP_HOUSE) / L.Spacing);
-         T     : constant Vec3 := Tangent (Self, Leap, At_I);
-         P     : constant Vec3 := L.Points (At_I);
-         Floor : constant Float := Height (Self, P.X, P.Z);
+         T     : constant Vec3 := Tangent (Self, Main, Self.Jump_Landing);
+         Foot  : constant Vec3 := M.Points (Index (M, True, Self.Jump_Landing - 1));
+         Floor : constant Float := M.Points (Self.Jump_Under).Y;
       begin
-         Add (Self, (House, 0, (P.X, Floor, P.Z), Arctan (T.X, T.Z) + Pi / 2.0, HOUSE_SCALE, 3.4,
-                     Floor + 0.83 * HOUSE_SCALE));
+         for Off of Side_List'[-6.0, -3.0, 0.0, 3.0, 6.0] loop
+            declare
+               X : constant Float := Foot.X + Off * T.Z;
+               Z : constant Float := Foot.Z - Off * T.X;
+            begin
+               Add (Self, (Track_World.Rock, 0, (X, Floor - 0.3, Z), Off, 4.0, 1.4, Floor + JUMP_LAND - 0.4));
+            end;
+         end loop;
       end;
       declare
          Mill  : constant Vec3 := Hilltop (Self, (1.0E6, 0.0, 0.0), 0.0);
@@ -745,8 +937,12 @@ package body Track_World is
    function Spacing (Self : World; Path : Path_Kind) return Float is (Self.Roads (Path).Spacing);
    function Branch_From (Self : World; Path : Detour) return Natural is (Self.Branch_From (Path));
    function Branch_To (Self : World; Path : Detour) return Natural is (Self.Branch_To (Path));
-   function Gap_From (Self : World) return Natural is (Self.Gap_From);
-   function Gap_To (Self : World) return Natural is (Self.Gap_To);
+   function Jump_Lip (Self : World) return Natural is (Self.Jump_Lip);
+   function Jump_Landing (Self : World) return Natural is (Self.Jump_Landing);
+   function Jump_Under (Self : World) return Natural is (Self.Jump_Under);
+   function Deck_From (Self : World) return Natural is (Self.Deck_From);
+   function Deck_To (Self : World) return Natural is (Self.Deck_To);
+   function Under_Bridge (Self : World) return Vec3 is (Self.Under_Bridge);
    function Gate (Self : World; Number : Natural) return Natural is (Self.Gates (Number));
    function Props (Self : World) return Natural is (Self.Prop_Count);
    function Get_Prop (Self : World; Number : Natural) return Prop is (Self.Props (Number));
@@ -832,9 +1028,14 @@ package body Track_World is
    end Fill_Terrain;
 
    function Segments (Self : World) return Natural is
-     (Self.Roads (Main).Count + Self.Roads (Shortcut).Count - 1 + Self.Roads (Leap).Count - 1);
-   function Road_Vertices (Self : World) return Natural is (Segments (Self) * 12);
-   function Road_Indices (Self : World) return Natural is (Segments (Self) * 18);
+     (Self.Roads (Main).Count + Self.Roads (Shortcut).Count - 1 + Self.Roads (Underpass).Count - 1);
+   --  Each segment of the road is three quads (two edges and the middle); each of the deck's, five more (its
+   --  underside, and each side's face and kerb).
+   DECK_PANELS : constant := 5;
+   function Road_Vertices (Self : World) return Natural is
+     (Segments (Self) * 12 + (Self.Deck_To - Self.Deck_From) * DECK_PANELS * 4);
+   function Road_Indices (Self : World) return Natural is
+     (Segments (Self) * 18 + (Self.Deck_To - Self.Deck_From) * DECK_PANELS * 6);
 
    procedure Fill_Road
      (Self     : World;
@@ -844,11 +1045,15 @@ package body Track_World is
       Indices  : out Index_Array)
    is
       use type Interfaces.Integer_32;
-      LIFT     : constant := 0.05;
+      --  Over the ground; the main road the higher, so where a detour peels off it the main road is on top.
+      function Lift (Path : Path_Kind) return Float is (if Path = Main then 0.15 else 0.05);
       STRIPE   : constant := 0.5;
       White    : constant Color := (0.92, 0.92, 0.88, 1.0);
       Asphalt  : constant Color := (0.20, 0.20, 0.22, 1.0);
       Dirt     : constant Color := (0.48, 0.36, 0.24, 1.0);
+      Concrete : constant Color := (0.62, 0.60, 0.56, 1.0);
+      DEPTH    : constant := 1.2;  --  The deck's thickness,
+      KERB     : constant := 0.4;  --  and its kerbs' height.
       V        : Natural := 0;
       K        : Natural := 0;
 
@@ -865,8 +1070,8 @@ package body Track_World is
                P : constant Vec3 := R.Points (I);
                S : constant Vec3 := Unit ((T.Z, 0.0, -T.X));
             begin
-               Corners (End_Index * 2) := P + Left * S + (0.0, LIFT, 0.0);
-               Corners (End_Index * 2 + 1) := P + Right * S + (0.0, LIFT, 0.0);
+               Corners (End_Index * 2) := P + Left * S + (0.0, Lift (Path), 0.0);
+               Corners (End_Index * 2 + 1) := P + Right * S + (0.0, Lift (Path), 0.0);
             end;
          end loop;
          for C of Corners loop
@@ -885,6 +1090,58 @@ package body Track_World is
          end if;
          K := K + 6;
       end Quad;
+
+      --  A flat panel facing Outward: corners 0 and 1 at one end, 2 and 3 at the other.
+      procedure Panel (C0, C1, C2, C3 : Vec3; Outward : Vec3; Shade : Color) is
+         Base : constant Interfaces.Integer_32 := Interfaces.Integer_32 (V);
+      begin
+         for C of Vec3_Array'[C0, C1, C2, C3] loop
+            Vertices (Vertices'First + V) := C;
+            Normals (Normals'First + V) := Outward;
+            Colors (Colors'First + V) := Shade;
+            V := V + 1;
+         end loop;
+         declare
+            N : constant Vec3 := Cross (C1 - C0, C2 - C0);
+         begin
+            if N.X * Outward.X + N.Y * Outward.Y + N.Z * Outward.Z < 0.0 then
+               Indices (Indices'First + K .. Indices'First + K + 5) :=
+                 [Base, Base + 1, Base + 2, Base + 1, Base + 3, Base + 2];
+            else
+               Indices (Indices'First + K .. Indices'First + K + 5) :=
+                 [Base, Base + 2, Base + 1, Base + 1, Base + 2, Base + 3];
+            end if;
+         end;
+         K := K + 6;
+      end Panel;
+
+      --  The side (-1 left, 1 right of the quads' offsets, 0 neither) on which a detour peels off or joins main-road
+      --  sample I: there the main road's edge line is left out, so the detour opens off it.
+      function Opening (I : Natural) return Float is
+         M : Path_Samples renames Self.Roads (Main);
+      begin
+         for P in Detour loop
+            declare
+               D    : Path_Samples renames Self.Roads (P);
+               From : constant Natural := Self.Branch_From (P);
+               To   : constant Natural := Self.Branch_To (P);
+               J    : constant Integer :=
+                 (if I in From .. From + 20 then I - From
+                  elsif I + 20 >= To and then I <= To then D.Count - 1 - (To - I)
+                  else -1);
+            begin
+               if J >= 0 then
+                  declare
+                     T    : constant Vec3 := Tangent (Self, Main, I);
+                     Away : constant Vec3 := D.Points (J) - M.Points (I);
+                  begin
+                     return (if Away.X * T.Z - Away.Z * T.X >= 0.0 then 1.0 else -1.0);
+                  end;
+               end if;
+            end;
+         end loop;
+         return 0.0;
+      end Opening;
    begin
       for Path in Path_Kind loop
          declare
@@ -895,16 +1152,52 @@ package body Track_World is
             for I in 0 .. Last loop
                declare
                   B     : constant Natural := (I + 1) mod R.Count;
-                  Gap   : constant Boolean := Path = Leap and then I in Self.Gap_From .. Self.Gap_To - 4;
-                  Edge  : constant Color := (if Path = Shortcut or else Gap then Dirt else White);
+                  --  Across the jump's gap the later stretch is air, and a detour where it lies wholly on the main
+                  --  road is under it: their quads shrink to nothing.
+                  Gap   : constant Boolean :=
+                    (if Path = Main then I in Self.Jump_Lip .. Self.Jump_Landing - 1
+                     else (for all J of Index_List'[I, B] =>
+                             Flat_Distance (R.Points (J), Self.Roads (Main).Points
+                               (Nearest (Self, Main, R.Points (J).X, R.Points (J).Z, 0, 0))) + W
+                             < Width (Main) / 2.0));
+                  Room  : constant Float := (if Gap then 0.0 else W);
+                  Edge  : constant Color := (if Path = Shortcut then Dirt else White);
                   Floor : constant Color :=
-                    (if Path = Shortcut or else Gap then Dirt elsif Path = Main and then I = 0 then White
-                     else Asphalt);
+                    (if Path = Shortcut then Dirt elsif Path = Main and then I = 0 then White else Asphalt);
+                  Open  : constant Float := (if Path = Main then Opening (I) else 0.0);
                begin
-                  Quad (Path, I, B, -W, -W + STRIPE, Edge);
-                  Quad (Path, I, B, -W + STRIPE, W - STRIPE, Floor);
-                  Quad (Path, I, B, W - STRIPE, W, Edge);
+                  Quad (Path, I, B, -Room, -Room + (if Gap then 0.0 else STRIPE),
+                        (if Open < 0.0 then Floor else Edge));
+                  Quad (Path, I, B, -Room + (if Gap then 0.0 else STRIPE), Room - (if Gap then 0.0 else STRIPE), Floor);
+                  Quad (Path, I, B, Room - (if Gap then 0.0 else STRIPE), Room, (if Open > 0.0 then Floor else Edge));
                end;
+            end loop;
+         end;
+      end loop;
+      for I in Self.Deck_From .. Self.Deck_To - 1 loop
+         declare
+            R    : Path_Samples renames Self.Roads (Main);
+            W    : constant Float := Width (Main) / 2.0 + DECK_REACH;
+
+            --  The corner at sample J, Off metres to the side and Up metres above the road.
+            function At_Side (J : Natural; Off, Up : Float) return Vec3 is
+               T : constant Vec3 := Tangent (Self, Main, J);
+               S : constant Vec3 := Unit ((T.Z, 0.0, -T.X));
+            begin
+               return R.Points (J) + Off * S + (0.0, Up, 0.0);
+            end At_Side;
+
+            T    : constant Vec3 := Tangent (Self, Main, I);
+            Side : constant Vec3 := Unit ((T.Z, 0.0, -T.X));
+         begin
+            Panel (At_Side (I, -W, -DEPTH), At_Side (I, W, -DEPTH), At_Side (I + 1, -W, -DEPTH),
+                   At_Side (I + 1, W, -DEPTH), (0.0, -1.0, 0.0), Concrete);
+            for Sign of Sides loop
+               Panel (At_Side (I, Sign * W, KERB), At_Side (I, Sign * W, -DEPTH), At_Side (I + 1, Sign * W, KERB),
+                      At_Side (I + 1, Sign * W, -DEPTH), Sign * Side, Concrete);
+               Panel (At_Side (I, Sign * W, KERB), At_Side (I, Sign * Width (Main) / 2.0, 0.0),
+                      At_Side (I + 1, Sign * W, KERB), At_Side (I + 1, Sign * Width (Main) / 2.0, 0.0),
+                      (0.0, 1.0, 0.0) - Sign * Side, Concrete);
             end loop;
          end;
       end loop;

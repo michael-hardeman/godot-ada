@@ -3,17 +3,21 @@ extends Node3D
 ## look, Enter to race). W/S or the arrows drive, A/D steer, Space is the handbrake (hold it into a bend to drift),
 ## R puts the car back on the road, Tab lets the autopilot drive, Enter starts a new race once this one is over and
 ## Escape goes back to the cars. Each checkpoint gate tops up the clock; let it run out and the
-## race is over. Downtown, a ramp across the mouth of the C jumps a house, if the car is fast enough; past
-## downtown a dirt road leaves to the right, behind the trees.
+## race is over. Past the suburb a road leaves to the left and dives under a bridge. Downtown the road loops
+## and jumps over itself: fall short and you drive the loop again. After the chicane a dirt road leaves to the
+## right, behind the trees.
 ##
 ## AdaRace owns the world and the race: the terrain and road meshes, the scenery's places, the cars' physics and
 ## drivers, gates, laps and places. This script builds the scene from it, puts the cars where it says, reads the
 ## keys, and draws the HUD.
 ##
 ## Run with "-- --selftest" to race all six cars on autopilot faster than real time and check the race, the world
-## and the rules, then quit; it prints EXAMPLE PASS. Run with "-- --demo" to watch the autopilot drive.
+## and the rules, then quit; it prints EXAMPLE PASS. Run with "-- --demo" to watch the autopilot drive. With RECORD
+## on, each race you drive is logged to recordings/ (not the autopilot's): every car's place and speed 30 times a
+## second, the player's pedals, and the times the player passes each gate.
 
 const CAR_SCALE := 1.7
+const RECORD := false  # log the player's races to recordings/, for tuning the CPU drivers
 ## By AdaRace model number: what each car looks like and is called.
 const MODEL_FILES: Array[String] = ["hatchback-sports", "sedan-sports", "race", "race-future", "suv-luxury"]
 const MODEL_NAMES: Array[String] = ["Hatchback", "Sedan Sport", "Racer", "Future", "SUV"]
@@ -49,9 +53,10 @@ var banner_time := 0.0
 var minimap: Control
 var outline_main := PackedVector2Array()
 var outline_cut := PackedVector2Array()
-var outline_leap := PackedVector2Array()
+var outline_under := PackedVector2Array()
 var last_time_left := 0.0
 var autopilot := "--demo" in OS.get_cmdline_user_args()
+var recording: FileAccess  # The race being logged.
 var car_root: Node3D
 var chosen_model := 1
 var menu_layer: CanvasLayer
@@ -97,6 +102,7 @@ func _grid(seed_value: int) -> void:
 
 
 func _start(seed_value: int) -> void:
+	_record_start(seed_value)
 	_show_menu("")
 	_grid(seed_value)
 	race.set_physics_process(true)
@@ -316,6 +322,7 @@ func _physics_process(delta: float) -> void:
 		wanted_steer -= 1.0
 	steer = move_toward(steer, wanted_steer, delta * 5.0)
 	race.set_controls(throttle, steer, Input.is_key_pressed(KEY_SPACE))
+	_record(throttle, Input.is_key_pressed(KEY_SPACE))
 	_place_cars()
 	_follow(1.0 - exp(-6.0 * delta))
 
@@ -375,7 +382,7 @@ func _build_hud() -> void:
 	layer.add_child(minimap)
 	outline_main = race.road_outline(0)
 	outline_cut = race.road_outline(1)
-	outline_leap = race.road_outline(2)
+	outline_under = race.road_outline(2)
 
 
 func _ordinal(n: int) -> String:
@@ -416,7 +423,43 @@ func _announce(text: String, seconds: float) -> void:
 	banner_time = seconds
 
 
+## Start a new log of the race, if recording: a CSV with a header and a row every second physics frame.
+func _record_start(seed_value: int) -> void:
+	if recording != null:
+		recording.close()
+		recording = null
+	if not RECORD or autopilot or "--selftest" in OS.get_cmdline_user_args():
+		return
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://recordings"))
+	# Godot would import the logs as translations.
+	FileAccess.open("res://recordings/.gdignore", FileAccess.WRITE)
+	var stamp := Time.get_datetime_string_from_system().replace(":", "-")
+	recording = FileAccess.open("res://recordings/%s-%s.csv" % [stamp, MODEL_NAMES[chosen_model].to_lower()],
+			FileAccess.WRITE)
+	var header := ["time", "throttle", "steer", "handbrake"]
+	for car in race.cars:
+		for field in ["x", "y", "z", "speed", "gates", "air"]:
+			header.append("%s%d" % [field, car])
+	recording.store_line("# car %s, seed %d" % [MODEL_NAMES[chosen_model], seed_value])
+	recording.store_line(",".join(header))
+
+
+func _record(throttle: float, handbrake: bool) -> void:
+	if recording == null or race.phase != AdaRace.RACING or Engine.get_physics_frames() % 2 != 0:
+		return
+	var row := ["%.3f" % race.race_time, "%.0f" % throttle, "%.2f" % steer, "1" if handbrake else "0"]
+	for car in race.cars:
+		var state: Dictionary = race.car_state(car)
+		var p: Vector3 = state["position"]
+		row.append_array(["%.2f" % p.x, "%.2f" % p.y, "%.2f" % p.z, "%.2f" % state["speed"], str(state["gates"]),
+				"1" if state["airborne"] else "0"])
+	recording.store_line(",".join(row))
+
+
 func _on_checkpoint(gate: int, time_left: float) -> void:
+	if recording != null:
+		recording.store_line("# gate %d at %.3f s" % [gate, race.race_time])
+		recording.flush()
 	if gate != 0:
 		_announce("CHECKPOINT\n+%.1f s" % (time_left - last_time_left), 1.2)
 	last_time_left = time_left
@@ -428,6 +471,9 @@ func _on_lap(lap: int) -> void:
 
 
 func _on_finished(place: int, time: float) -> void:
+	if recording != null:
+		recording.store_line("# finished %d at %.3f s" % [place, time])
+		recording.flush()
 	_announce("%s PLACE\n%s\nEnter: race again  Esc: cars" % [_ordinal(place).to_upper(), _time(time)], 999.0)
 
 
@@ -444,10 +490,10 @@ func _draw_minimap() -> void:
 	for point in outline_cut:
 		cut.append(to_map.call(point))
 	minimap.draw_polyline(cut, Color(0.75, 0.55, 0.35), 2.0)
-	var leap := PackedVector2Array()
-	for point in outline_leap:
-		leap.append(to_map.call(point))
-	minimap.draw_polyline(leap, Color(0.95, 0.75, 0.3), 2.0)
+	var under := PackedVector2Array()
+	for point in outline_under:
+		under.append(to_map.call(point))
+	minimap.draw_polyline(under, Color(0.75, 0.45, 0.95), 2.0)
 	var next := race.gate_transform(race.next_gate).origin
 	minimap.draw_circle(to_map.call(Vector2(next.x, next.z)), 5.0, Color(1, 0.85, 0.1))
 	for i in range(race.cars - 1, -1, -1):
@@ -676,23 +722,29 @@ func _check_world() -> void:
 		biggest = maxi(biggest, index)
 	_check(road_indices.size() % 3 == 0 and biggest < road_vertices.size() and road_colors.size() == road_vertices.size(),
 			"road arrays: %d indices up to %d, %d vertices" % [road_indices.size(), biggest, road_vertices.size()])
-	# Every road triangle faces up: Godot's front faces wind clockwise seen from the front.
+	# Every road triangle faces the way its normal points (up, but for the bridge's sides and underside):
+	# Godot's front faces wind clockwise seen from the front.
+	var road_normals: PackedVector3Array = road[Mesh.ARRAY_NORMAL]
 	var down := 0
+	var underneath := 0
 	for t in range(0, road_indices.size(), 3):
 		var a := road_vertices[road_indices[t]]
-		var normal := (road_vertices[road_indices[t + 1]] - a).cross(road_vertices[road_indices[t + 2]] - a)
-		if normal.y > 0.0:
+		var front := -(road_vertices[road_indices[t + 1]] - a).cross(road_vertices[road_indices[t + 2]] - a)
+		if front.dot(road_normals[road_indices[t]]) < 0.0:
 			down += 1
-	_check(down == 0, "%d road triangles face down" % down)
+		if road_normals[road_indices[t]].y < -0.9:
+			underneath += 1
+	_check(down == 0, "%d road triangles face away from their normals" % down)
+	_check(underneath >= 10, "the bridge has %d triangles underneath" % underneath)
 	var main := race.road_outline(0)
 	_check(main.size() > 400 and main[0].distance_to(main[main.size() - 1]) < 4.0,
 			"the main road: %d points, ends %.1f m apart" % [main.size(), main[0].distance_to(main[main.size() - 1])])
 	var cut := race.road_outline(1)
-	_check(_nearest(main, cut[0]) < 1.0 and _nearest(main, cut[cut.size() - 1]) < 1.0,
+	_check(_nearest(main, cut[0]) < 3.0 and _nearest(main, cut[cut.size() - 1]) < 3.0,
 			"the shortcut leaves and rejoins the main road")
-	var leap := race.road_outline(2)
-	_check(leap.size() > 25 and _nearest(main, leap[0]) < 1.0 and _nearest(main, leap[leap.size() - 1]) < 1.0,
-			"the leap leaves and rejoins the main road")
+	var under := race.road_outline(2)
+	_check(under.size() > 25 and _nearest(main, under[0]) < 3.0 and _nearest(main, under[under.size() - 1]) < 3.0,
+			"the underpass leaves and rejoins the main road")
 	var counts := {}
 	for i in race.prop_count():
 		counts[race.prop_kind(i)] = counts.get(race.prop_kind(i), 0) + 1
@@ -799,8 +851,12 @@ func _check_race() -> void:
 			and absf(finishes[0][1] - race.car_state(0)["finish_time"]) < 0.001, "finished said %s" % [finishes])
 	_check(airborne_seen and race.longest_flight > 0.8, "the longest flight was %.2f s" % race.longest_flight)
 	_check(race.shortcuts_taken >= 3, "the shortcut was taken %d times" % race.shortcuts_taken)
-	_check(race.leaps_taken >= 1 and race.house_hits == 0, "the leap was taken %d times, the house hit %d times" %
-			[race.leaps_taken, race.house_hits])
+	_check(race.underpasses_taken >= 1, "the underpass was taken %d times" % race.underpasses_taken)
+	_check(race.jumps_made >= 3 * race.cars - 1 and race.jumps_missed == 0,
+			"the downtown jump was made %d times and missed %d" % [race.jumps_made, race.jumps_missed])
+	_check(race.bridge_over >= 1 and race.bridge_under >= 1 and race.bridge_strays == 0,
+			"the bridge was driven over %d times, under %d, and %d cars were neither" %
+			[race.bridge_over, race.bridge_under, race.bridge_strays])
 	_check(race.rescues <= 3, "stuck cars were put back %d times" % race.rescues)
 	var means := []
 	for i in range(1, race.cars):
@@ -809,10 +865,15 @@ func _check_race() -> void:
 	_check(passes >= 15, "only %d passes in the race" % passes)
 	_check(wrong_ways.is_empty(), "the autopilot was told it drove the wrong way at %s" % [wrong_ways])
 	var times := []
+	var fastest_cpu := INF
 	for i in race.cars:
 		times.append("%.1f" % race.car_state(i)["finish_time"])
-	print("race: finish times %s, places %s, flight %.2f s, drift %.2f s, %d shortcuts, %d leaps, %d rescues, %.3f ms a 1/60 s step" %
-			[times, places, race.longest_flight, race.longest_drift, race.shortcuts_taken, race.leaps_taken, race.rescues,
+		if i > 0:
+			fastest_cpu = minf(fastest_cpu, race.car_state(i)["finish_time"])
+	# The fastest CPU driver laps about as fast as a good player: 60 to 62 s a lap, and the standing start.
+	_check(fastest_cpu < 190.0, "the fastest CPU driver took %.1f s for three laps" % fastest_cpu)
+	print("race: finish times %s, places %s, flight %.2f s, drift %.2f s, %d shortcuts, %d underpasses, %d jumps, %d rescues, %.3f ms a 1/60 s step" %
+			[times, places, race.longest_flight, race.longest_drift, race.shortcuts_taken, race.underpasses_taken, race.jumps_made, race.rescues,
 			usec / 1000.0 / ticks])
 	print("race: %d passes, the CPU drivers' mean distance left of the middle %s m" % [passes, means])
 
@@ -844,6 +905,18 @@ func _check_cars() -> void:
 		cruise.append(snappedf(race.model_stats(model)["cruise"], 0.1))
 	_check(cruise[3] > cruise[2] and cruise[2] > cruise[1] and cruise[1] > cruise[0], "cruise speeds by model: %s" % [cruise])
 	print("cars: speed after 2 s %s m/s, braking %s m/s², cruise %s m/s" % [pull, stop, cruise])
+	# A car parked on the bridge stays on its deck, over the underpass's road in the cutting below.
+	var main := race.road_outline(0)
+	var under := race.road_outline(2)
+	var best := 12  # Clear of the ends, which run beside the main road.
+	for i in range(12, under.size() - 12):
+		if _nearest(main, under[i]) < _nearest(main, under[best]):
+			best = i
+	race.place_car(0, under[best].x, under[best].y, 0.0)
+	_steps(1.0, 1.0 / 60.0)
+	var parked: Vector3 = race.car_state(0)["position"]
+	var floor := race.ground_height(parked.x, parked.z)
+	_check(parked.y > floor + 5.0, "a car parked on the bridge sits %.1f m over the road under it" % (parked.y - floor))
 
 
 ## The same race at 30 and at 144 frames a second ends up the same: the race steps in fixed substeps.

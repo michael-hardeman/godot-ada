@@ -24,7 +24,10 @@ package body Race_Simulation is
    CAR_RADIUS  : constant := 1.7;
    START_CLOCK : constant := 8.0;
    GATE_PACE   : constant := 21.0;   --  Each gate adds the time to reach the next at this many metres a second.
-   LEAP_PACE   : constant := 38.0;   --  A CPU driver takes the leap only if it cruises this fast.
+   CORNER_GRIP : constant := 30.0;   --  The sideways pull, m/s², a CPU driver dares in a bend, times its car's grip:
+                                     --  about what a player holds round the road's middle.
+   BRAKE_USE   : constant := 0.85;   --  How much of its brakes a CPU driver counts on to slow for a bend.
+   LINE_USE    : constant := 0.6;    --  How much of the road's width a CPU driver's line straightens a bend by.
 
    function "+" (A, B : Vec3) return Vec3 is ((A.X + B.X, A.Y + B.Y, A.Z + B.Z));
    function "-" (A, B : Vec3) return Vec3 is ((A.X - B.X, A.Y - B.Y, A.Z - B.Z));
@@ -176,15 +179,19 @@ package body Race_Simulation is
    procedure Put_On_Road (Self : in out Race; Index : Car_Index; X, Z, Heading : Float) is
       C : Car renames Self.Cars (Index);
    begin
-      C.Position := (X, Height (Self.World.all, X, Z), Z);
+      C.Main_Index := Nearest (Self.World.all, Main, X, Z, C.Main_Index, 0);
+      declare
+         Road_Y : constant Float := Point (Self.World.all, Main, C.Main_Index).Y + 1.0;
+      begin
+         C.Position := (X, Ground (Self.World.all, X, Z, Road_Y), Z);
+         C.Up := Ground_Normal (Self.World.all, X, Z, Road_Y);
+      end;
       C.Velocity := (0.0, 0.0, 0.0);
       C.Heading := Heading;
-      C.Up := Normal (Self.World.all, X, Z);
       C.Grounded := True;
       C.Air_Time := 0.0;
       C.Stuck_Time := 0.0;
       C.Lost_Time := 0.0;
-      C.Main_Index := Nearest (Self.World.all, Main, X, Z, C.Main_Index, 0);
       C.Path := Main;
       C.Path_Index := C.Main_Index;
       C.Prev_Side := Gate_Side (Self, C);
@@ -192,7 +199,7 @@ package body Race_Simulation is
 
    procedure Reset_Car (Self : in out Race; Car : Car_Index) is
       C : Race_Simulation.Car renames Self.Cars (Car);
-      I : constant Natural := Nearest (Self.World.all, Main, C.Position.X, C.Position.Z, 0, 0);
+      I : constant Natural := C.Main_Index;
       P : constant Vec3 := Point (Self.World.all, Main, I);
    begin
       C.Main_Index := I;
@@ -221,14 +228,16 @@ package body Race_Simulation is
    procedure Steer_For (Self : in out Race; Index : Car_Index; V : Float; Planned : Path_Kind; To_Fork : Natural);
 
    --  A CPU driver: aim at a point ahead on its road, slow for the bends, pull the handbrake through the
-   --  sharp ones, and take a detour on the laps it chooses to: the leap only in a car that clears the house.
+   --  sharp ones, and take a detour on the laps it chooses to.
    procedure Drive (Self : in out Race; Index : Car_Index) is
       W     : World renames Self.World.all;
       C     : Car renames Self.Cars (Index);
       V     : constant Float := Length (C.Velocity);
       Lap   : constant Positive := Lap_Of (Self, C);
    begin
-      C.Path_Index := Nearest (W, C.Path, C.Position.X, C.Position.Z, C.Path_Index, 8);
+      --  On the main road, where Substep tracks it: that follows a car that fell off the jump onto the other stretch.
+      C.Path_Index :=
+        (if C.Path = Main then C.Main_Index else Nearest (W, C.Path, C.Position.X, C.Position.Z, C.Path_Index, 8));
       if C.Path = Main then
          for P in Detour loop
             declare
@@ -236,8 +245,7 @@ package body Race_Simulation is
             begin
                if C.Decided_Lap (P) /= Lap and then C.Path_Index + 40 >= Fork and then C.Path_Index < Fork then
                   C.Decided_Lap (P) := Lap;
-                  C.Wants_Cut (P) := Next (Self.Seed) < C.Shortcut_Odds
-                    and then (P /= Leap or else C.Cruise * C.Skill >= LEAP_PACE);
+                  C.Wants_Cut (P) := Next (Self.Seed) < C.Shortcut_Odds;
                end if;
                if C.Wants_Cut (P) and then C.Decided_Lap (P) = Lap and then C.Path_Index + 1 >= Fork
                  and then C.Path_Index <= Fork + 2
@@ -252,7 +260,7 @@ package body Race_Simulation is
          if C.Path = Shortcut then
             Self.Shortcuts := Self.Shortcuts + 1;
          else
-            Self.Leaps := Self.Leaps + 1;
+            Self.Unders := Self.Unders + 1;
          end if;
          C.Path_Index := Nearest (W, Main, C.Position.X, C.Position.Z, Branch_To (W, C.Path), 10);
          C.Path := Main;
@@ -282,6 +290,41 @@ package body Race_Simulation is
      (if Planned = Main or else K < To_Fork then Ahead (Self, C.Path, C.Path_Index, K)
       else Ahead (Self, Planned, 0, K - To_Fork));
 
+   --  How far B lies off the line from A to C, seen from above.
+   function Sagitta (A, B, C : Vec3) return Float is
+      Chord : constant Float := Flat_Distance (A, C);
+   begin
+      return (if Chord < 1.0E-3 then 0.0
+              else abs ((C.X - A.X) * (B.Z - A.Z) - (B.X - A.X) * (C.Z - A.Z)) / Chord);
+   end Sagitta;
+
+   --  The fastest the car can go now and still take every bend in the next 100 m: in each, what its grip holds on
+   --  the straightest line the road's width allows, plus what its brakes can shed before it. The line: over
+   --  chords of 20, 40 and 70 m, the road's bow less the width a car can move across, gives the radius.
+   function Bend_Limit (Self : Race; C : Car; Planned : Path_Kind; To_Fork : Natural; Pace : Float) return Float is
+      Step   : constant Float := Spacing (Self.World.all, C.Path);
+      Grip   : constant Float := CORNER_GRIP * C.Stats.Grip * Pace * (0.9 + 0.15 * C.Aggression);
+      Brake  : constant Float := 2.0 * BRAKES * C.Stats.Brakes * BRAKE_USE;
+      Across : constant Float := LINE_USE * (Width (C.Path) - 2.0 * CAR_RADIUS);
+      Limit  : Float := Float'Last;
+      type Spans is array (Positive range <>) of Positive;
+   begin
+      for K in 0 .. Natural (100.0 / Step) loop
+         for Half of Spans'[4, 8, 14] loop
+            declare
+               Chord : constant Float := 2.0 * Float (Half) * Step;
+               Bow   : constant Float :=
+                 Sagitta (Ahead_Of (Self, C, Planned, To_Fork, K), Ahead_Of (Self, C, Planned, To_Fork, K + Half),
+                          Ahead_Of (Self, C, Planned, To_Fork, K + 2 * Half));
+               R     : constant Float := Chord ** 2 / (8.0 * Float'Max (0.05, Bow - Across));
+            begin
+               Limit := Float'Min (Limit, Sqrt (Grip * R + Brake * Float (K + Half) * Step));
+            end;
+         end loop;
+      end loop;
+      return Limit;
+   end Bend_Limit;
+
    procedure Steer_For (Self : in out Race; Index : Car_Index; V : Float; Planned : Path_Kind; To_Fork : Natural) is
       W : World renames Self.World.all;
       C : Car renames Self.Cars (Index);
@@ -299,7 +342,6 @@ package body Race_Simulation is
          Far_A     : constant Vec3 := Ahead_Of (Self, C, Planned, To_Fork, Look + 6 + Braking);
          Far_B     : constant Vec3 := Ahead_Of (Self, C, Planned, To_Fork, Look + 12 + Braking);
          Turning   : constant Float := Wrap (Heading_Of (Far_B - Far_A) - Heading_Of (Near_B - Near_A));
-         Bend      : constant Float := abs Turning;
          --  The line: the driver's lane, cut to the inside of the bend ahead (left is positive, and a bend to
          --  the left turns the heading up), and a slow weave.
          Half      : constant Float := Width (C.Path) / 2.0 - CAR_RADIUS - 0.3;
@@ -309,17 +351,19 @@ package body Race_Simulation is
          Lead      : constant Float := Progress (Self, C) - Progress (Self, Self.Cars (PLAYER));
          Pace      : constant Float :=
            (if Index = PLAYER then C.Skill else C.Skill * (1.0 - Clamp (Lead / 3_000.0, -0.08, 0.04)));
-         Slow      : constant Float := 0.62 * (1.0 - 0.35 * C.Aggression) / Sqrt (St.Grip);
-         Wanted    : Float := C.Cruise * Pace * (1.0 - Slow * Clamp (Bend / 1.3, 0.0, 1.0));
+         Wanted    : Float := Float'Min (C.Cruise * Pace, Bend_Limit (Self, C, Planned, To_Fork, Pace));
          Left      : constant Vec3 := (Cos (C.Heading), 0.0, -Sin (C.Heading));
+         --  From 40 m before the jump's lip to its landing: straight down the middle, flat out.
+         At_Jump   : constant Boolean :=
+           C.Path = Main and then C.Path_Index + 16 >= Jump_Lip (W) and then C.Path_Index <= Jump_Landing (W);
       begin
-         --  A car close ahead: pull out to pass on the side with more room, and keep the foot in.
-         if C.Path = Leap or else Planned = Leap then
+         if At_Jump then
             Line := 0.0;
             Wanted := C.Cruise;
          end if;
+         --  A car close ahead: pull out to pass on the side with more room, and keep the foot in.
          for Other in Car_Index loop
-            if Other /= Index and then C.Path /= Leap then
+            if Other /= Index and then not At_Jump then
                declare
                   D       : constant Vec3 := Self.Cars (Other).Position - C.Position;
                   Along   : constant Float := Dot (D, Facing (C.Heading));
@@ -342,8 +386,8 @@ package body Race_Simulation is
             Error   : constant Float := Wrap (Heading_Of (Target - C.Position) - C.Heading);
          begin
             C.Steer := Clamp (-2.4 * Error / St.Steering, -1.0, 1.0);
-            C.Throttle := (if V < Wanted then 1.0 elsif V > Wanted + 3.0 + 3.0 * C.Aggression then -1.0 else 0.15);
-            C.Handbrake := abs Error > 0.5 and then V > 20.0 and then C.Path /= Leap;
+            C.Throttle := (if V < Wanted then 1.0 elsif V > Wanted + 1.0 + 1.5 * C.Aggression then -1.0 else 0.15);
+            C.Handbrake := abs Error > 0.5 and then V > 20.0 and then not At_Jump;
          end;
       end;
    end Steer_For;
@@ -367,11 +411,6 @@ package body Race_Simulation is
                   Into : constant Float := Dot (C.Velocity, N);
                begin
                   if Dist < P.Radius + CAR_RADIUS then
-                     if P.Kind = House and then Nearest_Road (W, P.Position.X, P.Position.Z) = Leap
-                       and then Into < -1.0
-                     then
-                        Self.House_Hits := Self.House_Hits + 1;
-                     end if;
                      C.Position := C.Position + (P.Radius + CAR_RADIUS - Dist) * N;
                      if Into < 0.0 then
                         C.Velocity := C.Velocity - 1.4 * Into * N;
@@ -413,7 +452,7 @@ package body Race_Simulation is
    begin
       if C.Grounded then
          declare
-            N       : constant Vec3 := Normal (W, C.Position.X, C.Position.Z);
+            N       : constant Vec3 := Ground_Normal (W, C.Position.X, C.Position.Z, C.Position.Y);
             F       : constant Vec3 := Along_Ground (C.Heading, N);
             S       : constant Vec3 := Unit ((F.Z * N.Y - F.Y * N.Z, F.X * N.Z - F.Z * N.X, F.Y * N.X - F.X * N.Y));
             Edge    : constant Float := Road_Edge (W, C.Position.X, C.Position.Z);
@@ -466,16 +505,16 @@ package body Race_Simulation is
             C.Up := Unit (C.Up + (1.0 - Exp (-12.0 * Dt)) * (N - C.Up), N);
          end;
          declare
-            Ground : constant Float := Height (W, C.Position.X, C.Position.Z);
+            Below : constant Float := Ground (W, C.Position.X, C.Position.Z, C.Position.Y);
          begin
-            if C.Position.Y > Ground then
+            if C.Position.Y > Below then
                --  The ground fell away faster than gravity could follow: flying.
                C.Grounded := False;
                C.Air_Time := 0.0;
             else
-               C.Position.Y := Ground;
+               C.Position.Y := Below;
                declare
-                  N    : constant Vec3 := Normal (W, C.Position.X, C.Position.Z);
+                  N    : constant Vec3 := Ground_Normal (W, C.Position.X, C.Position.Z, C.Position.Y);
                   Into : constant Float := Dot (C.Velocity, N);
                begin
                   if Into < 0.0 then
@@ -492,14 +531,14 @@ package body Race_Simulation is
          C.Up := Unit (C.Up + (1.0 - Exp (-1.5 * Dt)) * ((0.0, 1.0, 0.0) - C.Up), (0.0, 1.0, 0.0));
          C.Drift := 0.0;
          declare
-            Ground : constant Float := Height (W, C.Position.X, C.Position.Z);
+            Below : constant Float := Ground (W, C.Position.X, C.Position.Z, C.Position.Y);
          begin
-            if C.Position.Y <= Ground then
+            if C.Position.Y <= Below then
                declare
-                  N    : constant Vec3 := Normal (W, C.Position.X, C.Position.Z);
+                  N    : constant Vec3 := Ground_Normal (W, C.Position.X, C.Position.Z, C.Position.Y);
                   Into : constant Float := Dot (C.Velocity, N);
                begin
-                  C.Position.Y := Ground;
+                  C.Position.Y := Below;
                   if Into < 0.0 then
                      C.Velocity := C.Velocity - Into * N;
                      if Into < -14.0 then
@@ -509,6 +548,13 @@ package body Race_Simulation is
                end;
                C.Grounded := True;
                Self.Flight := Float'Max (Self.Flight, C.Air_Time);
+               if C.Main_Index in Jump_Lip (W) .. Jump_Landing (W) - 1 then
+                  --  Down in the gap, on the earlier stretch: it drives the loop again.
+                  Self.Misses := Self.Misses + 1;
+                  C.Main_Index := Jump_Under (W);
+               elsif C.Main_Index in Jump_Landing (W) .. Jump_Landing (W) + 24 and then C.Air_Time > 0.4 then
+                  Self.Jumps := Self.Jumps + 1;
+               end if;
             end if;
          end;
       end if;
@@ -596,6 +642,21 @@ package body Race_Simulation is
             if Flat_Distance (C.Position, Point (Self.World.all, Main, C.Main_Index)) > Width (Main) then
                C.Main_Index := Nearest (Self.World.all, Main, C.Position.X, C.Position.Z, C.Main_Index, 0);
             end if;
+            declare
+               B    : constant Vec3 := Under_Bridge (Self.World.all);
+               Near : constant Boolean := Flat_Distance (C.Position, B) < 4.0;
+            begin
+               if Near and then not C.At_Bridge then
+                  if C.Position.Y > B.Y + 5.5 then
+                     Self.Over := Self.Over + 1;
+                  elsif C.Position.Y < B.Y + 1.5 then
+                     Self.Under := Self.Under + 1;
+                  else
+                     Self.Strays := Self.Strays + 1;
+                  end if;
+               end if;
+               C.At_Bridge := Near;
+            end;
             if Index /= PLAYER or else Self.Autopilot or else Self.Phase /= Racing then
                Drive (Self, Index);
                if Index = PLAYER and then Self.Phase = Time_Up then
@@ -657,8 +718,8 @@ package body Race_Simulation is
             C.Kind := (if Index = PLAYER then Driven else Model'Val ((Natural (Index) - 1) mod 5));
             C.Stats := STATS_OF (C.Kind);
             C.Cruise := Cruise_Speed (C.Kind);
-            C.Skill := (if Index = PLAYER then 0.97 else 0.92 + 0.012 * Float (Index) + 0.03 * Next (Self.Seed));
-            C.Shortcut_Odds := (if Index = PLAYER then 1.0 else 0.25 + 0.5 * Next (Self.Seed));
+            C.Skill := (if Index = PLAYER then 0.97 else 0.955 + 0.006 * Float (Index) + 0.02 * Next (Self.Seed));
+            C.Shortcut_Odds := (if Index = PLAYER then 1.0 else 0.55 + 0.4 * Next (Self.Seed));
             C.Lane := (if Index = PLAYER then 0.0 else 0.7 * Next (Self.Seed) - 0.35);
             C.Apex := 0.25 + 0.55 * Next (Self.Seed);
             C.Weave_Phase := 2.0 * Pi * Next (Self.Seed);
@@ -738,8 +799,12 @@ package body Race_Simulation is
    function Longest_Flight (Self : Race) return Float is (Self.Flight);
    function Longest_Drift (Self : Race) return Float is (Self.Widest);
    function Shortcuts_Taken (Self : Race) return Natural is (Self.Shortcuts);
-   function Leaps_Taken (Self : Race) return Natural is (Self.Leaps);
-   function House_Hits (Self : Race) return Natural is (Self.House_Hits);
+   function Underpasses_Taken (Self : Race) return Natural is (Self.Unders);
+   function Jumps_Made (Self : Race) return Natural is (Self.Jumps);
+   function Jumps_Missed (Self : Race) return Natural is (Self.Misses);
+   function Bridge_Over (Self : Race) return Natural is (Self.Over);
+   function Bridge_Under (Self : Race) return Natural is (Self.Under);
+   function Bridge_Strays (Self : Race) return Natural is (Self.Strays);
    function Rescues (Self : Race) return Natural is (Self.Rescues);
 
 end Race_Simulation;

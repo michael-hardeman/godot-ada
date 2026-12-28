@@ -67,8 +67,9 @@ Five example games, each an Ada class doing the heavy work behind a GDScript UI 
 - `examples/colony`: a colony builder.
 - `examples/switchback`: a 3D arcade racer: pick a car (five, each quick in its own way), then three laps of a hilly
   loop against five CPU drivers who each take their own line, slipstream and pass, crests that throw
-  the cars into the air, handbrake drifts, checkpoint gates that top up the clock, a downtown C whose mouth a fast
-  car can jump over a house, and a dirt shortcut with a jump.
+  the cars into the air, handbrake drifts, checkpoint gates that top up the clock, a downtown loop whose later stretch
+  jumps over its earlier one (fall short and you drive the loop again), a chicane, an underpass shortcut under
+  a bridge, and a dirt shortcut with a jump.
   The terrain, roads, car physics and drivers are Ada; a whole race of six cars costs about 0.02 ms a frame.
   The scene reads each car with one call, `car_state (i)`, a Dictionary of all it shows, rather than a
   method per value.

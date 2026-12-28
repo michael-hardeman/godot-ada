@@ -92,15 +92,21 @@ package Race_Simulation is
    function On_Shortcut (Self : Race; Car : Car_Index) return Boolean;  --  On either detour.
 
    --  For the self-test: over the race so far, the longest time any car spent in the air, the longest any car
-   --  slid well sideways on the road at speed, how many times a CPU driver took the dirt shortcut and the leap,
-   --  and how many times a stuck car was put back.
+   --  slid well sideways on the road at speed, how many times a CPU driver took the dirt shortcut and the
+   --  underpass, and how many times a stuck car was put back.
    function Longest_Flight (Self : Race) return Float;
    function Longest_Drift (Self : Race) return Float;
    function Shortcuts_Taken (Self : Race) return Natural;
-   function Leaps_Taken (Self : Race) return Natural;
-   --  How many times a car ran into the house in the leap's pit, short of clearing it.
-   function House_Hits (Self : Race) return Natural;
+   function Underpasses_Taken (Self : Race) return Natural;
    function Rescues (Self : Race) return Natural;
+   --  How many times a car landed past the downtown jump's gap, and how many times one came down in it.
+   function Jumps_Made (Self : Race) return Natural;
+   function Jumps_Missed (Self : Race) return Natural;
+   --  How many times a car came by the middle of the bridge on its deck (or above it), on the underpass's road
+   --  under it, and anywhere else, such as fallen through the deck.
+   function Bridge_Over (Self : Race) return Natural;
+   function Bridge_Under (Self : Race) return Natural;
+   function Bridge_Strays (Self : Race) return Natural;
 
 private
 
@@ -149,6 +155,7 @@ private
       Weave_Rate   : Float := 0.01;
       Aggression   : Float := 0.5;
       Offset       : Float := 0.0;  --  Metres left of the road's middle it steers for, eased.
+      At_Bridge    : Boolean := False;  --  By the middle of the bridge.
    end record;
 
    type Car_Array is array (Car_Index) of Car;
@@ -168,8 +175,12 @@ private
       Flight      : Float := 0.0;
       Widest      : Float := 0.0;
       Shortcuts   : Natural := 0;
-      Leaps       : Natural := 0;
-      House_Hits  : Natural := 0;
+      Unders      : Natural := 0;
+      Jumps       : Natural := 0;
+      Misses      : Natural := 0;
+      Over        : Natural := 0;
+      Under       : Natural := 0;
+      Strays      : Natural := 0;
       Rescues     : Natural := 0;
    end record;
 

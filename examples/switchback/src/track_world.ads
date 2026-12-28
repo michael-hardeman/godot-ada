@@ -2,10 +2,11 @@ with Interfaces;
 
 --  The world of the race: rolling hills with a looping road and two shortcuts cut into them, checkpoint gates
 --  along the road, and scenery beside it (a suburb, a downtown loop, trees, rocks, two landmarks). The road's
---  height profile has crests that throw a fast car into the air. Downtown the road turns into a C; the leap
---  crosses its mouth over a ramp and a house, for a car fast enough. The dirt shortcut skips the hairpin over
---  a ramp of its own. Pure Ada, no Godot: Race_Simulation drives on it, and the Godot class hands its meshes to
---  the scene.
+--  height profile has crests that throw a fast car into the air. Downtown the road runs a loop that crosses
+--  itself: the later stretch jumps a gap over the earlier one, and a car that falls short lands on the earlier
+--  stretch and drives the loop again. A chicane follows. The underpass skips the suburb's S-bends under a bridge,
+--  and the dirt shortcut skips the hairpin over a ramp. Pure Ada, no Godot: Race_Simulation drives on it, and
+--  the Godot class hands its meshes to the scene.
 package Track_World is
 
    --  Laid out as Godot's Vector3 and Color, so meshes are filled in place.
@@ -31,11 +32,11 @@ package Track_World is
    TERRAIN_VERTICES : constant := (GRID + 1) ** 2;
    TERRAIN_INDICES  : constant := GRID * GRID * 6;
 
-   type Path_Kind is (Main, Shortcut, Leap);
-   subtype Detour is Path_Kind range Shortcut .. Leap;
+   type Path_Kind is (Main, Shortcut, Underpass);
+   subtype Detour is Path_Kind range Shortcut .. Underpass;
 
    function Width (Path : Path_Kind) return Float is
-     (case Path is when Main => 14.0, when Shortcut => 9.0, when Leap => 12.0);
+     (case Path is when Main => 14.0, when Shortcut => 9.0, when Underpass => 12.0);
 
    type World is private;
    type World_Access is access World;
@@ -48,6 +49,11 @@ package Track_World is
    --  truly falls away faster than gravity can follow. Outside the map, the nearest edge's.
    function Height (Self : World; X, Z : Float) return Float;
    function Normal (Self : World; X, Z : Float) return Vec3;
+
+   --  What a car at height Y stands on at (X, Z): the bridge's deck if it is over the deck and no more than a
+   --  little below it, else the ground.
+   function Ground (Self : World; X, Z, Y : Float) return Float;
+   function Ground_Normal (Self : World; X, Z, Y : Float) return Vec3;
 
    --  How far (X, Z) is outside the nearest road's edge (negative on the road), and which road that is.
    function Road_Edge (Self : World; X, Z : Float) return Float;
@@ -63,9 +69,16 @@ package Track_World is
    function Spacing (Self : World; Path : Path_Kind) return Float;
    function Branch_From (Self : World; Path : Detour) return Natural;
    function Branch_To (Self : World; Path : Detour) return Natural;
-   --  The leap's samples from its ramp's lip to the top of the landing, where a car should be in the air.
-   function Gap_From (Self : World) return Natural;
-   function Gap_To (Self : World) return Natural;
+   --  The main road's samples at the downtown jump: its ramp's lip and the top of its landing, on the later
+   --  stretch, where a car should be in the air; and the earlier stretch's sample under the jump.
+   function Jump_Lip (Self : World) return Natural;
+   function Jump_Landing (Self : World) return Natural;
+   function Jump_Under (Self : World) return Natural;
+   --  The main road's samples across the bridge over the underpass, and the point under the bridge's middle on
+   --  the underpass's road.
+   function Deck_From (Self : World) return Natural;
+   function Deck_To (Self : World) return Natural;
+   function Under_Bridge (Self : World) return Vec3;
 
    --  The sample of Path nearest to (X, Z), searching Window samples either side of Hint, or every sample when
    --  Window is 0.
@@ -100,7 +113,7 @@ package Track_World is
                  and Colors'Length = TERRAIN_VERTICES and Indices'Length = TERRAIN_INDICES;
 
    --  The roads as one mesh, a little above the ground: asphalt with white edges and a chequered start line, the
-   --  shortcut and the leap's gap dirt.
+   --  shortcut dirt, and the bridge's deck with its sides and underside.
    function Road_Vertices (Self : World) return Natural;
    function Road_Indices (Self : World) return Natural;
    procedure Fill_Road
@@ -140,8 +153,12 @@ private
       Roads       : Path_Array;
       Branch_From : Branch_Array := [others => 0];
       Branch_To   : Branch_Array := [others => 0];
-      Gap_From    : Natural := 0;
-      Gap_To      : Natural := 0;
+      Jump_Lip     : Natural := 0;
+      Jump_Landing : Natural := 0;
+      Jump_Under   : Natural := 0;
+      Deck_From    : Natural := 0;
+      Deck_To      : Natural := 0;
+      Under_Bridge : Vec3;
       Gates       : Gate_Array := [others => 0];
       Prop_Count  : Natural := 0;
       Props       : Prop_Array;

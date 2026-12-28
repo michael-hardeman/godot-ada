@@ -311,7 +311,7 @@ package body Switchback.Race is
    package Mesh_Binding is new Race_Class.Function_1
      (Long_Long_Integer, GArray, Mesh_Arrays, "mesh_arrays", "which") with Unreferenced;
 
-   --  road_outline (which: int) -> PackedVector2Array: the main road (0), the dirt shortcut (1) or the leap (2)
+   --  road_outline (which: int) -> PackedVector2Array: the main road (0), the dirt shortcut (1) or the underpass (2)
    --  seen from above, (x, z).
    function Outline (Self : in out Race; Which : Long_Long_Integer) return PackedVector2Array is
       Path   : Path_Kind;
@@ -419,10 +419,18 @@ package body Switchback.Race is
      (if Self.Game = null then 0.0 else To_Long (Longest_Drift (Self.Game.all)));
    function Shortcuts_Of (Self : Race) return Long_Long_Integer is
      (if Self.Game = null then 0 else To_Long (Shortcuts_Taken (Self.Game.all)));
-   function Leaps_Of (Self : Race) return Long_Long_Integer is
-     (if Self.Game = null then 0 else To_Long (Leaps_Taken (Self.Game.all)));
-   function House_Hits_Of (Self : Race) return Long_Long_Integer is
-     (if Self.Game = null then 0 else To_Long (House_Hits (Self.Game.all)));
+   function Underpasses_Of (Self : Race) return Long_Long_Integer is
+     (if Self.Game = null then 0 else To_Long (Underpasses_Taken (Self.Game.all)));
+   function Jumps_Made_Of (Self : Race) return Long_Long_Integer is
+     (if Self.Game = null then 0 else To_Long (Jumps_Made (Self.Game.all)));
+   function Jumps_Missed_Of (Self : Race) return Long_Long_Integer is
+     (if Self.Game = null then 0 else To_Long (Jumps_Missed (Self.Game.all)));
+   function Bridge_Over_Of (Self : Race) return Long_Long_Integer is
+     (if Self.Game = null then 0 else To_Long (Bridge_Over (Self.Game.all)));
+   function Bridge_Under_Of (Self : Race) return Long_Long_Integer is
+     (if Self.Game = null then 0 else To_Long (Bridge_Under (Self.Game.all)));
+   function Bridge_Strays_Of (Self : Race) return Long_Long_Integer is
+     (if Self.Game = null then 0 else To_Long (Bridge_Strays (Self.Game.all)));
    function Rescues_Of (Self : Race) return Long_Long_Integer is
      (if Self.Game = null then 0 else To_Long (Rescues (Self.Game.all)));
    function Step_Usec_Of (Self : Race) return Long_Long_Integer is (Self.Step_Usec);
@@ -464,8 +472,12 @@ package body Switchback.Race is
       Race_Class.Floats.Read_Only ("longest_flight", Flight_Of'Access);
       Race_Class.Floats.Read_Only ("longest_drift", Drift_Time_Of'Access);
       Race_Class.Integers.Read_Only ("shortcuts_taken", Shortcuts_Of'Access);
-      Race_Class.Integers.Read_Only ("leaps_taken", Leaps_Of'Access);
-      Race_Class.Integers.Read_Only ("house_hits", House_Hits_Of'Access);
+      Race_Class.Integers.Read_Only ("underpasses_taken", Underpasses_Of'Access);
+      Race_Class.Integers.Read_Only ("jumps_made", Jumps_Made_Of'Access);
+      Race_Class.Integers.Read_Only ("jumps_missed", Jumps_Missed_Of'Access);
+      Race_Class.Integers.Read_Only ("bridge_over", Bridge_Over_Of'Access);
+      Race_Class.Integers.Read_Only ("bridge_under", Bridge_Under_Of'Access);
+      Race_Class.Integers.Read_Only ("bridge_strays", Bridge_Strays_Of'Access);
       Race_Class.Integers.Read_Only ("rescues", Rescues_Of'Access);
       Race_Class.Integers.Read_Only ("step_usec", Step_Usec_Of'Access);
       Race_Class.Integers.Read_Only ("cars", Cars_Of'Access);
